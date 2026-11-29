@@ -962,7 +962,7 @@ export const FOOTER_BADGES: {
     width: 82,
   },
   {
-    href: "https://lovableapp.org",
+    href: "https://lovableapp.org/products/unorouter-com",
     src: "https://lovableapp.org/lovable-app-badge.svg",
     name: "Lovable App",
     width: 120,
