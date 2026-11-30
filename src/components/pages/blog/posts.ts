@@ -9,6 +9,7 @@ import { OpenSourceOpenrouterAlternativeContent } from "@/components/pages/blog/
 import { HowToConnectUnorouterToNevikaContent } from "@/components/pages/blog/posts/2026-08-01-how-to-connect-unorouter-to-nevika-content";
 import { ServerTagCutsFreeModelWaitContent } from "@/components/pages/blog/posts/2026-08-19-server-tag-cuts-free-model-wait-content";
 import { AiModelVerifierContent } from "@/components/pages/blog/posts/2026-09-03-ai-model-verifier-content";
+import { SyncEngineStoryContent } from "@/components/pages/blog/posts/2026-11-30-sync-engine-story-content";
 import { ConsentForFreeModelsContent } from "@/components/pages/blog/posts/2026-10-16-consent-for-free-models-content";
 import { ConsentPerProviderContent } from "@/components/pages/blog/posts/2026-10-21-consent-per-provider-content";
 import { QronosJoinsPartnersContent } from "@/components/pages/blog/posts/2026-10-23-qronos-joins-partners-content";
@@ -39,6 +40,7 @@ const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
   "consent-per-provider": ConsentPerProviderContent,
   "qronos-joins-partners": QronosJoinsPartnersContent,
   "custom-provider-images-videos": CustomProviderImagesVideosContent,
+  "sync-engine-story": SyncEngineStoryContent,
 };
 
 const POSTS: BlogPost<BlogSlug>[] = BLOG_REGISTRY.map((entry) => ({

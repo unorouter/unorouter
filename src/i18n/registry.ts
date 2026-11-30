@@ -155,6 +155,22 @@ export const LEGAL_REGISTRY = [
 
 export const BLOG_REGISTRY = [
   {
+    slug: "sync-engine-story",
+    date: "2026-11-30",
+    tags: ["engineering", "announcement"],
+    i18nKey: "BLOG.POSTS.SYNC_ENGINE_STORY",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    category: "engineering",
+    wordCount: 699,
+    headings: [
+      { id: "what-it-does", i18nLeaf: "H_TODAY", level: 2 },
+      { id: "how-it-got-here", i18nLeaf: "H_HISTORY", level: 2 },
+      { id: "still-open", i18nLeaf: "H_OPEN", level: 2 },
+      { id: "use-it", i18nLeaf: "H_USE_IT", level: 2 },
+    ],
+  },
+  {
     slug: "custom-provider-images-videos",
     date: "2026-11-24",
     tags: ["announcement", "product"],
