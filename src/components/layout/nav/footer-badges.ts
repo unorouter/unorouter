@@ -259,13 +259,6 @@ export const FOOTER_BADGES: {
     width: 120,
   },
   {
-    href: "https://agentwork.tools/product/unorouter",
-    src: "https://agentwork.tools/badge/badge_dark.svg",
-    name: "AgentWork.Tools",
-    width: 89,
-    follow: true,
-  },
-  {
     href: "https://ai-directory.dev/tool/unorouter",
     src: "https://ai-directory.dev/badge-featured-light.svg",
     name: "AI Directory",
@@ -1472,10 +1465,11 @@ export const FOOTER_BADGES: {
     width: 105,
   },
   {
-    href: "https://xinquji.com/posts/860813",
+    href: "https://xinquji.com",
     src: "https://xinquji.com/badge",
     name: "新趣集",
     width: 89,
+    follow: true,
   },
   {
     href: "https://youraihunt.com/ai-tools/unorouter",
@@ -2315,7 +2309,10 @@ export const FOOTER_TEXT_LINKS = [
   },
   { href: "https://indieshowcase.io/unorouter", label: "IndieShowcase" },
   { href: "https://urise.dev/products/unorouter-8l5rd", label: "Urise" },
-  { href: "https://submitmysaas.com/projects/unorouter", label: "Featured on SubmitMySaas" },
+  {
+    href: "https://submitmysaas.com/projects/unorouter",
+    label: "Featured on SubmitMySaas",
+  },
   { href: "https://www.seewhatnewai.com/unorouter", label: "SeeWhatNewAI" },
   {
     href: "https://www.toolpilot.ai/products/unorouter",
@@ -2406,7 +2403,10 @@ export const FOOTER_TEXT_LINKS = [
     href: "https://launchtory.com/projects/unorouter",
     label: "UnoRouter on Launchtory",
   },
-  { href: "https://www.launchvoid.com/startup/unorouter-ybqn", label: "Featured on LaunchVoid" },
+  {
+    href: "https://www.launchvoid.com/startup/unorouter-ybqn",
+    label: "Featured on LaunchVoid",
+  },
   {
     href: "https://www.listyourproject.com/doncryptus/unorouter/",
     label: "ListYourProject",
@@ -2469,6 +2469,10 @@ export const FOOTER_TEXT_LINKS = [
   { href: "https://345tool.com/ai/tool/unorouter.com", label: "345tool.com" },
   { href: "https://www.lddir.com", label: "LinkDirs" },
   {
+    href: "https://saasrow.pwa.pit.world/software/d8a32d5d-71d3-4146-bea4-deed973935dc",
+    label: "SaaSRow",
+  },
+  {
     href: "https://earlylaunch.co/startup/unorouter/",
     label: "Startup Directory",
   },
@@ -2477,7 +2481,6 @@ export const FOOTER_TEXT_LINKS = [
     href: "https://residentevilveronica.com/",
     label: "Veronica Hub: useful AI, productivity & developer tools",
   },
-  { href: "https://aitoolbus.com", label: "AI Tools Bus" },
   { href: "https://www.thebigdirectory.co.uk/", label: "The Big Directory UK" },
   { href: "https://agentgo.net", label: "AI Tools Directory" },
   { href: "https://antdirectory.com/item/unorouter", label: "Ant Directory" },
