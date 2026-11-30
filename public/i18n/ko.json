@@ -4690,7 +4690,9 @@
       "CHARACTER_SPEED_RESET": "초기화",
       "PAUSE": "일시 정지",
       "RESUME": "계속 재생",
-      "LOADING": "오디오 생성 중"
+      "LOADING": "오디오 생성 중",
+      "ASTERISK_DIALOGUE": "*별표 안의 텍스트*를 대사로 읽기",
+      "ASTERISK_DIALOGUE_HINT": "별표 하나로 감싼 텍스트(캐릭터의 속마음 등)를 대사 목소리로 읽습니다. 봇이 행동을 별표로 쓴다면 꺼 두세요."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "다음으로 말하기"

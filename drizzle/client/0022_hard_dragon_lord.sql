@@ -1,0 +1,1 @@
+ALTER TABLE `voice_settings` ADD `asterisk_as_dialogue` integer DEFAULT false NOT NULL;

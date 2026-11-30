@@ -4690,7 +4690,9 @@
       "CHARACTER_SPEED_RESET": "Sıfırla",
       "PAUSE": "Duraklat",
       "RESUME": "Devam et",
-      "LOADING": "Ses oluşturuluyor"
+      "LOADING": "Ses oluşturuluyor",
+      "ASTERISK_DIALOGUE": "*Yıldızlı metni* diyalog olarak oku",
+      "ASTERISK_DIALOGUE_HINT": "Tek yıldız arasındaki metin, örneğin bir karakterin düşünceleri, diyalog sesiyle okunur. Botların eylemleri yıldız içinde yazıyorsa kapalı bırakın."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Şu olarak konuş"

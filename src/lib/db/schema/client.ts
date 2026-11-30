@@ -114,6 +114,9 @@ export const voiceSettings = sqliteTable("voice_settings", {
   voiceId: text("voice_id"),
   narratorVoiceId: text("narrator_voice_id"),
   readMode: text("read_mode").$type<VoiceReadMode>().notNull().default("all"),
+  asteriskAsDialogue: integer("asterisk_as_dialogue", { mode: "boolean" })
+    .notNull()
+    .default(false),
   speed: real("speed").notNull().default(1),
   volume: real("volume").notNull().default(0),
   autoplay: integer("autoplay", { mode: "boolean" }).notNull().default(false),

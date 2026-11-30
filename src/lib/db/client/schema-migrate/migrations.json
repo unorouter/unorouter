@@ -87,6 +87,10 @@
     {
       "tag": "0021_magenta_the_fury",
       "sql": "ALTER TABLE `conversations` ADD `persona_ids` text;--> statement-breakpoint\nALTER TABLE `messages` ADD `persona_id` text;"
+    },
+    {
+      "tag": "0022_hard_dragon_lord",
+      "sql": "ALTER TABLE `voice_settings` ADD `asterisk_as_dialogue` integer DEFAULT false NOT NULL;"
     }
   ]
 }

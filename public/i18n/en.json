@@ -4690,7 +4690,9 @@
       "CHARACTER_SPEED_RESET": "Reset",
       "PAUSE": "Pause",
       "RESUME": "Resume",
-      "LOADING": "Generating audio"
+      "LOADING": "Generating audio",
+      "ASTERISK_DIALOGUE": "Read *asterisk text* as dialogue",
+      "ASTERISK_DIALOGUE_HINT": "Text between single asterisks, like a character's thoughts, uses the dialogue voice. Leave it off if your bots write actions in asterisks."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Speak as"

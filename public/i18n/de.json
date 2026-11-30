@@ -4690,7 +4690,9 @@
       "CHARACTER_SPEED_RESET": "Zurücksetzen",
       "PAUSE": "Pausieren",
       "RESUME": "Fortsetzen",
-      "LOADING": "Audio wird erzeugt"
+      "LOADING": "Audio wird erzeugt",
+      "ASTERISK_DIALOGUE": "*Sternchentext* als Dialog lesen",
+      "ASTERISK_DIALOGUE_HINT": "Text zwischen einzelnen Sternchen, etwa die Gedanken einer Figur, bekommt die Dialogstimme. Lass es aus, wenn deine Bots Handlungen in Sternchen schreiben."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Sprechen als"

@@ -4690,7 +4690,9 @@
       "CHARACTER_SPEED_RESET": "Restablecer",
       "PAUSE": "Pausar",
       "RESUME": "Reanudar",
-      "LOADING": "Generando audio"
+      "LOADING": "Generando audio",
+      "ASTERISK_DIALOGUE": "Leer el *texto entre asteriscos* como diálogo",
+      "ASTERISK_DIALOGUE_HINT": "El texto entre asteriscos simples, como los pensamientos de un personaje, usa la voz de diálogo. Déjalo desactivado si tus bots escriben acciones entre asteriscos."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Hablar como"

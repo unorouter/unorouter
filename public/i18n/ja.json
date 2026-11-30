@@ -4690,7 +4690,9 @@
       "CHARACTER_SPEED_RESET": "リセット",
       "PAUSE": "一時停止",
       "RESUME": "再開",
-      "LOADING": "音声を生成中"
+      "LOADING": "音声を生成中",
+      "ASTERISK_DIALOGUE": "*アスタリスクで囲んだ文*をセリフとして読む",
+      "ASTERISK_DIALOGUE_HINT": "一重のアスタリスクで囲んだ文（キャラクターの心の声など）をセリフの声で読み上げます。ボットが動作をアスタリスクで書く場合はオフのままにしてください。"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "発言するペルソナ"

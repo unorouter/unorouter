@@ -19,6 +19,7 @@ export const voiceSettingsForm = t.Object({
     VOICE_READ_MODES.map((m) => t.Literal(m)),
     { default: "all" },
   ),
+  asteriskAsDialogue: t.Boolean({ default: false }),
   speed: t.Number({ minimum: 0.5, maximum: 2, default: 1 }),
   volume: t.Number({ minimum: -20, maximum: 20, default: 0 }),
   autoplay: t.Boolean({ default: false }),

@@ -1,8 +1,8 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "427087c4-f7f6-404a-892d-fae8b0170663",
-  "prevId": "c7b0358d-c04a-4c7f-a118-aad47389c15d",
+  "id": "0382f167-8b42-4701-8449-5c61284a436f",
+  "prevId": "427087c4-f7f6-404a-892d-fae8b0170663",
   "tables": {
     "card_characters": {
       "name": "card_characters",
@@ -4035,6 +4035,14 @@
           "notNull": true,
           "autoincrement": false,
           "default": "'all'"
+        },
+        "asterisk_as_dialogue": {
+          "name": "asterisk_as_dialogue",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
         },
         "speed": {
           "name": "speed",

@@ -4690,7 +4690,9 @@
       "CHARACTER_SPEED_RESET": "Atur ulang",
       "PAUSE": "Jeda",
       "RESUME": "Lanjutkan",
-      "LOADING": "Membuat audio"
+      "LOADING": "Membuat audio",
+      "ASTERISK_DIALOGUE": "Bacakan *teks bertanda bintang* sebagai dialog",
+      "ASTERISK_DIALOGUE_HINT": "Teks di antara satu tanda bintang, seperti pikiran karakter, memakai suara dialog. Biarkan mati jika bot kamu menulis aksi di antara tanda bintang."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Bicara sebagai"

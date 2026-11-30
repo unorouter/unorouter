@@ -4690,7 +4690,9 @@
       "CHARACTER_SPEED_RESET": "Resetuj",
       "PAUSE": "Wstrzymaj",
       "RESUME": "Wznów",
-      "LOADING": "Generowanie dźwięku"
+      "LOADING": "Generowanie dźwięku",
+      "ASTERISK_DIALOGUE": "Czytaj *tekst w gwiazdkach* jako dialog",
+      "ASTERISK_DIALOGUE_HINT": "Tekst między pojedynczymi gwiazdkami, na przykład myśli postaci, dostaje głos dialogu. Zostaw wyłączone, jeśli twoje boty piszą akcje w gwiazdkach."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Mów jako"

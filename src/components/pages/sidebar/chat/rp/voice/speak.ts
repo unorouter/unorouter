@@ -28,6 +28,9 @@ function speechText(raw: string): string {
     .trim();
 }
 
+// Single asterisks only: **bold** stays narration.
+const ASTERISK_RE = /(?<![*\w])\*(?!\*)([^*\n]+?)\*(?![*\w])/g;
+
 type Segment = { quoted: boolean; text: string };
 
 function segments(text: string): Segment[] {
@@ -54,7 +57,11 @@ function buildTtsBody(
   rawText: string,
   characterVoiceId: string | null,
 ): FishTtsBody | null {
-  const text = speechText(rawText);
+  const text = speechText(
+    settings.asteriskAsDialogue
+      ? rawText.replace(ASTERISK_RE, "\u201c$1\u201d")
+      : rawText,
+  );
   const voice = characterVoiceId || settings.voiceId || null;
   const narrator = settings.narratorVoiceId || null;
   const segs = segments(text);

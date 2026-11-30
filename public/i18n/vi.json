@@ -4690,7 +4690,9 @@
       "CHARACTER_SPEED_RESET": "Đặt lại",
       "PAUSE": "Tạm dừng",
       "RESUME": "Tiếp tục",
-      "LOADING": "Đang tạo âm thanh"
+      "LOADING": "Đang tạo âm thanh",
+      "ASTERISK_DIALOGUE": "Đọc *đoạn trong dấu sao* như lời thoại",
+      "ASTERISK_DIALOGUE_HINT": "Đoạn nằm giữa hai dấu sao đơn, như suy nghĩ của nhân vật, sẽ dùng giọng lời thoại. Hãy tắt nếu bot của bạn viết hành động trong dấu sao."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Nói với tư cách"
