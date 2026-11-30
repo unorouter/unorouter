@@ -1506,12 +1506,13 @@
         "GAP_COST": "<s>Vendre à perte.</s> Certains fournisseurs amont facturent dans leurs propres unités, qui valent bien moins qu'elles n'en ont l'air. Chaque voie est désormais tarifée selon ce qu'elle nous coûte réellement, avec une marge plancher, et les voies qui ne l'atteignent pas sont retirées.",
         "GAP_GRADER": "<s>Des voies qui passent un test mais déçoivent les vrais utilisateurs.</s> Une courte sonde ne peut pas tout voir. Depuis octobre, un évaluateur de voies compare chaque voie aux autres voies du même modèle sur le trafic réel et écarte les valeurs aberrantes, y compris les voies qui facturent plus de tokens qu'aucun modèle ne pourrait en produire.",
         "GAP_MAKERS": "<s>Seul Claude était vraiment vérifié.</s> Les vérifications couvrent désormais tous les créateurs de modèles. Une trentaine de règles examinent l'identité, les instructions cachées, le raisonnement, la facturation, l'encodage du texte et les fausses réponses. Deux d'entre elles viennent de <lmd>lm-detector</lmd>, un projet open source qui identifie un modèle à partir des nombres qu'il choisit et du tokenizer avec lequel il compte. Une nouvelle règle se contente d'abord d'enregistrer ce qu'elle trouve, et n'obtient le pouvoir de retirer une voie qu'une fois que son historique montre qu'elle a raison.",
-        "GAP_LEDGER": "<s>Ne pas savoir ce que coûtent les tests.</s> Chaque requête de test est désormais inscrite dans un registre, en vrais dollars. Tester tout le catalogue coûte quelques dollars par jour, et nous voyons à quels modèles et à quelles sources va cet argent.",
+        "GAP_LEDGER": "<s>La dernière pièce manquante, c'était de savoir ce que coûtent les tests.</s> Chaque requête de test est désormais inscrite dans un registre, en vrais dollars. Tester tout le catalogue coûte quelques dollars par jour, et nous voyons à quels modèles et à quelles sources va cet argent.",
         "H_OPEN": "Ce qui reste ouvert",
         "P_OPEN": "Une voie peut encore changer entre deux vérifications, et certains comportements n'apparaissent que sur du trafic réel. C'est pourquoi l'évaluateur et vos signalements comptent. Quand quelque chose passe entre les mailles, cela devient généralement une nouvelle règle en moins d'une journée.",
         "H_USE_IT": "À vous de jouer",
-        "P_USE": "La synchronisation est open source sur <sync>GitHub</sync>, et les vérifications sont sur <npm>npm</npm> sous le nom ai-model-verifier. Vous pouvez tester n'importe quel fournisseur vous-même avec notre <tester>testeur de modèles</tester>.",
-        "META_DESCRIPTION": "Comment new-api-sync est passé d'un simple copieur de prix au moteur qui teste, tarifie et surveille chaque voie de {appName}, et les failles qu'il a comblées en chemin."
+        "P_USE": "La synchronisation est open source sur <sync>GitHub</sync>, et les vérifications sont sur <verifier>GitHub</verifier> et <npm>npm</npm> sous le nom ai-model-verifier. Vous pouvez tester n'importe quel fournisseur vous-même avec notre <tester>testeur de modèles</tester>.",
+        "META_DESCRIPTION": "Comment new-api-sync est passé d'un simple copieur de prix au moteur qui teste, tarifie et surveille chaque voie de {appName}, et les failles qu'il a comblées en chemin.",
+        "CODE_LINK": "Voir le code"
       }
     },
     "TRENDING_MODELS": "Modèles tendance cette semaine"

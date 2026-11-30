@@ -1506,12 +1506,13 @@
         "GAP_COST": "<s>Sprzedaż poniżej kosztów.</s> Niektóre upstreamy rozliczają się we własnych jednostkach, które są warte dużo mniej, niż się wydaje. Każda ścieżka jest teraz wyceniana według tego, ile naprawdę nas kosztuje, z minimalną marżą, a ścieżki, które jej nie osiągają, są usuwane.",
         "GAP_GRADER": "<s>Ścieżki, które zaliczają test, ale zawodzą prawdziwych użytkowników.</s> Krótka sonda nie wszystko widzi. Od października moduł oceny ścieżek porównuje każdą ścieżkę z innymi ścieżkami tego samego modelu na prawdziwym ruchu i wycofuje odstające, w tym ścieżki, które naliczają więcej tokenów, niż jakikolwiek model mógłby wygenerować.",
         "GAP_MAKERS": "<s>Tylko Claude był porządnie sprawdzany.</s> Kontrole obejmują teraz każdego twórcę modeli. Około 30 reguł bada tożsamość, ukryte instrukcje, rozumowanie, rozliczenia, kodowanie tekstu i fałszywe odpowiedzi. Dwie z nich pochodzą z <lmd>lm-detector</lmd>, projektu open source, który rozpoznaje model po liczbach, jakie wybiera, i po tokenizerze, którym liczy. Nowa reguła na początku tylko zapisuje, co znajduje, a prawo do wycofania ścieżki dostaje dopiero wtedy, gdy jej historia pokaże, że ma rację.",
-        "GAP_LEDGER": "<s>Brak wiedzy o kosztach testów.</s> Każde zapytanie testowe trafia teraz do rejestru w prawdziwych dolarach. Przetestowanie całego katalogu kosztuje kilka dolarów dziennie, a my widzimy, na które modele i źródła idą te pieniądze.",
+        "GAP_LEDGER": "<s>Ostatnim brakującym elementem była wiedza o kosztach testów.</s> Każde zapytanie testowe trafia teraz do rejestru w prawdziwych dolarach. Przetestowanie całego katalogu kosztuje kilka dolarów dziennie, a my widzimy, na które modele i źródła idą te pieniądze.",
         "H_OPEN": "Co jest jeszcze otwarte",
         "P_OPEN": "Ścieżka wciąż może się zmienić między dwiema kontrolami, a niektóre zachowania widać dopiero przy prawdziwym ruchu. Dlatego moduł oceny i twoje zgłoszenia mają znaczenie. Gdy coś się prześlizgnie, zwykle w ciągu doby staje się nową regułą.",
         "H_USE_IT": "Wypróbuj sam",
-        "P_USE": "Synchronizacja jest open source w serwisie <sync>GitHub</sync>, a kontrole są dostępne w <npm>npm</npm> jako ai-model-verifier. Każdego dostawcę możesz przetestować samodzielnie w naszym <tester>testerze modeli</tester>.",
-        "META_DESCRIPTION": "Jak new-api-sync przeszedł drogę od kopiowania cen do silnika, który testuje, wycenia i pilnuje każdej ścieżki w {appName}, i jakie luki zamknął po drodze."
+        "P_USE": "Synchronizacja jest open source w serwisie <sync>GitHub</sync>, a kontrole są dostępne w serwisie <verifier>GitHub</verifier> i w <npm>npm</npm> jako ai-model-verifier. Każdego dostawcę możesz przetestować samodzielnie w naszym <tester>testerze modeli</tester>.",
+        "META_DESCRIPTION": "Jak new-api-sync przeszedł drogę od kopiowania cen do silnika, który testuje, wycenia i pilnuje każdej ścieżki w {appName}, i jakie luki zamknął po drodze.",
+        "CODE_LINK": "Zobacz kod"
       }
     },
     "TRENDING_MODELS": "Popularne modele w tym tygodniu"

@@ -1506,12 +1506,13 @@
         "GAP_COST": "<s>Vender por debajo del coste.</s> Algunos upstreams facturan en unidades propias que valen mucho menos de lo que parece. Ahora cada vía se tarifica según lo que realmente nos cuesta, con un margen mínimo, y las vías que no lo alcanzan se descartan.",
         "GAP_GRADER": "<s>Vías que pasan una prueba pero fallan a usuarios reales.</s> Una sonda corta no lo ve todo. Desde octubre, un evaluador de vías compara cada vía con las demás vías del mismo modelo sobre tráfico real y retira las atípicas, incluidas las que facturan más tokens de los que cualquier modelo podría generar.",
         "GAP_MAKERS": "<s>Solo Claude se comprobaba bien.</s> Las comprobaciones cubren ahora a todos los creadores de modelos. Unas 30 reglas examinan la identidad, las instrucciones ocultas, el razonamiento, la facturación, la codificación del texto y las respuestas falsas. Dos de ellas vienen de <lmd>lm-detector</lmd>, un proyecto de código abierto que identifica un modelo por los números que elige y el tokenizador con el que cuenta. Una regla nueva al principio solo registra lo que encuentra, y obtiene el poder de retirar una vía cuando su historial demuestra que acierta.",
-        "GAP_LEDGER": "<s>No saber lo que cuestan las pruebas.</s> Cada petición de prueba queda ahora anotada en un libro de cuentas en dólares reales. Probar todo el catálogo cuesta unos pocos dólares al día, y vemos a qué modelos y fuentes va ese dinero.",
+        "GAP_LEDGER": "<s>La última pieza que faltaba era saber lo que cuestan las pruebas.</s> Cada petición de prueba queda ahora anotada en un libro de cuentas en dólares reales. Probar todo el catálogo cuesta unos pocos dólares al día, y vemos a qué modelos y fuentes va ese dinero.",
         "H_OPEN": "Lo que sigue abierto",
         "P_OPEN": "Una vía todavía puede cambiar entre dos comprobaciones, y hay comportamientos que solo aparecen con tráfico real. Por eso importan el evaluador y tus avisos. Cuando algo se cuela, normalmente se convierte en una regla nueva en menos de un día.",
         "H_USE_IT": "Úsalo",
-        "P_USE": "La sincronización es de código abierto en <sync>GitHub</sync>, y las comprobaciones están en <npm>npm</npm> como ai-model-verifier. Puedes probar cualquier proveedor por tu cuenta con nuestro <tester>probador de modelos</tester>.",
-        "META_DESCRIPTION": "Cómo new-api-sync pasó de copiar precios a ser el motor que prueba, tarifica y vigila cada vía de {appName}, y los huecos que fue cerrando por el camino."
+        "P_USE": "La sincronización es de código abierto en <sync>GitHub</sync>, y las comprobaciones están en <verifier>GitHub</verifier> y <npm>npm</npm> como ai-model-verifier. Puedes probar cualquier proveedor por tu cuenta con nuestro <tester>probador de modelos</tester>.",
+        "META_DESCRIPTION": "Cómo new-api-sync pasó de copiar precios a ser el motor que prueba, tarifica y vigila cada vía de {appName}, y los huecos que fue cerrando por el camino.",
+        "CODE_LINK": "Ver el código"
       }
     },
     "TRENDING_MODELS": "Modelos en tendencia esta semana"

@@ -1506,12 +1506,13 @@
         "GAP_COST": "<s>Bán dưới giá vốn.</s> Một số upstream tính tiền bằng đơn vị riêng có giá trị thấp hơn nhiều so với vẻ ngoài. Giờ mỗi tuyến được định giá từ chi phí thực tế mà chúng tôi phải trả, kèm một mức biên lợi nhuận tối thiểu, và tuyến nào không đạt được mức đó sẽ bị loại.",
         "GAP_GRADER": "<s>Những tuyến qua được bài kiểm tra nhưng làm hỏng việc với người dùng thật.</s> Một phép dò ngắn không thể thấy hết mọi thứ. Từ tháng 10, một bộ chấm điểm tuyến so sánh mỗi tuyến với các tuyến khác của cùng mô hình trên lưu lượng thực và rút những tuyến bất thường ra, kể cả những tuyến tính nhiều token hơn mức bất kỳ mô hình nào có thể sinh ra.",
         "GAP_MAKERS": "<s>Chỉ Claude được kiểm tra đến nơi đến chốn.</s> Giờ các bước kiểm tra bao phủ mọi nhà phát triển mô hình. Khoảng 30 quy tắc xem xét danh tính, chỉ dẫn ẩn, suy luận, cách tính phí, mã hóa văn bản và phản hồi giả. Hai trong số đó đến từ <lmd>lm-detector</lmd>, một dự án mã nguồn mở nhận dạng mô hình qua những con số nó chọn và bộ tokenizer nó dùng để đếm. Một quy tắc mới ban đầu chỉ ghi lại những gì nó phát hiện, và chỉ được quyền rút một tuyến khi hồ sơ của nó cho thấy nó đúng.",
-        "GAP_LEDGER": "<s>Không biết việc kiểm tra tốn bao nhiêu.</s> Giờ mọi yêu cầu kiểm tra đều được ghi vào sổ cái bằng đô la thật. Kiểm tra toàn bộ danh mục tốn vài đô la mỗi ngày, và chúng tôi thấy được số tiền đó đi vào những mô hình và nguồn nào.",
+        "GAP_LEDGER": "<s>Mảnh ghép cuối cùng còn thiếu là biết việc kiểm tra tốn bao nhiêu.</s> Giờ mọi yêu cầu kiểm tra đều được ghi vào sổ cái bằng đô la thật. Kiểm tra toàn bộ danh mục tốn vài đô la mỗi ngày, và chúng tôi thấy được số tiền đó đi vào những mô hình và nguồn nào.",
         "H_OPEN": "Những gì vẫn còn bỏ ngỏ",
         "P_OPEN": "Một tuyến vẫn có thể thay đổi giữa hai lần kiểm tra, và có những hành vi chỉ lộ ra trên lưu lượng thực, vì thế bộ chấm điểm và báo cáo của bạn rất quan trọng. Khi có thứ gì lọt qua, thường chỉ trong vòng một ngày nó sẽ thành một quy tắc mới.",
         "H_USE_IT": "Cách dùng",
-        "P_USE": "Bộ đồng bộ là mã nguồn mở trên <sync>GitHub</sync>, và các bước kiểm tra có trên <npm>npm</npm> với tên ai-model-verifier. Bạn có thể tự kiểm tra bất kỳ nhà cung cấp nào bằng <tester>trình kiểm tra mô hình</tester> của chúng tôi.",
-        "META_DESCRIPTION": "Cách new-api-sync phát triển từ một công cụ sao chép giá thành bộ máy kiểm tra, định giá và giám sát mọi tuyến trên {appName}, cùng những lỗ hổng nó đã bịt lại trên đường đi."
+        "P_USE": "Bộ đồng bộ là mã nguồn mở trên <sync>GitHub</sync>, và các bước kiểm tra có trên <verifier>GitHub</verifier> và <npm>npm</npm> với tên ai-model-verifier. Bạn có thể tự kiểm tra bất kỳ nhà cung cấp nào bằng <tester>trình kiểm tra mô hình</tester> của chúng tôi.",
+        "META_DESCRIPTION": "Cách new-api-sync phát triển từ một công cụ sao chép giá thành bộ máy kiểm tra, định giá và giám sát mọi tuyến trên {appName}, cùng những lỗ hổng nó đã bịt lại trên đường đi.",
+        "CODE_LINK": "Xem mã nguồn"
       }
     },
     "TRENDING_MODELS": "Mô hình thịnh hành tuần này"

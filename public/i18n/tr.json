@@ -1506,12 +1506,13 @@
         "GAP_COST": "<s>Maliyetin altında satmak.</s> Bazı upstream sağlayıcılar, göründüğünden çok daha az değerli olan kendi birimleriyle faturalandırıyor. Her hat artık bize gerçekte neye mal olduğuna göre, asgari bir kâr marjıyla fiyatlandırılıyor ve bu marjı karşılayamayan hatlar çıkarılıyor.",
         "GAP_GRADER": "<s>Testi geçen ama gerçek kullanıcıları yarı yolda bırakan hatlar.</s> Kısa bir sonda her şeyi göremez. Ekim ayından beri bir hat değerlendiricisi, her hattı aynı modelin diğer hatlarıyla gerçek trafik üzerinde karşılaştırıyor ve aykırı olanları devreden çıkarıyor. Buna hiçbir modelin üretemeyeceği kadar çok token faturalandıran hatlar da dahil.",
         "GAP_MAKERS": "<s>Yalnızca Claude düzgün kontrol ediliyordu.</s> Kontroller artık her model üreticisini kapsıyor. Yaklaşık 30 kural kimliğe, gizli talimatlara, akıl yürütmeye, faturalandırmaya, metin kodlamasına ve sahte yanıtlara bakıyor. Bunlardan ikisi, bir modeli seçtiği sayılardan ve saymak için kullandığı tokenizer'dan tanıyan açık kaynak bir proje olan <lmd>lm-detector</lmd> kaynaklı. Yeni bir kural başta yalnızca bulduklarını kaydediyor, bir hattı devreden çıkarma yetkisini ise geçmiş kaydı haklı olduğunu gösterdiğinde kazanıyor.",
-        "GAP_LEDGER": "<s>Testin neye mal olduğunu bilmemek.</s> Her test isteği artık gerçek dolar cinsinden bir deftere işleniyor. Tüm kataloğu test etmek günde birkaç dolara mal oluyor ve bu paranın hangi modellere ve kaynaklara gittiğini görebiliyoruz.",
+        "GAP_LEDGER": "<s>Eksik kalan son parça, testin neye mal olduğunu bilmekti.</s> Her test isteği artık gerçek dolar cinsinden bir deftere işleniyor. Tüm kataloğu test etmek günde birkaç dolara mal oluyor ve bu paranın hangi modellere ve kaynaklara gittiğini görebiliyoruz.",
         "H_OPEN": "Hâlâ açık olanlar",
         "P_OPEN": "Bir hat iki kontrol arasında yine de değişebilir ve bazı davranışlar yalnızca gerçek trafikte ortaya çıkar. Değerlendiricinin ve sizin bildirimlerinizin önemi bu yüzden büyük. Bir şey gözden kaçtığında genellikle bir gün içinde yeni bir kurala dönüşür.",
         "H_USE_IT": "Kendiniz kullanın",
-        "P_USE": "Senkronizasyon <sync>GitHub</sync> üzerinde açık kaynak, kontroller ise <npm>npm</npm> üzerinde ai-model-verifier adıyla yayında. Herhangi bir sağlayıcıyı <tester>model test aracımızla</tester> kendiniz test edebilirsiniz.",
-        "META_DESCRIPTION": "new-api-sync'in bir fiyat kopyalayıcısından {appName} üzerindeki her hattı test eden, fiyatlandıran ve denetleyen motora nasıl dönüştüğü ve yol boyunca kapattığı açıklar."
+        "P_USE": "Senkronizasyon <sync>GitHub</sync> üzerinde açık kaynak, kontroller ise <verifier>GitHub</verifier> ve <npm>npm</npm> üzerinde ai-model-verifier adıyla yayında. Herhangi bir sağlayıcıyı <tester>model test aracımızla</tester> kendiniz test edebilirsiniz.",
+        "META_DESCRIPTION": "new-api-sync'in bir fiyat kopyalayıcısından {appName} üzerindeki her hattı test eden, fiyatlandıran ve denetleyen motora nasıl dönüştüğü ve yol boyunca kapattığı açıklar.",
+        "CODE_LINK": "Koda göz at"
       }
     },
     "TRENDING_MODELS": "Bu haftanın popüler modelleri"

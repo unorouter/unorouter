@@ -1506,12 +1506,13 @@
         "GAP_COST": "<s>Vendere sottocosto.</s> Alcuni upstream fatturano in unità proprie che valgono molto meno di quanto sembri. Ora ogni corsia ha un prezzo basato su quanto ci costa davvero, con un margine minimo, e le corsie che non lo raggiungono vengono scartate.",
         "GAP_GRADER": "<s>Corsie che superano un test ma deludono gli utenti reali.</s> Una sonda breve non può vedere tutto. Da ottobre un valutatore di corsie confronta ogni corsia con le altre corsie dello stesso modello sul traffico reale e rimuove le anomalie, comprese le corsie che fatturano più token di quanti un qualsiasi modello potrebbe produrne.",
         "GAP_MAKERS": "<s>Solo Claude veniva controllato a dovere.</s> Ora i controlli coprono ogni produttore di modelli. Una trentina di regole esaminano identità, istruzioni nascoste, ragionamento, fatturazione, codifica del testo e risposte false. Due di queste vengono da <lmd>lm-detector</lmd>, un progetto open source che riconosce un modello dai numeri che sceglie e dal tokenizer con cui conta. Una nuova regola all'inizio si limita a registrare ciò che trova, e ottiene il potere di rimuovere una corsia solo quando il suo storico dimostra che ha ragione.",
-        "GAP_LEDGER": "<s>Non sapere quanto costano i test.</s> Ora ogni richiesta di test finisce in un registro in dollari reali. Testare l'intero catalogo costa pochi dollari al giorno, e possiamo vedere a quali modelli e fonti vanno quei soldi.",
+        "GAP_LEDGER": "<s>L'ultimo pezzo mancante era sapere quanto costano i test.</s> Ora ogni richiesta di test finisce in un registro in dollari reali. Testare l'intero catalogo costa pochi dollari al giorno, e possiamo vedere a quali modelli e fonti vanno quei soldi.",
         "H_OPEN": "Cosa resta aperto",
         "P_OPEN": "Una corsia può ancora cambiare tra due controlli, e alcuni comportamenti emergono solo sul traffico reale. Per questo il valutatore e le tue segnalazioni contano. Quando qualcosa sfugge, di solito diventa una nuova regola entro un giorno.",
         "H_USE_IT": "Usalo",
-        "P_USE": "La sincronizzazione è open source su <sync>GitHub</sync>, e i controlli sono su <npm>npm</npm> come ai-model-verifier. Puoi testare qualsiasi fornitore da solo con il nostro <tester>tester di modelli</tester>.",
-        "META_DESCRIPTION": "Come new-api-sync è passato da copiatore di prezzi a motore che testa, fissa i prezzi e sorveglia ogni corsia di {appName}, e le lacune che ha chiuso lungo la strada."
+        "P_USE": "La sincronizzazione è open source su <sync>GitHub</sync>, e i controlli sono su <verifier>GitHub</verifier> e <npm>npm</npm> come ai-model-verifier. Puoi testare qualsiasi fornitore da solo con il nostro <tester>tester di modelli</tester>.",
+        "META_DESCRIPTION": "Come new-api-sync è passato da copiatore di prezzi a motore che testa, fissa i prezzi e sorveglia ogni corsia di {appName}, e le lacune che ha chiuso lungo la strada.",
+        "CODE_LINK": "Vedi il codice"
       }
     },
     "TRENDING_MODELS": "Modelli di tendenza questa settimana"

@@ -1506,12 +1506,13 @@
         "GAP_COST": "<s>Menjual di bawah biaya.</s> Sebagian upstream menagih dalam satuan mereka sendiri yang nilainya jauh lebih kecil dari kelihatannya. Setiap jalur kini diberi harga dari biaya yang benar-benar kami tanggung, dengan batas margin minimum, dan jalur yang tidak bisa memenuhinya dibuang.",
         "GAP_GRADER": "<s>Jalur yang lulus tes tetapi mengecewakan pengguna sungguhan.</s> Probe singkat tidak bisa melihat segalanya. Sejak Oktober, penilai jalur membandingkan setiap jalur dengan jalur lain untuk model yang sama pada lalu lintas nyata dan menarik yang menyimpang, termasuk jalur yang menagih lebih banyak token daripada yang bisa dihasilkan model mana pun.",
         "GAP_MAKERS": "<s>Hanya Claude yang diperiksa dengan benar.</s> Pemeriksaan kini mencakup semua pembuat model. Sekitar 30 aturan memeriksa identitas, instruksi tersembunyi, penalaran, penagihan, encoding teks, dan balasan palsu. Dua di antaranya berasal dari <lmd>lm-detector</lmd>, proyek sumber terbuka yang mengenali sidik jari model dari angka yang dipilihnya dan tokenizer yang dipakainya untuk menghitung. Aturan baru awalnya hanya mencatat temuannya, dan baru mendapat wewenang menarik jalur setelah rekam jejaknya terbukti benar.",
-        "GAP_LEDGER": "<s>Tidak tahu berapa biaya pengujian.</s> Setiap permintaan tes kini tercatat di buku besar dalam dolar sungguhan. Menguji seluruh katalog menghabiskan beberapa dolar sehari, dan kami bisa melihat ke model dan sumber mana uang itu mengalir.",
+        "GAP_LEDGER": "<s>Bagian terakhir yang masih kurang adalah mengetahui berapa biaya pengujian.</s> Setiap permintaan tes kini tercatat di buku besar dalam dolar sungguhan. Menguji seluruh katalog menghabiskan beberapa dolar sehari, dan kami bisa melihat ke model dan sumber mana uang itu mengalir.",
         "H_OPEN": "Apa yang masih terbuka",
         "P_OPEN": "Sebuah jalur masih bisa berubah di antara dua pemeriksaan, dan sebagian perilaku hanya muncul di lalu lintas nyata, itulah mengapa penilai dan laporan Anda penting. Saat ada yang lolos, biasanya dalam sehari hal itu menjadi aturan baru.",
         "H_USE_IT": "Gunakan",
-        "P_USE": "Sinkronisasi ini bersumber terbuka di <sync>GitHub</sync>, dan pemeriksaannya ada di <npm>npm</npm> sebagai ai-model-verifier. Anda bisa menguji penyedia mana pun sendiri dengan <tester>penguji model</tester> kami.",
-        "META_DESCRIPTION": "Bagaimana new-api-sync tumbuh dari penyalin harga menjadi mesin yang menguji, menetapkan harga, dan mengawasi setiap jalur di {appName}, beserta celah yang ditutupnya di sepanjang jalan."
+        "P_USE": "Sinkronisasi ini bersumber terbuka di <sync>GitHub</sync>, dan pemeriksaannya ada di <verifier>GitHub</verifier> dan <npm>npm</npm> sebagai ai-model-verifier. Anda bisa menguji penyedia mana pun sendiri dengan <tester>penguji model</tester> kami.",
+        "META_DESCRIPTION": "Bagaimana new-api-sync tumbuh dari penyalin harga menjadi mesin yang menguji, menetapkan harga, dan mengawasi setiap jalur di {appName}, beserta celah yang ditutupnya di sepanjang jalan.",
+        "CODE_LINK": "Lihat kodenya"
       }
     },
     "TRENDING_MODELS": "Model populer minggu ini"

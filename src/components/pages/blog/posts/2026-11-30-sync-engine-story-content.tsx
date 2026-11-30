@@ -17,16 +17,20 @@ const external = (href: string) =>
     );
   };
 
+const VERIFIER_URL = "https://github.com/unorouter/ai-model-verifier";
+const code = (path: string) => `${SYNC_URL}/blob/main/${path}`;
+const tree = (path: string) => `${SYNC_URL}/tree/main/${path}`;
+
 const GAPS = [
-  "GAP_WORKING",
-  "GAP_IDENTITY",
-  "GAP_PRICES",
-  "GAP_CACHE",
-  "GAP_SWAPS",
-  "GAP_COST",
-  "GAP_GRADER",
-  "GAP_MAKERS",
-  "GAP_LEDGER",
+  { key: "GAP_WORKING", href: code("src/core/testing/runner.ts") },
+  { key: "GAP_IDENTITY", href: VERIFIER_URL },
+  { key: "GAP_PRICES", href: code("src/core/pricing/vote.ts") },
+  { key: "GAP_CACHE", href: code("src/core/testing/verdict-cache.ts") },
+  { key: "GAP_SWAPS", href: code("src/core/testing/authenticity.ts") },
+  { key: "GAP_COST", href: code("src/core/pricing/compute.ts") },
+  { key: "GAP_GRADER", href: tree("src/core/quality") },
+  { key: "GAP_MAKERS", href: `${VERIFIER_URL}/tree/main/src/rules` },
+  { key: "GAP_LEDGER", href: tree("src/core/sync/costs") },
 ] as const;
 
 const TODAY = [
@@ -69,6 +73,7 @@ export async function SyncEngineStoryContent() {
     sync: external(SYNC_URL),
     npm: external(NPM_URL),
     lmd: external(LM_DETECTOR_URL),
+    verifier: external(VERIFIER_URL),
   };
 
   return (
@@ -85,8 +90,13 @@ export async function SyncEngineStoryContent() {
 
       <h2 id="how-it-got-here">{t(`${P}.H_HISTORY`)}</h2>
       <p>{t.rich(`${P}.P_HISTORY_INTRO`, marks)}</p>
-      {GAPS.map((key) => (
-        <p key={key}>{t.rich(`${P}.${key}`, marks)}</p>
+      {GAPS.map((gap) => (
+        <p key={gap.key}>
+          {t.rich(`${P}.${gap.key}`, marks)}{" "}
+          <a href={gap.href} target="_blank" rel="noopener noreferrer">
+            {t(`${P}.CODE_LINK`)}
+          </a>
+        </p>
       ))}
 
       <h2 id="still-open">{t(`${P}.H_OPEN`)}</h2>

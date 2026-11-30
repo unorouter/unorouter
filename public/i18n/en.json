@@ -1506,12 +1506,13 @@
         "GAP_COST": "<s>Selling below cost.</s> Some upstreams bill in their own units that are worth far less than they look. Each lane is now priced from what it really costs us, with a margin floor, and lanes that cannot clear it are dropped.",
         "GAP_GRADER": "<s>Lanes that pass a test but fail real users.</s> A short probe cannot see everything. Since October a lane grader compares every lane with the other lanes of the same model on real traffic and pulls the outliers, including lanes that bill more tokens than any model could produce.",
         "GAP_MAKERS": "<s>Only Claude was checked properly.</s> The checks now cover every model maker. About 30 rules look at identity, hidden instructions, reasoning, billing, text encoding and fake replies. Two of them come from <lmd>lm-detector</lmd>, an open-source project that fingerprints a model from the numbers it picks and the tokenizer it counts with. A new rule only records what it finds at first, and it gets the power to pull a lane once its record shows it is right.",
-        "GAP_LEDGER": "<s>Not knowing what testing costs.</s> Every test request now lands in a ledger in real dollars. Testing the whole catalog costs a few dollars a day, and we can see which models and sources that money goes to.",
+        "GAP_LEDGER": "<s>The last missing piece was knowing what testing costs.</s> Every test request now lands in a ledger in real dollars. Testing the whole catalog costs a few dollars a day, and we can see which models and sources that money goes to.",
         "H_OPEN": "What is still open",
         "P_OPEN": "A lane can still change between two checks, and some behaviour only shows on real traffic, which is why the grader and your reports matter. When something slips through, it usually becomes a new rule within a day.",
         "H_USE_IT": "Use it",
-        "P_USE": "The sync is open source on <sync>GitHub</sync>, and the checks are on <npm>npm</npm> as ai-model-verifier. You can test any provider yourself with our <tester>model tester</tester>.",
-        "META_DESCRIPTION": "How new-api-sync grew from a price copier into the engine that tests, prices and polices every lane on {appName}, and the gaps it closed along the way."
+        "P_USE": "The sync is open source on <sync>GitHub</sync>, and the checks are on <verifier>GitHub</verifier> and <npm>npm</npm> as ai-model-verifier. You can test any provider yourself with our <tester>model tester</tester>.",
+        "META_DESCRIPTION": "How new-api-sync grew from a price copier into the engine that tests, prices and polices every lane on {appName}, and the gaps it closed along the way.",
+        "CODE_LINK": "See the code"
       }
     },
     "TRENDING_MODELS": "Trending models this week"
