@@ -1512,7 +1512,8 @@
         "H_USE_IT": "Gunakan",
         "P_USE": "Sinkronisasi ini bersumber terbuka di <sync>GitHub</sync>, dan pemeriksaannya ada di <verifier>GitHub</verifier> dan <npm>npm</npm> sebagai ai-model-verifier. Anda bisa menguji penyedia mana pun sendiri dengan <tester>penguji model</tester> kami.",
         "META_DESCRIPTION": "Bagaimana new-api-sync tumbuh dari penyalin harga menjadi mesin yang menguji, menetapkan harga, dan mengawasi setiap jalur di {appName}, beserta celah yang ditutupnya di sepanjang jalan.",
-        "CODE_LINK": "Lihat kodenya"
+        "CODE_LINK": "Lihat kodenya",
+        "P_COMPAT": "Ia tidak terikat pada {appName}. Sinkronisasi ini bekerja dengan gateway apa pun yang dibangun di atas new-api, termasuk yang belum dimodifikasi. Di sana ia hanya mengelola jalur yang ia buat sendiri dan tidak menyentuh jalur, model, harga, maupun grup milik Anda, sehingga Anda bisa memasangnya pada gateway yang sudah Anda jalankan."
       }
     },
     "TRENDING_MODELS": "Model populer minggu ini"

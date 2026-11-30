@@ -1512,7 +1512,8 @@
         "H_USE_IT": "如何使用",
         "P_USE": "同步引擎在 <sync>GitHub</sync> 上开源，检查以 ai-model-verifier 之名发布在 <verifier>GitHub</verifier> 和 <npm>npm</npm> 上。你也可以用我们的<tester>模型测试器</tester>亲自测试任何供应商。",
         "META_DESCRIPTION": "new-api-sync 如何从一个价格复制工具成长为测试、定价并监管 {appName} 每条通道的引擎，以及它一路补上的漏洞。",
-        "CODE_LINK": "查看代码"
+        "CODE_LINK": "查看代码",
+        "P_COMPAT": "它并不局限于 {appName}。同步引擎适用于任何基于 new-api 的网关，包括未经修改的原版。在那里，它只管理自己创建的通道，不会动你自己的通道、模型、价格和分组，所以你可以直接把它接到你已在运行的网关上。"
       }
     },
     "TRENDING_MODELS": "本周热门模型"

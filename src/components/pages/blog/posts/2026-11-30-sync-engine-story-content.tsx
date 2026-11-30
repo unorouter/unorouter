@@ -104,6 +104,7 @@ export async function SyncEngineStoryContent() {
 
       <h2 id="use-it">{t(`${P}.H_USE_IT`)}</h2>
       <p>{t.rich(`${P}.P_USE`, marks)}</p>
+      <p>{t.rich(`${P}.P_COMPAT`, marks)}</p>
     </>
   );
 }

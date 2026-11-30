@@ -1512,7 +1512,8 @@
         "H_USE_IT": "Use",
         "P_USE": "A sincronização é de código aberto no <sync>GitHub</sync>, e as verificações estão no <verifier>GitHub</verifier> e no <npm>npm</npm> como ai-model-verifier. Você pode testar qualquer provedor por conta própria com o nosso <tester>testador de modelos</tester>.",
         "META_DESCRIPTION": "Como o new-api-sync deixou de ser um copiador de preços e virou o motor que testa, precifica e fiscaliza cada via no {appName}, e as lacunas que fechou pelo caminho.",
-        "CODE_LINK": "Ver o código"
+        "CODE_LINK": "Ver o código",
+        "P_COMPAT": "Ele não está preso ao {appName}. A sincronização funciona com qualquer gateway baseado no new-api, inclusive um sem modificações. Nele, ela gerencia só as vias que criou e não mexe nas suas próprias vias, modelos, preços e grupos, então você pode apontá-la para um gateway que já opera."
       }
     },
     "TRENDING_MODELS": "Modelos em alta nesta semana"

@@ -1512,7 +1512,8 @@
         "H_USE_IT": "À vous de jouer",
         "P_USE": "La synchronisation est open source sur <sync>GitHub</sync>, et les vérifications sont sur <verifier>GitHub</verifier> et <npm>npm</npm> sous le nom ai-model-verifier. Vous pouvez tester n'importe quel fournisseur vous-même avec notre <tester>testeur de modèles</tester>.",
         "META_DESCRIPTION": "Comment new-api-sync est passé d'un simple copieur de prix au moteur qui teste, tarifie et surveille chaque voie de {appName}, et les failles qu'il a comblées en chemin.",
-        "CODE_LINK": "Voir le code"
+        "CODE_LINK": "Voir le code",
+        "P_COMPAT": "Il n'est pas lié à {appName}. La synchronisation fonctionne avec n'importe quelle passerelle basée sur new-api, y compris une passerelle non modifiée. Elle n'y gère que les voies qu'elle a créées et laisse intacts vos propres voies, modèles, prix et groupes. Vous pouvez donc la brancher sur une passerelle que vous exploitez déjà."
       }
     },
     "TRENDING_MODELS": "Modèles tendance cette semaine"

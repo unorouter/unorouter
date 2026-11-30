@@ -1512,7 +1512,8 @@
         "H_USE_IT": "Úsalo",
         "P_USE": "La sincronización es de código abierto en <sync>GitHub</sync>, y las comprobaciones están en <verifier>GitHub</verifier> y <npm>npm</npm> como ai-model-verifier. Puedes probar cualquier proveedor por tu cuenta con nuestro <tester>probador de modelos</tester>.",
         "META_DESCRIPTION": "Cómo new-api-sync pasó de copiar precios a ser el motor que prueba, tarifica y vigila cada vía de {appName}, y los huecos que fue cerrando por el camino.",
-        "CODE_LINK": "Ver el código"
+        "CODE_LINK": "Ver el código",
+        "P_COMPAT": "No está atado a {appName}. La sincronización funciona con cualquier pasarela basada en new-api, incluso una sin modificar. Ahí solo gestiona las vías que ha creado y no toca tus propias vías, modelos, precios ni grupos, así que puedes conectarla a una pasarela que ya tengas en marcha."
       }
     },
     "TRENDING_MODELS": "Modelos en tendencia esta semana"

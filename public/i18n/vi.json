@@ -1512,7 +1512,8 @@
         "H_USE_IT": "Cách dùng",
         "P_USE": "Bộ đồng bộ là mã nguồn mở trên <sync>GitHub</sync>, và các bước kiểm tra có trên <verifier>GitHub</verifier> và <npm>npm</npm> với tên ai-model-verifier. Bạn có thể tự kiểm tra bất kỳ nhà cung cấp nào bằng <tester>trình kiểm tra mô hình</tester> của chúng tôi.",
         "META_DESCRIPTION": "Cách new-api-sync phát triển từ một công cụ sao chép giá thành bộ máy kiểm tra, định giá và giám sát mọi tuyến trên {appName}, cùng những lỗ hổng nó đã bịt lại trên đường đi.",
-        "CODE_LINK": "Xem mã nguồn"
+        "CODE_LINK": "Xem mã nguồn",
+        "P_COMPAT": "Nó không bị gắn với {appName}. Bộ đồng bộ hoạt động với mọi gateway xây dựng trên new-api, kể cả bản chưa chỉnh sửa. Ở đó nó chỉ quản lý những tuyến do chính nó tạo ra và không đụng đến tuyến, mô hình, giá hay nhóm của riêng bạn, nên bạn có thể dùng nó cho gateway mà bạn đang vận hành."
       }
     },
     "TRENDING_MODELS": "Mô hình thịnh hành tuần này"

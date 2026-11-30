@@ -1512,7 +1512,8 @@
         "H_USE_IT": "Selbst nutzen",
         "P_USE": "Der Sync ist Open Source auf <sync>GitHub</sync>, und die Prüfungen gibt es auf <verifier>GitHub</verifier> und <npm>npm</npm> als ai-model-verifier. Mit unserem <tester>Modell-Tester</tester> kannst du jeden Anbieter selbst testen.",
         "META_DESCRIPTION": "Wie new-api-sync vom Preiskopierer zur Engine wurde, die jeden Kanal auf {appName} testet, bepreist und überwacht, und welche Lücken es dabei geschlossen hat.",
-        "CODE_LINK": "Code ansehen"
+        "CODE_LINK": "Code ansehen",
+        "P_COMPAT": "Es ist nicht an {appName} gebunden. Der Sync funktioniert mit jedem Gateway auf Basis von new-api, auch mit einem unveränderten. Dort verwaltet er nur die Kanäle, die er selbst angelegt hat, und lässt deine eigenen Kanäle, Modelle, Preise und Gruppen in Ruhe. So kannst du ihn auf ein Gateway ansetzen, das du schon betreibst."
       }
     },
     "TRENDING_MODELS": "Beliebte Modelle diese Woche"

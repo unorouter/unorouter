@@ -1512,7 +1512,8 @@
         "H_USE_IT": "Use it",
         "P_USE": "The sync is open source on <sync>GitHub</sync>, and the checks are on <verifier>GitHub</verifier> and <npm>npm</npm> as ai-model-verifier. You can test any provider yourself with our <tester>model tester</tester>.",
         "META_DESCRIPTION": "How new-api-sync grew from a price copier into the engine that tests, prices and polices every lane on {appName}, and the gaps it closed along the way.",
-        "CODE_LINK": "See the code"
+        "CODE_LINK": "See the code",
+        "P_COMPAT": "It is not tied to {appName}. The sync works with any gateway built on new-api, including an unmodified one. There it only manages the channels it created and leaves your own channels, models, prices and groups alone, so you can point it at a gateway you already run."
       }
     },
     "TRENDING_MODELS": "Trending models this week"

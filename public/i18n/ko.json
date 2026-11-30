@@ -1512,7 +1512,8 @@
         "H_USE_IT": "사용해 보기",
         "P_USE": "동기화 엔진은 <sync>GitHub</sync>에 오픈 소스로 공개되어 있고, 검사는 ai-model-verifier라는 이름으로 <verifier>GitHub</verifier>와 <npm>npm</npm>에 있습니다. 저희 <tester>모델 테스터</tester>로 어떤 공급자든 직접 테스트할 수 있습니다.",
         "META_DESCRIPTION": "new-api-sync가 가격 복사 도구에서 {appName}의 모든 경로를 테스트하고, 가격을 매기고, 감시하는 엔진으로 성장한 과정과 그동안 메워 온 빈틈.",
-        "CODE_LINK": "코드 보기"
+        "CODE_LINK": "코드 보기",
+        "P_COMPAT": "{appName} 전용이 아닙니다. 동기화 엔진은 수정하지 않은 것을 포함해 new-api 기반의 어떤 게이트웨이와도 작동합니다. 그곳에서는 자신이 만든 경로만 관리하고 여러분의 경로, 모델, 가격, 그룹은 건드리지 않으므로, 이미 운영 중인 게이트웨이에 그대로 연결할 수 있습니다."
       }
     },
     "TRENDING_MODELS": "이번 주 인기 모델"

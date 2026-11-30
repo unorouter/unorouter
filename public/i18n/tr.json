@@ -1512,7 +1512,8 @@
         "H_USE_IT": "Kendiniz kullanın",
         "P_USE": "Senkronizasyon <sync>GitHub</sync> üzerinde açık kaynak, kontroller ise <verifier>GitHub</verifier> ve <npm>npm</npm> üzerinde ai-model-verifier adıyla yayında. Herhangi bir sağlayıcıyı <tester>model test aracımızla</tester> kendiniz test edebilirsiniz.",
         "META_DESCRIPTION": "new-api-sync'in bir fiyat kopyalayıcısından {appName} üzerindeki her hattı test eden, fiyatlandıran ve denetleyen motora nasıl dönüştüğü ve yol boyunca kapattığı açıklar.",
-        "CODE_LINK": "Koda göz at"
+        "CODE_LINK": "Koda göz at",
+        "P_COMPAT": "{appName} ile sınırlı değil. Senkronizasyon, değiştirilmemiş olanlar da dahil olmak üzere new-api tabanlı her ağ geçidiyle çalışır. Orada yalnızca kendi oluşturduğu hatları yönetir ve sizin hatlarınıza, modellerinize, fiyatlarınıza ve gruplarınıza dokunmaz. Böylece onu zaten işlettiğiniz bir ağ geçidine bağlayabilirsiniz."
       }
     },
     "TRENDING_MODELS": "Bu haftanın popüler modelleri"

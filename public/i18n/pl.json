@@ -1512,7 +1512,8 @@
         "H_USE_IT": "Wypróbuj sam",
         "P_USE": "Synchronizacja jest open source w serwisie <sync>GitHub</sync>, a kontrole są dostępne w serwisie <verifier>GitHub</verifier> i w <npm>npm</npm> jako ai-model-verifier. Każdego dostawcę możesz przetestować samodzielnie w naszym <tester>testerze modeli</tester>.",
         "META_DESCRIPTION": "Jak new-api-sync przeszedł drogę od kopiowania cen do silnika, który testuje, wycenia i pilnuje każdej ścieżki w {appName}, i jakie luki zamknął po drodze.",
-        "CODE_LINK": "Zobacz kod"
+        "CODE_LINK": "Zobacz kod",
+        "P_COMPAT": "Nie jest związany z {appName}. Synchronizacja działa z każdą bramą opartą na new-api, także niezmodyfikowaną. Zarządza w niej wyłącznie ścieżkami, które sama utworzyła, i nie rusza twoich ścieżek, modeli, cen ani grup, więc możesz ją podpiąć do bramy, którą już prowadzisz."
       }
     },
     "TRENDING_MODELS": "Popularne modele w tym tygodniu"

@@ -1512,7 +1512,8 @@
         "H_USE_IT": "Usalo",
         "P_USE": "La sincronizzazione è open source su <sync>GitHub</sync>, e i controlli sono su <verifier>GitHub</verifier> e <npm>npm</npm> come ai-model-verifier. Puoi testare qualsiasi fornitore da solo con il nostro <tester>tester di modelli</tester>.",
         "META_DESCRIPTION": "Come new-api-sync è passato da copiatore di prezzi a motore che testa, fissa i prezzi e sorveglia ogni corsia di {appName}, e le lacune che ha chiuso lungo la strada.",
-        "CODE_LINK": "Vedi il codice"
+        "CODE_LINK": "Vedi il codice",
+        "P_COMPAT": "Non è legato a {appName}. La sincronizzazione funziona con qualsiasi gateway basato su new-api, anche uno non modificato. Lì gestisce solo le corsie che ha creato e lascia stare le tue corsie, i tuoi modelli, prezzi e gruppi, quindi puoi collegarla a un gateway che gestisci già."
       }
     },
     "TRENDING_MODELS": "Modelli di tendenza questa settimana"
