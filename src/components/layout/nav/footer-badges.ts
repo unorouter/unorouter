@@ -1261,7 +1261,7 @@ export const FOOTER_BADGES: {
     width: 120,
   },
   {
-    href: "https://spotstartups.com",
+    href: "https://spotstartups.com/unorouter",
     src: "https://spotstartups.com/assets/badges/spotstartups.com_badge_light.svg",
     name: "Free Startup Launch Platform",
     width: 76,
@@ -1595,7 +1595,7 @@ export const FOOTER_BADGES: {
     width: 120,
   },
   {
-    href: "https://launchedink.com/directory/",
+    href: "https://launchedink.com/businesses/unorouter-980421f1d32d/",
     src: "https://launchedink.com/brand/launchedink/launchedink-badge-directory-ivory.svg",
     name: "Real tattoo placements for startup logos",
     alt: "Find us on LaunchedInk, The Flash Book",
@@ -2338,7 +2338,7 @@ export const FOOTER_TEXT_LINKS = [
   { href: "https://aihustle.tools", label: "AI Hustle Tools" },
   { href: "https://www.ailabhub.online", label: "AI Tools Hub" },
   { href: "https://www.aitoolsaver.com", label: "Featured on AiToolSaver" },
-  { href: "https://aitoolscoop.com", label: "AI Tool Scoop" },
+  { href: "https://aitoolscoop.com/tool/unorouter/", label: "AI Tool Scoop" },
   {
     href: "https://aitoolsdirectory.si/tool/unorouter",
     label: "FEATURED ON AIToolsDirectory.si",
@@ -2434,7 +2434,7 @@ export const FOOTER_TEXT_LINKS = [
     href: "https://useneedle.net/directory/unorouter",
     label: "https://useneedle.net/directory/unorouter",
   },
-  { href: "https://www.vibe-coding.cloud/", label: "Vibe Coding" },
+  { href: "https://www.vibe-coding.cloud/tools/unorouter", label: "Vibe Coding" },
   { href: "https://vinggle.com/tool/unorouter", label: "LISTED ON VINGGLE" },
   {
     href: "https://www.webprojectlist.com/doncryptusunorouter/unorouter/",
