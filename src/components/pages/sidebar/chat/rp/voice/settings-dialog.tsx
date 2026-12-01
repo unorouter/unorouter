@@ -153,14 +153,12 @@ export function VoiceSettingsDialog(props: {
               fallback="all"
               optionKeys={READ_MODE_KEYS}
             />
-            {form.watch("readMode") !== "all" && (
-              <MyFormSwitch
-                control={form.control}
-                name="asteriskAsDialogue"
-                label={t("CHAT.VOICE.ASTERISK_DIALOGUE")}
-                description={t("CHAT.VOICE.ASTERISK_DIALOGUE_HINT")}
-              />
-            )}
+            <MyFormSwitch
+              control={form.control}
+              name="asteriskAsDialogue"
+              label={t("CHAT.VOICE.ASTERISK_DIALOGUE")}
+              description={t("CHAT.VOICE.ASTERISK_DIALOGUE_HINT")}
+            />
             {form.watch("readMode") === "split" && (
               <VoiceField
                 control={form.control}
