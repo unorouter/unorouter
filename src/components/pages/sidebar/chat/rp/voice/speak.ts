@@ -9,6 +9,7 @@ import {
 } from "@/lib/validation/voice";
 import { msg } from "@/lib/config/constants";
 import { chatStore } from "@/store/chat-store";
+import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { atom } from "jotai";
 
 const QUOTE_RE =
@@ -123,8 +124,20 @@ const setPlayback = (v: VoicePlayback | null) =>
 let ctx: AudioContext | null = null;
 let source: AudioBufferSourceNode | null = null;
 let generation = 0;
+let plays = 0;
+// iOS Safari can leave a context "running" with a frozen clock and no sound
+// until the tab closes; the next tap then starts over with a new one.
+let wedged = false;
 
 function context(): AudioContext {
+  const state: string | undefined = ctx?.state;
+  if (ctx && (wedged || state === "closed" || state === "interrupted")) {
+    logChatDebug("voice.context_replaced", { state, wedged, plays });
+    void ctx.close().catch(() => {});
+    ctx = null;
+    source = null;
+    wedged = false;
+  }
   if (!ctx) ctx = new AudioContext();
   return ctx;
 }
@@ -181,6 +194,13 @@ export async function speak(
 ): Promise<void> {
   const body = buildTtsBody(settings, text, characterVoiceId);
   if (!body) return;
+  logChatDebug("voice.request", {
+    mode: settings.readMode,
+    asterisks: settings.asteriskAsDialogue,
+    voices: body.referenceIds.length,
+    model: body.model,
+    text: body.text.slice(0, 600),
+  });
   const ready = unlockVoice();
   ready.catch(() => {});
   stopVoice();
@@ -208,7 +228,29 @@ export async function speak(
       if (source === node) stopVoice();
     };
     source = node;
+    const startedAt = ac.currentTime;
     node.start();
+    plays++;
+    logChatDebug("voice.play", {
+      state: ac.state,
+      contextRate: ac.sampleRate,
+      bufferRate: buffer.sampleRate,
+      channels: buffer.numberOfChannels,
+      seconds: Math.round(buffer.duration * 10) / 10,
+      bytes: blob.size,
+      type: blob.type,
+      plays,
+    });
+    setTimeout(() => {
+      if (source !== node || chatStore.get(voicePlaybackAtom)?.paused) return;
+      const advanced = ac.currentTime - startedAt;
+      logChatDebug("voice.clock", {
+        state: ac.state,
+        advanced: Math.round(advanced * 100) / 100,
+        plays,
+      });
+      if (advanced < 0.2) wedged = true;
+    }, 1000);
     setPlayback({ key, paused: false, loading: false });
   } catch (err) {
     if (mine === generation) stopVoice();
