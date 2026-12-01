@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "快取寫入（1 小時）",
       "PRICING": "價格",
       "GROUP_RATIO": "分組倍率",
+      "PROVIDER": "供應商",
       "BILLING_SOURCE": "計費來源",
       "REASONING_EFFORT": "推理強度"
     },

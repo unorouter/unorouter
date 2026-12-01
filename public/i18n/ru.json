@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "Запись кэша (1 ч)",
       "PRICING": "Стоимость",
       "GROUP_RATIO": "Коэффициент группы",
+      "PROVIDER": "Провайдер",
       "BILLING_SOURCE": "Источник тарификации",
       "REASONING_EFFORT": "Уровень рассуждений"
     },

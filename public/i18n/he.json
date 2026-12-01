@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "כתיבת מטמון (שעה)",
       "PRICING": "תמחור",
       "GROUP_RATIO": "יחס קבוצה",
+      "PROVIDER": "ספק",
       "BILLING_SOURCE": "מקור חיוב",
       "REASONING_EFFORT": "מאמץ הסקה"
     },

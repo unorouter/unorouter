@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "Zapis cache (1 godz.)",
       "PRICING": "Cennik",
       "GROUP_RATIO": "Współczynnik grupy",
+      "PROVIDER": "Dostawca",
       "BILLING_SOURCE": "Źródło rozliczeń",
       "REASONING_EFFORT": "Poziom rozumowania"
     },

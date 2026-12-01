@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "キャッシュ書き込み（1時間）",
       "PRICING": "料金",
       "GROUP_RATIO": "グループ倍率",
+      "PROVIDER": "プロバイダー",
       "BILLING_SOURCE": "課金ソース",
       "REASONING_EFFORT": "推論の強度"
     },

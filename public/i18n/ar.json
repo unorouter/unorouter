@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "كتابة التخزين المؤقت (ساعة)",
       "PRICING": "التسعير",
       "GROUP_RATIO": "معامل المجموعة",
+      "PROVIDER": "المزوّد",
       "BILLING_SOURCE": "مصدر الفوترة",
       "REASONING_EFFORT": "مستوى الاستدلال"
     },

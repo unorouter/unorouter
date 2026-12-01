@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "कैश लेखन (1 घंटा)",
       "PRICING": "मूल्य निर्धारण",
       "GROUP_RATIO": "समूह अनुपात",
+      "PROVIDER": "प्रदाता",
       "BILLING_SOURCE": "बिलिंग स्रोत",
       "REASONING_EFFORT": "तर्क प्रयास"
     },

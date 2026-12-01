@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "캐시 쓰기 (1시간)",
       "PRICING": "요금",
       "GROUP_RATIO": "그룹 배율",
+      "PROVIDER": "제공자",
       "BILLING_SOURCE": "청구 소스",
       "REASONING_EFFORT": "추론 강도"
     },

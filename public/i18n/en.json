@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "Cache write (1h)",
       "PRICING": "Pricing",
       "GROUP_RATIO": "Group ratio",
+      "PROVIDER": "Provider",
       "BILLING_SOURCE": "Billing source",
       "REASONING_EFFORT": "Reasoning effort"
     },

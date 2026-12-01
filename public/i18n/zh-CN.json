@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "缓存写入（1 小时）",
       "PRICING": "价格",
       "GROUP_RATIO": "分组倍率",
+      "PROVIDER": "提供商",
       "BILLING_SOURCE": "计费来源",
       "REASONING_EFFORT": "推理强度"
     },

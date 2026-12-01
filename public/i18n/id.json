@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "Tulis cache (1 jam)",
       "PRICING": "Harga",
       "GROUP_RATIO": "Rasio grup",
+      "PROVIDER": "Penyedia",
       "BILLING_SOURCE": "Sumber penagihan",
       "REASONING_EFFORT": "Upaya penalaran"
     },

@@ -225,6 +225,14 @@ export function LogExpandedRow(props: { row: Row<TableFeats, LogRow> }) {
     });
   }
 
+  // The group that served the request: what a user copies to pin that provider.
+  if (log.group && log.group !== "default" && log.group !== "auto") {
+    items.push({
+      label: t("LOGS.DETAIL.PROVIDER"),
+      value: <CopyableCode value={log.group} />,
+    });
+  }
+
   // Billing / pricing breakdown.
   const pricing = computeLogPricing(other);
   if (pricing) {

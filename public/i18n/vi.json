@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "Ghi bộ nhớ đệm (1 giờ)",
       "PRICING": "Giá",
       "GROUP_RATIO": "Hệ số nhóm",
+      "PROVIDER": "Nhà cung cấp",
       "BILLING_SOURCE": "Nguồn tính phí",
       "REASONING_EFFORT": "Mức độ suy luận"
     },

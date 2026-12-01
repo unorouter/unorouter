@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "Cache geschrieben (1 Std.)",
       "PRICING": "Preise",
       "GROUP_RATIO": "Gruppenfaktor",
+      "PROVIDER": "Anbieter",
       "BILLING_SOURCE": "Abrechnungsquelle",
       "REASONING_EFFORT": "Denkaufwand"
     },

@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "Önbellek yazma (1 sa.)",
       "PRICING": "Fiyatlandırma",
       "GROUP_RATIO": "Grup oranı",
+      "PROVIDER": "Sağlayıcı",
       "BILLING_SOURCE": "Faturalandırma kaynağı",
       "REASONING_EFFORT": "Akıl yürütme çabası"
     },

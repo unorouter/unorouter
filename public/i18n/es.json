@@ -3575,6 +3575,7 @@
       "CACHE_WRITE_1H": "Escritura de caché (1 h)",
       "PRICING": "Precios",
       "GROUP_RATIO": "Factor de grupo",
+      "PROVIDER": "Proveedor",
       "BILLING_SOURCE": "Fuente de facturación",
       "REASONING_EFFORT": "Esfuerzo de razonamiento"
     },
