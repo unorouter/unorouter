@@ -27,3 +27,11 @@ export function useDashboardFlowQuery(
     options,
   );
 }
+
+export function useWrappedQuery(
+  query: EdenQuery<typeof rpc.api.billing.dashboard.wrapped>,
+) {
+  return useElysiaQuery(queryKeys.wrapped(query), () =>
+    rpc.api.billing.dashboard.wrapped.get({ query }),
+  );
+}

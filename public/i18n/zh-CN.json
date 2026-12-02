@@ -628,6 +628,20 @@
       "guide": "指南"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "你的 2026 年度回顾来了",
+        "DESCRIPTION": "用一页看完你在 {appName} 的一年。请求数、Token、最常用的模型、最忙的一天以及你的排名。",
+        "AUTHOR": "{appName} 团队",
+        "INTRO": "每年十二月，音乐应用都会告诉你这一年听了什么。今年 {appName} 也为你的 AI 使用做了同样的事。登录后打开<wrapped>你的年度回顾</wrapped>，就能在一页里看到你的整个 2026 年。",
+        "H_WHAT": "里面有什么",
+        "P_WHAT": "你发送了多少次请求、用了多少个模型，一共多少 Token（还附上大致相当于几本小说的换算），你最常用的模型和前五名，最忙的一天，你最常使用 {appName} 的时段，最长的连续使用天数，以及你在付费模型上的花费。最上方是你在今年所有 {appName} 用户中的排名。",
+        "H_HOW": "如何统计",
+        "P_HOW": "这些数字来自与你的控制台相同的每小时用量记录，因此与你被扣费的金额一致。日期和时间按你自己的时区计算。免费和付费请求都会计入。排名会把你的请求数与今年至少发送过一次请求的所有账户进行比较，每天更新几次。",
+        "H_PRIVACY": "谁能看到",
+        "P_PRIVACY": "只有你自己。这个页面需要登录才能访问，除了你的排名之外，不会显示任何关于其他人的信息。想晒一晒的话，点击<s>复制总结</s>按钮，就能复制一段可以随处粘贴的短文字。",
+        "CTA": "打开<wrapped>你的 2026 年度回顾</wrapped>，或者<register>创建账户</register>，开始积累明年的回顾。",
+        "META_DESCRIPTION": "{appName} 2026 年度回顾。用一页回顾你一年的 AI 请求、Token、最常用的模型、最忙的一天和排名。"
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "自定义提供商现在可以在聊天中生成图像和视频",
         "DESCRIPTION": "在 {appName} 聊天中选择你自己的 OpenAI 兼容提供商的图像和视频模型。提示词从你的浏览器直接发送给提供商，结果保存在你的设备上。",
@@ -3265,7 +3279,8 @@
     "BILLING": "账单",
     "SETTINGS": "设置",
     "GIFT_CARDS": "礼品卡",
-    "CONSENTS": "同意"
+    "CONSENTS": "同意",
+    "WRAPPED": "年度回顾"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "{appName} 联系表单。",
       "KEYWORDS": "联系, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "你在 UnoRouter 的 {year} 年",
+    "SUBTITLE": "今年你通过 UnoRouter 发送的一切，都在这里。",
+    "REQUESTS_LABEL": "请求数",
+    "REQUESTS_CAPTION": "{models, plural, other {发送给 # 个不同的模型}}",
+    "TOKENS_LABEL": "Token 数",
+    "TOKENS_CAPTION": "{novels, plural, other {大约相当于 # 本小说的文字量}}",
+    "RANK_LABEL": "你的排名",
+    "RANK_VALUE": "前 {percent}%",
+    "RANK_CAPTION": "在今年使用 UnoRouter 的 {users} 位用户中",
+    "TOP_MODEL_LABEL": "你最常用的模型",
+    "TOP_MODEL_CAPTION": "{requests} 次请求，占你全部请求的 {share}%",
+    "TOP_MODELS_TITLE": "你最常用的 5 个模型",
+    "BUSIEST_DAY_LABEL": "最忙的一天",
+    "BUSIEST_DAY_CAPTION": "一天内发送了 {requests} 次请求",
+    "HOUR_LABEL": "最常用的时段",
+    "HOUR_NIGHT": "夜猫子",
+    "HOUR_MORNING": "早起鸟",
+    "HOUR_DAY": "白天常客",
+    "HOUR_EVENING": "晚间常客",
+    "STREAK_LABEL": "最长连续使用",
+    "STREAK_VALUE": "{days, plural, other {# 天}}",
+    "STREAK_CAPTION": "活跃天数：{active}。第一次请求：{date}。",
+    "SPENT_LABEL": "花费",
+    "SPENT_CAPTION": "今年在付费模型上的支出",
+    "SHARE": "复制总结",
+    "SHARE_TEXT": "我在 UnoRouter 的 {year} 年：{requests} 次请求，{tokens} 个 Token，最常用的模型是 {model}，位列用户前 {percent}%。unorouter.com",
+    "EMPTY_TITLE": "暂时还没有可回顾的内容",
+    "EMPTY_TEXT": "你在 {year} 年还没有发送过请求。先发送第一个，稍后再来看看吧。",
+    "EMPTY_CTA": "创建 API 密钥",
+    "ERROR": "无法加载你的年度回顾，请稍后再试。"
   }
 }

@@ -628,6 +628,20 @@
       "guide": "guide"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "Your 2026 Wrapped is here",
+        "DESCRIPTION": "See your year on {appName} on one page. Requests, tokens, your favourite models, your busiest day and where you rank.",
+        "AUTHOR": "{appName} team",
+        "INTRO": "Every December your music app tells you what you listened to. This year {appName} does the same for your AI usage. Sign in and open <wrapped>your Wrapped</wrapped> to see your whole 2026 on one page.",
+        "H_WHAT": "What is in it",
+        "P_WHAT": "How many requests you sent and to how many models, how many tokens that was (with a rough count in novels), the model you used most and your top five, your busiest day, the hour you use {appName} the most, your longest daily streak and what you spent on paid models. At the top sits your rank among everyone who used {appName} this year.",
+        "H_HOW": "How it is counted",
+        "P_HOW": "The numbers come from the same hourly usage records as your dashboard, so they match what you were billed. Days and hours follow your own timezone. Free and paid requests both count. The ranking compares your request count with every account that sent at least one request this year and refreshes a few times a day.",
+        "H_PRIVACY": "Who can see it",
+        "P_PRIVACY": "Only you. The page sits behind your login and shows nothing about other people except where you rank. If you want to show it off, the <s>Copy summary</s> button copies a short text you can paste anywhere.",
+        "CTA": "Open <wrapped>your 2026 Wrapped</wrapped>, or <register>create an account</register> and start on next year's.",
+        "META_DESCRIPTION": "{appName} Wrapped 2026. Your year of AI requests, tokens, favourite models, busiest day and rank, on one page."
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Custom providers can now make images and videos in chat",
         "DESCRIPTION": "Pick the image and video models of your own OpenAI-compatible provider in {appName} chat. Prompts go straight from your browser to the provider, and the results are saved on your device.",
@@ -3265,7 +3279,8 @@
     "BILLING": "Billing",
     "SETTINGS": "Settings",
     "GIFT_CARDS": "Gift Cards",
-    "CONSENTS": "Consents"
+    "CONSENTS": "Consents",
+    "WRAPPED": "Wrapped"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "Contact form for {appName}.",
       "KEYWORDS": "contact, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "Your {year} on UnoRouter",
+    "SUBTITLE": "Everything you sent through UnoRouter this year, in one place.",
+    "REQUESTS_LABEL": "Requests",
+    "REQUESTS_CAPTION": "{models, plural, one {sent to # model} other {sent to # different models}}",
+    "TOKENS_LABEL": "Tokens",
+    "TOKENS_CAPTION": "{novels, plural, one {about as much text as # novel} other {about as much text as # novels}}",
+    "RANK_LABEL": "Your rank",
+    "RANK_VALUE": "Top {percent}%",
+    "RANK_CAPTION": "of {users} people who used UnoRouter this year",
+    "TOP_MODEL_LABEL": "Your top model",
+    "TOP_MODEL_CAPTION": "{requests} requests, {share}% of everything you sent",
+    "TOP_MODELS_TITLE": "Your top 5 models",
+    "BUSIEST_DAY_LABEL": "Busiest day",
+    "BUSIEST_DAY_CAPTION": "{requests} requests in a single day",
+    "HOUR_LABEL": "Favourite hour",
+    "HOUR_NIGHT": "Night owl",
+    "HOUR_MORNING": "Early bird",
+    "HOUR_DAY": "Daytime regular",
+    "HOUR_EVENING": "Evening regular",
+    "STREAK_LABEL": "Longest streak",
+    "STREAK_VALUE": "{days, plural, one {# day} other {# days}}",
+    "STREAK_CAPTION": "Active days: {active}. First request: {date}.",
+    "SPENT_LABEL": "Spent",
+    "SPENT_CAPTION": "on paid models this year",
+    "SHARE": "Copy summary",
+    "SHARE_TEXT": "My {year} on UnoRouter: {requests} requests, {tokens} tokens, favourite model {model}, top {percent}% of users. unorouter.com",
+    "EMPTY_TITLE": "Nothing to recap yet",
+    "EMPTY_TEXT": "You have not sent any requests in {year}. Make your first one and check back later.",
+    "EMPTY_CTA": "Create an API key",
+    "ERROR": "Your recap could not be loaded. Try again in a moment."
   }
 }

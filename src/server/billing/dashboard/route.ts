@@ -1,6 +1,15 @@
-import { flowQuery, flowRow, quotaQuery } from "@/lib/api/typebox/dashboard";
+import {
+  flowQuery,
+  flowRow,
+  quotaQuery,
+  wrappedQuery,
+} from "@/lib/api/typebox/dashboard";
 import { unwrap } from "@/lib/utils/base";
-import { getUserFlowQuotaDates, getUserQuotaDates } from "@/openapi";
+import {
+  getSelfWrapped,
+  getUserFlowQuotaDates,
+  getUserQuotaDates,
+} from "@/openapi";
 import { Elysia, t } from "elysia";
 import { deriveUpstream } from "@/server/constants";
 
@@ -20,4 +29,10 @@ export const dashboardRoute = new Elysia({ prefix: "/dashboard" })
       return body.data ?? [];
     },
     { query: flowQuery, response: t.Array(flowRow) },
+  )
+  .get(
+    "/wrapped",
+    async ({ query, upstream }) =>
+      unwrap(await getSelfWrapped(query, upstream)),
+    { query: wrappedQuery },
   );

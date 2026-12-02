@@ -628,6 +628,20 @@
       "guide": "가이드"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "2026년 연말 결산이 도착했어요",
+        "DESCRIPTION": "{appName}에서 보낸 한 해를 한 페이지로. 요청 수, 토큰, 가장 좋아한 모델, 가장 바빴던 날, 그리고 나의 순위.",
+        "AUTHOR": "{appName} 팀",
+        "INTRO": "매년 12월이면 음악 앱이 올해 들은 음악을 알려 주죠. 올해는 {appName}가 여러분의 AI 사용에 대해 같은 일을 해요. 로그인하고 <wrapped>연말 결산</wrapped>을 열면 2026년 전체를 한 페이지에서 볼 수 있어요.",
+        "H_WHAT": "무엇이 담겨 있나요",
+        "P_WHAT": "보낸 요청 수와 사용한 모델 수, 그만큼이 몇 토큰인지(소설로 대략 환산한 권수 포함), 가장 많이 쓴 모델과 TOP 5, 가장 바빴던 날, {appName}를 가장 자주 쓰는 시간대, 가장 긴 연속 사용 일수, 그리고 유료 모델에 쓴 금액이에요. 맨 위에는 올해 {appName}를 사용한 모든 사람 중 나의 순위가 나와요.",
+        "H_HOW": "어떻게 집계하나요",
+        "P_HOW": "숫자는 대시보드와 같은 시간별 사용 기록에서 가져오기 때문에 청구된 금액과 일치해요. 날짜와 시간은 여러분의 시간대를 기준으로 해요. 무료 요청과 유료 요청 모두 포함돼요. 순위는 올해 요청을 한 번 이상 보낸 모든 계정과 요청 수를 비교한 것이고 하루에 몇 번 업데이트돼요.",
+        "H_PRIVACY": "누가 볼 수 있나요",
+        "P_PRIVACY": "나만 볼 수 있어요. 이 페이지는 로그인해야 열리고, 순위 외에는 다른 사람에 대한 정보를 전혀 보여 주지 않아요. 자랑하고 싶다면 <s>요약 복사</s> 버튼으로 어디에나 붙여 넣을 수 있는 짧은 글을 복사할 수 있어요.",
+        "CTA": "<wrapped>2026년 연말 결산</wrapped>을 열어 보거나 <register>계정을 만들고</register> 내년 결산을 시작해 보세요.",
+        "META_DESCRIPTION": "{appName} 연말 결산 2026. AI 요청, 토큰, 좋아한 모델, 가장 바빴던 날, 순위로 돌아보는 한 해를 한 페이지에."
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "이제 사용자 지정 공급자로 채팅에서 이미지와 동영상을 만들 수 있습니다",
         "DESCRIPTION": "{appName} 채팅에서 내 OpenAI 호환 공급자의 이미지 모델과 동영상 모델을 고르세요. 프롬프트는 브라우저에서 공급자로 바로 가고, 결과는 기기에 저장됩니다.",
@@ -3265,7 +3279,8 @@
     "BILLING": "결제",
     "SETTINGS": "설정",
     "GIFT_CARDS": "기프트 카드",
-    "CONSENTS": "동의"
+    "CONSENTS": "동의",
+    "WRAPPED": "연말 결산"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "{appName} 문의 양식.",
       "KEYWORDS": "문의, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "UnoRouter와 함께한 나의 {year}년",
+    "SUBTITLE": "올해 UnoRouter로 보낸 모든 것을 한곳에 모았어요.",
+    "REQUESTS_LABEL": "요청 수",
+    "REQUESTS_CAPTION": "{models, plural, other {# 가지 모델에 전송}}",
+    "TOKENS_LABEL": "토큰 수",
+    "TOKENS_CAPTION": "{novels, plural, other {소설 약 # 권 분량의 텍스트}}",
+    "RANK_LABEL": "나의 순위",
+    "RANK_VALUE": "상위 {percent}%",
+    "RANK_CAPTION": "올해 UnoRouter를 사용한 {users}명 중",
+    "TOP_MODEL_LABEL": "가장 많이 쓴 모델",
+    "TOP_MODEL_CAPTION": "요청 {requests}건, 전체의 {share}%",
+    "TOP_MODELS_TITLE": "많이 쓴 모델 TOP 5",
+    "BUSIEST_DAY_LABEL": "가장 바빴던 날",
+    "BUSIEST_DAY_CAPTION": "하루에 요청 {requests}건",
+    "HOUR_LABEL": "가장 즐겨 쓴 시간",
+    "HOUR_NIGHT": "올빼미형",
+    "HOUR_MORNING": "아침형",
+    "HOUR_DAY": "낮 시간 단골",
+    "HOUR_EVENING": "저녁 시간 단골",
+    "STREAK_LABEL": "최장 연속 사용",
+    "STREAK_VALUE": "{days, plural, other {#일}}",
+    "STREAK_CAPTION": "활동한 날: {active}일. 첫 요청: {date}.",
+    "SPENT_LABEL": "지출 금액",
+    "SPENT_CAPTION": "올해 유료 모델에 사용",
+    "SHARE": "요약 복사",
+    "SHARE_TEXT": "UnoRouter에서의 나의 {year}년: 요청 {requests}건, 토큰 {tokens}개, 최애 모델 {model}, 사용자 상위 {percent}%. unorouter.com",
+    "EMPTY_TITLE": "아직 결산할 내용이 없어요",
+    "EMPTY_TEXT": "{year}년에는 아직 요청을 보내지 않았어요. 첫 요청을 보내고 나중에 다시 확인해 보세요.",
+    "EMPTY_CTA": "API 키 만들기",
+    "ERROR": "결산을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
   }
 }

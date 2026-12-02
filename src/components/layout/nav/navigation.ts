@@ -182,6 +182,11 @@ export const sidebarNavigation = (isPartner = false): NavigationItem[] => {
       iconName: "wallet",
     },
     {
+      name: "SIDEBAR.WRAPPED",
+      href: "/wrapped",
+      iconName: "sparkles",
+    },
+    {
       name: "SIDEBAR.AFFILIATE",
       href: "/affiliate",
       iconName: "gift",

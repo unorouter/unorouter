@@ -155,6 +155,21 @@ export const LEGAL_REGISTRY = [
 
 export const BLOG_REGISTRY = [
   {
+    slug: "unorouter-wrapped-2026",
+    date: "2026-12-02",
+    tags: ["announcement", "product"],
+    i18nKey: "BLOG.POSTS.UNOROUTER_WRAPPED_2026",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    category: "update",
+    wordCount: 240,
+    headings: [
+      { id: "whats-in-it", i18nLeaf: "H_WHAT", level: 2 },
+      { id: "how-its-counted", i18nLeaf: "H_HOW", level: 2 },
+      { id: "who-can-see-it", i18nLeaf: "H_PRIVACY", level: 2 },
+    ],
+  },
+  {
     slug: "sync-engine-story",
     date: "2026-11-30",
     tags: ["engineering", "announcement"],

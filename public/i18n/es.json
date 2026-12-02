@@ -628,6 +628,20 @@
       "guide": "guía"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "Ya está aquí tu resumen de 2026",
+        "DESCRIPTION": "Tu año en {appName} en una sola página. Solicitudes, tokens, tus modelos favoritos, tu día con más actividad y tu posición.",
+        "AUTHOR": "Equipo de {appName}",
+        "INTRO": "Cada diciembre tu app de música te cuenta lo que escuchaste. Este año {appName} hace lo mismo con tu uso de la IA. Inicia sesión y abre <wrapped>tu resumen</wrapped> para ver todo tu 2026 en una sola página.",
+        "H_WHAT": "Qué incluye",
+        "P_WHAT": "Cuántas solicitudes enviaste y a cuántos modelos, cuántos tokens fueron (con una cuenta aproximada en novelas), el modelo que más usaste y tu top 5, tu día con más actividad, la hora en que más usas {appName}, tu racha más larga de días seguidos y lo que gastaste en modelos de pago. Arriba del todo aparece tu posición entre todas las personas que usaron {appName} este año.",
+        "H_HOW": "Cómo se cuenta",
+        "P_HOW": "Las cifras salen de los mismos registros de uso por hora que tu panel, así que coinciden con lo que se te cobró. Los días y las horas siguen tu propia zona horaria. Cuentan tanto las solicitudes gratuitas como las de pago. La posición compara tu número de solicitudes con el de todas las cuentas que enviaron al menos una este año y se actualiza varias veces al día.",
+        "H_PRIVACY": "Quién puede verlo",
+        "P_PRIVACY": "Solo tú. La página está detrás de tu inicio de sesión y no muestra nada de otras personas, salvo tu posición. Si quieres presumir, el botón <s>Copiar resumen</s> copia un texto corto que puedes pegar donde quieras.",
+        "CTA": "Abre <wrapped>tu resumen de 2026</wrapped> o <register>crea una cuenta</register> y empieza el del año que viene.",
+        "META_DESCRIPTION": "Resumen {appName} 2026. Tu año de solicitudes de IA, tokens, modelos favoritos, día con más actividad y posición, en una sola página."
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Los proveedores personalizados ya crean imágenes y vídeos en el chat",
         "DESCRIPTION": "Elige los modelos de imagen y vídeo de tu propio proveedor compatible con OpenAI en el chat de {appName}. Los prompts van directamente de tu navegador al proveedor y los resultados se guardan en tu dispositivo.",
@@ -3265,7 +3279,8 @@
     "BILLING": "Facturación",
     "SETTINGS": "Configuración",
     "GIFT_CARDS": "Tarjetas regalo",
-    "CONSENTS": "Consentimientos"
+    "CONSENTS": "Consentimientos",
+    "WRAPPED": "Resumen anual"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "Formulario de contacto de {appName}.",
       "KEYWORDS": "contacto, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "Tu {year} en UnoRouter",
+    "SUBTITLE": "Todo lo que enviaste a través de UnoRouter este año, en un solo lugar.",
+    "REQUESTS_LABEL": "Solicitudes",
+    "REQUESTS_CAPTION": "{models, plural, one {enviadas a # modelo} other {enviadas a # modelos distintos}}",
+    "TOKENS_LABEL": "Tokens",
+    "TOKENS_CAPTION": "{novels, plural, one {más o menos el texto de # novela} other {más o menos el texto de # novelas}}",
+    "RANK_LABEL": "Tu posición",
+    "RANK_VALUE": "Top {percent} %",
+    "RANK_CAPTION": "de {users} personas que usaron UnoRouter este año",
+    "TOP_MODEL_LABEL": "Tu modelo favorito",
+    "TOP_MODEL_CAPTION": "{requests} solicitudes, el {share} % de todo lo que enviaste",
+    "TOP_MODELS_TITLE": "Tus 5 modelos principales",
+    "BUSIEST_DAY_LABEL": "Día con más actividad",
+    "BUSIEST_DAY_CAPTION": "{requests} solicitudes en un solo día",
+    "HOUR_LABEL": "Hora favorita",
+    "HOUR_NIGHT": "Búho nocturno",
+    "HOUR_MORNING": "Madrugador",
+    "HOUR_DAY": "Habitual de día",
+    "HOUR_EVENING": "Habitual de tarde",
+    "STREAK_LABEL": "Racha más larga",
+    "STREAK_VALUE": "{days, plural, one {# día} other {# días}}",
+    "STREAK_CAPTION": "Días activos: {active}. Primera solicitud: {date}.",
+    "SPENT_LABEL": "Gastado",
+    "SPENT_CAPTION": "en modelos de pago este año",
+    "SHARE": "Copiar resumen",
+    "SHARE_TEXT": "Mi {year} en UnoRouter: {requests} solicitudes, {tokens} tokens, modelo favorito {model}, top {percent} % de usuarios. unorouter.com",
+    "EMPTY_TITLE": "Todavía no hay nada que resumir",
+    "EMPTY_TEXT": "No has enviado ninguna solicitud en {year}. Haz la primera y vuelve más tarde.",
+    "EMPTY_CTA": "Crear una clave API",
+    "ERROR": "No se pudo cargar tu resumen. Inténtalo de nuevo en un momento."
   }
 }

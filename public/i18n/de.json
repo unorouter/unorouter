@@ -628,6 +628,20 @@
       "guide": "Anleitung"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "Dein Jahresrückblick 2026 ist da",
+        "DESCRIPTION": "Dein Jahr mit {appName} auf einer Seite. Anfragen, Tokens, deine Lieblingsmodelle, dein aktivster Tag und dein Rang.",
+        "AUTHOR": "{appName} Team",
+        "INTRO": "Jeden Dezember zeigt dir deine Musik App, was du gehört hast. Dieses Jahr macht {appName} das Gleiche für deine KI Nutzung. Melde dich an und öffne <wrapped>deinen Rückblick</wrapped>, um dein ganzes Jahr 2026 auf einer Seite zu sehen.",
+        "H_WHAT": "Was drinsteht",
+        "P_WHAT": "Wie viele Anfragen du an wie viele Modelle geschickt hast, wie viele Tokens das waren (grob umgerechnet in Romane), dein meistgenutztes Modell und deine Top 5, dein aktivster Tag, die Uhrzeit, zu der du {appName} am meisten nutzt, deine längste Serie an aufeinanderfolgenden Tagen und was du für kostenpflichtige Modelle ausgegeben hast. Ganz oben steht dein Rang unter allen, die {appName} dieses Jahr genutzt haben.",
+        "H_HOW": "Wie gezählt wird",
+        "P_HOW": "Die Zahlen stammen aus denselben stündlichen Nutzungsdaten wie dein Dashboard und passen deshalb zu dem, was dir berechnet wurde. Tage und Uhrzeiten richten sich nach deiner eigenen Zeitzone. Kostenlose und bezahlte Anfragen zählen beide. Der Rang vergleicht deine Anfragen mit allen Konten, die dieses Jahr mindestens eine Anfrage geschickt haben, und wird mehrmals am Tag aktualisiert.",
+        "H_PRIVACY": "Wer es sehen kann",
+        "P_PRIVACY": "Nur du. Die Seite liegt hinter deinem Login und zeigt über andere nichts außer deinem Rang. Wenn du angeben willst, kopiert der Button <s>Zusammenfassung kopieren</s> einen kurzen Text, den du überall einfügen kannst.",
+        "CTA": "Öffne <wrapped>deinen Rückblick 2026</wrapped> oder <register>erstelle ein Konto</register> und fang mit dem nächsten Jahr an.",
+        "META_DESCRIPTION": "{appName} Jahresrückblick 2026. Dein Jahr mit KI Anfragen, Tokens, Lieblingsmodellen, aktivstem Tag und Rang auf einer Seite."
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Eigene Anbieter erstellen jetzt Bilder und Videos im Chat",
         "DESCRIPTION": "Wähle im {appName} Chat die Bild- und Videomodelle deines eigenen OpenAI-kompatiblen Anbieters. Prompts gehen direkt von deinem Browser zum Anbieter, und die Ergebnisse werden auf deinem Gerät gespeichert.",
@@ -3265,7 +3279,8 @@
     "BILLING": "Abrechnung",
     "SETTINGS": "Einstellungen",
     "GIFT_CARDS": "Geschenkkarten",
-    "CONSENTS": "Einwilligungen"
+    "CONSENTS": "Einwilligungen",
+    "WRAPPED": "Jahresrückblick"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "Kontaktformular von {appName}.",
       "KEYWORDS": "Kontakt, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "Dein {year} mit UnoRouter",
+    "SUBTITLE": "Alles, was du dieses Jahr über UnoRouter geschickt hast, auf einen Blick.",
+    "REQUESTS_LABEL": "Anfragen",
+    "REQUESTS_CAPTION": "{models, plural, one {an # Modell gesendet} other {an # verschiedene Modelle gesendet}}",
+    "TOKENS_LABEL": "Tokens",
+    "TOKENS_CAPTION": "{novels, plural, one {etwa so viel Text wie # Roman} other {etwa so viel Text wie # Romane}}",
+    "RANK_LABEL": "Dein Rang",
+    "RANK_VALUE": "Top {percent} %",
+    "RANK_CAPTION": "von {users} Menschen, die UnoRouter dieses Jahr genutzt haben",
+    "TOP_MODEL_LABEL": "Dein Lieblingsmodell",
+    "TOP_MODEL_CAPTION": "{requests} Anfragen, {share} % von allem, was du geschickt hast",
+    "TOP_MODELS_TITLE": "Deine Top 5 Modelle",
+    "BUSIEST_DAY_LABEL": "Aktivster Tag",
+    "BUSIEST_DAY_CAPTION": "{requests} Anfragen an einem einzigen Tag",
+    "HOUR_LABEL": "Lieblingsuhrzeit",
+    "HOUR_NIGHT": "Nachteule",
+    "HOUR_MORNING": "Frühaufsteher",
+    "HOUR_DAY": "Tagschicht",
+    "HOUR_EVENING": "Abendmensch",
+    "STREAK_LABEL": "Längste Serie",
+    "STREAK_VALUE": "{days, plural, one {# Tag} other {# Tage}}",
+    "STREAK_CAPTION": "Aktive Tage: {active}. Erste Anfrage: {date}.",
+    "SPENT_LABEL": "Ausgegeben",
+    "SPENT_CAPTION": "für kostenpflichtige Modelle in diesem Jahr",
+    "SHARE": "Zusammenfassung kopieren",
+    "SHARE_TEXT": "Mein {year} mit UnoRouter: {requests} Anfragen, {tokens} Tokens, Lieblingsmodell {model}, Top {percent} % aller Nutzer. unorouter.com",
+    "EMPTY_TITLE": "Noch nichts zum Zurückblicken",
+    "EMPTY_TEXT": "Du hast {year} noch keine Anfragen geschickt. Starte mit deiner ersten und schau später wieder vorbei.",
+    "EMPTY_CTA": "API-Schlüssel erstellen",
+    "ERROR": "Dein Rückblick konnte nicht geladen werden. Versuch es gleich noch einmal."
   }
 }

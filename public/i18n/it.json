@@ -628,6 +628,20 @@
       "guide": "guida"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "Il tuo 2026 in sintesi è arrivato",
+        "DESCRIPTION": "Il tuo anno su {appName} in una sola pagina. Richieste, token, i tuoi modelli preferiti, il giorno più intenso e la tua posizione.",
+        "AUTHOR": "Il team di {appName}",
+        "INTRO": "Ogni dicembre la tua app di musica ti racconta cosa hai ascoltato. Quest’anno {appName} fa lo stesso con il tuo uso dell’IA. Accedi e apri <wrapped>il tuo riepilogo</wrapped> per vedere tutto il tuo 2026 in una sola pagina.",
+        "H_WHAT": "Cosa contiene",
+        "P_WHAT": "Quante richieste hai inviato e a quanti modelli, quanti token sono stati (con un conto approssimativo in romanzi), il modello che hai usato di più e la tua top 5, il giorno più intenso, l’ora in cui usi di più {appName}, la tua serie più lunga di giorni consecutivi e quanto hai speso in modelli a pagamento. In cima c’è la tua posizione tra tutti quelli che hanno usato {appName} quest’anno.",
+        "H_HOW": "Come viene calcolato",
+        "P_HOW": "I numeri vengono dagli stessi dati di utilizzo orari della tua dashboard, quindi corrispondono a quanto ti è stato addebitato. Giorni e ore seguono il tuo fuso orario. Contano sia le richieste gratuite sia quelle a pagamento. La classifica confronta il tuo numero di richieste con quello di tutti gli account che hanno inviato almeno una richiesta quest’anno e si aggiorna più volte al giorno.",
+        "H_PRIVACY": "Chi può vederlo",
+        "P_PRIVACY": "Solo tu. La pagina è protetta dal tuo accesso e non mostra nulla degli altri, a parte la tua posizione. Se vuoi farlo vedere, il pulsante <s>Copia il riepilogo</s> copia un breve testo da incollare dove vuoi.",
+        "CTA": "Apri <wrapped>il tuo riepilogo 2026</wrapped> oppure <register>crea un account</register> e inizia quello del prossimo anno.",
+        "META_DESCRIPTION": "Riepilogo {appName} 2026. Il tuo anno di richieste IA, token, modelli preferiti, giorno più intenso e posizione, in una sola pagina."
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "I provider personalizzati ora creano immagini e video in chat",
         "DESCRIPTION": "Scegli i modelli di immagini e video del tuo provider compatibile con OpenAI nella chat di {appName}. I prompt vanno direttamente dal tuo browser al provider e i risultati vengono salvati sul tuo dispositivo.",
@@ -3265,7 +3279,8 @@
     "BILLING": "Fatturazione",
     "SETTINGS": "Impostazioni",
     "GIFT_CARDS": "Carte regalo",
-    "CONSENTS": "Consensi"
+    "CONSENTS": "Consensi",
+    "WRAPPED": "Il tuo anno"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "Modulo di contatto di {appName}.",
       "KEYWORDS": "contatti, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "Il tuo {year} su UnoRouter",
+    "SUBTITLE": "Tutto quello che hai inviato tramite UnoRouter quest’anno, in un unico posto.",
+    "REQUESTS_LABEL": "Richieste",
+    "REQUESTS_CAPTION": "{models, plural, one {inviate a # modello} other {inviate a # modelli diversi}}",
+    "TOKENS_LABEL": "Token",
+    "TOKENS_CAPTION": "{novels, plural, one {circa il testo di # romanzo} other {circa il testo di # romanzi}}",
+    "RANK_LABEL": "La tua posizione",
+    "RANK_VALUE": "Top {percent}%",
+    "RANK_CAPTION": "su {users} persone che hanno usato UnoRouter quest’anno",
+    "TOP_MODEL_LABEL": "Il tuo modello preferito",
+    "TOP_MODEL_CAPTION": "{requests} richieste, il {share}% di tutto ciò che hai inviato",
+    "TOP_MODELS_TITLE": "I tuoi 5 modelli principali",
+    "BUSIEST_DAY_LABEL": "Giorno più intenso",
+    "BUSIEST_DAY_CAPTION": "{requests} richieste in un solo giorno",
+    "HOUR_LABEL": "Ora preferita",
+    "HOUR_NIGHT": "Nottambulo",
+    "HOUR_MORNING": "Mattiniero",
+    "HOUR_DAY": "Abituale di giorno",
+    "HOUR_EVENING": "Abituale di sera",
+    "STREAK_LABEL": "Serie più lunga",
+    "STREAK_VALUE": "{days, plural, one {# giorno} other {# giorni}}",
+    "STREAK_CAPTION": "Giorni attivi: {active}. Prima richiesta: {date}.",
+    "SPENT_LABEL": "Speso",
+    "SPENT_CAPTION": "in modelli a pagamento quest’anno",
+    "SHARE": "Copia il riepilogo",
+    "SHARE_TEXT": "Il mio {year} su UnoRouter: {requests} richieste, {tokens} token, modello preferito {model}, top {percent}% degli utenti. unorouter.com",
+    "EMPTY_TITLE": "Ancora niente da riepilogare",
+    "EMPTY_TEXT": "Non hai inviato richieste nel {year}. Fai la prima e torna più tardi.",
+    "EMPTY_CTA": "Crea una chiave API",
+    "ERROR": "Impossibile caricare il tuo riepilogo. Riprova tra un momento."
   }
 }

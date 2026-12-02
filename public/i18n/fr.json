@@ -628,6 +628,20 @@
       "guide": "guide"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "Votre rétrospective 2026 est là",
+        "DESCRIPTION": "Votre année sur {appName} en une seule page. Requêtes, tokens, vos modèles préférés, votre journée la plus chargée et votre classement.",
+        "AUTHOR": "L’équipe {appName}",
+        "INTRO": "Chaque mois de décembre, votre appli de musique vous montre ce que vous avez écouté. Cette année, {appName} fait pareil pour votre usage de l’IA. Connectez-vous et ouvrez <wrapped>votre rétrospective</wrapped> pour voir toute votre année 2026 sur une seule page.",
+        "H_WHAT": "Ce qu’elle contient",
+        "P_WHAT": "Le nombre de requêtes envoyées et à combien de modèles, le nombre de tokens que cela représente (avec une estimation en romans), le modèle que vous avez le plus utilisé et votre top 5, votre journée la plus chargée, l’heure à laquelle vous utilisez le plus {appName}, votre plus longue série de jours d’affilée et ce que vous avez dépensé en modèles payants. Tout en haut figure votre classement parmi tous ceux qui ont utilisé {appName} cette année.",
+        "H_HOW": "Comment c’est calculé",
+        "P_HOW": "Les chiffres viennent des mêmes relevés d’utilisation horaires que votre tableau de bord, ils correspondent donc à ce qui vous a été facturé. Les jours et les heures suivent votre propre fuseau horaire. Les requêtes gratuites et payantes comptent toutes les deux. Le classement compare votre nombre de requêtes à celui de chaque compte ayant envoyé au moins une requête cette année et se met à jour plusieurs fois par jour.",
+        "H_PRIVACY": "Qui peut la voir",
+        "P_PRIVACY": "Vous seul. La page est protégée par votre connexion et ne montre rien des autres, à part votre classement. Pour la partager, le bouton <s>Copier le résumé</s> copie un court texte à coller où vous voulez.",
+        "CTA": "Ouvrez <wrapped>votre rétrospective 2026</wrapped> ou <register>créez un compte</register> pour commencer celle de l’année prochaine.",
+        "META_DESCRIPTION": "Rétrospective {appName} 2026. Votre année de requêtes IA, de tokens, de modèles préférés, de journée la plus chargée et de classement, sur une seule page."
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Les fournisseurs personnalisés créent maintenant des images et des vidéos dans le chat",
         "DESCRIPTION": "Choisis les modèles d’image et de vidéo de ton propre fournisseur compatible OpenAI dans le chat {appName}. Les prompts partent directement de ton navigateur vers le fournisseur, et les résultats sont enregistrés sur ton appareil.",
@@ -3265,7 +3279,8 @@
     "BILLING": "Facturation",
     "SETTINGS": "Paramètres",
     "GIFT_CARDS": "Cartes cadeaux",
-    "CONSENTS": "Consentements"
+    "CONSENTS": "Consentements",
+    "WRAPPED": "Rétrospective"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "Formulaire de contact de {appName}.",
       "KEYWORDS": "contact, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "Votre année {year} sur UnoRouter",
+    "SUBTITLE": "Tout ce que vous avez envoyé via UnoRouter cette année, en un coup d’œil.",
+    "REQUESTS_LABEL": "Requêtes",
+    "REQUESTS_CAPTION": "{models, plural, one {envoyées à # modèle} other {envoyées à # modèles différents}}",
+    "TOKENS_LABEL": "Tokens",
+    "TOKENS_CAPTION": "{novels, plural, one {environ autant de texte que # roman} other {environ autant de texte que # romans}}",
+    "RANK_LABEL": "Votre classement",
+    "RANK_VALUE": "Top {percent} %",
+    "RANK_CAPTION": "parmi {users} personnes ayant utilisé UnoRouter cette année",
+    "TOP_MODEL_LABEL": "Votre modèle préféré",
+    "TOP_MODEL_CAPTION": "{requests} requêtes, soit {share} % de tout ce que vous avez envoyé",
+    "TOP_MODELS_TITLE": "Vos 5 modèles préférés",
+    "BUSIEST_DAY_LABEL": "Journée la plus chargée",
+    "BUSIEST_DAY_CAPTION": "{requests} requêtes en une seule journée",
+    "HOUR_LABEL": "Heure préférée",
+    "HOUR_NIGHT": "Oiseau de nuit",
+    "HOUR_MORNING": "Lève-tôt",
+    "HOUR_DAY": "Habitué de la journée",
+    "HOUR_EVENING": "Habitué du soir",
+    "STREAK_LABEL": "Plus longue série",
+    "STREAK_VALUE": "{days, plural, one {# jour} other {# jours}}",
+    "STREAK_CAPTION": "Jours actifs : {active}. Première requête : {date}.",
+    "SPENT_LABEL": "Dépensé",
+    "SPENT_CAPTION": "en modèles payants cette année",
+    "SHARE": "Copier le résumé",
+    "SHARE_TEXT": "Mon année {year} sur UnoRouter : {requests} requêtes, {tokens} tokens, modèle préféré {model}, top {percent} % des utilisateurs. unorouter.com",
+    "EMPTY_TITLE": "Rien à récapituler pour l’instant",
+    "EMPTY_TEXT": "Vous n’avez envoyé aucune requête en {year}. Lancez la première et revenez plus tard.",
+    "EMPTY_CTA": "Créer une clé API",
+    "ERROR": "Impossible de charger votre rétrospective. Réessayez dans un instant."
   }
 }

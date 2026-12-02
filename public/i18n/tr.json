@@ -628,6 +628,20 @@
       "guide": "rehber"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "2026 yıllık özetin hazır",
+        "DESCRIPTION": "{appName} üzerindeki yılın tek sayfada. İstekler, tokenlar, en sevdiğin modeller, en yoğun günün ve sıralaman.",
+        "AUTHOR": "{appName} ekibi",
+        "INTRO": "Her aralıkta müzik uygulaman sana neler dinlediğini gösterir. Bu yıl {appName} da aynısını yapay zekâ kullanımın için yapıyor. Giriş yap ve 2026 yılının tamamını tek sayfada görmek için <wrapped>yıllık özetini</wrapped> aç.",
+        "H_WHAT": "İçinde neler var",
+        "P_WHAT": "Kaç istek gönderdiğin ve kaç modele, bunun kaç token ettiği (romana çevrilmiş kaba bir hesapla), en çok kullandığın model ve ilk beşin, en yoğun günün, {appName} uygulamasını en çok kullandığın saat, art arda en uzun gün serin ve ücretli modellere ne kadar harcadığın. En üstte bu yıl {appName} kullanan herkes arasındaki sıralaman yer alıyor.",
+        "H_HOW": "Nasıl hesaplanıyor",
+        "P_HOW": "Rakamlar panelindeki saatlik kullanım kayıtlarının aynısından geliyor, yani sana yansıtılan tutarla örtüşüyor. Günler ve saatler kendi saat dilimine göre hesaplanıyor. Ücretsiz ve ücretli istekler birlikte sayılıyor. Sıralama, istek sayını bu yıl en az bir istek göndermiş tüm hesaplarla karşılaştırıyor ve günde birkaç kez güncelleniyor.",
+        "H_PRIVACY": "Kimler görebilir",
+        "P_PRIVACY": "Yalnızca sen. Sayfa girişinin arkasında duruyor ve sıralaman dışında başkaları hakkında hiçbir şey göstermiyor. Paylaşmak istersen <s>Özeti kopyala</s> düğmesi istediğin yere yapıştırabileceğin kısa bir metni kopyalıyor.",
+        "CTA": "<wrapped>2026 özetini</wrapped> aç ya da <register>bir hesap oluştur</register> ve gelecek yılınkine başla.",
+        "META_DESCRIPTION": "{appName} yıllık özet 2026. Yapay zekâ istekleri, tokenlar, en sevdiğin modeller, en yoğun gün ve sıralamayla dolu bir yıl, tek sayfada."
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Özel sağlayıcılar artık sohbette görsel ve video üretiyor",
         "DESCRIPTION": "{appName} sohbetinde kendi OpenAI uyumlu sağlayıcının görsel ve video modellerini seç. İstemler tarayıcından doğrudan sağlayıcıya gider, sonuçlar cihazına kaydedilir.",
@@ -3265,7 +3279,8 @@
     "BILLING": "Faturalandırma",
     "SETTINGS": "Ayarlar",
     "GIFT_CARDS": "Hediye kartları",
-    "CONSENTS": "Onaylar"
+    "CONSENTS": "Onaylar",
+    "WRAPPED": "Yıllık özet"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "{appName} iletişim formu.",
       "KEYWORDS": "iletişim, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "UnoRouter’da {year} yılın",
+    "SUBTITLE": "Bu yıl UnoRouter üzerinden gönderdiğin her şey tek bir yerde.",
+    "REQUESTS_LABEL": "İstekler",
+    "REQUESTS_CAPTION": "{models, plural, one {# modele gönderildi} other {# farklı modele gönderildi}}",
+    "TOKENS_LABEL": "Token",
+    "TOKENS_CAPTION": "{novels, plural, one {yaklaşık # roman kadar metin} other {yaklaşık # roman kadar metin}}",
+    "RANK_LABEL": "Sıralaman",
+    "RANK_VALUE": "İlk %{percent}",
+    "RANK_CAPTION": "bu yıl UnoRouter kullanan {users} kişi arasında",
+    "TOP_MODEL_LABEL": "En sevdiğin model",
+    "TOP_MODEL_CAPTION": "{requests} istek, gönderdiğin her şeyin %{share} kadarı",
+    "TOP_MODELS_TITLE": "En çok kullandığın 5 model",
+    "BUSIEST_DAY_LABEL": "En yoğun gün",
+    "BUSIEST_DAY_CAPTION": "Tek günde {requests} istek",
+    "HOUR_LABEL": "En sevdiğin saat",
+    "HOUR_NIGHT": "Gece kuşu",
+    "HOUR_MORNING": "Erkenci",
+    "HOUR_DAY": "Gündüz müdavimi",
+    "HOUR_EVENING": "Akşam müdavimi",
+    "STREAK_LABEL": "En uzun seri",
+    "STREAK_VALUE": "{days, plural, one {# gün} other {# gün}}",
+    "STREAK_CAPTION": "Aktif gün: {active}. İlk istek: {date}.",
+    "SPENT_LABEL": "Harcanan",
+    "SPENT_CAPTION": "bu yıl ücretli modellere",
+    "SHARE": "Özeti kopyala",
+    "SHARE_TEXT": "UnoRouter’da {year} yılım: {requests} istek, {tokens} token, en sevdiğim model {model}, kullanıcıların ilk %{percent} kısmı. unorouter.com",
+    "EMPTY_TITLE": "Henüz özetlenecek bir şey yok",
+    "EMPTY_TEXT": "{year} yılında henüz hiç istek göndermedin. İlkini gönder ve daha sonra tekrar bak.",
+    "EMPTY_CTA": "API anahtarı oluştur",
+    "ERROR": "Özetin yüklenemedi. Biraz sonra tekrar dene."
   }
 }

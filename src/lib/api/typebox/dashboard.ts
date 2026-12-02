@@ -5,6 +5,11 @@ export const quotaQuery = t.Object({
   end_timestamp: t.Optional(t.Number()),
 });
 
+export const wrappedQuery = t.Object({
+  year: t.Optional(t.Number()),
+  offset_minutes: t.Optional(t.Number()),
+});
+
 export const flowQuery = t.Object({
   start_timestamp: t.Number(),
   end_timestamp: t.Number(),

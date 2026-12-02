@@ -12,6 +12,7 @@ export const NEW_API_OPERATIONS = new Set([
   "DELETE /api/user/self/provider-consents",
   "GET /api/data/flow/self",
   "GET /api/data/self",
+  "GET /api/data/self/wrapped",
   "GET /api/data/summary",
   "GET /api/log/by-request",
   "GET /api/log/self",

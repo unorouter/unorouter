@@ -2239,6 +2239,39 @@ export interface ResponseModelQuotaDataSummary {
   success: boolean;
 }
 
+export interface WrappedModel {
+  name: string;
+  requests: number;
+  tokens: number;
+}
+
+export interface Wrapped {
+  active_days: number;
+  busiest_day: string;
+  busiest_day_requests: number;
+  favorite_hour: number;
+  first_day: string;
+  longest_streak: number;
+  models: number;
+  quota: number;
+  requests: number;
+  tokens: number;
+  /** @nullable */
+  top_models: WrappedModel[] | null;
+  top_percent: number;
+  users: number;
+  year: number;
+}
+
+/**
+ * Response_model.Wrapped schema
+ */
+export interface ResponseModelWrapped {
+  data: Wrapped;
+  message: string;
+  success: boolean;
+}
+
 /**
  * Response_perf_metrics.QueryResult schema
  */
@@ -2508,6 +2541,13 @@ export type GetUserFlowQuotaDatesParams = {
 export type GetUserQuotaDatesParams = {
   start_timestamp?: number;
   end_timestamp?: number;
+};
+
+export type GetSelfWrappedParams = {
+  /** Recap year, defaults to the current year */
+  year?: number;
+  /** Caller's UTC offset in minutes, east positive */
+  offset_minutes?: number;
 };
 
 export type GetQuotaDataSummaryParams = {
@@ -2977,6 +3017,53 @@ export const getUserQuotaDates = async (
       method: "GET",
     },
   );
+};
+
+export type getSelfWrappedResponse200ApplicationJson = {
+  data: ResponseModelWrapped;
+  status: 200;
+};
+
+export type getSelfWrappedResponse200ApplicationXml = {
+  data: ResponseModelWrapped;
+  status: 200;
+};
+
+export type getSelfWrappedResponseSuccess = (
+  | getSelfWrappedResponse200ApplicationJson
+  | getSelfWrappedResponse200ApplicationXml
+) & {
+  headers: Headers;
+};
+export type getSelfWrappedResponse = getSelfWrappedResponseSuccess;
+
+export const getGetSelfWrappedUrl = (params?: GetSelfWrappedParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/data/self/wrapped?${stringifiedParams}`
+    : `/api/data/self/wrapped`;
+};
+
+/**
+ * @summary Get Self Wrapped
+ */
+export const getSelfWrapped = async (
+  params?: GetSelfWrappedParams,
+  options?: Parameters<typeof customFetch>[1],
+): Promise<getSelfWrappedResponse> => {
+  return customFetch<getSelfWrappedResponse>(getGetSelfWrappedUrl(params), {
+    ...options,
+    method: "GET",
+  });
 };
 
 export type getQuotaDataSummaryResponse200ApplicationJson = {

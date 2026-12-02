@@ -628,6 +628,20 @@
       "guide": "ガイド"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "2026 年の年間まとめが届きました",
+        "DESCRIPTION": "{appName} で過ごした 1 年を 1 ページで。リクエスト数、トークン数、お気に入りのモデル、いちばん忙しかった日、そしてあなたの順位。",
+        "AUTHOR": "{appName} チーム",
+        "INTRO": "毎年 12 月になると、音楽アプリがその年に聴いた曲を教えてくれます。今年は {appName} が、あなたの AI の使い方について同じことをします。ログインして <wrapped>年間まとめ</wrapped> を開くと、2026 年のすべてを 1 ページで見られます。",
+        "H_WHAT": "まとめの内容",
+        "P_WHAT": "送ったリクエストの数と使ったモデルの数、それが何トークンだったか（小説に換算したおおよその冊数つき）、いちばん使ったモデルとトップ 5、いちばん忙しかった日、{appName} をいちばんよく使う時間帯、最長の連続利用日数、そして有料モデルに使った金額。いちばん上には、今年 {appName} を使った全ユーザーの中でのあなたの順位が表示されます。",
+        "H_HOW": "集計の方法",
+        "P_HOW": "数値はダッシュボードと同じ 1 時間ごとの利用記録から集計しているので、請求額と一致します。日付と時刻はあなた自身のタイムゾーンで表示されます。無料と有料のリクエストはどちらも数えます。順位は、今年 1 回以上リクエストを送ったすべてのアカウントとリクエスト数を比べたもので、1 日に数回更新されます。",
+        "H_PRIVACY": "誰が見られるか",
+        "P_PRIVACY": "あなただけです。このページはログインが必要で、順位以外に他の人の情報は一切表示しません。自慢したいときは <s>まとめをコピー</s> ボタンで、どこにでも貼れる短い文章をコピーできます。",
+        "CTA": "<wrapped>2026 年の年間まとめ</wrapped> を開くか、<register>アカウントを作成</register> して来年のまとめを始めましょう。",
+        "META_DESCRIPTION": "{appName} 年間まとめ 2026。AI リクエスト、トークン、お気に入りのモデル、いちばん忙しかった日、順位で振り返る 1 年を 1 ページで。"
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "カスタムプロバイダーでチャットから画像と動画を作れるように",
         "DESCRIPTION": "{appName} チャットで、自分の OpenAI 互換プロバイダーの画像モデルや動画モデルを選べるようになりました。プロンプトはブラウザーから直接プロバイダーへ送られ、結果は端末に保存されます。",
@@ -3265,7 +3279,8 @@
     "BILLING": "請求",
     "SETTINGS": "設定",
     "GIFT_CARDS": "ギフトカード",
-    "CONSENTS": "同意"
+    "CONSENTS": "同意",
+    "WRAPPED": "年間まとめ"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "{appName}のお問い合わせフォーム。",
       "KEYWORDS": "お問い合わせ, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "UnoRouter で過ごしたあなたの {year} 年",
+    "SUBTITLE": "今年 UnoRouter を通じて送ったすべてを、ひとつの画面にまとめました。",
+    "REQUESTS_LABEL": "リクエスト数",
+    "REQUESTS_CAPTION": "{models, plural, other {# 種類のモデルに送信}}",
+    "TOKENS_LABEL": "トークン数",
+    "TOKENS_CAPTION": "{novels, plural, other {小説およそ # 冊分のテキスト}}",
+    "RANK_LABEL": "あなたの順位",
+    "RANK_VALUE": "上位 {percent}%",
+    "RANK_CAPTION": "今年 UnoRouter を使った {users} 人の中で",
+    "TOP_MODEL_LABEL": "いちばん使ったモデル",
+    "TOP_MODEL_CAPTION": "{requests} リクエスト、全体の {share}%",
+    "TOP_MODELS_TITLE": "よく使ったモデル トップ 5",
+    "BUSIEST_DAY_LABEL": "いちばん忙しかった日",
+    "BUSIEST_DAY_CAPTION": "1 日で {requests} リクエスト",
+    "HOUR_LABEL": "よく使う時間帯",
+    "HOUR_NIGHT": "夜型",
+    "HOUR_MORNING": "朝型",
+    "HOUR_DAY": "日中派",
+    "HOUR_EVENING": "夕方派",
+    "STREAK_LABEL": "最長連続日数",
+    "STREAK_VALUE": "{days, plural, other {# 日}}",
+    "STREAK_CAPTION": "利用日数：{active} 日。最初のリクエスト：{date}。",
+    "SPENT_LABEL": "利用金額",
+    "SPENT_CAPTION": "今年の有料モデルへの支出",
+    "SHARE": "まとめをコピー",
+    "SHARE_TEXT": "UnoRouter での {year} 年：{requests} リクエスト、{tokens} トークン、いちばん使ったモデルは {model}、ユーザー上位 {percent}%。unorouter.com",
+    "EMPTY_TITLE": "まだまとめる内容がありません",
+    "EMPTY_TEXT": "{year} 年はまだリクエストを送っていません。最初のリクエストを送って、また後で見てください。",
+    "EMPTY_CTA": "API キーを作成",
+    "ERROR": "まとめを読み込めませんでした。少ししてからもう一度お試しください。"
   }
 }

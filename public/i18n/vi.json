@@ -628,6 +628,20 @@
       "guide": "hướng dẫn"
     },
     "POSTS": {
+      "UNOROUTER_WRAPPED_2026": {
+        "TITLE": "Bản tổng kết năm 2026 của bạn đã sẵn sàng",
+        "DESCRIPTION": "Cả năm của bạn trên {appName} trong một trang. Số yêu cầu, token, các mô hình yêu thích, ngày bận rộn nhất và thứ hạng của bạn.",
+        "AUTHOR": "Đội ngũ {appName}",
+        "INTRO": "Mỗi tháng Mười Hai, ứng dụng nghe nhạc cho bạn biết mình đã nghe những gì. Năm nay {appName} làm điều tương tự với việc bạn dùng AI. Đăng nhập và mở <wrapped>bản tổng kết của bạn</wrapped> để xem toàn bộ năm 2026 trong một trang.",
+        "H_WHAT": "Bên trong có gì",
+        "P_WHAT": "Bạn đã gửi bao nhiêu yêu cầu và tới bao nhiêu mô hình, tương đương bao nhiêu token (kèm phép quy đổi ước chừng sang số cuốn tiểu thuyết), mô hình bạn dùng nhiều nhất và top 5 của bạn, ngày bận rộn nhất, khung giờ bạn dùng {appName} nhiều nhất, chuỗi ngày liên tiếp dài nhất và số tiền bạn đã chi cho các mô hình trả phí. Trên cùng là thứ hạng của bạn giữa tất cả những người đã dùng {appName} năm nay.",
+        "H_HOW": "Cách tính",
+        "P_HOW": "Các con số lấy từ cùng dữ liệu sử dụng theo giờ như bảng điều khiển của bạn, nên khớp với số tiền bạn đã được tính. Ngày và giờ theo múi giờ của chính bạn. Cả yêu cầu miễn phí lẫn trả phí đều được tính. Thứ hạng so sánh số yêu cầu của bạn với mọi tài khoản đã gửi ít nhất một yêu cầu trong năm nay và được cập nhật vài lần mỗi ngày.",
+        "H_PRIVACY": "Ai có thể xem",
+        "P_PRIVACY": "Chỉ bạn. Trang này nằm sau phần đăng nhập và không hiển thị gì về người khác ngoài thứ hạng của bạn. Nếu muốn khoe, nút <s>Sao chép bản tóm tắt</s> sẽ sao chép một đoạn văn ngắn để bạn dán ở bất kỳ đâu.",
+        "CTA": "Mở <wrapped>bản tổng kết năm 2026</wrapped> hoặc <register>tạo tài khoản</register> để bắt đầu cho năm sau.",
+        "META_DESCRIPTION": "Tổng kết {appName} 2026. Một năm của bạn với các yêu cầu AI, token, mô hình yêu thích, ngày bận rộn nhất và thứ hạng, trong một trang."
+      },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Nhà cung cấp tùy chỉnh giờ đã tạo được hình ảnh và video trong chat",
         "DESCRIPTION": "Chọn các mô hình hình ảnh và video từ nhà cung cấp tương thích OpenAI của riêng bạn trong chat {appName}. Prompt được gửi thẳng từ trình duyệt tới nhà cung cấp, và kết quả được lưu trên thiết bị của bạn.",
@@ -3265,7 +3279,8 @@
     "BILLING": "Thanh toán",
     "SETTINGS": "Cài đặt",
     "GIFT_CARDS": "Thẻ quà tặng",
-    "CONSENTS": "Đồng ý"
+    "CONSENTS": "Đồng ý",
+    "WRAPPED": "Tổng kết năm"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -7178,5 +7193,37 @@
       "DESCRIPTION": "Biểu mẫu liên hệ của {appName}.",
       "KEYWORDS": "liên hệ, {appName}"
     }
+  },
+  "WRAPPED": {
+    "TITLE": "Năm {year} của bạn trên UnoRouter",
+    "SUBTITLE": "Mọi thứ bạn đã gửi qua UnoRouter năm nay, gói gọn trong một trang.",
+    "REQUESTS_LABEL": "Yêu cầu",
+    "REQUESTS_CAPTION": "{models, plural, other {gửi tới # mô hình khác nhau}}",
+    "TOKENS_LABEL": "Token",
+    "TOKENS_CAPTION": "{novels, plural, other {lượng văn bản tương đương khoảng # cuốn tiểu thuyết}}",
+    "RANK_LABEL": "Thứ hạng của bạn",
+    "RANK_VALUE": "Top {percent}%",
+    "RANK_CAPTION": "trong số {users} người dùng UnoRouter năm nay",
+    "TOP_MODEL_LABEL": "Mô hình yêu thích",
+    "TOP_MODEL_CAPTION": "{requests} yêu cầu, chiếm {share}% tất cả những gì bạn đã gửi",
+    "TOP_MODELS_TITLE": "5 mô hình hàng đầu của bạn",
+    "BUSIEST_DAY_LABEL": "Ngày bận rộn nhất",
+    "BUSIEST_DAY_CAPTION": "{requests} yêu cầu chỉ trong một ngày",
+    "HOUR_LABEL": "Giờ yêu thích",
+    "HOUR_NIGHT": "Cú đêm",
+    "HOUR_MORNING": "Người dậy sớm",
+    "HOUR_DAY": "Người dùng ban ngày",
+    "HOUR_EVENING": "Người dùng buổi tối",
+    "STREAK_LABEL": "Chuỗi dài nhất",
+    "STREAK_VALUE": "{days, plural, other {# ngày}}",
+    "STREAK_CAPTION": "Số ngày hoạt động: {active}. Yêu cầu đầu tiên: {date}.",
+    "SPENT_LABEL": "Đã chi",
+    "SPENT_CAPTION": "cho các mô hình trả phí năm nay",
+    "SHARE": "Sao chép bản tóm tắt",
+    "SHARE_TEXT": "Năm {year} của tôi trên UnoRouter: {requests} yêu cầu, {tokens} token, mô hình yêu thích {model}, top {percent}% người dùng. unorouter.com",
+    "EMPTY_TITLE": "Chưa có gì để tổng kết",
+    "EMPTY_TEXT": "Bạn chưa gửi yêu cầu nào trong năm {year}. Hãy gửi yêu cầu đầu tiên và quay lại sau.",
+    "EMPTY_CTA": "Tạo khóa API",
+    "ERROR": "Không thể tải bản tổng kết. Vui lòng thử lại sau giây lát."
   }
 }

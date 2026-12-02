@@ -18,6 +18,7 @@ const PAGE_CHUNKS: Chunks = {
     </Link>
   ),
   settings: (chunks) => <Link href="/settings">{chunks}</Link>,
+  wrapped: (chunks) => <Link href="/wrapped">{chunks}</Link>,
   pricing: (chunks) => <Link href="/pricing">{chunks}</Link>,
   docs: (chunks) => <Link href="/docs/platform">{chunks}</Link>,
   privacy: (chunks) => <Link href="/privacy">{chunks}</Link>,
