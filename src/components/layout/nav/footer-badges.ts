@@ -19,6 +19,7 @@ export const FOOTER_BADGES: {
     src: "https://startupfa.me/badges/featured-badge.webp",
     name: "Startup Fame",
     width: 76,
+    follow: true,
   },
   {
     href: "https://dang.ai/tool/unorouter-openai-compatible-llm-gateway",
