@@ -133,6 +133,7 @@ export enum Vendor {
   MORPH = "morph",
   LGAI = "lg ai research",
   TAGFLOW = "tagflow ai",
+  BILIBILI = "bilibili",
 }
 
 export enum OS {

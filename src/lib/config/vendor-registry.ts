@@ -81,6 +81,7 @@ const VENDOR_THEMES: Record<string, VendorTheme> = {
   [Vendor.MORPH]: theme("lime", "#99d52a"),
   [Vendor.LGAI]: theme("red", "#c00c3f"),
   [Vendor.TAGFLOW]: theme("blue", "#3055a6"),
+  [Vendor.BILIBILI]: theme("sky", "#00a1d6"),
   [Vendor.LIQUID]: theme("slate", "#64748b"),
   [Vendor.CODEIUM]: theme("teal", "#09b6a2"),
   [Vendor.INCLUSIONAI]: theme("blue", "#3b82f6", {
@@ -367,6 +368,7 @@ export const VENDOR_LOADERS: Partial<Record<Vendor, IconLoader>> = {
   [Vendor.MORPH]: () => import("@lobehub/icons/es/Morph"),
   [Vendor.LGAI]: () => import("@lobehub/icons/es/LG"),
   [Vendor.TAGFLOW]: img("/images/icons/vendors/tagflow.webp", "Tagflow AI"),
+  [Vendor.BILIBILI]: () => import("@lobehub/icons/es/BilibiliIndex"),
   [Vendor.META]: () => import("@lobehub/icons/es/Meta"),
   [Vendor.MINIMAX]: () => import("@lobehub/icons/es/Minimax"),
   [Vendor.VIDU]: () => import("@lobehub/icons/es/Vidu"),
