@@ -95,9 +95,14 @@ function buildTtsBody(
   return { ...base, ...body, text: body.text.slice(0, MAX_TTS_TEXT) };
 }
 
-async function synthesize(apiKey: string, body: FishTtsBody): Promise<Blob> {
+async function synthesize(
+  apiKey: string,
+  body: FishTtsBody,
+  signal: AbortSignal,
+): Promise<Blob> {
   const res = await fetch("/api/ai/voice/fish/tts", {
     method: "POST",
+    signal,
     headers: {
       "content-type": "application/json",
       authorization: `Bearer ${apiKey.trim()}`,
@@ -124,6 +129,8 @@ const setPlayback = (v: VoicePlayback | null) =>
 let ctx: AudioContext | null = null;
 let source: AudioBufferSourceNode | null = null;
 let generation = 0;
+// Stop ends the Fish request too, so a cancelled generation is not billed in full.
+let pending: AbortController | null = null;
 let plays = 0;
 // iOS Safari can leave a context "running" with a frozen clock and no sound
 // until the tab closes; the next tap then starts over with a new one.
@@ -161,6 +168,8 @@ export function primeVoicePlayback() {
 
 export function stopVoice() {
   generation++;
+  pending?.abort();
+  pending = null;
   const playing = source;
   source = null;
   if (playing) {
@@ -216,7 +225,10 @@ export async function speak(
   setPlayback({ key, paused: false, loading: true });
   try {
     const ac = context();
-    const blob = await synthesize(settings.apiKey, body);
+    const abort = new AbortController();
+    pending = abort;
+    const blob = await synthesize(settings.apiKey, body, abort.signal);
+    if (pending === abort) pending = null;
     const buffer = await ac.decodeAudioData(await blob.arrayBuffer());
     if (mine !== generation) return;
     // A refused resume can stay pending instead of rejecting on WebKit.
@@ -261,7 +273,8 @@ export async function speak(
     }, 1000);
     setPlayback({ key, paused: false, loading: false });
   } catch (err) {
-    if (mine === generation) stopVoice();
+    if (mine !== generation) return;
+    stopVoice();
     throw err;
   }
 }
