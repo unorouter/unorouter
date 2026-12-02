@@ -199,7 +199,15 @@ export async function speak(
     asterisks: settings.asteriskAsDialogue,
     voices: body.referenceIds.length,
     model: body.model,
-    text: body.text.slice(0, 600),
+    // Speaker and length per part only: the export carries no chat text.
+    parts: body.text
+      .split(/(?=<\|speaker:\d\|>)/)
+      .slice(0, 60)
+      .map((p) => {
+        const speaker = /^<\|speaker:(\d)\|>/.exec(p)?.[1] ?? "-";
+        return `${speaker}:${p.replace(/^<\|speaker:\d\|>/, "").trim().length}`;
+      })
+      .join(" "),
   });
   const ready = unlockVoice();
   ready.catch(() => {});
