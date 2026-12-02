@@ -2251,8 +2251,11 @@ export interface Wrapped {
   busiest_day_requests: number;
   favorite_hour: number;
   first_day: string;
+  free_requests: number;
   longest_streak: number;
   models: number;
+  /** @nullable */
+  months: number[] | null;
   quota: number;
   requests: number;
   tokens: number;
