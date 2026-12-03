@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "Executar Python",
       "RUN_PYTHON_HINT": "Permite que o modelo execute Python no seu navegador para cálculos, dados e gráficos. A primeira execução baixa cerca de 10 MB."
     },
+    "LINK_READ": {
+      "READ": "Lido: {title}",
+      "FAILED": "Não foi possível ler {domain}",
+      "CHARS": "{chars, number} caracteres adicionados ao prompt.",
+      "CHARS_CUT": "Primeiros {chars, number} de {total, number} caracteres adicionados ao prompt.",
+      "NOT_ADDED": "Nada desta página foi adicionado ao prompt.",
+      "EMPTY": "A página não tem texto legível."
+    },
     "ARTIFACT": {
       "PREVIEW": "Pré-visualizar",
       "TITLE": "Pré-visualização"

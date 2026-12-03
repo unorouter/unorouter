@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "Run Python",
       "RUN_PYTHON_HINT": "Lets the model run Python in your browser for math, data and charts. The first run downloads about 10 MB."
     },
+    "LINK_READ": {
+      "READ": "Read {title}",
+      "FAILED": "Could not read {domain}",
+      "CHARS": "{chars, number} characters added to the prompt.",
+      "CHARS_CUT": "First {chars, number} of {total, number} characters added to the prompt.",
+      "NOT_ADDED": "Nothing from this page was added to the prompt.",
+      "EMPTY": "The page has no readable text."
+    },
     "ARTIFACT": {
       "PREVIEW": "Preview",
       "TITLE": "Preview"

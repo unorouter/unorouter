@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "运行 Python",
       "RUN_PYTHON_HINT": "让模型在你的浏览器中运行 Python，用于计算、数据处理和图表。首次运行会下载约 10 MB。"
     },
+    "LINK_READ": {
+      "READ": "已读取：{title}",
+      "FAILED": "无法读取 {domain}",
+      "CHARS": "已将 {chars, number} 个字符加入提示词。",
+      "CHARS_CUT": "已将 {total, number} 个字符中的前 {chars, number} 个加入提示词。",
+      "NOT_ADDED": "此页面的内容未加入提示词。",
+      "EMPTY": "此页面没有可读取的文本。"
+    },
     "ARTIFACT": {
       "PREVIEW": "预览",
       "TITLE": "预览"

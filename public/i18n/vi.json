@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "Chạy Python",
       "RUN_PYTHON_HINT": "Cho phép mô hình chạy Python trong trình duyệt để tính toán, xử lý dữ liệu và vẽ biểu đồ. Lần chạy đầu tải xuống khoảng 10 MB."
     },
+    "LINK_READ": {
+      "READ": "Đã đọc: {title}",
+      "FAILED": "Không đọc được {domain}",
+      "CHARS": "Đã thêm {chars, number} ký tự vào prompt.",
+      "CHARS_CUT": "Đã thêm {chars, number} ký tự đầu tiên trên tổng {total, number} ký tự vào prompt.",
+      "NOT_ADDED": "Không có nội dung nào từ trang này được thêm vào prompt.",
+      "EMPTY": "Trang không có văn bản đọc được."
+    },
     "ARTIFACT": {
       "PREVIEW": "Xem trước",
       "TITLE": "Bản xem trước"

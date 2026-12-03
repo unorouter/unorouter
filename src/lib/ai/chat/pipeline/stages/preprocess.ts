@@ -12,6 +12,7 @@ import type { TriggerContext } from "@/lib/ai/chat/triggers/types";
 import type { LoadedConvContext } from "@/lib/types";
 import type { AssemblerDeps } from "../deps";
 import { applyRegexScripts, type StreamMessages } from "../transforms";
+import { inlineLinkText } from "../link-read";
 
 type Preprocessed = {
   messages: StreamMessages;
@@ -25,7 +26,7 @@ export async function preprocessMessages(
 ): Promise<Preprocessed> {
   const primaryChar = convCtx?.boundCharacters[0]?.character;
 
-  const pdfInlined = await inlinePdfText(messages);
+  const pdfInlined = inlineLinkText(await inlinePdfText(messages));
   const regexScripts = parseRegexScripts(primaryChar?.regexScripts);
   let out =
     regexScripts.length > 0

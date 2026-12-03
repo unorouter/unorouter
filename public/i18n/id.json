@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "Jalankan Python",
       "RUN_PYTHON_HINT": "Model dapat menjalankan Python di browser Anda untuk hitungan, data, dan grafik. Jalankan pertama mengunduh sekitar 10 MB."
     },
+    "LINK_READ": {
+      "READ": "Dibaca: {title}",
+      "FAILED": "Tidak dapat membaca {domain}",
+      "CHARS": "{chars, number} karakter ditambahkan ke prompt.",
+      "CHARS_CUT": "{chars, number} karakter pertama dari {total, number} karakter ditambahkan ke prompt.",
+      "NOT_ADDED": "Tidak ada isi halaman ini yang ditambahkan ke prompt.",
+      "EMPTY": "Halaman ini tidak memiliki teks yang dapat dibaca."
+    },
     "ARTIFACT": {
       "PREVIEW": "Pratinjau",
       "TITLE": "Pratinjau"

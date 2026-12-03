@@ -27,8 +27,20 @@ export type ToolCallItemData = {
   errorText?: string;
 };
 
+export const linkReadData = t.Object({
+  url: t.String(),
+  title: t.Union([t.String(), t.Null()]),
+  ok: t.Boolean(),
+  chars: t.Integer({ minimum: 0 }),
+  totalChars: t.Integer({ minimum: 0 }),
+  content: t.Optional(t.String()),
+  error: t.Optional(t.String()),
+});
+export type LinkReadData = Static<typeof linkReadData>;
+
 export type PersistMessageItem =
   | { type: "text" | "reasoning"; data: { text: string } }
+  | { type: "link"; data: LinkReadData }
   | { type: "tool_call"; data: ToolCallItemData }
   | {
       type: "file" | "image";
@@ -67,6 +79,7 @@ const MESSAGE_ITEM_TYPES = [
   "image",
   "task",
   "error",
+  "link",
 ] as const;
 export type MessageItemType = (typeof MESSAGE_ITEM_TYPES)[number];
 export const isMessageItemType = isOneOf(MESSAGE_ITEM_TYPES);

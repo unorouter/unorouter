@@ -1,8 +1,10 @@
+import { Value } from "@sinclair/typebox/value";
 import type { ChatUIMessage } from "@/lib/types";
 import { rec } from "@/lib/utils/base";
-import type {
-  PersistMessageItem,
-  ToolCallItemData,
+import {
+  linkReadData,
+  type PersistMessageItem,
+  type ToolCallItemData,
 } from "@/lib/validation/chat";
 
 export type MessagePart = ChatUIMessage["parts"][number];
@@ -178,6 +180,11 @@ export function partsToItems(parts: MessagePart[]): PersistMessageItem[] {
       });
     } else if (part.type === "data-error") {
       out.push({ type: "error", data: errorData(rec(part.data) ?? {}) });
+    } else if (
+      part.type === "data-link" &&
+      Value.Check(linkReadData, part.data)
+    ) {
+      out.push({ type: "link", data: part.data });
     }
   }
   return out;
@@ -239,6 +246,10 @@ export function itemsToParts(items: ApiMessage["items"]): MessagePart[] {
         break;
       case "error":
         parts.push({ type: "data-error", data: errorData(data) });
+        break;
+      case "link":
+        if (Value.Check(linkReadData, data))
+          parts.push({ type: "data-link", data });
         break;
       case "task":
         parts.push({

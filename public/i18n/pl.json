@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "Uruchom Pythona",
       "RUN_PYTHON_HINT": "Pozwala modelowi uruchamiać Pythona w przeglądarce do obliczeń, danych i wykresów. Pierwsze uruchomienie pobiera około 10 MB."
     },
+    "LINK_READ": {
+      "READ": "Przeczytano: {title}",
+      "FAILED": "Nie udało się odczytać {domain}",
+      "CHARS": "Dodano do promptu {chars, number} znaków.",
+      "CHARS_CUT": "Dodano do promptu pierwsze {chars, number} z {total, number} znaków.",
+      "NOT_ADDED": "Nic z tej strony nie zostało dodane do promptu.",
+      "EMPTY": "Strona nie zawiera czytelnego tekstu."
+    },
     "ARTIFACT": {
       "PREVIEW": "Podgląd",
       "TITLE": "Podgląd"

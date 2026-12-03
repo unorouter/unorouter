@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "Python ausführen",
       "RUN_PYTHON_HINT": "Das Modell kann Python in deinem Browser ausführen, für Rechnungen, Daten und Diagramme. Der erste Lauf lädt etwa 10 MB herunter."
     },
+    "LINK_READ": {
+      "READ": "Gelesen: {title}",
+      "FAILED": "{domain} konnte nicht gelesen werden",
+      "CHARS": "{chars, number} Zeichen in den Prompt übernommen.",
+      "CHARS_CUT": "Die ersten {chars, number} von {total, number} Zeichen in den Prompt übernommen.",
+      "NOT_ADDED": "Von dieser Seite wurde nichts in den Prompt übernommen.",
+      "EMPTY": "Die Seite enthält keinen lesbaren Text."
+    },
     "ARTIFACT": {
       "PREVIEW": "Vorschau",
       "TITLE": "Vorschau"

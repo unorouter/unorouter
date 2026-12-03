@@ -70,6 +70,7 @@ import {
   buildToolSet,
   MAX_TOOL_STEPS,
 } from "@/components/pages/sidebar/chat/runtime/tools/registry";
+import { readMessageLinks } from "@/components/pages/sidebar/chat/runtime/tools/link-read";
 
 type SendOptions = Parameters<ChatTransport<ChatUIMessage>["sendMessages"]>[0];
 
@@ -509,8 +510,14 @@ export function makeRoutingTransport(
   });
 
   return {
-    sendMessages: async (options) => {
-      onSend?.(options.messages);
+    sendMessages: async (sent) => {
+      const messages = await readMessageLinks(
+        sent.messages,
+        sent.trigger,
+        getConvId(),
+      );
+      const options = { ...sent, messages };
+      onSend?.(messages);
       const modelId = chatStore.get(chatModelAtom) ?? "";
       if (!isCustomModelId(modelId) && (await isMediaModel(modelId)))
         return mediaTransport.sendMessages(options);

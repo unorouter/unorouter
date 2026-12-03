@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "Python を実行",
       "RUN_PYTHON_HINT": "モデルがブラウザ内で Python を実行し、計算・データ処理・グラフ作成ができます。初回は約 10 MB をダウンロードします。"
     },
+    "LINK_READ": {
+      "READ": "読み込み済み：{title}",
+      "FAILED": "{domain} を読み込めませんでした",
+      "CHARS": "{chars, number} 文字をプロンプトに追加しました。",
+      "CHARS_CUT": "{total, number} 文字のうち先頭 {chars, number} 文字をプロンプトに追加しました。",
+      "NOT_ADDED": "このページの内容はプロンプトに追加されていません。",
+      "EMPTY": "このページには読み取れるテキストがありません。"
+    },
     "ARTIFACT": {
       "PREVIEW": "プレビュー",
       "TITLE": "プレビュー"

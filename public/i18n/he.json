@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "הרצת Python",
       "RUN_PYTHON_HINT": "מאפשר למודל להריץ Python בדפדפן שלך לחישובים, נתונים ותרשימים. ההרצה הראשונה מורידה כ-10 MB."
     },
+    "LINK_READ": {
+      "READ": "נקרא: {title}",
+      "FAILED": "לא ניתן לקרוא את {domain}",
+      "CHARS": "{chars, number} תווים נוספו לפרומפט.",
+      "CHARS_CUT": "{chars, number} התווים הראשונים מתוך {total, number} נוספו לפרומפט.",
+      "NOT_ADDED": "שום דבר מהדף הזה לא נוסף לפרומפט.",
+      "EMPTY": "בדף אין טקסט קריא."
+    },
     "ARTIFACT": {
       "PREVIEW": "תצוגה מקדימה",
       "TITLE": "תצוגה מקדימה"

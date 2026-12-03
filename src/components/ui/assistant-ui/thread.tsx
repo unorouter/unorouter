@@ -69,6 +69,7 @@ import { ToolFallback } from "@/components/ui/assistant-ui/tool-fallback";
 import { CHAT_TOOLS } from "@/components/pages/sidebar/chat/runtime/tools/registry";
 import { DocumentFileCard } from "@/components/pages/sidebar/chat/runtime/tools/documents/document-card";
 import { PythonOutputCard } from "@/components/pages/sidebar/chat/runtime/tools/python/output-card";
+import { LinkReadChip } from "@/components/pages/sidebar/chat/runtime/tools/link-read-chip";
 import { OWN_PURPOSE_OBJECTED } from "@/lib/api/own-purpose";
 import { msg, NONE_VALUE, type TranslationKey } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
@@ -1636,7 +1637,12 @@ const UserMessage: FC = () => {
             <UserMessageAttachments />
 
             <div className="aui-user-message-content peer bg-bubble-user text-foreground col-start-2 row-start-3 max-w-full rounded-2xl px-4 py-2.5 wrap-break-word empty:hidden">
-              <MessagePrimitive.Parts components={{ Text: MarkdownText }} />
+              <MessagePrimitive.Parts
+                components={{
+                  Text: MarkdownText,
+                  data: { by_name: { link: LinkReadChip } },
+                }}
+              />
             </div>
 
             <div className="aui-user-message-footer col-span-full col-start-1 row-start-4 flex min-h-6 items-center justify-end gap-2 peer-empty:hidden">

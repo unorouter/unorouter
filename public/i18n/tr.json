@@ -4249,6 +4249,14 @@
       "RUN_PYTHON": "Python çalıştır",
       "RUN_PYTHON_HINT": "Modelin hesaplama, veri ve grafikler için tarayıcınızda Python çalıştırmasını sağlar. İlk çalıştırma yaklaşık 10 MB indirir."
     },
+    "LINK_READ": {
+      "READ": "Okundu: {title}",
+      "FAILED": "{domain} okunamadı",
+      "CHARS": "Prompta {chars, number} karakter eklendi.",
+      "CHARS_CUT": "Prompta {total, number} karakterin ilk {chars, number} karakteri eklendi.",
+      "NOT_ADDED": "Bu sayfadan prompta hiçbir şey eklenmedi.",
+      "EMPTY": "Sayfada okunabilir metin yok."
+    },
     "ARTIFACT": {
       "PREVIEW": "Önizle",
       "TITLE": "Önizleme"
