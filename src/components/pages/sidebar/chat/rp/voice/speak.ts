@@ -26,7 +26,20 @@ function speechText(raw: string): string {
     .replace(/[*_`#~|>]+/g, "")
     .replace(/[ \t]+/g, " ")
     .replace(/\n{2,}/g, "\n")
+    .replace(CAPS_RUN_RE, unshout)
     .trim();
+}
+
+// Voices read capitals as shouting or spell them out. A lone word of three
+// letters or fewer stays, since that is usually an acronym (OK, FBI).
+const CAPS_RUN_RE =
+  /\b[A-Z]{2,}(?:['\u2019][A-Z]+)?\b(?:[^\S\n]+[A-Z]+(?:['\u2019][A-Z]+)?\b)*/g;
+
+function unshout(run: string, offset: number, all: string): string {
+  if (!/\s/.test(run) && run.length <= 3) return run;
+  const lower = run.toLowerCase().replace(/\bi\b/g, "I");
+  const starts = /(^|[.!?\n"\u201c\u00ab])[^\S\n]*$/.test(all.slice(0, offset));
+  return starts ? lower[0]!.toUpperCase() + lower.slice(1) : lower;
 }
 
 // Single asterisks only: **bold** stays narration.

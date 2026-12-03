@@ -174,8 +174,8 @@ export function VoiceSettingsDialog(props: {
               label={t("CHAT.VOICE.SPEED")}
               min={0.5}
               max={2}
-              step={0.1}
-              format={(v) => `${v.toFixed(1)}x`}
+              step={0.05}
+              format={(v) => `${v.toFixed(2)}x`}
             />
             <SliderField
               control={form.control}
@@ -183,7 +183,7 @@ export function VoiceSettingsDialog(props: {
               label={t("CHAT.VOICE.VOLUME")}
               min={-20}
               max={20}
-              step={1}
+              step={0.5}
               format={(v) => `${v > 0 ? "+" : ""}${v} dB`}
             />
             <MyFormSwitch
