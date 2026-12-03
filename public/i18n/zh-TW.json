@@ -4700,6 +4700,8 @@
       "READ_SPLIT": "旁白和對白用兩種聲音",
       "SPEED": "語速",
       "VOLUME": "音量",
+      "NARRATOR_SPEED": "旁白語速",
+      "NARRATOR_VOLUME": "旁白音量",
       "AUTOPLAY": "自動朗讀回覆",
       "AUTOPLAY_HINT": "每則新回覆完成後立即朗讀。",
       "TEST": "試聽聲音",

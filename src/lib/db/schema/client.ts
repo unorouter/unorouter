@@ -119,6 +119,8 @@ export const voiceSettings = sqliteTable("voice_settings", {
     .default(false),
   speed: real("speed").notNull().default(1),
   volume: real("volume").notNull().default(0),
+  narratorSpeed: real("narrator_speed").notNull().default(1),
+  narratorVolume: real("narrator_volume").notNull().default(0),
   autoplay: integer("autoplay", { mode: "boolean" }).notNull().default(false),
   createdAt: integer("created_at", { mode: "timestamp_ms" })
     .notNull()

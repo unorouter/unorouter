@@ -22,6 +22,8 @@ export const voiceSettingsForm = t.Object({
   asteriskAsDialogue: t.Boolean({ default: false }),
   speed: t.Number({ minimum: 0.5, maximum: 2, default: 1 }),
   volume: t.Number({ minimum: -20, maximum: 20, default: 0 }),
+  narratorSpeed: t.Number({ minimum: 0.5, maximum: 2, default: 1 }),
+  narratorVolume: t.Number({ minimum: -20, maximum: 20, default: 0 }),
   autoplay: t.Boolean({ default: false }),
 });
 export type VoiceSettingsForm = Static<typeof voiceSettingsForm>;

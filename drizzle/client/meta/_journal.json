@@ -162,6 +162,13 @@
       "when": 1796082750519,
       "tag": "0022_hard_dragon_lord",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1796337025139,
+      "tag": "0023_outgoing_ravenous",
+      "breakpoints": true
     }
   ]
 }

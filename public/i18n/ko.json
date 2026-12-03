@@ -4700,6 +4700,8 @@
       "READ_SPLIT": "서술과 대사를 두 음성으로",
       "SPEED": "속도",
       "VOLUME": "볼륨",
+      "NARRATOR_SPEED": "내레이터 속도",
+      "NARRATOR_VOLUME": "내레이터 볼륨",
       "AUTOPLAY": "답변 자동 읽기",
       "AUTOPLAY_HINT": "새 답변이 끝나는 즉시 소리 내어 읽습니다.",
       "TEST": "음성 테스트",

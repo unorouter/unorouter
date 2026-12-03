@@ -4700,6 +4700,8 @@
       "READ_SPLIT": "地の文とセリフを2つの声で",
       "SPEED": "速度",
       "VOLUME": "音量",
+      "NARRATOR_SPEED": "ナレーターの速度",
+      "NARRATOR_VOLUME": "ナレーターの音量",
       "AUTOPLAY": "返信を自動で読み上げる",
       "AUTOPLAY_HINT": "新しい返信が完了するとすぐに読み上げます。",
       "TEST": "声をテスト",

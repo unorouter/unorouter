@@ -4700,6 +4700,8 @@
       "READ_SPLIT": "Narasi dan dialog dengan dua suara",
       "SPEED": "Kecepatan",
       "VOLUME": "Volume",
+      "NARRATOR_SPEED": "Kecepatan narator",
+      "NARRATOR_VOLUME": "Volume narator",
       "AUTOPLAY": "Bacakan balasan otomatis",
       "AUTOPLAY_HINT": "Membacakan setiap balasan baru begitu selesai.",
       "TEST": "Coba suara",

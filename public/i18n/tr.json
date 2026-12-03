@@ -4700,6 +4700,8 @@
       "READ_SPLIT": "Anlatım ve diyalog iki ayrı sesle",
       "SPEED": "Hız",
       "VOLUME": "Ses düzeyi",
+      "NARRATOR_SPEED": "Anlatıcı hızı",
+      "NARRATOR_VOLUME": "Anlatıcı ses düzeyi",
       "AUTOPLAY": "Yanıtları otomatik oku",
       "AUTOPLAY_HINT": "Her yeni yanıtı biter bitmez sesli okur.",
       "TEST": "Sesi dene",

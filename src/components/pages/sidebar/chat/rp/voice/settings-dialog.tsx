@@ -186,6 +186,28 @@ export function VoiceSettingsDialog(props: {
               step={0.5}
               format={(v) => `${v > 0 ? "+" : ""}${v} dB`}
             />
+            {form.watch("readMode") === "split" && (
+              <>
+                <SliderField
+                  control={form.control}
+                  name="narratorSpeed"
+                  label={t("CHAT.VOICE.NARRATOR_SPEED")}
+                  min={0.5}
+                  max={2}
+                  step={0.05}
+                  format={(v) => `${v.toFixed(2)}x`}
+                />
+                <SliderField
+                  control={form.control}
+                  name="narratorVolume"
+                  label={t("CHAT.VOICE.NARRATOR_VOLUME")}
+                  min={-20}
+                  max={20}
+                  step={0.5}
+                  format={(v) => `${v > 0 ? "+" : ""}${v} dB`}
+                />
+              </>
+            )}
             <MyFormSwitch
               control={form.control}
               name="autoplay"
@@ -224,7 +246,7 @@ export function VoiceSettingsDialog(props: {
 
 function SliderField(props: {
   control: Control<VoiceSettingsForm>;
-  name: "speed" | "volume";
+  name: "speed" | "volume" | "narratorSpeed" | "narratorVolume";
   label: string;
   min: number;
   max: number;

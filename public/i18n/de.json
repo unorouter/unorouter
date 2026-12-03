@@ -4700,6 +4700,8 @@
       "READ_SPLIT": "Erzählung und Dialog mit zwei Stimmen",
       "SPEED": "Tempo",
       "VOLUME": "Lautstärke",
+      "NARRATOR_SPEED": "Erzählertempo",
+      "NARRATOR_VOLUME": "Erzählerlautstärke",
       "AUTOPLAY": "Antworten automatisch vorlesen",
       "AUTOPLAY_HINT": "Liest jede neue Antwort vor, sobald sie fertig ist.",
       "TEST": "Stimme testen",

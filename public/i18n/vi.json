@@ -4700,6 +4700,8 @@
       "READ_SPLIT": "Lời kể và lời thoại bằng hai giọng",
       "SPEED": "Tốc độ",
       "VOLUME": "Âm lượng",
+      "NARRATOR_SPEED": "Tốc độ người dẫn chuyện",
+      "NARRATOR_VOLUME": "Âm lượng người dẫn chuyện",
       "AUTOPLAY": "Tự động đọc câu trả lời",
       "AUTOPLAY_HINT": "Đọc to mỗi câu trả lời mới ngay khi hoàn tất.",
       "TEST": "Thử giọng",

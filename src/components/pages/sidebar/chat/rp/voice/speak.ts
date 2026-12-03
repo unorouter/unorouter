@@ -129,6 +129,10 @@ function buildTtsBodies(
   }
   return runs.map((r) => ({
     ...base,
+    ...(!r.quoted && {
+      speed: settings.narratorSpeed,
+      volume: settings.narratorVolume,
+    }),
     text: r.text,
     referenceIds: [r.quoted ? voice : narrator],
   }));
