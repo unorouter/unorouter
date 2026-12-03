@@ -64,13 +64,13 @@ function segments(text: string): Segment[] {
 const isFishModel = (m: string): m is FishTtsBody["model"] =>
   FISH_MODELS.some((x) => x === m);
 
-// Split mode speaks narration and dialogue in two voices in one request, using
-// Fish's speaker tags; any other case is a single voice.
-function buildTtsBody(
+// Split mode sends one request per run of a voice and joins the audio. Fish's
+// in-request speaker tags drift and read lines in the wrong voice.
+function buildTtsBodies(
   settings: VoiceSettingsRow,
   rawText: string,
   characterVoiceId: string | null,
-): FishTtsBody | null {
+): FishTtsBody[] {
   const text = speechText(
     settings.asteriskAsDialogue
       ? rawText.replace(ASTERISK_RE, "\u201c$1\u201d")
@@ -84,28 +84,73 @@ function buildTtsBody(
     speed: settings.speed,
     volume: settings.volume,
   };
-  let body: Omit<FishTtsBody, keyof typeof base>;
+  const ref = (id: string | null) => (id ? [id] : []);
   if (settings.readMode === "dialogue") {
-    const spoken = segs.filter((s) => s.quoted).map((s) => s.text);
-    body = { text: spoken.join(" "), referenceIds: voice ? [voice] : [] };
-  } else if (
-    settings.readMode === "split" &&
-    voice &&
-    narrator &&
-    voice !== narrator &&
-    segs.some((s) => s.quoted)
-  ) {
-    body = {
-      text: segs
-        .map((s) => `<|speaker:${s.quoted ? 1 : 0}|>${s.text}`)
-        .join(" "),
-      referenceIds: [narrator, voice],
-    };
-  } else {
-    body = { text, referenceIds: voice ? [voice] : [] };
+    const spoken = segs
+      .filter((s) => s.quoted)
+      .map((s) => s.text)
+      .join(" ");
+    return spoken.trim()
+      ? [
+          {
+            ...base,
+            text: spoken.slice(0, MAX_TTS_TEXT),
+            referenceIds: ref(voice),
+          },
+        ]
+      : [];
   }
-  if (!body.text.trim()) return null;
-  return { ...base, ...body, text: body.text.slice(0, MAX_TTS_TEXT) };
+  if (
+    settings.readMode !== "split" ||
+    !voice ||
+    !narrator ||
+    voice === narrator ||
+    !segs.some((s) => s.quoted)
+  ) {
+    return text.trim()
+      ? [
+          {
+            ...base,
+            text: text.slice(0, MAX_TTS_TEXT),
+            referenceIds: ref(voice),
+          },
+        ]
+      : [];
+  }
+  const runs: { quoted: boolean; text: string }[] = [];
+  let budget = MAX_TTS_TEXT;
+  for (const s of segs) {
+    if (budget <= 0) break;
+    const part = s.text.slice(0, budget);
+    budget -= part.length + 1;
+    const last = runs.at(-1);
+    if (last && last.quoted === s.quoted) last.text += ` ${part}`;
+    else runs.push({ quoted: s.quoted, text: part });
+  }
+  return runs.map((r) => ({
+    ...base,
+    text: r.text,
+    referenceIds: [r.quoted ? voice : narrator],
+  }));
+}
+
+function joinBuffers(ac: AudioContext, parts: AudioBuffer[]): AudioBuffer {
+  if (parts.length === 1) return parts[0]!;
+  const channels = Math.max(...parts.map((b) => b.numberOfChannels));
+  const out = ac.createBuffer(
+    channels,
+    parts.reduce((n, b) => n + b.length, 0),
+    parts[0]!.sampleRate,
+  );
+  let at = 0;
+  for (const b of parts) {
+    for (let c = 0; c < channels; c++)
+      out
+        .getChannelData(c)
+        .set(b.getChannelData(Math.min(c, b.numberOfChannels - 1)), at);
+    at += b.length;
+  }
+  return out;
 }
 
 async function synthesize(
@@ -214,20 +259,19 @@ export async function speak(
   text: string,
   characterVoiceId: string | null,
 ): Promise<void> {
-  const body = buildTtsBody(settings, text, characterVoiceId);
-  if (!body) return;
+  const bodies = buildTtsBodies(settings, text, characterVoiceId);
+  if (bodies.length === 0) return;
   logChatDebug("voice.request", {
     mode: settings.readMode,
     asterisks: settings.asteriskAsDialogue,
-    voices: body.referenceIds.length,
-    model: body.model,
-    // Speaker and length per part only: the export carries no chat text.
-    parts: body.text
-      .split(/(?=<\|speaker:\d\|>)/)
+    model: bodies[0]!.model,
+    // Voice and length per request only: the export carries no chat text.
+    parts: bodies
       .slice(0, 60)
-      .map((p) => {
-        const speaker = /^<\|speaker:(\d)\|>/.exec(p)?.[1] ?? "-";
-        return `${speaker}:${p.replace(/^<\|speaker:\d\|>/, "").trim().length}`;
+      .map((b) => {
+        const v = b.referenceIds[0];
+        const who = !v ? "-" : v === settings.narratorVoiceId ? "0" : "1";
+        return `${who}:${b.text.length}`;
       })
       .join(" "),
   });
@@ -240,9 +284,23 @@ export async function speak(
     const ac = context();
     const abort = new AbortController();
     pending = abort;
-    const blob = await synthesize(settings.apiKey, body, abort.signal);
+    const blobs: Blob[] = [];
+    // A few at a time: a long reply has dozens of runs and Fish rate limits.
+    for (let i = 0; i < bodies.length; i += 4)
+      blobs.push(
+        ...(await Promise.all(
+          bodies
+            .slice(i, i + 4)
+            .map((b) => synthesize(settings.apiKey, b, abort.signal)),
+        )),
+      );
     if (pending === abort) pending = null;
-    const buffer = await ac.decodeAudioData(await blob.arrayBuffer());
+    const buffer = joinBuffers(
+      ac,
+      await Promise.all(
+        blobs.map(async (b) => ac.decodeAudioData(await b.arrayBuffer())),
+      ),
+    );
     if (mine !== generation) return;
     // A refused resume can stay pending instead of rejecting on WebKit.
     const started = await Promise.race([
@@ -270,8 +328,8 @@ export async function speak(
       bufferRate: buffer.sampleRate,
       channels: buffer.numberOfChannels,
       seconds: Math.round(buffer.duration * 10) / 10,
-      bytes: blob.size,
-      type: blob.type,
+      bytes: blobs.reduce((n, b) => n + b.size, 0),
+      requests: blobs.length,
       plays,
     });
     setTimeout(() => {
