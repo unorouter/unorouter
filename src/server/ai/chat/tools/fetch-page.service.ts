@@ -2,6 +2,7 @@ import { msg } from "@/lib/config/constants";
 import { FetchRefusedError, safeFetchFollow } from "@/lib/config/safe-fetch";
 import { extractPdfText } from "@/lib/ai/chat/pipeline/pdf-extract";
 import type { FetchPageBody } from "@/lib/validation/chat";
+import { rec, safeJsonParse } from "@/lib/utils/base";
 
 const MAX_HTML_BYTES = 3 * 1024 * 1024;
 const MAX_PDF_BYTES = 15 * 1024 * 1024;
@@ -18,7 +19,13 @@ async function htmlToMarkdown(html: string, url: string) {
       import("turndown"),
     ]);
   // Readability rewrites the document it reads, so the fallback parses afresh.
-  const article = new Readability(parseHTML(html).document).parse();
+  const article = (() => {
+    try {
+      return new Readability(parseHTML(html).document).parse();
+    } catch {
+      return null;
+    }
+  })();
   const { document } = parseHTML(html);
   const title = document.title?.trim() || null;
   let body = article?.content ?? null;
@@ -27,7 +34,7 @@ async function htmlToMarkdown(html: string, url: string) {
       "script, style, noscript, nav, footer, aside, svg",
     ))
       el.remove();
-    body = document.body?.innerHTML ?? html;
+    body = document.body?.innerHTML || html;
   }
   const turndown = new TurndownService({
     headingStyle: "atx",
@@ -41,7 +48,47 @@ async function htmlToMarkdown(html: string, url: string) {
   };
 }
 
+// Fandom puts every article behind a Cloudflare challenge that answers a server
+// 403, while its MediaWiki API stays open and returns the same article.
+function fandomApiUrl(url: string): string | null {
+  const u = URL.parse(url);
+  if (!u?.hostname.endsWith(".fandom.com") || !u.pathname.startsWith("/wiki/"))
+    return null;
+  const page = decodeURIComponent(u.pathname.slice("/wiki/".length));
+  if (!page) return null;
+  const params = new URLSearchParams({
+    action: "parse",
+    page,
+    prop: "text|displaytitle",
+    format: "json",
+    formatversion: "2",
+    redirects: "1",
+  });
+  return `${u.origin}/api.php?${params}`;
+}
+
+async function fetchFandom(apiUrl: string, url: string) {
+  const res = await safeFetchFollow(apiUrl, {
+    headers: { "user-agent": USER_AGENT, accept: "application/json" },
+    maxBytes: MAX_HTML_BYTES,
+  });
+  const parsed = rec(
+    rec(safeJsonParse<unknown>(res.buffer.toString("utf8"), null))?.parse,
+  );
+  if (res.status >= 400 || typeof parsed?.text !== "string")
+    throw new FetchRefusedError(msg("ERRORS.UPSTREAM_FETCH_FAILED"));
+  const page = await htmlToMarkdown(parsed.text, url);
+  const title =
+    typeof parsed.title === "string" ? parsed.title : (page.title ?? null);
+  return { title, text: page.markdown };
+}
+
 export async function fetchPage(body: FetchPageBody) {
+  const fandom = fandomApiUrl(body.url);
+  if (fandom) {
+    const page = await fetchFandom(fandom, body.url);
+    return slicePage(body, body.url, page.title, page.text);
+  }
   const res = await safeFetchFollow(body.url, {
     headers: {
       "user-agent": USER_AGENT,
@@ -75,10 +122,19 @@ export async function fetchPage(body: FetchPageBody) {
     throw new FetchRefusedError(msg("ERRORS.UNSUPPORTED_CONTENT"));
   }
 
+  return slicePage(body, res.finalUrl, title, text);
+}
+
+function slicePage(
+  body: FetchPageBody,
+  url: string,
+  title: string | null,
+  text: string,
+) {
   const start = Math.min(body.start ?? 0, text.length);
   const slice = text.slice(start, start + PAGE_CHARS);
   return {
-    url: res.finalUrl,
+    url,
     title,
     totalChars: text.length,
     start,
