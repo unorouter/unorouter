@@ -138,25 +138,6 @@ function buildTtsBodies(
   }));
 }
 
-function joinBuffers(ac: AudioContext, parts: AudioBuffer[]): AudioBuffer {
-  if (parts.length === 1) return parts[0]!;
-  const channels = Math.max(...parts.map((b) => b.numberOfChannels));
-  const out = ac.createBuffer(
-    channels,
-    parts.reduce((n, b) => n + b.length, 0),
-    parts[0]!.sampleRate,
-  );
-  let at = 0;
-  for (const b of parts) {
-    for (let c = 0; c < channels; c++)
-      out
-        .getChannelData(c)
-        .set(b.getChannelData(Math.min(c, b.numberOfChannels - 1)), at);
-    at += b.length;
-  }
-  return out;
-}
-
 async function synthesize(
   apiKey: string,
   body: FishTtsBody,
@@ -186,47 +167,60 @@ export const voicePlaybackAtom = atom<VoicePlayback | null>(null);
 const setPlayback = (v: VoicePlayback | null) =>
   chatStore.set(voicePlaybackAtom, v);
 
-// iOS only lets audio start without a tap once a tap has resumed the context,
-// so one AudioContext is resumed on the first touch and reused.
-let ctx: AudioContext | null = null;
-let source: AudioBufferSourceNode | null = null;
+// One element plays every clip in turn. iOS lets it start after awaits once a
+// tap has started it, and Web Audio there freezes its clock for good after
+// enough playback (WebKit 263627, 276687, 230192), until the tab is closed.
+let audio: HTMLAudioElement | null = null;
+let current: string | null = null;
+let queue: string[] = [];
 let generation = 0;
 // Stop ends the Fish request too, so a cancelled generation is not billed in full.
 let pending: AbortController | null = null;
 let plays = 0;
-// iOS Safari can leave a context "running" with a frozen clock and no sound
-// until the tab closes; the next tap then starts over with a new one.
-let wedged = false;
 
-function context(): AudioContext {
-  const state: string | undefined = ctx?.state;
-  if (ctx && (wedged || state === "closed" || state === "interrupted")) {
-    logChatDebug("voice.context_replaced", { state, wedged, plays });
-    void ctx.close().catch(() => {});
-    ctx = null;
-    source = null;
-    wedged = false;
-  }
-  if (!ctx) ctx = new AudioContext();
-  return ctx;
+const SILENCE =
+  "data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA";
+
+function element(): HTMLAudioElement {
+  if (audio) return audio;
+  const el = new Audio();
+  el.preload = "auto";
+  el.onended = () => {
+    if (!current) return;
+    void playNext()?.catch(() => stopVoice());
+  };
+  el.onerror = () => {
+    if (!current) return;
+    logChatDebug("voice.error", { code: el.error?.code ?? null, plays });
+    void playNext()?.catch(() => stopVoice());
+  };
+  audio = el;
+  return el;
 }
 
-// iOS leaves a context that sat in a hidden tab with a frozen clock, so an idle
-// one is dropped and the next tap starts a fresh one.
-if (typeof document !== "undefined")
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden || source || !ctx) return;
-    void ctx.close().catch(() => {});
-    ctx = null;
-    wedged = false;
-  });
+function playNext(): Promise<void> | undefined {
+  if (current) URL.revokeObjectURL(current);
+  current = queue.shift() ?? null;
+  if (!current) {
+    stopVoice();
+    return;
+  }
+  const el = element();
+  el.src = current;
+  return el.play();
+}
+
+// Every tap path calls this before its first await: the play() has to run
+// inside the gesture for iOS to allow the element later.
+export function unlockVoice(): Promise<void> {
+  const el = element();
+  if (current && !el.paused) return Promise.resolve();
+  el.src = SILENCE;
+  return el.play();
+}
+export const AUDIO_BLOCKED = msg("ERRORS.VOICE_AUDIO_BLOCKED");
 
 let primeArmed = false;
-
-// WebKit refuses a resume that runs after an await ("Failed to start the audio
-// device"), so every tap path calls this before its first await.
-export const unlockVoice = () => context().resume();
-export const AUDIO_BLOCKED = msg("ERRORS.VOICE_AUDIO_BLOCKED");
 
 export function primeVoicePlayback() {
   if (primeArmed || typeof window === "undefined") return;
@@ -242,29 +236,28 @@ export function stopVoice() {
   generation++;
   pending?.abort();
   pending = null;
-  const playing = source;
-  source = null;
-  if (playing) {
-    playing.onended = null;
-    playing.stop();
+  for (const url of queue) URL.revokeObjectURL(url);
+  queue = [];
+  if (current) {
+    URL.revokeObjectURL(current);
+    current = null;
+    audio?.pause();
   }
   setPlayback(null);
 }
 
-// Suspending the context freezes the one source in place; resuming continues
-// it without asking Fish again.
 export function pauseVoice() {
-  const current = chatStore.get(voicePlaybackAtom);
-  if (!ctx || !source || !current) return;
-  void ctx.suspend();
-  setPlayback({ key: current.key, paused: true, loading: false });
+  const playing = chatStore.get(voicePlaybackAtom);
+  if (!audio || !current || !playing) return;
+  audio.pause();
+  setPlayback({ key: playing.key, paused: true, loading: false });
 }
 
 export function resumeVoice() {
-  const current = chatStore.get(voicePlaybackAtom);
-  if (!ctx || !source || !current) return;
-  void ctx.resume();
-  setPlayback({ key: current.key, paused: false, loading: false });
+  const playing = chatStore.get(voicePlaybackAtom);
+  if (!audio || !current || !playing) return;
+  void audio.play().catch(() => {});
+  setPlayback({ key: playing.key, paused: false, loading: false });
 }
 
 export async function speak(
@@ -295,7 +288,6 @@ export async function speak(
   const mine = generation;
   setPlayback({ key, paused: false, loading: true });
   try {
-    const ac = context();
     const abort = new AbortController();
     pending = abort;
     const blobs: Blob[] = [];
@@ -309,14 +301,8 @@ export async function speak(
         )),
       );
     if (pending === abort) pending = null;
-    const buffer = joinBuffers(
-      ac,
-      await Promise.all(
-        blobs.map(async (b) => ac.decodeAudioData(await b.arrayBuffer())),
-      ),
-    );
     if (mine !== generation) return;
-    // A refused resume can stay pending instead of rejecting on WebKit.
+    // A refused play can stay pending instead of rejecting on WebKit.
     const started = await Promise.race([
       ready.then(
         () => true,
@@ -325,41 +311,23 @@ export async function speak(
       new Promise<false>((r) => setTimeout(() => r(false), 4000)),
     ]);
     if (mine !== generation) return;
-    if (!started || ac.state !== "running") throw new Error(AUDIO_BLOCKED);
-    const node = ac.createBufferSource();
-    node.buffer = buffer;
-    node.connect(ac.destination);
-    node.onended = () => {
-      if (source === node) stopVoice();
-    };
-    source = node;
-    const startedAt = ac.currentTime;
-    node.start();
+    if (!started) throw new Error(AUDIO_BLOCKED);
+    queue = blobs.map((b) => URL.createObjectURL(b));
     plays++;
     logChatDebug("voice.play", {
-      state: ac.state,
-      contextRate: ac.sampleRate,
-      bufferRate: buffer.sampleRate,
-      channels: buffer.numberOfChannels,
-      seconds: Math.round(buffer.duration * 10) / 10,
       bytes: blobs.reduce((n, b) => n + b.size, 0),
       requests: blobs.length,
       plays,
     });
-    setPlayback({ key, paused: false, loading: false });
-    await new Promise((r) => setTimeout(r, 1000));
-    if (source !== node || chatStore.get(voicePlaybackAtom)?.paused) return;
-    const advanced = ac.currentTime - startedAt;
-    logChatDebug("voice.clock", {
-      state: ac.state,
-      advanced: Math.round(advanced * 100) / 100,
-      plays,
-    });
-    // A frozen clock plays nothing while the button shows pause.
-    if (advanced < 0.2) {
-      wedged = true;
+    await playNext()?.catch(() => {
       throw new Error(AUDIO_BLOCKED);
-    }
+    });
+    setPlayback({ key, paused: false, loading: false });
+    const el = element();
+    setTimeout(() => {
+      if (mine === generation)
+        logChatDebug("voice.clock", { advanced: el.currentTime, plays });
+    }, 1000);
   } catch (err) {
     if (mine !== generation) return;
     stopVoice();
