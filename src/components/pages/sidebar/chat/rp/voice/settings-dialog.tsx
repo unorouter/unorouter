@@ -146,28 +146,6 @@ export function VoiceSettingsDialog(props: {
               label={t("CHAT.VOICE.VOICE")}
               hint={t("CHAT.VOICE.VOICE_HINT")}
             />
-            <MyFormKeyedSelect
-              control={form.control}
-              name="readMode"
-              label={t("CHAT.VOICE.READ_MODE")}
-              fallback="all"
-              optionKeys={READ_MODE_KEYS}
-            />
-            <MyFormSwitch
-              control={form.control}
-              name="asteriskAsDialogue"
-              label={t("CHAT.VOICE.ASTERISK_DIALOGUE")}
-              description={t("CHAT.VOICE.ASTERISK_DIALOGUE_HINT")}
-            />
-            {form.watch("readMode") === "split" && (
-              <VoiceField
-                control={form.control}
-                name="narratorVoiceId"
-                apiKey={apiKey}
-                label={t("CHAT.VOICE.NARRATOR")}
-                hint={t("CHAT.VOICE.NARRATOR_HINT")}
-              />
-            )}
             <SliderField
               control={form.control}
               name="speed"
@@ -186,8 +164,28 @@ export function VoiceSettingsDialog(props: {
               step={0.5}
               format={(v) => `${v > 0 ? "+" : ""}${v} dB`}
             />
+            <MyFormKeyedSelect
+              control={form.control}
+              name="readMode"
+              label={t("CHAT.VOICE.READ_MODE")}
+              fallback="all"
+              optionKeys={READ_MODE_KEYS}
+            />
+            <MyFormSwitch
+              control={form.control}
+              name="asteriskAsDialogue"
+              label={t("CHAT.VOICE.ASTERISK_DIALOGUE")}
+              description={t("CHAT.VOICE.ASTERISK_DIALOGUE_HINT")}
+            />
             {form.watch("readMode") === "split" && (
-              <>
+              <div className="border-border/40 flex flex-col gap-4 rounded-md border p-3">
+                <VoiceField
+                  control={form.control}
+                  name="narratorVoiceId"
+                  apiKey={apiKey}
+                  label={t("CHAT.VOICE.NARRATOR")}
+                  hint={t("CHAT.VOICE.NARRATOR_HINT")}
+                />
                 <SliderField
                   control={form.control}
                   name="narratorSpeed"
@@ -206,7 +204,7 @@ export function VoiceSettingsDialog(props: {
                   step={0.5}
                   format={(v) => `${v > 0 ? "+" : ""}${v} dB`}
                 />
-              </>
+              </div>
             )}
             <MyFormSwitch
               control={form.control}
