@@ -1,5 +1,5 @@
 import { getLocalDb } from "@/lib/db/client/client";
-import { rec, recArr } from "@/lib/utils/base";
+import { rec, recArr, safeJsonParse } from "@/lib/utils/base";
 import { isIOS, isStandalone } from "@/lib/notify/push";
 import {
   readLocalConversations,
@@ -19,7 +19,13 @@ import {
   getFailedRequestCaptures,
   logChatDebug,
 } from "@/lib/utils/chat-debug-log";
-import { chatStore, convIdAtom, historyLoadedAtom } from "@/store/chat-store";
+import {
+  CHAT_STORE_KEY,
+  chatStore,
+  chatStoreAtom,
+  convIdAtom,
+  historyLoadedAtom,
+} from "@/store/chat-store";
 import { dayjs } from "@/lib/utils/format/date";
 import { RELEASE } from "@/lib/utils/client-runtime-guards";
 import { presetStore } from "@/lib/db/client/data/rp/rp";
@@ -197,6 +203,37 @@ async function serviceWorkerState() {
   }
 }
 
+// Which copy of the chat settings the browser kept, for toggles that reset on reload.
+function chatStoreState() {
+  const cookie = document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${CHAT_STORE_KEY}=`));
+  let local: string | null = null;
+  try {
+    local = localStorage.getItem(CHAT_STORE_KEY);
+  } catch {}
+  const parse = (raw: string | null | undefined) =>
+    rec(safeJsonParse<unknown>(raw ?? "", null));
+  const cookieState = parse(
+    cookie && decodeURIComponent(cookie.slice(CHAT_STORE_KEY.length + 1)),
+  );
+  const localState = parse(local);
+  const live = chatStore.get(chatStoreAtom);
+  return {
+    cookieEnabled: navigator.cookieEnabled,
+    cookieBytes: cookie?.length ?? 0,
+    allCookieBytes: document.cookie.length,
+    cookieKeys: cookieState ? Object.keys(cookieState) : null,
+    cookieTools: cookieState?.tools ?? null,
+    localBytes: local?.length ?? 0,
+    localKeys: localState ? Object.keys(localState) : null,
+    localTools: localState?.tools ?? null,
+    liveTools: live.tools,
+    liveWebSearch: live.webSearch,
+    liveModel: live.model,
+  };
+}
+
 async function buildDiagnosticsHead() {
   const device = {
     userAgent: navigator.userAgent,
@@ -216,6 +253,7 @@ async function buildDiagnosticsHead() {
     convIdAtom: chatStore.get(convIdAtom),
     historyLoaded: chatStore.get(historyLoadedAtom),
     sw: await serviceWorkerState(),
+    chatStore: chatStoreState(),
   };
 
   let dbInfo: Record<string, unknown> = {};
