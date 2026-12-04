@@ -17,6 +17,7 @@ import type { LoadedConvContext } from "@/lib/types";
 import type { CharacterRow } from "@/lib/db/schema/rows";
 import { runStartTriggers } from "../../triggers/run-triggers";
 import type { AssemblerDeps } from "../deps";
+import { withContextLinks } from "../link-read";
 import { rollSummary } from "@/lib/ai/chat/prompt/rolling-summary";
 import {
   assembleForStream,
@@ -130,7 +131,9 @@ export async function assemblePrompt(
       .filter(Boolean)
       .join("\n\n") || undefined;
 
-  const janitorCtx = await applyJanitorScripts(perchance.ctx, messages, body);
+  const scriptedCtx = await applyJanitorScripts(perchance.ctx, messages, body);
+  const janitorCtx =
+    scriptedCtx && (await withContextLinks(scriptedCtx, deps.readContextLinks));
 
   const assembled =
     body.convId && janitorCtx

@@ -6,6 +6,7 @@ import type { FreeModelGenerate } from "@/lib/ai/chat/free-model-race";
 import { env } from "@/lib/config/env";
 import { API_ENDPOINTS } from "@/lib/ai/endpoints";
 import { inlinePdfText } from "@/lib/ai/chat/pipeline/pdf-extract";
+import { readContextLinks } from "@/components/pages/sidebar/chat/runtime/tools/link-read";
 import { handleElysia } from "@/lib/utils/base";
 import { rpc } from "@/lib/rpc";
 import getQueryClient from "@/lib/react-query/client";
@@ -54,6 +55,7 @@ export function buildDefaultClientDeps(): AssemblerDeps {
       url: `${env.apiUrl}${API_ENDPOINTS.chatCompletions}`,
     },
     inlinePdfText,
+    readContextLinks,
     webSearch: async (args) => {
       if (!args.lastUserText) return undefined;
       const data = handleElysia(

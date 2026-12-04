@@ -6,6 +6,7 @@ import type { AssemblerDeps } from "@/lib/ai/chat/pipeline/deps";
 import type { FreeModelGenerate } from "@/lib/ai/chat/free-model-race";
 import { normalizeBaseUrl } from "@/lib/ai/chat/custom-provider-id";
 import { inlinePdfText } from "@/lib/ai/chat/pipeline/pdf-extract";
+import { readContextLinks } from "@/components/pages/sidebar/chat/runtime/tools/link-read";
 import { cosineSimilarity } from "@/lib/utils/base";
 import {
   makeUpstreamFetch,
@@ -55,6 +56,7 @@ export function buildClientDeps(provider: CustomProviderRow): AssemblerDeps {
       url: `${baseUrl}/chat/completions`,
     },
     inlinePdfText,
+    readContextLinks,
     webSearch: async () => undefined,
     runUtilityLLM: generate,
     retrieveSemantic: async (_apiKey, query, candidates, opts) => {

@@ -23,6 +23,9 @@ export type AssemblerDeps = {
 
   inlinePdfText: (messages: StreamMessages) => Promise<StreamMessages>;
 
+  // Appends the text of the pages linked in a character card or author's note.
+  readContextLinks: (text: string) => Promise<string>;
+
   webSearch: (args: {
     apiKey: string;
     lastUserText: string | null;
