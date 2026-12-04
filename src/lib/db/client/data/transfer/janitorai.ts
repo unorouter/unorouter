@@ -400,19 +400,30 @@ async function writeCharacter(character: JaiCharacter): Promise<string | null> {
   return characterId;
 }
 
-export async function importJanitorAiExport(
+export function importJanitorAiExport(
   parsed: unknown,
 ): Promise<{ id: string; imported: number }> {
   const root = charactersMap(parsed);
   if (!root) throw new Error(msg("ERRORS.IMPORT_INVALID_JSON"));
+  return importCharacters(Object.values(root));
+}
 
-  const chats: {
-    convId: string;
-    bundle: Parameters<typeof upsertLocalConversationBundle>[0];
-  }[] = [];
+// A full history with embedded avatars runs past a gigabyte, longer than the
+// longest string a browser can hold, so a large file is never read whole.
+export function importJanitorAiFile(
+  file: Blob,
+): Promise<{ id: string; imported: number }> {
+  return importCharacters(streamCharacterValues(file));
+}
+
+async function importCharacters(
+  values: Iterable<unknown> | AsyncIterable<unknown>,
+): Promise<{ id: string; imported: number }> {
+  let firstId: string | null = null;
+  let imported = 0;
   let cards = 0;
   let books = 0;
-  for (const value of Object.values(root)) {
+  for await (const value of values) {
     const character = asCharacter(value);
     if (!character) continue;
 
@@ -422,9 +433,12 @@ export async function importJanitorAiExport(
     const lorebookIds = await writeLorebooks(character);
     books += lorebookIds.length;
 
-    (character.chats ?? []).forEach((chat, i) => {
-      const mapped = mapChat(character, chat, chats.length + i);
-      if (!mapped) return;
+    // Written one at a time rather than in a transaction: SQLocal's mutex
+    // deadlocks every later call if one statement throws, and a partial import
+    // of 600 chats is worth keeping.
+    for (const chat of character.chats ?? []) {
+      const mapped = mapChat(character, chat, imported);
+      if (!mapped) continue;
       if (characterId) {
         mapped.bundle.conversationCharacters = [
           { convId: mapped.convId, characterId, orderIndex: 0, isActive: true },
@@ -435,23 +449,98 @@ export async function importJanitorAiExport(
         lorebookId: id,
         orderIndex: n,
       }));
-      chats.push(mapped);
-    });
+      await upsertLocalConversationBundle(mapped.bundle);
+      firstId ??= mapped.convId;
+      imported++;
+    }
   }
 
-  if (chats.length === 0) throw new Error(msg("ERRORS.REQUEST_FAILED"));
-
-  // Written one at a time rather than in a transaction: SQLocal's mutex
-  // deadlocks every later call if one statement throws, and a partial import of
-  // 600 chats is worth keeping.
-  for (const chat of chats) {
-    await upsertLocalConversationBundle(chat.bundle);
-  }
-
+  if (!firstId) throw new Error(msg("ERRORS.REQUEST_FAILED"));
   logChatDebug("import.janitorai.done", {
-    conversations: chats.length,
+    conversations: imported,
     characters: cards,
     lorebooks: books,
   });
-  return { id: chats[0].convId, imported: chats.length };
+  return { id: firstId, imported };
+}
+
+const OPEN_OBJECT = 0x7b;
+const CLOSE_OBJECT = 0x7d;
+const OPEN_ARRAY = 0x5b;
+const CLOSE_ARRAY = 0x5d;
+const QUOTE = 0x22;
+const BACKSLASH = 0x5c;
+const COLON = 0x3a;
+
+// Yields each object one level into the root, and each one inside a root
+// "characters" object, parsed on its own. JSON's structural bytes are ASCII and
+// never occur inside a UTF-8 sequence, so the bytes are scanned undecoded.
+async function* streamCharacterValues(file: Blob): AsyncGenerator<unknown> {
+  const reader = file.stream().getReader();
+  const decoder = new TextDecoder();
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  let key: number[] = [];
+  let lastKey = "";
+  let mapDepth = 0;
+  let valueDepth = 0;
+  let parts: Uint8Array[] = [];
+  let valueStart = -1;
+  try {
+    while (true) {
+      const { done, value: chunk } = await reader.read();
+      if (done) break;
+      if (valueDepth) valueStart = 0;
+      for (let i = 0; i < chunk.length; i++) {
+        const b = chunk[i]!;
+        if (inString) {
+          if (escaped) escaped = false;
+          else if (b === BACKSLASH) escaped = true;
+          else if (b === QUOTE) inString = false;
+          else if (depth === 1 && !valueDepth && key.length < 64) key.push(b);
+          continue;
+        }
+        if (b === QUOTE) {
+          inString = true;
+          if (depth === 1 && !valueDepth) key = [];
+        } else if (b === COLON && depth === 1 && !valueDepth) {
+          lastKey = String.fromCharCode(...key);
+        } else if (b === OPEN_OBJECT || b === OPEN_ARRAY) {
+          depth++;
+          if (valueDepth) continue;
+          if (b === OPEN_OBJECT && depth === 2 && lastKey === "characters") {
+            mapDepth = 2;
+          } else if (
+            b === OPEN_OBJECT &&
+            (depth === 2 || (mapDepth > 0 && depth === mapDepth + 1))
+          ) {
+            valueDepth = depth;
+            valueStart = i;
+            parts = [];
+          }
+        } else if (b === CLOSE_OBJECT || b === CLOSE_ARRAY) {
+          if (valueDepth === depth) {
+            parts.push(chunk.subarray(valueStart, i + 1));
+            valueDepth = 0;
+            const bytes = new Uint8Array(
+              parts.reduce((n, p) => n + p.length, 0),
+            );
+            let at = 0;
+            for (const p of parts) {
+              bytes.set(p, at);
+              at += p.length;
+            }
+            parts = [];
+            yield JSON.parse(decoder.decode(bytes));
+          }
+          if (depth === mapDepth) mapDepth = 0;
+          depth--;
+        }
+      }
+      if (valueDepth) parts.push(chunk.subarray(valueStart));
+    }
+  } finally {
+    reader.releaseLock();
+  }
 }

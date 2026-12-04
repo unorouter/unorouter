@@ -23,6 +23,7 @@ import {
 } from "@/lib/db/client/data/transfer/map";
 import {
   importJanitorAiExport,
+  importJanitorAiFile,
   looksLikeJanitorAiExport,
 } from "@/lib/db/client/data/transfer/janitorai";
 import {
@@ -103,9 +104,14 @@ export function useUpdateChatBindingsMutation() {
   });
 }
 
+const LARGE_IMPORT_BYTES = 100 * 1024 * 1024;
+
 export function useImportConversationMutation() {
   return useApiMutation({
     mutationFn: async (file: File) => {
+      // Only the JanitorAI bulk export gets this big, and reading it whole
+      // crashes the tab.
+      if (file.size > LARGE_IMPORT_BYTES) return importJanitorAiFile(file);
       const text = await file.text();
 
       if (looksLikeSillyTavernChat(text)) {
