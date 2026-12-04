@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Guida alla configurazione di Cursor | {appName}",
-        "DESCRIPTION": "Modelli {appName} in Cursor Chat e Agent: incolla la chiave, attiva Override OpenAI Base URL e aggiungi gli ID. Limiti dei piani a pagamento e ID claude- spiegati.",
-        "KEYWORDS": "Cursor, modello personalizzato Cursor, URL base OpenAI Cursor, Cursor BYOK, {appName} Cursor, chiave API Cursor"
+        "TITLE": "Guida alla configurazione di Cursor (Grok Build) | {appName}",
+        "DESCRIPTION": "Usa i modelli di {appName} in Cursor, ora chiamato Grok Build. Incolla la chiave, attiva Override OpenAI Base URL e aggiungi gli id dei modelli. Con piani a pagamento, modalità Agent e id claude-.",
+        "KEYWORDS": "Cursor, Grok Build, modello personalizzato Cursor, URL base OpenAI Cursor, Cursor BYOK, {appName} Cursor, chiave API Cursor"
       },
       "BADGE": "Cursor",
-      "TITLE": "Guida alla configurazione di Cursor",
-      "SUBTITLE": "Punta lo slot della chiave OpenAI di Cursor su {appName} e usa i suoi modelli in Chat e Agent.",
-      "OVERVIEW_DESC": "Cursor ti permette di sostituire la chiave e l'URL base di OpenAI con i tuoi. Le richieste passano comunque dai server di Cursor, quindi serve un piano Cursor a pagamento e vale solo per Chat e Agent.",
+      "TITLE": "Guida alla configurazione di Cursor (Grok Build)",
+      "SUBTITLE": "Punta lo slot della chiave OpenAI di Cursor, ora chiamato Grok Build, su {appName} e usa i suoi modelli in Chat e Agent.",
+      "OVERVIEW_DESC": "Cursor è stato rinominato Grok Build a novembre 2026 e le sue impostazioni hanno mantenuto gli stessi nomi. Sostituisci la chiave e l'URL base di OpenAI con i tuoi. Le richieste passano comunque dai server di Cursor, quindi serve un piano a pagamento e vale solo per i modelli di chat.",
       "STEP_1_TITLE": "Aprire le impostazioni delle chiavi API",
-      "STEP_1_DESC": "Apri Cursor Settings, vai su Models, scorri verso il basso ed espandi API Keys.",
+      "STEP_1_DESC": "Apri le impostazioni (Cursor Settings, ora Grok Build Settings), vai su Models, scorri in basso ed espandi API Keys.",
       "STEP_2_TITLE": "Inserire la chiave e l'URL base",
-      "STEP_2_DESC": "In OpenAI API Key, incolla la tua chiave di {appName} e attiva Use OpenAI API Key. Poi attiva Override OpenAI Base URL e inserisci l'URL base.",
+      "STEP_2_DESC": "In OpenAI API Key incolla la tua chiave di {appName} e attiva Use OpenAI API Key. Salvare la chiave non basta. Poi attiva Override OpenAI Base URL e sostituisci l'indirizzo predefinito di OpenAI con l'URL base.",
       "STEP_3_TITLE": "Aggiungere i modelli",
-      "STEP_3_DESC": "Aggiungi ogni modello con il suo id esatto di {appName}. Gli id che iniziano con claude- vengono inviati allo slot della chiave Anthropic di Cursor e falliscono, quindi qui scegli modelli di altre famiglie.",
-      "STEP_4_TITLE": "Riavviare e chattare",
-      "STEP_4_DESC": "Riavvia Cursor, apri una nuova chat e scegli il modello in Chat o Agent.",
-      "GOTCHA_1": "La tua chiave funziona solo per i modelli di chat in Chat e Agent. Il completamento Tab e le altre funzioni integrate continuano a usare i modelli di Cursor.",
-      "GOTCHA_2": "La sostituzione dell'URL base vale per tutti i modelli OpenAI in Cursor, compresi quelli di Cursor. Disattivala per tornare a quelli.",
-      "GOTCHA_3": "Cursor richiede un piano a pagamento per usare la tua chiave con un URL base personalizzato. Nei piani team un amministratore può anche disattivare le chiavi API personali."
+      "STEP_3_DESC": "Fai clic su Add Custom Model e inserisci ogni modello con il suo id esatto di {appName}. Gli id che iniziano con claude- finiscono nello slot della chiave Anthropic e falliscono, e un id uguale a uno dei modelli integrati di Cursor viene rifiutato, quindi scegli modelli di altre famiglie.",
+      "STEP_4_TITLE": "Avvia una chat",
+      "STEP_4_DESC": "Apri una nuova chat e scegli il modello in Ask o Agent.",
+      "GOTCHA_1": "La tua chiave funziona solo con i modelli di chat. Il completamento Tab, Auto, gli agenti in background e la CLI continuano a usare i modelli di Cursor.",
+      "GOTCHA_2": "La sostituzione dell'URL base vale per tutti i modelli che non iniziano con claude- o gemini-. Finché è attiva, i modelli di Cursor come Composer falliscono con \"This model does not support custom API keys\". Il comando Toggle OpenAI key (Ctrl+Shift+0, Cmd+Shift+0 su Mac) ti fa tornare indietro in fretta.",
+      "GOTCHA_3": "Serve un piano a pagamento. Vanno bene Premium, Super, Ultra o i vecchi Pro e Pro+. Nei piani team un amministratore deve consentire le chiavi API personali.",
+      "GOTCHA_4": "Cursor supporta meglio i modelli personalizzati in modalità Ask. La modalità Agent di solito funziona, ma per i modelli della famiglia GPT-5 Cursor invia un formato di richiesta diverso che qui fallisce, quindi in Agent usa altre famiglie di modelli.",
+      "GOTCHA_5": "Le richieste partono dai server di Cursor e i modelli personalizzati hanno un limite di 200K token di contesto."
     },
     "GITHUB_COPILOT": {
       "META": {

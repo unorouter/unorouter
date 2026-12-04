@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Cursor Kurulum Kılavuzu | {appName}",
-        "DESCRIPTION": "{appName} modellerini Cursor Chat ve Agent'ta kullanın: anahtarı girin, Override OpenAI Base URL'i açın, model ekleyin. Ücretli plan sınırları ve claude- kimlikleri.",
-        "KEYWORDS": "Cursor, Cursor özel model, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, Cursor API anahtarı"
+        "TITLE": "Cursor (Grok Build) Kurulum Kılavuzu | {appName}",
+        "DESCRIPTION": "{appName} modellerini artık Grok Build adını taşıyan Cursor''da kullanın. Anahtarınızı yapıştırın, Override OpenAI Base URL seçeneğini açın ve model kimliklerini ekleyin. Ücretli planlar, Agent modu ve claude- kimlikleri dahil.",
+        "KEYWORDS": "Cursor, Grok Build, Cursor özel model, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, Cursor API anahtarı"
       },
       "BADGE": "Cursor",
-      "TITLE": "Cursor Kurulum Kılavuzu",
-      "SUBTITLE": "Cursor''daki OpenAI anahtar yuvasını {appName} adresine yönlendirin ve modellerini Chat ile Agent içinde kullanın.",
-      "OVERVIEW_DESC": "Cursor, OpenAI anahtarını ve temel URL'yi kendinizinkilerle değiştirmenize izin verir. İstekler yine Cursor sunucularından geçtiği için bu, ücretli bir Cursor planı gerektirir ve yalnızca Chat ile Agent için geçerlidir.",
+      "TITLE": "Cursor (Grok Build) Kurulum Kılavuzu",
+      "SUBTITLE": "Artık Grok Build adını taşıyan Cursor''daki OpenAI anahtar yuvasını {appName} adresine yönlendirin ve modellerini Chat ile Agent içinde kullanın.",
+      "OVERVIEW_DESC": "Cursor'ın adı Kasım 2026'da Grok Build olarak değişti ve ayarlardaki adlar aynı kaldı. OpenAI anahtarını ve temel URL'yi kendinizinkilerle değiştirirsiniz. İstekler yine Cursor'ın sunucularından geçer, bu yüzden ücretli plan gerekir ve yalnızca sohbet modelleri için geçerlidir.",
       "STEP_1_TITLE": "API anahtarı ayarlarını açın",
-      "STEP_1_DESC": "Cursor Settings'i açın, Models bölümüne gidin, aşağı kaydırın ve API Keys'i genişletin.",
+      "STEP_1_DESC": "Ayarları açın (Cursor Settings, artık Grok Build Settings), Models bölümüne gidin, aşağı kaydırın ve API Keys bölümünü genişletin.",
       "STEP_2_TITLE": "Anahtarı ve temel URL'yi girin",
-      "STEP_2_DESC": "OpenAI API Key altına {appName} anahtarınızı yapıştırın ve Use OpenAI API Key seçeneğini açın. Ardından Override OpenAI Base URL seçeneğini açın ve temel URL''yi girin.",
+      "STEP_2_DESC": "OpenAI API Key alanına {appName} anahtarınızı yapıştırın ve Use OpenAI API Key seçeneğini açın. Anahtarı yalnızca kaydetmek yetmez. Ardından Override OpenAI Base URL seçeneğini açın ve varsayılan OpenAI adresini temel URL ile değiştirin.",
       "STEP_3_TITLE": "Modelleri ekleyin",
-      "STEP_3_DESC": "Her modeli tam {appName} kimliğiyle ekleyin. claude- ile başlayan kimlikler Cursor''da Anthropic anahtar yuvasına gönderilir ve başarısız olur, bu yüzden burada başka ailelerden modeller seçin.",
-      "STEP_4_TITLE": "Yeniden başlatın ve sohbet edin",
-      "STEP_4_DESC": "Cursor'ı yeniden başlatın, yeni bir sohbet açın ve modeli Chat veya Agent içinde seçin.",
-      "GOTCHA_1": "Kendi anahtarınız yalnızca Chat ve Agent içindeki sohbet modellerinde çalışır. Tab tamamlama ve diğer yerleşik özellikler Cursor'ın kendi modellerini kullanmaya devam eder.",
-      "GOTCHA_2": "Temel URL geçersiz kılma, Cursor'ın kendi modelleri dahil Cursor'daki tüm OpenAI modellerine uygulanır. Onlara dönmek için kapatın.",
-      "GOTCHA_3": "Cursor, kendi anahtarınızı özel bir temel URL ile kullanmak için ücretli plan ister. Takım planlarında bir yönetici kişisel API anahtarlarını da kapatabilir."
+      "STEP_3_DESC": "Add Custom Model düğmesine tıklayın ve her modeli tam {appName} kimliğiyle girin. claude- ile başlayan kimlikler Anthropic anahtar yuvasına gider ve başarısız olur, Cursor''ın yerleşik modellerinden biriyle aynı olan bir kimlik ise reddedilir. Bu yüzden başka ailelerden modeller seçin.",
+      "STEP_4_TITLE": "Sohbet başlatın",
+      "STEP_4_DESC": "Yeni bir sohbet açın ve modeli Ask veya Agent içinde seçin.",
+      "GOTCHA_1": "Kendi anahtarınız yalnızca sohbet modelleriyle çalışır. Tab tamamlama, Auto, arka plan ajanları ve CLI, Cursor'ın kendi modellerini kullanmaya devam eder.",
+      "GOTCHA_2": "Temel URL geçersiz kılma, claude- veya gemini- ile başlamayan her modele uygulanır. Açıkken Composer gibi Cursor'ın kendi modelleri \"This model does not support custom API keys\" hatasıyla başarısız olur. Toggle OpenAI key komutu (Ctrl+Shift+0, Mac'te Cmd+Shift+0) hızlıca geri döndürür.",
+      "GOTCHA_3": "Ücretli bir plan gerekir. Premium, Super, Ultra ya da eski Pro ve Pro+ planları uygundur. Takım planlarında bir yöneticinin kişisel API anahtarlarına izin vermesi gerekir.",
+      "GOTCHA_4": "Cursor özel modelleri en iyi Ask modunda destekler. Agent modu genelde çalışır, ancak GPT-5 ailesi modeller için Cursor farklı bir istek biçimi gönderir ve bu burada başarısız olur. Bu yüzden Agent içinde başka model aileleri kullanın.",
+      "GOTCHA_5": "İstekler Cursor'ın sunucularından gelir ve özel modellerin bağlamı 200K token ile sınırlıdır."
     },
     "GITHUB_COPILOT": {
       "META": {

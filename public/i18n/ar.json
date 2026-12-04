@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "دليل إعداد Cursor | {appName}",
-        "DESCRIPTION": "استخدم نماذج {appName} في Chat وAgent داخل Cursor: الصق مفتاحك، وفعّل Override OpenAI Base URL، وأضف معرّفات النماذج. يشمل حدود الخطط المدفوعة ومعرّفات claude-.",
-        "KEYWORDS": "Cursor, نموذج مخصص في Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, مفتاح API في Cursor"
+        "TITLE": "دليل إعداد Cursor (Grok Build) | {appName}",
+        "DESCRIPTION": "استخدم نماذج {appName} في Cursor الذي أصبح اسمه Grok Build. الصق مفتاحك وفعّل Override OpenAI Base URL وأضف معرّفات النماذج. يشمل الخطط المدفوعة ووضع Agent ومعرّفات claude-.",
+        "KEYWORDS": "Cursor, Grok Build, نموذج مخصص في Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, مفتاح API في Cursor"
       },
       "BADGE": "Cursor",
-      "TITLE": "دليل إعداد Cursor",
-      "SUBTITLE": "وجّه خانة مفتاح OpenAI في Cursor إلى {appName} واستخدم نماذجه في Chat و Agent.",
-      "OVERVIEW_DESC": "يتيح لك Cursor استبدال مفتاح OpenAI والرابط الأساسي بمفتاحك ورابطك. تمر الطلبات رغم ذلك عبر خوادم Cursor، لذا يتطلب هذا خطة Cursor مدفوعة ويشمل Chat و Agent فقط.",
+      "TITLE": "دليل إعداد Cursor (Grok Build)",
+      "SUBTITLE": "وجّه خانة مفتاح OpenAI في Cursor، الذي أصبح اسمه Grok Build، إلى {appName} واستخدم نماذجه في Chat و Agent.",
+      "OVERVIEW_DESC": "تغيّر اسم Cursor إلى Grok Build في نوفمبر 2026، واحتفظت إعداداته بالأسماء نفسها. تستبدل مفتاح OpenAI والرابط الأساسي بمفتاحك ورابطك. تظل الطلبات تمر عبر خوادم Cursor، لذا تحتاج إلى خطة مدفوعة ويقتصر الأمر على نماذج الدردشة.",
       "STEP_1_TITLE": "افتح إعدادات مفتاح API",
-      "STEP_1_DESC": "افتح Cursor Settings، وانتقل إلى Models، ثم مرّر للأسفل ووسّع API Keys.",
+      "STEP_1_DESC": "افتح الإعدادات (Cursor Settings، والآن Grok Build Settings)، وانتقل إلى Models، ثم مرّر للأسفل ووسّع API Keys.",
       "STEP_2_TITLE": "أدخل المفتاح والرابط الأساسي",
-      "STEP_2_DESC": "ضمن OpenAI API Key، الصق مفتاح {appName} وفعّل Use OpenAI API Key. ثم فعّل Override OpenAI Base URL وأدخل الرابط الأساسي.",
+      "STEP_2_DESC": "في OpenAI API Key الصق مفتاحك من {appName} وفعّل Use OpenAI API Key. حفظ المفتاح وحده لا يكفي. ثم فعّل Override OpenAI Base URL واستبدل عنوان OpenAI الافتراضي بالرابط الأساسي.",
       "STEP_3_TITLE": "أضف النماذج",
-      "STEP_3_DESC": "أضف كل نموذج بمعرّفه الدقيق في {appName}. المعرّفات التي تبدأ بـ claude- تُرسل إلى خانة مفتاح Anthropic في Cursor وتفشل، لذا اختر هنا نماذج من عائلات أخرى.",
-      "STEP_4_TITLE": "أعد التشغيل وابدأ المحادثة",
-      "STEP_4_DESC": "أعد تشغيل Cursor، وافتح محادثة جديدة واختر النموذج في Chat أو Agent.",
-      "GOTCHA_1": "يعمل مفتاحك الخاص مع نماذج المحادثة في Chat و Agent فقط. يظل إكمال Tab والميزات المدمجة الأخرى يستخدم نماذج Cursor الخاصة.",
-      "GOTCHA_2": "ينطبق تجاوز الرابط الأساسي على كل نماذج OpenAI في Cursor، بما فيها نماذج Cursor نفسه. أوقفه للعودة إليها.",
-      "GOTCHA_3": "يتطلب Cursor خطة مدفوعة لاستخدام مفتاحك مع رابط أساسي مخصص. وفي خطط الفرق يمكن للمسؤول أيضا تعطيل مفاتيح API الشخصية."
+      "STEP_3_DESC": "انقر Add Custom Model وأدخل كل نموذج بمعرّفه الدقيق في {appName}. المعرّفات التي تبدأ بـ claude- تذهب إلى خانة مفتاح Anthropic وتفشل، والمعرّف المطابق لأحد نماذج Cursor المدمجة يُرفض، لذا اختر نماذج من عائلات أخرى.",
+      "STEP_4_TITLE": "ابدأ محادثة",
+      "STEP_4_DESC": "افتح محادثة جديدة واختر النموذج في Ask أو Agent.",
+      "GOTCHA_1": "مفتاحك الخاص يعمل مع نماذج الدردشة فقط. الإكمال عبر Tab و Auto والوكلاء في الخلفية و CLI تبقى على نماذج Cursor نفسه.",
+      "GOTCHA_2": "ينطبق تجاوز الرابط الأساسي على كل نموذج لا يبدأ بـ claude- أو gemini-. وما دام مفعّلا تفشل نماذج Cursor نفسه مثل Composer برسالة \"This model does not support custom API keys\". ويعيدك الأمر Toggle OpenAI key (Ctrl+Shift+0، و Cmd+Shift+0 على Mac) بسرعة.",
+      "GOTCHA_3": "تحتاج إلى خطة مدفوعة. تصلح Premium أو Super أو Ultra أو خطتا Pro و Pro+ الأقدم. وفي خطط الفرق يجب أن يسمح المسؤول بمفاتيح API الشخصية.",
+      "GOTCHA_4": "يدعم Cursor النماذج المخصصة على أفضل وجه في وضع Ask. يعمل وضع Agent عادة، لكن مع نماذج عائلة GPT-5 يرسل Cursor صيغة طلب مختلفة تفشل هنا، لذا استخدم عائلات نماذج أخرى في Agent.",
+      "GOTCHA_5": "تأتي الطلبات من خوادم Cursor، والنماذج المخصصة محدودة بسياق قدره 200K رمز."
     },
     "GITHUB_COPILOT": {
       "META": {

@@ -1606,8 +1606,11 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
       {
         titleKey: "DOCS.CURSOR.STEP_3_TITLE",
         bodyKey: "DOCS.CURSOR.STEP_3_DESC",
-        // Cursor routes any id starting with claude- to its Anthropic key slot.
-        code: { lang: "text", value: `${FREE_GUIDE_MODEL}\ngpt-5.5` },
+        // claude- ids go to the Anthropic slot; gpt-5 ids get a Responses body.
+        code: {
+          lang: "text",
+          value: `${FREE_GUIDE_MODEL}\ndeepseek-v4.1-flash`,
+        },
       },
       {
         titleKey: "DOCS.CURSOR.STEP_4_TITLE",
@@ -1618,6 +1621,8 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
       "DOCS.CURSOR.GOTCHA_1",
       "DOCS.CURSOR.GOTCHA_2",
       "DOCS.CURSOR.GOTCHA_3",
+      "DOCS.CURSOR.GOTCHA_4",
+      "DOCS.CURSOR.GOTCHA_5",
     ],
   },
   {

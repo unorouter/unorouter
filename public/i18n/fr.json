@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Guide de configuration Cursor | {appName}",
-        "DESCRIPTION": "Modèles {appName} dans Cursor Chat et Agent : collez la clé, activez Override OpenAI Base URL, ajoutez les ID. Limites des forfaits payants et ID claude- expliqués.",
-        "KEYWORDS": "Cursor, modèle personnalisé Cursor, URL de base OpenAI Cursor, Cursor BYOK, {appName} Cursor, clé API Cursor"
+        "TITLE": "Guide de configuration Cursor (Grok Build) | {appName}",
+        "DESCRIPTION": "Utilisez les modèles {appName} dans Cursor, désormais appelé Grok Build. Collez votre clé, activez Override OpenAI Base URL et ajoutez les identifiants. Forfaits payants, mode Agent et identifiants claude- expliqués.",
+        "KEYWORDS": "Cursor, Grok Build, modèle personnalisé Cursor, URL de base OpenAI Cursor, Cursor BYOK, {appName} Cursor, clé API Cursor"
       },
       "BADGE": "Cursor",
-      "TITLE": "Guide de configuration Cursor",
-      "SUBTITLE": "Redirigez l'emplacement de clé OpenAI de Cursor vers {appName} et utilisez ses modèles dans Chat et Agent.",
-      "OVERVIEW_DESC": "Cursor vous permet de remplacer la clé OpenAI et l'URL de base par les vôtres. Les requêtes passent toujours par les serveurs de Cursor : il faut donc un forfait Cursor payant, et seuls Chat et Agent sont concernés.",
+      "TITLE": "Guide de configuration Cursor (Grok Build)",
+      "SUBTITLE": "Redirigez l'emplacement de clé OpenAI de Cursor, désormais appelé Grok Build, vers {appName} et utilisez ses modèles dans Chat et Agent.",
+      "OVERVIEW_DESC": "Cursor a été renommé Grok Build en novembre 2026, et ses réglages ont gardé les mêmes noms. Vous remplacez la clé et l'URL de base OpenAI par les vôtres. Les requêtes passent toujours par les serveurs de Cursor, il faut donc un forfait payant et seuls les modèles de chat sont concernés.",
       "STEP_1_TITLE": "Ouvrir les réglages des clés API",
-      "STEP_1_DESC": "Ouvrez Cursor Settings, allez dans Models, faites défiler vers le bas et dépliez API Keys.",
+      "STEP_1_DESC": "Ouvrez les réglages (Cursor Settings, désormais Grok Build Settings), allez dans Models, faites défiler vers le bas et dépliez API Keys.",
       "STEP_2_TITLE": "Saisir la clé et l'URL de base",
-      "STEP_2_DESC": "Sous OpenAI API Key, collez votre clé {appName} et activez Use OpenAI API Key. Activez ensuite Override OpenAI Base URL et saisissez l'URL de base.",
+      "STEP_2_DESC": "Sous OpenAI API Key, collez votre clé {appName} et activez Use OpenAI API Key. Enregistrer la clé ne suffit pas. Activez ensuite Override OpenAI Base URL et remplacez l'adresse OpenAI par défaut par l'URL de base.",
       "STEP_3_TITLE": "Ajouter les modèles",
-      "STEP_3_DESC": "Ajoutez chaque modèle avec son identifiant exact chez {appName}. Les identifiants qui commencent par claude- sont envoyés à l'emplacement de clé Anthropic de Cursor et échouent : choisissez ici des modèles d'autres familles.",
-      "STEP_4_TITLE": "Redémarrer et discuter",
-      "STEP_4_DESC": "Redémarrez Cursor, ouvrez une nouvelle conversation et choisissez le modèle dans Chat ou Agent.",
-      "GOTCHA_1": "Votre propre clé ne fonctionne que pour les modèles de chat dans Chat et Agent. La complétion Tab et les autres fonctions intégrées continuent d'utiliser les modèles de Cursor.",
-      "GOTCHA_2": "Le remplacement de l'URL de base s'applique à tous les modèles OpenAI de Cursor, y compris ceux de Cursor. Désactivez-le pour y revenir.",
-      "GOTCHA_3": "Cursor exige un forfait payant pour utiliser votre propre clé avec une URL de base personnalisée. Sur les forfaits d'équipe, un administrateur peut aussi désactiver les clés API personnelles."
+      "STEP_3_DESC": "Cliquez sur Add Custom Model et saisissez chaque modèle avec son identifiant exact chez {appName}. Les identifiants qui commencent par claude- vont à l'emplacement de clé Anthropic et échouent, et un identifiant identique à un modèle intégré de Cursor est refusé. Choisissez donc des modèles d'autres familles.",
+      "STEP_4_TITLE": "Lancer une discussion",
+      "STEP_4_DESC": "Ouvrez une nouvelle discussion et choisissez le modèle dans Ask ou Agent.",
+      "GOTCHA_1": "Votre propre clé ne fonctionne qu'avec les modèles de chat. La complétion Tab, Auto, les agents en arrière-plan et la CLI continuent d'utiliser les modèles de Cursor.",
+      "GOTCHA_2": "Le remplacement de l'URL de base s'applique à tous les modèles qui ne commencent pas par claude- ou gemini-. Tant qu'il est actif, les modèles de Cursor comme Composer échouent avec \"This model does not support custom API keys\". La commande Toggle OpenAI key (Ctrl+Shift+0, Cmd+Shift+0 sur Mac) permet de revenir rapidement en arrière.",
+      "GOTCHA_3": "Un forfait payant est nécessaire. Premium, Super, Ultra ou les anciens Pro et Pro+ conviennent. Sur les forfaits d'équipe, un administrateur doit autoriser les clés API personnelles.",
+      "GOTCHA_4": "Cursor gère mieux les modèles personnalisés en mode Ask. Le mode Agent fonctionne en général, mais pour les modèles de la famille GPT-5, Cursor envoie un autre format de requête qui échoue ici. Utilisez donc d'autres familles de modèles dans Agent.",
+      "GOTCHA_5": "Les requêtes partent des serveurs de Cursor et les modèles personnalisés sont limités à 200K tokens de contexte."
     },
     "GITHUB_COPILOT": {
       "META": {

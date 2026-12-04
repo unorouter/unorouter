@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Cursor सेटअप गाइड | {appName}",
-        "DESCRIPTION": "Cursor के Chat और Agent में {appName} मॉडल चलाएँ: कुंजी पेस्ट करें, Override OpenAI Base URL चालू करें और मॉडल id जोड़ें। पेड प्लान की सीमाएँ और claude- id भी शामिल।",
-        "KEYWORDS": "Cursor, Cursor कस्टम मॉडल, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, Cursor API कुंजी"
+        "TITLE": "Cursor (Grok Build) सेटअप गाइड | {appName}",
+        "DESCRIPTION": "Cursor में {appName} मॉडल उपयोग करें, जिसका नाम अब Grok Build है। अपनी कुंजी पेस्ट करें, Override OpenAI Base URL चालू करें और मॉडल ids जोड़ें। सशुल्क प्लान, Agent मोड और claude- ids भी शामिल हैं।",
+        "KEYWORDS": "Cursor, Grok Build, Cursor कस्टम मॉडल, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, Cursor API कुंजी"
       },
       "BADGE": "Cursor",
-      "TITLE": "Cursor सेटअप गाइड",
-      "SUBTITLE": "Cursor में OpenAI कुंजी स्लॉट को {appName} की ओर मोड़ें और उसके मॉडल Chat और Agent में उपयोग करें।",
-      "OVERVIEW_DESC": "Cursor आपको OpenAI कुंजी और base URL को अपनी कुंजी और URL से बदलने देता है। अनुरोध फिर भी Cursor के सर्वरों से होकर जाते हैं, इसलिए इसके लिए सशुल्क Cursor प्लान चाहिए और यह केवल Chat और Agent पर लागू होता है।",
+      "TITLE": "Cursor (Grok Build) सेटअप गाइड",
+      "SUBTITLE": "Cursor, जिसका नाम अब Grok Build है, में OpenAI कुंजी स्लॉट को {appName} की ओर मोड़ें और उसके मॉडल Chat और Agent में उपयोग करें।",
+      "OVERVIEW_DESC": "नवंबर 2026 में Cursor का नाम बदलकर Grok Build कर दिया गया, और उसकी सेटिंग्स के नाम वही रहे। आप OpenAI कुंजी और base URL को अपनी कुंजी और URL से बदलते हैं। अनुरोध अब भी Cursor के सर्वरों से होकर जाते हैं, इसलिए सशुल्क प्लान चाहिए और यह केवल चैट मॉडलों पर लागू होता है।",
       "STEP_1_TITLE": "API कुंजी सेटिंग्स खोलें",
-      "STEP_1_DESC": "Cursor Settings खोलें, Models पर जाएँ, नीचे स्क्रॉल करें और API Keys को फैलाएँ।",
+      "STEP_1_DESC": "सेटिंग्स खोलें (Cursor Settings, अब Grok Build Settings), Models पर जाएँ, नीचे स्क्रॉल करें और API Keys को खोलें।",
       "STEP_2_TITLE": "कुंजी और base URL दर्ज करें",
-      "STEP_2_DESC": "OpenAI API Key के अंतर्गत अपनी {appName} कुंजी चिपकाएँ और Use OpenAI API Key चालू करें। फिर Override OpenAI Base URL चालू करें और base URL दर्ज करें।",
+      "STEP_2_DESC": "OpenAI API Key में अपनी {appName} कुंजी पेस्ट करें और Use OpenAI API Key चालू करें। केवल कुंजी सेव करना काफ़ी नहीं है। फिर Override OpenAI Base URL चालू करें और डिफ़ॉल्ट OpenAI पते की जगह base URL डालें।",
       "STEP_3_TITLE": "मॉडल जोड़ें",
-      "STEP_3_DESC": "हर मॉडल को उसकी सटीक {appName} id से जोड़ें। claude- से शुरू होने वाली ids Cursor में Anthropic कुंजी स्लॉट पर भेजी जाती हैं और विफल होती हैं, इसलिए यहाँ अन्य परिवारों के मॉडल चुनें।",
-      "STEP_4_TITLE": "रीस्टार्ट करें और चैट करें",
-      "STEP_4_DESC": "Cursor को रीस्टार्ट करें, नई चैट खोलें और Chat या Agent में मॉडल चुनें।",
-      "GOTCHA_1": "आपकी अपनी कुंजी केवल Chat और Agent के चैट मॉडलों के लिए काम करती है। Tab कम्प्लीशन और अन्य अंतर्निर्मित सुविधाएँ Cursor के अपने मॉडल ही उपयोग करती रहती हैं।",
-      "GOTCHA_2": "base URL ओवरराइड Cursor के हर OpenAI मॉडल पर लागू होता है, Cursor के अपने मॉडलों पर भी। उन पर वापस जाने के लिए इसे बंद करें।",
-      "GOTCHA_3": "कस्टम base URL के साथ अपनी कुंजी उपयोग करने के लिए Cursor को सशुल्क प्लान चाहिए। टीम प्लान पर एडमिन व्यक्तिगत API कुंजियाँ बंद भी कर सकता है।"
+      "STEP_3_DESC": "Add Custom Model पर क्लिक करें और हर मॉडल को उसकी सटीक {appName} id से दर्ज करें। claude- से शुरू होने वाली ids Anthropic कुंजी स्लॉट पर जाती हैं और विफल होती हैं, और Cursor के किसी बिल्ट-इन मॉडल से मेल खाने वाली id अस्वीकार कर दी जाती है, इसलिए अन्य परिवारों के मॉडल चुनें।",
+      "STEP_4_TITLE": "चैट शुरू करें",
+      "STEP_4_DESC": "नई चैट खोलें और Ask या Agent में मॉडल चुनें।",
+      "GOTCHA_1": "आपकी अपनी कुंजी केवल चैट मॉडलों के लिए काम करती है। Tab कम्प्लीशन, Auto, बैकग्राउंड एजेंट और CLI Cursor के अपने मॉडल ही उपयोग करते रहते हैं।",
+      "GOTCHA_2": "base URL ओवरराइड हर उस मॉडल पर लागू होता है जो claude- या gemini- से शुरू नहीं होता। इसके चालू रहते Composer जैसे Cursor के अपने मॉडल \"This model does not support custom API keys\" के साथ विफल होते हैं। Toggle OpenAI key कमांड (Ctrl+Shift+0, Mac पर Cmd+Shift+0) से आप जल्दी वापस जा सकते हैं।",
+      "GOTCHA_3": "सशुल्क प्लान ज़रूरी है। Premium, Super, Ultra या पुराने Pro और Pro+ चलेंगे। टीम प्लान पर एडमिन को व्यक्तिगत API कुंजियों की अनुमति देनी होगी।",
+      "GOTCHA_4": "Cursor कस्टम मॉडलों को Ask मोड में सबसे अच्छी तरह सपोर्ट करता है। Agent मोड आमतौर पर काम करता है, लेकिन GPT-5 परिवार के मॉडलों के लिए Cursor अलग अनुरोध फ़ॉर्मेट भेजता है जो यहाँ विफल होता है, इसलिए Agent में अन्य मॉडल परिवार उपयोग करें।",
+      "GOTCHA_5": "अनुरोध Cursor के सर्वरों से आते हैं और कस्टम मॉडलों का कॉन्टेक्स्ट 200K टोकन तक सीमित है।"
     },
     "GITHUB_COPILOT": {
       "META": {

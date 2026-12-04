@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Руководство по настройке Cursor | {appName}",
-        "DESCRIPTION": "Используйте модели {appName} в Cursor Chat и Agent: вставьте ключ, включите Override OpenAI Base URL и добавьте ID моделей. Лимиты платных планов и ID claude-.",
-        "KEYWORDS": "Cursor, своя модель в Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, ключ API для Cursor"
+        "TITLE": "Руководство по настройке Cursor (Grok Build) | {appName}",
+        "DESCRIPTION": "Используйте модели {appName} в Cursor, который теперь называется Grok Build. Вставьте ключ, включите Override OpenAI Base URL и добавьте id моделей. Платные тарифы, режим Agent и id claude-.",
+        "KEYWORDS": "Cursor, Grok Build, своя модель в Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, ключ API для Cursor"
       },
       "BADGE": "Cursor",
-      "TITLE": "Руководство по настройке Cursor",
-      "SUBTITLE": "Направьте слот ключа OpenAI в Cursor на {appName} и используйте его модели в Chat и Agent.",
-      "OVERVIEW_DESC": "Cursor позволяет заменить ключ OpenAI и базовый URL своими. Запросы всё равно идут через серверы Cursor, поэтому нужен платный тариф Cursor, а работает это только в Chat и Agent.",
+      "TITLE": "Руководство по настройке Cursor (Grok Build)",
+      "SUBTITLE": "Направьте слот ключа OpenAI в Cursor, который теперь называется Grok Build, на {appName} и используйте его модели в Chat и Agent.",
+      "OVERVIEW_DESC": "В ноябре 2026 года Cursor переименовали в Grok Build, а названия в настройках остались прежними. Вы заменяете ключ OpenAI и базовый URL своими. Запросы по-прежнему идут через серверы Cursor, поэтому нужен платный тариф, и это работает только для чат-моделей.",
       "STEP_1_TITLE": "Откройте настройки ключей API",
-      "STEP_1_DESC": "Откройте Cursor Settings, перейдите в Models, прокрутите вниз и разверните API Keys.",
+      "STEP_1_DESC": "Откройте настройки (Cursor Settings, теперь Grok Build Settings), перейдите в Models, прокрутите вниз и раскройте API Keys.",
       "STEP_2_TITLE": "Введите ключ и базовый URL",
-      "STEP_2_DESC": "В поле OpenAI API Key вставьте свой ключ {appName} и включите Use OpenAI API Key. Затем включите Override OpenAI Base URL и введите базовый URL.",
+      "STEP_2_DESC": "В поле OpenAI API Key вставьте ключ {appName} и включите Use OpenAI API Key. Просто сохранить ключ недостаточно. Затем включите Override OpenAI Base URL и замените адрес OpenAI по умолчанию на базовый URL.",
       "STEP_3_TITLE": "Добавьте модели",
-      "STEP_3_DESC": "Добавьте каждую модель по её точному id в {appName}. Id, начинающиеся с claude-, Cursor отправляет в слот ключа Anthropic, и они не работают, поэтому выбирайте здесь модели других семейств.",
-      "STEP_4_TITLE": "Перезапустите и общайтесь",
-      "STEP_4_DESC": "Перезапустите Cursor, откройте новый чат и выберите модель в Chat или Agent.",
-      "GOTCHA_1": "Собственный ключ работает только для чат-моделей в Chat и Agent. Автодополнение Tab и другие встроенные функции по-прежнему используют модели Cursor.",
-      "GOTCHA_2": "Замена базового URL действует на все модели OpenAI в Cursor, включая собственные модели Cursor. Выключите её, чтобы вернуться к ним.",
-      "GOTCHA_3": "Cursor требует платный тариф, чтобы использовать свой ключ с кастомным базовым URL. В командных тарифах администратор также может отключить личные ключи API."
+      "STEP_3_DESC": "Нажмите Add Custom Model и введите каждую модель по её точному id в {appName}. Id, начинающиеся с claude-, уходят в слот ключа Anthropic и не работают, а id, совпадающий с одной из встроенных моделей Cursor, отклоняется, поэтому выбирайте модели других семейств.",
+      "STEP_4_TITLE": "Начните чат",
+      "STEP_4_DESC": "Откройте новый чат и выберите модель в Ask или Agent.",
+      "GOTCHA_1": "Ваш ключ работает только для чат-моделей. Автодополнение Tab, Auto, фоновые агенты и CLI продолжают использовать собственные модели Cursor.",
+      "GOTCHA_2": "Замена базового URL действует на все модели, id которых не начинается с claude- или gemini-. Пока она включена, собственные модели Cursor, например Composer, выдают ошибку \"This model does not support custom API keys\". Команда Toggle OpenAI key (Ctrl+Shift+0, на Mac Cmd+Shift+0) быстро возвращает всё обратно.",
+      "GOTCHA_3": "Нужен платный тариф. Подойдут Premium, Super, Ultra или старые Pro и Pro+. В командных тарифах администратор должен разрешить личные ключи API.",
+      "GOTCHA_4": "Пользовательские модели Cursor лучше всего поддерживает в режиме Ask. Режим Agent обычно работает, но для моделей семейства GPT-5 Cursor отправляет запросы в другом формате, который здесь не проходит, поэтому в Agent используйте модели других семейств.",
+      "GOTCHA_5": "Запросы отправляются с серверов Cursor, а контекст пользовательских моделей ограничен 200K токенов."
     },
     "GITHUB_COPILOT": {
       "META": {

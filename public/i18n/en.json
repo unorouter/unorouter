@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Cursor Setup Guide | {appName}",
-        "DESCRIPTION": "Use {appName} models in Cursor Chat and Agent: paste your key, turn on Override OpenAI Base URL and add model ids. Covers paid plan limits and claude- ids.",
-        "KEYWORDS": "Cursor, Cursor custom model, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, Cursor API key"
+        "TITLE": "Cursor (Grok Build) Setup Guide | {appName}",
+        "DESCRIPTION": "Use {appName} models in Cursor, now called Grok Build. Paste your key, turn on Override OpenAI Base URL and add model ids. Covers paid plans, Agent mode and claude- ids.",
+        "KEYWORDS": "Cursor, Grok Build, Cursor custom model, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, Cursor API key"
       },
       "BADGE": "Cursor",
-      "TITLE": "Cursor Setup Guide",
-      "SUBTITLE": "Point the OpenAI key slot in Cursor at {appName} and use its models in Chat and Agent.",
-      "OVERVIEW_DESC": "Cursor lets you replace the OpenAI key and base URL with your own. Requests still pass through Cursor's servers, so this needs a paid Cursor plan and covers Chat and Agent only.",
+      "TITLE": "Cursor (Grok Build) Setup Guide",
+      "SUBTITLE": "Point the OpenAI key slot in Cursor, now called Grok Build, at {appName} and use its models in Chat and Agent.",
+      "OVERVIEW_DESC": "Cursor was renamed Grok Build in November 2026, and its settings kept the same names. You replace the OpenAI key and base URL with your own. Requests still pass through Cursor's servers, so this needs a paid plan and covers chat models only.",
       "STEP_1_TITLE": "Open the API key settings",
-      "STEP_1_DESC": "Open Cursor Settings, go to Models, scroll down and expand API Keys.",
+      "STEP_1_DESC": "Open the settings (Cursor Settings, now Grok Build Settings), go to Models, scroll down and expand API Keys.",
       "STEP_2_TITLE": "Enter the key and base URL",
-      "STEP_2_DESC": "Under OpenAI API Key, paste your {appName} key and turn on Use OpenAI API Key. Then turn on Override OpenAI Base URL and enter the base URL.",
+      "STEP_2_DESC": "Under OpenAI API Key, paste your {appName} key and turn on Use OpenAI API Key. Saving the key alone is not enough. Then turn on Override OpenAI Base URL and replace the default OpenAI address with the base URL.",
       "STEP_3_TITLE": "Add the models",
-      "STEP_3_DESC": "Add each model by its exact {appName} id. Ids that start with claude- are sent to the Anthropic key slot in Cursor and fail, so pick models from other families here.",
-      "STEP_4_TITLE": "Restart and chat",
-      "STEP_4_DESC": "Restart Cursor, open a new chat and pick the model in Chat or Agent.",
-      "GOTCHA_1": "Your own key only works for chat models in Chat and Agent. Tab completion and the other built-in features keep using Cursor's own models.",
-      "GOTCHA_2": "The base URL override applies to every OpenAI model in Cursor, including Cursor's own. Turn it off to go back to them.",
-      "GOTCHA_3": "Cursor requires a paid plan to use your own key with a custom base URL. On team plans an admin can also turn personal API keys off."
+      "STEP_3_DESC": "Click Add Custom Model and enter each model by its exact {appName} id. Ids that start with claude- go to the Anthropic key slot and fail, and an id that matches one of Cursor's built-in models is refused, so pick models from other families.",
+      "STEP_4_TITLE": "Start a chat",
+      "STEP_4_DESC": "Open a new chat and pick the model in Ask or Agent.",
+      "GOTCHA_1": "Your own key only works for chat models. Tab completion, Auto, background agents and the CLI keep using Cursor's own models.",
+      "GOTCHA_2": "The base URL override applies to every model that does not start with claude- or gemini-. While it is on, Cursor's own models such as Composer fail with \"This model does not support custom API keys\". The command Toggle OpenAI key (Ctrl+Shift+0, Cmd+Shift+0 on Mac) switches back quickly.",
+      "GOTCHA_3": "A paid plan is required, meaning Premium, Super, Ultra or the older Pro and Pro+. On team plans an admin has to allow personal API keys.",
+      "GOTCHA_4": "Cursor supports custom models best in Ask mode. Agent mode usually works, but for GPT-5 family models Cursor sends a different request format that fails here, so use other model families in Agent.",
+      "GOTCHA_5": "Requests come from Cursor's servers and custom models are capped at 200K tokens of context."
     },
     "GITHUB_COPILOT": {
       "META": {

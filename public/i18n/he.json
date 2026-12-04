@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "מדריך הגדרת Cursor | {appName}",
-        "DESCRIPTION": "השתמשו במודלים של {appName} ב-Chat וב-Agent של Cursor: הדביקו את המפתח, הפעילו את Override OpenAI Base URL והוסיפו מזהי מודלים. כולל מגבלות תוכניות בתשלום ומזהי claude-.",
-        "KEYWORDS": "Cursor, מודל מותאם ב-Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, מפתח API ל-Cursor"
+        "TITLE": "מדריך הגדרת Cursor (Grok Build) | {appName}",
+        "DESCRIPTION": "השתמשו במודלים של {appName} ב-Cursor, שנקרא היום Grok Build. הדביקו את המפתח, הפעילו את Override OpenAI Base URL והוסיפו מזהי מודלים. כולל תוכניות בתשלום, מצב Agent ומזהי claude-.",
+        "KEYWORDS": "Cursor, Grok Build, מודל מותאם ב-Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, מפתח API ל-Cursor"
       },
       "BADGE": "Cursor",
-      "TITLE": "מדריך הגדרת Cursor",
-      "SUBTITLE": "כוונו את משבצת מפתח OpenAI ב-Cursor אל {appName} והשתמשו במודלים שלו ב-Chat וב-Agent.",
-      "OVERVIEW_DESC": "Cursor מאפשר להחליף את מפתח OpenAI ואת כתובת הבסיס במפתח ובכתובת משלכם. הבקשות עדיין עוברות דרך השרתים של Cursor, ולכן נדרשת תוכנית Cursor בתשלום וזה חל רק על Chat ו-Agent.",
+      "TITLE": "מדריך הגדרת Cursor (Grok Build)",
+      "SUBTITLE": "כוונו את משבצת מפתח OpenAI ב-Cursor, שנקרא היום Grok Build, אל {appName} והשתמשו במודלים שלו ב-Chat וב-Agent.",
+      "OVERVIEW_DESC": "בנובמבר 2026 שונה שמו של Cursor ל-Grok Build, ושמות ההגדרות נשארו כפי שהיו. אתם מחליפים את מפתח OpenAI ואת כתובת הבסיס בשלכם. הבקשות עדיין עוברות דרך השרתים של Cursor, ולכן נדרשת תוכנית בתשלום וזה חל על מודלי צ'אט בלבד.",
       "STEP_1_TITLE": "פתחו את הגדרות מפתח ה-API",
-      "STEP_1_DESC": "פתחו את Cursor Settings, עברו אל Models, גללו למטה והרחיבו את API Keys.",
+      "STEP_1_DESC": "פתחו את ההגדרות (Cursor Settings, היום Grok Build Settings), עברו אל Models, גללו למטה והרחיבו את API Keys.",
       "STEP_2_TITLE": "הזינו את המפתח ואת כתובת הבסיס",
-      "STEP_2_DESC": "תחת OpenAI API Key הדביקו את מפתח {appName} שלכם והפעילו את Use OpenAI API Key. לאחר מכן הפעילו את Override OpenAI Base URL והזינו את כתובת הבסיס.",
+      "STEP_2_DESC": "תחת OpenAI API Key הדביקו את המפתח שלכם מ-{appName} והפעילו את Use OpenAI API Key. לא מספיק רק לשמור את המפתח. לאחר מכן הפעילו את Override OpenAI Base URL והחליפו את כתובת ברירת המחדל של OpenAI בכתובת הבסיס.",
       "STEP_3_TITLE": "הוסיפו את המודלים",
-      "STEP_3_DESC": "הוסיפו כל מודל לפי המזהה המדויק שלו ב-{appName}. מזהים שמתחילים ב-claude- נשלחים למשבצת מפתח Anthropic ב-Cursor ונכשלים, לכן בחרו כאן מודלים ממשפחות אחרות.",
-      "STEP_4_TITLE": "הפעילו מחדש והתחילו לשוחח",
-      "STEP_4_DESC": "הפעילו מחדש את Cursor, פתחו שיחה חדשה ובחרו את המודל ב-Chat או ב-Agent.",
-      "GOTCHA_1": "המפתח שלכם עובד רק עם מודלי שיחה ב-Chat וב-Agent. השלמת Tab ושאר התכונות המובנות ממשיכות להשתמש במודלים של Cursor עצמו.",
-      "GOTCHA_2": "עקיפת כתובת הבסיס חלה על כל מודלי OpenAI ב-Cursor, כולל המודלים של Cursor עצמו. כבו אותה כדי לחזור אליהם.",
-      "GOTCHA_3": "Cursor דורש תוכנית בתשלום כדי להשתמש במפתח משלכם עם כתובת בסיס מותאמת. בתוכניות צוות מנהל יכול גם לכבות מפתחות API אישיים."
+      "STEP_3_DESC": "לחצו על Add Custom Model והזינו כל מודל לפי המזהה המדויק שלו ב-{appName}. מזהים שמתחילים ב-claude- נשלחים למשבצת מפתח Anthropic ונכשלים, ומזהה שזהה לאחד המודלים המובנים של Cursor נדחה, לכן בחרו מודלים ממשפחות אחרות.",
+      "STEP_4_TITLE": "התחילו צ'אט",
+      "STEP_4_DESC": "פתחו צ'אט חדש ובחרו את המודל ב-Ask או ב-Agent.",
+      "GOTCHA_1": "המפתח שלכם עובד רק עם מודלי צ'אט. השלמת Tab, Auto, סוכני רקע וה-CLI ממשיכים להשתמש במודלים של Cursor עצמו.",
+      "GOTCHA_2": "עקיפת כתובת הבסיס חלה על כל מודל שאינו מתחיל ב-claude- או ב-gemini-. כל עוד היא פעילה, המודלים של Cursor עצמו כמו Composer נכשלים עם \"This model does not support custom API keys\". הפקודה Toggle OpenAI key (Ctrl+Shift+0, ב-Mac Cmd+Shift+0) מחזירה אתכם במהירות.",
+      "GOTCHA_3": "נדרשת תוכנית בתשלום. Premium, Super, Ultra או Pro ו-Pro+ הישנות מתאימות. בתוכניות צוות מנהל צריך לאשר מפתחות API אישיים.",
+      "GOTCHA_4": "Cursor תומך הכי טוב במודלים מותאמים במצב Ask. מצב Agent בדרך כלל עובד, אבל עבור מודלים ממשפחת GPT-5 שולח Cursor פורמט בקשה אחר שנכשל כאן, לכן ב-Agent השתמשו במשפחות מודלים אחרות.",
+      "GOTCHA_5": "הבקשות מגיעות מהשרתים של Cursor, ומודלים מותאמים מוגבלים ל-200K טוקנים של הקשר."
     },
     "GITHUB_COPILOT": {
       "META": {

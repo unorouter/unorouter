@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Cursor セットアップガイド | {appName}",
-        "DESCRIPTION": "Cursor の Chat と Agent で {appName} を利用。キーを貼り、Override OpenAI Base URL をオンにしてモデル ID を追加。プラン制限も解説。",
-        "KEYWORDS": "Cursor, Cursor カスタムモデル, Cursor OpenAI ベース URL, Cursor BYOK, {appName} Cursor, Cursor API キー"
+        "TITLE": "Cursor（Grok Build）セットアップガイド | {appName}",
+        "DESCRIPTION": "Grok Build に改名された Cursor で {appName} を利用。キーを貼り、Override OpenAI Base URL をオンにしてモデル ID を追加。有料プラン、Agent モード、claude- ID も解説。",
+        "KEYWORDS": "Cursor, Grok Build, Cursor カスタムモデル, Cursor OpenAI ベース URL, Cursor BYOK, {appName} Cursor, Cursor API キー"
       },
       "BADGE": "Cursor",
-      "TITLE": "Cursor セットアップガイド",
-      "SUBTITLE": "Cursor の OpenAI キー枠を {appName} に向け、Chat と Agent でそのモデルを使います。",
-      "OVERVIEW_DESC": "Cursor では OpenAI キーとベース URL を自分のものに置き換えられます。リクエストは引き続き Cursor のサーバーを経由するため、Cursor の有料プランが必要で、対象は Chat と Agent のみです。",
+      "TITLE": "Cursor（Grok Build）セットアップガイド",
+      "SUBTITLE": "Cursor（現在の名称は Grok Build）の OpenAI キー枠を {appName} に向け、Chat と Agent でそのモデルを使います。",
+      "OVERVIEW_DESC": "Cursor は 2026 年 11 月に Grok Build へ改名されましたが、設定項目の名前は変わっていません。OpenAI キーとベース URL を自分のものに置き換えます。リクエストは引き続き Cursor のサーバーを経由するため、有料プランが必要で、対象はチャットモデルのみです。",
       "STEP_1_TITLE": "API キー設定を開く",
-      "STEP_1_DESC": "Cursor Settings を開き、Models に移動して下へスクロールし、API Keys を展開します。",
+      "STEP_1_DESC": "設定（Cursor Settings、現在は Grok Build Settings）を開き、Models に移動して下へスクロールし、API Keys を展開します。",
       "STEP_2_TITLE": "キーとベース URL を入力する",
-      "STEP_2_DESC": "OpenAI API Key に {appName} のキーを貼り付け、Use OpenAI API Key をオンにします。次に Override OpenAI Base URL をオンにしてベース URL を入力します。",
+      "STEP_2_DESC": "OpenAI API Key に {appName} のキーを貼り付け、Use OpenAI API Key をオンにします。キーを保存するだけでは有効になりません。次に Override OpenAI Base URL をオンにし、既定の OpenAI のアドレスをベース URL に置き換えます。",
       "STEP_3_TITLE": "モデルを追加する",
-      "STEP_3_DESC": "各モデルを {appName} の正確な ID で追加します。claude- で始まる ID は Cursor の Anthropic キー枠に送られて失敗するため、ここでは他のファミリーのモデルを選んでください。",
-      "STEP_4_TITLE": "再起動してチャットする",
-      "STEP_4_DESC": "Cursor を再起動し、新しいチャットを開いて Chat または Agent でモデルを選びます。",
-      "GOTCHA_1": "自分のキーが使えるのは Chat と Agent のチャットモデルだけです。Tab 補完やその他の組み込み機能は Cursor 独自のモデルを使い続けます。",
-      "GOTCHA_2": "ベース URL の上書きは、Cursor 独自のものも含め Cursor 内のすべての OpenAI モデルに適用されます。元に戻すにはオフにしてください。",
-      "GOTCHA_3": "カスタムのベース URL で自分のキーを使うには、Cursor の有料プランが必要です。チームプランでは管理者が個人の API キーを無効にすることもできます。"
+      "STEP_3_DESC": "Add Custom Model をクリックし、各モデルを {appName} の正確な ID で入力します。claude- で始まる ID は Anthropic キー枠に送られて失敗し、Cursor の組み込みモデルと同じ ID は拒否されるため、他のファミリーのモデルを選んでください。",
+      "STEP_4_TITLE": "チャットを始める",
+      "STEP_4_DESC": "新しいチャットを開き、Ask または Agent でモデルを選びます。",
+      "GOTCHA_1": "自分のキーが使えるのはチャットモデルだけです。Tab 補完、Auto、バックグラウンドエージェント、CLI は Cursor 独自のモデルを使い続けます。",
+      "GOTCHA_2": "ベース URL の上書きは、claude- または gemini- で始まらないすべてのモデルに適用されます。オンの間は Composer など Cursor 独自のモデルが「This model does not support custom API keys」で失敗します。コマンド Toggle OpenAI key（Ctrl+Shift+0、Mac では Cmd+Shift+0）ですぐに切り替えられます。",
+      "GOTCHA_3": "有料プランが必要です。Premium、Super、Ultra、または旧プランの Pro と Pro+ が対象です。チームプランでは管理者が個人の API キーを許可する必要があります。",
+      "GOTCHA_4": "Cursor がカスタムモデルを最もよくサポートしているのは Ask モードです。Agent モードも通常は動きますが、GPT-5 ファミリーのモデルでは Cursor が別のリクエスト形式を送るため、ここでは失敗します。Agent では他のファミリーのモデルを使ってください。",
+      "GOTCHA_5": "リクエストは Cursor のサーバーから送られ、カスタムモデルのコンテキストは 200K トークンが上限です。"
     },
     "GITHUB_COPILOT": {
       "META": {

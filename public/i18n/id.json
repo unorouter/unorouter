@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Panduan Pengaturan Cursor | {appName}",
-        "DESCRIPTION": "Gunakan model {appName} di Cursor Chat dan Agent: tempel kunci, aktifkan Override OpenAI Base URL, dan tambahkan ID model. Plus batas paket berbayar dan ID claude-.",
-        "KEYWORDS": "Cursor, model kustom Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, kunci API Cursor"
+        "TITLE": "Panduan Pengaturan Cursor (Grok Build) | {appName}",
+        "DESCRIPTION": "Gunakan model {appName} di Cursor, yang kini bernama Grok Build. Tempel kunci, aktifkan Override OpenAI Base URL, lalu tambahkan id model. Mencakup paket berbayar, mode Agent, dan id claude-.",
+        "KEYWORDS": "Cursor, Grok Build, model kustom Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, kunci API Cursor"
       },
       "BADGE": "Cursor",
-      "TITLE": "Panduan Pengaturan Cursor",
-      "SUBTITLE": "Arahkan slot kunci OpenAI di Cursor ke {appName} dan gunakan modelnya di Chat dan Agent.",
-      "OVERVIEW_DESC": "Cursor memungkinkan Anda mengganti kunci OpenAI dan base URL dengan milik Anda sendiri. Permintaan tetap melewati server Cursor, jadi ini memerlukan paket Cursor berbayar dan hanya berlaku untuk Chat dan Agent.",
+      "TITLE": "Panduan Pengaturan Cursor (Grok Build)",
+      "SUBTITLE": "Arahkan slot kunci OpenAI di Cursor, yang kini bernama Grok Build, ke {appName} dan gunakan modelnya di Chat dan Agent.",
+      "OVERVIEW_DESC": "Cursor berganti nama menjadi Grok Build pada November 2026, dan nama di pengaturannya tetap sama. Anda mengganti kunci dan base URL OpenAI dengan milik Anda sendiri. Permintaan tetap melewati server Cursor, jadi diperlukan paket berbayar dan hanya berlaku untuk model chat.",
       "STEP_1_TITLE": "Buka pengaturan kunci API",
-      "STEP_1_DESC": "Buka Cursor Settings, masuk ke Models, gulir ke bawah, lalu bentangkan API Keys.",
+      "STEP_1_DESC": "Buka pengaturan (Cursor Settings, kini Grok Build Settings), masuk ke Models, gulir ke bawah, lalu buka API Keys.",
       "STEP_2_TITLE": "Masukkan kunci dan base URL",
-      "STEP_2_DESC": "Di bawah OpenAI API Key, tempel kunci {appName} Anda dan aktifkan Use OpenAI API Key. Lalu aktifkan Override OpenAI Base URL dan masukkan base URL.",
+      "STEP_2_DESC": "Di OpenAI API Key, tempel kunci {appName} Anda dan aktifkan Use OpenAI API Key. Menyimpan kunci saja tidak cukup. Lalu aktifkan Override OpenAI Base URL dan ganti alamat OpenAI bawaan dengan base URL.",
       "STEP_3_TITLE": "Tambahkan model",
-      "STEP_3_DESC": "Tambahkan setiap model dengan id {appName} yang persis. Id yang diawali claude- dikirim ke slot kunci Anthropic di Cursor dan gagal, jadi pilih model dari keluarga lain di sini.",
-      "STEP_4_TITLE": "Mulai ulang dan mengobrol",
-      "STEP_4_DESC": "Mulai ulang Cursor, buka obrolan baru, lalu pilih model di Chat atau Agent.",
-      "GOTCHA_1": "Kunci Anda sendiri hanya berfungsi untuk model obrolan di Chat dan Agent. Pelengkapan Tab dan fitur bawaan lainnya tetap memakai model milik Cursor.",
-      "GOTCHA_2": "Penggantian base URL berlaku untuk semua model OpenAI di Cursor, termasuk model milik Cursor sendiri. Matikan untuk kembali ke model tersebut.",
-      "GOTCHA_3": "Cursor mewajibkan paket berbayar untuk memakai kunci sendiri dengan base URL kustom. Pada paket tim, admin juga dapat menonaktifkan kunci API pribadi."
+      "STEP_3_DESC": "Klik Add Custom Model dan masukkan setiap model dengan id {appName} yang persis. Id yang diawali claude- dikirim ke slot kunci Anthropic dan gagal, dan id yang sama dengan salah satu model bawaan Cursor ditolak, jadi pilih model dari keluarga lain.",
+      "STEP_4_TITLE": "Mulai chat",
+      "STEP_4_DESC": "Buka chat baru dan pilih modelnya di Ask atau Agent.",
+      "GOTCHA_1": "Kunci Anda sendiri hanya berfungsi untuk model chat. Pelengkapan Tab, Auto, agen latar belakang, dan CLI tetap memakai model milik Cursor sendiri.",
+      "GOTCHA_2": "Penggantian base URL berlaku untuk setiap model yang tidak diawali claude- atau gemini-. Selama aktif, model milik Cursor seperti Composer gagal dengan pesan \"This model does not support custom API keys\". Perintah Toggle OpenAI key (Ctrl+Shift+0, Cmd+Shift+0 di Mac) mengembalikannya dengan cepat.",
+      "GOTCHA_3": "Diperlukan paket berbayar. Premium, Super, Ultra, atau paket lama Pro dan Pro+ bisa dipakai. Pada paket tim, admin harus mengizinkan kunci API pribadi.",
+      "GOTCHA_4": "Cursor paling baik mendukung model kustom di mode Ask. Mode Agent biasanya berfungsi, tetapi untuk model keluarga GPT-5 Cursor mengirim format permintaan lain yang gagal di sini, jadi gunakan keluarga model lain di Agent.",
+      "GOTCHA_5": "Permintaan datang dari server Cursor dan model kustom dibatasi 200K token konteks."
     },
     "GITHUB_COPILOT": {
       "META": {

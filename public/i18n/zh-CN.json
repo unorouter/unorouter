@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Cursor 设置指南 | {appName}",
-        "DESCRIPTION": "在 Cursor Chat 与 Agent 中用 {appName}：粘贴密钥，开启 Override OpenAI Base URL，添加模型 ID，含套餐限制与 claude- ID。",
-        "KEYWORDS": "Cursor，Cursor 自定义模型，Cursor OpenAI 基础 URL，Cursor BYOK，{appName} Cursor，Cursor API 密钥"
+        "TITLE": "Cursor（Grok Build）设置指南 | {appName}",
+        "DESCRIPTION": "在已更名为 Grok Build 的 Cursor 中使用 {appName}。粘贴密钥，开启 Override OpenAI Base URL 并添加模型 ID，涵盖付费套餐、Agent 模式与 claude- ID。",
+        "KEYWORDS": "Cursor，Grok Build，Cursor 自定义模型，Cursor OpenAI 基础 URL，Cursor BYOK，{appName} Cursor，Cursor API 密钥"
       },
       "BADGE": "Cursor",
-      "TITLE": "Cursor 设置指南",
-      "SUBTITLE": "把 Cursor 的 OpenAI 密钥槽指向 {appName}，在 Chat 和 Agent 中使用它的模型。",
-      "OVERVIEW_DESC": "Cursor 允许你把 OpenAI 密钥和基础 URL 换成自己的。请求仍会经过 Cursor 的服务器，因此需要 Cursor 付费套餐，并且只适用于 Chat 和 Agent。",
+      "TITLE": "Cursor（Grok Build）设置指南",
+      "SUBTITLE": "把 Cursor（现已更名为 Grok Build）的 OpenAI 密钥槽指向 {appName}，在 Chat 和 Agent 中使用它的模型。",
+      "OVERVIEW_DESC": "Cursor 已于 2026 年 11 月更名为 Grok Build，设置项名称保持不变。你需要把 OpenAI 密钥和基础 URL 换成自己的。请求仍会经过 Cursor 的服务器，因此需要付费套餐，并且只适用于聊天模型。",
       "STEP_1_TITLE": "打开 API 密钥设置",
-      "STEP_1_DESC": "打开 Cursor Settings，进入 Models，向下滚动并展开 API Keys。",
+      "STEP_1_DESC": "打开设置（Cursor Settings，现为 Grok Build Settings），进入 Models，向下滚动并展开 API Keys。",
       "STEP_2_TITLE": "填写密钥和基础 URL",
-      "STEP_2_DESC": "在 OpenAI API Key 中粘贴你的 {appName} 密钥并开启 Use OpenAI API Key。然后开启 Override OpenAI Base URL 并填写基础 URL。",
+      "STEP_2_DESC": "在 OpenAI API Key 中粘贴你的 {appName} 密钥并开启 Use OpenAI API Key。只保存密钥是不够的。然后开启 Override OpenAI Base URL，把默认的 OpenAI 地址替换为基础 URL。",
       "STEP_3_TITLE": "添加模型",
-      "STEP_3_DESC": "按 {appName} 的准确 ID 添加每个模型。以 claude- 开头的 ID 会被发送到 Cursor 的 Anthropic 密钥槽并失败，所以这里请选择其他系列的模型。",
-      "STEP_4_TITLE": "重启并开始聊天",
-      "STEP_4_DESC": "重启 Cursor，打开新聊天，在 Chat 或 Agent 中选择模型。",
-      "GOTCHA_1": "你自己的密钥只对 Chat 和 Agent 中的聊天模型有效。Tab 补全和其他内置功能仍使用 Cursor 自己的模型。",
-      "GOTCHA_2": "基础 URL 覆盖会作用于 Cursor 中的所有 OpenAI 模型，包括 Cursor 自己的模型。关闭它即可切换回去。",
-      "GOTCHA_3": "在自定义基础 URL 下使用自己的密钥需要 Cursor 付费套餐。在团队套餐中，管理员还可以关闭个人 API 密钥。"
+      "STEP_3_DESC": "点击 Add Custom Model，按 {appName} 的准确 ID 输入每个模型。以 claude- 开头的 ID 会被发送到 Anthropic 密钥槽并失败，与 Cursor 内置模型相同的 ID 会被拒绝，所以请选择其他系列的模型。",
+      "STEP_4_TITLE": "开始聊天",
+      "STEP_4_DESC": "打开新聊天，在 Ask 或 Agent 中选择模型。",
+      "GOTCHA_1": "你自己的密钥只对聊天模型有效。Tab 补全、Auto、后台代理和 CLI 仍使用 Cursor 自己的模型。",
+      "GOTCHA_2": "基础 URL 覆盖会作用于所有不以 claude- 或 gemini- 开头的模型。开启期间，Composer 等 Cursor 自己的模型会报错「This model does not support custom API keys」。命令 Toggle OpenAI key（Ctrl+Shift+0，Mac 上为 Cmd+Shift+0）可以快速切换回去。",
+      "GOTCHA_3": "需要付费套餐。Premium、Super、Ultra 或旧版 Pro 和 Pro+ 均可。在团队套餐中，需要管理员允许使用个人 API 密钥。",
+      "GOTCHA_4": "Cursor 在 Ask 模式下对自定义模型的支持最好。Agent 模式通常也能用，但对于 GPT-5 系列模型，Cursor 会发送另一种请求格式，在这里会失败，所以在 Agent 中请使用其他系列的模型。",
+      "GOTCHA_5": "请求来自 Cursor 的服务器，自定义模型的上下文上限为 200K token。"
     },
     "GITHUB_COPILOT": {
       "META": {

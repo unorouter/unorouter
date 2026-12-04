@@ -2660,25 +2660,27 @@
     },
     "CURSOR": {
       "META": {
-        "TITLE": "Hướng dẫn cài đặt Cursor | {appName}",
-        "DESCRIPTION": "Dùng mô hình {appName} trong Chat và Agent của Cursor: dán khóa, bật Override OpenAI Base URL và thêm ID mô hình. Gồm giới hạn của gói trả phí và ID claude-.",
-        "KEYWORDS": "Cursor, mô hình tùy chỉnh Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, khóa API Cursor"
+        "TITLE": "Hướng dẫn cài đặt Cursor (Grok Build) | {appName}",
+        "DESCRIPTION": "Dùng mô hình {appName} trong Cursor, nay đổi tên thành Grok Build. Dán khóa, bật Override OpenAI Base URL và thêm id mô hình. Gồm gói trả phí, chế độ Agent và id claude-.",
+        "KEYWORDS": "Cursor, Grok Build, mô hình tùy chỉnh Cursor, Cursor OpenAI base URL, Cursor BYOK, {appName} Cursor, khóa API Cursor"
       },
       "BADGE": "Cursor",
-      "TITLE": "Hướng dẫn cài đặt Cursor",
-      "SUBTITLE": "Trỏ ô khóa OpenAI trong Cursor tới {appName} và dùng các mô hình của nó trong Chat và Agent.",
-      "OVERVIEW_DESC": "Cursor cho phép bạn thay khóa OpenAI và base URL bằng của riêng bạn. Yêu cầu vẫn đi qua máy chủ của Cursor, nên cần gói Cursor trả phí và chỉ áp dụng cho Chat và Agent.",
+      "TITLE": "Hướng dẫn cài đặt Cursor (Grok Build)",
+      "SUBTITLE": "Trỏ ô khóa OpenAI trong Cursor, nay là Grok Build, tới {appName} và dùng các mô hình của nó trong Chat và Agent.",
+      "OVERVIEW_DESC": "Cursor được đổi tên thành Grok Build vào tháng 11 năm 2026, còn tên các mục cài đặt vẫn giữ nguyên. Bạn thay khóa và base URL của OpenAI bằng của riêng mình. Yêu cầu vẫn đi qua máy chủ của Cursor, nên bạn cần gói trả phí và chỉ áp dụng cho mô hình chat.",
       "STEP_1_TITLE": "Mở cài đặt khóa API",
-      "STEP_1_DESC": "Mở Cursor Settings, vào Models, cuộn xuống và mở rộng API Keys.",
+      "STEP_1_DESC": "Mở phần cài đặt (Cursor Settings, nay là Grok Build Settings), vào Models, cuộn xuống và mở rộng API Keys.",
       "STEP_2_TITLE": "Nhập khóa và base URL",
-      "STEP_2_DESC": "Trong mục OpenAI API Key, dán khóa {appName} của bạn và bật Use OpenAI API Key. Sau đó bật Override OpenAI Base URL và nhập base URL.",
+      "STEP_2_DESC": "Trong OpenAI API Key, dán khóa {appName} của bạn và bật Use OpenAI API Key. Chỉ lưu khóa thôi là chưa đủ. Sau đó bật Override OpenAI Base URL và thay địa chỉ OpenAI mặc định bằng base URL.",
       "STEP_3_TITLE": "Thêm các mô hình",
-      "STEP_3_DESC": "Thêm từng mô hình bằng đúng id {appName} của nó. Các id bắt đầu bằng claude- được gửi tới ô khóa Anthropic trong Cursor và sẽ lỗi, nên hãy chọn mô hình thuộc các họ khác ở đây.",
-      "STEP_4_TITLE": "Khởi động lại và trò chuyện",
-      "STEP_4_DESC": "Khởi động lại Cursor, mở một cuộc trò chuyện mới và chọn mô hình trong Chat hoặc Agent.",
-      "GOTCHA_1": "Khóa của riêng bạn chỉ dùng được cho các mô hình trò chuyện trong Chat và Agent. Tính năng hoàn thành Tab và các tính năng tích hợp khác vẫn dùng mô hình riêng của Cursor.",
-      "GOTCHA_2": "Việc ghi đè base URL áp dụng cho mọi mô hình OpenAI trong Cursor, kể cả mô hình của chính Cursor. Hãy tắt nó để quay lại dùng chúng.",
-      "GOTCHA_3": "Cursor yêu cầu gói trả phí để dùng khóa của riêng bạn với base URL tùy chỉnh. Trong gói nhóm, quản trị viên cũng có thể tắt khóa API cá nhân."
+      "STEP_3_DESC": "Nhấn Add Custom Model và nhập từng mô hình bằng đúng id {appName} của nó. Các id bắt đầu bằng claude- sẽ đi tới ô khóa Anthropic và bị lỗi, còn id trùng với một mô hình có sẵn của Cursor sẽ bị từ chối, nên hãy chọn mô hình thuộc các họ khác.",
+      "STEP_4_TITLE": "Bắt đầu chat",
+      "STEP_4_DESC": "Mở một cuộc chat mới và chọn mô hình trong Ask hoặc Agent.",
+      "GOTCHA_1": "Khóa của riêng bạn chỉ dùng được cho mô hình chat. Tính năng hoàn thành Tab, Auto, agent chạy nền và CLI vẫn dùng mô hình của chính Cursor.",
+      "GOTCHA_2": "Việc ghi đè base URL áp dụng cho mọi mô hình không bắt đầu bằng claude- hoặc gemini-. Khi nó đang bật, các mô hình của chính Cursor như Composer sẽ lỗi với thông báo \"This model does not support custom API keys\". Lệnh Toggle OpenAI key (Ctrl+Shift+0, Cmd+Shift+0 trên Mac) giúp chuyển lại nhanh chóng.",
+      "GOTCHA_3": "Bạn cần gói trả phí. Premium, Super, Ultra hoặc các gói cũ Pro và Pro+ đều được. Trong gói nhóm, quản trị viên phải cho phép khóa API cá nhân.",
+      "GOTCHA_4": "Cursor hỗ trợ mô hình tùy chỉnh tốt nhất ở chế độ Ask. Chế độ Agent thường vẫn chạy, nhưng với các mô hình họ GPT-5, Cursor gửi định dạng yêu cầu khác và sẽ lỗi ở đây, nên hãy dùng các họ mô hình khác trong Agent.",
+      "GOTCHA_5": "Yêu cầu được gửi từ máy chủ của Cursor và mô hình tùy chỉnh bị giới hạn ở 200K token ngữ cảnh."
     },
     "GITHUB_COPILOT": {
       "META": {
