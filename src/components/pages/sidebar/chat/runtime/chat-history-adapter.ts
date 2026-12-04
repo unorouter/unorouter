@@ -15,6 +15,7 @@ import {
   conversationStore,
   readLocalConversationSettings,
   readLocalMessages,
+  readLocalItemsForMessage,
   bumpLocalConversationTotals,
   updateLocalConversationSettings,
   updateLocalMessage,
@@ -551,6 +552,15 @@ export type PersistTurn = (
 
 const pendingAppends = new Map<string, Promise<void>>();
 
+async function addsLinkReads(
+  messageId: string,
+  parts: Parameters<typeof partsToItems>[0],
+): Promise<boolean> {
+  if (!partsToItems(parts).some((it) => it.type === "link")) return false;
+  const stored = await readLocalItemsForMessage(messageId);
+  return !stored.some((it) => it.type === "link");
+}
+
 export function createChatHistoryAdapter(
   queryClient: QueryClient,
   getConvId: () => string | null,
@@ -649,7 +659,14 @@ export function createChatHistoryAdapter(
           parentId: item.parentId ?? null,
           existing: !!existingRow,
         });
-        if (existingRow && content.role !== "assistant") return;
+        // The runtime stores the prompt as the run starts, before the transport
+        // has attached the link reads, so only that second save may add them.
+        if (
+          existingRow &&
+          content.role !== "assistant" &&
+          !(await addsLinkReads(messageId, content.parts))
+        )
+          return;
         const isAssistant = content.role === "assistant";
         const originalAssistantText = assistantTextOf(content);
 
