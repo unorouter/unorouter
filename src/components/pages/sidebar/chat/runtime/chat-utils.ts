@@ -48,6 +48,51 @@ const TEXT_EXTENSIONS: Record<string, string> = {
   mov: "video/quicktime",
 };
 
+const CODE_EXTENSIONS = [
+  "js",
+  "mjs",
+  "cjs",
+  "jsx",
+  "ts",
+  "mts",
+  "cts",
+  "tsx",
+  "vue",
+  "svelte",
+  "css",
+  "scss",
+  "less",
+  "py",
+  "java",
+  "kt",
+  "kts",
+  "go",
+  "rs",
+  "c",
+  "h",
+  "cpp",
+  "cc",
+  "hpp",
+  "cs",
+  "php",
+  "rb",
+  "swift",
+  "dart",
+  "lua",
+  "sh",
+  "bash",
+  "ps1",
+  "sql",
+  "toml",
+  "ini",
+  "gradle",
+  "r",
+  "scala",
+  "ex",
+  "exs",
+];
+for (const ext of CODE_EXTENSIONS) TEXT_EXTENSIONS[ext] = "text/plain";
+
 // Gemini takes about 20 MB of inline data per request, base64 included.
 // CHAT.ATTACHMENT.VIDEO_TOO_LARGE states this number.
 const MAX_VIDEO_MB = 15;
@@ -69,10 +114,10 @@ async function convertFile(file: File): Promise<File> {
   return file;
 }
 
+// The extension wins over file.type: browsers report .ts as video/mp2t.
 function resolveTextMime(file: File): string {
-  if (file.type) return file.type;
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-  return TEXT_EXTENSIONS[ext] ?? "text/plain";
+  return TEXT_EXTENSIONS[ext] ?? (file.type || "text/plain");
 }
 
 export function createLocalAttachmentAdapter(): AttachmentAdapter {
@@ -82,7 +127,8 @@ export function createLocalAttachmentAdapter(): AttachmentAdapter {
       "image/png,image/jpeg,image/webp,image/gif,application/pdf," +
       "text/plain,text/markdown,text/csv,application/json,text/xml,application/xml," +
       "text/html,multipart/related,application/zip,video/mp4,video/webm,video/quicktime," +
-      ".txt,.md,.markdown,.csv,.json,.xml,.yaml,.yml,.log,.html,.htm,.mhtml,.mht,.zip,.mp4,.webm,.mov",
+      ".txt,.md,.markdown,.csv,.json,.xml,.yaml,.yml,.log,.html,.htm,.mhtml,.mht,.zip,.mp4,.webm,.mov," +
+      CODE_EXTENSIONS.map((ext) => "." + ext).join(","),
 
     async add({ file: picked }) {
       const file = await convertFile(picked);
