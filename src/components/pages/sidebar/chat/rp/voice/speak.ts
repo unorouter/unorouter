@@ -211,6 +211,16 @@ function context(): AudioContext {
   return ctx;
 }
 
+// iOS leaves a context that sat in a hidden tab with a frozen clock, so an idle
+// one is dropped and the next tap starts a fresh one.
+if (typeof document !== "undefined")
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden || source || !ctx) return;
+    void ctx.close().catch(() => {});
+    ctx = null;
+    wedged = false;
+  });
+
 let primeArmed = false;
 
 // WebKit refuses a resume that runs after an await ("Failed to start the audio
@@ -336,17 +346,20 @@ export async function speak(
       requests: blobs.length,
       plays,
     });
-    setTimeout(() => {
-      if (source !== node || chatStore.get(voicePlaybackAtom)?.paused) return;
-      const advanced = ac.currentTime - startedAt;
-      logChatDebug("voice.clock", {
-        state: ac.state,
-        advanced: Math.round(advanced * 100) / 100,
-        plays,
-      });
-      if (advanced < 0.2) wedged = true;
-    }, 1000);
     setPlayback({ key, paused: false, loading: false });
+    await new Promise((r) => setTimeout(r, 1000));
+    if (source !== node || chatStore.get(voicePlaybackAtom)?.paused) return;
+    const advanced = ac.currentTime - startedAt;
+    logChatDebug("voice.clock", {
+      state: ac.state,
+      advanced: Math.round(advanced * 100) / 100,
+      plays,
+    });
+    // A frozen clock plays nothing while the button shows pause.
+    if (advanced < 0.2) {
+      wedged = true;
+      throw new Error(AUDIO_BLOCKED);
+    }
   } catch (err) {
     if (mine !== generation) return;
     stopVoice();
