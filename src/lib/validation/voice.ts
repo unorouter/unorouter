@@ -3,8 +3,15 @@ import { Type as t, type Static } from "@sinclair/typebox/type";
 const VOICE_READ_MODES = ["all", "dialogue", "split"] as const;
 export type VoiceReadMode = (typeof VOICE_READ_MODES)[number];
 
-// s2.1-pro-free is the only one a key without credit can call; the others 402.
-export const FISH_MODELS = ["s2.1-pro-free", "s2.1-pro", "s1"] as const;
+// The -free models are the only ones a key without credit can call; the others 402.
+export const FISH_MODELS = [
+  "s3-pro-free",
+  "s3-pro",
+  "drama-3",
+  "s2.1-pro-free",
+  "s2.1-pro",
+  "s1",
+] as const;
 const DEFAULT_FISH_MODEL = FISH_MODELS[0];
 
 export const MAX_TTS_TEXT = 5_000;
