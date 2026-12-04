@@ -76,6 +76,7 @@ export const INITIAL_CHAT_STATE: ChatState = {
 };
 
 export const chatStoreStorage = splitCookieStorage<ChatState>([
+  "tools",
   "defaults",
   "samplerMemoryByModel",
   "bestDeal",
