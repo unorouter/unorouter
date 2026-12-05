@@ -41,6 +41,13 @@ async function htmlToMarkdown(html: string, url: string) {
     codeBlockStyle: "fenced",
   });
   turndown.remove(["script", "style", "noscript"]);
+  // Lazy-load placeholders carry a data URL and no content.
+  turndown.addRule("dataImage", {
+    filter: (node) =>
+      node.nodeName === "IMG" &&
+      (node.getAttribute("src") ?? "").startsWith("data:"),
+    replacement: () => "",
+  });
   return {
     title: article?.title?.trim() || title,
     markdown: turndown.turndown(body).trim(),
