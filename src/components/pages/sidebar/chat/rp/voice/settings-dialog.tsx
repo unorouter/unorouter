@@ -59,7 +59,6 @@ const MODEL_KEYS = {
   "s3-pro-free": "CHAT.VOICE.MODEL_S3_FREE",
   "s3-pro": "CHAT.VOICE.MODEL_S3",
   "drama-3": "CHAT.VOICE.MODEL_DRAMA",
-  "s2.1-pro-free": "CHAT.VOICE.MODEL_FREE",
   "s2.1-pro": "CHAT.VOICE.MODEL_PRO",
   s1: "CHAT.VOICE.MODEL_S1",
 } as const;

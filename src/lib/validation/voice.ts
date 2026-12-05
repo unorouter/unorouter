@@ -3,12 +3,11 @@ import { Type as t, type Static } from "@sinclair/typebox/type";
 const VOICE_READ_MODES = ["all", "dialogue", "split"] as const;
 export type VoiceReadMode = (typeof VOICE_READ_MODES)[number];
 
-// The -free models are the only ones a key without credit can call; the others 402.
+// s3-pro-free is Fish's fair-use free model; the others bill the account's credit.
 export const FISH_MODELS = [
   "s3-pro-free",
   "s3-pro",
   "drama-3",
-  "s2.1-pro-free",
   "s2.1-pro",
   "s1",
 ] as const;
