@@ -9,7 +9,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 type Props = {
   label: string;
@@ -32,6 +32,14 @@ export function NumberKnob(props: Props) {
   const visible = props.value ?? props.fallback ?? props.min;
   const isOff = props.value === null;
   const off = props.disabled || (props.toggleable ? isOff : false);
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = () => {
+    if (draft === null) return;
+    const n = Number(draft.trim().replace(",", "."));
+    setDraft(null);
+    if (draft.trim() && Number.isFinite(n))
+      props.onChange(Math.min(props.max, Math.max(props.min, n)));
+  };
 
   const body = (
     <div
@@ -46,14 +54,31 @@ export function NumberKnob(props: Props) {
           {props.info}
         </span>
         <div className="flex items-center gap-2">
-          <span
-            className={cn(
-              "bg-muted text-foreground rounded-md px-2 py-0.5 font-mono text-xs tabular-nums",
-              off && "text-muted-foreground",
-            )}
-          >
-            {off ? "off" : visible.toFixed(decimals)}
-          </span>
+          {off ? (
+            <span className="bg-muted text-muted-foreground rounded-md px-2 py-0.5 font-mono text-xs">
+              off
+            </span>
+          ) : (
+            <input
+              type="text"
+              inputMode="decimal"
+              aria-label={props.label}
+              value={draft ?? visible.toFixed(decimals)}
+              onChange={(e) => setDraft(e.target.value)}
+              onFocus={(e) => e.target.select()}
+              onBlur={commit}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  e.currentTarget.blur();
+                } else if (e.key === "Escape") {
+                  setDraft(null);
+                  e.currentTarget.blur();
+                }
+              }}
+              className="bg-muted text-foreground focus:ring-ring w-20 rounded-md px-2 py-0.5 text-right font-mono text-xs tabular-nums outline-none focus:ring-1"
+            />
+          )}
           {props.toggleable && !props.disabled && (
             <Switch
               checked={!isOff}
