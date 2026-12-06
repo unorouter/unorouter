@@ -1,6 +1,6 @@
 "use client";
 
-import { dynamicTool, jsonSchema, type ToolSet } from "ai";
+import { dynamicTool, jsonSchema, type ModelMessage, type ToolSet } from "ai";
 import type { TSchema } from "@sinclair/typebox";
 import type { TranslationKey } from "@/lib/config/constants";
 import { fetchPageTool } from "./fetch-page";
@@ -22,6 +22,7 @@ export type ChatTool = {
 export type ToolContext = {
   convId: string | null;
   abortSignal?: AbortSignal;
+  messages: ModelMessage[];
 };
 
 // Sorted by name so the tool list sent upstream keeps its prompt-cache prefix.
@@ -45,7 +46,11 @@ export function buildToolSet(
       description: tool.description,
       inputSchema: jsonSchema(tool.input),
       execute: (input, options) =>
-        tool.execute(input, { convId, abortSignal: options.abortSignal }),
+        tool.execute(input, {
+          convId,
+          abortSignal: options.abortSignal,
+          messages: options.messages,
+        }),
     });
   }
   return Object.keys(set).length > 0 ? set : undefined;
