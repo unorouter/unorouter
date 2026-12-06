@@ -23,6 +23,7 @@ export type ToolContext = {
   convId: string | null;
   abortSignal?: AbortSignal;
   messages: ModelMessage[];
+  system: string | undefined;
 };
 
 // Sorted by name so the tool list sent upstream keeps its prompt-cache prefix.
@@ -38,6 +39,7 @@ export function buildToolSet(
   enabled: string[],
   signedIn: boolean,
   convId: string | null,
+  system: string | undefined,
 ): ToolSet | undefined {
   const set: ToolSet = {};
   for (const tool of CHAT_TOOLS) {
@@ -50,6 +52,7 @@ export function buildToolSet(
           convId,
           abortSignal: options.abortSignal,
           messages: options.messages,
+          system,
         }),
     });
   }

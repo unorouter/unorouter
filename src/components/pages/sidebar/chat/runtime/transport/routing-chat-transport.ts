@@ -155,7 +155,16 @@ function mergeDbHistory(
   const suffix = captured
     .slice(lastMatch + 1)
     .filter((m) => !baseIds.has(m.id));
-  return [...base, ...suffix];
+  // The prompt row is stored as the run starts, before its links are read.
+  const linked = new Map(
+    captured
+      .filter((m) => m.parts.some((p) => p.type === "data-link"))
+      .map((m) => [m.id, m]),
+  );
+  const withLinks = base.map((m) =>
+    m.parts.some((p) => p.type === "data-link") ? m : (linked.get(m.id) ?? m),
+  );
+  return [...withLinks, ...suffix];
 }
 
 async function buildChatRequestBody(
@@ -245,6 +254,7 @@ async function runClientStream(args: {
         enabledTools,
         authUserId() !== GUEST_USER_ID,
         args.getConvId(),
+        prepared.effectiveSystem,
       );
     else
       toolAlerts.push({
@@ -363,7 +373,17 @@ async function runClientStream(args: {
     system: prepared.effectiveSystem,
     // "Keep system roles as written" leaves system messages inside the history.
     allowSystemInMessages: true,
-    ...(tools ? { tools, stopWhen: stepCountIs(MAX_TOOL_STEPS) } : {}),
+    ...(tools
+      ? {
+          tools,
+          stopWhen: stepCountIs(MAX_TOOL_STEPS),
+          // The last step may not call a tool, so a turn always ends in text.
+          prepareStep: ({ stepNumber }: { stepNumber: number }) =>
+            stepNumber >= MAX_TOOL_STEPS - 1
+              ? { toolChoice: "none" as const }
+              : undefined,
+        }
+      : {}),
     maxRetries: 0,
     // Streaming errors arrive OFF the send-promise: useChat's onError never sees
     // them, so this is the only place the real cause can be captured.

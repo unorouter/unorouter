@@ -11,30 +11,25 @@ const NAME = "fetch_page";
 
 // Every tool step re-sends the whole conversation, so a repeated read is paid
 // again on every later step.
-function alreadyInContext(body: FetchPageBody, messages: ModelMessage[]) {
+function alreadyInContext(
+  body: FetchPageBody,
+  messages: ModelMessage[],
+  system: string | undefined,
+) {
   const start = body.start ?? 0;
+  const linked = (text: string) =>
+    start === 0 &&
+    text.includes("[Linked page") &&
+    (text.includes(`(${body.url},`) || text.includes(`(${body.url})`));
+  if (system && linked(system)) return true;
   const calls = new Set<string>();
   for (const m of messages) {
     if (typeof m.content === "string") {
-      if (
-        m.role === "user" &&
-        start === 0 &&
-        m.content.includes(`[Linked page`) &&
-        (m.content.includes(`(${body.url},`) ||
-          m.content.includes(`(${body.url})`))
-      )
-        return true;
+      if (m.role !== "assistant" && linked(m.content)) return true;
       continue;
     }
     for (const part of m.content) {
-      if (
-        part.type === "text" &&
-        m.role === "user" &&
-        start === 0 &&
-        part.text.startsWith("[Linked page") &&
-        (part.text.includes(`(${body.url},`) ||
-          part.text.includes(`(${body.url})`))
-      )
+      if (part.type === "text" && m.role !== "assistant" && linked(part.text))
         return true;
       if (
         part.type === "tool-call" &&
@@ -56,6 +51,21 @@ function alreadyInContext(body: FetchPageBody, messages: ModelMessage[]) {
   return false;
 }
 
+// Pages link to more pages; without a cap a model follows them until the step
+// limit, resending every page it read on each step.
+const MAX_READS_PER_TURN = 4;
+
+function readsThisTurn(messages: ModelMessage[]): number {
+  const lastUser = messages.findLastIndex((m) => m.role === "user");
+  let n = 0;
+  for (const m of messages.slice(lastUser + 1)) {
+    if (typeof m.content === "string") continue;
+    for (const part of m.content)
+      if (part.type === "tool-call" && part.toolName === NAME) n++;
+  }
+  return n;
+}
+
 export const fetchPageTool: ChatTool = {
   name: NAME,
   titleKey: "CHAT.TOOLS.FETCH_PAGE",
@@ -69,13 +79,21 @@ export const fetchPageTool: ChatTool = {
       throw new Error(
         "Invalid input: expected { url: string, start?: integer }",
       );
-    if (alreadyInContext(input, ctx.messages))
+    if (alreadyInContext(input, ctx.messages, ctx.system))
       return {
         url: input.url,
         start: input.start ?? 0,
         alreadyRead: true,
         content:
           "This page at this start offset is already in the conversation above. Use that text instead of fetching it again. To read further, call with `start` past what you already have.",
+      };
+    if (readsThisTurn(ctx.messages) >= MAX_READS_PER_TURN)
+      return {
+        url: input.url,
+        start: input.start ?? 0,
+        limitReached: true,
+        content:
+          "The page limit for this reply is reached. Answer now with what you already have.",
       };
     return handleElysia(await rpc.api.ai.chat.tools["fetch-page"].post(input));
   },
