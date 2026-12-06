@@ -526,7 +526,7 @@ export const FOOTER_BADGES: {
     width: 66,
   },
   {
-    href: "https://collectai.tools/item/unorouter",
+    href: "https://collectai.tools/tools/unorouter",
     src: "https://img.collectai.tools/badge-light.svg",
     name: "CollectAI",
     width: 120,
@@ -1268,7 +1268,7 @@ export const FOOTER_BADGES: {
     width: 76,
   },
   {
-    href: "https://starterbest.com",
+    href: "https://starterbest.com/item/unorouter",
     src: "https://starterbest.com/badages-awards.svg",
     name: "Starter Best",
     width: 120,
