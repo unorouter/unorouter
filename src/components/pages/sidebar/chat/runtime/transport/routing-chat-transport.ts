@@ -241,22 +241,33 @@ async function runClientStream(args: {
 
   // A custom provider has no catalog row, so its tools are the user's call.
   const enabledTools = chatStore.get(chatToolsAtom);
+  const usedTools = [
+    ...new Set(
+      prepared.messagesForUpstream.flatMap((m) =>
+        m.parts.flatMap((p) => (p.type === "dynamic-tool" ? [p.toolName] : [])),
+      ),
+    ),
+  ];
   const toolAlerts: { kind: string; text: string }[] = [];
   let tools: ReturnType<typeof buildToolSet>;
-  if (enabledTools.length > 0) {
+  // Tools only earlier turns used stay declared but locked: a model that sees
+  // calls in its history and no tools invents calls and ends without text.
+  let toolsLocked = false;
+  if (enabledTools.length > 0 || usedTools.length > 0) {
     const info = await args.deps.getModelInfo(args.model);
     const supportsTools =
       !info ||
       info.metadata?.supportsTools === true ||
       (info.metadata?.supportedParameters ?? []).includes("tools");
-    if (supportsTools)
+    if (supportsTools) {
+      toolsLocked = enabledTools.length === 0;
       tools = buildToolSet(
-        enabledTools,
+        toolsLocked ? usedTools : enabledTools,
         authUserId() !== GUEST_USER_ID,
         args.getConvId(),
         prepared.effectiveSystem,
       );
-    else
+    } else if (enabledTools.length > 0)
       toolAlerts.push({
         kind: "info",
         text: msg("CHAT.TOOLS.UNSUPPORTED_MODEL"),
@@ -373,7 +384,8 @@ async function runClientStream(args: {
     system: prepared.effectiveSystem,
     // "Keep system roles as written" leaves system messages inside the history.
     allowSystemInMessages: true,
-    ...(tools
+    ...(tools && toolsLocked ? { tools, toolChoice: "none" as const } : {}),
+    ...(tools && !toolsLocked
       ? {
           tools,
           stopWhen: stepCountIs(MAX_TOOL_STEPS),
