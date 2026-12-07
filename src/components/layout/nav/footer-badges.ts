@@ -1743,7 +1743,7 @@ export const FOOTER_BADGES: {
     width: 120,
   },
   {
-    href: "https://saasdance.com",
+    href: "https://www.saasdance.com/UnoRouter",
     src: "https://saasdance.com/badge/badge_light.png",
     name: "SaaS Dance",
     alt: "Featured on SaaSDance",
