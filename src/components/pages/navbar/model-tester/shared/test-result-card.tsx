@@ -13,7 +13,11 @@ import {
   type VerdictRuleId,
 } from "ai-model-verifier/rules";
 import { ruleKey } from "./rule-keys";
-import type { SurveyOutcome, VendorId } from "ai-model-verifier";
+import type {
+  CacheProbeSample,
+  SurveyOutcome,
+  VendorId,
+} from "ai-model-verifier";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -348,6 +352,45 @@ function ProbeRow(props: { probe: TestResultProbe; provider: VendorId }) {
   );
 }
 
+const NOTE_RULE_KEY: Record<
+  string,
+  { title: TranslationKey; why: TranslationKey }
+> = {
+  "system-prompt": {
+    title: "MODEL_TESTER.NOTES.SYSTEM-PROMPT.TITLE",
+    why: "MODEL_TESTER.NOTES.SYSTEM-PROMPT.WHY",
+  },
+};
+
+const CACHE_STATE_KEY: Record<CacheProbeSample["state"], TranslationKey> = {
+  "no-cache-read": "MODEL_TESTER.CACHE.NO_CACHE_READ",
+  unreported: "MODEL_TESTER.CACHE.UNREPORTED",
+  "cache-read-on-cold": "MODEL_TESTER.CACHE.CACHE_READ_ON_COLD",
+  unscored: "MODEL_TESTER.CACHE.UNSCORED",
+};
+
+function CacheProbeNote(props: { sample: CacheProbeSample }) {
+  const t = useTranslations();
+  return (
+    <div className="border-border/60 bg-muted/30 flex flex-col gap-1 rounded-md border px-3 py-2 text-xs">
+      <span className="text-muted-foreground font-medium tracking-wide uppercase">
+        {t("MODEL_TESTER.CACHE.TITLE")}
+      </span>
+      <span className="text-foreground">
+        {t(CACHE_STATE_KEY[props.sample.state])}
+      </span>
+      <span className="text-muted-foreground font-mono">
+        {props.sample.attempts
+          .map((a) => `${a.cached ?? "?"} / ${a.prompt ?? "?"}`)
+          .join("  ")}
+      </span>
+      <span className="text-muted-foreground">
+        {t("MODEL_TESTER.CACHE.WHY")}
+      </span>
+    </div>
+  );
+}
+
 function FindingsList(props: { findings: StoredFinding[] }) {
   const t = useTranslations();
   return (
@@ -357,7 +400,8 @@ function FindingsList(props: { findings: StoredFinding[] }) {
       </span>
       {props.findings.map((f, i) => {
         const rule = DETECTION_RULES.find((r) => r === f.rule);
-        const titleKey = rule ? ruleKey(rule, "TITLE") : undefined;
+        const note = NOTE_RULE_KEY[f.rule];
+        const titleKey = rule ? ruleKey(rule, "TITLE") : note?.title;
         const severityKey = SEVERITY_KEY[f.severity];
         return (
           <div
@@ -381,6 +425,9 @@ function FindingsList(props: { findings: StoredFinding[] }) {
             <span className="text-muted-foreground font-mono break-words">
               {f.reason}
             </span>
+            {note ? (
+              <span className="text-muted-foreground">{t(note.why)}</span>
+            ) : null}
           </div>
         );
       })}
@@ -486,6 +533,8 @@ function ProbePill(props: { probe: TestResultProbe }) {
 
 export function TestResultCard(props: {
   result: ResultCardData;
+  /** A live run's cold-cache probe; a billing note, never part of the verdict. */
+  cacheProbe?: CacheProbeSample | null;
   defaultOpen?: boolean;
   timestamp?: string;
   onDelete?: () => void;
@@ -650,6 +699,8 @@ export function TestResultCard(props: {
             ))}
           </div>
         ) : null}
+
+        {props.cacheProbe ? <CacheProbeNote sample={props.cacheProbe} /> : null}
 
         {result.connectivityError ? (
           <p className="text-destructive flex items-center gap-2 text-sm">

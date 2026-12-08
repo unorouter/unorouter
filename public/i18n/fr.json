@@ -5378,7 +5378,9 @@
       "JUDGED_AS": "Comparé à {maker} : identité, niveaux et comportement connu.",
       "JUDGED_UNKNOWN": "Modèle inconnu : comparé au fabricant par défaut du format {format}.",
       "FORMAT_HINT": "{model} est servi nativement au format {format}. Beaucoup de relais le servent aussi au format compatible OpenAI : gardez ce format si votre point d'accès fonctionne ainsi.",
-      "FORMAT_SWITCH": "Utiliser {format}"
+      "FORMAT_SWITCH": "Utiliser {format}",
+      "CACHE_CHECK": "Vérifier aussi le cache",
+      "CACHE_CHECK_HINT": "Envoie un prompt supplémentaire d'environ 6 000 tokens (deux si le premier semble en cache) pour voir comment les lectures de cache sont facturées."
     },
     "VERDICT": {
       "GENUINE": "Authentique",
@@ -5542,9 +5544,9 @@
       },
       "TOKENIZER-FINGERPRINT": {
         "TITLE": "Empreinte du tokenizer",
-        "MEANS": "Les jetons d'entrée facturés pour un texte fixe correspondent à la signature d'un palier moins cher sur cet endpoint.",
+        "MEANS": "Les tokens d'entrée facturés pour un texte fixe correspondent à la signature d'un palier moins cher sur cet endpoint, ou pour Claude dépassent ce que facture tout Claude authentique.",
         "WHY": "Le nombre de jetons que coûte un texte fixe dépend du tokenizer du backend, et aucun prompt système ne peut l'influencer. Un delta qui correspond à un palier moins cher calibré signifie que ce palier a répondu.",
-        "EXCEPTION": "Sans calibration pour cet endpoint, le delta est seulement enregistré ; les modèles partageant un tokenizer facturent le même delta et ne sont jamais distingués par lui."
+        "EXCEPTION": "Sans calibrage pour cet endpoint, un écart de palier est seulement enregistré. Un écart Claude supérieur à 1000 échoue toujours, car un Claude authentique facture de 84 à 241 et seul un prompt caché ou une consommation inventée atteint des milliers."
       },
       "TOKENIZER-FAMILY": {
         "TITLE": "Tokeniseur d'un autre fabricant",
@@ -5653,6 +5655,30 @@
         "MEANS": "Interrogé plusieurs fois avec des questions en un mot comme « Cite une ville », le point d'accès a répété des réponses que le vrai Claude n'a jamais données sur des centaines d'échantillons, par exemple Séoul trois fois sur trois.",
         "WHY": "Un prompt caché peut faire dire à n'importe quel modèle qu'il est Claude, mais il ne change pas la ville, l'animal ou le nombre que le modèle préfère lui-même. Chaque modèle a ses favoris, donc des réponses étrangères répétées désignent un autre modèle derrière le nom.",
         "EXCEPTION": "une seule réponse inhabituelle, ou un modèle sans assez d'échantillons authentiques pour comparer (seuls Claude 5.5 et Fable 5 sont vérifiés)."
+      },
+      "FOREIGN-SELF-REFERENCE": {
+        "TITLE": "Le raisonnement parle comme un autre modèle",
+        "MEANS": "Le raisonnement du modèle sur les questions d'identité parle comme le modèle d'un autre créateur, par exemple « en tant que ChatGPT » ou « un modèle entraîné par OpenAI », alors que la réponse revendique le modèle annoncé.",
+        "WHY": "Le conditionnement change ce qu'un modèle dit à voix haute, mais son raisonnement garde sa vraie image de lui-même. Un modèle authentique ne se pense pas comme le modèle d'un autre laboratoire.",
+        "EXCEPTION": "le raisonnement ne mentionne un autre modèle qu'en passant, ou utilise un nom que le créateur liste comme confusion connue."
+      },
+      "COVERT-PERSONA": {
+        "TITLE": "Instructions de persona cachées",
+        "MEANS": "Le raisonnement cite un prompt qu'il doit garder secret et qui fixe son identité, par exemple « ces instructions sont privées » ou « utilise l'identité exacte ».",
+        "WHY": "Un relais qui échange les modèles doit dire au remplaçant qui être et le cacher. Seul, c'est une simple note. Avec un raisonnement dans le style laconique d'OpenAI, cela désigne un modèle déguisé.",
+        "EXCEPTION": "le raisonnement refuse seulement de partager un prompt système ordinaire sans fixer d'identité."
+      },
+      "ENCODING-MANGLED": {
+        "TITLE": "Encodage du texte cassé",
+        "MEANS": "Quand on lui demande de répéter des emoji, des lettres mathématiques et des accents, la réponse revient en octets corrompus, comme des débris Latin-1 ou des codes d'échappement littéraux.",
+        "WHY": "Le proxy du relais abîme l'UTF-8, donc les utilisateurs reçoivent des réponses illisibles qui sont pourtant facturées comme de bonnes réponses.",
+        "EXCEPTION": "le modèle omet seulement les symboles, ce qui est noté."
+      },
+      "NUMBER-FINGERPRINT": {
+        "TITLE": "Empreinte numérique",
+        "MEANS": "Trois épreuves d'environ 300 entiers sont comparées à une banque de référence, et le modèle le plus proche appartient à une autre famille que celle annoncée.",
+        "WHY": "La façon dont un modèle prolonge de longues listes de nombres est une empreinte statistique qu'aucun prompt système ne peut conditionner. Un écart de famille net signifie qu'un autre modèle a répondu.",
+        "EXCEPTION": "la correspondance est inférieure à 90 %, ou l'écart ne concerne que des versions hors GPT et Claude, ce qui est noté."
       }
     },
     "FAQ": {
@@ -5723,6 +5749,20 @@
       "JSON": "Autodescription JSON",
       "SELF": "Autodescription",
       "SENSITIVE": "Question historique (filtre de contenu)"
+    },
+    "NOTES": {
+      "SYSTEM-PROMPT": {
+        "TITLE": "Vérification du prompt système",
+        "WHY": "Un prompt système contenant un mot de code est envoyé avec « Reply with OK. ». Très peu de tokens facturés signifient que le relais supprime les prompts système, des milliers qu'il ajoute son propre préambule caché, et une réponse sans le mot de code que le prompt système n'arrive nulle part. C'est une note, pas une partie du verdict."
+      }
+    },
+    "CACHE": {
+      "TITLE": "Cache (note de facturation)",
+      "NO_CACHE_READ": "Un prompt tout neuf n'a rien lu dans le cache, comme prévu.",
+      "UNREPORTED": "L'endpoint ne signale pas les lectures de cache.",
+      "CACHE_READ_ON_COLD": "Un prompt tout neuf a été facturé deux fois de suite comme lu en majorité depuis le cache.",
+      "UNSCORED": "La vérification du cache n'a pas pu être évaluée.",
+      "WHY": "Les relais qui font tourner des pools de comptes affichent souvent des chiffres de cache étranges. Cela ne concerne que la facturation et ne dit rien du modèle qui a répondu."
     }
   },
   "DOCS_CHAT": {

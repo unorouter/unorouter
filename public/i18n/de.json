@@ -5378,7 +5378,9 @@
       "JUDGED_AS": "Geprüft gegen {maker}: Identität, Stufen und bekanntes Verhalten.",
       "JUDGED_UNKNOWN": "Unbekanntes Modell: geprüft gegen den Standardhersteller des Formats {format}.",
       "FORMAT_HINT": "{model} wird nativ über {format} angeboten. Viele Relays bieten es auch OpenAI-kompatibel an, behalte dieses Format also, wenn dein Endpunkt so funktioniert.",
-      "FORMAT_SWITCH": "{format} verwenden"
+      "FORMAT_SWITCH": "{format} verwenden",
+      "CACHE_CHECK": "Auch Caching prüfen",
+      "CACHE_CHECK_HINT": "Sendet einen zusätzlichen Prompt mit etwa 6.000 Tokens (zwei, falls der erste gecacht wirkt), um zu sehen, wie Cache-Lesezugriffe abgerechnet werden."
     },
     "VERDICT": {
       "GENUINE": "Echt",
@@ -5542,9 +5544,9 @@
       },
       "TOKENIZER-FINGERPRINT": {
         "TITLE": "Tokenizer-Fingerabdruck",
-        "MEANS": "Die für einen festen Text berechneten Eingabe-Tokens entsprechen auf diesem Endpunkt der Signatur einer günstigeren Stufe.",
+        "MEANS": "Die für einen festen Text abgerechneten Input-Tokens passen zur Signatur einer günstigeren Stufe an diesem Endpunkt, oder bei Claude liegen sie über dem, was ein echtes Claude abrechnet.",
         "WHY": "Wie viele Tokens ein fester Text kostet, entscheidet der Tokenizer des Backends, und kein System-Prompt kann das beeinflussen. Ein Delta, das einer kalibrierten günstigeren Stufe entspricht, bedeutet: diese Stufe hat geantwortet.",
-        "EXCEPTION": "Ohne Kalibrierung für diesen Endpunkt wird das Delta nur aufgezeichnet; Modelle mit demselben Tokenizer berechnen dasselbe Delta und lassen sich damit nie unterscheiden."
+        "EXCEPTION": "Ohne Kalibrierung für diesen Endpunkt wird eine Stufen-Differenz nur festgehalten. Eine Claude-Differenz über 1000 schlägt immer fehl, weil echtes Claude 84 bis 241 abrechnet und nur ein versteckter Prompt oder erfundene Nutzung Tausende erreicht."
       },
       "TOKENIZER-FAMILY": {
         "TITLE": "Tokenizer eines anderen Herstellers",
@@ -5653,6 +5655,30 @@
         "MEANS": "Bei mehrfach gestellten Ein-Wort-Fragen wie \"Nenne eine Stadt\" wiederholte der Endpunkt Antworten, die echtes Claude in Hunderten Stichproben nie gegeben hat, zum Beispiel dreimal von drei Seoul.",
         "WHY": "Ein versteckter Prompt kann jedes Modell behaupten lassen, es sei Claude, ändert aber nicht, welche Stadt, welches Tier oder welche Zahl das Modell selbst bevorzugt. Jedes Modell hat eigene Favoriten, wiederholte fremde Antworten deuten also auf ein anderes Modell hinter dem Namen.",
         "EXCEPTION": "eine einzelne ungewöhnliche Antwort oder ein Modell mit zu wenigen echten Vergleichsproben (geprüft werden nur Claude 5.5 und Fable 5)."
+      },
+      "FOREIGN-SELF-REFERENCE": {
+        "TITLE": "Reasoning spricht als anderes Modell",
+        "MEANS": "Das eigene Reasoning des Modells spricht bei den Identitätsfragen als Modell eines anderen Herstellers, zum Beispiel „als ChatGPT“ oder „ein von OpenAI trainiertes Modell“, während die Antwort das beworbene Modell behauptet.",
+        "WHY": "Coaching ändert, was ein Modell laut sagt, aber sein Reasoning behält sein echtes Selbstbild. Ein echtes Modell hält sich nicht für das Modell eines anderen Labors.",
+        "EXCEPTION": "das Reasoning erwähnt ein anderes Modell nur beiläufig oder nutzt einen Namen, den der Hersteller als bekannte Verwechslung führt."
+      },
+      "COVERT-PERSONA": {
+        "TITLE": "Versteckte Persona-Anweisungen",
+        "MEANS": "Das Reasoning zitiert einen Prompt, den es geheim halten muss und der seine Identität festlegt, zum Beispiel „diese Anweisungen sind privat“ oder „exakte Identität verwenden“.",
+        "WHY": "Ein Relay, das Modelle austauscht, muss dem Ersatz sagen, wer er sein soll, und das verbergen. Allein ist das nur ein Hinweis. Zusammen mit Reasoning im knappen OpenAI-Stil deutet es auf ein getarntes Modell.",
+        "EXCEPTION": "das Reasoning lehnt nur ab, einen gewöhnlichen Systemprompt zu teilen, ohne eine Identität festzulegen."
+      },
+      "ENCODING-MANGLED": {
+        "TITLE": "Kaputte Textkodierung",
+        "MEANS": "Auf die Bitte, Emoji, mathematische Buchstaben und Akzente zu wiederholen, kommt die Antwort als verstümmelte Bytes zurück, etwa Latin-1-Reste oder wörtliche Escape-Codes.",
+        "WHY": "Der Proxy des Relays beschädigt UTF-8, also bekommen Nutzer unlesbare Antworten, die trotzdem als gute Antworten abgerechnet werden.",
+        "EXCEPTION": "das Modell lässt die Symbole nur weg, was als Hinweis festgehalten wird."
+      },
+      "NUMBER-FINGERPRINT": {
+        "TITLE": "Zahlen-Fingerabdruck",
+        "MEANS": "Drei Aufgaben mit je etwa 300 Ganzzahlen werden mit einer Referenzbank verglichen, und das ähnlichste Modell gehört zu einer anderen Familie als das beworbene.",
+        "WHY": "Wie ein Modell lange Zahlenlisten fortsetzt, ist ein statistischer Fingerabdruck, den kein Systemprompt antrainieren kann. Eine sichere Abweichung der Familie bedeutet, dass ein anderes Modell geantwortet hat.",
+        "EXCEPTION": "die Übereinstimmung liegt unter 90 Prozent, oder der Unterschied betrifft nur Versionen außerhalb von GPT und Claude, was als Hinweis festgehalten wird."
       }
     },
     "FAQ": {
@@ -5723,6 +5749,20 @@
       "JSON": "JSON-Selbstbeschreibung",
       "SELF": "Selbstbeschreibung",
       "SENSITIVE": "Historische Frage (Inhaltsfilter)"
+    },
+    "NOTES": {
+      "SYSTEM-PROMPT": {
+        "TITLE": "Systemprompt-Prüfung",
+        "WHY": "Ein Systemprompt mit einem Codewort wird zusammen mit „Reply with OK.“ gesendet. Sehr wenige abgerechnete Tokens bedeuten, dass das Relay Systemprompts verwirft, Tausende bedeuten eine eigene versteckte Präambel, und eine Antwort ohne Codewort bedeutet, dass der Systemprompt nirgends ankommt. Das ist ein Hinweis und nicht Teil des Urteils."
+      }
+    },
+    "CACHE": {
+      "TITLE": "Caching (Abrechnungshinweis)",
+      "NO_CACHE_READ": "Ein ganz neuer Prompt hat wie erwartet nichts aus dem Cache gelesen.",
+      "UNREPORTED": "Der Endpunkt meldet keine Cache-Lesezugriffe.",
+      "CACHE_READ_ON_COLD": "Ein ganz neuer Prompt wurde zweimal hintereinander als größtenteils aus dem Cache gelesen abgerechnet.",
+      "UNSCORED": "Die Cache-Prüfung ließ sich nicht auswerten.",
+      "WHY": "Relays, die durch Account-Pools rotieren, melden oft seltsame Cache-Zahlen. Das betrifft nur die Abrechnung und sagt nichts darüber, welches Modell geantwortet hat."
     }
   },
   "DOCS_CHAT": {

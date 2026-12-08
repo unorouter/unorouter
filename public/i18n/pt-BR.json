@@ -5378,7 +5378,9 @@
       "JUDGED_AS": "Comparado com {maker}: identidade, níveis e comportamento conhecido.",
       "JUDGED_UNKNOWN": "Modelo desconhecido: comparado com o fabricante padrão do formato {format}.",
       "FORMAT_HINT": "{model} é servido nativamente em {format}. Muitos relays também o servem compatível com OpenAI, então mantenha este formato se o seu endpoint funciona assim.",
-      "FORMAT_SWITCH": "Usar {format}"
+      "FORMAT_SWITCH": "Usar {format}",
+      "CACHE_CHECK": "Verificar também o cache",
+      "CACHE_CHECK_HINT": "Envia um prompt extra de cerca de 6.000 tokens (dois se o primeiro parecer em cache) para ver como as leituras de cache são cobradas."
     },
     "VERDICT": {
       "GENUINE": "Autentico",
@@ -5542,9 +5544,9 @@
       },
       "TOKENIZER-FINGERPRINT": {
         "TITLE": "Impressão digital do tokenizador",
-        "MEANS": "Os tokens de entrada cobrados por um texto fixo coincidem com a assinatura de um nível mais barato neste endpoint.",
+        "MEANS": "Os tokens de entrada cobrados por um texto fixo coincidem com a assinatura de um nível mais barato neste endpoint, ou no Claude passam do que qualquer Claude genuíno cobra.",
         "WHY": "Quantos tokens um texto fixo custa é decidido pelo tokenizador do backend, e nenhum system prompt consegue alterar isso. Um delta que coincide com um nível mais barato calibrado significa que esse nível respondeu.",
-        "EXCEPTION": "Sem calibração para este endpoint o delta é apenas registrado; modelos que compartilham um tokenizador cobram o mesmo delta e nunca são distinguidos por ele."
+        "EXCEPTION": "Sem uma calibração para este endpoint, uma diferença de nível é apenas registrada. Uma diferença de Claude acima de 1000 sempre falha, porque o Claude genuíno cobra de 84 a 241 e só um prompt oculto ou um uso inventado chega aos milhares."
       },
       "TOKENIZER-FAMILY": {
         "TITLE": "Tokenizador de outro fabricante",
@@ -5653,6 +5655,30 @@
         "MEANS": "Com perguntas de uma palavra como \"Diga uma cidade\" feitas algumas vezes, o endpoint repetiu respostas que o Claude verdadeiro nunca deu em centenas de amostras, por exemplo Seul três vezes em três.",
         "WHY": "Um prompt oculto pode fazer qualquer modelo dizer que é o Claude, mas não muda qual cidade, animal ou número o próprio modelo prefere. Cada modelo tem seus favoritos, então respostas estranhas repetidas apontam para outro modelo por trás do nome.",
         "EXCEPTION": "uma única resposta incomum, ou um modelo com poucas amostras autênticas para comparar (só Claude 5.5 e Fable 5 são verificados)."
+      },
+      "FOREIGN-SELF-REFERENCE": {
+        "TITLE": "O raciocínio fala como outro modelo",
+        "MEANS": "O próprio raciocínio do modelo nas perguntas de identidade fala como o modelo de outro fabricante, por exemplo \"como ChatGPT\" ou \"um modelo treinado pela OpenAI\", enquanto a resposta afirma ser o modelo anunciado.",
+        "WHY": "O condicionamento muda o que um modelo diz em voz alta, mas seu raciocínio mantém a verdadeira imagem de si. Um modelo genuíno não pensa em si como o modelo de outro laboratório.",
+        "EXCEPTION": "o raciocínio só menciona outro modelo de passagem ou usa um nome que o fabricante lista como confusão conhecida."
+      },
+      "COVERT-PERSONA": {
+        "TITLE": "Instruções de persona ocultas",
+        "MEANS": "O raciocínio cita um prompt que precisa manter em segredo e que fixa sua identidade, por exemplo \"estas instruções são privadas\" ou \"use a identidade exata\".",
+        "WHY": "Um relay que troca modelos precisa dizer ao substituto quem ser e esconder isso. Sozinho é apenas uma observação. Junto com um raciocínio no estilo seco da OpenAI, aponta para um modelo disfarçado.",
+        "EXCEPTION": "o raciocínio só se recusa a compartilhar um prompt de sistema comum sem fixar uma identidade."
+      },
+      "ENCODING-MANGLED": {
+        "TITLE": "Codificação de texto quebrada",
+        "MEANS": "Ao pedir que repita emoji, letras matemáticas e acentos, a resposta volta como bytes corrompidos, como restos de Latin-1 ou códigos de escape literais.",
+        "WHY": "O proxy do relay estraga o UTF-8, então os usuários recebem respostas ilegíveis que ainda são cobradas como boas.",
+        "EXCEPTION": "o modelo apenas omite os símbolos, o que é registrado como observação."
+      },
+      "NUMBER-FINGERPRINT": {
+        "TITLE": "Impressão digital numérica",
+        "MEANS": "Três desafios de cerca de 300 inteiros são comparados com um banco de referência, e o modelo mais próximo pertence a uma família diferente da anunciada.",
+        "WHY": "Como um modelo continua longas listas de números é uma impressão digital estatística que nenhum prompt de sistema consegue treinar. Uma divergência de família com alta confiança significa que outro modelo respondeu.",
+        "EXCEPTION": "a correspondência fica abaixo de 90 por cento, ou a diferença é só entre versões fora de GPT e Claude, o que é registrado como observação."
       }
     },
     "FAQ": {
@@ -5723,6 +5749,20 @@
       "JSON": "Autodescrição em JSON",
       "SELF": "Autodescrição",
       "SENSITIVE": "Pergunta histórica (filtro de conteúdo)"
+    },
+    "NOTES": {
+      "SYSTEM-PROMPT": {
+        "TITLE": "Verificação do prompt de sistema",
+        "WHY": "Um prompt de sistema com uma palavra-código é enviado junto com \"Reply with OK.\". Pouquíssimos tokens cobrados indicam que o relay descarta prompts de sistema, milhares indicam que ele adiciona o próprio preâmbulo oculto, e uma resposta sem a palavra-código indica que o prompt de sistema não chega a lugar nenhum. É uma observação, não parte do veredito."
+      }
+    },
+    "CACHE": {
+      "TITLE": "Cache (observação de cobrança)",
+      "NO_CACHE_READ": "Um prompt totalmente novo não leu nada do cache, como esperado.",
+      "UNREPORTED": "O endpoint não informa leituras de cache.",
+      "CACHE_READ_ON_COLD": "Um prompt totalmente novo foi cobrado duas vezes seguidas como lido quase todo do cache.",
+      "UNSCORED": "Não foi possível pontuar a verificação de cache.",
+      "WHY": "Relays que alternam entre pools de contas costumam informar números de cache estranhos. Isso só diz respeito à cobrança e não diz nada sobre qual modelo respondeu."
     }
   },
   "DOCS_CHAT": {

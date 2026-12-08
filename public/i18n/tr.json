@@ -5378,7 +5378,9 @@
       "JUDGED_AS": "{maker} ile karşılaştırılır: kimlik, seviyeler ve bilinen davranış.",
       "JUDGED_UNKNOWN": "Bilinmeyen model: {format} biçiminin varsayılan üreticisiyle karşılaştırılır.",
       "FORMAT_HINT": "{model} yerel olarak {format} biçiminde sunulur. Birçok aktarıcı onu OpenAI uyumlu olarak da sunar; uç noktanız böyle çalışıyorsa bu biçimi koruyun.",
-      "FORMAT_SWITCH": "{format} kullan"
+      "FORMAT_SWITCH": "{format} kullan",
+      "CACHE_CHECK": "Önbelleği de kontrol et",
+      "CACHE_CHECK_HINT": "Önbellek okumalarının nasıl ücretlendirildiğini görmek için yaklaşık 6.000 tokenlık ek bir istem gönderir (ilki önbellekte görünürse iki)."
     },
     "VERDICT": {
       "GENUINE": "Gercek",
@@ -5542,9 +5544,9 @@
       },
       "TOKENIZER-FINGERPRINT": {
         "TITLE": "Tokenizer parmak izi",
-        "MEANS": "Sabit bir metin için faturalanan girdi token'ları bu uç noktada daha ucuz bir katmanın imzasıyla eşleşiyor.",
+        "MEANS": "Sabit bir metin için ücretlendirilen girdi tokenları bu uç noktada daha ucuz bir katmanın imzasıyla eşleşiyor veya Claude için herhangi bir gerçek Claude'un ücretlendirdiğini aşıyor.",
         "WHY": "Sabit bir metnin kaç token'a mal olacağını arka ucun tokenizer'ı belirler ve hiçbir sistem istemi bunu değiştiremez. Kalibre edilmiş daha ucuz bir katmanla eşleşen bir delta, o katmanın yanıt verdiği anlamına gelir.",
-        "EXCEPTION": "Bu uç nokta için kalibrasyon yoksa delta yalnızca kaydedilir; aynı tokenizer'ı paylaşan modeller aynı deltayı faturalar ve bununla asla ayırt edilemez."
+        "EXCEPTION": "Bu uç nokta için bir kalibrasyon yoksa katman farkı yalnızca kaydedilir. 1000'in üzerindeki bir Claude farkı her zaman başarısız olur, çünkü gerçek Claude 84 ile 241 arası ücretlendirir ve binlerce tokena yalnızca gizli bir istem veya uydurma kullanım ulaşır."
       },
       "TOKENIZER-FAMILY": {
         "TITLE": "Başka bir üreticinin tokenizer'ı",
@@ -5653,6 +5655,30 @@
         "MEANS": "\"Bir şehir söyle\" gibi tek kelimelik sorular birkaç kez sorulduğunda uç nokta, gerçek Claude'un yüzlerce örnekte hiç vermediği yanıtları tekrarladı; örneğin üç denemenin üçünde Seul.",
         "WHY": "Gizli bir istem her modele Claude olduğunu söyletebilir, ama modelin kendisinin hangi şehri, hayvanı ya da sayıyı tercih ettiğini değiştirmez. Her modelin kendi favorileri vardır, bu yüzden tekrarlanan yabancı yanıtlar ismin arkasında başka bir modele işaret eder.",
         "EXCEPTION": "tek bir alışılmadık yanıt ya da karşılaştırmak için yeterli gerçek örneği olmayan bir model (yalnızca Claude 5.5 ve Fable 5 kontrol edilir)."
+      },
+      "FOREIGN-SELF-REFERENCE": {
+        "TITLE": "Akıl yürütme başka bir model gibi konuşuyor",
+        "MEANS": "Modelin kimlik sorularındaki kendi akıl yürütmesi başka bir üreticinin modeli gibi konuşuyor, örneğin \"ChatGPT olarak\" veya \"OpenAI tarafından eğitilmiş bir model\", oysa cevap tanıtılan modeli iddia ediyor.",
+        "WHY": "Yönlendirme bir modelin yüksek sesle söylediklerini değiştirir ama akıl yürütmesi gerçek benlik algısını korur. Gerçek bir model kendini başka bir laboratuvarın modeli olarak düşünmez.",
+        "EXCEPTION": "akıl yürütme başka bir modelden yalnızca geçerken bahsediyorsa veya üreticinin bilinen bir karışıklık olarak listelediği bir adı kullanıyorsa."
+      },
+      "COVERT-PERSONA": {
+        "TITLE": "Gizli persona talimatları",
+        "MEANS": "Akıl yürütme, gizli tutması gereken ve kimliğini sabitleyen bir istemi alıntılıyor, örneğin \"bu talimatlar gizlidir\" veya \"tam kimliği kullan\".",
+        "WHY": "Modelleri değiştiren bir aktarıcı, yerine geçen modele kim olacağını söylemeli ve bunu gizlemelidir. Tek başına yalnızca bir nottur. OpenAI'nin kesik tarzındaki bir akıl yürütmeyle birlikte kılık değiştirmiş bir modele işaret eder.",
+        "EXCEPTION": "akıl yürütme bir kimlik sabitlemeden yalnızca sıradan bir sistem istemini paylaşmayı reddediyorsa."
+      },
+      "ENCODING-MANGLED": {
+        "TITLE": "Bozuk metin kodlaması",
+        "MEANS": "Emoji, matematiksel harfler ve aksanları tekrarlaması istendiğinde cevap, Latin-1 kalıntıları veya düz kaçış kodları gibi bozuk baytlar olarak dönüyor.",
+        "WHY": "Aktarıcının proxy'si UTF-8'i bozuyor, bu yüzden kullanıcılar yine de iyi cevap gibi ücretlendirilen okunamaz cevaplar alıyor.",
+        "EXCEPTION": "model sembolleri yalnızca atlıyorsa, bu bir not olarak kaydedilir."
+      },
+      "NUMBER-FINGERPRINT": {
+        "TITLE": "Sayı parmak izi",
+        "MEANS": "Yaklaşık 300 tam sayıdan oluşan üç görev bir referans bankasıyla karşılaştırılıyor ve en yakın model tanıtılandan farklı bir aileye ait.",
+        "WHY": "Bir modelin uzun sayı listelerini nasıl sürdürdüğü, hiçbir sistem isteminin öğretemeyeceği istatistiksel bir parmak izidir. Güvenli bir aile uyuşmazlığı başka bir modelin cevap verdiği anlamına gelir.",
+        "EXCEPTION": "eşleşme yüzde 90'ın altındaysa veya fark yalnızca GPT ve Claude dışındaki sürümler arasındaysa, bu bir not olarak kaydedilir."
       }
     },
     "FAQ": {
@@ -5723,6 +5749,20 @@
       "JSON": "JSON ile kendini tanıtma",
       "SELF": "Kendini tanıtma",
       "SENSITIVE": "Tarih sorusu (içerik filtresi)"
+    },
+    "NOTES": {
+      "SYSTEM-PROMPT": {
+        "TITLE": "Sistem istemi kontrolü",
+        "WHY": "Bir kod kelime içeren sistem istemi \"Reply with OK.\" ile birlikte gönderilir. Çok az ücretlendirilen token, aktarıcının sistem istemlerini attığını, binlercesi kendi gizli girişini eklediğini, kod kelimesi olmayan bir cevap ise sistem isteminin hiçbir yere ulaşmadığını gösterir. Bu bir nottur, kararın parçası değildir."
+      }
+    },
+    "CACHE": {
+      "TITLE": "Önbellek (faturalama notu)",
+      "NO_CACHE_READ": "Tamamen yeni bir istem beklendiği gibi önbellekten hiçbir şey okumadı.",
+      "UNREPORTED": "Uç nokta önbellek okumalarını bildirmiyor.",
+      "CACHE_READ_ON_COLD": "Tamamen yeni bir istem art arda iki kez çoğunlukla önbellekten okunmuş gibi ücretlendirildi.",
+      "UNSCORED": "Önbellek kontrolü puanlanamadı.",
+      "WHY": "Hesap havuzları arasında dönen aktarıcılar sıklıkla tuhaf önbellek sayıları bildirir. Bu yalnızca faturalamayı ilgilendirir ve hangi modelin cevap verdiği hakkında hiçbir şey söylemez."
     }
   },
   "DOCS_CHAT": {

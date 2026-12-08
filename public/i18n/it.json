@@ -5378,7 +5378,9 @@
       "JUDGED_AS": "Confrontato con {maker}: identità, livelli e comportamento noto.",
       "JUDGED_UNKNOWN": "Modello sconosciuto: confrontato con il produttore predefinito del formato {format}.",
       "FORMAT_HINT": "{model} è servito nativamente in {format}. Molti relay lo servono anche compatibile con OpenAI, quindi mantieni questo formato se il tuo endpoint funziona così.",
-      "FORMAT_SWITCH": "Usa {format}"
+      "FORMAT_SWITCH": "Usa {format}",
+      "CACHE_CHECK": "Controlla anche la cache",
+      "CACHE_CHECK_HINT": "Invia un prompt in più di circa 6.000 token (due se il primo sembra in cache) per vedere come vengono addebitate le letture dalla cache."
     },
     "VERDICT": {
       "GENUINE": "Autentico",
@@ -5542,9 +5544,9 @@
       },
       "TOKENIZER-FINGERPRINT": {
         "TITLE": "Impronta del tokenizer",
-        "MEANS": "I token di input fatturati per un testo fisso corrispondono alla firma di un livello più economico su questo endpoint.",
+        "MEANS": "I token di input addebitati per un testo fisso corrispondono alla firma di un livello più economico su questo endpoint, oppure per Claude superano quanto addebita qualsiasi Claude autentico.",
         "WHY": "Quanti token costa un testo fisso lo decide il tokenizer del backend, e nessun prompt di sistema può influenzarlo. Un delta che corrisponde a un livello più economico calibrato significa che ha risposto quel livello.",
-        "EXCEPTION": "Senza una calibrazione per questo endpoint il delta viene solo registrato; i modelli che condividono un tokenizer fatturano lo stesso delta e non si distinguono mai con esso."
+        "EXCEPTION": "Senza una calibrazione per questo endpoint una differenza di livello viene solo registrata. Una differenza Claude oltre 1000 fallisce sempre, perché Claude autentico addebita da 84 a 241 e solo un prompt nascosto o un consumo inventato arriva a migliaia."
       },
       "TOKENIZER-FAMILY": {
         "TITLE": "Tokenizer di un altro produttore",
@@ -5653,6 +5655,30 @@
         "MEANS": "Con domande di una parola come \"Nomina una città\" poste più volte, l'endpoint ha ripetuto risposte che il vero Claude non ha mai dato in centinaia di campioni, per esempio Seul tre volte su tre.",
         "WHY": "Un prompt nascosto può far dire a qualsiasi modello di essere Claude, ma non cambia quale città, animale o numero il modello stesso preferisce. Ogni modello ha i suoi preferiti, quindi risposte estranee ripetute indicano un altro modello dietro il nome.",
         "EXCEPTION": "una singola risposta insolita, o un modello con troppi pochi campioni autentici per il confronto (si controllano solo Claude 5.5 e Fable 5)."
+      },
+      "FOREIGN-SELF-REFERENCE": {
+        "TITLE": "Il ragionamento parla come un altro modello",
+        "MEANS": "Il ragionamento del modello sulle domande di identità parla come il modello di un altro produttore, per esempio «come ChatGPT» o «un modello addestrato da OpenAI», mentre la risposta dichiara il modello pubblicizzato.",
+        "WHY": "L'addestramento cambia ciò che un modello dice ad alta voce, ma il suo ragionamento conserva la vera immagine di sé. Un modello autentico non pensa a sé come al modello di un altro laboratorio.",
+        "EXCEPTION": "il ragionamento cita un altro modello solo di sfuggita, oppure usa un nome che il produttore indica come confusione nota."
+      },
+      "COVERT-PERSONA": {
+        "TITLE": "Istruzioni di persona nascoste",
+        "MEANS": "Il ragionamento cita un prompt che deve tenere segreto e che fissa la sua identità, per esempio «queste istruzioni sono private» o «usa l'identità esatta».",
+        "WHY": "Un relay che scambia modelli deve dire al sostituto chi essere e nasconderlo. Da solo è solo una nota. Insieme a un ragionamento nello stile asciutto di OpenAI indica un modello travestito.",
+        "EXCEPTION": "il ragionamento si rifiuta solo di condividere un normale prompt di sistema senza fissare un'identità."
+      },
+      "ENCODING-MANGLED": {
+        "TITLE": "Codifica del testo corrotta",
+        "MEANS": "Quando gli si chiede di ripetere emoji, lettere matematiche e accenti, la risposta torna come byte corrotti, per esempio residui Latin-1 o codici di escape letterali.",
+        "WHY": "Il proxy del relay rovina l'UTF-8, quindi gli utenti ricevono risposte illeggibili che vengono comunque addebitate come buone.",
+        "EXCEPTION": "il modello omette soltanto i simboli, il che viene registrato come nota."
+      },
+      "NUMBER-FINGERPRINT": {
+        "TITLE": "Impronta numerica",
+        "MEANS": "Tre prove di circa 300 interi vengono confrontate con una banca di riferimento, e il modello più vicino appartiene a una famiglia diversa da quella pubblicizzata.",
+        "WHY": "Il modo in cui un modello continua lunghe liste di numeri è un'impronta statistica che nessun prompt di sistema può addestrare. Una discrepanza di famiglia sicura significa che ha risposto un altro modello.",
+        "EXCEPTION": "la corrispondenza è sotto il 90 per cento, oppure la differenza riguarda solo versioni al di fuori di GPT e Claude, il che viene registrato come nota."
       }
     },
     "FAQ": {
@@ -5723,6 +5749,20 @@
       "JSON": "Autodescrizione JSON",
       "SELF": "Autodescrizione",
       "SENSITIVE": "Domanda storica (filtro dei contenuti)"
+    },
+    "NOTES": {
+      "SYSTEM-PROMPT": {
+        "TITLE": "Controllo del prompt di sistema",
+        "WHY": "Si invia un prompt di sistema con una parola in codice insieme a «Reply with OK.». Pochissimi token addebitati indicano che il relay scarta i prompt di sistema, migliaia che aggiunge un proprio preambolo nascosto, e una risposta senza la parola in codice che il prompt di sistema non arriva da nessuna parte. È una nota, non parte del verdetto."
+      }
+    },
+    "CACHE": {
+      "TITLE": "Cache (nota di fatturazione)",
+      "NO_CACHE_READ": "Un prompt completamente nuovo non ha letto nulla dalla cache, come previsto.",
+      "UNREPORTED": "L'endpoint non riporta letture dalla cache.",
+      "CACHE_READ_ON_COLD": "Un prompt completamente nuovo è stato addebitato due volte di fila come letto in gran parte dalla cache.",
+      "UNSCORED": "Non è stato possibile valutare il controllo della cache.",
+      "WHY": "I relay che ruotano tra pool di account riportano spesso numeri di cache strani. Questo riguarda solo la fatturazione e non dice nulla su quale modello abbia risposto."
     }
   },
   "DOCS_CHAT": {

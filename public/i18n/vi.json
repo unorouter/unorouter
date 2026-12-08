@@ -5378,7 +5378,9 @@
       "JUDGED_AS": "Được đối chiếu với {maker}: danh tính, cấp bậc và hành vi đã biết.",
       "JUDGED_UNKNOWN": "Mô hình chưa biết: được đối chiếu với nhà sản xuất mặc định của định dạng {format}.",
       "FORMAT_HINT": "{model} được phục vụ gốc theo định dạng {format}. Nhiều relay cũng phục vụ nó theo dạng tương thích OpenAI, nên hãy giữ định dạng này nếu endpoint của bạn hoạt động như vậy.",
-      "FORMAT_SWITCH": "Dùng {format}"
+      "FORMAT_SWITCH": "Dùng {format}",
+      "CACHE_CHECK": "Kiểm tra cả bộ nhớ đệm",
+      "CACHE_CHECK_HINT": "Gửi thêm một prompt khoảng 6.000 token (hai nếu cái đầu có vẻ đã được lưu đệm) để xem lượt đọc bộ nhớ đệm được tính phí thế nào."
     },
     "VERDICT": {
       "GENUINE": "That",
@@ -5542,9 +5544,9 @@
       },
       "TOKENIZER-FINGERPRINT": {
         "TITLE": "Dấu vân tay tokenizer",
-        "MEANS": "Số token đầu vào bị tính cho một đoạn văn bản cố định trùng với chữ ký của một bậc rẻ hơn trên endpoint này.",
+        "MEANS": "Số token đầu vào bị tính cho một văn bản cố định khớp với chữ ký của một bậc rẻ hơn trên endpoint này, hoặc với Claude thì vượt quá mức mà bất kỳ Claude thật nào tính.",
         "WHY": "Một đoạn văn bản cố định tốn bao nhiêu token là do tokenizer của backend quyết định, và không system prompt nào thay đổi được. Một delta trùng với bậc rẻ hơn đã được hiệu chuẩn nghĩa là bậc đó đã trả lời.",
-        "EXCEPTION": "Không có hiệu chuẩn cho endpoint này thì delta chỉ được ghi lại; các mô hình dùng chung một tokenizer tính cùng một delta và không bao giờ phân biệt được bằng nó."
+        "EXCEPTION": "Không có hiệu chuẩn cho endpoint này thì chênh lệch bậc chỉ được ghi lại. Chênh lệch Claude trên 1000 luôn thất bại, vì Claude thật tính từ 84 đến 241 và chỉ prompt ẩn hoặc lượng dùng bịa ra mới lên tới hàng nghìn."
       },
       "TOKENIZER-FAMILY": {
         "TITLE": "Bộ tách token của hãng khác",
@@ -5653,6 +5655,30 @@
         "MEANS": "Khi được hỏi vài lần những câu một từ như \"Hãy kể tên một thành phố\", endpoint lặp lại các câu trả lời mà Claude thật chưa từng đưa ra trong hàng trăm mẫu, ví dụ Seoul cả ba trên ba lần.",
         "WHY": "Một prompt ẩn có thể khiến bất kỳ mô hình nào tự nhận là Claude, nhưng không thay đổi thành phố, con vật hay con số mà chính mô hình đó ưa thích. Mỗi mô hình có lựa chọn ưa thích riêng, nên các câu trả lời lạ lặp lại cho thấy một mô hình khác đứng sau cái tên.",
         "EXCEPTION": "một câu trả lời bất thường đơn lẻ, hoặc mô hình có quá ít mẫu thật để so sánh (chỉ kiểm tra Claude 5.5 và Fable 5)."
+      },
+      "FOREIGN-SELF-REFERENCE": {
+        "TITLE": "Phần suy luận nói như một mô hình khác",
+        "MEANS": "Phần suy luận của chính mô hình ở các câu hỏi danh tính nói như mô hình của hãng khác, ví dụ \"với tư cách ChatGPT\" hoặc \"một mô hình do OpenAI huấn luyện\", trong khi câu trả lời lại nhận là mô hình được quảng cáo.",
+        "WHY": "Việc hướng dẫn thay đổi điều mô hình nói ra, nhưng phần suy luận vẫn giữ hình ảnh thật về bản thân. Một mô hình thật không nghĩ mình là mô hình của phòng thí nghiệm khác.",
+        "EXCEPTION": "phần suy luận chỉ nhắc thoáng qua một mô hình khác, hoặc dùng tên mà hãng ghi là nhầm lẫn đã biết."
+      },
+      "COVERT-PERSONA": {
+        "TITLE": "Chỉ dẫn nhân vật ẩn",
+        "MEANS": "Phần suy luận trích dẫn một prompt phải giữ bí mật và cố định danh tính của nó, ví dụ \"các chỉ dẫn này là riêng tư\" hoặc \"dùng đúng danh tính\".",
+        "WHY": "Một relay tráo mô hình phải bảo mô hình thay thế đóng vai ai và giấu điều đó. Riêng điều này chỉ là ghi chú. Đi kèm suy luận theo kiểu cộc lốc của OpenAI thì nó cho thấy một mô hình được ngụy trang.",
+        "EXCEPTION": "phần suy luận chỉ từ chối chia sẻ một system prompt thông thường mà không cố định danh tính."
+      },
+      "ENCODING-MANGLED": {
+        "TITLE": "Mã hóa văn bản bị hỏng",
+        "MEANS": "Khi được yêu cầu lặp lại emoji, chữ toán học và dấu, câu trả lời trả về các byte bị lỗi như mảnh Latin-1 hoặc mã thoát nguyên văn.",
+        "WHY": "Proxy của relay làm hỏng UTF-8, nên người dùng nhận câu trả lời không đọc được mà vẫn bị tính phí như câu trả lời tốt.",
+        "EXCEPTION": "mô hình chỉ bỏ qua các ký hiệu, điều này được ghi lại như ghi chú."
+      },
+      "NUMBER-FINGERPRINT": {
+        "TITLE": "Dấu vân tay số",
+        "MEANS": "Ba thử thách khoảng 300 số nguyên được so với một ngân hàng tham chiếu, và mô hình gần nhất thuộc họ khác với họ được quảng cáo.",
+        "WHY": "Cách một mô hình viết tiếp các dãy số dài là dấu vân tay thống kê mà không system prompt nào dạy được. Sai lệch họ với độ tin cậy cao nghĩa là một mô hình khác đã trả lời.",
+        "EXCEPTION": "độ khớp dưới 90 phần trăm, hoặc khác biệt chỉ giữa các phiên bản ngoài GPT và Claude, điều này được ghi lại như ghi chú."
       }
     },
     "FAQ": {
@@ -5723,6 +5749,20 @@
       "JSON": "Tự mô tả bằng JSON",
       "SELF": "Tự mô tả",
       "SENSITIVE": "Câu hỏi lịch sử (bộ lọc nội dung)"
+    },
+    "NOTES": {
+      "SYSTEM-PROMPT": {
+        "TITLE": "Kiểm tra system prompt",
+        "WHY": "Một system prompt có từ mã được gửi kèm \"Reply with OK.\". Rất ít token bị tính nghĩa là relay bỏ system prompt, hàng nghìn nghĩa là nó thêm phần mở đầu ẩn của riêng mình, còn câu trả lời không có từ mã nghĩa là system prompt không đi đến đâu. Đây là ghi chú, không thuộc kết luận."
+      }
+    },
+    "CACHE": {
+      "TITLE": "Bộ nhớ đệm (ghi chú tính phí)",
+      "NO_CACHE_READ": "Một prompt hoàn toàn mới không đọc gì từ bộ nhớ đệm, đúng như mong đợi.",
+      "UNREPORTED": "Endpoint không báo cáo lượt đọc bộ nhớ đệm.",
+      "CACHE_READ_ON_COLD": "Một prompt hoàn toàn mới bị tính hai lần liên tiếp như phần lớn đọc từ bộ nhớ đệm.",
+      "UNSCORED": "Không thể chấm điểm phần kiểm tra bộ nhớ đệm.",
+      "WHY": "Các relay xoay vòng qua nhóm tài khoản thường báo số liệu bộ nhớ đệm kỳ lạ. Điều này chỉ liên quan đến tính phí và không nói gì về mô hình nào đã trả lời."
     }
   },
   "DOCS_CHAT": {

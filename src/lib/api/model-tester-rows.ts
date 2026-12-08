@@ -19,6 +19,7 @@ export const TESTER_CHECKS = {
   thinkingFloor: true,
   tokenizerFamily: true,
   answerFingerprint: true,
+  systemPrompt: true,
 } satisfies Checks;
 
 /** A probe's columns, the same in the browser's history and the leaderboard. */
@@ -83,5 +84,6 @@ export function storedReports(r: VerifyResult): StoredReports {
     ...(r.responseMetadata ? { responseMetadata: r.responseMetadata } : {}),
     ...(r.throughput ? { throughput: r.throughput } : {}),
     ...(r.survey ? { survey: r.survey } : {}),
+    ...(r.systemPrompt ? { systemPrompt: r.systemPrompt } : {}),
   };
 }

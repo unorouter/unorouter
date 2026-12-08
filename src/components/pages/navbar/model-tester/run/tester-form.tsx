@@ -18,7 +18,12 @@ import {
 } from "ai-model-verifier/models";
 import { MAKERS } from "ai-model-verifier/makers";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
-import { verify, type VerifyResult } from "ai-model-verifier";
+import {
+  probeCache,
+  verify,
+  type CacheProbeSample,
+  type VerifyResult,
+} from "ai-model-verifier";
 import {
   modelTesterForm,
   type ModelTesterForm,
@@ -101,6 +106,7 @@ export function TesterForm() {
   const createTest = useCreateTest();
   const verifyPublish = useVerifyAndPublish();
   const [result, setResult] = useState<VerifyResult | null>(null);
+  const [cacheProbe, setCacheProbe] = useState<CacheProbeSample | null>(null);
   const [running, setRunning] = useState(false);
   const [corsBlocked, setCorsBlocked] = useState(false);
   const [publishMsg, setPublishMsg] = useState<string | null>(null);
@@ -120,16 +126,17 @@ export function TesterForm() {
     setRunning(true);
     setCorsBlocked(false);
     setPublishMsg(null);
+    setCacheProbe(null);
     try {
-      const r = await verify({
+      const opts = {
         vendor: values.provider,
         baseUrl: values.baseUrl.replace(/\/+$/, ""),
         apiKey: values.apiKey,
         model: values.model,
         mode,
         serverProxyUrl: "/api/models/verify/probe",
-        checks: TESTER_CHECKS,
-      });
+      };
+      const r = await verify({ ...opts, checks: TESTER_CHECKS });
       setResult(r);
       if (r.corsBlocked) {
         setCorsBlocked(true);
@@ -137,6 +144,8 @@ export function TesterForm() {
       }
       if (r.connectivityError) return;
       createTest.mutate({ result: r });
+      if (values.cacheCheck)
+        setCacheProbe(await probeCache({ ...opts, vendor: r.resolvedVendor }));
     } finally {
       setRunning(false);
     }
@@ -146,6 +155,7 @@ export function TesterForm() {
     setRunning(true);
     setCorsBlocked(false);
     setResult(null);
+    setCacheProbe(null);
     setPublishMsg(null);
     try {
       const res = await verifyPublish.mutateAsync({
@@ -305,6 +315,14 @@ export function TesterForm() {
                 label={t("MODEL_TESTER.FORM.PUBLISH")}
                 description={t("MODEL_TESTER.FORM.PUBLISH_HINT")}
               />
+              {publish ? null : (
+                <MyFormSwitch
+                  control={form.control}
+                  name="cacheCheck"
+                  label={t("MODEL_TESTER.FORM.CACHE_CHECK")}
+                  description={t("MODEL_TESTER.FORM.CACHE_CHECK_HINT")}
+                />
+              )}
 
               {publish ? (
                 <div className="flex flex-col gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3">
@@ -401,7 +419,11 @@ export function TesterForm() {
       ) : null}
 
       {result && !corsBlocked ? (
-        <TestResultCard result={fromVerifyResult(result)} defaultOpen />
+        <TestResultCard
+          result={fromVerifyResult(result)}
+          cacheProbe={cacheProbe}
+          defaultOpen
+        />
       ) : null}
     </div>
   );

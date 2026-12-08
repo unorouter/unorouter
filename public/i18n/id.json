@@ -5378,7 +5378,9 @@
       "JUDGED_AS": "Dicocokkan dengan {maker}: identitas, tingkatan, dan perilaku yang dikenal.",
       "JUDGED_UNKNOWN": "Model tidak dikenal: dicocokkan dengan pembuat bawaan format {format}.",
       "FORMAT_HINT": "{model} secara bawaan disajikan dengan format {format}. Banyak relay juga menyajikannya kompatibel OpenAI, jadi pertahankan format ini jika endpoint Anda bekerja seperti itu.",
-      "FORMAT_SWITCH": "Gunakan {format}"
+      "FORMAT_SWITCH": "Gunakan {format}",
+      "CACHE_CHECK": "Periksa juga cache",
+      "CACHE_CHECK_HINT": "Mengirim satu prompt tambahan sekitar 6.000 token (dua jika yang pertama tampak di-cache) untuk melihat bagaimana pembacaan cache ditagih."
     },
     "VERDICT": {
       "GENUINE": "Asli",
@@ -5542,9 +5544,9 @@
       },
       "TOKENIZER-FINGERPRINT": {
         "TITLE": "Sidik jari tokenizer",
-        "MEANS": "Token masukan yang ditagih untuk teks tetap cocok dengan tanda tangan tingkat yang lebih murah pada endpoint ini.",
+        "MEANS": "Token input yang ditagih untuk teks tetap cocok dengan tanda tangan tingkat yang lebih murah di endpoint ini, atau untuk Claude melebihi yang ditagih Claude asli mana pun.",
         "WHY": "Berapa token yang dibutuhkan teks tetap ditentukan oleh tokenizer backend, dan tidak ada system prompt yang bisa mengubahnya. Delta yang cocok dengan tingkat lebih murah yang sudah dikalibrasi berarti tingkat itulah yang menjawab.",
-        "EXCEPTION": "Tanpa kalibrasi untuk endpoint ini delta hanya dicatat; model yang berbagi satu tokenizer menagih delta yang sama dan tidak pernah bisa dibedakan olehnya."
+        "EXCEPTION": "Tanpa kalibrasi untuk endpoint ini, selisih tingkat hanya dicatat. Selisih Claude di atas 1000 selalu gagal, karena Claude asli menagih 84 sampai 241 dan hanya prompt tersembunyi atau pemakaian karangan yang mencapai ribuan."
       },
       "TOKENIZER-FAMILY": {
         "TITLE": "Tokenizer milik pembuat lain",
@@ -5653,6 +5655,30 @@
         "MEANS": "Saat ditanya beberapa kali dengan pertanyaan satu kata seperti \"Sebutkan sebuah kota\", endpoint mengulang jawaban yang tidak pernah diberikan Claude asli dalam ratusan sampel, misalnya Seoul tiga dari tiga kali.",
         "WHY": "Prompt tersembunyi bisa membuat model apa pun mengaku sebagai Claude, tetapi tidak mengubah kota, hewan, atau angka yang disukai model itu sendiri. Setiap model punya favoritnya sendiri, jadi jawaban asing yang berulang menunjukkan ada model lain di balik nama itu.",
         "EXCEPTION": "satu jawaban yang tidak biasa, atau model yang sampel aslinya terlalu sedikit untuk dibandingkan (hanya Claude 5.5 dan Fable 5 yang diperiksa)."
+      },
+      "FOREIGN-SELF-REFERENCE": {
+        "TITLE": "Penalaran berbicara sebagai model lain",
+        "MEANS": "Penalaran model sendiri pada pertanyaan identitas berbicara sebagai model pembuat lain, misalnya \"sebagai ChatGPT\" atau \"model yang dilatih OpenAI\", sementara jawabannya mengaku sebagai model yang diiklankan.",
+        "WHY": "Pengarahan mengubah apa yang diucapkan model, tetapi penalarannya tetap menyimpan gambaran dirinya yang asli. Model asli tidak menganggap dirinya model milik lab lain.",
+        "EXCEPTION": "penalaran hanya menyebut model lain sambil lalu, atau memakai nama yang dicatat pembuat sebagai kekeliruan yang dikenal."
+      },
+      "COVERT-PERSONA": {
+        "TITLE": "Instruksi persona tersembunyi",
+        "MEANS": "Penalaran mengutip prompt yang harus dirahasiakan dan yang menetapkan identitasnya, misalnya \"instruksi ini bersifat pribadi\" atau \"gunakan identitas yang tepat\".",
+        "WHY": "Relay yang menukar model harus memberi tahu pengganti harus menjadi siapa dan menyembunyikannya. Sendirian ini hanya catatan. Bersama penalaran bergaya ringkas OpenAI, ini menunjuk pada model yang menyamar.",
+        "EXCEPTION": "penalaran hanya menolak membagikan system prompt biasa tanpa menetapkan identitas."
+      },
+      "ENCODING-MANGLED": {
+        "TITLE": "Pengodean teks rusak",
+        "MEANS": "Saat diminta mengulang emoji, huruf matematika, dan aksen, jawabannya kembali sebagai byte rusak seperti sisa Latin-1 atau kode escape literal.",
+        "WHY": "Proxy relay merusak UTF-8, sehingga pengguna mendapat jawaban yang tidak terbaca tetapi tetap ditagih sebagai jawaban bagus.",
+        "EXCEPTION": "model hanya menghilangkan simbolnya, yang dicatat sebagai catatan."
+      },
+      "NUMBER-FINGERPRINT": {
+        "TITLE": "Sidik jari angka",
+        "MEANS": "Tiga tantangan berisi sekitar 300 bilangan bulat dibandingkan dengan bank referensi, dan model terdekat berasal dari keluarga yang berbeda dengan yang diiklankan.",
+        "WHY": "Cara model melanjutkan daftar angka panjang adalah sidik jari statistik yang tidak bisa dilatih oleh system prompt. Ketidakcocokan keluarga yang meyakinkan berarti model lain yang menjawab.",
+        "EXCEPTION": "kecocokan di bawah 90 persen, atau perbedaannya hanya antar versi di luar GPT dan Claude, yang dicatat sebagai catatan."
       }
     },
     "FAQ": {
@@ -5723,6 +5749,20 @@
       "JSON": "Deskripsi diri dalam JSON",
       "SELF": "Deskripsi diri",
       "SENSITIVE": "Pertanyaan sejarah (filter konten)"
+    },
+    "NOTES": {
+      "SYSTEM-PROMPT": {
+        "TITLE": "Pemeriksaan system prompt",
+        "WHY": "System prompt dengan kata sandi dikirim bersama \"Reply with OK.\". Sangat sedikit token yang ditagih berarti relay membuang system prompt, ribuan berarti relay menambahkan pembuka tersembunyinya sendiri, dan jawaban tanpa kata sandi berarti system prompt tidak sampai ke mana pun. Ini catatan, bukan bagian dari putusan."
+      }
+    },
+    "CACHE": {
+      "TITLE": "Cache (catatan penagihan)",
+      "NO_CACHE_READ": "Prompt yang benar-benar baru tidak membaca apa pun dari cache, sesuai harapan.",
+      "UNREPORTED": "Endpoint tidak melaporkan pembacaan cache.",
+      "CACHE_READ_ON_COLD": "Prompt yang benar-benar baru ditagih dua kali berturut-turut sebagai sebagian besar dibaca dari cache.",
+      "UNSCORED": "Pemeriksaan cache tidak dapat dinilai.",
+      "WHY": "Relay yang berganti-ganti kumpulan akun sering melaporkan angka cache yang aneh. Ini hanya menyangkut penagihan dan tidak mengatakan apa pun tentang model mana yang menjawab."
     }
   },
   "DOCS_CHAT": {

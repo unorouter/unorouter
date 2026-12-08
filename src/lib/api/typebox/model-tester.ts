@@ -115,6 +115,7 @@ export type StoredReports = Pick<
   | "responseMetadata"
   | "throughput"
   | "survey"
+  | "systemPrompt"
 >;
 
 export type TestResultDetail = {

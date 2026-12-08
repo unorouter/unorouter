@@ -30,5 +30,6 @@ export const modelTesterForm = t.Object({
     error: msg("FORM.ERROR.REQUIRED"),
   }),
   publish: t.Boolean({ default: false }),
+  cacheCheck: t.Boolean({ default: false }),
 });
 export type ModelTesterForm = Static<typeof modelTesterForm>;

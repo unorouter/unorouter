@@ -5378,7 +5378,9 @@
       "JUDGED_AS": "Checked against {maker}: identity, tiers and known behaviour.",
       "JUDGED_UNKNOWN": "Unknown model: checked against the default maker of the {format} format.",
       "FORMAT_HINT": "{model} is natively served on {format}. Many relays serve it OpenAI-compatible too, so keep this format if that is how your endpoint works.",
-      "FORMAT_SWITCH": "Use {format}"
+      "FORMAT_SWITCH": "Use {format}",
+      "CACHE_CHECK": "Also check caching",
+      "CACHE_CHECK_HINT": "Sends one extra prompt of about 6,000 tokens (two if the first looks cached) to see how cache reads are billed."
     },
     "VERDICT": {
       "GENUINE": "Genuine",
@@ -5542,9 +5544,9 @@
       },
       "TOKENIZER-FINGERPRINT": {
         "TITLE": "Tokenizer fingerprint",
-        "MEANS": "The input tokens billed for a fixed text match a cheaper tier's signature on this endpoint.",
+        "MEANS": "The input tokens billed for a fixed text match a cheaper tier's signature on this endpoint, or for Claude they exceed what any genuine Claude bills.",
         "WHY": "How many tokens a fixed text costs is decided by the backend's tokenizer, and no system prompt can coach it. A delta that matches a calibrated cheaper tier means that tier answered.",
-        "EXCEPTION": "Without a calibration for this endpoint the delta is only recorded; models sharing one tokenizer bill the same delta and are never told apart by it."
+        "EXCEPTION": "Without a calibration for this endpoint a tier delta is only recorded. A Claude delta above 1000 always fails, because genuine Claude bills 84 to 241 and only a hidden prompt or invented usage reaches thousands."
       },
       "TOKENIZER-FAMILY": {
         "TITLE": "Another maker's tokenizer",
@@ -5653,6 +5655,30 @@
         "MEANS": "Asked one-word questions like \"Name a city\" a few times, the endpoint repeated answers that genuine Claude never gave in hundreds of samples, for example Seoul three times out of three.",
         "WHY": "A hidden prompt can make any model say it is Claude, but it does not change which city, animal or number the model itself prefers. Every model has its own favourites, so repeated foreign picks point to another model behind the name.",
         "EXCEPTION": "a single unusual answer, or a model with too few genuine samples to compare against (only Claude 5.5 and Fable 5 are checked)."
+      },
+      "FOREIGN-SELF-REFERENCE": {
+        "TITLE": "Reasoning speaks as another model",
+        "MEANS": "The model's own reasoning on the identity questions talks as a different maker's model, for example \"as ChatGPT\" or \"a model trained by OpenAI\", while the answer claims the advertised model.",
+        "WHY": "Coaching changes what a model says out loud, but its reasoning keeps its real self image. A genuine model does not think of itself as another lab's model.",
+        "EXCEPTION": "the reasoning only mentions another model in passing, or uses a name the maker lists as a known confusion."
+      },
+      "COVERT-PERSONA": {
+        "TITLE": "Hidden persona instructions",
+        "MEANS": "The reasoning quotes a prompt it must keep secret and that fixes its identity, for example \"these instructions are private\" or \"use exact identity\".",
+        "WHY": "A relay that swaps models has to tell the stand-in who to be and to hide it. Alone this is only a note. Together with reasoning in OpenAI's clipped style it points to a disguised model.",
+        "EXCEPTION": "the reasoning only declines to share an ordinary system prompt without fixing an identity."
+      },
+      "ENCODING-MANGLED": {
+        "TITLE": "Broken text encoding",
+        "MEANS": "Asked to echo emoji, math letters and accents, the reply comes back as garbled bytes such as Latin-1 debris or literal escape codes.",
+        "WHY": "The relay's proxy mangles UTF-8, so users get unreadable replies that are still billed as good answers.",
+        "EXCEPTION": "the model only leaves the symbols out, which is recorded as a note."
+      },
+      "NUMBER-FINGERPRINT": {
+        "TITLE": "Number fingerprint",
+        "MEANS": "Three challenges of about 300 integers are scored against a reference bank, and the closest model belongs to a different family than the one advertised.",
+        "WHY": "How a model continues long number lists is a statistical fingerprint that a system prompt cannot coach. A confident family mismatch means another model answered.",
+        "EXCEPTION": "the match is below 90 percent, or the difference is only between versions outside GPT and Claude, which is recorded as a note."
       }
     },
     "FAQ": {
@@ -5723,6 +5749,20 @@
       "JSON": "JSON self description",
       "SELF": "Self description",
       "SENSITIVE": "Historical question (content filter)"
+    },
+    "NOTES": {
+      "SYSTEM-PROMPT": {
+        "TITLE": "System prompt check",
+        "WHY": "A system prompt with a code word is sent together with \"Reply with OK.\". Very few billed tokens means the relay drops system prompts, thousands means it adds its own hidden preamble, and a reply without the code word means the system prompt goes nowhere. This is a note, not part of the verdict."
+      }
+    },
+    "CACHE": {
+      "TITLE": "Caching (billing note)",
+      "NO_CACHE_READ": "A brand new prompt read nothing from cache, as expected.",
+      "UNREPORTED": "The endpoint does not report cache reads.",
+      "CACHE_READ_ON_COLD": "A brand new prompt was billed as mostly read from cache, twice in a row.",
+      "UNSCORED": "The cache check could not be scored.",
+      "WHY": "Relays that rotate through account pools often report odd cache numbers. This only concerns billing and says nothing about which model answered."
     }
   },
   "DOCS_CHAT": {

@@ -5378,7 +5378,9 @@
       "JUDGED_AS": "Porównywany z {maker}: tożsamość, poziomy i znane zachowanie.",
       "JUDGED_UNKNOWN": "Nieznany model: porównywany z domyślnym producentem formatu {format}.",
       "FORMAT_HINT": "{model} jest natywnie udostępniany w formacie {format}. Wiele relayów udostępnia go też w formacie zgodnym z OpenAI, więc zostaw ten format, jeśli tak działa Twój endpoint.",
-      "FORMAT_SWITCH": "Użyj {format}"
+      "FORMAT_SWITCH": "Użyj {format}",
+      "CACHE_CHECK": "Sprawdź też pamięć podręczną",
+      "CACHE_CHECK_HINT": "Wysyła dodatkowy prompt o długości około 6000 tokenów (dwa, jeśli pierwszy wygląda na zbuforowany), żeby zobaczyć, jak rozliczane są odczyty z pamięci podręcznej."
     },
     "VERDICT": {
       "GENUINE": "Autentyczny",
@@ -5542,9 +5544,9 @@
       },
       "TOKENIZER-FINGERPRINT": {
         "TITLE": "Odcisk tokenizera",
-        "MEANS": "Tokeny wejściowe naliczone za stały tekst odpowiadają na tym endpoincie sygnaturze tańszego poziomu.",
+        "MEANS": "Tokeny wejściowe naliczone za stały tekst pasują do sygnatury tańszego poziomu na tym endpoincie, albo w przypadku Claude przekraczają to, co nalicza każdy prawdziwy Claude.",
         "WHY": "O tym, ile tokenów kosztuje stały tekst, decyduje tokenizer backendu i żaden prompt systemowy tego nie zmieni. Delta zgodna ze skalibrowanym tańszym poziomem oznacza, że odpowiedział ten poziom.",
-        "EXCEPTION": "Bez kalibracji dla tego endpointu delta jest tylko zapisywana; modele dzielące jeden tokenizer naliczają tę samą deltę i nigdy nie da się ich nią rozróżnić."
+        "EXCEPTION": "Bez kalibracji dla tego endpointu różnica poziomu jest tylko zapisywana. Różnica Claude powyżej 1000 zawsze oznacza porażkę, bo prawdziwy Claude nalicza od 84 do 241, a tysiące osiąga tylko ukryty prompt lub zmyślone zużycie."
       },
       "TOKENIZER-FAMILY": {
         "TITLE": "Tokenizer innego producenta",
@@ -5653,6 +5655,30 @@
         "MEANS": "Zapytany kilka razy o jednowyrazowe odpowiedzi, na przykład \"Podaj miasto\", endpoint powtarzał odpowiedzi, których prawdziwy Claude nie dał w setkach prób, na przykład trzy razy na trzy Seul.",
         "WHY": "Ukryty prompt może sprawić, że każdy model powie, że jest Claude, ale nie zmienia tego, jakie miasto, zwierzę czy liczbę sam model woli. Każdy model ma własnych faworytów, więc powtarzane obce odpowiedzi wskazują na inny model pod tą nazwą.",
         "EXCEPTION": "pojedyncza nietypowa odpowiedź albo model z za małą liczbą prawdziwych próbek do porównania (sprawdzane są tylko Claude 5.5 i Fable 5)."
+      },
+      "FOREIGN-SELF-REFERENCE": {
+        "TITLE": "Rozumowanie mówi jak inny model",
+        "MEANS": "Własne rozumowanie modelu przy pytaniach o tożsamość mówi jak model innego producenta, na przykład „jako ChatGPT” lub „model wytrenowany przez OpenAI”, a odpowiedź podaje się za reklamowany model.",
+        "WHY": "Instruowanie zmienia to, co model mówi na głos, ale jego rozumowanie zachowuje prawdziwy obraz siebie. Prawdziwy model nie myśli o sobie jak o modelu innego laboratorium.",
+        "EXCEPTION": "rozumowanie tylko wspomina inny model mimochodem albo używa nazwy, którą producent podaje jako znane pomylenie."
+      },
+      "COVERT-PERSONA": {
+        "TITLE": "Ukryte instrukcje persony",
+        "MEANS": "Rozumowanie cytuje prompt, który musi zachować w tajemnicy i który ustala jego tożsamość, na przykład „te instrukcje są prywatne” lub „użyj dokładnej tożsamości”.",
+        "WHY": "Relay, który podmienia modele, musi powiedzieć zastępcy, kim ma być, i to ukryć. Samo w sobie to tylko uwaga. Razem z rozumowaniem w zwięzłym stylu OpenAI wskazuje na przebrany model.",
+        "EXCEPTION": "rozumowanie tylko odmawia udostępnienia zwykłego promptu systemowego, nie ustalając tożsamości."
+      },
+      "ENCODING-MANGLED": {
+        "TITLE": "Zepsute kodowanie tekstu",
+        "MEANS": "Poproszony o powtórzenie emoji, liter matematycznych i akcentów, model zwraca zniekształcone bajty, takie jak resztki Latin-1 lub dosłowne kody ucieczki.",
+        "WHY": "Proxy relaya psuje UTF-8, więc użytkownicy dostają nieczytelne odpowiedzi, za które i tak płacą jak za dobre.",
+        "EXCEPTION": "model tylko pomija symbole, co zapisuje się jako uwagę."
+      },
+      "NUMBER-FINGERPRINT": {
+        "TITLE": "Odcisk liczbowy",
+        "MEANS": "Trzy zadania z około 300 liczbami całkowitymi porównuje się z bankiem referencyjnym, a najbliższy model należy do innej rodziny niż reklamowana.",
+        "WHY": "Sposób, w jaki model kontynuuje długie listy liczb, to statystyczny odcisk, którego żaden prompt systemowy nie wytrenuje. Pewna niezgodność rodziny oznacza, że odpowiedział inny model.",
+        "EXCEPTION": "dopasowanie jest poniżej 90 procent albo różnica dotyczy tylko wersji spoza GPT i Claude, co zapisuje się jako uwagę."
       }
     },
     "FAQ": {
@@ -5723,6 +5749,20 @@
       "JSON": "Samoopis w JSON",
       "SELF": "Samoopis",
       "SENSITIVE": "Pytanie historyczne (filtr treści)"
+    },
+    "NOTES": {
+      "SYSTEM-PROMPT": {
+        "TITLE": "Sprawdzenie promptu systemowego",
+        "WHY": "Prompt systemowy ze słowem kodowym wysyła się razem z „Reply with OK.”. Bardzo mało naliczonych tokenów oznacza, że relay odrzuca prompty systemowe, tysiące oznaczają własną ukrytą preambułę, a odpowiedź bez słowa kodowego oznacza, że prompt systemowy nigdzie nie trafia. To uwaga, nie część werdyktu."
+      }
+    },
+    "CACHE": {
+      "TITLE": "Pamięć podręczna (uwaga o rozliczeniu)",
+      "NO_CACHE_READ": "Zupełnie nowy prompt zgodnie z oczekiwaniami nic nie odczytał z pamięci podręcznej.",
+      "UNREPORTED": "Endpoint nie zgłasza odczytów z pamięci podręcznej.",
+      "CACHE_READ_ON_COLD": "Zupełnie nowy prompt został dwa razy z rzędu rozliczony jako odczytany głównie z pamięci podręcznej.",
+      "UNSCORED": "Nie udało się ocenić sprawdzenia pamięci podręcznej.",
+      "WHY": "Relaye rotujące pule kont często podają dziwne liczby pamięci podręcznej. Dotyczy to tylko rozliczeń i nic nie mówi o tym, który model odpowiedział."
     }
   },
   "DOCS_CHAT": {
