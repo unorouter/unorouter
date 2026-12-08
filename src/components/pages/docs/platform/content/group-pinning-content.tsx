@@ -108,6 +108,18 @@ export async function GroupPinningContent() {
           </DocPageLink>
         </p>
       </DocSection>
+      <DocSection id="suffixes" title={k("H_SUFFIXES")}>
+        <p>{k("P_SUFFIXES_1")}</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <code>-nothink</code> {k("P_SUFFIX_NOTHINK")}
+          </li>
+          <li>
+            <code>-prefix</code> {k("P_SUFFIX_PREFIX")}
+          </li>
+        </ul>
+        <p>{k("P_SUFFIXES_2")}</p>
+      </DocSection>
       <DocSection id="header-override" title={k("H_HEADER_OVERRIDE")}>
         <p>{k("P_HEADER_1")}</p>
         <DocCode code={HEADER_OVERRIDE_CURL} lang="bash" />
