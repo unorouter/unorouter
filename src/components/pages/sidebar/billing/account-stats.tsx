@@ -81,9 +81,16 @@ export function AccountStats() {
           {isLoading ? (
             <Skeleton className="mt-1 ml-auto h-5 w-32" />
           ) : (
-            <span className="text-foreground block truncate text-base font-semibold">
-              {user?.display_name || user?.username}
-            </span>
+            <>
+              <span className="text-foreground block truncate text-base font-semibold">
+                {user?.display_name || user?.username}
+              </span>
+              {user?.id !== undefined && (
+                <span className="text-muted-foreground block font-mono text-xs tabular-nums select-all">
+                  #{user.id}
+                </span>
+              )}
+            </>
           )}
         </div>
       </div>
