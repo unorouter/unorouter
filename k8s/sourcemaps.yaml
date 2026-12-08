@@ -57,7 +57,7 @@ spec:
       volumes:
         - name: site
           image:
-            reference: ghcr.io/unorouter/unorouter:3feb5bd8ce2671516c0a612c940ee608f39e65c9@sha256:836e9662aad9b8b971fd2e2c78380edb387d6a7aab06ef7bafcf6c9db7ca99d5
+            reference: ghcr.io/unorouter/unorouter:13dc432735eb7171f46278a99391313cf427fbc8@sha256:cbbb92845d40723d24211d93dfc510b608ae9975fd4fa2c2dbb7f5a5269a0498
             pullPolicy: IfNotPresent
         - name: tmp
           emptyDir: {}
