@@ -85,9 +85,12 @@ export function AccountStats() {
               <span className="text-foreground block truncate text-base font-semibold">
                 {user?.display_name || user?.username}
               </span>
-              {user?.id !== undefined && (
-                <span className="text-muted-foreground block font-mono text-xs tabular-nums select-all">
-                  #{user.id}
+              {user && (
+                <span className="text-muted-foreground flex justify-end gap-2 font-mono text-xs tabular-nums">
+                  {user.display_name && user.display_name !== user.username && (
+                    <span className="truncate select-all">{user.username}</span>
+                  )}
+                  <span className="select-all">#{user.id}</span>
                 </span>
               )}
             </>
