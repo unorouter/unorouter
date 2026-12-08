@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "Yêu cầu đăng nhập",
       "CUSTOM_PROVIDERS": "Nhà cung cấp tùy chỉnh",
       "UNAVAILABLE_TOOLTIP": "{model} (tạm thời không khả dụng)",
-      "UPTIME_TITLE": "Thời gian hoạt động {pct}% (24 giờ), {up}/{total} nhà cung cấp đang hoạt động"
+      "UPTIME_TITLE": "Thời gian hoạt động {pct}% (24 giờ), {up}/{total} nhà cung cấp đang hoạt động",
+      "FAVORITES": "Yêu thích",
+      "FAVORITE_ADD": "Thêm vào yêu thích",
+      "FAVORITE_REMOVE": "Xóa khỏi yêu thích"
     },
     "GROUP": {
       "SELECT": "Nhà cung cấp",

@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "Login diperlukan",
       "CUSTOM_PROVIDERS": "Penyedia khusus",
       "UNAVAILABLE_TOOLTIP": "{model} (sementara tidak tersedia)",
-      "UPTIME_TITLE": "Waktu aktif {pct}% (24 jam), {up}/{total} penyedia aktif"
+      "UPTIME_TITLE": "Waktu aktif {pct}% (24 jam), {up}/{total} penyedia aktif",
+      "FAVORITES": "Favorit",
+      "FAVORITE_ADD": "Tambahkan ke favorit",
+      "FAVORITE_REMOVE": "Hapus dari favorit"
     },
     "GROUP": {
       "SELECT": "Penyedia",

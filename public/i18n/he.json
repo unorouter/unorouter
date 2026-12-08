@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "התחברות נדרשת",
       "CUSTOM_PROVIDERS": "ספקים מותאמים אישית",
       "UNAVAILABLE_TOOLTIP": "{model} (לא זמין באופן זמני)",
-      "UPTIME_TITLE": "{pct}% זמן פעילות (24 שעות), {up}/{total} ספקים פעילים"
+      "UPTIME_TITLE": "{pct}% זמן פעילות (24 שעות), {up}/{total} ספקים פעילים",
+      "FAVORITES": "מועדפים",
+      "FAVORITE_ADD": "הוספה למועדפים",
+      "FAVORITE_REMOVE": "הסרה מהמועדפים"
     },
     "GROUP": {
       "SELECT": "ספק",

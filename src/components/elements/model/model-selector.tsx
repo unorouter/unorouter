@@ -48,6 +48,11 @@ import type { OwnPurposeSummary } from "@/openapi";
 import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import {
+  favoriteModelsAtom,
+  toggleFavoriteModelAtom,
+} from "@/store/favorite-models-store";
+import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -124,15 +129,23 @@ function CatalogModelItem(props: {
   checked: boolean;
   disabled: boolean;
   status?: ModelStatusInfo;
+  favorite: boolean;
+  // cmdk keys items by value, so the favorites copy of a row needs its own.
+  valuePrefix?: string;
   onPick: () => void;
+  onToggleFavorite: () => void;
   onLoginRedirect: () => void;
 }) {
   const t = useTranslations();
   const model = props.model;
   return (
     <CommandItem
-      value={model.model_name}
-      keywords={[model.vendor, ...(model.is_free ? ["free"] : [])]}
+      value={`${props.valuePrefix ?? ""}${model.model_name}`}
+      keywords={[
+        model.model_name,
+        model.vendor,
+        ...(model.is_free ? ["free"] : []),
+      ]}
       data-testid={`model-option-${model.model_name}`}
       data-model={model.model_name}
       data-model-type={model.type}
@@ -160,6 +173,29 @@ function CatalogModelItem(props: {
           </span>
         )}
       {model.is_free && <FreeBadge label={t("CHAT.MODEL.FREE_BADGE")} shrink />}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          props.onToggleFavorite();
+        }}
+        onPointerDown={(e) => e.stopPropagation()}
+        className="text-muted-foreground hover:text-foreground shrink-0"
+        aria-label={t(
+          props.favorite
+            ? "CHAT.MODEL.FAVORITE_REMOVE"
+            : "CHAT.MODEL.FAVORITE_ADD",
+        )}
+        aria-pressed={props.favorite}
+      >
+        <Icon
+          name="star"
+          className={cn(
+            "h-3 w-3",
+            props.favorite && "fill-current text-amber-500",
+          )}
+        />
+      </button>
       <Link
         href={modelHref(model.model_name, model.vendor)}
         target="_blank"
@@ -366,6 +402,16 @@ export function ModelSelector(props: ModelSelectorProps) {
   const models = (pricingData?.models ?? []).filter((m) => m.chat);
   const modelsByType = groupModelsByType(models);
   const statusMap = useModelStatusMap();
+  const favorites = useAtomValue(favoriteModelsAtom);
+  const toggleFavorite = useSetAtom(toggleFavoriteModelAtom);
+  const visibleByType = typeFilter
+    ? modelsByType.filter(({ tag }) => tag === typeFilter)
+    : modelsByType;
+  const visibleModels = visibleByType.flatMap(({ models: m }) => m);
+  const favoriteModels = favorites.flatMap((name) => {
+    const model = visibleModels.find((m) => m.model_name === name);
+    return model ? [model] : [];
+  });
 
   const customProvidersQuery = useCustomProvidersQuery();
   const customProviders = customProvidersQuery.data ?? [];
@@ -400,6 +446,23 @@ export function ModelSelector(props: ModelSelectorProps) {
   function redirectToLogin() {
     loginRedirect();
     setOpen(false);
+  }
+
+  function renderModel(model: CatalogModel, valuePrefix?: string) {
+    return (
+      <CatalogModelItem
+        key={`${valuePrefix ?? ""}${model.model_name}`}
+        model={model}
+        checked={model.model_name === props.value}
+        disabled={!isLoggedIn && !model.is_free}
+        status={statusMap.get(model.model_name)}
+        favorite={favorites.includes(model.model_name)}
+        valuePrefix={valuePrefix}
+        onPick={() => pickModel(model.model_name)}
+        onToggleFavorite={() => toggleFavorite(model.model_name)}
+        onLoginRedirect={redirectToLogin}
+      />
+    );
   }
 
   return (
@@ -462,6 +525,11 @@ export function ModelSelector(props: ModelSelectorProps) {
           )}
           <CommandList>
             <CommandEmpty>{t("CHAT.MODEL.NO_RESULTS")}</CommandEmpty>
+            {favoriteModels.length > 0 && (
+              <CommandGroup heading={t("CHAT.MODEL.FAVORITES")}>
+                {favoriteModels.map((model) => renderModel(model, "favorite:"))}
+              </CommandGroup>
+            )}
             {customProviders.length > 0 && (
               <CustomProviderItems
                 providers={customProviders}
@@ -470,22 +538,9 @@ export function ModelSelector(props: ModelSelectorProps) {
                 onPick={pickModel}
               />
             )}
-            {(typeFilter
-              ? modelsByType.filter(({ tag }) => tag === typeFilter)
-              : modelsByType
-            ).map(({ tag, models: tagModels }) => (
+            {visibleByType.map(({ tag, models: tagModels }) => (
               <CommandGroup key={tag} heading={tag}>
-                {tagModels.map((model) => (
-                  <CatalogModelItem
-                    key={model.model_name}
-                    model={model}
-                    checked={model.model_name === props.value}
-                    disabled={!isLoggedIn && !model.is_free}
-                    status={statusMap.get(model.model_name)}
-                    onPick={() => pickModel(model.model_name)}
-                    onLoginRedirect={redirectToLogin}
-                  />
-                ))}
+                {tagModels.map((model) => renderModel(model))}
               </CommandGroup>
             ))}
           </CommandList>

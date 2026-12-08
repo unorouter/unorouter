@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "Giriş gerekli",
       "CUSTOM_PROVIDERS": "Özel sağlayıcılar",
       "UNAVAILABLE_TOOLTIP": "{model} (geçici olarak kullanılamıyor)",
-      "UPTIME_TITLE": "%{pct} çalışma süresi (24 sa), {up}/{total} sağlayıcı çevrimiçi"
+      "UPTIME_TITLE": "%{pct} çalışma süresi (24 sa), {up}/{total} sağlayıcı çevrimiçi",
+      "FAVORITES": "Favoriler",
+      "FAVORITE_ADD": "Favorilere ekle",
+      "FAVORITE_REMOVE": "Favorilerden kaldır"
     },
     "GROUP": {
       "SELECT": "Sağlayıcı",

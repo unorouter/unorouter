@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "Anmeldung erforderlich",
       "CUSTOM_PROVIDERS": "Eigene Anbieter",
       "UNAVAILABLE_TOOLTIP": "{model} (vorübergehend nicht verfügbar)",
-      "UPTIME_TITLE": "{pct}% Verfügbarkeit (24 Std.), {up}/{total} Anbieter online"
+      "UPTIME_TITLE": "{pct}% Verfügbarkeit (24 Std.), {up}/{total} Anbieter online",
+      "FAVORITES": "Favoriten",
+      "FAVORITE_ADD": "Zu Favoriten hinzufügen",
+      "FAVORITE_REMOVE": "Aus Favoriten entfernen"
     },
     "GROUP": {
       "SELECT": "Anbieter",

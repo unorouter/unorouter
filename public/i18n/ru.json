@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "Требуется вход",
       "CUSTOM_PROVIDERS": "Свои провайдеры",
       "UNAVAILABLE_TOOLTIP": "{model} (временно недоступна)",
-      "UPTIME_TITLE": "Время работы {pct}% (24 ч), активны {up}/{total} провайдеров"
+      "UPTIME_TITLE": "Время работы {pct}% (24 ч), активны {up}/{total} провайдеров",
+      "FAVORITES": "Избранное",
+      "FAVORITE_ADD": "Добавить в избранное",
+      "FAVORITE_REMOVE": "Удалить из избранного"
     },
     "GROUP": {
       "SELECT": "Провайдер",

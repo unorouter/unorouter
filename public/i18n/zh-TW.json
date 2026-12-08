@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "需先登入",
       "CUSTOM_PROVIDERS": "自訂提供商",
       "UNAVAILABLE_TOOLTIP": "{model}（暫時無法使用）",
-      "UPTIME_TITLE": "在線時長 {pct}%（24小時），{up}/{total} 個供應商在線"
+      "UPTIME_TITLE": "在線時長 {pct}%（24小時），{up}/{total} 個供應商在線",
+      "FAVORITES": "收藏",
+      "FAVORITE_ADD": "加入收藏",
+      "FAVORITE_REMOVE": "從收藏中移除"
     },
     "GROUP": {
       "SELECT": "服務商",

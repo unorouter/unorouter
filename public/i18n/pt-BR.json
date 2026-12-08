@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "Login necessário",
       "CUSTOM_PROVIDERS": "Provedores personalizados",
       "UNAVAILABLE_TOOLTIP": "{model} (temporariamente indisponível)",
-      "UPTIME_TITLE": "{pct}% de tempo de atividade (24 h), {up}/{total} provedores ativos"
+      "UPTIME_TITLE": "{pct}% de tempo de atividade (24 h), {up}/{total} provedores ativos",
+      "FAVORITES": "Favoritos",
+      "FAVORITE_ADD": "Adicionar aos favoritos",
+      "FAVORITE_REMOVE": "Remover dos favoritos"
     },
     "GROUP": {
       "SELECT": "Provedor",

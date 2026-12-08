@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "تسجيل الدخول مطلوب",
       "CUSTOM_PROVIDERS": "مزودون مخصصون",
       "UNAVAILABLE_TOOLTIP": "{model} (غير متاح مؤقتًا)",
-      "UPTIME_TITLE": "مدة تشغيل {pct}% (٢٤ ساعة)، {up}/{total} مزودين يعملون"
+      "UPTIME_TITLE": "مدة تشغيل {pct}% (٢٤ ساعة)، {up}/{total} مزودين يعملون",
+      "FAVORITES": "المفضلة",
+      "FAVORITE_ADD": "إضافة إلى المفضلة",
+      "FAVORITE_REMOVE": "إزالة من المفضلة"
     },
     "GROUP": {
       "SELECT": "المزوّد",

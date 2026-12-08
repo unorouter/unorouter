@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "ログインが必要です",
       "CUSTOM_PROVIDERS": "カスタムプロバイダー",
       "UNAVAILABLE_TOOLTIP": "{model}（一時的に利用できません）",
-      "UPTIME_TITLE": "稼働率{pct}%（24時間）、{up}/{total}プロバイダー稼働中"
+      "UPTIME_TITLE": "稼働率{pct}%（24時間）、{up}/{total}プロバイダー稼働中",
+      "FAVORITES": "お気に入り",
+      "FAVORITE_ADD": "お気に入りに追加",
+      "FAVORITE_REMOVE": "お気に入りから削除"
     },
     "GROUP": {
       "SELECT": "プロバイダー",

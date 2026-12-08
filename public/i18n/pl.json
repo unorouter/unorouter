@@ -4198,7 +4198,10 @@
       "LOGIN_REQUIRED": "Wymagane logowanie",
       "CUSTOM_PROVIDERS": "Niestandardowi dostawcy",
       "UNAVAILABLE_TOOLTIP": "{model} (chwilowo niedostępny)",
-      "UPTIME_TITLE": "{pct}% dostępności (24 godz.), {up}/{total} dostawców online"
+      "UPTIME_TITLE": "{pct}% dostępności (24 godz.), {up}/{total} dostawców online",
+      "FAVORITES": "Ulubione",
+      "FAVORITE_ADD": "Dodaj do ulubionych",
+      "FAVORITE_REMOVE": "Usuń z ulubionych"
     },
     "GROUP": {
       "SELECT": "Dostawca",
