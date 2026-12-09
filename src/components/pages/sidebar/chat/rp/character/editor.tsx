@@ -12,7 +12,7 @@ import {
   FormLabel,
 } from "@/components/ui/form";
 import { Slider } from "@/components/ui/slider";
-import { VoicePicker } from "../voice/settings-dialog";
+import { VoicePicker } from "../voice/settings-page";
 import { useVoiceSettingsQuery } from "@/hooks/ai/voice-hook";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";

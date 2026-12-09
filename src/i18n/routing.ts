@@ -1136,6 +1136,25 @@ export const pathnames = {
     id: "/chat/penyedia",
     pl: "/chat/dostawcy",
   },
+  "/chat/voice": {
+    de: "/chat/stimme",
+    fr: "/chat/voix",
+    ja: "/chat/voice",
+    ru: "/чат/голос",
+    vi: "/chat/giong-noi",
+    "zh-CN": "/duihua/yuyin",
+    "zh-TW": "/duihua/yuyin",
+    it: "/chat/voce",
+    es: "/chat/voz",
+    "pt-BR": "/chat/voz",
+    ko: "/chat/voice",
+    tr: "/sohbet/ses",
+    ar: "/الدردشة/الصوت",
+    he: "/צאט/קול",
+    hi: "/chat/voice",
+    id: "/chat/suara",
+    pl: "/chat/glos",
+  },
   "/privacy": {
     de: "/datenschutz",
     fr: "/confidentialite",
@@ -1271,7 +1290,12 @@ export const privateRoutes = {
     "/contact",
   ],
   dynamicParents: ["/chat/[convId]", "/image/[id]", "/room/[roomId]"],
-  publicChildren: ["/chat/presets", "/chat/cards", "/chat/providers"],
+  publicChildren: [
+    "/chat/presets",
+    "/chat/cards",
+    "/chat/providers",
+    "/chat/voice",
+  ],
 } as const satisfies {
   static: readonly (keyof typeof pathnames)[];
   noindex: readonly (keyof typeof pathnames)[];

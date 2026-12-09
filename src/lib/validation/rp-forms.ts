@@ -122,8 +122,7 @@ export const SAMPLING_FIELDS: SamplingFieldName[] = SAMPLING_PARAMS.map(
   (p) => p.field,
 );
 
-export type RpTab =
-  "characters" | "personas" | "lorebooks" | "js-plugins" | "voice";
+export type RpTab = "characters" | "personas" | "lorebooks" | "js-plugins";
 
 const reasoningEffortLiterals = [
   t.Literal(NONE_VALUE),

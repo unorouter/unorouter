@@ -5,12 +5,6 @@ import { MyFormKeyedSelect } from "@/components/elements/form/my-form-keyed-sele
 import { MyFormSwitch } from "@/components/elements/form/my-form-switch";
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
   Form,
   FormControl,
   FormField,
@@ -49,7 +43,8 @@ import {
   voiceSettingsForm,
   type VoiceSettingsForm,
 } from "@/lib/validation/voice";
-import { chatStore } from "@/store/chat-store";
+import { chatStore, convIdAtom } from "@/store/chat-store";
+import { Link } from "@/i18n/navigation";
 import { useAtomValue } from "jotai";
 import { useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useState } from "react";
@@ -71,11 +66,9 @@ const READ_MODE_KEYS = {
 
 const TEST_KEY = "voice-settings-test";
 
-export function VoiceSettingsDialog(props: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}) {
+export function VoiceSettingsPage() {
   const t = useTranslations();
+  const convId = useAtomValue(convIdAtom);
   const settingsQuery = useVoiceSettingsQuery();
   const saveMut = useSaveVoiceSettingsMutation();
   const playing = useAtomValue(voicePlaybackAtom, { store: chatStore })?.key;
@@ -110,19 +103,39 @@ export function VoiceSettingsDialog(props: {
   };
 
   return (
-    <Dialog open={props.open} onOpenChange={props.onOpenChange}>
-      <DialogContent className="flex max-h-[85svh] flex-col overflow-x-hidden sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle>{t("CHAT.VOICE.TITLE")}</DialogTitle>
-        </DialogHeader>
+    <div className="h-full w-full overflow-y-auto">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-6">
+        <Button
+          variant="ghost"
+          size="sm"
+          nativeButton={false}
+          className="text-muted-foreground -ml-2 self-start"
+          render={
+            <Link
+              href={
+                convId
+                  ? { pathname: "/chat/[convId]", params: { convId } }
+                  : "/chat"
+              }
+            />
+          }
+        >
+          <Icon name="arrow-left" className="mr-2 size-4" />
+          {t("RP.BACK_TO_CHAT")}
+        </Button>
+        <div>
+          <h1 className="text-foreground text-2xl font-semibold">
+            {t("CHAT.VOICE.TITLE")}
+          </h1>
+          <p className="text-muted-foreground mt-1 text-sm">
+            {t("CHAT.VOICE.INTRO")}
+          </p>
+        </div>
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit((v) => saveMut.mutate(v))}
-            className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-1"
+            className="flex flex-col gap-4"
           >
-            <p className="text-muted-foreground text-xs">
-              {t("CHAT.VOICE.INTRO")}
-            </p>
             <MyFormInput
               control={form.control}
               name="apiKey"
@@ -239,8 +252,8 @@ export function VoiceSettingsDialog(props: {
             </div>
           </form>
         </Form>
-      </DialogContent>
-    </Dialog>
+      </div>
+    </div>
   );
 }
 
