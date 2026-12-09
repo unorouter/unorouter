@@ -1,5 +1,7 @@
 "use client";
 
+import { AUTO_GROUP, NONE_VALUE } from "@/lib/config/constants";
+
 import {
   readLocalVoiceSettings,
   upsertLocalVoiceSettings,
@@ -31,6 +33,15 @@ export function useSaveVoiceSettingsMutation() {
         apiKey: form.apiKey.trim().replace(/^Bearer\s+/i, ""),
         voiceId: form.voiceId || null,
         narratorVoiceId: form.narratorVoiceId || null,
+        voiceName: form.voiceName.trim() || null,
+        speakerModel:
+          form.speakerModel && form.speakerModel !== NONE_VALUE
+            ? form.speakerModel
+            : null,
+        speakerGroup:
+          form.speakerGroup && form.speakerGroup !== AUTO_GROUP
+            ? form.speakerGroup
+            : null,
         createdAt: now,
         updatedAt: now,
       });

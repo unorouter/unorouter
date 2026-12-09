@@ -4704,7 +4704,7 @@
       "READ_MODE": "What to read",
       "READ_ALL": "Everything",
       "READ_DIALOGUE": "Only dialogue in quotes",
-      "READ_SPLIT": "Narration and dialogue in two voices",
+      "READ_SPLIT": "Narration and dialogue in multiple voices",
       "SPEED": "Speed",
       "VOLUME": "Volume",
       "NARRATOR_SPEED": "Narrator speed",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "Rem",
       "SPEAKER_VOICE_HINT": "The voice this character speaks with.",
       "ADD_SPEAKER": "Add voice",
-      "REMOVE_SPEAKER": "Remove voice"
+      "REMOVE_SPEAKER": "Remove voice",
+      "SPEAKER_MODEL": "Speaker model",
+      "SPEAKER_MODEL_HINT": "The model that decides who says each line. Free models by default. Pick your own model if the free ones refuse your story.",
+      "VOICE_NAME": "Character name for this voice (optional)",
+      "VOICE_NAME_HINT": "With a name, this voice is matched to that character like the added ones. Lines no listed name claims still use it."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Speak as"

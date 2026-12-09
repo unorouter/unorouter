@@ -1,8 +1,8 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "48931070-9bcf-43fb-82b3-8398a82fd97f",
-  "prevId": "56389d4c-6d0c-4f56-be29-9918bc845a71",
+  "id": "8061b6f8-2c58-4098-b378-6c9cda0ab2d1",
+  "prevId": "48931070-9bcf-43fb-82b3-8398a82fd97f",
   "tables": {
     "card_characters": {
       "name": "card_characters",
@@ -4075,6 +4075,27 @@
           "notNull": true,
           "autoincrement": false,
           "default": 0
+        },
+        "voice_name": {
+          "name": "voice_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "speaker_model": {
+          "name": "speaker_model",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "speaker_group": {
+          "name": "speaker_group",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         },
         "speakers": {
           "name": "speakers",

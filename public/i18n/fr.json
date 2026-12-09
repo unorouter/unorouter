@@ -4704,7 +4704,7 @@
       "READ_MODE": "Ce qui est lu",
       "READ_ALL": "Tout",
       "READ_DIALOGUE": "Seulement le dialogue entre guillemets",
-      "READ_SPLIT": "Narration et dialogue avec deux voix",
+      "READ_SPLIT": "Narration et dialogue avec plusieurs voix",
       "SPEED": "Vitesse",
       "VOLUME": "Volume",
       "NARRATOR_SPEED": "Vitesse du narrateur",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "Rem",
       "SPEAKER_VOICE_HINT": "La voix avec laquelle parle ce personnage.",
       "ADD_SPEAKER": "Ajouter une voix",
-      "REMOVE_SPEAKER": "Retirer la voix"
+      "REMOVE_SPEAKER": "Retirer la voix",
+      "SPEAKER_MODEL": "Modèle des interlocuteurs",
+      "SPEAKER_MODEL_HINT": "Le modèle qui décide qui dit chaque réplique. Modèles gratuits par défaut. Choisissez votre propre modèle si les gratuits refusent votre histoire.",
+      "VOICE_NAME": "Nom du personnage pour cette voix (facultatif)",
+      "VOICE_NAME_HINT": "Avec un nom, cette voix est associée à ce personnage comme celles ajoutées. Les répliques sans nom de la liste l’utilisent toujours."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parler en tant que"

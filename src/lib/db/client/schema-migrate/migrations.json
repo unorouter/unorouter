@@ -99,6 +99,10 @@
     {
       "tag": "0024_dusty_eternals",
       "sql": "ALTER TABLE `voice_settings` ADD `speakers` text DEFAULT '[]' NOT NULL;"
+    },
+    {
+      "tag": "0025_romantic_king_bedlam",
+      "sql": "ALTER TABLE `voice_settings` ADD `voice_name` text;--> statement-breakpoint\nALTER TABLE `voice_settings` ADD `speaker_model` text;--> statement-breakpoint\nALTER TABLE `voice_settings` ADD `speaker_group` text;"
     }
   ]
 }

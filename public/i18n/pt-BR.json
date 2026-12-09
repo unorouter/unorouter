@@ -4704,7 +4704,7 @@
       "READ_MODE": "O que ler",
       "READ_ALL": "Tudo",
       "READ_DIALOGUE": "Só o diálogo entre aspas",
-      "READ_SPLIT": "Narração e diálogo com duas vozes",
+      "READ_SPLIT": "Narração e diálogo com várias vozes",
       "SPEED": "Velocidade",
       "VOLUME": "Volume",
       "NARRATOR_SPEED": "Velocidade do narrador",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "Rem",
       "SPEAKER_VOICE_HINT": "A voz com que este personagem fala.",
       "ADD_SPEAKER": "Adicionar voz",
-      "REMOVE_SPEAKER": "Remover voz"
+      "REMOVE_SPEAKER": "Remover voz",
+      "SPEAKER_MODEL": "Modelo de falantes",
+      "SPEAKER_MODEL_HINT": "O modelo que decide quem diz cada fala. Modelos grátis por padrão. Escolha seu próprio modelo se os grátis recusarem sua história.",
+      "VOICE_NAME": "Nome do personagem para esta voz (opcional)",
+      "VOICE_NAME_HINT": "Com um nome, esta voz é associada a esse personagem como as adicionadas. Falas sem nenhum nome da lista continuam usando ela."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Falar como"

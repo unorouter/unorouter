@@ -1,4 +1,5 @@
 import { Type as t, type Static } from "@sinclair/typebox/type";
+import { AUTO_GROUP } from "@/lib/config/constants";
 
 const VOICE_READ_MODES = ["all", "dialogue", "split"] as const;
 export type VoiceReadMode = (typeof VOICE_READ_MODES)[number];
@@ -41,6 +42,9 @@ export const voiceSettingsForm = t.Object({
   volume: t.Number({ minimum: -20, maximum: 20, default: 0 }),
   narratorSpeed: t.Number({ minimum: 0.5, maximum: 2, default: 1 }),
   narratorVolume: t.Number({ minimum: -20, maximum: 20, default: 0 }),
+  voiceName: t.String({ default: "", maxLength: 60 }),
+  speakerModel: t.String({ default: "", maxLength: 256 }),
+  speakerGroup: t.String({ default: AUTO_GROUP, maxLength: 128 }),
   speakers: t.Array(voiceSpeaker, {
     maxItems: MAX_VOICE_SPEAKERS,
     default: [],
@@ -57,6 +61,9 @@ export const voiceSpeakersBody = t.Object({
     maxItems: MAX_VOICE_SPEAKERS,
   }),
   quotes: t.Integer({ minimum: 1, maximum: 200 }),
+  // Unset keeps the free trio.
+  model: t.Optional(t.String({ maxLength: 256 })),
+  group: t.Optional(t.String({ maxLength: 128 })),
 });
 export type VoiceSpeakersBody = Static<typeof voiceSpeakersBody>;
 

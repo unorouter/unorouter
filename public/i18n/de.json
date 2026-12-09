@@ -4704,7 +4704,7 @@
       "READ_MODE": "Was vorgelesen wird",
       "READ_ALL": "Alles",
       "READ_DIALOGUE": "Nur Dialog in Anführungszeichen",
-      "READ_SPLIT": "Erzählung und Dialog mit zwei Stimmen",
+      "READ_SPLIT": "Erzählung und Dialog mit mehreren Stimmen",
       "SPEED": "Tempo",
       "VOLUME": "Lautstärke",
       "NARRATOR_SPEED": "Erzählertempo",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "Rem",
       "SPEAKER_VOICE_HINT": "Die Stimme, mit der diese Figur spricht.",
       "ADD_SPEAKER": "Stimme hinzufügen",
-      "REMOVE_SPEAKER": "Stimme entfernen"
+      "REMOVE_SPEAKER": "Stimme entfernen",
+      "SPEAKER_MODEL": "Sprecher-Modell",
+      "SPEAKER_MODEL_HINT": "Das Modell, das entscheidet, wer welche Zeile sagt. Standardmäßig kostenlose Modelle. Wähle ein eigenes Modell, wenn die kostenlosen deine Geschichte ablehnen.",
+      "VOICE_NAME": "Figurenname für diese Stimme (optional)",
+      "VOICE_NAME_HINT": "Mit einem Namen wird diese Stimme wie die hinzugefügten dieser Figur zugeordnet. Zeilen, die keinem aufgeführten Namen gehören, nutzen sie weiterhin."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Sprechen als"

@@ -4704,7 +4704,7 @@
       "READ_MODE": "読み上げる範囲",
       "READ_ALL": "すべて",
       "READ_DIALOGUE": "かぎかっこ内のセリフのみ",
-      "READ_SPLIT": "地の文とセリフを2つの声で",
+      "READ_SPLIT": "地の文とセリフを複数の声で",
       "SPEED": "速度",
       "VOLUME": "音量",
       "NARRATOR_SPEED": "ナレーターの速度",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "レム",
       "SPEAKER_VOICE_HINT": "このキャラクターが話す声。",
       "ADD_SPEAKER": "声を追加",
-      "REMOVE_SPEAKER": "声を削除"
+      "REMOVE_SPEAKER": "声を削除",
+      "SPEAKER_MODEL": "話者判定モデル",
+      "SPEAKER_MODEL_HINT": "各セリフを誰が話すかを決めるモデル。既定では無料モデルを使います。無料モデルが物語を拒否する場合は、自分のモデルを選んでください。",
+      "VOICE_NAME": "この声のキャラクター名（任意）",
+      "VOICE_NAME_HINT": "名前を入れると、追加した声と同じようにこのキャラクターに割り当てられます。リストの誰のものでもないセリフは引き続きこの声で読まれます。"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "発言するペルソナ"

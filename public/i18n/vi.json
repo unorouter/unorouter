@@ -4704,7 +4704,7 @@
       "READ_MODE": "Đọc những gì",
       "READ_ALL": "Tất cả",
       "READ_DIALOGUE": "Chỉ lời thoại trong ngoặc kép",
-      "READ_SPLIT": "Lời kể và lời thoại bằng hai giọng",
+      "READ_SPLIT": "Lời kể và lời thoại bằng nhiều giọng",
       "SPEED": "Tốc độ",
       "VOLUME": "Âm lượng",
       "NARRATOR_SPEED": "Tốc độ người dẫn chuyện",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "Rem",
       "SPEAKER_VOICE_HINT": "Giọng mà nhân vật này dùng để nói.",
       "ADD_SPEAKER": "Thêm giọng",
-      "REMOVE_SPEAKER": "Xóa giọng"
+      "REMOVE_SPEAKER": "Xóa giọng",
+      "SPEAKER_MODEL": "Mô hình người nói",
+      "SPEAKER_MODEL_HINT": "Mô hình quyết định ai nói từng câu thoại. Mặc định là các mô hình miễn phí. Hãy chọn mô hình riêng nếu các mô hình miễn phí từ chối câu chuyện của bạn.",
+      "VOICE_NAME": "Tên nhân vật cho giọng này (không bắt buộc)",
+      "VOICE_NAME_HINT": "Khi có tên, giọng này được gán cho nhân vật đó giống các giọng đã thêm. Các câu không thuộc tên nào trong danh sách vẫn dùng giọng này."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Nói với tư cách"

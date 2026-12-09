@@ -4704,7 +4704,7 @@
       "READ_MODE": "朗读内容",
       "READ_ALL": "全部",
       "READ_DIALOGUE": "只读引号内的对白",
-      "READ_SPLIT": "旁白和对白用两种声音",
+      "READ_SPLIT": "旁白和对白用多种声音",
       "SPEED": "语速",
       "VOLUME": "音量",
       "NARRATOR_SPEED": "旁白语速",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "蕾姆",
       "SPEAKER_VOICE_HINT": "这个角色说话用的声音。",
       "ADD_SPEAKER": "添加声音",
-      "REMOVE_SPEAKER": "移除声音"
+      "REMOVE_SPEAKER": "移除声音",
+      "SPEAKER_MODEL": "说话人模型",
+      "SPEAKER_MODEL_HINT": "决定每句台词由谁说的模型。默认使用免费模型。如果免费模型拒绝你的故事，请选择你自己的模型。",
+      "VOICE_NAME": "此声音的角色名称（可选）",
+      "VOICE_NAME_HINT": "填写名称后，这个声音会像添加的声音一样对应到该角色。不属于列表中任何名字的台词仍使用这个声音。"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "发言人物"

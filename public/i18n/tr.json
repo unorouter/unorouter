@@ -4704,7 +4704,7 @@
       "READ_MODE": "Ne okunsun",
       "READ_ALL": "Her şey",
       "READ_DIALOGUE": "Yalnızca tırnak içindeki diyalog",
-      "READ_SPLIT": "Anlatım ve diyalog iki ayrı sesle",
+      "READ_SPLIT": "Anlatım ve diyalog birden fazla sesle",
       "SPEED": "Hız",
       "VOLUME": "Ses düzeyi",
       "NARRATOR_SPEED": "Anlatıcı hızı",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "Rem",
       "SPEAKER_VOICE_HINT": "Bu karakterin konuştuğu ses.",
       "ADD_SPEAKER": "Ses ekle",
-      "REMOVE_SPEAKER": "Sesi kaldır"
+      "REMOVE_SPEAKER": "Sesi kaldır",
+      "SPEAKER_MODEL": "Konuşmacı modeli",
+      "SPEAKER_MODEL_HINT": "Her repliği kimin söylediğine karar veren model. Varsayılan olarak ücretsiz modeller. Ücretsiz olanlar hikâyeni reddederse kendi modelini seç.",
+      "VOICE_NAME": "Bu ses için karakter adı (isteğe bağlı)",
+      "VOICE_NAME_HINT": "Bir adla bu ses, eklenenler gibi o karaktere eşlenir. Listedeki hiçbir ada ait olmayan replikler yine bu sesi kullanır."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Şu olarak konuş"

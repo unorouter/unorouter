@@ -4704,7 +4704,7 @@
       "READ_MODE": "Cosa leggere",
       "READ_ALL": "Tutto",
       "READ_DIALOGUE": "Solo il dialogo tra virgolette",
-      "READ_SPLIT": "Narrazione e dialogo con due voci",
+      "READ_SPLIT": "Narrazione e dialogo con più voci",
       "SPEED": "Velocità",
       "VOLUME": "Volume",
       "NARRATOR_SPEED": "Velocità del narratore",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "Rem",
       "SPEAKER_VOICE_HINT": "La voce con cui parla questo personaggio.",
       "ADD_SPEAKER": "Aggiungi voce",
-      "REMOVE_SPEAKER": "Rimuovi voce"
+      "REMOVE_SPEAKER": "Rimuovi voce",
+      "SPEAKER_MODEL": "Modello dei parlanti",
+      "SPEAKER_MODEL_HINT": "Il modello che decide chi dice ogni battuta. Modelli gratuiti come impostazione predefinita. Scegli un tuo modello se quelli gratuiti rifiutano la tua storia.",
+      "VOICE_NAME": "Nome del personaggio per questa voce (facoltativo)",
+      "VOICE_NAME_HINT": "Con un nome, questa voce viene associata a quel personaggio come quelle aggiunte. Le battute senza un nome in elenco continuano a usarla."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parla come"

@@ -1,0 +1,33 @@
+import { stripThinkForDisplay } from "@/lib/ai/chat/think-tags";
+import { safeJsonParse } from "@/lib/utils/base";
+import type { VoiceSpeakersBody } from "@/lib/validation/voice";
+
+export const SPEAKER_SYSTEM_PROMPT =
+  "You attribute dialogue in a story. Each quote in the text is numbered like [1], [2]. Decide who speaks each numbered quote from the story context, including lines tagged only with he or she and lines that answer the previous one. Answer with only a JSON array of strings, one per quote in order, each exactly one of the given names or none when the speaker is not one of them.";
+
+export const speakerPrompt = (body: VoiceSpeakersBody) =>
+  `Names: ${JSON.stringify(body.names)}\nQuotes: ${body.quotes}\n\n${body.text}`;
+
+export const speakerMaxTokens = (body: VoiceSpeakersBody) =>
+  40 + body.quotes * 12;
+
+// Throws on anything but a list of the right length, so a refusal never
+// counts as an answer.
+export function parseSpeakers(
+  text: string,
+  body: VoiceSpeakersBody,
+): (string | null)[] {
+  const raw = stripThinkForDisplay(text).trim();
+  const parsed = safeJsonParse<unknown>(
+    raw.slice(raw.indexOf("["), raw.lastIndexOf("]") + 1),
+    null,
+  );
+  if (!Array.isArray(parsed) || parsed.length !== body.quotes)
+    throw new Error("unusable attribution");
+  const byLower = new Map(body.names.map((n) => [n.toLowerCase(), n]));
+  return parsed.map((v) =>
+    typeof v === "string"
+      ? (byLower.get(v.trim().toLowerCase()) ?? null)
+      : null,
+  );
+}

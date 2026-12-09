@@ -4704,7 +4704,7 @@
       "READ_MODE": "Co czytać",
       "READ_ALL": "Wszystko",
       "READ_DIALOGUE": "Tylko dialog w cudzysłowach",
-      "READ_SPLIT": "Narracja i dialog dwoma głosami",
+      "READ_SPLIT": "Narracja i dialog wieloma głosami",
       "SPEED": "Tempo",
       "VOLUME": "Głośność",
       "NARRATOR_SPEED": "Tempo narratora",
@@ -4732,7 +4732,11 @@
       "SPEAKER_NAME_PLACEHOLDER": "Rem",
       "SPEAKER_VOICE_HINT": "Głos, którym mówi ta postać.",
       "ADD_SPEAKER": "Dodaj głos",
-      "REMOVE_SPEAKER": "Usuń głos"
+      "REMOVE_SPEAKER": "Usuń głos",
+      "SPEAKER_MODEL": "Model mówców",
+      "SPEAKER_MODEL_HINT": "Model, który decyduje, kto mówi każdą kwestię. Domyślnie darmowe modele. Wybierz własny model, jeśli darmowe odrzucają twoją historię.",
+      "VOICE_NAME": "Imię postaci dla tego głosu (opcjonalnie)",
+      "VOICE_NAME_HINT": "Z imieniem ten głos jest przypisywany tej postaci tak jak dodane. Kwestie bez imienia z listy nadal go używają."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Mów jako"

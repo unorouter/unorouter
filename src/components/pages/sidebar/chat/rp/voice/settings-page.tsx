@@ -46,6 +46,8 @@ import {
 } from "@/lib/validation/voice";
 import { chatStore, convIdAtom } from "@/store/chat-store";
 import { Link } from "@/i18n/navigation";
+import { ModelField } from "@/components/pages/sidebar/chat/overrides/model-fields";
+import { AUTO_GROUP } from "@/lib/config/constants";
 import { useAtomValue } from "jotai";
 import { useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useState } from "react";
@@ -85,6 +87,9 @@ export function VoiceSettingsPage() {
           ...row,
           voiceId: row.voiceId ?? "",
           narratorVoiceId: row.narratorVoiceId ?? "",
+          voiceName: row.voiceName ?? "",
+          speakerModel: row.speakerModel ?? "",
+          speakerGroup: row.speakerGroup ?? AUTO_GROUP,
         })
       : undefined,
   );
@@ -166,6 +171,16 @@ export function VoiceSettingsPage() {
               label={t("CHAT.VOICE.VOICE")}
               hint={t("CHAT.VOICE.VOICE_HINT")}
             />
+            {form.watch("readMode") !== "all" && (
+              <MyFormInput
+                control={form.control}
+                name="voiceName"
+                schema={voiceSettingsForm}
+                label={t("CHAT.VOICE.VOICE_NAME")}
+                placeholder={t("CHAT.VOICE.SPEAKER_NAME_PLACEHOLDER")}
+                description={t("CHAT.VOICE.VOICE_NAME_HINT")}
+              />
+            )}
             <SliderField
               control={form.control}
               name="speed"
@@ -333,6 +348,15 @@ function SpeakersField(props: {
           />
         </div>
       ))}
+      {speakers.fields.length > 0 && (
+        <ModelField
+          control={props.control}
+          name="speakerModel"
+          groupName="speakerGroup"
+          labelKey="CHAT.VOICE.SPEAKER_MODEL"
+          hintKey="CHAT.VOICE.SPEAKER_MODEL_HINT"
+        />
+      )}
       {speakers.fields.length < MAX_VOICE_SPEAKERS && (
         <Button
           type="button"

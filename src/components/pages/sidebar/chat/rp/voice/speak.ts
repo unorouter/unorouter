@@ -6,13 +6,25 @@ import {
   FISH_MODELS,
   MAX_TTS_TEXT,
   type FishTtsBody,
+  type VoiceSpeakersBody,
 } from "@/lib/validation/voice";
 import { msg } from "@/lib/config/constants";
 import { chatStore } from "@/store/chat-store";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { atom } from "jotai";
 import { rpc } from "@/lib/rpc";
-import { handleElysia } from "@/lib/utils/base";
+import { handleElysia, rec, recArr } from "@/lib/utils/base";
+import { isCustomModelId } from "@/lib/ai/chat/custom-provider-id";
+import {
+  providerFetch,
+  resolveCustomModel,
+} from "@/components/pages/sidebar/chat/runtime/transport/provider-fetch";
+import {
+  parseSpeakers,
+  SPEAKER_SYSTEM_PROMPT,
+  speakerMaxTokens,
+  speakerPrompt,
+} from "@/lib/ai/voice/speaker-attribution";
 
 const QUOTE_RE =
   /"[^"\n]+"|\u201c[^\u201d\n]+\u201d|\u201e[^\u201c\n]+\u201c|\u00ab[^\u00bb\n]+\u00bb|\u300c[^\u300d\n]+\u300d/g;
@@ -111,8 +123,22 @@ const readableText = (settings: VoiceSettingsRow, rawText: string) =>
       : rawText,
   );
 
+// A named default voice is one more speaker, so its character is picked out
+// like the added ones instead of only catching the lines nobody claimed.
 const namedSpeakers = (settings: VoiceSettingsRow) =>
-  (settings.speakers ?? []).filter((sp) => sp.name.trim() && sp.voiceId);
+  [
+    ...(settings.voiceName?.trim() && settings.voiceId
+      ? [
+          {
+            name: settings.voiceName,
+            voiceId: settings.voiceId,
+            speed: settings.speed,
+            volume: settings.volume,
+          },
+        ]
+      : []),
+    ...(settings.speakers ?? []),
+  ].filter((sp) => sp.name.trim() && sp.voiceId);
 
 // `attributed` holds a model's pick of speaker per quote, in quote order; a
 // quote it left out falls back to the nearest listed name.
@@ -344,17 +370,56 @@ function attributionAsk(settings: VoiceSettingsRow, rawText: string) {
 
 const ATTRIBUTION_TIMEOUT_MS = 12_000;
 
+// A custom provider model is asked straight from the browser, like every other
+// call to it; anything else goes through the gateway route.
+async function askCustomModel(
+  modelId: string,
+  ask: VoiceSpeakersBody,
+  signal: AbortSignal,
+): Promise<(string | null)[] | null> {
+  const custom = await resolveCustomModel(modelId);
+  if (!custom) return null;
+  const res = await providerFetch(custom.ctx, "/chat/completions", {
+    json: {
+      model: custom.model,
+      stream: false,
+      max_tokens: speakerMaxTokens(ask),
+      messages: [
+        { role: "system", content: SPEAKER_SYSTEM_PROMPT },
+        { role: "user", content: speakerPrompt(ask) },
+      ],
+    },
+    signal,
+  });
+  if (!res.ok) return null;
+  const content = rec(
+    recArr(rec(await res.json())?.choices)[0]?.message,
+  )?.content;
+  return typeof content === "string" ? parseSpeakers(content, ask) : null;
+}
+
 async function attributeQuotes(
+  settings: VoiceSettingsRow,
   ask: NonNullable<ReturnType<typeof attributionAsk>>,
 ): Promise<(string | null)[] | null> {
-  const call = rpc.api.ai.chat["voice-speakers"]
-    .post(ask)
-    .then((res) => handleElysia(res))
-    .catch(() => null);
+  const model = settings.speakerModel ?? undefined;
+  const signal = AbortSignal.timeout(ATTRIBUTION_TIMEOUT_MS);
+  const call =
+    model && isCustomModelId(model)
+      ? askCustomModel(model, ask, signal)
+      : rpc.api.ai.chat["voice-speakers"]
+          .post({
+            ...ask,
+            ...(model ? { model } : {}),
+            ...(model && settings.speakerGroup
+              ? { group: settings.speakerGroup }
+              : {}),
+          })
+          .then((res) => handleElysia(res));
   const timeout = new Promise<null>((r) =>
     setTimeout(() => r(null), ATTRIBUTION_TIMEOUT_MS),
   );
-  return Promise.race([call, timeout]);
+  return Promise.race([call.catch(() => null), timeout]);
 }
 
 export async function speak(
@@ -370,7 +435,7 @@ export async function speak(
   const mine = generation;
   setPlayback({ key, paused: false, loading: true });
   const ask = attributionAsk(settings, text);
-  const attributed = ask ? await attributeQuotes(ask) : null;
+  const attributed = ask ? await attributeQuotes(settings, ask) : null;
   if (mine !== generation) return;
   const bodies = buildTtsBodies(
     settings,
