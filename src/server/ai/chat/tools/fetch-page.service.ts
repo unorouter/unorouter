@@ -11,22 +11,43 @@ const TEXT_TYPES =
   /^(text\/html|application\/xhtml\+xml|text\/plain|text\/markdown)/;
 const USER_AGENT = "UnoRouterBot/1.0 (+https://unorouter.com)";
 
-async function htmlToMarkdown(html: string, url: string) {
+// Wiki navigation, not article text. Its links are what a model crawled from one
+// linked article into a dozen related ones.
+const WIKI_BOILERPLATE =
+  ".navbox, [class*='navbox'], .toc, #toc, .mw-editsection, .reference, .mw-references-wrap, .references, .noprint, .printfooter, .catlinks";
+
+function stripWikiBoilerplate(
+  parseHTML: typeof import("linkedom").parseHTML,
+  html: string,
+): string {
+  const { document } = parseHTML(
+    `<!doctype html><html><body>${html}</body></html>`,
+  );
+  for (const el of document.querySelectorAll(WIKI_BOILERPLATE)) el.remove();
+  return document.body?.innerHTML ?? html;
+}
+
+async function htmlToMarkdown(
+  html: string,
+  url: string,
+  opts: { wiki?: boolean } = {},
+) {
   const [{ parseHTML }, { Readability }, { default: TurndownService }] =
     await Promise.all([
       import("linkedom"),
       import("@mozilla/readability"),
       import("turndown"),
     ]);
+  const source = opts.wiki ? stripWikiBoilerplate(parseHTML, html) : html;
   // Readability rewrites the document it reads, so the fallback parses afresh.
   const article = (() => {
     try {
-      return new Readability(parseHTML(html).document).parse();
+      return new Readability(parseHTML(source).document).parse();
     } catch {
       return null;
     }
   })();
-  const { document } = parseHTML(html);
+  const { document } = parseHTML(source);
   const title = document.title?.trim() || null;
   let body = article?.content ?? null;
   if (!body) {
@@ -34,7 +55,7 @@ async function htmlToMarkdown(html: string, url: string) {
       "script, style, noscript, nav, footer, aside, svg",
     ))
       el.remove();
-    body = document.body?.innerHTML || html;
+    body = document.body?.innerHTML || source;
   }
   const turndown = new TurndownService({
     headingStyle: "atx",
@@ -48,6 +69,11 @@ async function htmlToMarkdown(html: string, url: string) {
       (node.getAttribute("src") ?? "").startsWith("data:"),
     replacement: () => "",
   });
+  if (opts.wiki)
+    turndown.addRule("plainLink", {
+      filter: "a",
+      replacement: (content) => content,
+    });
   return {
     title: article?.title?.trim() || title,
     markdown: turndown.turndown(body).trim(),
@@ -84,7 +110,7 @@ async function fetchFandom(apiUrl: string, url: string) {
   );
   if (res.status >= 400 || typeof parsed?.text !== "string")
     throw new FetchRefusedError(msg("ERRORS.UPSTREAM_FETCH_FAILED"));
-  const page = await htmlToMarkdown(parsed.text, url);
+  const page = await htmlToMarkdown(parsed.text, url, { wiki: true });
   const title =
     typeof parsed.title === "string" ? parsed.title : (page.title ?? null);
   return { title, text: page.markdown };

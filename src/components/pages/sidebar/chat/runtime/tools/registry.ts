@@ -24,7 +24,12 @@ export type ToolContext = {
   abortSignal?: AbortSignal;
   messages: ModelMessage[];
   system: string | undefined;
+  turn: TurnState;
 };
+
+// One per reply. Parallel calls in a step all see the same `messages`, so a
+// count read from them lets every call of that step through.
+export type TurnState = { pageReads: number; unlinkedReads: number };
 
 // Sorted by name so the tool list sent upstream keeps its prompt-cache prefix.
 export const CHAT_TOOLS: ChatTool[] = [
@@ -42,6 +47,7 @@ export function buildToolSet(
   system: string | undefined,
 ): ToolSet | undefined {
   const set: ToolSet = {};
+  const turn: TurnState = { pageReads: 0, unlinkedReads: 0 };
   for (const tool of CHAT_TOOLS) {
     if (!enabled.includes(tool.name) || (tool.signedIn && !signedIn)) continue;
     set[tool.name] = dynamicTool({
@@ -53,6 +59,7 @@ export function buildToolSet(
           abortSignal: options.abortSignal,
           messages: options.messages,
           system,
+          turn,
         }),
     });
   }

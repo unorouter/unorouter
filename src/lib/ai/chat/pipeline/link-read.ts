@@ -32,15 +32,44 @@ function parseUrl(url: string): URL | null {
   }
 }
 
-export function extractLinks(text: string): string[] {
+export function linksIn(text: string, max = Infinity): string[] {
   const out: string[] = [];
   for (const match of text.matchAll(URL_PATTERN)) {
     const url = trimLink(match[0]);
     if (!parseUrl(url) || out.includes(url)) continue;
     out.push(url);
-    if (out.length === MAX_LINKS_PER_MESSAGE) break;
+    if (out.length === max) break;
   }
   return out;
+}
+
+export function extractLinks(text: string): string[] {
+  return linksIn(text, MAX_LINKS_PER_MESSAGE);
+}
+
+const LINK_BLOCK = /\[Linked page[\s\S]*?\n\]/g;
+
+// The text of pages already read, so links found inside them are not mistaken
+// for links the user gave.
+export function withoutLinkBlocks(text: string): string {
+  return text.replace(LINK_BLOCK, "");
+}
+
+// Same page whatever the scheme, www prefix, trailing slash or fragment.
+export function sameLink(a: string, b: string): boolean {
+  const ua = parseUrl(a);
+  const ub = parseUrl(b);
+  if (!ua || !ub) return a === b;
+  const path = (u: URL) => {
+    try {
+      return decodeURIComponent(u.pathname);
+    } catch {
+      return u.pathname;
+    }
+  };
+  const key = (u: URL) =>
+    `${u.hostname.replace(/^www\./, "")}${path(u).replace(/\/+$/, "")}${u.search}`;
+  return key(ua) === key(ub);
 }
 
 export function linkHost(url: string): string {
