@@ -4725,7 +4725,14 @@
       "RESUME": "Retomar",
       "LOADING": "Gerando áudio",
       "ASTERISK_DIALOGUE": "Ler o *texto entre asteriscos* como diálogo",
-      "ASTERISK_DIALOGUE_HINT": "O texto entre asteriscos simples, como os pensamentos de um personagem, usa a voz de diálogo. Deixe desligado se seus bots escrevem ações entre asteriscos."
+      "ASTERISK_DIALOGUE_HINT": "O texto entre asteriscos simples, como os pensamentos de um personagem, usa a voz de diálogo. Deixe desligado se seus bots escrevem ações entre asteriscos.",
+      "SPEAKERS": "Vozes dos personagens",
+      "SPEAKERS_HINT": "Dê a cada personagem a própria voz. Cada fala é lida com a voz do nome da lista mais próximo, como em \"Oi\", disse Rem. Uma fala sem um nome da lista por perto usa a voz acima.",
+      "SPEAKER_NAME": "Nome do personagem",
+      "SPEAKER_NAME_PLACEHOLDER": "Rem",
+      "SPEAKER_VOICE_HINT": "A voz com que este personagem fala.",
+      "ADD_SPEAKER": "Adicionar voz",
+      "REMOVE_SPEAKER": "Remover voz"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Falar como"

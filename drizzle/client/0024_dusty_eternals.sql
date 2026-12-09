@@ -1,0 +1,1 @@
+ALTER TABLE `voice_settings` ADD `speakers` text DEFAULT '[]' NOT NULL;

@@ -4725,7 +4725,14 @@
       "RESUME": "Lanjutkan",
       "LOADING": "Membuat audio",
       "ASTERISK_DIALOGUE": "Bacakan *teks bertanda bintang* sebagai dialog",
-      "ASTERISK_DIALOGUE_HINT": "Teks di antara satu tanda bintang, seperti pikiran karakter, memakai suara dialog. Biarkan mati jika bot kamu menulis aksi di antara tanda bintang."
+      "ASTERISK_DIALOGUE_HINT": "Teks di antara satu tanda bintang, seperti pikiran karakter, memakai suara dialog. Biarkan mati jika bot kamu menulis aksi di antara tanda bintang.",
+      "SPEAKERS": "Suara karakter",
+      "SPEAKERS_HINT": "Beri setiap karakter suaranya sendiri. Setiap kutipan dibacakan dengan suara nama dalam daftar yang paling dekat, seperti \"Hai,\" kata Rem. Kutipan tanpa nama dari daftar di dekatnya memakai suara di atas.",
+      "SPEAKER_NAME": "Nama karakter",
+      "SPEAKER_NAME_PLACEHOLDER": "Rem",
+      "SPEAKER_VOICE_HINT": "Suara yang dipakai karakter ini untuk berbicara.",
+      "ADD_SPEAKER": "Tambah suara",
+      "REMOVE_SPEAKER": "Hapus suara"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Bicara sebagai"

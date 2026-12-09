@@ -4725,7 +4725,14 @@
       "RESUME": "Wznów",
       "LOADING": "Generowanie dźwięku",
       "ASTERISK_DIALOGUE": "Czytaj *tekst w gwiazdkach* jako dialog",
-      "ASTERISK_DIALOGUE_HINT": "Tekst między pojedynczymi gwiazdkami, na przykład myśli postaci, dostaje głos dialogu. Zostaw wyłączone, jeśli twoje boty piszą akcje w gwiazdkach."
+      "ASTERISK_DIALOGUE_HINT": "Tekst między pojedynczymi gwiazdkami, na przykład myśli postaci, dostaje głos dialogu. Zostaw wyłączone, jeśli twoje boty piszą akcje w gwiazdkach.",
+      "SPEAKERS": "Głosy postaci",
+      "SPEAKERS_HINT": "Nadaj postaciom własne głosy. Każdy cytat jest czytany głosem najbliższego imienia z listy, jak w \"Cześć\", powiedziała Rem. Cytat bez imienia z listy w pobliżu używa głosu powyżej.",
+      "SPEAKER_NAME": "Imię postaci",
+      "SPEAKER_NAME_PLACEHOLDER": "Rem",
+      "SPEAKER_VOICE_HINT": "Głos, którym mówi ta postać.",
+      "ADD_SPEAKER": "Dodaj głos",
+      "REMOVE_SPEAKER": "Usuń głos"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Mów jako"

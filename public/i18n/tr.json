@@ -4725,7 +4725,14 @@
       "RESUME": "Devam et",
       "LOADING": "Ses oluşturuluyor",
       "ASTERISK_DIALOGUE": "*Yıldızlı metni* diyalog olarak oku",
-      "ASTERISK_DIALOGUE_HINT": "Tek yıldız arasındaki metin, örneğin bir karakterin düşünceleri, diyalog sesiyle okunur. Botların eylemleri yıldız içinde yazıyorsa kapalı bırakın."
+      "ASTERISK_DIALOGUE_HINT": "Tek yıldız arasındaki metin, örneğin bir karakterin düşünceleri, diyalog sesiyle okunur. Botların eylemleri yıldız içinde yazıyorsa kapalı bırakın.",
+      "SPEAKERS": "Karakter sesleri",
+      "SPEAKERS_HINT": "Karakterlere kendi seslerini verin. Her alıntı, listedeki en yakın adın sesiyle okunur, örneğin \"Merhaba\" dedi Rem. Yakınında listeden bir ad olmayan alıntı yukarıdaki sesi kullanır.",
+      "SPEAKER_NAME": "Karakter adı",
+      "SPEAKER_NAME_PLACEHOLDER": "Rem",
+      "SPEAKER_VOICE_HINT": "Bu karakterin konuştuğu ses.",
+      "ADD_SPEAKER": "Ses ekle",
+      "REMOVE_SPEAKER": "Sesi kaldır"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Şu olarak konuş"

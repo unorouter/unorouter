@@ -4725,7 +4725,14 @@
       "RESUME": "계속 재생",
       "LOADING": "오디오 생성 중",
       "ASTERISK_DIALOGUE": "*별표 안의 텍스트*를 대사로 읽기",
-      "ASTERISK_DIALOGUE_HINT": "별표 하나로 감싼 텍스트(캐릭터의 속마음 등)를 대사 목소리로 읽습니다. 봇이 행동을 별표로 쓴다면 꺼 두세요."
+      "ASTERISK_DIALOGUE_HINT": "별표 하나로 감싼 텍스트(캐릭터의 속마음 등)를 대사 목소리로 읽습니다. 봇이 행동을 별표로 쓴다면 꺼 두세요.",
+      "SPEAKERS": "캐릭터 목소리",
+      "SPEAKERS_HINT": "캐릭터마다 고유한 목소리를 지정하세요. 각 대사는 목록에서 가장 가까운 이름의 목소리로 읽힙니다. 예를 들어 \"안녕\" 하고 렘이 말했다. 근처에 목록의 이름이 없는 대사는 위의 목소리를 사용합니다.",
+      "SPEAKER_NAME": "캐릭터 이름",
+      "SPEAKER_NAME_PLACEHOLDER": "렘",
+      "SPEAKER_VOICE_HINT": "이 캐릭터가 말하는 목소리.",
+      "ADD_SPEAKER": "목소리 추가",
+      "REMOVE_SPEAKER": "목소리 삭제"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "다음으로 말하기"

@@ -1,8 +1,8 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "56389d4c-6d0c-4f56-be29-9918bc845a71",
-  "prevId": "0382f167-8b42-4701-8449-5c61284a436f",
+  "id": "48931070-9bcf-43fb-82b3-8398a82fd97f",
+  "prevId": "56389d4c-6d0c-4f56-be29-9918bc845a71",
   "tables": {
     "card_characters": {
       "name": "card_characters",
@@ -4075,6 +4075,14 @@
           "notNull": true,
           "autoincrement": false,
           "default": 0
+        },
+        "speakers": {
+          "name": "speakers",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'[]'"
         },
         "autoplay": {
           "name": "autoplay",

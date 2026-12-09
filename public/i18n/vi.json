@@ -4725,7 +4725,14 @@
       "RESUME": "Tiếp tục",
       "LOADING": "Đang tạo âm thanh",
       "ASTERISK_DIALOGUE": "Đọc *đoạn trong dấu sao* như lời thoại",
-      "ASTERISK_DIALOGUE_HINT": "Đoạn nằm giữa hai dấu sao đơn, như suy nghĩ của nhân vật, sẽ dùng giọng lời thoại. Hãy tắt nếu bot của bạn viết hành động trong dấu sao."
+      "ASTERISK_DIALOGUE_HINT": "Đoạn nằm giữa hai dấu sao đơn, như suy nghĩ của nhân vật, sẽ dùng giọng lời thoại. Hãy tắt nếu bot của bạn viết hành động trong dấu sao.",
+      "SPEAKERS": "Giọng nhân vật",
+      "SPEAKERS_HINT": "Cho mỗi nhân vật một giọng riêng. Mỗi câu thoại được đọc bằng giọng của tên trong danh sách ở gần nó nhất, ví dụ \"Chào,\" Rem nói. Câu thoại không có tên nào trong danh sách ở gần sẽ dùng giọng ở trên.",
+      "SPEAKER_NAME": "Tên nhân vật",
+      "SPEAKER_NAME_PLACEHOLDER": "Rem",
+      "SPEAKER_VOICE_HINT": "Giọng mà nhân vật này dùng để nói.",
+      "ADD_SPEAKER": "Thêm giọng",
+      "REMOVE_SPEAKER": "Xóa giọng"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Nói với tư cách"

@@ -4725,7 +4725,14 @@
       "RESUME": "Resume",
       "LOADING": "Generating audio",
       "ASTERISK_DIALOGUE": "Read *asterisk text* as dialogue",
-      "ASTERISK_DIALOGUE_HINT": "Text between single asterisks, like a character's thoughts, uses the dialogue voice. Leave it off if your bots write actions in asterisks."
+      "ASTERISK_DIALOGUE_HINT": "Text between single asterisks, like a character's thoughts, uses the dialogue voice. Leave it off if your bots write actions in asterisks.",
+      "SPEAKERS": "Character voices",
+      "SPEAKERS_HINT": "Give characters their own voice. Each quote is read in the voice of the listed name closest to it, as in \"Hi,\" Rem said. A quote with no listed name nearby uses the voice above.",
+      "SPEAKER_NAME": "Character name",
+      "SPEAKER_NAME_PLACEHOLDER": "Rem",
+      "SPEAKER_VOICE_HINT": "The voice this character speaks with.",
+      "ADD_SPEAKER": "Add voice",
+      "REMOVE_SPEAKER": "Remove voice"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Speak as"

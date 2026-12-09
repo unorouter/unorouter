@@ -16,6 +16,17 @@ const DEFAULT_FISH_MODEL = FISH_MODELS[0];
 export const MAX_TTS_TEXT = 5_000;
 const voiceRef = t.String({ pattern: "^[a-f0-9]{32}$" });
 
+// A named voice for one character in the story: a quote takes the voice of the
+// listed name nearest to it in the narration.
+const voiceSpeaker = t.Object({
+  name: t.String({ minLength: 1, maxLength: 60 }),
+  voiceId: t.String({ maxLength: 32 }),
+  speed: t.Number({ minimum: 0.5, maximum: 2 }),
+  volume: t.Number({ minimum: -20, maximum: 20 }),
+});
+export type VoiceSpeaker = Static<typeof voiceSpeaker>;
+export const MAX_VOICE_SPEAKERS = 20;
+
 export const voiceSettingsForm = t.Object({
   apiKey: t.String({ maxLength: 200, default: "" }),
   model: t.String({ maxLength: 64, default: DEFAULT_FISH_MODEL }),
@@ -30,6 +41,10 @@ export const voiceSettingsForm = t.Object({
   volume: t.Number({ minimum: -20, maximum: 20, default: 0 }),
   narratorSpeed: t.Number({ minimum: 0.5, maximum: 2, default: 1 }),
   narratorVolume: t.Number({ minimum: -20, maximum: 20, default: 0 }),
+  speakers: t.Array(voiceSpeaker, {
+    maxItems: MAX_VOICE_SPEAKERS,
+    default: [],
+  }),
   autoplay: t.Boolean({ default: false }),
 });
 export type VoiceSettingsForm = Static<typeof voiceSettingsForm>;

@@ -4,7 +4,7 @@ import type {
 } from "@/lib/validation/custom-provider";
 import type { TokenizerKind } from "@/lib/ai/chat/tokenizer";
 import type { JsPluginKind } from "@/lib/validation/js-plugin";
-import type { VoiceReadMode } from "@/lib/validation/voice";
+import type { VoiceReadMode, VoiceSpeaker } from "@/lib/validation/voice";
 import type {
   ImageFormUi,
   ImageParams,
@@ -121,6 +121,10 @@ export const voiceSettings = sqliteTable("voice_settings", {
   volume: real("volume").notNull().default(0),
   narratorSpeed: real("narrator_speed").notNull().default(1),
   narratorVolume: real("narrator_volume").notNull().default(0),
+  speakers: text("speakers", { mode: "json" })
+    .$type<VoiceSpeaker[]>()
+    .notNull()
+    .default([]),
   autoplay: integer("autoplay", { mode: "boolean" }).notNull().default(false),
   createdAt: integer("created_at", { mode: "timestamp_ms" })
     .notNull()

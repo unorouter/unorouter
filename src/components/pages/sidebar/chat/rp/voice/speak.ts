@@ -64,6 +64,42 @@ function segments(text: string): Segment[] {
 const isFishModel = (m: string): m is FishTtsBody["model"] =>
   FISH_MODELS.some((x) => x === m);
 
+type Voice = { ref: string | null; speed: number; volume: number };
+type NamedVoice = Voice & { re: RegExp };
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// The speaker of a quote is the listed name nearest to it: first in the
+// narration right after it ("..." Rem said), then right before it.
+function speakerOf(
+  segs: Segment[],
+  i: number,
+  named: NamedVoice[],
+): NamedVoice | undefined {
+  const after = segs[i + 1];
+  if (after && !after.quoted) {
+    const head = after.text.slice(0, 80);
+    let best: { at: number; v: NamedVoice } | undefined;
+    for (const v of named) {
+      const at = head.search(v.re);
+      if (at !== -1 && (!best || at < best.at)) best = { at, v };
+    }
+    if (best) return best.v;
+  }
+  const before = segs[i - 1];
+  if (before && !before.quoted) {
+    const tail = before.text.slice(-120);
+    let best: { at: number; v: NamedVoice } | undefined;
+    for (const v of named) {
+      const hits = [...tail.matchAll(new RegExp(v.re.source, "giu"))];
+      const at = hits.at(-1)?.index;
+      if (at !== undefined && (!best || at > best.at)) best = { at, v };
+    }
+    if (best) return best.v;
+  }
+  return undefined;
+}
+
 // Split mode sends one request per run of a voice and joins the audio. Fish's
 // in-request speaker tags drift and read lines in the wrong voice.
 function buildTtsBodies(
@@ -79,62 +115,78 @@ function buildTtsBodies(
   const voice = characterVoiceId || settings.voiceId || null;
   const narrator = settings.narratorVoiceId || null;
   const segs = segments(text);
-  const base = {
-    model: isFishModel(settings.model) ? settings.model : FISH_MODELS[0],
+  const model = isFishModel(settings.model) ? settings.model : FISH_MODELS[0];
+  const dialogue: Voice = {
+    ref: voice,
     speed: settings.speed,
     volume: settings.volume,
   };
-  const ref = (id: string | null) => (id ? [id] : []);
-  if (settings.readMode === "dialogue") {
-    const spoken = segs
-      .filter((s) => s.quoted)
-      .map((s) => s.text)
-      .join(" ");
+  const narration: Voice = {
+    ref: narrator ?? voice,
+    speed: narrator ? settings.narratorSpeed : settings.speed,
+    volume: narrator ? settings.narratorVolume : settings.volume,
+  };
+  const named: NamedVoice[] = (settings.speakers ?? [])
+    .filter((sp) => sp.name.trim() && sp.voiceId)
+    .map((sp) => ({
+      ref: sp.voiceId,
+      speed: sp.speed,
+      volume: sp.volume,
+      re: new RegExp(
+        `(?<![\\p{L}\\p{N}])${escapeRe(sp.name.trim())}(?![\\p{L}\\p{N}])`,
+        "iu",
+      ),
+    }));
+  const quoted = segs.some((s) => s.quoted);
+  const split =
+    settings.readMode === "split" &&
+    quoted &&
+    (named.length > 0 || (!!voice && !!narrator && voice !== narrator));
+  const perQuote = settings.readMode === "dialogue" && named.length > 0;
+  if (!split && !perQuote) {
+    const spoken =
+      settings.readMode === "dialogue"
+        ? segs
+            .filter((s) => s.quoted)
+            .map((s) => s.text)
+            .join(" ")
+        : text;
     return spoken.trim()
       ? [
           {
-            ...base,
+            model,
+            speed: dialogue.speed,
+            volume: dialogue.volume,
             text: spoken.slice(0, MAX_TTS_TEXT),
-            referenceIds: ref(voice),
+            referenceIds: voice ? [voice] : [],
           },
         ]
       : [];
   }
-  if (
-    settings.readMode !== "split" ||
-    !voice ||
-    !narrator ||
-    voice === narrator ||
-    !segs.some((s) => s.quoted)
-  ) {
-    return text.trim()
-      ? [
-          {
-            ...base,
-            text: text.slice(0, MAX_TTS_TEXT),
-            referenceIds: ref(voice),
-          },
-        ]
-      : [];
-  }
-  const runs: { quoted: boolean; text: string }[] = [];
+  const runs: (Voice & { text: string })[] = [];
   let budget = MAX_TTS_TEXT;
-  for (const s of segs) {
-    if (budget <= 0) break;
+  segs.forEach((s, i) => {
+    if (budget <= 0 || (!s.quoted && perQuote)) return;
+    const v = s.quoted ? (speakerOf(segs, i, named) ?? dialogue) : narration;
     const part = s.text.slice(0, budget);
     budget -= part.length + 1;
     const last = runs.at(-1);
-    if (last && last.quoted === s.quoted) last.text += ` ${part}`;
-    else runs.push({ quoted: s.quoted, text: part });
-  }
+    if (
+      last &&
+      last.ref === v.ref &&
+      last.speed === v.speed &&
+      last.volume === v.volume
+    )
+      last.text += ` ${part}`;
+    else
+      runs.push({ ref: v.ref, speed: v.speed, volume: v.volume, text: part });
+  });
   return runs.map((r) => ({
-    ...base,
-    ...(!r.quoted && {
-      speed: settings.narratorSpeed,
-      volume: settings.narratorVolume,
-    }),
+    model,
+    speed: r.speed,
+    volume: r.volume,
     text: r.text,
-    referenceIds: [r.quoted ? voice : narrator],
+    referenceIds: r.ref ? [r.ref] : [],
   }));
 }
 
@@ -277,7 +329,14 @@ export async function speak(
       .slice(0, 60)
       .map((b) => {
         const v = b.referenceIds[0];
-        const who = !v ? "-" : v === settings.narratorVoiceId ? "0" : "1";
+        const sp = (settings.speakers ?? []).findIndex((x) => x.voiceId === v);
+        const who = !v
+          ? "-"
+          : v === settings.narratorVoiceId
+            ? "0"
+            : sp !== -1
+              ? `s${sp + 1}`
+              : "1";
         return `${who}:${b.text.length}`;
       })
       .join(" "),

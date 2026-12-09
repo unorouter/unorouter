@@ -4725,7 +4725,14 @@
       "RESUME": "Fortsetzen",
       "LOADING": "Audio wird erzeugt",
       "ASTERISK_DIALOGUE": "*Sternchentext* als Dialog lesen",
-      "ASTERISK_DIALOGUE_HINT": "Text zwischen einzelnen Sternchen, etwa die Gedanken einer Figur, bekommt die Dialogstimme. Lass es aus, wenn deine Bots Handlungen in Sternchen schreiben."
+      "ASTERISK_DIALOGUE_HINT": "Text zwischen einzelnen Sternchen, etwa die Gedanken einer Figur, bekommt die Dialogstimme. Lass es aus, wenn deine Bots Handlungen in Sternchen schreiben.",
+      "SPEAKERS": "Figurenstimmen",
+      "SPEAKERS_HINT": "Gib Figuren eine eigene Stimme. Jedes Zitat wird mit der Stimme des aufgeführten Namens gelesen, der ihm am nächsten steht, etwa \"Hallo\", sagte Rem. Ein Zitat ohne aufgeführten Namen in der Nähe nutzt die Stimme oben.",
+      "SPEAKER_NAME": "Name der Figur",
+      "SPEAKER_NAME_PLACEHOLDER": "Rem",
+      "SPEAKER_VOICE_HINT": "Die Stimme, mit der diese Figur spricht.",
+      "ADD_SPEAKER": "Stimme hinzufügen",
+      "REMOVE_SPEAKER": "Stimme entfernen"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Sprechen als"

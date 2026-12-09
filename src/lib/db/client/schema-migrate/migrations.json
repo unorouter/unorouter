@@ -95,6 +95,10 @@
     {
       "tag": "0023_outgoing_ravenous",
       "sql": "ALTER TABLE `voice_settings` ADD `narrator_speed` real DEFAULT 1 NOT NULL;--> statement-breakpoint\nALTER TABLE `voice_settings` ADD `narrator_volume` real DEFAULT 0 NOT NULL;"
+    },
+    {
+      "tag": "0024_dusty_eternals",
+      "sql": "ALTER TABLE `voice_settings` ADD `speakers` text DEFAULT '[]' NOT NULL;"
     }
   ]
 }

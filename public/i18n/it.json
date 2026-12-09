@@ -4725,7 +4725,14 @@
       "RESUME": "Riprendi",
       "LOADING": "Generazione dell’audio",
       "ASTERISK_DIALOGUE": "Leggi il *testo tra asterischi* come dialogo",
-      "ASTERISK_DIALOGUE_HINT": "Il testo tra asterischi singoli, come i pensieri di un personaggio, usa la voce del dialogo. Lascialo disattivato se i tuoi bot scrivono le azioni tra asterischi."
+      "ASTERISK_DIALOGUE_HINT": "Il testo tra asterischi singoli, come i pensieri di un personaggio, usa la voce del dialogo. Lascialo disattivato se i tuoi bot scrivono le azioni tra asterischi.",
+      "SPEAKERS": "Voci dei personaggi",
+      "SPEAKERS_HINT": "Dai ai personaggi una voce propria. Ogni citazione viene letta con la voce del nome in elenco più vicino, come in \"Ciao\", disse Rem. Una citazione senza un nome in elenco vicino usa la voce qui sopra.",
+      "SPEAKER_NAME": "Nome del personaggio",
+      "SPEAKER_NAME_PLACEHOLDER": "Rem",
+      "SPEAKER_VOICE_HINT": "La voce con cui parla questo personaggio.",
+      "ADD_SPEAKER": "Aggiungi voce",
+      "REMOVE_SPEAKER": "Rimuovi voce"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parla come"

@@ -4725,7 +4725,14 @@
       "RESUME": "Reprendre",
       "LOADING": "Génération de l’audio",
       "ASTERISK_DIALOGUE": "Lire le *texte entre astérisques* comme du dialogue",
-      "ASTERISK_DIALOGUE_HINT": "Le texte entre astérisques simples, comme les pensées d'un personnage, prend la voix du dialogue. Laissez-le désactivé si vos bots écrivent les actions entre astérisques."
+      "ASTERISK_DIALOGUE_HINT": "Le texte entre astérisques simples, comme les pensées d'un personnage, prend la voix du dialogue. Laissez-le désactivé si vos bots écrivent les actions entre astérisques.",
+      "SPEAKERS": "Voix des personnages",
+      "SPEAKERS_HINT": "Donnez à chaque personnage sa propre voix. Chaque citation est lue avec la voix du nom de la liste le plus proche, comme dans \"Salut\", dit Rem. Une citation sans nom de la liste à proximité utilise la voix ci-dessus.",
+      "SPEAKER_NAME": "Nom du personnage",
+      "SPEAKER_NAME_PLACEHOLDER": "Rem",
+      "SPEAKER_VOICE_HINT": "La voix avec laquelle parle ce personnage.",
+      "ADD_SPEAKER": "Ajouter une voix",
+      "REMOVE_SPEAKER": "Retirer la voix"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parler en tant que"

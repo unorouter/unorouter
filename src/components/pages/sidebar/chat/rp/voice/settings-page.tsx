@@ -39,6 +39,7 @@ import { dayjs } from "@/lib/utils/format/date";
 import { formDefaults } from "@/lib/validation/helpers";
 import {
   FISH_VOICE_LANGUAGES,
+  MAX_VOICE_SPEAKERS,
   type FishVoiceLanguage,
   voiceSettingsForm,
   type VoiceSettingsForm,
@@ -48,7 +49,11 @@ import { Link } from "@/i18n/navigation";
 import { useAtomValue } from "jotai";
 import { useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useState } from "react";
-import type { Control } from "react-hook-form";
+import {
+  type Control,
+  type FieldPathByValue,
+  useFieldArray,
+} from "react-hook-form";
 
 const MODEL_KEYS = {
   "s3-pro-free": "CHAT.VOICE.MODEL_S3_FREE",
@@ -221,6 +226,9 @@ export function VoiceSettingsPage() {
                 />
               </div>
             )}
+            {form.watch("readMode") !== "all" && (
+              <SpeakersField control={form.control} apiKey={apiKey} />
+            )}
             <MyFormSwitch
               control={form.control}
               name="autoplay"
@@ -257,9 +265,94 @@ export function VoiceSettingsPage() {
   );
 }
 
+function SpeakersField(props: {
+  control: Control<VoiceSettingsForm>;
+  apiKey: string;
+}) {
+  const t = useTranslations();
+  const speakers = useFieldArray({
+    control: props.control,
+    name: "speakers",
+  });
+  return (
+    <div className="flex flex-col gap-3">
+      <div>
+        <p className="text-sm font-medium">{t("CHAT.VOICE.SPEAKERS")}</p>
+        <p className="text-muted-foreground text-[11px]">
+          {t("CHAT.VOICE.SPEAKERS_HINT")}
+        </p>
+      </div>
+      {speakers.fields.map((field, i) => (
+        <div
+          key={field.id}
+          className="border-border/40 flex flex-col gap-4 rounded-md border p-3"
+        >
+          <div className="flex items-end gap-2">
+            <MyFormInput
+              control={props.control}
+              name={`speakers.${i}.name`}
+              schema={voiceSettingsForm}
+              label={t("CHAT.VOICE.SPEAKER_NAME")}
+              placeholder={t("CHAT.VOICE.SPEAKER_NAME_PLACEHOLDER")}
+              className="flex-1"
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={t("CHAT.VOICE.REMOVE_SPEAKER")}
+              onClick={() => speakers.remove(i)}
+            >
+              <Icon name="trash-2" className="size-4" />
+            </Button>
+          </div>
+          <VoiceField
+            control={props.control}
+            name={`speakers.${i}.voiceId`}
+            apiKey={props.apiKey}
+            label={t("CHAT.VOICE.VOICE")}
+            hint={t("CHAT.VOICE.SPEAKER_VOICE_HINT")}
+          />
+          <SliderField
+            control={props.control}
+            name={`speakers.${i}.speed`}
+            label={t("CHAT.VOICE.SPEED")}
+            min={0.5}
+            max={2}
+            step={0.05}
+            format={(v) => `${v.toFixed(2)}x`}
+          />
+          <SliderField
+            control={props.control}
+            name={`speakers.${i}.volume`}
+            label={t("CHAT.VOICE.VOLUME")}
+            min={-20}
+            max={20}
+            step={0.5}
+            format={(v) => `${v > 0 ? "+" : ""}${v} dB`}
+          />
+        </div>
+      ))}
+      {speakers.fields.length < MAX_VOICE_SPEAKERS && (
+        <Button
+          type="button"
+          variant="outline"
+          className="self-start"
+          onClick={() =>
+            speakers.append({ name: "", voiceId: "", speed: 1, volume: 0 })
+          }
+        >
+          <Icon name="plus" className="mr-1.5 size-4" />
+          {t("CHAT.VOICE.ADD_SPEAKER")}
+        </Button>
+      )}
+    </div>
+  );
+}
+
 function SliderField(props: {
   control: Control<VoiceSettingsForm>;
-  name: "speed" | "volume" | "narratorSpeed" | "narratorVolume";
+  name: FieldPathByValue<VoiceSettingsForm, number>;
   label: string;
   min: number;
   max: number;
@@ -298,7 +391,7 @@ function SliderField(props: {
 
 function VoiceField(props: {
   control: Control<VoiceSettingsForm>;
-  name: "voiceId" | "narratorVoiceId";
+  name: FieldPathByValue<VoiceSettingsForm, string>;
   apiKey: string;
   label: string;
   hint: string;

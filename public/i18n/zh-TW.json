@@ -4725,7 +4725,14 @@
       "RESUME": "繼續",
       "LOADING": "正在產生音訊",
       "ASTERISK_DIALOGUE": "將*星號內的文字*當作對白朗讀",
-      "ASTERISK_DIALOGUE_HINT": "單個星號之間的文字（例如角色的內心想法）會使用對白的聲音。如果你的機器人用星號寫動作，請保持關閉。"
+      "ASTERISK_DIALOGUE_HINT": "單個星號之間的文字（例如角色的內心想法）會使用對白的聲音。如果你的機器人用星號寫動作，請保持關閉。",
+      "SPEAKERS": "角色聲音",
+      "SPEAKERS_HINT": "為每個角色設定專屬聲音。每句台詞會用清單中離它最近的名字對應的聲音朗讀，例如「你好，」雷姆說。附近沒有清單中名字的台詞使用上方的聲音。",
+      "SPEAKER_NAME": "角色名稱",
+      "SPEAKER_NAME_PLACEHOLDER": "雷姆",
+      "SPEAKER_VOICE_HINT": "這個角色說話用的聲音。",
+      "ADD_SPEAKER": "新增聲音",
+      "REMOVE_SPEAKER": "移除聲音"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "發言人物"
