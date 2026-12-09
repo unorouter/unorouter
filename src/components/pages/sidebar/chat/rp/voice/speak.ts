@@ -11,6 +11,8 @@ import { msg } from "@/lib/config/constants";
 import { chatStore } from "@/store/chat-store";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { atom } from "jotai";
+import { rpc } from "@/lib/rpc";
+import { handleElysia } from "@/lib/utils/base";
 
 const QUOTE_RE =
   /"[^"\n]+"|\u201c[^\u201d\n]+\u201d|\u201e[^\u201c\n]+\u201c|\u00ab[^\u00bb\n]+\u00bb|\u300c[^\u300d\n]+\u300d/g;
@@ -65,7 +67,7 @@ const isFishModel = (m: string): m is FishTtsBody["model"] =>
   FISH_MODELS.some((x) => x === m);
 
 type Voice = { ref: string | null; speed: number; volume: number };
-type NamedVoice = Voice & { re: RegExp };
+type NamedVoice = Voice & { name: string; re: RegExp };
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -102,16 +104,25 @@ function speakerOf(
 
 // Split mode sends one request per run of a voice and joins the audio. Fish's
 // in-request speaker tags drift and read lines in the wrong voice.
-function buildTtsBodies(
-  settings: VoiceSettingsRow,
-  rawText: string,
-  characterVoiceId: string | null,
-): FishTtsBody[] {
-  const text = speechText(
+const readableText = (settings: VoiceSettingsRow, rawText: string) =>
+  speechText(
     settings.asteriskAsDialogue
       ? rawText.replace(ASTERISK_RE, "\u201c$1\u201d")
       : rawText,
   );
+
+const namedSpeakers = (settings: VoiceSettingsRow) =>
+  (settings.speakers ?? []).filter((sp) => sp.name.trim() && sp.voiceId);
+
+// `attributed` holds a model's pick of speaker per quote, in quote order; a
+// quote it left out falls back to the nearest listed name.
+function buildTtsBodies(
+  settings: VoiceSettingsRow,
+  rawText: string,
+  characterVoiceId: string | null,
+  attributed?: (string | null)[],
+): FishTtsBody[] {
+  const text = readableText(settings, rawText);
   const voice = characterVoiceId || settings.voiceId || null;
   const narrator = settings.narratorVoiceId || null;
   const segs = segments(text);
@@ -126,17 +137,16 @@ function buildTtsBodies(
     speed: narrator ? settings.narratorSpeed : settings.speed,
     volume: narrator ? settings.narratorVolume : settings.volume,
   };
-  const named: NamedVoice[] = (settings.speakers ?? [])
-    .filter((sp) => sp.name.trim() && sp.voiceId)
-    .map((sp) => ({
-      ref: sp.voiceId,
-      speed: sp.speed,
-      volume: sp.volume,
-      re: new RegExp(
-        `(?<![\\p{L}\\p{N}])${escapeRe(sp.name.trim())}(?![\\p{L}\\p{N}])`,
-        "iu",
-      ),
-    }));
+  const named: NamedVoice[] = namedSpeakers(settings).map((sp) => ({
+    name: sp.name.trim().toLowerCase(),
+    ref: sp.voiceId,
+    speed: sp.speed,
+    volume: sp.volume,
+    re: new RegExp(
+      `(?<![\\p{L}\\p{N}])${escapeRe(sp.name.trim())}(?![\\p{L}\\p{N}])`,
+      "iu",
+    ),
+  }));
   const quoted = segs.some((s) => s.quoted);
   const split =
     settings.readMode === "split" &&
@@ -165,9 +175,16 @@ function buildTtsBodies(
   }
   const runs: (Voice & { text: string })[] = [];
   let budget = MAX_TTS_TEXT;
+  let quoteIndex = 0;
   segs.forEach((s, i) => {
+    const picked = s.quoted ? attributed?.[quoteIndex++] : undefined;
     if (budget <= 0 || (!s.quoted && perQuote)) return;
-    const v = s.quoted ? (speakerOf(segs, i, named) ?? dialogue) : narration;
+    const byModel = picked
+      ? named.find((n) => n.name === picked.toLowerCase())
+      : undefined;
+    const v = s.quoted
+      ? (byModel ?? speakerOf(segs, i, named) ?? dialogue)
+      : narration;
     const part = s.text.slice(0, budget);
     budget -= part.length + 1;
     const last = runs.at(-1);
@@ -312,15 +329,57 @@ export function resumeVoice() {
   setPlayback({ key: playing.key, paused: false, loading: false });
 }
 
+// The reply with every quote numbered, for a model to say who speaks each one.
+function attributionAsk(settings: VoiceSettingsRow, rawText: string) {
+  if (settings.readMode === "all") return null;
+  const names = namedSpeakers(settings).map((sp) => sp.name.trim());
+  if (names.length === 0) return null;
+  let quotes = 0;
+  const text = segments(readableText(settings, rawText))
+    .map((s) => (s.quoted ? `[${++quotes}] ${s.text}` : s.text))
+    .join(" ")
+    .slice(0, 12_000);
+  return quotes > 0 ? { text, names, quotes } : null;
+}
+
+const ATTRIBUTION_TIMEOUT_MS = 6000;
+
+async function attributeQuotes(
+  ask: NonNullable<ReturnType<typeof attributionAsk>>,
+): Promise<(string | null)[] | null> {
+  const call = rpc.api.ai.chat["voice-speakers"]
+    .post(ask)
+    .then((res) => handleElysia(res))
+    .catch(() => null);
+  const timeout = new Promise<null>((r) =>
+    setTimeout(() => r(null), ATTRIBUTION_TIMEOUT_MS),
+  );
+  return Promise.race([call, timeout]);
+}
+
 export async function speak(
   key: string,
   settings: VoiceSettingsRow,
   text: string,
   characterVoiceId: string | null,
 ): Promise<void> {
-  const bodies = buildTtsBodies(settings, text, characterVoiceId);
-  if (bodies.length === 0) return;
+  if (buildTtsBodies(settings, text, characterVoiceId).length === 0) return;
+  const ready = unlockVoice();
+  ready.catch(() => {});
+  stopVoice();
+  const mine = generation;
+  setPlayback({ key, paused: false, loading: true });
+  const ask = attributionAsk(settings, text);
+  const attributed = ask ? await attributeQuotes(ask) : null;
+  if (mine !== generation) return;
+  const bodies = buildTtsBodies(
+    settings,
+    text,
+    characterVoiceId,
+    attributed ?? undefined,
+  );
   logChatDebug("voice.request", {
+    attributed: ask ? attributed !== null : null,
     mode: settings.readMode,
     asterisks: settings.asteriskAsDialogue,
     model: bodies[0]!.model,
@@ -341,11 +400,6 @@ export async function speak(
       })
       .join(" "),
   });
-  const ready = unlockVoice();
-  ready.catch(() => {});
-  stopVoice();
-  const mine = generation;
-  setPlayback({ key, paused: false, loading: true });
   try {
     const abort = new AbortController();
     pending = abort;

@@ -49,6 +49,17 @@ export const voiceSettingsForm = t.Object({
 });
 export type VoiceSettingsForm = Static<typeof voiceSettingsForm>;
 
+export const voiceSpeakersBody = t.Object({
+  // The reply as it is read aloud, each quote numbered [1], [2], ...
+  text: t.String({ minLength: 1, maxLength: 12_000 }),
+  names: t.Array(t.String({ minLength: 1, maxLength: 60 }), {
+    minItems: 1,
+    maxItems: MAX_VOICE_SPEAKERS,
+  }),
+  quotes: t.Integer({ minimum: 1, maximum: 200 }),
+});
+export type VoiceSpeakersBody = Static<typeof voiceSpeakersBody>;
+
 export const fishTtsBody = t.Object({
   text: t.String({ minLength: 1, maxLength: MAX_TTS_TEXT }),
   model: t.Union(FISH_MODELS.map((m) => t.Literal(m))),

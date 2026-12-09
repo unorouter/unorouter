@@ -44,8 +44,11 @@ import { abortStream, tailStream } from "./stream-buffer";
 import { mirrorTail, publishAbort } from "./stream-mirror";
 import { resolveWebSearch } from "./web-search.service";
 import { fetchPage } from "./tools/fetch-page.service";
+import { attributeSpeakers } from "@/server/ai/voice/speakers.service";
+import { voiceSpeakersBody } from "@/lib/validation/voice";
 
 const customForwardLimit = rateLimit("chat-custom-forward", 120);
+const voiceSpeakersLimit = rateLimit("voice-speakers", 30);
 
 function requireMember(userId: number) {
   if (userId === GUEST_USER_ID) throw status(401, msg("ERRORS.UNAUTHORIZED"));
@@ -193,6 +196,15 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
       sessionExpired: onGuestKey && cookieUser !== null,
     };
   })
+
+  .post(
+    "/voice-speakers",
+    async ({ body, apiKey, userId }) => {
+      requireMember(userId);
+      return { success: true, data: await attributeSpeakers(apiKey, body) };
+    },
+    { body: voiceSpeakersBody, beforeHandle: voiceSpeakersLimit },
+  )
 
   .post(
     "/title",
