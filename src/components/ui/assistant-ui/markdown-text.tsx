@@ -33,6 +33,11 @@ import {
   hasAllowedHtml,
   splitHiddenBlocks,
 } from "@/lib/ai/chat/html-tags";
+import {
+  COLOR_CLASS,
+  STYLE_CLASS,
+  convertColorTags,
+} from "@/lib/ai/chat/color-tags";
 import { stripThinkForDisplay } from "@/lib/ai/chat/think-tags";
 import {
   imgVersionAtom,
@@ -61,7 +66,13 @@ import {
 import "@assistant-ui/react-markdown/styles/dot.css";
 import { atom, useAtomValue } from "jotai";
 import { useTranslations } from "next-intl";
-import { type FC, type SyntheticEvent, useEffect, useState } from "react";
+import {
+  type ComponentProps,
+  type FC,
+  type SyntheticEvent,
+  useEffect,
+  useState,
+} from "react";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkBreaks from "remark-breaks";
@@ -221,7 +232,9 @@ export const MarkdownText = () => {
           // After the plugin pass on purpose: a display handler returns a string
           // that is spliced straight in, so its output goes through the same
           // allowlist as the model's.
-          t = outsideCode(transformDisplayJsSync(t), escapeUnknownTags);
+          t = outsideCode(transformDisplayJsSync(t), (chunk) =>
+            escapeUnknownTags(convertColorTags(chunk)),
+          );
           if (hideStars) t = outsideCode(t, tightenSpacedStars);
           return normalizeMathDelimiters(t);
         }}
@@ -253,9 +266,8 @@ export const StandaloneMarkdownText: FC = () => (
     className="aui-md"
     components={defaultComponents}
     preprocess={(text) =>
-      outsideCode(
-        splitHiddenBlocks(stripThinkForDisplay(text)).text,
-        escapeUnknownTags,
+      outsideCode(splitHiddenBlocks(stripThinkForDisplay(text)).text, (chunk) =>
+        escapeUnknownTags(convertColorTags(chunk)),
       )
     }
   />
@@ -358,6 +370,31 @@ const defaultComponents = memoizeMarkdownComponents({
       {...props}
     />
   ),
+  span: function ColorSpan(
+    props: ComponentProps<"span"> & {
+      "data-rp-color"?: string;
+      "data-rp-style"?: string;
+    },
+  ) {
+    const color = props["data-rp-color"];
+    if (!color) {
+      return <span className={props.className}>{props.children}</span>;
+    }
+    const named = COLOR_CLASS[color];
+    const style = props["data-rp-style"];
+    return (
+      <span
+        className={cn(
+          named,
+          style ? STYLE_CLASS[style] : undefined,
+          props.className,
+        )}
+        style={named ? undefined : { color }}
+      >
+        {props.children}
+      </span>
+    );
+  },
   p: ({ className, ...props }) => (
     <p
       className={cn(

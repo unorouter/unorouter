@@ -1,4 +1,10 @@
-// Formatting only, and deliberately attribute free. Model output, imported
+import {
+  COLOR_SPAN_ATTRS_RE,
+  COLOR_VALUE_RE,
+  STYLE_VALUE_RE,
+} from "@/lib/ai/chat/color-tags";
+
+// Formatting only, and attribute free except the validated colour span. Model output, imported
 // character cards and other people's messages in a room all reach the renderer,
 // so this list is the whole defence: nothing here can load, link out or run.
 const ALLOWED_HTML_TAGS = new Set([
@@ -24,6 +30,7 @@ const ALLOWED_HTML_TAGS = new Set([
   "li",
   "code",
   "pre",
+  "span",
 ]);
 
 const TAG_RE = /<\/?([a-zA-Z][a-zA-Z0-9-]*)(\s[^<>]*)?\/?>/g;
@@ -36,6 +43,9 @@ export function escapeUnknownTags(chunk: string): string {
     if (!ALLOWED_HTML_TAGS.has(name.toLowerCase()))
       return `&lt;${match.slice(1)}`;
     if (!attrs) return match;
+    if (name.toLowerCase() === "span" && COLOR_SPAN_ATTRS_RE.test(attrs)) {
+      return match;
+    }
     const closing = match.endsWith("/>") ? " /" : "";
     return match.startsWith("</") ? `</${name}>` : `<${name}${closing}>`;
   });
@@ -72,7 +82,13 @@ export function splitHiddenBlocks(chunk: string): HiddenBlocks {
 // it cannot become a layout that covers the page.
 export const HTML_SANITIZE_SCHEMA = {
   tagNames: [...ALLOWED_HTML_TAGS],
-  attributes: { code: [["className", /^language-[\w+#.-]+$/]] },
+  attributes: {
+    code: [["className", /^language-[\w+#.-]+$/]],
+    span: [
+      ["dataRpColor", COLOR_VALUE_RE],
+      ["dataRpStyle", STYLE_VALUE_RE],
+    ],
+  },
   protocols: {},
   strip: ["script", "style"],
   clobber: [],
