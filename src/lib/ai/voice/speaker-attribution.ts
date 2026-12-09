@@ -8,8 +8,10 @@ export const SPEAKER_SYSTEM_PROMPT =
 export const speakerPrompt = (body: VoiceSpeakersBody) =>
   `Names: ${JSON.stringify(body.names)}\nQuotes: ${body.quotes}\n\n${body.text}`;
 
+// Reasoning models spend most of this thinking before the list; a tight cap
+// cut them off before it and every answer came back unusable.
 export const speakerMaxTokens = (body: VoiceSpeakersBody) =>
-  40 + body.quotes * 12;
+  2000 + body.quotes * 12;
 
 // Throws on anything but a list of the right length, so a refusal never
 // counts as an answer.
