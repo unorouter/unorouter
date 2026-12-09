@@ -53,6 +53,8 @@ export function GroupPricingSection(props: {
   const health = buildHealthMap(perfQuery.data?.groups);
   const fixedPrice = model.original_fixed_price ?? model.fixed_price;
   const tokenPrice = model.model_ratio * QUOTA_TO_USD;
+  const cacheRead = model.cache_ratio ?? 0;
+  const cacheWrite = model.create_cache_ratio ?? 0;
 
   if (entries.length === 0) return null;
 
@@ -107,6 +109,10 @@ export function GroupPricingSection(props: {
                   : [
                       t("MODELS.DETAIL.GROUP_HEADER_INPUT"),
                       t("MODELS.DETAIL.GROUP_HEADER_OUTPUT"),
+                      ...(cacheRead > 0 ? [t("MODELS.PRICE.CACHE_READ")] : []),
+                      ...(cacheWrite > 0
+                        ? [t("MODELS.PRICE.CACHE_WRITE")]
+                        : []),
                     ]
               }
               prices={(ratio) =>
@@ -122,6 +128,12 @@ export function GroupPricingSection(props: {
                   : [
                       formatPrice(tokenPrice * ratio),
                       formatPrice(tokenPrice * ratio * model.completion_ratio),
+                      ...(cacheRead > 0
+                        ? [formatPrice(tokenPrice * ratio * cacheRead)]
+                        : []),
+                      ...(cacheWrite > 0
+                        ? [formatPrice(tokenPrice * ratio * cacheWrite)]
+                        : []),
                     ]
               }
             />
