@@ -377,22 +377,19 @@ const defaultComponents = memoizeMarkdownComponents({
     },
   ) {
     const color = props["data-rp-color"];
-    if (!color) {
-      return <span className={props.className}>{props.children}</span>;
-    }
+    if (!color) return <span {...props} />;
     const named = COLOR_CLASS[color];
     const style = props["data-rp-style"];
     return (
       <span
+        {...props}
         className={cn(
           named,
           style ? STYLE_CLASS[style] : undefined,
           props.className,
         )}
         style={named ? undefined : { color }}
-      >
-        {props.children}
-      </span>
+      />
     );
   },
   p: ({ className, ...props }) => (
