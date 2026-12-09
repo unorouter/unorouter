@@ -116,6 +116,7 @@ const VENDOR_THEMES: Record<string, VendorTheme> = {
   [Vendor.SLAI]: theme("violet", "#8b5cf6"),
   [Vendor.JINA]: theme("red", "#e9264b"),
   [Vendor.AISINGAPORE]: theme("red", "#ed2939"),
+  [Vendor.G42]: theme("lime", "#a3e635"),
   [Vendor.POLLINATIONS]: theme("pink", "#ec4899"),
   [Vendor.STEPFUN]: theme("blue", "#005bff"),
   [Vendor.KATANEMO]: theme("teal", "#0d9488"),
@@ -275,6 +276,7 @@ export const VENDOR_LOADERS: Partial<Record<Vendor, IconLoader>> = {
     "/images/icons/vendors/aisingapore.webp",
     "AI Singapore",
   ),
+  [Vendor.G42]: img("/images/icons/vendors/g42.webp", "G42"),
   [Vendor.POLLINATIONS]: () => import("@lobehub/icons/es/Pollinations"),
   [Vendor.NAVYAI]: img("/images/icons/vendors/navyai.webp", "NavyAI"),
   [Vendor.ABLITERATION]: () =>

@@ -70,6 +70,7 @@ export enum Vendor {
   SLAI = "sl-ai",
   JINA = "jina",
   AISINGAPORE = "ai singapore",
+  G42 = "g42",
   POLLINATIONS = "pollinations",
   STEPFUN = "stepfun",
   PERPLEXITY = "perplexity",
