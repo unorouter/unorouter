@@ -342,7 +342,7 @@ function attributionAsk(settings: VoiceSettingsRow, rawText: string) {
   return quotes > 0 ? { text, names, quotes } : null;
 }
 
-const ATTRIBUTION_TIMEOUT_MS = 6000;
+const ATTRIBUTION_TIMEOUT_MS = 12_000;
 
 async function attributeQuotes(
   ask: NonNullable<ReturnType<typeof attributionAsk>>,
