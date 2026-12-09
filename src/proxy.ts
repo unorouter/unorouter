@@ -13,7 +13,13 @@ function isAnonymousDocument(request: NextRequest): boolean {
 
 const intlMiddleware = createMiddleware(routing);
 
+// Pages only take these; a PUT flood rendered /en/rankings until both pods OOMed (2026-12-06).
+const PAGE_METHODS = new Set(["GET", "HEAD", "POST", "OPTIONS"]);
+
 export default function proxy(request: NextRequest) {
+  if (!PAGE_METHODS.has(request.method)) {
+    return new Response(null, { status: 405, headers: { Allow: "GET, HEAD, POST, OPTIONS" } });
+  }
   request.headers.set(SERVER_URL_KEY, request.url);
   const response = intlMiddleware(request);
   if (response.status === 200 && isAnonymousDocument(request)) {
