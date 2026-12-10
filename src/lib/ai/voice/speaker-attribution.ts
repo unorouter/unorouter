@@ -20,6 +20,12 @@ export const speakerPrompt = (body: VoiceSpeakersBody) =>
 export const speakerMaxTokens = (body: VoiceSpeakersBody) =>
   2000 + body.quotes * 12;
 
+export class UnusableAttribution extends Error {
+  constructor(readonly reason: string) {
+    super(reason);
+  }
+}
+
 // Throws on anything but a list of the right length, so a refusal never
 // counts as an answer.
 export function parseSpeakers(
@@ -31,8 +37,12 @@ export function parseSpeakers(
     raw.slice(raw.indexOf("["), raw.lastIndexOf("]") + 1),
     null,
   );
-  if (!Array.isArray(parsed) || parsed.length !== body.quotes)
-    throw new Error("unusable attribution");
+  if (!Array.isArray(parsed))
+    throw new UnusableAttribution(raw ? "not-json" : "empty");
+  if (parsed.length !== body.quotes)
+    throw new UnusableAttribution(
+      `wrong-length ${parsed.length}/${body.quotes}`,
+    );
   const byLower = new Map(body.names.map((n) => [n.toLowerCase(), n]));
   return parsed.map((v) =>
     typeof v === "string"

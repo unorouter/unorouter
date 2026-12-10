@@ -1,5 +1,6 @@
 import {
   parseSpeakers,
+  UnusableAttribution,
   speakerSystem,
   speakerMaxTokens,
   speakerPrompt,
@@ -11,6 +12,15 @@ import { serverFreeModelRaceDeps } from "@/server/ai/chat/free-model-race.servic
 // One name or null per quote, in order; null when no model gave a usable
 // answer, so the caller keeps its own guess. The first VALID answer wins: a
 // fast refusal or a list of the wrong length must not beat a slower good one.
+function reasonOf(err: unknown): string {
+  if (err instanceof UnusableAttribution) return err.reason;
+  if (err instanceof Error) {
+    const status = /\b([45]\d\d)\b/.exec(err.message)?.[1];
+    return status ? `http ${status}` : err.name;
+  }
+  return "unknown";
+}
+
 export async function attributeSpeakers(
   apiKey: string,
   body: VoiceSpeakersBody,
@@ -32,9 +42,15 @@ export async function attributeSpeakers(
       ),
     );
   } catch (err) {
+    // Categories only: a reason never carries what the model wrote.
+    const reasons =
+      err instanceof AggregateError
+        ? err.errors.map((e) => reasonOf(e))
+        : [reasonOf(err)];
     logger.warn("Speaker attribution failed, keeping name matching", {
       context: "voice.speakers",
-      error: String(err),
+      reasons,
+      quotes: body.quotes,
       ...(body.model ? { model: body.model } : {}),
     });
     return null;

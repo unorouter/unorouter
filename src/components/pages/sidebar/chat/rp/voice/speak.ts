@@ -147,6 +147,8 @@ function buildTtsBodies(
   rawText: string,
   characterVoiceId: string | null,
   attributed?: (string | null)[],
+  // Filled with where each quote's voice came from, for the debug log only.
+  trace?: string[],
 ): FishTtsBody[] {
   const text = readableText(settings, rawText);
   const voice = characterVoiceId || settings.voiceId || null;
@@ -208,9 +210,12 @@ function buildTtsBodies(
     const byModel = picked
       ? named.find((n) => n.name === picked.toLowerCase())
       : undefined;
-    const v = s.quoted
-      ? (byModel ?? speakerOf(segs, i, named) ?? dialogue)
-      : narration;
+    const byName = s.quoted && !byModel ? speakerOf(segs, i, named) : undefined;
+    const v = s.quoted ? (byModel ?? byName ?? dialogue) : narration;
+    if (s.quoted)
+      trace?.push(
+        byModel ? `m:${byModel.name}` : byName ? `n:${byName.name}` : "d",
+      );
     const part = s.text.slice(0, budget);
     budget -= part.length + 1;
     const last = runs.at(-1);
@@ -410,16 +415,25 @@ async function askCustomModel(
   return typeof content === "string" ? parseSpeakers(content, ask) : null;
 }
 
+type Attribution = {
+  picks: (string | null)[] | null;
+  via: "free" | "model" | "custom";
+  outcome: "ok" | "failed" | "timeout";
+  ms: number;
+};
+
 async function attributeQuotes(
   settings: VoiceSettingsRow,
   question: NonNullable<ReturnType<typeof attributionAsk>>,
-): Promise<(string | null)[] | null> {
+): Promise<Attribution> {
   const model = settings.speakerModel ?? undefined;
   const system = settings.speakerPrompt?.trim();
   const ask: VoiceSpeakersBody = system ? { ...question, system } : question;
+  const via = !model ? "free" : isCustomModelId(model) ? "custom" : "model";
+  const started = performance.now();
   const signal = AbortSignal.timeout(ATTRIBUTION_TIMEOUT_MS);
-  const call =
-    model && isCustomModelId(model)
+  const call: Promise<Attribution["picks"]> =
+    via === "custom" && model
       ? askCustomModel(model, ask, signal)
       : rpc.api.ai.chat["voice-speakers"]
           .post({
@@ -430,10 +444,13 @@ async function attributeQuotes(
               : {}),
           })
           .then((res) => handleElysia(res));
-  const timeout = new Promise<null>((r) =>
-    setTimeout(() => r(null), ATTRIBUTION_TIMEOUT_MS),
+  const timeout = new Promise<"timeout">((r) =>
+    setTimeout(() => r("timeout"), ATTRIBUTION_TIMEOUT_MS),
   );
-  return Promise.race([call.catch(() => null), timeout]);
+  const result = await Promise.race([call.catch(() => null), timeout]);
+  const ms = Math.round(performance.now() - started);
+  if (result === "timeout") return { picks: null, via, outcome: "timeout", ms };
+  return { picks: result, via, outcome: result ? "ok" : "failed", ms };
 }
 
 export async function speak(
@@ -449,14 +466,28 @@ export async function speak(
   const mine = generation;
   setPlayback({ key, paused: false, loading: true });
   const ask = attributionAsk(settings, text);
-  const attributed = ask ? await attributeQuotes(settings, ask) : null;
+  const attribution = ask ? await attributeQuotes(settings, ask) : null;
+  const attributed = attribution?.picks ?? null;
   if (mine !== generation) return;
+  const trace: string[] = [];
   const bodies = buildTtsBodies(
     settings,
     text,
     characterVoiceId,
     attributed ?? undefined,
+    trace,
   );
+  // Names and sources only: the export never carries chat or model text.
+  if (ask && attribution)
+    logChatDebug("voice.attribution", {
+      via: attribution.via,
+      outcome: attribution.outcome,
+      ms: attribution.ms,
+      quotes: ask.quotes,
+      thoughts: (ask.text.match(/\[\d+ thought\]/g) ?? []).length,
+      names: ask.names.length,
+      picks: trace.map((x, i) => `${i + 1}:${x}`).join(" "),
+    });
   logChatDebug("voice.request", {
     attributed: ask ? attributed !== null : null,
     mode: settings.readMode,
