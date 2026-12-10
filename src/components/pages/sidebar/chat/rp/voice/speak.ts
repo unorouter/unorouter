@@ -21,6 +21,7 @@ import {
 } from "@/components/pages/sidebar/chat/runtime/transport/provider-fetch";
 import {
   parseSpeakers,
+  UnusableAttribution,
   speakerSystem,
   speakerMaxTokens,
   speakerPrompt,
@@ -385,7 +386,9 @@ function attributionAsk(settings: VoiceSettingsRow, rawText: string) {
   return quotes > 0 ? { text, names, quotes } : null;
 }
 
+// A chosen model is often a slow reasoning one; the free trio answers fast.
 const ATTRIBUTION_TIMEOUT_MS = 12_000;
+const CHOSEN_MODEL_TIMEOUT_MS = 45_000;
 
 // A custom provider model is asked straight from the browser, like every other
 // call to it; anything else goes through the gateway route.
@@ -408,17 +411,27 @@ async function askCustomModel(
     },
     signal,
   });
-  if (!res.ok) return null;
+  if (!res.ok) throw new UnusableAttribution(`http ${res.status}`);
   const content = rec(
-    recArr(rec(await res.json())?.choices)[0]?.message,
+    recArr(rec(await res.json().catch(() => null))?.choices)[0]?.message,
   )?.content;
-  return typeof content === "string" ? parseSpeakers(content, ask) : null;
+  if (typeof content !== "string") throw new UnusableAttribution("no-content");
+  return parseSpeakers(content, ask);
 }
+
+// A category only, so the log never carries what the model wrote.
+const failureReason = (err: unknown) =>
+  err instanceof UnusableAttribution
+    ? err.reason
+    : err instanceof Error
+      ? err.name
+      : "unknown";
 
 type Attribution = {
   picks: (string | null)[] | null;
   via: "free" | "model" | "custom";
   outcome: "ok" | "failed" | "timeout";
+  reason?: string;
   ms: number;
 };
 
@@ -431,7 +444,8 @@ async function attributeQuotes(
   const ask: VoiceSpeakersBody = system ? { ...question, system } : question;
   const via = !model ? "free" : isCustomModelId(model) ? "custom" : "model";
   const started = performance.now();
-  const signal = AbortSignal.timeout(ATTRIBUTION_TIMEOUT_MS);
+  const wait = model ? CHOSEN_MODEL_TIMEOUT_MS : ATTRIBUTION_TIMEOUT_MS;
+  const signal = AbortSignal.timeout(wait);
   const call: Promise<Attribution["picks"]> =
     via === "custom" && model
       ? askCustomModel(model, ask, signal)
@@ -444,13 +458,26 @@ async function attributeQuotes(
               : {}),
           })
           .then((res) => handleElysia(res));
+  let reason: string | undefined;
   const timeout = new Promise<"timeout">((r) =>
-    setTimeout(() => r("timeout"), ATTRIBUTION_TIMEOUT_MS),
+    setTimeout(() => r("timeout"), wait),
   );
-  const result = await Promise.race([call.catch(() => null), timeout]);
+  const result = await Promise.race([
+    call.catch((err: unknown) => {
+      reason = failureReason(err);
+      return null;
+    }),
+    timeout,
+  ]);
   const ms = Math.round(performance.now() - started);
   if (result === "timeout") return { picks: null, via, outcome: "timeout", ms };
-  return { picks: result, via, outcome: result ? "ok" : "failed", ms };
+  return {
+    picks: result,
+    via,
+    outcome: result ? "ok" : "failed",
+    ...(reason ? { reason } : {}),
+    ms,
+  };
 }
 
 export async function speak(
@@ -487,6 +514,7 @@ export async function speak(
     logChatDebug("voice.attribution", {
       via: attribution.via,
       outcome: attribution.outcome,
+      ...(attribution.reason ? { reason: attribution.reason } : {}),
       ms: attribution.ms,
       quotes: ask.quotes,
       thoughts: thoughtAt.size,

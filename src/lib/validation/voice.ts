@@ -45,7 +45,7 @@ export const voiceSettingsForm = t.Object({
   voiceName: t.String({ default: "", maxLength: 60 }),
   speakerModel: t.String({ default: "", maxLength: 256 }),
   speakerGroup: t.String({ default: AUTO_GROUP, maxLength: 128 }),
-  speakerPrompt: t.String({ default: "", maxLength: 8_000 }),
+  speakerPrompt: t.String({ default: "", maxLength: 50_000 }),
   speakers: t.Array(voiceSpeaker, {
     maxItems: MAX_VOICE_SPEAKERS,
     default: [],
@@ -66,7 +66,7 @@ export const voiceSpeakersBody = t.Object({
   model: t.Optional(t.String({ maxLength: 256 })),
   group: t.Optional(t.String({ maxLength: 128 })),
   // The user's own instructions, placed before the fixed answer format.
-  system: t.Optional(t.String({ maxLength: 8_000 })),
+  system: t.Optional(t.String({ maxLength: 50_000 })),
 });
 export type VoiceSpeakersBody = Static<typeof voiceSpeakersBody>;
 

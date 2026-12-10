@@ -26,7 +26,8 @@ export async function attributeSpeakers(
   body: VoiceSpeakersBody,
 ): Promise<(string | null)[] | null> {
   const deps = serverFreeModelRaceDeps(apiKey, body.model ? body.group : null);
-  const abort = AbortSignal.timeout(15_000);
+  // A chosen model may be a slow reasoning one; the free trio answers fast.
+  const abort = AbortSignal.timeout(body.model ? 45_000 : 15_000);
   try {
     const models = body.model ? [body.model] : await deps.listFreeModels();
     return await Promise.any(
