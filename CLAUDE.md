@@ -43,6 +43,7 @@ git worktree remove --force /tmp/uno-build
 Four guards in `src/lib/db/client/`, each commented at the site with its data-loss mode. Read before touching. Orphaned-pool guard (`assertNotSilentlyEmptied`, non-recoverable ON PURPOSE, bytes stay for `sahpool/salvage.ts`), never-blind-wipe retries in `openMigratedSql`, multi-tab handover, Safari legacy copy.
 
 - Migrations are forward-only, NO transaction wrapper, three passes (replay, `reconcileSchema` which aborts rather than drop ROWS, `validateColumns`).
+- `reconcileSchema` skips any table holding a column the running code does not know. A tab left open on an older build reopens the shared DB after a deploy, and a rebuild there copied only its known columns, emptying the newer ones (Matic's voice name, 2026-12-10).
 - `reconcileImport` invariants are commented inline. `recoverPendingImport` runs BEFORE `openMigratedSql`.
 - Schema: `shared.ts` both DBs, `client.ts` client-only, `rows.ts` row types. Model-tester tables are ONE definition. Server rows use `userId = 0` so `(userId, kind, host)` acts as a global key.
 - `messages.branch_vars` isolates sibling swipes. Assembly seeds from the ACTIVE TIP, falls back to `conversations.vars`. Persist writes this turn's `varsWriteback` else the parent's, output triggers run from that, and their result becomes the reply's `branch_vars`.

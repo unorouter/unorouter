@@ -260,6 +260,15 @@ async function reconcileSchema(
     const actual = await sql.sql<{ name: string }>(
       `PRAGMA table_info(\`${table}\`)`,
     );
+    const known = new Set(ddl.colDefs.map(colName));
+    // A column this code does not know was added by a newer tab or build.
+    // Rebuilding here copied only the known columns and silently emptied it.
+    const newer = actual.map((r) => r.name).filter((c) => !known.has(c));
+    if (newer.length > 0) {
+      await sql.sql(`DROP TABLE IF EXISTS \`${tmp}\``);
+      logChatDebug("reconcile.newer_schema_skip", { table, newer });
+      continue;
+    }
     const shared = ddl.colDefs
       .map(colName)
       .filter((c) => actual.some((r) => r.name === c));
