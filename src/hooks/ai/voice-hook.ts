@@ -1,5 +1,7 @@
 "use client";
 
+import { logChatDebug } from "@/lib/utils/chat-debug-log";
+
 import { AUTO_GROUP, NONE_VALUE } from "@/lib/config/constants";
 
 import {
@@ -27,6 +29,12 @@ export function useVoiceSettingsQuery() {
 export function useSaveVoiceSettingsMutation() {
   return useApiMutation({
     mutationFn: async (form: VoiceSettingsForm) => {
+      const before = await readLocalVoiceSettings().catch(() => null);
+      logChatDebug("voice.settings.save", {
+        speakers: form.speakers.length,
+        storedSpeakers: before?.speakers?.length ?? null,
+        defaultName: !!form.voiceName.trim(),
+      });
       const now = dayjs().toDate();
       await upsertLocalVoiceSettings({
         ...form,

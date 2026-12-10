@@ -47,6 +47,7 @@ import {
 } from "@/lib/validation/voice";
 import { chatStore, convIdAtom } from "@/store/chat-store";
 import { Link } from "@/i18n/navigation";
+import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { ModelField } from "@/components/pages/sidebar/chat/overrides/model-fields";
 import { AUTO_GROUP } from "@/lib/config/constants";
 import { useAtomValue } from "jotai";
@@ -318,7 +319,13 @@ function SpeakersField(props: {
               variant="ghost"
               size="icon"
               aria-label={t("CHAT.VOICE.REMOVE_SPEAKER")}
-              onClick={() => speakers.remove(i)}
+              onClick={() => {
+                logChatDebug("voice.speaker.remove", {
+                  index: i,
+                  before: speakers.fields.length,
+                });
+                speakers.remove(i);
+              }}
             >
               <Icon name="trash-2" className="size-4" />
             </Button>
