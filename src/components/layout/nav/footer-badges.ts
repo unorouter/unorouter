@@ -1785,7 +1785,7 @@ export const FOOTER_BADGES: {
     width: 98,
   },
   {
-    href: "https://directory.getseoo.com",
+    href: "https://directory.getseoo.com/unorouter",
     src: "https://directory.getseoo.com/badges/getseoo-badge-dark.svg",
     name: "GetSEOO Startup Directory",
     alt: "Featured on GetSEOO Directory",
