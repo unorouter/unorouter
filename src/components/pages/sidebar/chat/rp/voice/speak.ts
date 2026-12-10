@@ -477,6 +477,11 @@ export async function speak(
     attributed ?? undefined,
     trace,
   );
+  const thoughtAt = new Set(
+    [...(ask?.text.matchAll(/\[(\d+) thought\]/g) ?? [])].map((m) =>
+      Number(m[1]),
+    ),
+  );
   // Names and sources only: the export never carries chat or model text.
   if (ask && attribution)
     logChatDebug("voice.attribution", {
@@ -484,9 +489,14 @@ export async function speak(
       outcome: attribution.outcome,
       ms: attribution.ms,
       quotes: ask.quotes,
-      thoughts: (ask.text.match(/\[\d+ thought\]/g) ?? []).length,
-      names: ask.names.length,
-      picks: trace.map((x, i) => `${i + 1}:${x}`).join(" "),
+      thoughts: thoughtAt.size,
+      names: ask.names.join(", "),
+      defaultName: !!settings.voiceName?.trim(),
+      defaultVoice: !!settings.voiceId,
+      cardVoice: !!characterVoiceId && characterVoiceId !== settings.voiceId,
+      picks: trace
+        .map((x, i) => `${i + 1}${thoughtAt.has(i + 1) ? "t" : ""}:${x}`)
+        .join(" "),
     });
   logChatDebug("voice.request", {
     attributed: ask ? attributed !== null : null,
