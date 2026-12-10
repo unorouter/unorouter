@@ -4738,7 +4738,8 @@
       "VOICE_NAME": "Nome del personaggio per questa voce (facoltativo)",
       "VOICE_NAME_HINT": "Con un nome, questa voce viene associata a quel personaggio come quelle aggiunte. Le battute senza un nome in elenco continuano a usarla.",
       "SPEAKER_PROMPT": "Istruzioni per il modello dei parlanti (facoltativo)",
-      "SPEAKER_PROMPT_HINT": "Le tue istruzioni per il modello dei parlanti, messe prima della richiesta fissa di indicare chi dice ogni battuta. Usale se un modello rifiuta la tua storia."
+      "SPEAKER_PROMPT_HINT": "Le tue istruzioni per il modello dei parlanti, messe prima della richiesta fissa di indicare chi dice ogni battuta. Usale se un modello rifiuta la tua storia.",
+      "SPEAKER_FALLBACK": "Il modello dei parlanti non ha dato una risposta utilizzabile, quindi le voci sono state assegnate per nome."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parla come"

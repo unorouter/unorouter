@@ -4738,7 +4738,8 @@
       "VOICE_NAME": "Nama karakter untuk suara ini (opsional)",
       "VOICE_NAME_HINT": "Dengan nama, suara ini dicocokkan ke karakter itu seperti suara yang ditambahkan. Baris tanpa nama dari daftar tetap memakainya.",
       "SPEAKER_PROMPT": "Instruksi untuk model pembicara (opsional)",
-      "SPEAKER_PROMPT_HINT": "Instruksi milikmu untuk model pembicara, diletakkan sebelum permintaan tetap untuk menyebut siapa yang mengucapkan tiap baris. Gunakan jika model menolak ceritamu."
+      "SPEAKER_PROMPT_HINT": "Instruksi milikmu untuk model pembicara, diletakkan sebelum permintaan tetap untuk menyebut siapa yang mengucapkan tiap baris. Gunakan jika model menolak ceritamu.",
+      "SPEAKER_FALLBACK": "Model pembicara tidak memberi jawaban yang bisa dipakai, jadi suara dicocokkan berdasarkan nama."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Bicara sebagai"

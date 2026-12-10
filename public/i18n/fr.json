@@ -4738,7 +4738,8 @@
       "VOICE_NAME": "Nom du personnage pour cette voix (facultatif)",
       "VOICE_NAME_HINT": "Avec un nom, cette voix est associée à ce personnage comme celles ajoutées. Les répliques sans nom de la liste l’utilisent toujours.",
       "SPEAKER_PROMPT": "Instructions pour le modèle des interlocuteurs (facultatif)",
-      "SPEAKER_PROMPT_HINT": "Vos propres instructions pour le modèle des interlocuteurs, placées avant la demande fixe d’indiquer qui dit chaque réplique. Utilisez-les si un modèle refuse votre histoire."
+      "SPEAKER_PROMPT_HINT": "Vos propres instructions pour le modèle des interlocuteurs, placées avant la demande fixe d’indiquer qui dit chaque réplique. Utilisez-les si un modèle refuse votre histoire.",
+      "SPEAKER_FALLBACK": "Le modèle des locuteurs n’a pas donné de réponse exploitable, les voix ont donc été attribuées par nom."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parler en tant que"

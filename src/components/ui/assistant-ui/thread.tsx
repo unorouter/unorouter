@@ -47,6 +47,7 @@ import {
   resumeVoice,
   stopVoice,
   voicePlaybackAtom,
+  voiceFallbackAtom,
 } from "@/components/pages/sidebar/chat/rp/voice/speak";
 import { speakMessage } from "@/components/pages/sidebar/chat/rp/voice/voice-run";
 import { useForkConversationMutation } from "@/hooks/ai/rp/conversations";
@@ -1554,6 +1555,15 @@ const VoiceButton: FC = () => {
   useEffect(() => {
     if (autoplay) primeVoicePlayback();
   }, [autoplay]);
+  const fallback = useAtomValue(voiceFallbackAtom);
+  const setFallback = useSetAtom(voiceFallbackAtom);
+  useEffect(() => {
+    if (fallback?.key !== messageId) return;
+    toast.warning(t("CHAT.VOICE.SPEAKER_FALLBACK"), {
+      description: fallback.cause,
+    });
+    setFallback(null);
+  }, [fallback, messageId]);
   if (!settings?.apiKey || chatVoice === false || !text.trim()) return null;
   const mine = playback?.key === messageId ? playback : null;
   if (!mine) {

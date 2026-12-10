@@ -4738,7 +4738,8 @@
       "VOICE_NAME": "Character name for this voice (optional)",
       "VOICE_NAME_HINT": "With a name, this voice is matched to that character like the added ones. Lines no listed name claims still use it.",
       "SPEAKER_PROMPT": "Speaker model instructions (optional)",
-      "SPEAKER_PROMPT_HINT": "Your own instructions for the speaker model, placed before the fixed request to list who says each line. Use it if a model refuses your story."
+      "SPEAKER_PROMPT_HINT": "Your own instructions for the speaker model, placed before the fixed request to list who says each line. Use it if a model refuses your story.",
+      "SPEAKER_FALLBACK": "The speaker model gave no usable answer, so voices were matched by name."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Speak as"

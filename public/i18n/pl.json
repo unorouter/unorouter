@@ -4738,7 +4738,8 @@
       "VOICE_NAME": "Imię postaci dla tego głosu (opcjonalnie)",
       "VOICE_NAME_HINT": "Z imieniem ten głos jest przypisywany tej postaci tak jak dodane. Kwestie bez imienia z listy nadal go używają.",
       "SPEAKER_PROMPT": "Instrukcje dla modelu mówców (opcjonalnie)",
-      "SPEAKER_PROMPT_HINT": "Twoje własne instrukcje dla modelu mówców, umieszczone przed stałą prośbą o wskazanie, kto mówi każdą kwestię. Użyj ich, jeśli model odrzuca twoją historię."
+      "SPEAKER_PROMPT_HINT": "Twoje własne instrukcje dla modelu mówców, umieszczone przed stałą prośbą o wskazanie, kto mówi każdą kwestię. Użyj ich, jeśli model odrzuca twoją historię.",
+      "SPEAKER_FALLBACK": "Model mówców nie dał użytecznej odpowiedzi, więc głosy przypisano według imion."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Mów jako"

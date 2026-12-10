@@ -4738,7 +4738,8 @@
       "VOICE_NAME": "Tên nhân vật cho giọng này (không bắt buộc)",
       "VOICE_NAME_HINT": "Khi có tên, giọng này được gán cho nhân vật đó giống các giọng đã thêm. Các câu không thuộc tên nào trong danh sách vẫn dùng giọng này.",
       "SPEAKER_PROMPT": "Hướng dẫn cho mô hình người nói (không bắt buộc)",
-      "SPEAKER_PROMPT_HINT": "Hướng dẫn riêng của bạn cho mô hình người nói, đặt trước yêu cầu cố định là cho biết ai nói từng câu. Dùng khi một mô hình từ chối câu chuyện của bạn."
+      "SPEAKER_PROMPT_HINT": "Hướng dẫn riêng của bạn cho mô hình người nói, đặt trước yêu cầu cố định là cho biết ai nói từng câu. Dùng khi một mô hình từ chối câu chuyện của bạn.",
+      "SPEAKER_FALLBACK": "Mô hình người nói không trả lời được, nên giọng được gán theo tên."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Nói với tư cách"

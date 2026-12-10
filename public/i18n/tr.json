@@ -4738,7 +4738,8 @@
       "VOICE_NAME": "Bu ses için karakter adı (isteğe bağlı)",
       "VOICE_NAME_HINT": "Bir adla bu ses, eklenenler gibi o karaktere eşlenir. Listedeki hiçbir ada ait olmayan replikler yine bu sesi kullanır.",
       "SPEAKER_PROMPT": "Konuşmacı modeli talimatları (isteğe bağlı)",
-      "SPEAKER_PROMPT_HINT": "Konuşmacı modeli için kendi talimatların, her repliği kimin söylediğini soran sabit isteğin önüne eklenir. Bir model hikâyeni reddederse kullan."
+      "SPEAKER_PROMPT_HINT": "Konuşmacı modeli için kendi talimatların, her repliği kimin söylediğini soran sabit isteğin önüne eklenir. Bir model hikâyeni reddederse kullan.",
+      "SPEAKER_FALLBACK": "Konuşmacı modeli kullanılabilir bir yanıt vermedi, bu yüzden sesler isimlere göre eşleştirildi."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Şu olarak konuş"

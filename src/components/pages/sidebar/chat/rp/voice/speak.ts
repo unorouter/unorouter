@@ -268,6 +268,11 @@ export const voicePlaybackAtom = atom<VoicePlayback | null>(null);
 const setPlayback = (v: VoicePlayback | null) =>
   chatStore.set(voicePlaybackAtom, v);
 
+// Why the speaker model's answer was not used, so the play button can say so.
+export const voiceFallbackAtom = atom<{ key: string; cause: string } | null>(
+  null,
+);
+
 // One element plays every clip in turn. iOS lets it start after awaits once a
 // tap has started it, and Web Audio there freezes its clock for good after
 // enough playback (WebKit 263627, 276687, 230192), until the tab is closed.
@@ -496,6 +501,14 @@ export async function speak(
   const attribution = ask ? await attributeQuotes(settings, ask) : null;
   const attributed = attribution?.picks ?? null;
   if (mine !== generation) return;
+  if (attribution && attribution.outcome !== "ok")
+    chatStore.set(voiceFallbackAtom, {
+      key,
+      cause:
+        attribution.outcome === "timeout"
+          ? `timeout ${Math.round(attribution.ms / 1000)} s`
+          : (attribution.reason ?? "unknown"),
+    });
   const trace: string[] = [];
   const bodies = buildTtsBodies(
     settings,

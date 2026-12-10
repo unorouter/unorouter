@@ -4738,7 +4738,8 @@
       "VOICE_NAME": "Nombre del personaje para esta voz (opcional)",
       "VOICE_NAME_HINT": "Con un nombre, esta voz se asigna a ese personaje como las añadidas. Las líneas que no son de ningún nombre de la lista siguen usándola.",
       "SPEAKER_PROMPT": "Instrucciones para el modelo de hablantes (opcional)",
-      "SPEAKER_PROMPT_HINT": "Tus propias instrucciones para el modelo de hablantes, colocadas antes de la petición fija de indicar quién dice cada línea. Úsalas si un modelo rechaza tu historia."
+      "SPEAKER_PROMPT_HINT": "Tus propias instrucciones para el modelo de hablantes, colocadas antes de la petición fija de indicar quién dice cada línea. Úsalas si un modelo rechaza tu historia.",
+      "SPEAKER_FALLBACK": "El modelo de hablantes no dio una respuesta útil, así que las voces se asignaron por nombre."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Hablar como"
