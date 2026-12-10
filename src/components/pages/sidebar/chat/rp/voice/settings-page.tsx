@@ -3,6 +3,7 @@
 import { MyFormInput } from "@/components/elements/form/my-form-input";
 import { MyFormKeyedSelect } from "@/components/elements/form/my-form-keyed-select";
 import { MyFormSwitch } from "@/components/elements/form/my-form-switch";
+import { MyFormTextarea } from "@/components/elements/form/my-form-textarea";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -89,6 +90,7 @@ export function VoiceSettingsPage() {
           narratorVoiceId: row.narratorVoiceId ?? "",
           voiceName: row.voiceName ?? "",
           speakerModel: row.speakerModel ?? "",
+          speakerPrompt: row.speakerPrompt ?? "",
           speakerGroup: row.speakerGroup ?? AUTO_GROUP,
         })
       : undefined,
@@ -355,6 +357,15 @@ function SpeakersField(props: {
           groupName="speakerGroup"
           labelKey="CHAT.VOICE.SPEAKER_MODEL"
           hintKey="CHAT.VOICE.SPEAKER_MODEL_HINT"
+        />
+      )}
+      {speakers.fields.length > 0 && (
+        <MyFormTextarea
+          control={props.control}
+          name="speakerPrompt"
+          schema={voiceSettingsForm}
+          label={t("CHAT.VOICE.SPEAKER_PROMPT")}
+          description={t("CHAT.VOICE.SPEAKER_PROMPT_HINT")}
         />
       )}
       {speakers.fields.length < MAX_VOICE_SPEAKERS && (

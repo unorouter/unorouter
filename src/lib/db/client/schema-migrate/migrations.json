@@ -103,6 +103,10 @@
     {
       "tag": "0025_romantic_king_bedlam",
       "sql": "ALTER TABLE `voice_settings` ADD `voice_name` text;--> statement-breakpoint\nALTER TABLE `voice_settings` ADD `speaker_model` text;--> statement-breakpoint\nALTER TABLE `voice_settings` ADD `speaker_group` text;"
+    },
+    {
+      "tag": "0026_sudden_stick",
+      "sql": "ALTER TABLE `voice_settings` ADD `speaker_prompt` text;"
     }
   ]
 }

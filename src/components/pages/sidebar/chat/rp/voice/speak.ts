@@ -21,7 +21,7 @@ import {
 } from "@/components/pages/sidebar/chat/runtime/transport/provider-fetch";
 import {
   parseSpeakers,
-  SPEAKER_SYSTEM_PROMPT,
+  speakerSystem,
   speakerMaxTokens,
   speakerPrompt,
 } from "@/lib/ai/voice/speaker-attribution";
@@ -385,7 +385,7 @@ async function askCustomModel(
       stream: false,
       max_tokens: speakerMaxTokens(ask),
       messages: [
-        { role: "system", content: SPEAKER_SYSTEM_PROMPT },
+        { role: "system", content: speakerSystem(ask.system) },
         { role: "user", content: speakerPrompt(ask) },
       ],
     },
@@ -400,9 +400,11 @@ async function askCustomModel(
 
 async function attributeQuotes(
   settings: VoiceSettingsRow,
-  ask: NonNullable<ReturnType<typeof attributionAsk>>,
+  question: NonNullable<ReturnType<typeof attributionAsk>>,
 ): Promise<(string | null)[] | null> {
   const model = settings.speakerModel ?? undefined;
+  const system = settings.speakerPrompt?.trim();
+  const ask: VoiceSpeakersBody = system ? { ...question, system } : question;
   const signal = AbortSignal.timeout(ATTRIBUTION_TIMEOUT_MS);
   const call =
     model && isCustomModelId(model)

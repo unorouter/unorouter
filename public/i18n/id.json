@@ -4736,7 +4736,9 @@
       "SPEAKER_MODEL": "Model pembicara",
       "SPEAKER_MODEL_HINT": "Model yang menentukan siapa yang mengucapkan tiap baris. Bawaannya model gratis. Pilih model sendiri jika model gratis menolak ceritamu.",
       "VOICE_NAME": "Nama karakter untuk suara ini (opsional)",
-      "VOICE_NAME_HINT": "Dengan nama, suara ini dicocokkan ke karakter itu seperti suara yang ditambahkan. Baris tanpa nama dari daftar tetap memakainya."
+      "VOICE_NAME_HINT": "Dengan nama, suara ini dicocokkan ke karakter itu seperti suara yang ditambahkan. Baris tanpa nama dari daftar tetap memakainya.",
+      "SPEAKER_PROMPT": "Instruksi untuk model pembicara (opsional)",
+      "SPEAKER_PROMPT_HINT": "Instruksi milikmu untuk model pembicara, diletakkan sebelum permintaan tetap untuk menyebut siapa yang mengucapkan tiap baris. Gunakan jika model menolak ceritamu."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Bicara sebagai"

@@ -34,6 +34,7 @@ export function useSaveVoiceSettingsMutation() {
         voiceId: form.voiceId || null,
         narratorVoiceId: form.narratorVoiceId || null,
         voiceName: form.voiceName.trim() || null,
+        speakerPrompt: form.speakerPrompt.trim() || null,
         speakerModel:
           form.speakerModel && form.speakerModel !== NONE_VALUE
             ? form.speakerModel

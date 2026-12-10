@@ -4736,7 +4736,9 @@
       "SPEAKER_MODEL": "Modello dei parlanti",
       "SPEAKER_MODEL_HINT": "Il modello che decide chi dice ogni battuta. Modelli gratuiti come impostazione predefinita. Scegli un tuo modello se quelli gratuiti rifiutano la tua storia.",
       "VOICE_NAME": "Nome del personaggio per questa voce (facoltativo)",
-      "VOICE_NAME_HINT": "Con un nome, questa voce viene associata a quel personaggio come quelle aggiunte. Le battute senza un nome in elenco continuano a usarla."
+      "VOICE_NAME_HINT": "Con un nome, questa voce viene associata a quel personaggio come quelle aggiunte. Le battute senza un nome in elenco continuano a usarla.",
+      "SPEAKER_PROMPT": "Istruzioni per il modello dei parlanti (facoltativo)",
+      "SPEAKER_PROMPT_HINT": "Le tue istruzioni per il modello dei parlanti, messe prima della richiesta fissa di indicare chi dice ogni battuta. Usale se un modello rifiuta la tua storia."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parla come"

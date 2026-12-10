@@ -1,6 +1,6 @@
 import {
   parseSpeakers,
-  SPEAKER_SYSTEM_PROMPT,
+  speakerSystem,
   speakerMaxTokens,
   speakerPrompt,
 } from "@/lib/ai/voice/speaker-attribution";
@@ -23,7 +23,7 @@ export async function attributeSpeakers(
       models.map((model) =>
         deps
           .generate(model, {
-            systemPrompt: SPEAKER_SYSTEM_PROMPT,
+            systemPrompt: speakerSystem(body.system),
             prompt: speakerPrompt(body),
             maxOutputTokens: speakerMaxTokens(body),
             abortSignal: abort,

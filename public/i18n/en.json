@@ -4736,7 +4736,9 @@
       "SPEAKER_MODEL": "Speaker model",
       "SPEAKER_MODEL_HINT": "The model that decides who says each line. Free models by default. Pick your own model if the free ones refuse your story.",
       "VOICE_NAME": "Character name for this voice (optional)",
-      "VOICE_NAME_HINT": "With a name, this voice is matched to that character like the added ones. Lines no listed name claims still use it."
+      "VOICE_NAME_HINT": "With a name, this voice is matched to that character like the added ones. Lines no listed name claims still use it.",
+      "SPEAKER_PROMPT": "Speaker model instructions (optional)",
+      "SPEAKER_PROMPT_HINT": "Your own instructions for the speaker model, placed before the fixed request to list who says each line. Use it if a model refuses your story."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Speak as"

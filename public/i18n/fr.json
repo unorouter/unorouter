@@ -4736,7 +4736,9 @@
       "SPEAKER_MODEL": "Modèle des interlocuteurs",
       "SPEAKER_MODEL_HINT": "Le modèle qui décide qui dit chaque réplique. Modèles gratuits par défaut. Choisissez votre propre modèle si les gratuits refusent votre histoire.",
       "VOICE_NAME": "Nom du personnage pour cette voix (facultatif)",
-      "VOICE_NAME_HINT": "Avec un nom, cette voix est associée à ce personnage comme celles ajoutées. Les répliques sans nom de la liste l’utilisent toujours."
+      "VOICE_NAME_HINT": "Avec un nom, cette voix est associée à ce personnage comme celles ajoutées. Les répliques sans nom de la liste l’utilisent toujours.",
+      "SPEAKER_PROMPT": "Instructions pour le modèle des interlocuteurs (facultatif)",
+      "SPEAKER_PROMPT_HINT": "Vos propres instructions pour le modèle des interlocuteurs, placées avant la demande fixe d’indiquer qui dit chaque réplique. Utilisez-les si un modèle refuse votre histoire."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parler en tant que"

@@ -4736,7 +4736,9 @@
       "SPEAKER_MODEL": "Modelo de hablantes",
       "SPEAKER_MODEL_HINT": "El modelo que decide quién dice cada línea. Por defecto, modelos gratis. Elige tu propio modelo si los gratis rechazan tu historia.",
       "VOICE_NAME": "Nombre del personaje para esta voz (opcional)",
-      "VOICE_NAME_HINT": "Con un nombre, esta voz se asigna a ese personaje como las añadidas. Las líneas que no son de ningún nombre de la lista siguen usándola."
+      "VOICE_NAME_HINT": "Con un nombre, esta voz se asigna a ese personaje como las añadidas. Las líneas que no son de ningún nombre de la lista siguen usándola.",
+      "SPEAKER_PROMPT": "Instrucciones para el modelo de hablantes (opcional)",
+      "SPEAKER_PROMPT_HINT": "Tus propias instrucciones para el modelo de hablantes, colocadas antes de la petición fija de indicar quién dice cada línea. Úsalas si un modelo rechaza tu historia."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Hablar como"

@@ -124,6 +124,7 @@ export const voiceSettings = sqliteTable("voice_settings", {
   voiceName: text("voice_name"),
   speakerModel: text("speaker_model"),
   speakerGroup: text("speaker_group"),
+  speakerPrompt: text("speaker_prompt"),
   speakers: text("speakers", { mode: "json" })
     .$type<VoiceSpeaker[]>()
     .notNull()

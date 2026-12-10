@@ -4736,7 +4736,9 @@
       "SPEAKER_MODEL": "Sprecher-Modell",
       "SPEAKER_MODEL_HINT": "Das Modell, das entscheidet, wer welche Zeile sagt. Standardmäßig kostenlose Modelle. Wähle ein eigenes Modell, wenn die kostenlosen deine Geschichte ablehnen.",
       "VOICE_NAME": "Figurenname für diese Stimme (optional)",
-      "VOICE_NAME_HINT": "Mit einem Namen wird diese Stimme wie die hinzugefügten dieser Figur zugeordnet. Zeilen, die keinem aufgeführten Namen gehören, nutzen sie weiterhin."
+      "VOICE_NAME_HINT": "Mit einem Namen wird diese Stimme wie die hinzugefügten dieser Figur zugeordnet. Zeilen, die keinem aufgeführten Namen gehören, nutzen sie weiterhin.",
+      "SPEAKER_PROMPT": "Anweisungen für das Sprecher-Modell (optional)",
+      "SPEAKER_PROMPT_HINT": "Deine eigenen Anweisungen für das Sprecher-Modell. Sie stehen vor der festen Bitte, für jede Zeile den Sprecher zu nennen. Nutze sie, wenn ein Modell deine Geschichte ablehnt."
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Sprechen als"

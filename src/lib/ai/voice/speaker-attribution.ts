@@ -5,6 +5,13 @@ import type { VoiceSpeakersBody } from "@/lib/validation/voice";
 export const SPEAKER_SYSTEM_PROMPT =
   "You attribute dialogue in a story. Each quote in the text is numbered like [1], [2]. Decide who speaks each numbered quote from the story context, including lines tagged only with he or she and lines that answer the previous one. Answer with only a JSON array of strings, one per quote in order, each exactly one of the given names or none when the speaker is not one of them.";
 
+// The user's text first, so a jailbreak sets the frame, and the fixed answer
+// format last, so nothing in it can change what comes back.
+export const speakerSystem = (custom?: string) =>
+  custom?.trim()
+    ? `${custom.trim()}\n\n${SPEAKER_SYSTEM_PROMPT}`
+    : SPEAKER_SYSTEM_PROMPT;
+
 export const speakerPrompt = (body: VoiceSpeakersBody) =>
   `Names: ${JSON.stringify(body.names)}\nQuotes: ${body.quotes}\n\n${body.text}`;
 
