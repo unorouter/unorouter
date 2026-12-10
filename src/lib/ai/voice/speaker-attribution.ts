@@ -3,7 +3,7 @@ import { safeJsonParse } from "@/lib/utils/base";
 import type { VoiceSpeakersBody } from "@/lib/validation/voice";
 
 export const SPEAKER_SYSTEM_PROMPT =
-  "You attribute dialogue in a story. Each quote in the text is numbered like [1], [2]. Decide who speaks each numbered quote from the story context, including lines tagged only with he or she and lines that answer the previous one. Answer with only a JSON array of strings, one per quote in order, each exactly one of the given names or none when the speaker is not one of them.";
+  "You attribute dialogue in a story. Each quote in the text is numbered like [1], [2]. Decide who speaks each numbered quote from the story context, including lines tagged only with he or she and lines that answer the previous one. A name inside a quote is usually the person being spoken to, not the speaker. A quote numbered like [3 thought] is a character's unspoken inner thought, most often from the character whose point of view the narration follows. Answer with only a JSON array of strings, one per quote in order, each exactly one of the given names or none when the speaker is not one of them.";
 
 // The user's text first, so a jailbreak sets the frame, and the fixed answer
 // format last, so nothing in it can change what comes back.

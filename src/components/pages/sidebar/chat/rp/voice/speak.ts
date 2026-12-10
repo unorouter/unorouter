@@ -356,13 +356,25 @@ export function resumeVoice() {
 }
 
 // The reply with every quote numbered, for a model to say who speaks each one.
+const THOUGHT = "\u2063";
+
 function attributionAsk(settings: VoiceSettingsRow, rawText: string) {
   if (settings.readMode === "all") return null;
   const names = namedSpeakers(settings).map((sp) => sp.name.trim());
   if (names.length === 0) return null;
+  // Asterisk thoughts become quotes for reading; this copy keeps a mark on
+  // them so the model can tell a thought from speech. Same quote positions,
+  // so the numbering matches the read text.
+  const marked = settings.asteriskAsDialogue
+    ? speechText(rawText.replace(ASTERISK_RE, `\u201c${THOUGHT}$1\u201d`))
+    : readableText(settings, rawText);
   let quotes = 0;
-  const text = segments(readableText(settings, rawText))
-    .map((s) => (s.quoted ? `[${++quotes}] ${s.text}` : s.text))
+  const text = segments(marked)
+    .map((s) => {
+      if (!s.quoted) return s.text;
+      const thought = s.text.includes(THOUGHT);
+      return `[${++quotes}${thought ? " thought" : ""}] ${s.text.replace(THOUGHT, "")}`;
+    })
     .join(" ")
     .slice(0, 12_000);
   return quotes > 0 ? { text, names, quotes } : null;
