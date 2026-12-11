@@ -31,8 +31,8 @@ const QUOTE_RE =
   /"[^"\n]+"|\u201c[^\u201d\n]+\u201d|\u201e[^\u201c\n]+\u201c|\u00ab[^\u00bb\n]+\u00bb|\u300c[^\u300d\n]+\u300d/g;
 
 // What a reader would say aloud: no reasoning, code, markup, links or images.
-function speechText(raw: string): string {
-  return stripThinkBlocks(raw)
+function speechText(raw: string, model: string): string {
+  const text = stripThinkBlocks(raw)
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
@@ -41,12 +41,14 @@ function speechText(raw: string): string {
     .replace(/[*_`#~|>]+/g, "")
     .replace(/[ \t]+/g, " ")
     .replace(/\n{2,}/g, "\n")
-    .replace(CAPS_RUN_RE, unshout)
     .trim();
+  return SPELLS_CAPS.has(model) ? text.replace(CAPS_RUN_RE, unshout) : text;
 }
 
-// Voices read capitals as shouting or spell them out. A lone word of three
-// letters or fewer stays, since that is usually an acronym (OK, FBI).
+// These read capitals as shouting or spell them out, the s3 and drama models
+// read them right. A lone word of three letters or fewer stays, since that is
+// usually an acronym (OK, FBI).
+const SPELLS_CAPS = new Set(["s2.1-pro", "s1"]);
 const CAPS_RUN_RE =
   /\b[A-Z]{2,}(?:['\u2019][A-Z]+)?\b(?:[^\S\n]+[A-Z]+(?:['\u2019][A-Z]+)?\b)*/g;
 
@@ -122,6 +124,7 @@ const readableText = (settings: VoiceSettingsRow, rawText: string) =>
     settings.asteriskAsDialogue
       ? rawText.replace(ASTERISK_RE, "\u201c$1\u201d")
       : rawText,
+    settings.model,
   );
 
 // A named default voice is one more speaker, so its character is picked out
@@ -377,7 +380,10 @@ function attributionAsk(settings: VoiceSettingsRow, rawText: string) {
   // them so the model can tell a thought from speech. Same quote positions,
   // so the numbering matches the read text.
   const marked = settings.asteriskAsDialogue
-    ? speechText(rawText.replace(ASTERISK_RE, `\u201c${THOUGHT}$1\u201d`))
+    ? speechText(
+        rawText.replace(ASTERISK_RE, `\u201c${THOUGHT}$1\u201d`),
+        settings.model,
+      )
     : readableText(settings, rawText);
   let quotes = 0;
   const text = segments(marked)
