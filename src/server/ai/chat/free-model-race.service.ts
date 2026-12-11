@@ -3,6 +3,7 @@ import type {
   FreeModelRaceArgs,
 } from "@/lib/ai/chat/free-model-race";
 import { UTILITY_RACE_MODELS } from "@/lib/config/constants";
+import { env } from "@/lib/config/env";
 import { getProvider } from "@/server/constants";
 import { generateText } from "ai";
 
@@ -17,6 +18,13 @@ export function serverFreeModelRaceDeps(
       system: opts.systemPrompt,
       prompt: opts.prompt,
       maxOutputTokens: opts.maxOutputTokens,
+      ...(opts.reasoningEffort
+        ? {
+            providerOptions: {
+              [env.appName]: { reasoningEffort: opts.reasoningEffort },
+            },
+          }
+        : {}),
       maxRetries: 0,
       ...(opts.abortSignal ? { abortSignal: opts.abortSignal } : {}),
     });

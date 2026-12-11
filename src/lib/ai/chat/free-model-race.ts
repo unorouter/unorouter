@@ -4,11 +4,12 @@ export type FreeModelGenerate = (
     systemPrompt: string;
     prompt: string;
     maxOutputTokens?: number;
+    reasoningEffort?: "low";
     abortSignal?: AbortSignal;
     // Per call: one generate serves a race whose models do not share lanes.
     group?: string | null;
   },
-) => Promise<{ text: string }>;
+) => Promise<{ text: string; finishReason?: string }>;
 
 export type FreeModelRaceArgs = {
   systemPrompt: string;

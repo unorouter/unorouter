@@ -24,24 +24,32 @@ function reasonOf(err: unknown): string {
 export async function attributeSpeakers(
   apiKey: string,
   body: VoiceSpeakersBody,
-): Promise<(string | null)[] | null> {
+): Promise<{ picks: (string | null)[] | null; reason?: string }> {
   const deps = serverFreeModelRaceDeps(apiKey, body.model ? body.group : null);
   // A chosen model may be a slow reasoning one; the free trio answers fast.
   const abort = AbortSignal.timeout(body.model ? 45_000 : 15_000);
   try {
     const models = body.model ? [body.model] : await deps.listFreeModels();
-    return await Promise.any(
+    // Unset, a thinking model like GLM can spend the whole token cap thinking
+    // and answer nothing.
+    const picks = await Promise.any(
       models.map((model) =>
         deps
           .generate(model, {
             systemPrompt: speakerSystem(body.system),
             prompt: speakerPrompt(body),
             maxOutputTokens: speakerMaxTokens(body),
+            ...(body.model ? { reasoningEffort: "low" } : {}),
             abortSignal: abort,
           })
-          .then((r) => parseSpeakers(r.text, body)),
+          .then((r) => {
+            if (!r.text.trim() && r.finishReason === "length")
+              throw new UnusableAttribution("out-of-tokens");
+            return parseSpeakers(r.text, body);
+          }),
       ),
     );
+    return { picks };
   } catch (err) {
     // Categories only: a reason never carries what the model wrote.
     const reasons =
@@ -54,6 +62,6 @@ export async function attributeSpeakers(
       quotes: body.quotes,
       ...(body.model ? { model: body.model } : {}),
     });
-    return null;
+    return { picks: null, reason: reasons.join(", ") };
   }
 }

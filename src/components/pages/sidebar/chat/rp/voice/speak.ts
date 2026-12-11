@@ -445,10 +445,14 @@ async function askCustomModel(
     signal,
   });
   if (!res.ok) throw new UnusableAttribution(`http ${res.status}`);
-  const content = rec(
-    recArr(rec(await res.json().catch(() => null))?.choices)[0]?.message,
-  )?.content;
-  if (typeof content !== "string") throw new UnusableAttribution("no-content");
+  const choice = rec(
+    recArr(rec(await res.json().catch(() => null))?.choices)[0],
+  );
+  const content = rec(choice?.message)?.content;
+  if (typeof content !== "string" || !content.trim())
+    throw new UnusableAttribution(
+      choice?.finish_reason === "length" ? "out-of-tokens" : "no-content",
+    );
   return parseSpeakers(content, ask);
 }
 
@@ -490,7 +494,12 @@ async function attributeQuotes(
               ? { group: settings.speakerGroup }
               : {}),
           })
-          .then((res) => handleElysia(res));
+          .then((res) => {
+            const data = handleElysia(res);
+            if (!data.picks)
+              throw new UnusableAttribution(data.reason ?? "unknown");
+            return data.picks;
+          });
   let reason: string | undefined;
   const timeout = new Promise<"timeout">((r) =>
     setTimeout(() => r("timeout"), wait),
