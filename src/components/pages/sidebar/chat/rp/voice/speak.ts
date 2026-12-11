@@ -78,6 +78,33 @@ function segments(text: string): Segment[] {
   return out;
 }
 
+// A reply longer than one request plays as several clips, cut at a sentence
+// end where one fits, so nothing past the request limit is dropped.
+function chunks(text: string): string[] {
+  const out: string[] = [];
+  let rest = text.trim();
+  while (rest.length > MAX_TTS_TEXT) {
+    const head = rest.slice(0, MAX_TTS_TEXT);
+    const sentence = Math.max(
+      head.lastIndexOf("\n"),
+      ...[". ", "! ", "? ", "\u201d ", '" '].map((p) => {
+        const at = head.lastIndexOf(p);
+        return at === -1 ? -1 : at + p.length - 1;
+      }),
+    );
+    const cut =
+      sentence > MAX_TTS_TEXT / 2
+        ? sentence + 1
+        : head.lastIndexOf(" ") > 0
+          ? head.lastIndexOf(" ")
+          : MAX_TTS_TEXT;
+    out.push(rest.slice(0, cut).trim());
+    rest = rest.slice(cut).trim();
+  }
+  if (rest) out.push(rest);
+  return out;
+}
+
 const isFishModel = (m: string): m is FishTtsBody["model"] =>
   FISH_MODELS.some((x) => x === m);
 
@@ -193,24 +220,19 @@ function buildTtsBodies(
             .map((s) => s.text)
             .join(" ")
         : text;
-    return spoken.trim()
-      ? [
-          {
-            model,
-            speed: dialogue.speed,
-            volume: dialogue.volume,
-            text: spoken.slice(0, MAX_TTS_TEXT),
-            referenceIds: voice ? [voice] : [],
-          },
-        ]
-      : [];
+    return chunks(spoken).map((part) => ({
+      model,
+      speed: dialogue.speed,
+      volume: dialogue.volume,
+      text: part,
+      referenceIds: voice ? [voice] : [],
+    }));
   }
   const runs: (Voice & { text: string })[] = [];
-  let budget = MAX_TTS_TEXT;
   let quoteIndex = 0;
   segs.forEach((s, i) => {
     const picked = s.quoted ? attributed?.[quoteIndex++] : undefined;
-    if (budget <= 0 || (!s.quoted && perQuote)) return;
+    if (!s.quoted && perQuote) return;
     const byModel = picked
       ? named.find((n) => n.name === picked.toLowerCase())
       : undefined;
@@ -220,8 +242,6 @@ function buildTtsBodies(
       trace?.push(
         byModel ? `m:${byModel.name}` : byName ? `n:${byName.name}` : "d",
       );
-    const part = s.text.slice(0, budget);
-    budget -= part.length + 1;
     const last = runs.at(-1);
     if (
       last &&
@@ -229,17 +249,19 @@ function buildTtsBodies(
       last.speed === v.speed &&
       last.volume === v.volume
     )
-      last.text += ` ${part}`;
+      last.text += ` ${s.text}`;
     else
-      runs.push({ ref: v.ref, speed: v.speed, volume: v.volume, text: part });
+      runs.push({ ref: v.ref, speed: v.speed, volume: v.volume, text: s.text });
   });
-  return runs.map((r) => ({
-    model,
-    speed: r.speed,
-    volume: r.volume,
-    text: r.text,
-    referenceIds: r.ref ? [r.ref] : [],
-  }));
+  return runs.flatMap((r) =>
+    chunks(r.text).map((part) => ({
+      model,
+      speed: r.speed,
+      volume: r.volume,
+      text: part,
+      referenceIds: r.ref ? [r.ref] : [],
+    })),
+  );
 }
 
 async function synthesize(
