@@ -11,6 +11,7 @@ const SECTIONS: LegalDocSection[] = [
       { title: "COLLECTION_AUTO_TITLE", para: "COLLECTION_AUTO" },
       { title: "COLLECTION_COOKIES_TITLE", para: "COLLECTION_COOKIES" },
       { title: "COLLECTION_ERRORS_TITLE", para: "COLLECTION_ERRORS" },
+      { title: "COLLECTION_DISCORD_TITLE", para: "COLLECTION_DISCORD" },
     ],
   },
   { title: "USE_TITLE", para: "USE_CONTENT" },
