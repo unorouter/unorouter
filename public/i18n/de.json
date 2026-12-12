@@ -5059,7 +5059,8 @@
     "PRESET_REASONING_EFFORT_HINT": "Wie intensiv das Modell vor der Antwort nachdenkt. Die Einstellung im Chat überschreibt diesen Wert; leer bedeutet Modellstandard.",
     "LOREBOOK_ENTRIES_SET_ROLE": "Alle Rollen setzen",
     "PRESET_KEEP_SYSTEM_ROLES": "System-Rollen wie geschrieben senden",
-    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Sendet jede Systemnachricht als echte Systemnachricht an der Stelle, an die das Preset sie setzt, auch Ende-Injektionen. Überschreibt Modelle, bei denen Systemtext sonst in Nutzer-Nachrichten gefaltet wird (GLM, Kimi, DeepSeek, Gemini). Manche Anbieter lehnen eine Systemnachricht nach dem ersten Zug ab."
+    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Sendet jede Systemnachricht als echte Systemnachricht an der Stelle, an die das Preset sie setzt, auch Ende-Injektionen. Überschreibt Modelle, bei denen Systemtext sonst in Nutzer-Nachrichten gefaltet wird (GLM, Kimi, DeepSeek, Gemini). Manche Anbieter lehnen eine Systemnachricht nach dem ersten Zug ab.",
+    "DELETE_WITH_RELATED": "Mit Karten und Lorebooks löschen"
   },
   "ERRORS": {
     "MISSING_ENV": "Erforderliche Umgebungsvariable fehlt: {var}",

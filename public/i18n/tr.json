@@ -5059,7 +5059,8 @@
     "PRESET_REASONING_EFFORT_HINT": "Modelin yanıtlamadan önce ne kadar düşüneceği. Sohbet ayarı bunu geçersiz kılar; boş, modelin varsayılanı demektir.",
     "LOREBOOK_ENTRIES_SET_ROLE": "Tüm rolleri ayarla",
     "PRESET_KEEP_SYSTEM_ROLES": "Sistem rollerini yazıldığı gibi koru",
-    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Her sistem mesajını, ön ayarın koyduğu yerde gerçek bir sistem mesajı olarak gönderir, son eklemeler dahil. Sistem metninin normalde kullanıcı turlarına katlandığı modelleri (GLM, Kimi, DeepSeek, Gemini) geçersiz kılar. Bazı sağlayıcılar ilk turdan sonraki sistem mesajını reddeder."
+    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Her sistem mesajını, ön ayarın koyduğu yerde gerçek bir sistem mesajı olarak gönderir, son eklemeler dahil. Sistem metninin normalde kullanıcı turlarına katlandığı modelleri (GLM, Kimi, DeepSeek, Gemini) geçersiz kılar. Bazı sağlayıcılar ilk turdan sonraki sistem mesajını reddeder.",
+    "DELETE_WITH_RELATED": "Kartlar ve lorebook'larla birlikte sil"
   },
   "ERRORS": {
     "MISSING_ENV": "Gerekli env eksik: {var}",

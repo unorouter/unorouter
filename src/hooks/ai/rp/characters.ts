@@ -4,6 +4,7 @@ import { upsertLocalMedia } from "@/lib/db/client/data/media/media";
 import { jsPluginStore } from "@/lib/db/client/data/rp/js-plugins";
 import {
   characterStore,
+  dropCharactersWithRelated,
   findLocalLorebookCopy,
   insertLorebook,
   upsertLocalCardBundle,
@@ -39,6 +40,24 @@ export const useUpdateCharacterMutation = characters.useUpdate;
 export const useDeleteCharacterMutation = characters.useDelete;
 export const useDeleteCharactersMutation = characters.useDeleteMany;
 export const useDuplicateCharacterMutation = characters.useDuplicate;
+
+export const useDeleteCharactersWithRelatedMutation = () =>
+  useApiMutation({
+    mutationFn: async (ids: string[]) => {
+      await dropCharactersWithRelated(ids);
+      return { ids };
+    },
+    invalidates: [
+      queryKeys.characters(),
+      queryKeys.cards(),
+      queryKeys.lorebooks(),
+      queryKeys.jsPlugins(),
+    ],
+    onSuccess: (_data, ids, qc) => {
+      for (const id of ids)
+        qc.removeQueries({ queryKey: queryKeys.character(id) });
+    },
+  });
 
 async function saveMedia(
   mimeType: string,

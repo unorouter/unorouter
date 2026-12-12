@@ -5059,7 +5059,8 @@
     "PRESET_REASONING_EFFORT_HINT": "Quanto o modelo pensa antes de responder. A configuração da conversa substitui esta; vazio significa o padrão do modelo.",
     "LOREBOOK_ENTRIES_SET_ROLE": "Definir todos os papéis",
     "PRESET_KEEP_SYSTEM_ROLES": "Manter papéis de sistema como escritos",
-    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Envia cada mensagem de sistema como uma mensagem de sistema real onde o preset a coloca, incluindo injeções finais. Ignora modelos que normalmente dobram o texto de sistema em turnos de usuário (GLM, Kimi, DeepSeek, Gemini). Alguns provedores rejeitam uma mensagem de sistema depois do primeiro turno."
+    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Envia cada mensagem de sistema como uma mensagem de sistema real onde o preset a coloca, incluindo injeções finais. Ignora modelos que normalmente dobram o texto de sistema em turnos de usuário (GLM, Kimi, DeepSeek, Gemini). Alguns provedores rejeitam uma mensagem de sistema depois do primeiro turno.",
+    "DELETE_WITH_RELATED": "Excluir com cards e lorebooks"
   },
   "ERRORS": {
     "MISSING_ENV": "Variável de ambiente obrigatória ausente: {var}",

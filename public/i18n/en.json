@@ -5059,7 +5059,8 @@
     "PRESET_REASONING_EFFORT_HINT": "How much the model thinks before answering. The in-chat conversation setting overrides this; empty means the model's default.",
     "LOREBOOK_ENTRIES_SET_ROLE": "Set all roles",
     "PRESET_KEEP_SYSTEM_ROLES": "Keep system roles as written",
-    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Sends every system message as a real system message where the preset puts it, including end injections. Overrides models that normally get system text folded into user turns (GLM, Kimi, DeepSeek, Gemini). Some providers reject a system message after the first turn."
+    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Sends every system message as a real system message where the preset puts it, including end injections. Overrides models that normally get system text folded into user turns (GLM, Kimi, DeepSeek, Gemini). Some providers reject a system message after the first turn.",
+    "DELETE_WITH_RELATED": "Delete with cards and lorebooks"
   },
   "ERRORS": {
     "MISSING_ENV": "Missing required env: {var}",

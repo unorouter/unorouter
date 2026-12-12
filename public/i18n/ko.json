@@ -5059,7 +5059,8 @@
     "PRESET_REASONING_EFFORT_HINT": "모델이 답하기 전에 얼마나 깊이 생각할지 정합니다. 채팅 내 설정이 이 값을 덮어씁니다. 비워 두면 모델 기본값입니다.",
     "LOREBOOK_ENTRIES_SET_ROLE": "모든 역할 설정",
     "PRESET_KEEP_SYSTEM_ROLES": "시스템 역할을 그대로 유지",
-    "PRESET_KEEP_SYSTEM_ROLES_HINT": "모든 시스템 메시지를 프리셋이 둔 위치에서 진짜 시스템 메시지로 보냅니다. 끝부분 삽입도 포함됩니다. 보통 시스템 텍스트가 사용자 턴으로 합쳐지는 모델(GLM, Kimi, DeepSeek, Gemini)에도 적용됩니다. 첫 턴 이후의 시스템 메시지를 거부하는 제공자도 있습니다."
+    "PRESET_KEEP_SYSTEM_ROLES_HINT": "모든 시스템 메시지를 프리셋이 둔 위치에서 진짜 시스템 메시지로 보냅니다. 끝부분 삽입도 포함됩니다. 보통 시스템 텍스트가 사용자 턴으로 합쳐지는 모델(GLM, Kimi, DeepSeek, Gemini)에도 적용됩니다. 첫 턴 이후의 시스템 메시지를 거부하는 제공자도 있습니다.",
+    "DELETE_WITH_RELATED": "카드와 로어북까지 삭제"
   },
   "ERRORS": {
     "MISSING_ENV": "필수 환경 변수 누락: {var}",

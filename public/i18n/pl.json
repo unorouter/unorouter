@@ -5059,7 +5059,8 @@
     "PRESET_REASONING_EFFORT_HINT": "Jak intensywnie model myśli przed odpowiedzią. Ustawienie w czacie ma pierwszeństwo; puste oznacza domyślne ustawienie modelu.",
     "LOREBOOK_ENTRIES_SET_ROLE": "Ustaw wszystkie role",
     "PRESET_KEEP_SYSTEM_ROLES": "Zachowaj role systemowe w oryginale",
-    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Wysyła każdą wiadomość systemową jako prawdziwą wiadomość systemową tam, gdzie umieszcza ją preset, łącznie z wstrzyknięciami na końcu. Nadpisuje modele, w których tekst systemowy jest zwykle wtapiany w tury użytkownika (GLM, Kimi, DeepSeek, Gemini). Niektórzy dostawcy odrzucają wiadomość systemową po pierwszej turze."
+    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Wysyła każdą wiadomość systemową jako prawdziwą wiadomość systemową tam, gdzie umieszcza ją preset, łącznie z wstrzyknięciami na końcu. Nadpisuje modele, w których tekst systemowy jest zwykle wtapiany w tury użytkownika (GLM, Kimi, DeepSeek, Gemini). Niektórzy dostawcy odrzucają wiadomość systemową po pierwszej turze.",
+    "DELETE_WITH_RELATED": "Usuń razem z kartami i lorebookami"
   },
   "ERRORS": {
     "MISSING_ENV": "Brakująca wymagana zmienna env: {var}",

@@ -5059,7 +5059,8 @@
     "PRESET_REASONING_EFFORT_HINT": "Quanto il modello riflette prima di rispondere. L'impostazione della conversazione la sovrascrive; vuoto significa il valore predefinito del modello.",
     "LOREBOOK_ENTRIES_SET_ROLE": "Imposta tutti i ruoli",
     "PRESET_KEEP_SYSTEM_ROLES": "Mantieni i ruoli di sistema come scritti",
-    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Invia ogni messaggio di sistema come vero messaggio di sistema dove il preset lo mette, incluse le iniezioni finali. Ignora i modelli che di solito ripiegano il testo di sistema nei turni utente (GLM, Kimi, DeepSeek, Gemini). Alcuni provider rifiutano un messaggio di sistema dopo il primo turno."
+    "PRESET_KEEP_SYSTEM_ROLES_HINT": "Invia ogni messaggio di sistema come vero messaggio di sistema dove il preset lo mette, incluse le iniezioni finali. Ignora i modelli che di solito ripiegano il testo di sistema nei turni utente (GLM, Kimi, DeepSeek, Gemini). Alcuni provider rifiutano un messaggio di sistema dopo il primo turno.",
+    "DELETE_WITH_RELATED": "Elimina con schede e lorebook"
   },
   "ERRORS": {
     "MISSING_ENV": "Variabile d'ambiente richiesta mancante: {var}",

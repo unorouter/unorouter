@@ -5,12 +5,16 @@ import {
   cardLorebooks,
   cards,
   characters,
+  conversationCharacters,
+  conversationLorebooks,
   lorebookEntries,
   lorebooks,
+  media,
   personas,
   samplingPresets,
 } from "@/lib/db/schema/shared";
-import { asc, desc, eq } from "drizzle-orm";
+import { jsPlugins } from "@/lib/db/schema/client";
+import { and, asc, desc, eq, inArray, notInArray } from "drizzle-orm";
 import { getLocalDb } from "@/lib/db/client/client";
 import {
   makeTableStore,
@@ -254,4 +258,117 @@ export async function upsertLocalCardBundle(bundle: {
       orderIndex: row.orderIndex ?? 0,
     }),
   );
+}
+
+// Cards holding only these characters go with them, then those cards'
+// lorebooks no other card or other character's chat uses, the scripts
+// imported with them, and every image nothing left points at. Chats stay.
+export async function dropCharactersWithRelated(ids: string[]) {
+  const { db } = await requireLocalDb();
+  const cardIds = [
+    ...new Set(
+      (
+        await db
+          .select({ cardId: cardCharacters.cardId })
+          .from(cardCharacters)
+          .where(inArray(cardCharacters.characterId, ids))
+      ).map((r) => r.cardId),
+    ),
+  ];
+  const sharedCards = new Set(
+    (
+      await db
+        .select({ cardId: cardCharacters.cardId })
+        .from(cardCharacters)
+        .where(
+          and(
+            inArray(cardCharacters.cardId, cardIds),
+            notInArray(cardCharacters.characterId, ids),
+          ),
+        )
+    ).map((r) => r.cardId),
+  );
+  const doomedCards = cardIds.filter((id) => !sharedCards.has(id));
+  const bookIds = [
+    ...new Set(
+      (
+        await db
+          .select({ id: cardLorebooks.lorebookId })
+          .from(cardLorebooks)
+          .where(inArray(cardLorebooks.cardId, doomedCards))
+      ).map((r) => r.id),
+    ),
+  ];
+  const ownChats = db
+    .select({ convId: conversationCharacters.convId })
+    .from(conversationCharacters)
+    .where(inArray(conversationCharacters.characterId, ids));
+  const keptBooks = new Set(
+    [
+      ...(await db
+        .select({ id: cardLorebooks.lorebookId })
+        .from(cardLorebooks)
+        .where(
+          and(
+            inArray(cardLorebooks.lorebookId, bookIds),
+            notInArray(cardLorebooks.cardId, doomedCards),
+          ),
+        )),
+      ...(await db
+        .select({ id: conversationLorebooks.lorebookId })
+        .from(conversationLorebooks)
+        .where(
+          and(
+            inArray(conversationLorebooks.lorebookId, bookIds),
+            notInArray(conversationLorebooks.convId, ownChats),
+          ),
+        )),
+    ].map((r) => r.id),
+  );
+  const doomedBooks = bookIds.filter((id) => !keptBooks.has(id));
+
+  const charMedia = (c: {
+    avatarMediaId: string | null;
+    backgroundMediaId: string | null;
+    assets: { mediaId: string }[] | null;
+  }) => [
+    c.avatarMediaId,
+    c.backgroundMediaId,
+    ...(c.assets ?? []).map((a) => a.mediaId),
+  ];
+  const mediaCols = {
+    id: characters.id,
+    avatarMediaId: characters.avatarMediaId,
+    backgroundMediaId: characters.backgroundMediaId,
+    assets: characters.assets,
+  };
+  const allChars = await db.select(mediaCols).from(characters);
+  const books = await db
+    .select({ id: lorebooks.id, avatarMediaId: lorebooks.avatarMediaId })
+    .from(lorebooks);
+  const personaMedia = await db
+    .select({ avatarMediaId: personas.avatarMediaId })
+    .from(personas);
+  const dropped = new Set(ids);
+  const droppedBooks = new Set(doomedBooks);
+  const candidates = [
+    ...allChars.filter((c) => dropped.has(c.id)).flatMap(charMedia),
+    ...books.filter((b) => droppedBooks.has(b.id)).map((b) => b.avatarMediaId),
+  ];
+  const stillUsed = new Set([
+    ...allChars.filter((c) => !dropped.has(c.id)).flatMap(charMedia),
+    ...books.filter((b) => !droppedBooks.has(b.id)).map((b) => b.avatarMediaId),
+    ...personaMedia.map((p) => p.avatarMediaId),
+  ]);
+  const doomedMedia = [
+    ...new Set(
+      candidates.filter((id): id is string => !!id && !stillUsed.has(id)),
+    ),
+  ];
+
+  await db.delete(cards).where(inArray(cards.id, doomedCards));
+  await db.delete(lorebooks).where(inArray(lorebooks.id, doomedBooks));
+  await db.delete(jsPlugins).where(inArray(jsPlugins.characterId, ids));
+  await db.delete(characters).where(inArray(characters.id, ids));
+  await db.delete(media).where(inArray(media.id, doomedMedia));
 }

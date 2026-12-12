@@ -6,17 +6,18 @@ import {
   useCharactersQuery,
   useDeleteCharacterMutation,
   useDeleteCharactersMutation,
+  useDeleteCharactersWithRelatedMutation,
   useDuplicateCharacterMutation,
   useImportCharacterCardMutation,
   useImportCharacterFromUrlMutation,
 } from "@/hooks/ai/rp/characters";
-import type { EditorState } from "@/lib/types";
+import type { EditorState, TranslationKey } from "@/lib/types";
+import { confirmChoice } from "@/components/ui/confirm";
 import type { CharacterExportFormat } from "@/lib/validation/rp";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useRpExportMutation } from "@/hooks/ai/rp/use-export-mutation";
 import {
-  confirmRpDelete,
   RpAvatar,
   RpEntityRow,
   rpFilter,
@@ -41,6 +42,7 @@ export function CharacterList(props: Props) {
   const deleteManyMut = useDeleteCharactersMutation();
   const [selectedIds, setSelectedIds] = useState<Set<string> | null>(null);
   const deleteMut = useDeleteCharacterMutation();
+  const deleteRelatedMut = useDeleteCharactersWithRelatedMutation();
   const duplicateMut = useDuplicateCharacterMutation();
   const importMut = useImportCharacterCardMutation();
   const importUrlMut = useImportCharacterFromUrlMutation();
@@ -54,14 +56,26 @@ export function CharacterList(props: Props) {
     c.description,
   ]);
 
+  const confirmDelete = (titleKey: TranslationKey, descKey: TranslationKey) =>
+    confirmChoice({
+      title: t(titleKey),
+      description: t(descKey),
+      confirmLabel: t("COMMON.DELETE"),
+      cancelLabel: t("COMMON.CANCEL"),
+      destructive: true,
+      altLabel: t("RP.DELETE_WITH_RELATED"),
+      altDestructive: true,
+    });
+
   const handleDeleteSelected = async (ids: string[]) => {
-    const ok = await confirmRpDelete(
-      t,
+    const choice = await confirmDelete(
       "COMMON.CONFIRM.DELETE_CHARACTERS_TITLE",
       "COMMON.CONFIRM.DELETE_CHARACTERS_DESC",
     );
-    if (!ok) return;
-    deleteManyMut.mutate(ids, { onSuccess: () => setSelectedIds(null) });
+    if (!choice) return;
+    const done = { onSuccess: () => setSelectedIds(null) };
+    if (choice === "alt") deleteRelatedMut.mutate(ids, done);
+    else deleteManyMut.mutate(ids, done);
   };
 
   const handleExport = (id: string, format: CharacterExportFormat) =>
@@ -167,13 +181,12 @@ export function CharacterList(props: Props) {
           }
           onDuplicate={() => duplicateMut.mutate(c.id)}
           onDelete={async () => {
-            const ok = await confirmRpDelete(
-              t,
+            const choice = await confirmDelete(
               "COMMON.CONFIRM.DELETE_CHARACTER_TITLE",
               "COMMON.CONFIRM.DELETE_CHARACTER_DESC",
             );
-            if (!ok) return;
-            deleteMut.mutate(c.id);
+            if (choice === "alt") deleteRelatedMut.mutate([c.id]);
+            else if (choice) deleteMut.mutate(c.id);
           }}
         />
       ))}

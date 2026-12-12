@@ -5059,7 +5059,8 @@
     "PRESET_REASONING_EFFORT_HINT": "模型回答前思考的深度。聊天内设置会覆盖此项；留空表示使用模型默认值。",
     "LOREBOOK_ENTRIES_SET_ROLE": "设置全部角色",
     "PRESET_KEEP_SYSTEM_ROLES": "按原样保留系统角色",
-    "PRESET_KEEP_SYSTEM_ROLES_HINT": "在预设放置的位置，把每条系统消息作为真正的系统消息发送，包括末尾注入。会覆盖通常把系统文本并入用户轮次的模型（GLM、Kimi、DeepSeek、Gemini）。有些提供商会拒绝第一轮之后的系统消息。"
+    "PRESET_KEEP_SYSTEM_ROLES_HINT": "在预设放置的位置，把每条系统消息作为真正的系统消息发送，包括末尾注入。会覆盖通常把系统文本并入用户轮次的模型（GLM、Kimi、DeepSeek、Gemini）。有些提供商会拒绝第一轮之后的系统消息。",
+    "DELETE_WITH_RELATED": "连同卡片和世界书一起删除"
   },
   "ERRORS": {
     "MISSING_ENV": "缺少必需的环境变量：{var}",
