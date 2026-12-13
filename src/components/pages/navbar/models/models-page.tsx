@@ -7,6 +7,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { useModelsFilter } from "@/hooks/ui/use-models-hook";
+import type { PricingCatalogData } from "@/openapi";
 import { ModelsUrlSync } from "./models-url-sync";
 import { DataTableId } from "@/lib/types/enums";
 import { createTableAtoms } from "@/store/data-table-store";
@@ -28,9 +29,9 @@ import { ModelsFilterSidebar } from "./filters/models-filter-sidebar";
 
 const modelsTableAtoms = createTableAtoms(DataTableId.MODELS);
 
-export function ModelsPage() {
+export function ModelsPage(props: { firstScreen: PricingCatalogData | null }) {
   const t = useTranslations();
-  const m = useModelsFilter();
+  const m = useModelsFilter(props.firstScreen);
   const router = useRouter();
   const clearFilters = useSetAtom(clearFiltersAtom);
   const isDirty = useAtomValue(isDirtyAtom);
@@ -90,11 +91,14 @@ export function ModelsPage() {
               footer starts in-viewport and hydration shoves it down (CLS). */}
           <div className="mt-4 min-h-svh">
             {m.filtered.length === 0 ? (
-              <ModelsEmpty
-                filtered={showReset}
-                count={activeFilterCount}
-                onReset={resetAll}
-              />
+              // The first screen slice can miss every row a URL filter wants.
+              m.partial ? null : (
+                <ModelsEmpty
+                  filtered={showReset}
+                  count={activeFilterCount}
+                  onReset={resetAll}
+                />
+              )
             ) : m.viewMode === "table" ? (
               <DataTable
                 id={DataTableId.MODELS}

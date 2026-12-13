@@ -9,6 +9,7 @@ import {
   type MockModel,
 } from "./chat-mock-view";
 import { ChatMockLazy } from "./chat-mock-lazy";
+import { RenderNear } from "@/components/elements/fx/render-near";
 
 export async function ChatSection() {
   const t = await getTranslations();
@@ -147,14 +148,18 @@ export async function ChatSection() {
       <div className="mx-auto max-w-360 px-6">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           <div className="relative order-2 lg:order-1">
-            {/* Static SSR shell (first paint, no FOUC); the lazy animated layer takes over
-                client-side and self-plays the demo. */}
-            <div className="lg:hidden">
-              <ChatMockView data={data} state={DEFAULT_MOCK_STATE} />
-            </div>
-            <div className="hidden lg:block">
-              <ChatMockLazy data={data} />
-            </div>
+            {/* Decorative and below the fold, so it mounts near the viewport in a
+                box of its final height. Phones get the static frame, wide screens
+                the self playing demo (the hidden box never intersects on phones,
+                so motion stays off them). */}
+            <RenderNear className="h-104">
+              <div className="lg:hidden">
+                <ChatMockView data={data} state={DEFAULT_MOCK_STATE} />
+              </div>
+              <RenderNear className="hidden h-104 lg:block" rootMargin="0px">
+                <ChatMockLazy data={data} />
+              </RenderNear>
+            </RenderNear>
             <div className="absolute -inset-px -z-10 rounded-xl bg-linear-to-br from-cyan-500/20 via-transparent to-cyan-500/10 opacity-60 blur-2xl" />
           </div>
 

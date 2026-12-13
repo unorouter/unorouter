@@ -3,13 +3,31 @@
 @import "shadcn/tailwind.css";
 
 /* Vendor theme classes, built from parts in lib/config/vendor-registry.ts. */
-@source inline("{bg,border}-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-500/{5,10,20}");
+@source inline(
+  "{bg,border}-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-500/{5,10,20}"
+);
 @source inline("{bg,border}-{blue,cyan,violet}-600/{5,10,20}");
 @source inline("{bg,border}-green-700/{5,10,20}");
-@source inline("text-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-700");
-@source inline("dark:text-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-300");
+@source inline(
+  "text-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-700"
+);
+@source inline(
+  "dark:text-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-300"
+);
 
 @custom-variant dark (&:is(.dark *));
+
+/* Fallback for --font-mono (layout.tsx). Each local face advances 0.6em like
+   JetBrains Mono, and the overrides are its 1020/300 vertical metrics. */
+@font-face {
+  font-family: "JetBrains Mono Local";
+  src:
+    local("Menlo"), local("DejaVu Sans Mono"), local("Liberation Mono"),
+    local("Droid Sans Mono"), local("Cousine"), local("Courier New");
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -257,15 +275,6 @@
   }
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
 @keyframes fadeIn {
   0% {
     opacity: 0;
@@ -290,27 +299,36 @@
 
 /* Utility animations */
 @utility animate-marquee {
-  animation: marquee 50s linear infinite;
+  animation: marquee-track 50s linear infinite;
 }
 
-@keyframes marquee-reverse {
+/* Footer badge rows. Slower than the model ticker because these are logos the
+   eye has to resolve, not a glanceable stream. The track moves by its own width
+   and a short copy of its head sits right after it, so -100% lands on the seam. */
+@keyframes marquee-track {
   0% {
-    transform: translateX(-50%);
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marquee-track-reverse {
+  0% {
+    transform: translateX(-100%);
   }
   100% {
     transform: translateX(0);
   }
 }
 
-/* Footer badge rows. Slower than the model ticker because these are logos the
-   eye has to resolve, not a glanceable stream. The track is duplicated in the
-   markup, so -50% lands exactly on the seam. */
 @utility animate-marquee-slow {
-  animation: marquee 80s linear infinite;
+  animation: marquee-track 80s linear infinite;
 }
 
 @utility animate-marquee-slow-reverse {
-  animation: marquee-reverse 80s linear infinite;
+  animation: marquee-track-reverse 80s linear infinite;
 }
 
 /* Pause on hover so a badge can actually be clicked. */
@@ -326,6 +344,7 @@
   .animate-marquee-slow,
   .animate-marquee-slow-reverse {
     animation: none;
+    width: auto;
     flex-wrap: wrap;
     justify-content: center;
   }

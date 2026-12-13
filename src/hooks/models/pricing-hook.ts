@@ -1,17 +1,21 @@
 "use client";
 
 import { buildGroupEntries } from "@/lib/api/pricing";
+import type { PricingCatalogData } from "@/openapi";
 import { useElysiaQuery } from "@/lib/react-query/hooks";
 import { queryKeys } from "@/lib/react-query/keys";
 import { rpc } from "@/lib/rpc";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { useEffect, useEffectEvent } from "react";
 
-export function usePricingBrowseQuery(enabled = true) {
+export function usePricingBrowseQuery(
+  enabled = true,
+  placeholder?: PricingCatalogData | null,
+) {
   return useElysiaQuery(
     queryKeys.pricingBrowse(),
     () => rpc.api.models.pricing.browse.get(),
-    { staleTime: "static", enabled },
+    { staleTime: "static", enabled, placeholderData: placeholder ?? undefined },
   );
 }
 

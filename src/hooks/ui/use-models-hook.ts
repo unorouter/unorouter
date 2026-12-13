@@ -1,7 +1,7 @@
 "use client";
 
 import { matchesModality } from "@/lib/api/model-modality";
-import type { RankedModel } from "@/openapi";
+import type { PricingCatalogData, RankedModel } from "@/openapi";
 import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
 import { useRankingsQuery } from "@/hooks/models/rankings-hook";
 import { dayjs } from "@/lib/utils/format/date";
@@ -62,8 +62,9 @@ function matchesFreeKeyword(query: string): boolean {
   });
 }
 
-export function useModelsFilter() {
-  const data = usePricingBrowseQuery().data;
+export function useModelsFilter(firstScreen?: PricingCatalogData | null) {
+  const browse = usePricingBrowseQuery(true, firstScreen);
+  const data = browse.data;
   const rankings = useRankingsQuery("week");
 
   const [search, setSearch] = useAtom(searchAtom);
@@ -166,5 +167,6 @@ export function useModelsFilter() {
     tabModels,
     filtered,
     rankMap,
+    partial: browse.isPlaceholderData,
   };
 }

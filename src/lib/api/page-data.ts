@@ -1,5 +1,6 @@
 import { env } from "@/lib/config/env";
-import { getRankings, getTopUpInfo } from "@/openapi";
+import { getRankings, getTopUpInfo, type PricingCatalogData } from "@/openapi";
+import { sortModels } from "@/lib/api/model-sort";
 import { queryKeys } from "@/lib/react-query/keys";
 import { hasRealVendor, modelMatchesSlug, unwrap } from "@/lib/utils/base";
 import { fetchPerfSummary } from "@/server/models/perf-metrics/perf-metrics.service";
@@ -96,17 +97,31 @@ async function seedCatalogClient() {
   return { qc, browse };
 }
 
+// Only the first screen of the table ships in the HTML. Dehydrating the whole
+// catalog plus rankings and perf put about 680 KB of JSON into every response,
+// so the browser fetches the rest after hydration.
+const FIRST_SCREEN_ROWS = 40;
+
 export async function getModelsPageData() {
   // The browse grid keeps the routable catalog, but the vendor links come from
   // the offline-inclusive one: a vendor whose every lane is down still has a
   // page, and dropping it leaves its model pages with no inbound link at all.
-  const [seeded, everyVendor] = await Promise.all([
-    seedCatalogClient(),
+  const [browse, everyVendor] = await Promise.all([
+    getCatalog(true),
     getCatalog(false, true).catch(() => null),
   ]);
+  const firstScreen: PricingCatalogData = {
+    counts: browse.counts,
+    vendors: browse.vendors,
+    supported_endpoint: null,
+    models: sortModels(browse.models, (m) => m, ["newest"], new Map()).slice(
+      0,
+      FIRST_SCREEN_ROWS,
+    ),
+  };
   return {
-    dehydrated: dehydrate(seeded.qc),
-    topModels: seeded.browse.models
+    firstScreen,
+    topModels: browse.models
       .filter((m) => m.type === "text")
       .slice(0, 24)
       .map((m) => ({
@@ -115,9 +130,7 @@ export async function getModelsPageData() {
         description: m.description ?? null,
       })),
     vendorNames: [
-      ...new Set(
-        (everyVendor?.models ?? seeded.browse.models).map((m) => m.vendor),
-      ),
+      ...new Set((everyVendor?.models ?? browse.models).map((m) => m.vendor)),
     ].sort((a, b) => a.localeCompare(b)),
   };
 }
@@ -139,6 +152,7 @@ export async function getComparePageData(slugs: readonly string[]) {
 export function emptyPageData() {
   return {
     dehydrated: dehydrate(new QueryClient()),
+    firstScreen: null,
     topModels: [],
     models: [],
     missing: false,
