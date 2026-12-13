@@ -1,10 +1,9 @@
 # After every sync: drop the edge copies of the rendered HTML so no page outlives the build it
-# names chunks from (the HTML cache rules keep anonymous pages up to a day, CDN-Cache-Control in
+# names chunks from (the HTML cache rule keeps anonymous pages up to a day, CDN-Cache-Control in
 # src/proxy.ts). PostSync fires once the Deployment is healthy, so the next fetch renders on the
 # new pods. Only the locale prefixes and the homes, never /_next/static and never everything.
 # Token: OpenBao edge-purge (a copy of cloudflare-edge purge_token), Cache Purge on unorouter.com
-# only. Egress: infra
-# services/networkpolicies.yaml edge-purge.
+# only. Egress: infra services/networkpolicies.yaml edge-purge.
 apiVersion: batch/v1
 kind: Job
 metadata:

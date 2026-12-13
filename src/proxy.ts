@@ -87,14 +87,14 @@ export default function proxy(request: NextRequest) {
       "Cache-Control",
       "public, max-age=0, stale-while-revalidate=600, stale-if-error=86400",
     );
-    // Edge only; the HTML cache rules respect it, and every deploy purges the cached HTML.
+    // Edge only. The one HTML cache rule respects it, so a page without a time is never stored.
     const seconds = edgeSeconds(routeOf(request));
-    if (seconds) {
-      response.headers.set(
-        "CDN-Cache-Control",
-        `public, max-age=${seconds}, stale-while-revalidate=${seconds}, stale-if-error=86400`,
-      );
-    }
+    response.headers.set(
+      "CDN-Cache-Control",
+      seconds
+        ? `public, max-age=${seconds}, stale-while-revalidate=${seconds}, stale-if-error=86400`
+        : "no-store",
+    );
   }
   return response;
 }
