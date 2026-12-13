@@ -369,8 +369,10 @@
       "TABLE": "תצוגת טבלה"
     },
     "META": {
-      "TITLE": "מודלים של AI ו-LLM חינמיים: מחירים, הקשר ומגבלות | {appName}",
-      "DESCRIPTION": "כל מודל AI במקום אחד. GPT, Claude, Gemini, DeepSeek ועוד. השתמשו בהם בקוד שלכם או בכל לקוח צ'אט AI תואם OpenAI. אותו מחיר לשניהם.",
+      "TITLE": "API למודלי AI חינמיים, מחירים ומגבלות | {appName}",
+      "TITLE_COUNT": "{count}+ מודלי AI, API חינמי ל-LLM ומחירים | {appName}",
+      "DESCRIPTION": "השוו GPT, Claude, Gemini, DeepSeek ועוד עם מחירים עדכניים ומגבלות הקשר. רבים מהם חינמיים. מפתח API אחד תואם OpenAI.",
+      "DESCRIPTION_COUNT": "השוו {count}+ מודלי AI כמו GPT, Claude, Gemini ו-DeepSeek עם מחירים עדכניים ומגבלות הקשר. רבים חינמיים, כולם ב-API אחד תואם OpenAI.",
       "KEYWORDS": "מודלי AI, ספריית מודלים, תמחור AI, מודלי GPT, מודלי Claude, מודלי Gemini, מודלי DeepSeek, השוואת מודלי AI, API רב-מודלי, מודלי צ'אט AI"
     },
     "BADGE": "ספריית מודלים",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "מסגרת פרטיות המידע בין האיחוד האירופי לארה״ב",
       "BASIS_SCC": "סעיפים חוזיים סטנדרטיים",
       "UNKNOWN": "אין מידע על הגנת מידע עבור ספק זה"
-    }
+    },
+    "DIRECTORY_TITLE": "כל המודלים"
   },
   "RANKINGS": {
     "META": {

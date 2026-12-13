@@ -369,8 +369,10 @@
       "TABLE": "Tampilan tabel"
     },
     "META": {
-      "TITLE": "Model AI dan LLM Gratis: Harga, Konteks, dan Batas | {appName}",
-      "DESCRIPTION": "Semua model AI di satu tempat: GPT, Claude, Gemini, DeepSeek, dan lainnya. Pakai di kode Anda atau klien obrolan kompatibel OpenAI, dengan harga yang sama.",
+      "TITLE": "API model AI gratis, harga dan batas konteks | {appName}",
+      "TITLE_COUNT": "{count}+ model AI, API LLM gratis dan harga | {appName}",
+      "DESCRIPTION": "Bandingkan GPT, Claude, Gemini, DeepSeek, dan lainnya dengan harga langsung dan batas konteks. Banyak yang gratis. Satu kunci API kompatibel OpenAI.",
+      "DESCRIPTION_COUNT": "Bandingkan {count}+ model AI seperti GPT, Claude, Gemini, dan DeepSeek dengan harga langsung dan batas konteks. Banyak gratis, semua di satu API kompatibel OpenAI.",
       "KEYWORDS": "model AI, perpustakaan model, harga AI, model GPT, model Claude, model Gemini, model DeepSeek, perbandingan model AI, API multi-model, model chat AI"
     },
     "BADGE": "Perpustakaan Model",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "Kerangka Privasi Data UE-AS",
       "BASIS_SCC": "Klausul kontrak standar",
       "UNKNOWN": "Tidak ada informasi perlindungan data untuk penyedia ini"
-    }
+    },
+    "DIRECTORY_TITLE": "Semua model"
   },
   "RANKINGS": {
     "META": {

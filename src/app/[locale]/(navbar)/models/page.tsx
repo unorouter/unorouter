@@ -1,27 +1,64 @@
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import {
+  directoryModels,
+  ModelsDirectory,
+} from "@/components/pages/navbar/models/models-directory";
 import { ModelsPage } from "@/components/pages/navbar/models/models-page";
 import { Link, localeUrl } from "@/i18n/navigation";
 import { emptyPageData, getModelsPageData } from "@/lib/api/page-data";
 import { APP_VALUES } from "@/lib/config/constants";
 import { JsonLd } from "@/lib/seo/json-ld";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { getPageMetadata, ogBadge } from "@/lib/seo/metadata";
 import {
   buildBreadcrumbListSchema,
   buildCollectionPageSchema,
 } from "@/lib/seo/structured-data";
 import { modelSlug, vendorSlug } from "@/lib/utils/base";
 import { serverLocale } from "@/lib/utils/server";
+import { getCatalog } from "@/server/models/pricing/pricing.service";
 import { HydrationBoundary } from "@tanstack/react-query";
+import type { Locale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
-export function generateMetadata(props: {
+// Offline models keep their pages, so they count and get a link too.
+async function getDirectory() {
+  const catalog = await getCatalog(false, true).catch(() => null);
+  const groups = directoryModels(catalog?.models ?? []);
+  const total = groups.reduce((sum, g) => sum + g.models.length, 0);
+  // Rounded down so the snippet stays stable while the catalog moves.
+  return { groups, count: total >= 100 ? Math.floor(total / 50) * 50 : 0 };
+}
+
+async function metaCopy(locale: Locale) {
+  const t = await getTranslations({ locale });
+  const directory = await getDirectory();
+  const values = { ...APP_VALUES, count: directory.count };
+  return {
+    directory,
+    keywords: t("MODELS.META.KEYWORDS", APP_VALUES),
+    title:
+      directory.count > 0
+        ? t("MODELS.META.TITLE_COUNT", values)
+        : t("MODELS.META.TITLE", APP_VALUES),
+    description:
+      directory.count > 0
+        ? t("MODELS.META.DESCRIPTION_COUNT", values)
+        : t("MODELS.META.DESCRIPTION", APP_VALUES),
+  };
+}
+
+export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
 }) {
-  return pageMetadata({
-    props,
-    namespace: "MODELS",
+  const locale = await serverLocale(props);
+  const copy = await metaCopy(locale);
+  return getPageMetadata({
+    locale,
     href: "/models",
-    badge: "sponsor",
+    title: copy.title,
+    description: copy.description,
+    keywords: copy.keywords,
+    ogImage: ogBadge("sponsor", locale),
   });
 }
 
@@ -29,8 +66,10 @@ export default async function Page(props: {
   params: Promise<{ locale: string }>;
 }) {
   const locale = await serverLocale(props);
+  const pageData = getModelsPageData().catch(() => emptyPageData());
   const t = await getTranslations({ locale });
-  const data = await getModelsPageData().catch(() => emptyPageData());
+  const copy = await metaCopy(locale);
+  const data = await pageData;
   const topModels = data.topModels;
 
   return (
@@ -45,8 +84,8 @@ export default async function Page(props: {
       <JsonLd
         id="models-collection"
         data={buildCollectionPageSchema({
-          name: t("MODELS.META.TITLE", APP_VALUES),
-          description: t("MODELS.META.DESCRIPTION"),
+          name: copy.title,
+          description: copy.description,
           url: localeUrl(locale, "/models"),
           items: topModels
             .filter((m) => vendorSlug(m.vendorName))
@@ -65,6 +104,11 @@ export default async function Page(props: {
       <HydrationBoundary state={data.dehydrated}>
         <ModelsPage />
       </HydrationBoundary>
+
+      <ModelsDirectory
+        title={t("MODELS.DIRECTORY_TITLE")}
+        groups={copy.directory.groups}
+      />
 
       {data.vendorNames.length > 0 && (
         <section className="border-border/50 border-t px-4 py-8 md:px-6">

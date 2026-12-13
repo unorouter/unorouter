@@ -1,8 +1,9 @@
 "use client";
 
 import { vendorHref } from "@/components/pages/navbar/models/detail/resolve-slug";
+import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { Link } from "@/i18n/navigation";
-import { modelHref } from "@/lib/utils/base";
+import { hasRealVendor, modelHref } from "@/lib/utils/base";
 import { cn } from "@/lib/utils";
 
 type EntityLinkBaseProps = {
@@ -12,14 +13,24 @@ type EntityLinkBaseProps = {
 
 type ModelLinkProps = EntityLinkBaseProps & {
   modelName: string;
-  vendor?: string;
 };
 
 export function ModelLink(props: ModelLinkProps) {
+  const catalog = usePricingCatalogQuery();
+  // Usage logs carry context variants like "claude-opus-5[1m]" that have no page of their own.
+  const name = props.modelName.replace(/\[[^\]]*\]$/, "");
+  // Usage logs outlive the catalog, and a retired model's page is a 404.
+  const live = catalog.data?.models.find((m) => m.model_name === name);
+  if (!live) {
+    return (
+      <span className={props.className}>
+        {props.children ?? props.modelName}
+      </span>
+    );
+  }
   return (
     <Link
-      // Usage logs carry context variants like "claude-opus-5[1m]" that have no page of their own.
-      href={modelHref(props.modelName.replace(/\[[^\]]*\]$/, ""), props.vendor)}
+      href={modelHref(live.model_name, live.vendor)}
       // Every prefetch is a full server render of a model page. One open rankings tab fired
       // about 1,000 a minute (365,000 a day site wide) and took a gateway pod to its memory limit.
       prefetch={false}
@@ -38,6 +49,11 @@ type VendorLinkProps = EntityLinkBaseProps & {
 };
 
 export function VendorLink(props: VendorLinkProps) {
+  if (!hasRealVendor(props.vendor)) {
+    return (
+      <span className={props.className}>{props.children ?? props.vendor}</span>
+    );
+  }
   return (
     <Link
       href={vendorHref(props.vendor)}

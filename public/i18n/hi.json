@@ -369,8 +369,10 @@
       "TABLE": "तालिका दृश्य"
     },
     "META": {
-      "TITLE": "AI मॉडल और मुफ़्त LLM: कीमतें, कॉन्टेक्स्ट और लिमिट | {appName}",
-      "DESCRIPTION": "हर AI मॉडल एक जगह: GPT, Claude, Gemini, DeepSeek और बहुत कुछ। अपने कोड में या किसी भी OpenAI-संगत चैट क्लाइंट में इस्तेमाल करें, दोनों के लिए वही कीमत।",
+      "TITLE": "मुफ़्त AI मॉडल API, कीमतें और सीमाएँ | {appName}",
+      "TITLE_COUNT": "{count}+ AI मॉडल, मुफ़्त LLM API और कीमतें | {appName}",
+      "DESCRIPTION": "GPT, Claude, Gemini, DeepSeek और अन्य मॉडलों की लाइव कीमतें और कॉन्टेक्स्ट सीमाएँ देखें। कई मुफ़्त हैं। एक OpenAI-संगत API कुंजी।",
+      "DESCRIPTION_COUNT": "GPT, Claude, Gemini और DeepSeek जैसे {count}+ AI मॉडलों की लाइव कीमतें और कॉन्टेक्स्ट सीमाएँ देखें। कई मुफ़्त, सभी एक OpenAI-संगत API पर।",
       "KEYWORDS": "AI मॉडल, मॉडल लाइब्रेरी, AI मूल्य निर्धारण, GPT मॉडल, Claude मॉडल, Gemini मॉडल, DeepSeek मॉडल, AI मॉडल तुलना, मल्टी-मॉडल API, AI चैट मॉडल"
     },
     "BADGE": "मॉडल लाइब्रेरी",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "EU-US डेटा प्राइवेसी फ्रेमवर्क",
       "BASIS_SCC": "मानक संविदात्मक खंड",
       "UNKNOWN": "इस प्रदाता के लिए डेटा सुरक्षा जानकारी उपलब्ध नहीं है"
-    }
+    },
+    "DIRECTORY_TITLE": "सभी मॉडल"
   },
   "RANKINGS": {
     "META": {

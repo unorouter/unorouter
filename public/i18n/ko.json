@@ -369,8 +369,10 @@
       "TABLE": "테이블 보기"
     },
     "META": {
-      "TITLE": "AI 모델과 무료 LLM: 가격, 컨텍스트, 제한 | {appName}",
-      "DESCRIPTION": "모든 AI 모델을 한곳에. GPT, Claude, Gemini, DeepSeek 등. 코드에서, 또는 OpenAI 호환 AI 채팅 클라이언트 어디에서나 사용하세요. 둘 다 같은 가격.",
+      "TITLE": "무료 AI 모델 API, 가격과 컨텍스트 한도 | {appName}",
+      "TITLE_COUNT": "{count}개 이상 AI 모델, 무료 LLM API와 가격 | {appName}",
+      "DESCRIPTION": "GPT, Claude, Gemini, DeepSeek 등을 실시간 가격과 컨텍스트 한도로 비교하세요. 다수가 무료입니다. OpenAI 호환 API 키 하나로 사용하세요.",
+      "DESCRIPTION_COUNT": "GPT, Claude, Gemini, DeepSeek 등 {count}개 이상의 AI 모델을 실시간 가격과 컨텍스트 한도로 비교하세요. 다수가 무료이며 모두 OpenAI 호환 API로 제공됩니다.",
       "KEYWORDS": "AI 모델, 모델 라이브러리, AI 요금, GPT 모델, Claude 모델, Gemini 모델, DeepSeek 모델, AI 모델 비교, 멀티 모델 API, AI 채팅 모델"
     },
     "BADGE": "모델 라이브러리",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "EU 미국 데이터 프라이버시 프레임워크",
       "BASIS_SCC": "표준계약조항",
       "UNKNOWN": "이 제공업체의 데이터 보호 정보가 없습니다"
-    }
+    },
+    "DIRECTORY_TITLE": "전체 모델"
   },
   "RANKINGS": {
     "META": {

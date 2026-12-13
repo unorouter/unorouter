@@ -75,6 +75,7 @@ export function ModelConsentSection(props: {
       )}
       <Link
         href={{ pathname: "/consents", query: { model: props.model } }}
+        rel="nofollow"
         className="text-primary mt-2 inline-block text-xs underline-offset-4 hover:underline"
       >
         {t("MODELS.VIEW_DETAILS")}

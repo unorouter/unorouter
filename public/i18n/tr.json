@@ -369,8 +369,10 @@
       "TABLE": "Tablo görünümü"
     },
     "META": {
-      "TITLE": "Yapay Zeka Modelleri ve Ücretsiz LLM: Fiyat, Bağlam, Limit | {appName}",
-      "DESCRIPTION": "Tüm yapay zeka modelleri tek yerde: GPT, Claude, Gemini, DeepSeek ve fazlası. Kodunuzda ya da OpenAI uyumlu her sohbet istemcisinde aynı fiyatla kullanın.",
+      "TITLE": "Ücretsiz yapay zeka modelleri API, fiyatlar | {appName}",
+      "TITLE_COUNT": "{count}+ yapay zeka modeli, ücretsiz LLM API | {appName}",
+      "DESCRIPTION": "GPT, Claude, Gemini, DeepSeek ve daha fazlasını canlı fiyatlar ve bağlam limitleriyle karşılaştırın. Çoğu ücretsiz. OpenAI uyumlu tek API anahtarı.",
+      "DESCRIPTION_COUNT": "GPT, Claude, Gemini ve DeepSeek gibi {count}+ yapay zeka modelini canlı fiyatlar ve bağlam limitleriyle karşılaştırın. Çoğu ücretsiz, hepsi tek OpenAI uyumlu API'de.",
       "KEYWORDS": "AI modelleri, model kütüphanesi, AI fiyatlandırması, GPT modelleri, Claude modelleri, Gemini modelleri, DeepSeek modelleri, AI model karşılaştırması, çoklu model API, AI sohbet modelleri"
     },
     "BADGE": "Model Kütüphanesi",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "AB-ABD Veri Gizliliği Çerçevesi",
       "BASIS_SCC": "Standart sözleşme maddeleri",
       "UNKNOWN": "Bu sağlayıcı için veri koruma bilgisi yok"
-    }
+    },
+    "DIRECTORY_TITLE": "Tüm modeller"
   },
   "RANKINGS": {
     "META": {

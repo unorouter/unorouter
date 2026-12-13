@@ -15,6 +15,12 @@ function localizedPath(
   return `/${locale}${parent}${isDynamic ? "/" : ""}`;
 }
 
+// Crawlers request non-ASCII paths percent-encoded, so list both spellings.
+function addPath(set: Set<string>, path: string) {
+  set.add(path);
+  set.add(encodeURI(path));
+}
+
 function buildDisallowList(): string[] {
   // /*_rsc=: Googlebot executes Next's Link prefetches while rendering and each
   // fetch counts as a crawl. They were 72% of all crawl requests in Search
@@ -25,14 +31,19 @@ function buildDisallowList(): string[] {
   for (const route of privateRoutes.static) {
     for (const locale of routing.locales) {
       const path = localizedPath(route, locale, false);
-      disallow.add(`${path}$`);
-      disallow.add(`${path}/`);
+      addPath(disallow, `${path}$`);
+      addPath(disallow, `${path}/`);
+      addPath(disallow, `${path}?`);
     }
   }
   for (const route of privateRoutes.dynamicParents) {
     for (const locale of routing.locales) {
-      disallow.add(localizedPath(route, locale, true));
+      addPath(disallow, localizedPath(route, locale, true));
     }
+  }
+  for (const locale of routing.locales) {
+    // Filter and search states of the index, its canonical is the bare URL.
+    addPath(disallow, `${localizedPath("/models", locale, false)}?`);
   }
   return Array.from(disallow).sort();
 }
@@ -42,7 +53,7 @@ function buildAllowList(): string[] {
   const allow = new Set<string>(["/api/ops/badge/"]);
   for (const route of privateRoutes.publicChildren) {
     for (const locale of routing.locales) {
-      allow.add(localizedPath(route, locale, false));
+      addPath(allow, localizedPath(route, locale, false));
     }
   }
   return Array.from(allow).sort();

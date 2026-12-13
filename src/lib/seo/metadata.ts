@@ -35,9 +35,12 @@ export const MODEL_PAGE_LOCALES = [
 ] as const satisfies readonly Locale[];
 
 function buildAlternateLanguages(
+  locale: Locale,
   href: Pathname,
   locales: readonly Locale[] = routing.locales,
-): Record<string, string> {
+): Record<string, string> | undefined {
+  // A page outside its own hreflang set would break reciprocity for the whole cluster.
+  if (!locales.includes(locale)) return undefined;
   const languages: Record<string, string> = {};
   for (const loc of locales) {
     languages[loc] = getPathname({ locale: loc, href });
@@ -162,7 +165,11 @@ export function getPageMetadata(params: MetadataParams): Metadata {
     other: { "google-adsense-account": "ca-pub-8476786816449555" },
     alternates: {
       canonical: canonicalPath,
-      languages: buildAlternateLanguages(canonicalTarget, params.locales),
+      languages: buildAlternateLanguages(
+        params.locale,
+        canonicalTarget,
+        params.locales,
+      ),
       types: {
         "application/rss+xml": `/${params.locale}/blog/feed.xml`,
       },

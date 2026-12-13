@@ -1,5 +1,6 @@
 import { localeUrl } from "@/i18n/navigation";
 import { vendorDisplayName } from "@/lib/api/pricing";
+import { hasRealVendor } from "@/lib/utils/base";
 import type { PricingCatalogDetail } from "@/openapi";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { ogBadge } from "@/lib/seo/metadata";
@@ -25,7 +26,9 @@ export async function ModelSchema(props: {
   const model = props.model;
   const t = await getTranslations({ locale: props.locale });
   const url = localeUrl(props.locale, canonicalHref(props.canonical));
-  const vendorUrl = localeUrl(props.locale, vendorHref(model.vendor));
+  const vendorUrl = hasRealVendor(model.vendor)
+    ? localeUrl(props.locale, vendorHref(model.vendor))
+    : localeUrl(props.locale, "/models");
 
   const description = model.description ?? props.fallbackDescription;
 

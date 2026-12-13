@@ -1,4 +1,5 @@
 import { getAllPostsSorted, translated } from "@/components/pages/blog/posts";
+import { localeUrl } from "@/i18n/navigation";
 import { APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { getSeoTimestamps } from "@/lib/seo/metadata";
@@ -14,7 +15,7 @@ export async function GET(
   const locale = await serverLocale(props);
   const t = await getTranslations({ locale });
   const posts = getAllPostsSorted();
-  const siteUrl = `${env.siteOrigin}/${locale}/blog`;
+  const siteUrl = `${env.siteOrigin}${localeUrl(locale, "/blog")}`;
 
   const feed = new Feed({
     title: t("BLOG.RSS_TITLE", APP_VALUES),
@@ -28,7 +29,7 @@ export async function GET(
 
   for (const post of posts) {
     const ts = getSeoTimestamps(`blog/${post.slug}`);
-    const url = `${env.siteOrigin}/${locale}/blog/${post.slug}`;
+    const url = `${env.siteOrigin}${localeUrl(locale, { pathname: "/blog/[slug]", params: { slug: post.slug } })}`;
     const { title, description, author } = translated(t, post);
     feed.addItem({
       title,

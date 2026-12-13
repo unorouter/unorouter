@@ -369,8 +369,10 @@
       "TABLE": "Visão de tabela"
     },
     "META": {
-      "TITLE": "Modelos de IA e LLMs grátis: preços, contexto e limites | {appName}",
-      "DESCRIPTION": "Todos os modelos de IA em um só lugar: GPT, Claude, Gemini, DeepSeek e mais. Use no seu código ou em qualquer cliente de chat compatível com OpenAI.",
+      "TITLE": "API de modelos de IA grátis, preços e limites | {appName}",
+      "TITLE_COUNT": "{count}+ modelos de IA, API LLM grátis e preços | {appName}",
+      "DESCRIPTION": "Compare GPT, Claude, Gemini, DeepSeek e mais com preços ao vivo e limites de contexto. Muitos são grátis. Uma só chave de API compatível com OpenAI.",
+      "DESCRIPTION_COUNT": "Compare {count}+ modelos de IA como GPT, Claude, Gemini e DeepSeek com preços ao vivo e limites de contexto. Muitos grátis, todos em uma API compatível com OpenAI.",
       "KEYWORDS": "modelos de IA, biblioteca de modelos, preços de IA, modelos GPT, modelos Claude, modelos Gemini, modelos DeepSeek, comparação de modelos de IA, API multi-modelo, modelos de chat de IA"
     },
     "BADGE": "Biblioteca de modelos",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "Data Privacy Framework UE-EUA",
       "BASIS_SCC": "Cláusulas contratuais-padrão",
       "UNKNOWN": "Sem informações de proteção de dados para este provedor"
-    }
+    },
+    "DIRECTORY_TITLE": "Todos os modelos"
   },
   "RANKINGS": {
     "META": {

@@ -146,9 +146,12 @@ export function hasRealVendor(vendorName: string): boolean {
   return Boolean(slug) && slug !== "unknown";
 }
 
+// A model with no real vendor lives at the flat /models/<slug> URL.
 export function modelHref(name: string, vendorName?: string) {
-  const vendor = vendorName ? vendorSlug(vendorName) : "";
-  const slug = [vendor || "unknown", modelSlug(name)];
+  const slug =
+    vendorName && hasRealVendor(vendorName)
+      ? [vendorSlug(vendorName), modelSlug(name)]
+      : [modelSlug(name)];
   return { pathname: "/models/[...slug]" as const, params: { slug } };
 }
 

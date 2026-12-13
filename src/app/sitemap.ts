@@ -43,7 +43,15 @@ const privateSet = new Set<string>([
 // next.config.ts redirects this permanently, so it is not a canonical URL.
 const REDIRECTED_ROUTES = new Set<string>(["/docs"]);
 // noindex pages stay crawlable (no robots.txt block) so Google can read the noindex.
-const NOINDEX_ROUTES = new Set<string>(["/impressum", "/consents"]);
+const NOINDEX_ROUTES = new Set<string>(["/impressum"]);
+// App shells that render nothing a crawler can read.
+const THIN_ROUTES = new Set<string>(["/chat", "/image", "/status"]);
+const LEGAL_DATES: Partial<Record<StaticRoute, SeoTimestampSlug>> = {
+  "/privacy": "legal/privacy",
+  "/terms": "legal/terms",
+  "/refund": "legal/refund",
+  "/aup": "legal/aup",
+};
 
 const docUrlSet = new Set<string>(
   DOCS_REGISTRY.map((doc) =>
@@ -75,10 +83,21 @@ function localizedEntries(
   }));
 }
 
-function sectionOptions(route: StaticRoute): EntryOptions {
-  return route in SECTION_PRIORITIES
-    ? SECTION_PRIORITIES[route as keyof typeof SECTION_PRIORITIES]
-    : DEFAULT_PRIORITY;
+function sectionOptions(
+  route: StaticRoute,
+  lastModified: Partial<Record<StaticRoute, Date | SeoTimestampSlug>>,
+): EntryOptions {
+  const base =
+    route in SECTION_PRIORITIES
+      ? SECTION_PRIORITIES[route as keyof typeof SECTION_PRIORITIES]
+      : DEFAULT_PRIORITY;
+  return { ...base, lastModified: lastModified[route] };
+}
+
+function latest(dates: Iterable<Date | undefined>): Date | undefined {
+  let max: Date | undefined;
+  for (const d of dates) if (d && (!max || d > max)) max = d;
+  return max;
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -90,6 +109,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       !privateSet.has(route) &&
       !REDIRECTED_ROUTES.has(route) &&
       !NOINDEX_ROUTES.has(route) &&
+      !THIN_ROUTES.has(route) &&
       !docUrlSet.has(
         getPathname({ locale: routing.defaultLocale, href: route }),
       ),
@@ -132,9 +152,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   ];
 
+  const staticDates: Partial<Record<StaticRoute, Date | SeoTimestampSlug>> = {
+    ...LEGAL_DATES,
+    "/models": latest(nameToReleaseDate.values()),
+    "/blog": latest(
+      BLOG_REGISTRY.map((post) => {
+        const modified = getSeoTimestamps(`blog/${post.slug}`)?.modified;
+        return modified ? dayjs(modified).toDate() : undefined;
+      }),
+    ),
+  };
+
   return [
     ...topLevelRoutes.flatMap((route) =>
-      localizedEntries(route, sectionOptions(route)),
+      localizedEntries(route, sectionOptions(route, staticDates)),
     ),
     ...DOCS_REGISTRY.flatMap((doc) =>
       localizedEntries(doc.path, {
@@ -185,12 +216,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.5,
         changeFrequency: "weekly",
         locales: MODEL_PAGE_LOCALES,
-        lastModified: [a, b]
-          .map((name) => nameToReleaseDate.get(name))
-          .reduce<Date | undefined>(
-            (acc, d) => (d && (!acc || d > acc) ? d : acc),
-            undefined,
-          ),
+        lastModified: latest([a, b].map((name) => nameToReleaseDate.get(name))),
       }),
     ),
   ];

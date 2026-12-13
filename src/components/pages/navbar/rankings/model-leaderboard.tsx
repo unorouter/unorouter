@@ -41,7 +41,6 @@ function ModelList(props: { rows: RankedModel[] }) {
           <div className="min-w-0 flex-1">
             <ModelLink
               modelName={row.model_name}
-              vendor={row.vendor}
               className="text-foreground block truncate font-mono text-sm font-medium"
             >
               {row.model_name}

@@ -369,8 +369,10 @@
       "TABLE": "Dạng bảng"
     },
     "META": {
-      "TITLE": "Mô hình AI và LLM miễn phí: Giá, ngữ cảnh và giới hạn | {appName}",
-      "DESCRIPTION": "Mọi mô hình AI ở một nơi: GPT, Claude, Gemini, DeepSeek và hơn thế. Dùng trong mã hoặc ứng dụng trò chuyện tương thích OpenAI, cùng một mức giá.",
+      "TITLE": "API mô hình AI miễn phí, giá và giới hạn | {appName}",
+      "TITLE_COUNT": "{count}+ mô hình AI, API LLM miễn phí, bảng giá | {appName}",
+      "DESCRIPTION": "So sánh GPT, Claude, Gemini, DeepSeek và nhiều hơn với giá trực tiếp và giới hạn ngữ cảnh. Nhiều mô hình miễn phí. Một khóa API tương thích OpenAI.",
+      "DESCRIPTION_COUNT": "So sánh {count}+ mô hình AI như GPT, Claude, Gemini và DeepSeek với giá trực tiếp và giới hạn ngữ cảnh. Nhiều mô hình miễn phí, tất cả qua một API tương thích OpenAI.",
       "KEYWORDS": "mô hình AI, thư viện mô hình, giá AI, mô hình GPT, mô hình Claude, mô hình Gemini, mô hình DeepSeek, so sánh mô hình AI, API đa mô hình, mô hình chat AI"
     },
     "BADGE": "Thư viện mô hình",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "Khung bảo mật dữ liệu EU-Mỹ",
       "BASIS_SCC": "Điều khoản hợp đồng tiêu chuẩn",
       "UNKNOWN": "Không có thông tin bảo vệ dữ liệu cho nhà cung cấp này"
-    }
+    },
+    "DIRECTORY_TITLE": "Tất cả mô hình"
   },
   "RANKINGS": {
     "META": {

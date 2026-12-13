@@ -6,18 +6,18 @@ import {
   getCatalog,
   getModelByName,
 } from "@/server/models/pricing/pricing.service";
-import { modelMatchesSlug, modelSlug, vendorSlug } from "@/lib/utils/base";
+import {
+  hasRealVendor,
+  modelHref,
+  modelMatchesSlug,
+  vendorSlug,
+} from "@/lib/utils/base";
 
 export type ResolvedModel = {
   model: ModelDetailData;
   atCapacity: boolean;
   models: PricingCatalogModel[];
 };
-
-function modelSegment(slug: string[]): string {
-  if (slug.length !== 2) return "";
-  return slug[1] ?? "";
-}
 
 export const resolveSlug = cache(
   async (
@@ -29,20 +29,22 @@ export const resolveSlug = cache(
     | { kind: "retired"; vendor: string }
     | null
   > => {
-    const model = await resolveModel(modelSegment(slug));
-    if (model) return { kind: "model", model };
-    const vendor = await resolveVendor(slug);
-    if (vendor) return { kind: "vendor", vendor };
+    if (slug.length === 0 || slug.length > 2) return null;
     if (slug.length === 1) {
-      const legacy = await resolveModel(slug[0]);
-      if (legacy) return { kind: "redirect", model: legacy.model };
+      const vendor = await resolveVendor(slug[0]);
+      if (vendor) return { kind: "vendor", vendor };
     }
+    const segment = slug[slug.length - 1] ?? "";
     // Model ids are lowercase: a mistyped /DeepSeek/DeepSeek-V4-Pro link gets
     // the model page, not its vendor page or a 404.
-    const lower = slug.map((s) => s.toLowerCase());
-    if (lower.join("/") !== slug.join("/")) {
-      const hit = await resolveModel(modelSegment(lower) || lower[0]);
-      if (hit) return { kind: "redirect", model: hit.model };
+    const lower = segment.toLowerCase();
+    const hit =
+      (await resolveModel(segment)) ??
+      (lower === segment ? null : await resolveModel(lower));
+    if (hit) {
+      return isCanonical(slug, hit.model)
+        ? { kind: "model", model: hit }
+        : { kind: "redirect", model: hit.model };
     }
     // A model gone past its retire window under a vendor that still exists: send
     // its links and rankings to the vendor page instead of a 404. Only when the
@@ -50,13 +52,27 @@ export const resolveSlug = cache(
     if (slug.length === 2) {
       const catalog = await getCatalog().catch(() => null);
       const owner = catalog?.models.length
-        ? await resolveVendor([slug[0]])
+        ? await resolveVendor(slug[0] ?? "")
         : null;
-      if (owner) return { kind: "retired", vendor: owner };
+      if (owner && hasRealVendor(owner))
+        return { kind: "retired", vendor: owner };
     }
     return null;
   },
 );
+
+function isCanonical(
+  slug: string[],
+  model: { model_name: string; vendor: string },
+): boolean {
+  const canonical = canonicalHref(model).params.slug;
+  if (canonical.length !== slug.length) return false;
+  return canonical.every((part, i) =>
+    i === canonical.length - 1
+      ? modelMatchesSlug(model.model_name, slug[i] ?? "")
+      : part === slug[i],
+  );
+}
 
 async function resolveModel(slug: string): Promise<ResolvedModel | null> {
   if (!slug) return null;
@@ -76,18 +92,16 @@ async function resolveModel(slug: string): Promise<ResolvedModel | null> {
   return null;
 }
 
-async function resolveVendor(slug: string[]): Promise<string | null> {
-  if (slug.length !== 1) return null;
+async function resolveVendor(name: string): Promise<string | null> {
+  if (!name) return null;
   const res = await rpc.api.models.pricing.vendor.get({
-    query: { name: slug[0] },
+    query: { name },
   });
   return res.data?.[0]?.vendor ?? null;
 }
 
 export function canonicalHref(model: { model_name: string; vendor: string }) {
-  const vendor = vendorSlug(model.vendor) || "unknown";
-  const slug = [vendor, modelSlug(model.model_name)];
-  return { pathname: "/models/[...slug]" as const, params: { slug } };
+  return modelHref(model.model_name, model.vendor);
 }
 
 export function vendorHref(vendorName: string) {

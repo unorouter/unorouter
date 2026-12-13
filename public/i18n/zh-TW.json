@@ -369,8 +369,10 @@
       "TABLE": "表格檢視"
     },
     "META": {
-      "TITLE": "AI 模型與免費 LLM：價格、上下文與限制 | {appName}",
-      "DESCRIPTION": "GPT、Claude、Gemini、DeepSeek 等所有 AI 模型集於一處。程式碼或任意 OpenAI 相容聊天用戶端皆可使用，價格相同。",
+      "TITLE": "免費 AI 模型 API，價格與上下文限制 | {appName}",
+      "TITLE_COUNT": "{count}+ 個 AI 模型，免費 LLM API 與即時價格 | {appName}",
+      "DESCRIPTION": "即時比較 GPT、Claude、Gemini、DeepSeek 等模型的價格與上下文限制。許多模型免費。一組相容 OpenAI 的 API 金鑰即可使用。",
+      "DESCRIPTION_COUNT": "比較 GPT、Claude、Gemini、DeepSeek 等 {count}+ 個 AI 模型的即時價格與上下文限制。許多模型免費，全部透過一組相容 OpenAI 的 API 呼叫。",
       "KEYWORDS": "AI 模型，模型庫，AI 價格，GPT 模型，Claude 模型，Gemini 模型，DeepSeek 模型，AI 模型比較，多模型 API，AI 聊天模型"
     },
     "BADGE": "模型庫",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "歐盟美國資料隱私框架",
       "BASIS_SCC": "標準契約條款",
       "UNKNOWN": "目前沒有此供應商的資料保護資訊"
-    }
+    },
+    "DIRECTORY_TITLE": "全部模型"
   },
   "RANKINGS": {
     "META": {

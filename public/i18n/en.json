@@ -369,8 +369,10 @@
       "TABLE": "Table view"
     },
     "META": {
-      "TITLE": "AI Models and Free LLMs: Prices, Context and Limits | {appName}",
-      "DESCRIPTION": "Every AI model in one place: GPT, Claude, Gemini, DeepSeek and more. Use them in your code or any OpenAI-compatible chat client, same pricing for both.",
+      "TITLE": "Free AI Models API, Prices and Context Limits | {appName}",
+      "TITLE_COUNT": "{count}+ AI Models, Free LLM API and Live Prices | {appName}",
+      "DESCRIPTION": "Compare GPT, Claude, Gemini, DeepSeek and more with live prices and context limits. Many are free. One OpenAI-compatible API key for all.",
+      "DESCRIPTION_COUNT": "Compare {count}+ AI models like GPT, Claude, Gemini and DeepSeek with live prices and context limits. Many are free, all on one OpenAI-compatible API.",
       "KEYWORDS": "AI models, model library, AI pricing, GPT models, Claude models, Gemini models, DeepSeek models, AI model comparison, multi-model API, AI chat models"
     },
     "BADGE": "Model Library",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "EU-US Data Privacy Framework",
       "BASIS_SCC": "Standard contractual clauses",
       "UNKNOWN": "No data protection information for this provider"
-    }
+    },
+    "DIRECTORY_TITLE": "All models"
   },
   "RANKINGS": {
     "META": {

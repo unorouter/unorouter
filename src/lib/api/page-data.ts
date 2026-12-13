@@ -1,7 +1,7 @@
 import { env } from "@/lib/config/env";
 import { getRankings, getTopUpInfo } from "@/openapi";
 import { queryKeys } from "@/lib/react-query/keys";
-import { modelMatchesSlug, unwrap } from "@/lib/utils/base";
+import { hasRealVendor, modelMatchesSlug, unwrap } from "@/lib/utils/base";
 import { fetchPerfSummary } from "@/server/models/perf-metrics/perf-metrics.service";
 import {
   getCatalog,
@@ -48,18 +48,38 @@ async function fetchRankings(period: string) {
   return unwrap(res).data;
 }
 
+// Rankings come from usage logs, which still name models the catalog retired.
+async function catalogNames() {
+  const catalog = await getCatalog().catch(() => null);
+  return new Set(catalog?.models.map((m) => m.model_name));
+}
+
 export async function getRankingsPageData(period: string) {
   const qc = new QueryClient();
-  const data = await fetchRankings(period);
+  const [data, live] = await Promise.all([
+    fetchRankings(period),
+    catalogNames(),
+  ]);
   qc.setQueryData(queryKeys.rankings(period), data);
-  return { dehydrated: dehydrate(qc), topModels: data.models.slice(0, 10) };
+  return {
+    dehydrated: dehydrate(qc),
+    topModels: data.models.filter((m) => live.has(m.model_name)).slice(0, 10),
+  };
 }
 
 // Top weekly paid models with a vendor page, for internal links from content.
 export async function getTrendingModels(limit: number) {
-  const data = await fetchRankings("week").catch(() => null);
+  const [data, live] = await Promise.all([
+    fetchRankings("week").catch(() => null),
+    catalogNames(),
+  ]);
   return (data?.models ?? [])
-    .filter((m) => !m.model_name.endsWith(":free") && m.vendor)
+    .filter(
+      (m) =>
+        !m.model_name.endsWith(":free") &&
+        hasRealVendor(m.vendor) &&
+        live.has(m.model_name),
+    )
     .slice(0, limit);
 }
 

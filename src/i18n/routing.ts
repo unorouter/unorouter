@@ -1259,6 +1259,8 @@ export const routing = defineRouting({
   localeDetection: true,
   // A Set-Cookie on anonymous pages makes them uncacheable at the edge.
   localeCookie: false,
+  // HTML metadata is the only hreflang source. The header listed all 18 locales and a 307 x-default.
+  alternateLinks: false,
   pathnames,
 });
 
@@ -1276,6 +1278,8 @@ export const privateRoutes = {
     "/ai-api-model-tester/history",
     "/ai-api-model-tester/compare",
     "/vendor-icons",
+    // Every model page links here with ?model=, hundreds of noindex URLs per locale.
+    "/consents",
   ],
   // Crawlable but noindex and out of the sitemap: auth shells and the service
   // worker escape hatch. A robots Disallow hid their noindex, so Google kept

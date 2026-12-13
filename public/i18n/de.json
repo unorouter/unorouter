@@ -369,8 +369,10 @@
       "TABLE": "Tabellenansicht"
     },
     "META": {
-      "TITLE": "KI-Modelle und kostenlose LLMs: Preise, Kontext, Limits | {appName}",
-      "DESCRIPTION": "Jedes KI-Modell an einem Ort: GPT, Claude, Gemini, DeepSeek und mehr. Im eigenen Code oder in jedem OpenAI-kompatiblen Chat-Client, zum gleichen Preis.",
+      "TITLE": "Kostenlose KI-Modelle per API, Preise und Limits | {appName}",
+      "TITLE_COUNT": "{count}+ KI-Modelle, kostenlose LLM-API, Preise | {appName}",
+      "DESCRIPTION": "GPT, Claude, Gemini, DeepSeek und mehr mit aktuellen Preisen und Kontextlimits vergleichen. Viele sind kostenlos. Ein OpenAI-kompatibler API-Schlüssel.",
+      "DESCRIPTION_COUNT": "{count}+ KI-Modelle wie GPT, Claude, Gemini und DeepSeek mit aktuellen Preisen und Kontextlimits. Viele kostenlos, alle über eine OpenAI-kompatible API.",
       "KEYWORDS": "KI-Modelle, Modellbibliothek, KI-Preise, GPT-Modelle, Claude-Modelle, Gemini-Modelle, DeepSeek-Modelle, KI-Modellvergleich, Multi-Modell-API, KI-Chat-Modelle"
     },
     "BADGE": "Modellbibliothek",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "EU-US Data Privacy Framework",
       "BASIS_SCC": "Standardvertragsklauseln",
       "UNKNOWN": "Keine Datenschutzangaben für diesen Anbieter"
-    }
+    },
+    "DIRECTORY_TITLE": "Alle Modelle"
   },
   "RANKINGS": {
     "META": {

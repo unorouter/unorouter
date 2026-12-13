@@ -377,21 +377,28 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             {t("DOCS.SETUP_GUIDE.RECOMMENDED_MODELS_DESC")}
           </p>
           <div className="flex flex-wrap gap-2">
-            {models.map((model) => (
-              <Badge
-                key={model}
-                variant="outline"
-                className="hover:bg-muted/50 font-mono"
-                render={
-                  <Link
-                    href={modelHref(model, vendorOf.get(model))}
-                    prefetch={false}
-                  />
-                }
-              >
-                {model}
-              </Badge>
-            ))}
+            {models.map((model) =>
+              // The static fallback list can name models the catalog has since dropped.
+              vendorOf.has(model) ? (
+                <Badge
+                  key={model}
+                  variant="outline"
+                  className="hover:bg-muted/50 font-mono"
+                  render={
+                    <Link
+                      href={modelHref(model, vendorOf.get(model))}
+                      prefetch={false}
+                    />
+                  }
+                >
+                  {model}
+                </Badge>
+              ) : (
+                <Badge key={model} variant="outline" className="font-mono">
+                  {model}
+                </Badge>
+              ),
+            )}
           </div>
         </section>
 

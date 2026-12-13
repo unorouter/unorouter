@@ -369,8 +369,10 @@
       "TABLE": "テーブル表示"
     },
     "META": {
-      "TITLE": "AIモデルと無料LLM：料金、コンテキスト、制限 | {appName}",
-      "DESCRIPTION": "GPT、Claude、Gemini、DeepSeek などすべてのAIモデルを一か所に。コードでもOpenAI互換チャットクライアントでも同じ価格です。",
+      "TITLE": "無料AIモデルAPI 料金とコンテキスト上限 | {appName}",
+      "TITLE_COUNT": "{count}以上のAIモデル 無料LLM APIと料金 | {appName}",
+      "DESCRIPTION": "GPT、Claude、Gemini、DeepSeekなどをリアルタイム料金とコンテキスト上限で比較。多くは無料。OpenAI互換のAPIキー1つで使えます。",
+      "DESCRIPTION_COUNT": "GPT、Claude、Gemini、DeepSeekなど{count}以上のAIモデルを料金とコンテキスト上限で比較。多くは無料で、すべてOpenAI互換APIで利用できます。",
       "KEYWORDS": "AIモデル、モデルライブラリ、AI料金、GPTモデル、Claudeモデル、Geminiモデル、DeepSeekモデル、AIモデル比較、マルチモデルAPI、AIチャットモデル"
     },
     "BADGE": "モデルライブラリ",
@@ -511,7 +513,8 @@
       "BASIS_DPF": "EU米国データプライバシーフレームワーク",
       "BASIS_SCC": "標準契約条項",
       "UNKNOWN": "このプロバイダーのデータ保護情報はありません"
-    }
+    },
+    "DIRECTORY_TITLE": "すべてのモデル"
   },
   "RANKINGS": {
     "META": {
