@@ -248,6 +248,8 @@ export function translated(
   const description = t(`${post.i18nKey}.DESCRIPTION`, APP_VALUES);
   return {
     title: t(`${post.i18nKey}.TITLE`, APP_VALUES),
+    // The h1 can run long; the search result title gets a short one.
+    metaTitle: t(`${post.i18nKey}.META_TITLE`, APP_VALUES),
     description,
     // The on-page summary can run long; the search snippet gets a short one.
     metaDescription: t.has(`${post.i18nKey}.META_DESCRIPTION`)

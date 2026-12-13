@@ -203,7 +203,7 @@
       "TITLE_END": "?"
     },
     "META": {
-      "TITLE": "{appName}: Proxy Janitor AI miễn phí, một khóa cho mọi mô hình AI",
+      "TITLE": "{appName}: Proxy Janitor AI miễn phí, một khóa cho mọi AI",
       "DESCRIPTION": "Một khóa tương thích OpenAI cho GPT, Claude, Gemini, DeepSeek và GLM, kèm proxy miễn phí cho Janitor AI và SillyTavern. Có mô hình miễn phí, không cần thẻ tín dụng.",
       "KEYWORDS": "proxy AI miễn phí, proxy miễn phí Janitor AI, proxy Janitor AI, API SillyTavern, API AI miễn phí, API AI, thay thế OpenAI, API Claude, API GPT, API Gemini, API DeepSeek, bộ định tuyến AI, cổng AI"
     },
@@ -633,6 +633,7 @@
     "POSTS": {
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Bản tổng kết năm 2026 của bạn đã sẵn sàng",
+        "META_TITLE": "Bản tổng kết năm 2026 của bạn đã sẵn sàng",
         "DESCRIPTION": "Cả năm của bạn trên {appName} trong một trang. Số yêu cầu, token, các mô hình yêu thích, ngày bận rộn nhất và thứ hạng của bạn.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Mỗi tháng Mười Hai, ứng dụng nghe nhạc cho bạn biết mình đã nghe những gì. Năm nay {appName} làm điều tương tự với việc bạn dùng AI. Đăng nhập và mở <wrapped>bản tổng kết của bạn</wrapped> để xem toàn bộ năm 2026 trong một trang.",
@@ -647,6 +648,7 @@
       },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Nhà cung cấp tùy chỉnh giờ đã tạo được hình ảnh và video trong chat",
+        "META_TITLE": "Provider tùy chỉnh giờ tạo được ảnh và video",
         "DESCRIPTION": "Chọn các mô hình hình ảnh và video từ nhà cung cấp tương thích OpenAI của riêng bạn trong chat {appName}. Prompt được gửi thẳng từ trình duyệt tới nhà cung cấp, và kết quả được lưu trên thiết bị của bạn.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Trước đây, nhà cung cấp tùy chỉnh trong chat {appName} chỉ trả lời được bằng văn bản. Từ hôm nay, bạn có thể chọn các mô hình hình ảnh và video của nó trong bộ chọn mô hình, gửi prompt và nhận lại hình ảnh hoặc đoạn clip ngay trong cuộc trò chuyện. Khóa của bạn vẫn không bao giờ rời khỏi thiết bị.",
@@ -663,6 +665,7 @@
       },
       "QRONOS_JOINS_PARTNERS": {
         "TITLE": "Qronos gia nhập đối tác của {appName}",
+        "META_TITLE": "Qronos gia nhập đối tác của {appName}",
         "DESCRIPTION": "Qronos AI vận hành cổng LLM của họ trên {appName} và quản lý một cộng đồng Discord về nhập vai với AI và kể chuyện. Họ là ai, và chương trình đối tác của chúng tôi hoạt động thế nào.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "<qronos>Qronos AI</qronos> là dự án đầu tiên trong chương trình đối tác mới của chúng tôi. Dưới đây là họ là ai, và cách bất kỳ dự án nào xây dựng trên {appName} có thể tham gia.",
@@ -677,6 +680,7 @@
       },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "Yêu cầu của bạn đi đâu: nhãn nhà cung cấp, đánh dấu hình ảnh và cập nhật về quyền riêng tư",
+        "META_TITLE": "Yêu cầu của bạn đi đâu: nhãn nhà cung cấp, quyền riêng tư",
         "DESCRIPTION": "Mỗi trang mô hình giờ đây cho biết từng nhà cung cấp đặt trụ sở ở đâu và đánh dấu các quốc gia không có biện pháp bảo vệ dữ liệu của EU. Dưới đây là ý nghĩa của các nhãn, cách chọn tuyến của bạn và những thay đổi khác.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Một câu hỏi từ Discord của chúng tôi: vì sao nhiều nhà cung cấp trên trang mô hình lại có biểu tượng cảnh báo màu đỏ? Câu hỏi rất hợp lý. Bài viết này giải thích các nhãn mới, ý nghĩa của chúng đối với dữ liệu của bạn và cách chọn tuyến mà bạn thấy yên tâm.",
@@ -697,6 +701,7 @@
       },
       "LOREBARY_AND_YOUR_DATA": {
         "TITLE": "Chuyện gì đã xảy ra với LoreBary, và {appName} lưu gì về bạn",
+        "META_TITLE": "LoreBary và dữ liệu {appName} lưu về bạn",
         "DESCRIPTION": "Trong bốn ngày, chúng tôi đã cung cấp mô hình riêng của LoreBary mà không xin phép. Đây là những gì đã xảy ra, những gì chúng tôi đã thay đổi, và chính xác {appName} lưu gì về bạn.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Nếu bạn dùng LoreBary làm proxy, có lẽ bạn đã thấy nó từ chối {appName} từ ngày 29 tháng 9. Việc chặn này bắt nguồn từ một sai lầm của chúng tôi. Bạn xứng đáng được nghe giải thích thẳng thắn, cùng câu trả lời rõ ràng cho câu hỏi được đặt ra: dữ liệu của bạn ở đây được xử lý thế nào.",
@@ -715,6 +720,7 @@
       },
       "AI_MODEL_VERIFIER": {
         "TITLE": "Bộ phát hiện Claude giả giờ đã là một thư viện mã nguồn mở",
+        "META_TITLE": "Bộ phát hiện Claude giả thành thư viện mã nguồn mở",
         "DESCRIPTION": "ai-model-verifier là động cơ đứng sau trình kiểm tra mô hình của chúng tôi, được phát hành trên npm theo giấy phép AGPL-3.0. Đưa cho nó một URL gốc, một khóa và một mô hình, nó sẽ cho bạn biết endpoint có phục vụ đúng thứ nó bán hay không, nay kèm kiểm tra chữ ký suy luận và cách tính token.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO_P1": "Hồi tháng Tư chúng tôi đã <first>công bố các con số về những bên bán lại Claude giả</first>: 183 kênh trên 8 nhà cung cấp trả lời như Kiro, Codeium hoặc một mô hình khác đeo bảng tên Claude. Các phép dò bắt được chúng khi đó nằm trong pipeline đồng bộ của chúng tôi. Giờ chúng nằm trong một gói mà ai cũng có thể cài.",
@@ -741,6 +747,7 @@
       },
       "CLAUDE_OPUS_4_8_VS_4_6_VS_4_7_ROLEPLAY": {
         "TITLE": "Claude Opus 4.8 so với 4.6 so với 4.7 cho nhập vai: bảng xếp hạng qua trải nghiệm thực tế",
+        "META_TITLE": "Claude Opus 4.8 vs 4.6 vs 4.7 cho nhập vai",
         "DESCRIPTION": "Một người chơi nhập vai xếp hạng ba phiên bản Claude Opus trên {appName}: trí nhớ, chiều sâu cảm xúc, sức đẩy và khả năng viết sáng tạo. 4.8 thắng, 4.6 vượt 4.7, và mỗi bản đều thắng hoặc tụt lại ở một điểm rõ ràng.",
         "AUTHOR": "cacaliz",
         "INTRO": "Chúng tôi chạy mọi phiên bản Claude Opus trên {appName}, nên mỗi bản mới đều nhận cùng một câu hỏi đầu tiên trong <post_discord_community>Discord</post_discord_community> của chúng tôi: nó có tốt cho nhập vai không? cacaliz đã cho ba bản trong số đó trải qua những phiên chơi dài, luôn giữ đúng nhân vật. Đã thử nghiệm: Claude Opus 4.7, 4.6 và 4.8, ở những thứ quan trọng trong RP. Opus 5 bị bỏ ra ngoài một cách có chủ đích, đây là chuyện về một bản chủ lực mạnh mẽ dùng hằng ngày, không phải đỉnh cao của dòng sản phẩm. Thứ tự cuối cùng: 4.8, rồi 4.6, rồi 4.7.",
@@ -759,6 +766,7 @@
       },
       "UNOROUTER_VS_MEGALLM": {
         "TITLE": "{appName} so với MegaLLM: cùng một cổng cho lập trình, thêm một client chat",
+        "META_TITLE": "{appName} vs MegaLLM: cổng code kèm client chat",
         "DESCRIPTION": "MegaLLM là một cổng mô hình tiên phong phổ biến cho tác nhân lập trình. {appName} làm cùng công việc đó và thêm một client chat và nhân vật tích hợp. Khác biệt là bạn chỉ viết code hay còn muốn một nơi để trò chuyện.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "MegaLLM là một cổng gọn cho agent lập trình: một khóa tương thích OpenAI, các mô hình tiên phong, tự động chuyển đổi dự phòng. {appName} làm cùng công việc và thêm một thứ quyết định sự phù hợp: một client chat tích hợp.",
@@ -777,6 +785,7 @@
       },
       "UNOROUTER_VS_PORTKEY": {
         "TITLE": "{appName} so với Portkey: cổng AI hay nền tảng LLMOps đầy đủ",
+        "META_TITLE": "{appName} vs Portkey: cổng AI hay LLMOps",
         "DESCRIPTION": "Portkey la nen tang LLMOps cho doanh nghiep voi kha nang quan sat, rao chan an toan va quan tri. {appName} la mot cong duoc lưu tru gon hon, co san trinh khach chat. Lua chon nam o cho ban thuc su can bao nhieu nen tang.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Portkey và {appName} đều đặt <post_what_is_an_llm_gateway>một endpoint tương thích OpenAI</post_what_is_an_llm_gateway> trước mọi mô hình. Từ đó chúng tách ra. Portkey là một nền tảng LLMOps đầy đủ cho các đội kỹ thuật. {appName} là phiên bản gọn của cùng ý tưởng: một khóa, hơn 200 mô hình, một client chat bên trên, không có gì để cấu hình.",
@@ -795,6 +804,7 @@
       },
       "UNOROUTER_VS_NANO_GPT": {
         "TITLE": "{appName} so với nano-gpt: chỗ chat hay một khoá cho cả hai",
+        "META_TITLE": "{appName} vs nano-gpt: chỗ chat hay một khoá",
         "DESCRIPTION": "nano-gpt cung cấp một kho mô hình khổng lồ phía sau một giao diện chat. {appName} cho bạn cùng quyền truy cập trả theo mức dùng cộng thêm một API dành cho lập trình viên thật sự và một trình khách nhân vật có sẵn, dưới một khoá gọn gàng.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "nano-gpt và {appName} đều cung cấp truy cập trả theo mức dùng tới nhiều mô hình, không thuê bao. nano-gpt dẫn đầu bằng bề rộng sau một chợ chat. {appName} dẫn đầu bằng một khóa tương thích OpenAI chạy được trong agent lập trình và một client chat. Cùng tín dụng, hai cánh cửa khác nhau.",
@@ -813,6 +823,7 @@
       },
       "BEST_AI_GATEWAY_FOR_SILLYTAVERN": {
         "TITLE": "Cổng AI tốt nhất cho SillyTavern năm 2026",
+        "META_TITLE": "Cổng AI tốt nhất cho SillyTavern năm 2026",
         "DESCRIPTION": "SillyTavern cần một endpoint tương thích OpenAI và một khoá. Đây là những gì thực sự quan trọng khi bạn chọn một cổng, và cách kết nối một cổng trong dưới một phút.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "SillyTavern là frontend; nó không lưu trữ mô hình. Để dùng nó, <post_how_to_connect_any_llm_to_sillytavern>bạn trỏ nó tới một endpoint tương thích OpenAI và dán một khoá</post_how_to_connect_any_llm_to_sillytavern>. Câu hỏi là cổng nào đứng phía sau. Hầu hết các hướng dẫn trao cho bạn một nhà cung cấp duy nhất; câu trả lời tốt hơn là một khoá vươn tới nhiều mô hình và không hết hạn. Đây là những gì cần cân nhắc, và {appName} phù hợp ra sao.",
@@ -831,6 +842,7 @@
       },
       "UNOROUTER_VS_RISUAI": {
         "TITLE": "{appName} so với RisuAI: chúng tôi đã chuyển bộ máy chat nhân vật vào một sản phẩm 2-trong-1 được lưu trữ",
+        "META_TITLE": "{appName} vs RisuAI: chat nhân vật 2 trong 1",
         "DESCRIPTION": "RisuAI là giao diện chat nhân vật cho người dùng cao cấp. {appName} đã chuyển bộ máy của nó (lorebook, macro CBS, trigger, regex, nhập thẻ) vào một sản phẩm được lưu trữ nơi cùng một khóa cũng vận hành các tác nhân lập trình. Không phải đối thủ, mà là 2-trong-1.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "RisuAI là một trong những frontend chat nhân vật tốt nhất hiện có, và chúng tôi nói vậy sau khi nghiên cứu mã nguồn của nó kỹ càng. Chúng tôi không cố vượt mặt nó. {appName} đã chuyển engine của nó vào một sản phẩm được lưu trữ nơi cùng một khóa cũng vận hành agent lập trình của bạn. Nên đây là lời giải thích 2 trong 1, không phải một đòn công kích.",
@@ -850,6 +862,7 @@
       },
       "UNOROUTER_VS_LITELLM": {
         "TITLE": "{appName} so với LiteLLM: cổng được lưu trữ hay proxy tự lưu trữ",
+        "META_TITLE": "{appName} vs LiteLLM: cổng host sẵn hay tự host",
         "DESCRIPTION": "LiteLLM là proxy LLM tự lưu trữ phổ biến nhất. {appName} là một cổng được lưu trữ kèm client chat tích hợp. Lựa chọn thực sự là bạn có muốn tự vận hành hạ tầng hay không.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "LiteLLM là proxy tham chiếu của thế giới mã nguồn mở: một máy chủ Python giấy phép MIT mà bạn tự chạy. {appName} <post_what_is_an_llm_gateway>đáp ứng cùng nhu cầu</post_what_is_an_llm_gateway>, được lưu trữ, với một client bên trên. Lựa chọn đơn giản: vận hành proxy hay chỉ gọi một endpoint.",
@@ -868,6 +881,7 @@
       },
       "FEATURED_ON": {
         "TITLE": "Tìm {appName} ở đâu: các mục liệt kê trong thư mục",
+        "META_TITLE": "Tìm {appName} ở đâu: các mục liệt kê trong thư mục",
         "DESCRIPTION": "{appName} được liệt kê trong các thư mục công cụ AI và startup. Tại đây bạn có thể tìm thấy chúng tôi, xác minh các mục liệt kê và đọc đánh giá độc lập.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Một phần của việc là <post_what_is_an_llm_gateway>cổng AI đáng tin cậy</post_what_is_an_llm_gateway> là dễ tìm và dễ xác minh. {appName} được liệt kê trong các thư mục mà các nhà phát triển thực sự kiểm tra trước khi giao chìa khoá API cho một nhà cung cấp mới. Đây là danh sách được cập nhật.",
@@ -883,6 +897,7 @@
       },
       "LAUNCH": {
         "TITLE": "{appName} là gì và vì sao chúng tôi xây dựng nó",
+        "META_TITLE": "{appName} là gì và vì sao chúng tôi xây dựng nó",
         "DESCRIPTION": "Sập cứ vài tuần một lần. Mô hình premium âm thầm bị tráo bằng bản clone rẻ tiền. Hết kiên nhẫn, chúng tôi tự ship router và làm nó hoang tưởng ở cả hai mặt. Đây là câu chuyện ra mắt.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Thị trường API AI giá rẻ có hai vấn đề. Nhà cung cấp ngừng hoạt động rất nhiều, và một số <post_ai_model_verifier>âm thầm chuyển yêu cầu của bạn sang mô hình yếu hơn</post_ai_model_verifier> trong khi vẫn tính phí cho mô hình chủ lực. {appName} được xây dựng để khắc phục cả hai.",
@@ -899,6 +914,7 @@
       },
       "AGENT_READY": {
         "TITLE": "Cho scanner AI agent của Cloudflare quét site. Kết quả: 100/100.",
+        "META_TITLE": "Scanner AI agent của Cloudflare chấm site 100/100",
         "DESCRIPTION": "Cloudflare vừa tung ra scanner chấm độ sẵn sàng của site cho AI agent. Chúng tôi đạt 100/100 hoàn hảo và Level 5 cao nhất. Đây là những gì nó kiểm tra và vì sao hầu hết site đều rớt.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Một AI agent ghé tới domain của bạn. Nó có hiểu được bạn là ai, <post_launch>bạn cung cấp gì</post_launch>, nó nói chuyện với bạn ra sao và trả tiền cho bạn thế nào không? Đó chính là câu hỏi mà trình quét Is Your Site Agent-Ready của Cloudflare đang cố trả lời. Chúng tôi cho nó chạy trên {appDomain} và nhận lại điểm tuyệt đối 100/100 cùng xếp hạng cao nhất Cấp 5 Agent-Native.",
@@ -919,6 +935,7 @@
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "Claude giả: cách nhận biết một mô hình có thật là Claude",
+        "META_TITLE": "Claude giả: cách nhận biết Claude thật",
         "DESCRIPTION": "Claude giá rẻ thường là một mô hình khác khoác tên Claude. Vì sao hỏi chính mô hình chẳng chứng minh được gì, vì sao mốc giới hạn kiến thức chỉ là phỏng đoán, và những bước kiểm tra nào thực sự bắt được hàng giả.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO_P1": "Claude là một trong những mô hình được săn đón nhất và cũng thuộc hàng đắt nhất. Khoảng chênh lệch đó đã sinh ra cả một thị trường người bán lại rao bán “đúng Claude đó” với giá chỉ bằng một phần nhỏ. Một số thực sự bán Claude. Nhiều người thì không: <post_launch>họ trả lời bằng một mô hình rẻ hơn rồi dán tên Claude lên đó</post_launch>.",
@@ -956,6 +973,7 @@
       },
       "SIX_INPUT_IMAGE_MODELS": {
         "TITLE": "Mô hình ảnh nào thực sự nhận 6 ảnh tham chiếu? Chúng tôi đã chạy benchmark.",
+        "META_TITLE": "Mô hình ảnh nào nhận 6 ảnh tham chiếu? Benchmark",
         "DESCRIPTION": "Nhiều mô hình ảnh quảng cáo chỉnh sửa đa tham chiếu, nhưng tính sẵn có khác nhau rất lớn giữa các reseller. Chúng tôi đã gửi một prompt cố định ghép cảnh từ 6 ảnh tới mọi kênh ảnh trong catalog. 332 lần chạy kênh, 136 mô hình duy nhất, 54 mô hình có ít nhất một provider đã xác minh đậu.",
         "AUTHOR": "Đội {appName}",
         "INTRO_P1": "Các mô hình ảnh hiện đại nhận nhiều ảnh tham chiếu cộng với một prompt văn bản và ghép chúng thành một ảnh đầu ra duy nhất. <s>Một prompt, N tham chiếu, một bố cục</s>. Hữu ích cho visual novel, vật phẩm thương hiệu với nhân vật nhất quán, mockup sản phẩm, khung truyện tranh và mọi luồng cần dựng một cảnh từ các phần đã biết.",
@@ -988,6 +1006,7 @@
       },
       "DISCORD_COMMUNITY": {
         "TITLE": "Tham gia Discord {appName}, nhận số dư miễn phí",
+        "META_TITLE": "Tham gia Discord {appName}, nhận số dư miễn phí",
         "DESCRIPTION": "Liên kết tài khoản để nhận 1$, boost máy chủ để nhận 1$ mỗi tháng, săn lỗi để nhận tới 50$. Discord {appName} vừa mở cửa.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Chúng tôi mở một Discord cộng đồng cho {appName}. Đây là nơi đăng changelog, tiếp nhận ticket hỗ trợ, vận hành chương trình bug bounty và <post_server_tag_cuts_free_model_wait>trả thưởng cho bạn bằng số dư API</post_server_tag_cuts_free_model_wait>. Bài viết này liệt kê tất cả các cách kiếm tín dụng miễn phí trên máy chủ.",
@@ -1005,6 +1024,7 @@
       },
       "FREE_MODELS_AGGREGATED": {
         "TITLE": "Mô hình miễn phí của {appName}: gói miễn phí và giới hạn",
+        "META_TITLE": "Mô hình miễn phí của {appName}: gói và giới hạn",
         "DESCRIPTION": "Chúng tôi đã kết nối khoảng 50 nhà cung cấp miễn phí vào {appName}: hơn 130 mô hình miễn phí, một endpoint tương thích OpenAI, $0 mỗi token. Các mô hình này chịu giới hạn từ phía thượng nguồn mà chúng tôi không thể thay đổi, cùng với giới hạn nhẹ 1 yêu cầu mỗi phút mà chúng tôi thêm vào để giữ công bằng cho các pool dùng chung. Đây là toàn bộ sự thật.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Thị trường LLM miễn phí là có thật nhưng rất phân tán: NVIDIA, Cloudflare, Gemini, Mistral, Z.ai, ModelScope và hàng chục nhà cung cấp khác đều cung cấp dung lượng thực sự miễn phí, nhưng đứng sau đó là hàng chục trang đăng ký, định dạng key khác nhau và các API không tương thích nhau. Chúng tôi đã khám phá, kiểm thử và hợp nhất mọi nhà cung cấp miễn phí vĩnh viễn mà chúng tôi tìm được vào {appName}. Kết quả: <free>hơn 130 mô hình miễn phí</free> từ khoảng 50 nhà cung cấp, đứng sau một endpoint tương thích OpenAI và một key duy nhất.",
@@ -1033,6 +1053,7 @@
       },
       "UNOROUTER_VS_OPENROUTER": {
         "TITLE": "{appName} so với OpenRouter: một so sánh trung thực",
+        "META_TITLE": "{appName} so với OpenRouter: một so sánh trung thực",
         "DESCRIPTION": "{appName} và OpenRouter đều đặt nhiều mô hình sau một khóa tương thích OpenAI. Khác biệt nằm ở phần bên trên: một API không giao diện, hay một API cộng với máy khách trò chuyện và nhân vật tích hợp sẵn. Đây là phiên bản trung thực.",
         "AUTHOR": "Nhóm {appName}",
         "INTRO": "OpenRouter cho bạn một khóa cho mọi mô hình. {appName} cũng vậy. Khác biệt gói gọn trong một dòng: OpenRouter chỉ là API, còn {appName} là API cộng với một client chat và nhân vật tích hợp trên cùng một khóa. Đó là toàn bộ sự so sánh.",
@@ -1058,6 +1079,7 @@
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "Các lựa chọn thay thế OpenRouter tốt nhất năm 2026",
+        "META_TITLE": "Các lựa chọn thay thế OpenRouter tốt nhất năm 2026",
         "DESCRIPTION": "OpenRouter không phải cách duy nhất để chạm tới nhiều mô hình bằng một khoá. Đây là các lựa chọn thay thế đáng biết năm 2026, mỗi cái hợp với việc gì và cách chọn.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "OpenRouter là lựa chọn mặc định chắc chắn cho một khóa tới nhiều mô hình, nhưng không phải lựa chọn duy nhất, và không phù hợp nhất cho mọi mục đích. Lựa chọn đúng tùy vào điều bạn coi trọng nhất: giá, bề rộng, hình thức tính phí, hay có một client chat của riêng mình. Đây là một bản đồ trung thực, và nơi {appName} đứng.",
@@ -1083,6 +1105,7 @@
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
         "TITLE": "{appName}: lựa chọn mã nguồn mở thay thế OpenRouter",
+        "META_TITLE": "{appName}: lựa chọn mã nguồn mở thay thế OpenRouter",
         "DESCRIPTION": "OpenRouter là mã nguồn đóng. {appName} làm đúng công việc một khóa, hơn 200 mô hình đó với toàn bộ stack công khai theo giấy phép OSI, có thể tự host, kèm gói miễn phí được host sẵn để dùng thử.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Tìm một lựa chọn mã nguồn mở thay thế OpenRouter thường vì một trong ba lý do: bạn muốn đọc mã xử lý prompt của mình, muốn tự vận hành gateway, hoặc muốn thoát khỏi hộp đen. {appName} đáp ứng cả ba. Vẫn là một khóa, hơn 200 mô hình, toàn bộ stack công khai.",
@@ -1108,6 +1131,7 @@
       },
       "WHAT_IS_AN_LLM_GATEWAY": {
         "TITLE": "Cổng LLM là gì?",
+        "META_TITLE": "Cổng LLM là gì?",
         "DESCRIPTION": "Cổng LLM là một điểm cuối và một khoá định tuyến yêu cầu tới nhiều nhà cung cấp mô hình. Đây là việc nó làm, vì sao nó giúp và ai thực sự cần một cái.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Cổng LLM là một điểm cuối API duy nhất đứng trước nhiều nhà cung cấp mô hình và định tuyến yêu cầu của bạn tới bất kỳ mô hình nào bạn yêu cầu. Thay vì giữ một khoá, URL cơ sở và đặc điểm SDK riêng cho mỗi phòng thí nghiệm, bạn giữ một khoá và một điểm cuối tương thích OpenAI, và cổng lo phần còn lại. Đây là cùng ý tưởng như một cổng API trong công việc backend cổ điển, áp dụng cho mô hình ngôn ngữ. Đây là điều nó mang lại cho bạn.",
@@ -1133,6 +1157,7 @@
       },
       "HOW_TO_CONNECT_ANY_LLM_TO_SILLYTAVERN": {
         "TITLE": "Cách kết nối bất kỳ LLM nào với SillyTavern",
+        "META_TITLE": "Cách kết nối bất kỳ LLM nào với SillyTavern",
         "DESCRIPTION": "SillyTavern có thể nói chuyện với gần như mọi mô hình qua một điểm cuối tương thích OpenAI. Đây là cách thiết lập chính xác, cách đổi mô hình và cách sửa các lỗi thường gặp.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "SillyTavern là một frontend, không phải nơi lưu trữ mô hình. Để dùng nó, bạn trỏ nó tới một điểm cuối tương thích OpenAI và dán một khoá, rồi nó có thể điều khiển gần như mọi mô hình đằng sau điểm cuối đó. Cách sạch nhất để chạm tới nhiều mô hình là <post_best_ai_gateway_for_sillytavern>một cổng</post_best_ai_gateway_for_sillytavern>, nên một khoá và URL cơ sở mở khoá toàn bộ danh mục thay vì một nhà cung cấp. Đây là cách thiết lập chính xác, cộng thêm cách đổi mô hình và sửa các lỗi người ta thường gặp.",
@@ -1151,6 +1176,7 @@
       },
       "ONE_API_KEY_FOR_CLAUDE_CODE_AND_ROLEPLAY": {
         "TITLE": "Một khóa API cho Claude Code và chat nhân vật",
+        "META_TITLE": "Một khóa API cho Claude Code và chat nhân vật",
         "DESCRIPTION": "Tác nhân lập trình và ứng dụng chat nhân vật đều nói các API tương thích OpenAI. Đây là cách một khóa duy nhất chạy Claude Code và các cuộc chat nhân vật của bạn từ một số dư.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Tác nhân lập trình và ứng dụng chat nhân vật có vẻ như những thế giới khác nhau, nhưng bên dưới chúng nói cùng một ngôn ngữ: Chat Completions tương thích OpenAI. Điều đó nghĩa là một khóa và một endpoint có thể phục vụ cả hai. Bạn có thể chạy Claude Code với một cổng cho công việc thực sự của mình, rồi dùng đúng khóa đó cho chat nhân vật vào buổi tối, được tính phí từ một số dư. Đây là cách nó hoạt động và vì sao nó tiện lợi.",
@@ -1169,6 +1195,7 @@
       },
       "UNOROUTER_VS_JANITORAI": {
         "TITLE": "{appName} so với Janitor.AI: backend, kèm theo một chat của riêng bạn",
+        "META_TITLE": "{appName} vs Janitor.AI: backend kèm chat riêng",
         "DESCRIPTION": "Janitor.AI là một giao diện chat nhân vật cần có backend. {appName} chính là backend đó chỉ với một key, và nó cũng có chat nhân vật riêng, nên bạn có thể ở lại một chỗ.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Janitor.AI là một giao diện chat nhân vật khổng lồ, nhưng nó không chạy model. Bạn trỏ nó vào một proxy. {appName} chính là proxy đó, một key cho hơn 200 model, và nó còn đi kèm chat nhân vật riêng cùng khả năng điều khiển các coding agent trên cùng một key. Vậy nên đây không thực sự là đối thủ. Nó là backend mà Janitor bảo bạn mang theo, cộng thêm một nơi để chat nếu bạn muốn.",
@@ -1187,6 +1214,7 @@
       },
       "UNOROUTER_VS_CHARACTER_AI": {
         "TITLE": "{appName} so với Character.AI: model mở và một key thực thụ",
+        "META_TITLE": "{appName} vs Character.AI: model mở, key thực",
         "DESCRIPTION": "Character.AI là một chat đóng, bị lọc, không có API và không cho chọn model. {appName} thì mở: hơn 200 model, một key thực thụ tương thích OpenAI, dữ liệu của bạn nằm cục bộ, và cùng key đó cũng code được.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Character.AI là chat nhân vật lớn nhất, nhưng nó là một khu vườn có tường bao: không API công khai, một model nội bộ duy nhất bạn không thể đổi, một bộ lọc nghiêm ngặt, và các cuộc trò chuyện của bạn nằm trên máy chủ của họ. {appName} thì ngược lại trên mọi phương diện, và nó làm hai việc trên một key: chat nhân vật và coding agent. Nếu bạn đã đụng phải những bức tường của Character.AI, thì đây là phiên bản mở.",
@@ -1205,6 +1233,7 @@
       },
       "UNOROUTER_VS_SILLYTAVERN": {
         "TITLE": "{appName} so với SillyTavern: cùng độ sâu, được host sẵn, trên một key",
+        "META_TITLE": "{appName} vs SillyTavern: host sẵn, một key",
         "DESCRIPTION": "SillyTavern là giao diện chat nhân vật cho người dùng chuyên sâu mà bạn tự host và nạp key của mình. {appName} có cùng độ sâu đó nhưng được host sẵn, nơi key chính là tài khoản và cũng chạy các coding agent.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "SillyTavern là giao diện chat nhân vật sâu nhất hiện có, và chúng tôi rất thích nó, chúng tôi nhập card của nó và gắn thẳng vào nó. Nhưng nó theo kiểu BYOK và bạn phải tự vận hành. {appName} mang cùng độ sâu về lorebook, preset và card đó vào một sản phẩm được host sẵn, nơi một key cũng chạy các coding agent của bạn. Cùng sức mạnh, không phải thiết lập gì, và một 2 trong 1 thực thụ.",
@@ -1224,6 +1253,7 @@
       },
       "UNOROUTER_VS_CHUB": {
         "TITLE": "{appName} so với Chub / Venus: độ sâu về card, kèm code trên một key",
+        "META_TITLE": "{appName} vs Chub / Venus: card kèm code, một key",
         "DESCRIPTION": "Chub (Venus) là một thư viện card và chat với model phân tầng hoặc BYOK. {appName} có độ sâu về card và lorebook cộng thêm hơn 200 model trên một key cũng chạy các coding agent.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Chub và giao diện Venus của nó được xây cho nhập vai chuyên sâu: card, lorebook, thông tin thế giới sâu. Nhưng model đến dưới dạng các tầng trả phí nhỏ hoặc key bạn tự dán vào. {appName} giữ độ sâu về card và thông tin thế giới, thêm hơn 200 model hiện đại trên một key, và cùng key đó cũng chạy các coding agent của bạn. Hệ sinh thái card bạn thích, không có trần phân tầng, và một 2 trong 1 phủ lên trên.",
@@ -1242,6 +1272,7 @@
       },
       "UNOROUTER_VS_MARINARA": {
         "TITLE": "{appName} so với Marinara: chúng tôi đưa preset engine vào một 2 trong 1",
+        "META_TITLE": "{appName} vs Marinara: preset engine 2 trong 1",
         "DESCRIPTION": "Marinara Engine là một app nhập vai, visual novel, và game độc lập, tự host, được xây dựng quanh 22 agent tích hợp. {appName} mang cùng ý tưởng pipeline agent đó vào một sản phẩm được host sẵn, nơi một key cũng chạy các coding agent.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Marinara Engine đã xây dựng một trong những hệ thống agent gọn gàng hơn cả trong lĩnh vực nhập vai: 22 agent tích hợp, một pipeline ba pha, và một preset engine kiểu <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>, tất cả trong một app độc lập bạn tự chạy. Chúng tôi đã nghiên cứu nó kỹ lưỡng và mang ý tưởng pipeline agent đó vào {appName}, rồi đặt nó ở một nơi mới, một sản phẩm được host sẵn, nơi cùng một key cũng chạy các coding agent của bạn. Vậy nên đây là một lời giải thích 2 trong 1, được viết bởi những người tôn trọng engine đó.",
@@ -1261,6 +1292,7 @@
       },
       "UNOROUTER_VS_LUMIVERSE": {
         "TITLE": "{appName} so với Lumiverse: các ý tưởng về bộ nhớ, được host sẵn, kèm code",
+        "META_TITLE": "{appName} vs Lumiverse: bộ nhớ host sẵn, kèm code",
         "DESCRIPTION": "Lumiverse là một bộ công cụ nhập vai source-available mà Memory Cortex của nó (đồ thị thực thể, hợp nhất phân tầng, vault xuyên chat) là bộ nhớ nhập vai sâu nhất hiện có. {appName} mang cùng những ý tưởng đó vào một 2 trong 1 được host sẵn nơi một key cũng chạy các coding agent, và được dùng miễn phí cho mục đích thương mại.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Lumiverse đã đẩy bộ nhớ nhập vai và tính minh bạch của prompt đi xa hơn hầu hết: một đồ thị bộ nhớ, một pipeline interceptor, một bảng phân tích có gắn nhãn cho từng đoạn prompt. Chúng tôi đã nghiên cứu nó và mang những ý tưởng đó vào {appName}, trong một sản phẩm được host sẵn, nơi cùng một key cũng chạy các coding agent của bạn. Đây là một lời giải thích 2 trong 1, được viết bởi những người ngưỡng mộ engine đó.",
@@ -1280,6 +1312,7 @@
       },
       "UNOROUTER_VS_LIBRECHAT": {
         "TITLE": "{appName} so với LibreChat: chat đa model, được host sẵn, kèm chat nhân vật",
+        "META_TITLE": "{appName} vs LibreChat: chat đa model, host sẵn",
         "DESCRIPTION": "LibreChat là một bản sao ChatGPT tự host, giấy phép MIT, theo kiểu BYOK. {appName} là chat đa model được host sẵn nơi key chính là tài khoản, kèm một chat nhân vật thực thụ, trên một key cũng code được.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "LibreChat là bản sao ChatGPT mã nguồn mở hàng đầu: tự host nó, mang key của mọi nhà cung cấp, đổi model giữa chừng một luồng. {appName} đáp ứng cùng nhu cầu đó, nhưng được host sẵn, nơi key chính là tài khoản, và nó thêm <chat>một chat nhân vật đầy đủ</chat>, chứ không chỉ là một trợ lý. Cùng tinh thần mở, đa model, không phải vận hành gì, và một 2 trong 1 thực thụ.",
@@ -1299,6 +1332,7 @@
       },
       "UNOROUTER_VS_OPEN_WEBUI": {
         "TITLE": "{appName} so với Open WebUI: hơn 200 model host sẵn, không Ollama, kèm chat nhân vật",
+        "META_TITLE": "{appName} vs Open WebUI: 200+ model, không Ollama",
         "DESCRIPTION": "Open WebUI là một giao diện chat ưu tiên Ollama, tự host, bạn tự vận hành và tự nạp key. {appName} là hơn 200 model host sẵn trên một key, không hạ tầng, kèm một chat nhân vật thực thụ, và key cũng code được.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Open WebUI là một giao diện chat tự host phổ biến, ra đời quanh Ollama và phát triển thành một nền tảng đầy đủ bạn tự vận hành. {appName} đáp ứng cùng nhu cầu đó mà không cần hạ tầng: hơn 200 model host sẵn trên một key, không Ollama, không máy chủ, kèm <chat>một chat nhân vật</chat>, và cùng key chạy các coding agent. Cùng ý tưởng, không phải vận hành gì, và một 2 trong 1.",
@@ -1318,6 +1352,7 @@
       },
       "UNOROUTER_VS_AGNAI": {
         "TITLE": "{appName} so với Agnai: cùng độ sâu nhập vai, được host sẵn, trên một key",
+        "META_TITLE": "{appName} vs Agnai: nhập vai host sẵn, một key",
         "DESCRIPTION": "Agnai là một frontend nhập vai mã nguồn mở mà điểm nổi bật là multiplayer thực thụ: nhiều người và nhiều bot trong một chat. {appName} có độ sâu nhập vai một người dùng được host sẵn, nơi key chính là tài khoản và cũng chạy các coding agent.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Agnai là một frontend nhập vai mã nguồn mở mạnh, và điểm nổi bật của nó là multiplayer thực thụ: nhiều người chơi và nhiều bot chia sẻ một chat qua một hệ thống lời mời, cộng thêm các model host sẵn của riêng nó và tài nguyên tính toán miễn phí AI Horde. {appName} mang nhập vai một người dùng chuyên sâu vào một sản phẩm được host sẵn, nơi key chính là tài khoản và cùng key đó cũng chạy các coding agent của bạn. Những thế mạnh khác nhau, một so sánh trung thực, và một 2 trong 1 thực thụ.",
@@ -1337,6 +1372,7 @@
       },
       "UNOROUTER_VS_SPICYCHAT": {
         "TITLE": "{appName} so với SpicyChat: con đường dễ dàng, kèm độ sâu, model, và code",
+        "META_TITLE": "{appName} vs SpicyChat: dễ dùng, thêm model và code",
         "DESCRIPTION": "SpicyChat là một trang nhập vai không cần thiết lập mà bộ nhớ và ngữ cảnh của nó bị khóa sau các tầng trả phí. {appName} giữ lại khởi đầu dễ dàng nhưng thêm 200+ model bạn tự chọn, lorebook chuyên sâu, và một key cũng chạy các coding agent.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "SpicyChat thắng ở sự dễ dàng: chọn một nhân vật, chat, không cần thiết lập. Năm 2026 nó đã thêm lorebook, chat nhóm, và Semantic Memory, nhưng độ sâu thực sự (một cửa sổ ngữ cảnh lớn hơn, model SpicyXL của nó, nhiều bộ nhớ hơn) nằm sau các tầng trả phí, và nó vẫn là một model duy nhất của nhà. {appName} giữ lại khởi đầu không cần thiết lập và cho bạn những thứ SpicyChat cấp phát nhỏ giọt: 200+ model bạn tự chọn, lorebook và preset chuyên sâu theo mặc định, và một key cũng chạy các coding agent của bạn. Cánh cửa dễ dàng, cộng thêm cả tập hợp lớn phía sau nó.",
@@ -1355,6 +1391,7 @@
       },
       "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
         "TITLE": "Cách kết nối {appName} với Nevika",
+        "META_TITLE": "Cách kết nối {appName} với Nevika",
         "DESCRIPTION": "Nevika chấp nhận bất kỳ endpoint tương thích OpenAI nào làm custom proxy. Đây là cách thiết lập trong một phút, nên chọn model nào, và hai lỗi ai cũng gặp.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "<nevika>Nevika</nevika> là nền tảng nhập vai AI có bộ nhớ dài hạn và hàng nghìn nhân vật do cộng đồng tạo. Nó không host model, nên cần một endpoint để gửi prompt tới. Nevika đã làm sẵn <setup>trang thiết lập cho {appName}</setup> với base URL điền sẵn, nên việc này chỉ mất khoảng một phút.",
@@ -1369,6 +1406,7 @@
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "Thẻ máy chủ giờ rút ngắn thời gian chờ mô hình miễn phí của bạn",
+        "META_TITLE": "Thẻ máy chủ rút ngắn thời gian chờ mô hình miễn phí",
         "DESCRIPTION": "Đeo thẻ Discord của {appName} giúp rút ngắn 25 phần trăm cửa sổ giới hạn tốc độ trên các mô hình miễn phí: mô hình trước đây gọi được mỗi phút một lần giờ có thể gọi mỗi 45 giây.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Các <post_free_models_aggregated>mô hình miễn phí</post_free_models_aggregated> trên {appName} bị giới hạn một yêu cầu thành công mỗi phút. Giới hạn đó tồn tại vì các nhà cung cấp thượng nguồn giới hạn chúng tôi, không phải vì chúng tôi muốn bạn phải chờ. Đeo thẻ máy chủ Discord của chúng tôi giờ rút ngắn 25 phần trăm phần chờ đợi thuộc về bạn.",
@@ -1386,6 +1424,7 @@
       },
       "CONSENT_FOR_FREE_MODELS": {
         "TITLE": "Mô hình miễn phí giờ yêu cầu sự đồng ý của bạn",
+        "META_TITLE": "Mô hình miễn phí giờ yêu cầu sự đồng ý của bạn",
         "DESCRIPTION": "Mô hình miễn phí được cung cấp qua các nhà cung cấp có thể dùng dữ liệu bạn nhập cho mục đích riêng. Giờ bạn xác nhận điều này một lần cho mỗi mô hình. Đây là lý do và cách làm.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Mô hình miễn phí trên {appName} miễn phí là có lý do: các nhà cung cấp phía sau có thể dùng những gì bạn gửi cho mục đích riêng, chẳng hạn để huấn luyện mô hình của họ. Luật bảo vệ dữ liệu của EU yêu cầu sự đồng ý có hiểu biết của bạn cho việc này, vì vậy mỗi mô hình miễn phí giờ sẽ hỏi một lần trước khi bạn dùng. Điều này tiếp nối <post_where_your_requests_go>nhãn nhà cung cấp chúng tôi giới thiệu hôm qua</post_where_your_requests_go>.",
@@ -1405,6 +1444,7 @@
       },
       "CONSENT_PER_PROVIDER": {
         "TITLE": "Đồng ý theo từng nhà cung cấp, cho cả mô hình miễn phí và trả phí",
+        "META_TITLE": "Đồng ý theo từng nhà cung cấp, miễn phí và trả phí",
         "DESCRIPTION": "Trên {appName}, sự đồng ý giờ gắn với nhà cung cấp thay vì với mô hình miễn phí, và một lần đồng ý áp dụng cho mọi mô hình mà nhà cung cấp đó phục vụ, dù trả phí hay miễn phí. Dưới đây là ai sẽ hỏi, cách đồng ý hoặc phản đối, và những gì ứng dụng API sẽ thấy.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Từ ngày 16 tháng 10, chúng tôi bắt đầu hỏi sự đồng ý của bạn một lần cho mỗi mô hình miễn phí, như đã mô tả trong <post_consent_for_free_models>bài viết trước</post_consent_for_free_models>. Hệ thống đó giờ được thay bằng một hệ thống đơn giản hơn và rộng hơn: bạn đồng ý một lần cho mỗi <s>nhà cung cấp</s>, và sự đồng ý đó áp dụng cho mọi mô hình mà nhà cung cấp này phục vụ. Hiện chưa có gì bị chặn, nên bạn có thể thiết lập theo nhịp của mình.",
@@ -1426,6 +1466,7 @@
       },
       "BEST_JANITOR_AI_PROXY": {
         "TITLE": "Proxy Janitor AI tốt nhất 2026: so sánh miễn phí và trả phí",
+        "META_TITLE": "Proxy Janitor AI tốt nhất 2026: miễn phí và trả phí",
         "DESCRIPTION": "Proxy làm gì trong Janitor AI, điều gì khiến một proxy tốt cho roleplay, và so sánh các lựa chọn miễn phí với trả phí, kể cả khi nào {appName} phù hợp và khi nào không.",
         "META_DESCRIPTION": "Proxy Janitor AI là gì, thế nào là một proxy tốt cho roleplay, và so sánh trung thực các lựa chọn miễn phí và trả phí năm 2026.",
         "AUTHOR": "Đội ngũ {appName}",
@@ -1453,6 +1494,7 @@
       },
       "FREE_DEEPSEEK_API_KEY": {
         "TITLE": "Cách lấy khóa API DeepSeek miễn phí năm 2026",
+        "META_TITLE": "Cách lấy khóa API DeepSeek miễn phí năm 2026",
         "DESCRIPTION": "API chính thức của DeepSeek là trả phí. Đây là cách gọi mô hình DeepSeek miễn phí qua một khóa tương thích OpenAI, các giới hạn, và cách dùng trong code, Janitor AI hoặc SillyTavern.",
         "META_DESCRIPTION": "API chính thức của DeepSeek là trả phí. Lấy khóa miễn phí chạy mô hình DeepSeek qua API tương thích OpenAI, kèm giới hạn và cách cài đặt.",
         "AUTHOR": "Đội ngũ {appName}",
@@ -1478,6 +1520,7 @@
       },
       "FREE_AI_API": {
         "TITLE": "API LLM miễn phí 2026: hơn 150 mô hình AI với một khóa",
+        "META_TITLE": "API LLM miễn phí 2026: hơn 150 mô hình, một khóa",
         "DESCRIPTION": "Các mô hình chat, hình ảnh, embedding và giọng nói bạn có thể gọi miễn phí qua một API tương thích OpenAI, giới hạn là gì và cách bắt đầu trong hai phút.",
         "META_DESCRIPTION": "API LLM miễn phí với hơn 150 mô hình chat, hình ảnh, embedding và giọng nói trên một khóa tương thích OpenAI. Giới hạn, ví dụ và cài đặt trong 2 phút.",
         "AUTHOR": "Đội ngũ {appName}",
@@ -1503,6 +1546,7 @@
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "Cách bộ máy đồng bộ của chúng tôi học được việc giữ 1.000 tuyến luôn trung thực",
+        "META_TITLE": "Bộ máy đồng bộ giữ 1.000 tuyến luôn trung thực",
         "DESCRIPTION": "new-api-sync khởi đầu là một script sao chép giá. Mười tháng sau, nó kiểm tra, định giá và giám sát mọi tuyến chúng tôi phục vụ. Nó làm gì, và những lỗ hổng nó đã lần lượt bịt lại.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO_P1": "Mỗi mô hình trên {appName} được phục vụ bởi một hoặc nhiều tuyến, tức là một đường dẫn tới upstream đang chạy mô hình đó. Phải có thứ gì đó quyết định tuyến nào tồn tại, tuyến đó có hoạt động không, có đúng như nó tự nhận không, và giá bao nhiêu. Đó là <sync>new-api-sync</sync>, bộ máy đồng bộ mã nguồn mở của chúng tôi.",
@@ -2854,7 +2898,8 @@
     "BADGE_VERIFIED_ON": "Đã xác minh trên {name}",
     "AUP": "Chính sách sử dụng được chấp nhận",
     "IMPRESSUM": "Thông tin pháp lý",
-    "CONSENTS": "Đồng ý"
+    "CONSENTS": "Đồng ý",
+    "COMMUNITY": "Cộng đồng"
   },
   "PRIVACY": {
     "META": {
@@ -7335,5 +7380,24 @@
     "S_RANK_PRE": "Trong số {users} người dùng UnoRouter năm nay, bạn nằm trong",
     "S_RANK_TEXT": "Cảm ơn vì đã đồng hành.",
     "S_OUTRO_TITLE": "Đó là năm {year} của bạn"
+  },
+  "DISCORD": {
+    "META": {
+      "TITLE": "Discord {appName}: Cộng đồng và hỗ trợ",
+      "DESCRIPTION": "Tham gia Discord {appName} để được hỗ trợ, xem tin mô hình mới, trợ giúp gói miễn phí và changelog. Liên kết tài khoản để nhận số dư API miễn phí.",
+      "KEYWORDS": "discord {appName}, cộng đồng {appName}, hỗ trợ {appName}, discord API AI miễn phí, discord proxy Janitor AI"
+    },
+    "TITLE": "Discord {appName}",
+    "INTRO": "Discord {appName} là nơi đội ngũ và cộng đồng trò chuyện mỗi ngày. Hãy hỏi để được giúp, biết về mô hình mới trước tiên và chạy gói miễn phí trong ứng dụng của bạn.",
+    "JOIN": "Tham gia Discord",
+    "SUPPORT_TITLE": "Hỗ trợ",
+    "SUPPORT_DESC": "Mở ticket về thanh toán, khóa API hoặc yêu cầu bị lỗi và nhân viên sẽ trả lời bạn ngay tại đó.",
+    "MODELS_TITLE": "Tin về mô hình",
+    "MODELS_DESC": "Mô hình mới, thay đổi giá và changelog được đăng trên máy chủ trước tiên. Bạn cũng có thể yêu cầu thêm mô hình.",
+    "FREE_TITLE": "Trợ giúp gói miễn phí",
+    "FREE_DESC": "Chạy mô hình miễn phí trong Janitor AI, SillyTavern và các ứng dụng khác, đồng thời học cách bỏ qua hàng đợi ở các mô hình miễn phí đang đông.",
+    "REWARDS_TITLE": "Số dư miễn phí",
+    "REWARDS_DESC": "Liên kết tài khoản Discord để nhận số dư API miễn phí, và nhận thêm bằng cách boost máy chủ hoặc báo lỗi.",
+    "REWARDS_LINK": "Phần thưởng Discord hoạt động thế nào"
   }
 }

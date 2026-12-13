@@ -31,7 +31,11 @@ export function modelMetaText(t: Translator, hit: ResolvedModel) {
   const tiered = !paid && model.is_tiered;
   const values = {
     ...APP_VALUES,
-    name: modelDisplayName(priced),
+    // Catalog rows carry no description, so a paid sibling borrows the detail's.
+    name: modelDisplayName({
+      model_name: priced.model_name,
+      description: priced.description ?? model.description,
+    }),
     vendor: vendorDisplayName(model.vendor),
     input: formatPriceCompact(priced.input_price),
     output: formatPriceCompact(priced.output_price),

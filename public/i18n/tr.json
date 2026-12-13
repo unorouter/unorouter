@@ -225,7 +225,7 @@
       "TITLE_END": "?"
     },
     "META": {
-      "TITLE": "{appName}: Ücretsiz Janitor AI proxy'si, tüm yapay zeka modelleri için tek anahtar",
+      "TITLE": "{appName}: Ücretsiz Janitor AI proxy'si ve tek API anahtarı",
       "DESCRIPTION": "GPT, Claude, Gemini, DeepSeek ve GLM için OpenAI uyumlu tek anahtar, ayrıca Janitor AI ve SillyTavern için ücretsiz proxy. Ücretsiz modeller, kredi kartı gerekmez.",
       "KEYWORDS": "ücretsiz yapay zeka proxy, Janitor AI ücretsiz proxy, Janitor AI proxy, SillyTavern API, ücretsiz yapay zeka API, yapay zeka API, OpenAI alternatifi, Claude API, GPT API, Gemini API, DeepSeek API, yapay zeka yönlendirici"
     },
@@ -633,6 +633,7 @@
     "POSTS": {
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "2026 yıllık özetin hazır",
+        "META_TITLE": "2026 yıllık özetin hazır",
         "DESCRIPTION": "{appName} üzerindeki yılın tek sayfada. İstekler, tokenlar, en sevdiğin modeller, en yoğun günün ve sıralaman.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Her aralıkta müzik uygulaman sana neler dinlediğini gösterir. Bu yıl {appName} da aynısını yapay zekâ kullanımın için yapıyor. Giriş yap ve 2026 yılının tamamını tek sayfada görmek için <wrapped>yıllık özetini</wrapped> aç.",
@@ -647,6 +648,7 @@
       },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Özel sağlayıcılar artık sohbette görsel ve video üretiyor",
+        "META_TITLE": "Özel sağlayıcılar sohbette görsel ve video üretiyor",
         "DESCRIPTION": "{appName} sohbetinde kendi OpenAI uyumlu sağlayıcının görsel ve video modellerini seç. İstemler tarayıcından doğrudan sağlayıcıya gider, sonuçlar cihazına kaydedilir.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Şimdiye kadar {appName} sohbetindeki özel bir sağlayıcı yalnızca metinle yanıt verebiliyordu. Bugünden itibaren görsel ve video modellerini sohbetin model seçicisinden seçebilir, bir istem gönderip görseli ya da klibi sohbetin içinde alabilirsin. Anahtarın yine hiçbir zaman cihazından çıkmaz.",
@@ -663,6 +665,7 @@
       },
       "QRONOS_JOINS_PARTNERS": {
         "TITLE": "Qronos, {appName} ortaklarına katıldı",
+        "META_TITLE": "Qronos, {appName} ortaklarına katıldı",
         "DESCRIPTION": "Qronos AI, LLM ağ geçidini {appName} üzerinde çalıştırıyor ve yapay zeka rol yapma ile hikaye anlatımı için bir Discord topluluğu yürütüyor. Kim olduklarını ve ortaklık programımızın nasıl işlediğini anlatıyoruz.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "<qronos>Qronos AI</qronos>, yeni ortaklık programımızdaki ilk proje. İşte kim oldukları ve {appName} üzerine kurulu her projenin nasıl katılabileceği.",
@@ -677,6 +680,7 @@
       },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "İsteklerin nereye gidiyor: sağlayıcı etiketleri, görsel işaretleme ve gizlilik güncellemeleri",
+        "META_TITLE": "İstekler nereye gidiyor, etiketler ve gizlilik",
         "DESCRIPTION": "Her model sayfası artık her sağlayıcının nerede bulunduğunu gösteriyor ve AB veri koruma güvencesi olmayan ülkeleri işaretliyor. Etiketlerin ne anlama geldiğini, rotanı nasıl seçeceğini ve başka nelerin değiştiğini burada bulabilirsin.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Discord'umuzdan bir soru: Bir model sayfasındaki bu kadar çok sağlayıcıda neden kırmızı bir uyarı işareti var? Haklı bir soru. Bu yazı yeni etiketleri, verilerin için ne anlama geldiklerini ve içinin rahat edeceği rotayı nasıl seçeceğini anlatıyor.",
@@ -697,6 +701,7 @@
       },
       "LOREBARY_AND_YOUR_DATA": {
         "TITLE": "LoreBary ile ne oldu ve {appName} senin hakkında ne saklıyor",
+        "META_TITLE": "LoreBary olayı ve {appName} ne saklıyor",
         "DESCRIPTION": "Dört gün boyunca LoreBary'nin kendi modelini izinsiz sunduk. Ne olduğunu, neyi değiştirdiğimizi ve {appName}'ın senin hakkında tam olarak ne sakladığını anlatıyoruz.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "LoreBary'yi proxy olarak kullanıyorsan, 29 Eylül'den beri {appName}'ı reddettiğini görmüşsündür. Bu engel bizim yaptığımız bir hatanın sonucu. Dürüst bir açıklamayı ve bunun doğurduğu soruya net bir cevabı hak ediyorsun: burada verilerine ne oluyor?",
@@ -715,6 +720,7 @@
       },
       "AI_MODEL_VERIFIER": {
         "TITLE": "Sahte Claude dedektörü artık açık kaynak bir kütüphane",
+        "META_TITLE": "Sahte Claude dedektörü artık açık kaynak",
         "DESCRIPTION": "ai-model-verifier, model test aracımızın arkasındaki motordur ve npm'de AGPL-3.0 lisansıyla yayımlandı. Ona bir temel URL, bir anahtar ve bir model verin; uç noktanın sattığı şeyi gerçekten sunup sunmadığını söylesin, artık düşünme imzası ve token faturalandırma kontrolleriyle.",
         "AUTHOR": "{appName} ekibi",
         "INTRO_P1": "Nisan ayında <first>sahte Claude satıcılarına ilişkin rakamları yayımladık</first>: 8 sağlayıcıda, Kiro, Codeium ya da Claude etiketi takmış başka bir model olarak yanıt veren 183 kanal. Onları yakalayan sondalar senkronizasyon hattımızın içinde yaşıyordu. Artık herkesin kurabileceği bir pakette yaşıyorlar.",
@@ -741,6 +747,7 @@
       },
       "CLAUDE_OPUS_4_8_VS_4_6_VS_4_7_ROLEPLAY": {
         "TITLE": "Roleplay için Claude Opus 4.8, 4.6 ve 4.7 karşılaştırması: uygulamalı bir sıralama",
+        "META_TITLE": "Roleplay için Claude Opus 4.8, 4.6 ve 4.7",
         "DESCRIPTION": "Bir roleplaycı, {appName} üzerinde üç Claude Opus sürümünü sıralıyor: bellek, duygusal derinlik, itici güç ve yaratıcı yazım. 4.8 kazanıyor, 4.6 4.7'yi geçiyor ve her biri belirgin bir noktada ya öne çıkıyor ya da geri kalıyor.",
         "AUTHOR": "cacaliz",
         "INTRO": "Her Claude Opus sürümünü {appName} üzerinde çalıştırıyoruz, bu yüzden her yeni sürüm <post_discord_community>Discord</post_discord_community>'umuzda aynı ilk soruyu alıyor: roleplay için iyi mi? cacaliz bunlardan üçünü uzun, karakterde kalınan oturumlardan geçirdi. Test edilenler: Claude Opus 4.7, 4.6 ve 4.8, RP'de önem taşıyan konularda. Opus 5 bilerek dışarıda bırakıldı, burada mesele üst sınıfın zirvesi değil, güçlü bir günlük iş gören sürüm. Nihai sıralama: 4.8, sonra 4.6, sonra 4.7.",
@@ -759,6 +766,7 @@
       },
       "UNOROUTER_VS_MEGALLM": {
         "TITLE": "{appName} vs MegaLLM: aynı kodlama ağ geçidi, artı bir sohbet istemcisi",
+        "META_TITLE": "{appName} vs MegaLLM, kodlama ağ geçidi ve sohbet",
         "DESCRIPTION": "MegaLLM, kodlama ajanları için popüler bir öncü model ağ geçididir. {appName} aynı işi yapar ve dahili bir sohbet ve karakter istemcisi ekler. Fark, yalnızca kod mu yazdığınız yoksa sohbet edecek bir yer de mi istediğinizdir.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "MegaLLM kod ajanları için temiz bir ağ geçididir: OpenAI uyumlu tek anahtar, sınır modeller, otomatik devralma. {appName} aynı işi yapar ve uyumu belirleyen bir şey ekler: yerleşik bir sohbet istemcisi.",
@@ -777,6 +785,7 @@
       },
       "UNOROUTER_VS_PORTKEY": {
         "TITLE": "{appName} ile Portkey karşılaştırması: AI ağ geçidi mi, tam bir LLMOps platformu mu",
+        "META_TITLE": "{appName} ile Portkey, AI ağ geçidi ve LLMOps",
         "DESCRIPTION": "Portkey; gözlemlenebilirlik, koruma bariyerleri ve yönetişim sunan kurumsal bir LLMOps platformudur. {appName} ise dahili sohbet istemcisi olan, daha sade barındırılan bir ağ geçididir. Seçim, gerçekte ne kadar platforma ihtiyaç duyduğunuza bağlıdır.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Portkey ve {appName} ikisi de her modelin önüne <post_what_is_an_llm_gateway>OpenAI uyumlu bir uç nokta</post_what_is_an_llm_gateway> koyar. Oradan yolları ayrılır. Portkey mühendislik ekipleri için tam bir LLMOps platformudur. {appName} aynı fikrin yalın sürümüdür: tek anahtar, 200'den fazla model, üstünde bir sohbet istemcisi, yapılandırılacak bir şey yok.",
@@ -795,6 +804,7 @@
       },
       "UNOROUTER_VS_NANO_GPT": {
         "TITLE": "{appName} ile nano-gpt karşılaştırması: sohbet pazaryeri mi, ikisi için tek anahtar mı",
+        "META_TITLE": "{appName} ile nano-gpt, tek anahtar ikisi için",
         "DESCRIPTION": "nano-gpt, bir sohbet arayüzünün arkasında kocaman bir model kataloğu sunar. {appName} aynı kullandıkça öde erisimini, üstüne gerçek bir geliştirici API'si ve dahili bir karakter istemcisini, tek temiz bir anahtar altında verir.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "nano-gpt ve {appName} ikisi de aboneliksiz, kullandıkça öde biçiminde birçok modele erişim sunar. nano-gpt bir sohbet pazarının ardında genişlikle öne çıkar. {appName} bir kod ajanında ve bir sohbet istemcisinde çalışan OpenAI uyumlu tek anahtarla öne çıkar. Aynı krediler, iki farklı kapı.",
@@ -813,6 +823,7 @@
       },
       "BEST_AI_GATEWAY_FOR_SILLYTAVERN": {
         "TITLE": "2026'da SillyTavern için en iyi AI ağ geçidi",
+        "META_TITLE": "2026'da SillyTavern için en iyi AI ağ geçidi",
         "DESCRIPTION": "SillyTavern, OpenAI uyumlu bir uç nokta ve bir anahtar ister. Bir ağ geçidi seçerken gerçekte neyin önemli olduğu ve bir dakikadan kısa sürede nasıl bağlanacağınız burada.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "SillyTavern ön yüzdür; model barındırmaz. Kullanmak için <post_how_to_connect_any_llm_to_sillytavern>onu OpenAI uyumlu bir uç noktaya yöneltir ve bir anahtar yapıştırırsınız</post_how_to_connect_any_llm_to_sillytavern>. Soru, arkasında hangi ağ geçidinin durduğudur. Çoğu rehber size tek bir sağlayıcı verir; daha iyi yanıt, çok sayıda modele ulaşan ve süresi dolmayan tek bir anahtardir. Neyi tartmanız gerektiği ve {appName}'in nasıl oturduğu burada.",
@@ -831,6 +842,7 @@
       },
       "UNOROUTER_VS_RISUAI": {
         "TITLE": "{appName} vs RisuAI: karakter sohbeti motorunu barındırılan bir 2-si-1-arada'ya taşıdık",
+        "META_TITLE": "{appName} vs RisuAI, karakter sohbeti 2'si 1 arada",
         "DESCRIPTION": "RisuAI, ileri düzey kullanıcı karakter sohbeti ön yüzüdür. {appName} motorunu (lorebook'lar, CBS makroları, trigger'lar, regex, kart içe aktarımı) aynı anahtarın kodlama ajanlarını da sürdüğü barındırılan bir ürüne taşıdı. Rakip değil, bir 2-si-1-arada.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "RisuAI var olan en iyi karakter sohbeti önyüzlerinden biridir ve bunu kaynağını yakından inceleyerek söylüyoruz. Onu geçmeye çalışmadık. {appName}, motorunu aynı anahtarın kod ajanlarınızı da sürdüğü barındırılan bir ürüne taşıdı. Yani bu bir saldırı değil, 2'si 1 arada bir açıklama.",
@@ -850,6 +862,7 @@
       },
       "UNOROUTER_VS_LITELLM": {
         "TITLE": "{appName} vs LiteLLM: barındırılan ağ geçidi mi yoksa kendin barındıran vekil mi",
+        "META_TITLE": "{appName} vs LiteLLM, barındırılan ağ geçidi",
         "DESCRIPTION": "LiteLLM en popüler kendin barındıran LLM vekilidir. {appName} dahili sohbet istemcili barındırılan bir ağ geçididir. Asil seçim altyapıyı kendin mi çalıştırmak istediğin.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "LiteLLM açık kaynak dünyasının başvurulan proxy'sidir: kendiniz çalıştırdığınız MIT lisanslı bir Python sunucusu. {appName} <post_what_is_an_llm_gateway>aynı ihtiyacı</post_what_is_an_llm_gateway> barındırılmış olarak, üstünde bir istemciyle karşılar. Seçim basit: proxy'yi işletmek ya da yalnızca bir uç nokta çağırmak.",
@@ -868,6 +881,7 @@
       },
       "FEATURED_ON": {
         "TITLE": "{appName} nerede bulunur: dizin kayıtlarımız",
+        "META_TITLE": "{appName} nerede bulunur: dizin kayıtlarımız",
         "DESCRIPTION": "{appName}, yapay zeka aracı ve girişim dizinlerinde listelenmistir. Bizi burada bulabilir, kayıtları doğrulayabilir ve bağımsız değerlendirmeleri okuyabilirsiniz.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "<post_what_is_an_llm_gateway>Güvenilir bir yapay zeka geçidi</post_what_is_an_llm_gateway> olmanin bir parçası da kolay bulunmak ve kolay doğrulanmaktır. {appName}, geliştiricilerin yeni bir sağlayıcıya API anahtarı emanet etmeden önce gerçekten kontrol ettiği dizinlerde yer alır. Güncel liste aşağıdadır.",
@@ -883,6 +897,7 @@
       },
       "LAUNCH": {
         "TITLE": "{appName} nedir ve neden geliştirdik",
+        "META_TITLE": "{appName} nedir ve neden geliştirdik",
         "DESCRIPTION": "Her hafta kesintiler. Premium modeller sessizce ucuz klonlarla değiştiriliyor. Patladık, kendi router'ımızı çıkardık ve onu ikisi konusunda da paranoyak yaptık. İşte lansman hikayesi.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Ucuz AI API pazarının iki sorunu var. Sağlayıcılar sık çöküyor ve bazıları <post_ai_model_verifier>sessizce isteğinizi daha zayıf bir modele yönlendirip</post_ai_model_verifier> yine de amiral gemisi için ücret alıyor. {appName} her ikisini de düzeltmek için inşa edildi.",
@@ -899,6 +914,7 @@
       },
       "AGENT_READY": {
         "TITLE": "Cloudflare'in ajan tarayıcısını sitemize yönelttik. 100/100 ile döndü.",
+        "META_TITLE": "Cloudflare ajan tarayıcısından 100/100 aldık",
         "DESCRIPTION": "Cloudflare sitenizin AI ajanları için ne kadar hazır olduğunu derecelendiren bir tarayıcı yayınladı. Mükemmel 100/100 ve en üst Level 5 derecesini aldık. İşte tam olarak ne kontrol ettiği ve çoğu sitenin neden başarısız olduğu.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Bir AI ajanı alan adınıza geliyor. Kim olduğunuzu, <post_launch>ne sunduğunuzu</post_launch>, sizinle nasıl konuşacağını ve sizi nasıl ödeyeceğini anlayabiliyor mu? Cloudflare'in Is Your Site Agent-Ready tarayıcısının cevaplamaya çalıştığı soru bu. {appDomain}'e yönelttik ve en üst seviye Level 5 Agent-Native derecesi ile mükemmel 100/100 aldık.",
@@ -919,6 +935,7 @@
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "Sahte Claude: bir modelin gerçekten Claude olup olmadığı nasıl anlaşılır",
+        "META_TITLE": "Sahte Claude nasıl anlaşılır",
         "DESCRIPTION": "Ucuz Claude çoğu zaman Claude adını taşıyan başka bir modeldir. Modele sormak neden hiçbir şey kanıtlamaz, bilgi kesim tarihi neden bir tahmindir ve sahteyi gerçekten yakalayan kontroller nelerdir.",
         "AUTHOR": "{appName} ekibi",
         "INTRO_P1": "Claude en çok aranan modellerden biri ve aynı zamanda en pahalılarından biri. Bu fiyat farkı, “aynı Claude”u fiyatın çok küçük bir kısmına satan aracılardan oluşan bir pazar yarattı. Bazıları gerçekten Claude satıyor. Birçoğu ise satmıyor: <post_launch>daha ucuz bir modelle cevap verip üzerine Claude adını yapıştırıyor</post_launch>.",
@@ -956,6 +973,7 @@
       },
       "SIX_INPUT_IMAGE_MODELS": {
         "TITLE": "Hangi görsel modelleri gerçekten 6 referans girdi alır? Benchmarki çalıştırdık.",
+        "META_TITLE": "6 referans girdili görsel modelleri, benchmark",
         "DESCRIPTION": "Çok görsel modeli çoklu referans düzenleme reklamı yapar, ama satıcılar arasında kullanılabilirlik çılgınca değişir. Kataloğumuzdaki her görsel kanalına sabit 6 görsellik bir sahne kompozisyon istemi gönderdik. 332 kanal çalıştırması, 136 benzersiz model, en az bir doğrulanmış geçen sağlayıcısı olan 54 model.",
         "AUTHOR": "{appName} ekibi",
         "INTRO_P1": "Modern görsel modelleri birden çok referans görsel artı bir metin istemi alıp tek bir çıktıda birleştirebilir. <s>Bir istem, N referans, bir kompozit</s>. Görsel roman, tutarlı karakterli marka materyali, ürün maketleri, çizgi roman panelleri ve bilinen parçalardan sahne kurulması gereken her iş akışı için kullanışlı.",
@@ -988,6 +1006,7 @@
       },
       "DISCORD_COMMUNITY": {
         "TITLE": "{appName} Discord'a katılın, ücretsiz bakiye alın",
+        "META_TITLE": "{appName} Discord'a katılın, ücretsiz bakiye alın",
         "DESCRIPTION": "Hesabınızı bağlayın 1$, sunucuyu boost edin her ay 1$, bug avlayın 50$'a kadar. {appName} Discord'unu açtık.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "{appName} için bir topluluk Discord'u açtık. Changelogları yayınladığımız, destek biletlerini aldığımız, bug bounty çalıştırdığımız ve <post_server_tag_cuts_free_model_wait>katılım için sizi bakiyeyle ödediğimiz</post_server_tag_cuts_free_model_wait> yer. Bu yazı sunucunun size ücretsiz kredi verdiği her yolu açıklıyor.",
@@ -1005,6 +1024,7 @@
       },
       "FREE_MODELS_AGGREGATED": {
         "TITLE": "{appName} ücretsiz modeller: ücretsiz katman ve limitler",
+        "META_TITLE": "{appName} ücretsiz modeller ve limitler",
         "DESCRIPTION": "Yaklaşık 50 ücretsiz sağlayıcıyı {appName}'e bağladık: 130'dan fazla ücretsiz model, tek bir OpenAI uyumlu uç nokta, token başına $0. Bu modeller, yükseltemeyeceğimiz kaynak sınırları taşıyor; buna ek olarak paylaşımlı havuzları dengeli tutmak için dakikada 1 istek şeklinde hafif bir sınır da ekliyoruz. İşte dürüst bir özet.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Ücretsiz büyük dil modeli ekosistemi gerçek ama dağınık: NVIDIA, Cloudflare, Gemini, Mistral, Z.ai, ModelScope ve düzinelerce başka sağlayıcı, onlarca kayıt sayfası, farklı anahtar formatı ve uyumsuz API'nin arkasında gerçek kapasite sunuyor. Biz kalıcı olarak ücretsiz olan her sağlayıcıyı keşfedip test ettik ve hepsini {appName}'de bir araya getirdik. Sonuç: yaklaşık 50 sağlayıcıdan <free>130'dan fazla ücretsiz model</free>, tek bir OpenAI uyumlu uç nokta ve tek bir anahtar.",
@@ -1033,6 +1053,7 @@
       },
       "UNOROUTER_VS_OPENROUTER": {
         "TITLE": "{appName} ve OpenRouter: dürüst bir karşılaştırma",
+        "META_TITLE": "{appName} ve OpenRouter: dürüst bir karşılaştırma",
         "DESCRIPTION": "{appName} ve OpenRouter, birçok modeli tek bir OpenAI uyumlu anahtarın arkasına koyar. Fark, üstte ne olduğudur: arayüzsüz bir API mi, yoksa API artı yerleşik bir sohbet ve karakter istemcisi mi. İşte dürüst sürüm.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "OpenRouter her model için tek bir anahtar verir. {appName} de öyle. Fark tek satıra sığar: OpenRouter yalnızca API'dir, {appName} ise aynı anahtar üzerinde API artı yerleşik bir sohbet ve karakter istemcisidir. Karşılaştırmanın tamamı bu.",
@@ -1058,6 +1079,7 @@
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "2026'da OpenRouter'a en iyi alternatifler",
+        "META_TITLE": "2026'da OpenRouter'a en iyi alternatifler",
         "DESCRIPTION": "OpenRouter, tek anahtarla çok sayıda modele ulaşmanın tek yolu değil. İşte 2026'da bilmeye değer alternatifler, her birinin ne işe yaradığı ve nasıl seçileceği.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "OpenRouter, tek anahtarla birçok modele ulaşmak için sağlam bir varsayılandır, ama tek seçenek değil ve her kullanım için en iyi uyum değil. Doğru seçim, sizin için en çok neyin önemli olduğuna bağlıdır: fiyat, genişlik, faturalandırma biçimi ya da kendi sohbet istemciniz. İşte dürüst bir harita ve {appName}'ın nereye oturduğu.",
@@ -1083,6 +1105,7 @@
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
         "TITLE": "{appName}: açık kaynak OpenRouter alternatifi",
+        "META_TITLE": "{appName}: açık kaynak OpenRouter alternatifi",
         "DESCRIPTION": "OpenRouter kapalı kaynak. {appName} aynı tek anahtar, 200'den fazla model işini, OSI lisansları altında tamamen halka açık bir stack ile yapıyor; kendi sunucunuzda barındırabilir, denemek için barındırılan ücretsiz katmanı kullanabilirsiniz.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Açık kaynak bir OpenRouter alternatifi aramak genellikle şu üç şeyden biri anlamına gelir: prompt'larınızı işleyen kodu okumak, gateway'i kendiniz çalıştırmak ya da kara kutudan kurtulmak istiyorsunuz. {appName} üçünü de karşılıyor. Aynı tek anahtar, 200'den fazla model düzeni, tüm stack halka açık.",
@@ -1108,6 +1131,7 @@
       },
       "WHAT_IS_AN_LLM_GATEWAY": {
         "TITLE": "LLM ağ geçidi nedir?",
+        "META_TITLE": "LLM ağ geçidi nedir?",
         "DESCRIPTION": "LLM ağ geçidi, istekleri çok sayıda model sağlayıcısına yönlendiren tek bir uç nokta ve anahtardir. İşte ne yaptığı, neden yardımcı olduğu ve gerçekten kimin ihtiyacı olduğu.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "LLM ağ geçidi, çok sayıda model sağlayıcısının önünde duran ve isteğinizi istediğiniz modele yönlendiren tek bir API uç noktasıdır. Her laboratuvar için ayrı bir anahtar, temel URL ve SDK tuhaflığı tutmak yerine, tek bir anahtar ve tek bir OpenAI uyumlu uç nokta tutarsınız, gerisini ağ geçidi halleder. Bu, klasik backend işindeki bir API ağ geçidiyle aynı fikrin dil modellerine uygulanmış halidir. İşte bunun size kazandırdığı şey.",
@@ -1133,6 +1157,7 @@
       },
       "HOW_TO_CONNECT_ANY_LLM_TO_SILLYTAVERN": {
         "TITLE": "Herhangi bir LLM SillyTavern'e nasıl bağlanır",
+        "META_TITLE": "Herhangi bir LLM SillyTavern'e nasıl bağlanır",
         "DESCRIPTION": "SillyTavern, OpenAI uyumlu tek bir uç nokta üzerinden neredeyse her modelle konuşabilir. İşte tam kurulum, modeller nasıl değiştirilir ve sık hatalar nasıl düzeltilir.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "SillyTavern bir ön yüzdür, model barındırıcısı değil. Kullanmak için onu OpenAI uyumlu bir uç noktaya yöneltir ve bir anahtar yapıştırırsınız, sonra o uç noktanın arkasındaki neredeyse her modeli sürebilir. Çok sayıda modele ulaşmanın en temiz yolu <post_best_ai_gateway_for_sillytavern>bir ağ geçidi</post_best_ai_gateway_for_sillytavern>dir, böylece tek bir anahtar ve temel URL, tek bir sağlayıcı yerine tüm kataloğu açar. İşte tam kurulum, artı modeller nasıl değiştirilir ve insanların genelde çarptığı hatalar nasıl düzeltilir.",
@@ -1151,6 +1176,7 @@
       },
       "ONE_API_KEY_FOR_CLAUDE_CODE_AND_ROLEPLAY": {
         "TITLE": "Claude Code ve karakter sohbeti için tek API anahtarı",
+        "META_TITLE": "Claude Code ve karakter sohbeti için tek API anahtarı",
         "DESCRIPTION": "Kodlama ajanları ve karakter sohbet istemcileri ikisi de OpenAI uyumlu API'ler konuşur. İşte tek bir anahtarın Claude Code'u ve karakter sohbetlerinizi tek bakiyeden nasıl çalıştırdığı.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Kodlama ajanları ve karakter sohbet istemcileri farklı dünyalar gibi hissettirir ama kaputun altında aynı dili konuşurlar: OpenAI uyumlu Chat Completions. Bu, tek bir anahtar ve tek bir uç noktanın ikisine de hizmet edebileceği anlamına gelir. Gerçek işiniz için Claude Code'u bir ağ geçidine karşı çalıştırabilir, sonra aynı anahtarı akşam karakter sohbeti için kullanabilirsiniz; hepsi tek bakiyeden faturalanır. İşte nasıl çalıştığı ve neden pratik olduğu.",
@@ -1169,6 +1195,7 @@
       },
       "UNOROUTER_VS_JANITORAI": {
         "TITLE": "{appName} ve Janitor.AI: backend, üstüne kendi sohbetiniz",
+        "META_TITLE": "{appName} ve Janitor.AI, backend ve kendi sohbetin",
         "DESCRIPTION": "Janitor.AI, bir backend'e ihtiyaç duyan bir karakter sohbeti ön yüzüdür. {appName} ise tek anahtarla o backend'in ta kendisidir ve kendi karakter sohbetine de sahiptir, böylece tek yerde kalabilirsiniz.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Janitor.AI kocaman bir karakter sohbeti ön yüzü, ama model çalıştırmıyor. Onu bir proxy'ye yönlendiriyorsunuz. {appName} o proxy: tek anahtarla 200+ modele erişim, üstüne kendi karakter sohbeti ve aynı anahtarla kodlama ajanlarını çalıştırma. Yani bu aslında bir rakip değil. Janitor'ın getirmenizi istediği backend, dilerseniz bir de sohbet edilecek yer.",
@@ -1187,6 +1214,7 @@
       },
       "UNOROUTER_VS_CHARACTER_AI": {
         "TITLE": "{appName} ve Character.AI: açık modeller ve gerçek bir anahtar",
+        "META_TITLE": "{appName} ve Character.AI, açık modeller",
         "DESCRIPTION": "Character.AI; API'siz, model seçeneğsiz, kapalı ve filtreli bir sohbet. {appName} ise açık: 200+ model, gerçek bir OpenAI uyumlu anahtar, verileriniz yerelde ve aynı anahtar kod da yazar.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Character.AI en büyük karakter sohbeti, ama bir kapalı bahçe: herkese açık API yok, değiştiremeyeceğiniz tek bir kendi modeli var, katı bir filtre var ve sohbetleriniz onların sunucularında. {appName} her açıdan tam tersi ve tek anahtarla iki iş yapar: karakter sohbeti ve kodlama ajanları. Character.AI'nin duvarlarına tosladıysanız, işte açık versiyonu.",
@@ -1205,6 +1233,7 @@
       },
       "UNOROUTER_VS_SILLYTAVERN": {
         "TITLE": "{appName} ve SillyTavern: aynı derinlik, barındırılmış, tek anahtarla",
+        "META_TITLE": "{appName} ve SillyTavern, barındırılmış, tek anahtar",
         "DESCRIPTION": "SillyTavern, kendiniz barındırıp kendi anahtarlarınızı beslediğiniz güç kullanıcısı karakter ön yüzüdür. {appName} aynı derinliği barındırılmış olarak sunar; burada anahtar hem hesaptır hem de kodlama ajanlarını çalıştırır.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "SillyTavern var olan en derin karakter sohbeti ön yüzüdür, biz de onu seviyoruz; kartlarını içe aktarıyoruz ve içine düşüyoruz. Ama BYOK'tur ve onu kendiniz çalıştırırsınız. {appName} aynı lorebook, preset ve kart derinliğini, tek anahtarın kodlama ajanlarınızı da çalıştırdığı barındırılmış bir ürüne taşır. Aynı güç, hiç kurulum yok ve gerçek bir 2 in 1.",
@@ -1224,6 +1253,7 @@
       },
       "UNOROUTER_VS_CHUB": {
         "TITLE": "{appName} ve Chub / Venus: kart derinliği, üstüne tek anahtarla kod",
+        "META_TITLE": "{appName} ve Chub / Venus, kart derinliği ve kod",
         "DESCRIPTION": "Chub (Venus), kademeli modeller ya da BYOK ile bir kart kütüphanesi ve sohbettir. {appName} kart ve lorebook derinliğine sahiptir, üstüne kodlama ajanlarını da çalıştıran tek anahtarla 200+ model.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Chub ve Venus ön yüzü güç kullanıcısı rol yapma için kurulmuş: kartlar, lorebook'lar, derin dünya bilgisi. Ama modeller küçük ücretli kademeler ya da kendi yapıştırdığınız anahtar olarak gelir. {appName} kart ve dünya bilgisi derinliğini korur, tek anahtarla 200+ güncel model ekler ve aynı anahtar kodlama ajanlarınızı da çalıştırır. Sevdiğiniz kart ekosistemi, kademe tavanı olmadan ve üstüne bir 2 in 1.",
@@ -1242,6 +1272,7 @@
       },
       "UNOROUTER_VS_MARINARA": {
         "TITLE": "{appName} ve Marinara: preset motorunu bir 2 in 1'e taşıdık",
+        "META_TITLE": "{appName} ve Marinara, preset motoru 2 in 1",
         "DESCRIPTION": "Marinara Engine, 22 yerleşik ajan etrafında kurulmuş, bağımsız ve kendi kendine barındırılan bir rol yapma, görsel roman ve oyun uygulamasıdır. {appName} aynı ajan-hattı fikrini, bir anahtarın kodlama ajanlarını da sürdüğü barındırılan bir üründe taşır.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Marinara Engine, rol yapmada daha temiz ajan sistemlerinden birini kurdu: 22 yerleşik ajan, üç aşamalı bir hat ve <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> tarzı bir preset motoru, hepsi kendiniz çalıştırdığınız bağımsız bir uygulamada. Onu yakından inceledik ve ajan-hattı fikrini {appName}'a taşıdık, sonra yeni bir yere koyduk: aynı anahtarın kodlama ajanlarınızı da sürdüğü barındırılan bir ürün. Yani bu, motora saygı duyan insanların yazdığı bir 2-si-1-arada açıklamadır.",
@@ -1261,6 +1292,7 @@
       },
       "UNOROUTER_VS_LUMIVERSE": {
         "TITLE": "{appName} ve Lumiverse: hafıza fikirleri, barındırılmış, üstüne kod",
+        "META_TITLE": "{appName} ve Lumiverse, hafıza fikirleri ve kod",
         "DESCRIPTION": "Lumiverse, Memory Cortex'i (varlık grafiği, katmanlı konsolidasyonlar, sohbetler arası kasalar) etraftaki en derin RP belleği olan, kaynağı erişilebilir bir rol yapma paketidir. {appName} aynı fikirleri, bir anahtarın kodlama ajanlarını da sürdüğü barındırılan bir 2-si-1-arada'da taşır ve ticari kullanımı serbesttir.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Lumiverse, rol yapma hafızasını ve istem şeffaflığını çoğundan daha ileri götürdü: bir hafıza grafiği, bir engelleyici hattı, her istem parçasının etiketli dökümü. Onu inceledik ve bu fikirleri {appName}'e taşıdık; aynı anahtarın kodlama ajanlarınızı da çalıştırdığı barındırılmış bir üründe. Bu, motora hayranlık duyan kişilerce yazılmış bir 2 in 1 açıklaması.",
@@ -1280,6 +1312,7 @@
       },
       "UNOROUTER_VS_LIBRECHAT": {
         "TITLE": "{appName} ve LibreChat: çok modelli sohbet, barındırılmış, üstüne karakter sohbeti",
+        "META_TITLE": "{appName} ve LibreChat, çok modelli sohbet",
         "DESCRIPTION": "LibreChat; kendiniz barındırılan, MIT lisanslı, BYOK bir ChatGPT klonudur. {appName} ise anahtarın hesap olduğu barındırılmış çok modelli bir sohbettir, üstüne gerçek bir karakter istemcisi, kod da yazan tek anahtarla.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "LibreChat önde gelen açık kaynaklı ChatGPT klonudur: kendiniz barındırın, her sağlayıcının anahtarını getirin, konuşma ortasında model değiştirin. {appName} aynı isteğe cevap verir, ama barındırılmış olarak, anahtarın hesap olduğu yerde ve yalnızca bir asistan değil, <chat>tam bir karakter sohbeti</chat> ekler. Aynı açık, çok modelli ruh, hiç operasyon yükü yok ve gerçek bir 2 in 1.",
@@ -1299,6 +1332,7 @@
       },
       "UNOROUTER_VS_OPEN_WEBUI": {
         "TITLE": "{appName} ve Open WebUI: 200+ barındırılmış model, Ollama yok, üstüne karakter sohbeti",
+        "META_TITLE": "{appName} ve Open WebUI, 200+ model, Ollama yok",
         "DESCRIPTION": "Open WebUI; kendiniz çalıştırıp anahtarladığınız, Ollama öncelikli, kendiniz barındırılan bir sohbet arayüzüdür. {appName} tek anahtarla 200+ barındırılmış modeldir, altyapı yok, üstüne gerçek bir karakter istemcisi ve anahtar kod da yazar.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Open WebUI, Ollama etrafında doğup kendiniz çalıştırdığınız tam bir platforma dönüşen popüler, kendiniz barındırılan bir sohbet arayüzüdür. {appName} aynı isteğe altyapı olmadan cevap verir: tek anahtarla 200+ barındırılmış model, Ollama yok, sunucu yok, üstüne <chat>bir karakter istemcisi</chat> ve aynı anahtar kodlama ajanlarını çalıştırır. Aynı fikir, sıfır operasyon ve bir 2 in 1.",
@@ -1318,6 +1352,7 @@
       },
       "UNOROUTER_VS_AGNAI": {
         "TITLE": "{appName} ve Agnai: aynı RP derinliği, barındırılmış, tek anahtarla",
+        "META_TITLE": "{appName} ve Agnai, aynı RP derinliği, tek anahtar",
         "DESCRIPTION": "Agnai, öne çıkan yanı gerçek çok oyunculu olan açık kaynak bir RP önyüzüdür: tek sohbette birkaç insan ve birkaç bot. {appName} ise tek kullanıcılı RP derinliğini barındırılmış olarak sunar; anahtar hesabın kendisidir ve kodlama ajanlarını da sürer.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Agnai güçlü, açık kaynak bir rol yapma önyüzüdür ve öne çıkan yanı gerçek çok oyunculudur: bir davet sistemi üzerinden tek sohbeti paylaşan birkaç insan oyuncu ve birkaç bot, artı kendi barındırdığı modelleri ve ücretsiz AI Horde işlem gücü. {appName} ise derin tek kullanıcılı RP'yi, anahtarın hesap olduğu ve aynı anahtarın kodlama ajanlarınızı da sürdüğü barındırılan bir üründe taşır. Farklı güçler, tek dürüst bir karşılaştırma ve gerçek bir 2-si-1-arada.",
@@ -1337,6 +1372,7 @@
       },
       "UNOROUTER_VS_SPICYCHAT": {
         "TITLE": "{appName} ve SpicyChat: kolay yol, üstüne derinlik, modeller ve kod",
+        "META_TITLE": "{appName} ve SpicyChat, kolay yol ve derinlik",
         "DESCRIPTION": "SpicyChat, belleği ve bağlamı ücretli katmanların ardına kapatılmış, kurulumsuz bir RP sitesidir. {appName} kolay başlangıcı korur ama seçtiğiniz 200'den fazla model, derin lorebook'lar ve kodlama ajanları da süren bir anahtar ekler.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "SpicyChat kolaylıkta kazanır: bir karakter seçin, sohbet edin, kurulum yok. 2026'da lorebook'lar, grup sohbetleri ve Semantic Memory ekledi, ama asıl derinlik (daha büyük bir bağlam penceresi, SpicyXL modeli, daha fazla bellek) ücretli katmanların ardında durur ve hâlâ tek bir kurum içi modeldir. {appName} kurulumsuz başlangıcı korur ve SpicyChat'in ölçekleyerek verdiği şeyi verir: seçtiğiniz 200'den fazla model, öntanımlı derin lorebook'lar ve presetler ve kodlama ajanlarınızı da süren bir anahtar. Kolay kapı, artı arkasındaki üst küme.",
@@ -1355,6 +1391,7 @@
       },
       "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
         "TITLE": "{appName} Nevika''ya nasıl bağlanır",
+        "META_TITLE": "{appName} Nevika''ya nasıl bağlanır",
         "DESCRIPTION": "Nevika, OpenAI uyumlu herhangi bir uç noktayı özel proxy olarak kabul eder. İşte bir dakikalık kurulum, hangi modeli seçmeniz gerektiği ve herkesin takıldığı iki hata.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "<nevika>Nevika</nevika>, uzun süreli belleğe ve binlerce topluluk karakterine sahip bir yapay zeka rol yapma platformu. Model barındırmadığı için promptları göndereceği bir uç noktaya ihtiyaç duyar. Nevika, temel URL''si baştan doldurulmuş bir <setup>{appName} kurulum sayfası</setup> hazırladı, yani bu iş yaklaşık bir dakika sürer.",
@@ -1369,6 +1406,7 @@
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "Sunucu etiketi artık ücretsiz model bekleme süreni kısaltıyor",
+        "META_TITLE": "Sunucu etiketi ücretsiz model beklemesini kısaltıyor",
         "DESCRIPTION": "{appName} Discord etiketini takmak ücretsiz modellerdeki hız sınırı pencereni yüzde 25 kısaltır: dakikada bir çağırabildiğin bir modeli artık 45 saniyede bir çağırabilirsin.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "{appName} üzerindeki <post_free_models_aggregated>ücretsiz modeller</post_free_models_aggregated> dakikada bir başarılı istekle sınırlıdır. Bu sınır, seni bekletmek istediğimiz için değil, yukarı akış sağlayıcıları bizi sınırladığı için var. Discord sunucu etiketimizi takmak artık bu beklemenin sana düşen kısmını yüzde 25 kısaltıyor.",
@@ -1386,6 +1424,7 @@
       },
       "CONSENT_FOR_FREE_MODELS": {
         "TITLE": "Ücretsiz modeller artık onayını istiyor",
+        "META_TITLE": "Ücretsiz modeller artık onayını istiyor",
         "DESCRIPTION": "Ücretsiz modeller, girdilerini kendi amaçları için kullanabilen sağlayıcılar üzerinden sunulur. Bunu artık her model için bir kez onaylıyorsun. Nedenini ve nasıl yapılacağını anlatıyoruz.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "{appName} üzerindeki ücretsiz modeller boşuna ücretsiz değil: arkalarındaki sağlayıcılar gönderdiklerini kendi amaçları için, örneğin modellerini eğitmek için kullanabilir. AB veri koruma hukuku bunun için bilgilendirilmiş onayını şart koşuyor, bu yüzden her ücretsiz model artık kullanmadan önce bir kez onay istiyor. Bu, <post_where_your_requests_go>dün tanıttığımız sağlayıcı etiketlerinin</post_where_your_requests_go> devamıdır.",
@@ -1405,6 +1444,7 @@
       },
       "CONSENT_PER_PROVIDER": {
         "TITLE": "Ücretsiz ve ücretli modeller için sağlayıcı başına onay",
+        "META_TITLE": "Sağlayıcı başına onay, ücretsiz ve ücretli",
         "DESCRIPTION": "{appName} üzerinde onay artık ücretsiz modele değil sağlayıcıya ait ve tek bir onay, o sağlayıcının sunduğu ücretli ya da ücretsiz tüm modelleri kapsıyor. Kimin onay istediğini, nasıl onay verip itiraz edeceğini ve API istemcilerinin ne göreceğini burada anlatıyoruz.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "16 Ekim'de, <post_consent_for_free_models>önceki yazımızda</post_consent_for_free_models> anlattığımız gibi, her ücretsiz model için bir kez onayını istemeye başladık. Bu sistemin yerini artık daha basit ve daha kapsamlı bir sistem alıyor: her <s>sağlayıcı</s> için bir kez onay veriyorsun ve bu onay, o sağlayıcının sunduğu tüm modelleri kapsıyor. Henüz hiçbir şey engellenmiyor, yani ayarlarını kendi hızında yapabilirsin.",
@@ -1426,6 +1466,7 @@
       },
       "BEST_JANITOR_AI_PROXY": {
         "TITLE": "2026'nın en iyi Janitor AI proxy'si: ücretsiz ve ücretli",
+        "META_TITLE": "2026'nın en iyi Janitor AI proxy'si",
         "DESCRIPTION": "Janitor AI'da proxy ne işe yarar, rol yapma için iyi bir proxy'yi ne belirler ve ücretsiz ile ücretli seçenekler nasıl karşılaştırılır; {appName} nerede uygun, nerede değil.",
         "META_DESCRIPTION": "Janitor AI proxy nedir, rol yapma için iyi bir proxy nasıl olmalı ve 2026'da ücretsiz ile ücretli seçeneklerin dürüst bir karşılaştırması.",
         "AUTHOR": "{appName} ekibi",
@@ -1453,6 +1494,7 @@
       },
       "FREE_DEEPSEEK_API_KEY": {
         "TITLE": "2026'da ücretsiz DeepSeek API anahtarı nasıl alınır",
+        "META_TITLE": "2026'da ücretsiz DeepSeek API anahtarı nasıl alınır",
         "DESCRIPTION": "DeepSeek'in kendi API'si ücretli. DeepSeek modellerini OpenAI uyumlu bir anahtarla nasıl ücretsiz çağıracağınızı, sınırları ve kodunuzda, Janitor AI'da veya SillyTavern'de nasıl kullanacağınızı anlatıyoruz.",
         "META_DESCRIPTION": "DeepSeek'in kendi API'si ücretli. DeepSeek modellerini OpenAI uyumlu bir API ile çalıştıran ücretsiz bir anahtar alın; sınırlar ve kurulum tek yerde.",
         "AUTHOR": "{appName} ekibi",
@@ -1478,6 +1520,7 @@
       },
       "FREE_AI_API": {
         "TITLE": "Ücretsiz LLM API 2026: tek anahtarla 150'den fazla yapay zeka modeli",
+        "META_TITLE": "Ücretsiz LLM API 2026, tek anahtarla 150+ model",
         "DESCRIPTION": "Tek bir OpenAI uyumlu API üzerinden ücretsiz çağırabileceğiniz sohbet, görsel, embedding ve ses modelleri, limitleri ve iki dakikada nasıl başlayacağınız.",
         "META_DESCRIPTION": "Ücretsiz LLM API: tek OpenAI uyumlu anahtarda 150'den fazla sohbet, görsel, embedding ve ses modeli. Limitler, örnekler ve 2 dakikada kurulum.",
         "AUTHOR": "{appName} ekibi",
@@ -1503,6 +1546,7 @@
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "Senkronizasyon motorumuz 1.000 hattı dürüst tutmayı nasıl öğrendi",
+        "META_TITLE": "Senkronizasyon motoru ve 1.000 dürüst hat",
         "DESCRIPTION": "new-api-sync fiyatları kopyalayan bir betik olarak başladı. On ay sonra sunduğumuz her rotayı test ediyor, fiyatlandırıyor ve denetliyor. Ne yaptığı ve tek tek kapattığı açıklar.",
         "AUTHOR": "{appName} ekibi",
         "INTRO_P1": "{appName} üzerindeki her model bir veya daha fazla hat üzerinden sunulur. Hat, modeli çalıştıran bir upstream sağlayıcıya giden bir rotadır. Hangi hatların var olduğuna, çalışıp çalışmadıklarına, iddia ettikleri şey olup olmadıklarına ve ne kadara mal olduklarına bir şeyin karar vermesi gerekir. Bu işi açık kaynak senkronizasyon motorumuz <sync>new-api-sync</sync> yapar.",
@@ -2854,7 +2898,8 @@
     "BADGE_VERIFIED_ON": "{name} üzerinde doğrulandı",
     "AUP": "Kabul Edilebilir Kullanım Politikası",
     "IMPRESSUM": "Künye",
-    "CONSENTS": "Onaylar"
+    "CONSENTS": "Onaylar",
+    "COMMUNITY": "Topluluk"
   },
   "PRIVACY": {
     "META": {
@@ -6596,7 +6641,7 @@
     },
     "PLATFORM_API": {
       "META": {
-        "TITLE": "Platform API",
+        "TITLE": "Platform API'si",
         "DESCRIPTION": "Model kataloğunu ve güncel fiyatları anahtarsız okuyun; bakiyenizi, API anahtarlarınızı ve kullanım kayıtlarınızı erişim belirteciyle koddan alın.",
         "KEYWORDS": "platform api, model fiyatlandırma api, erişim belirteci, kullanım kayıtları api, kota api, programatik erişim, model kataloğu json"
       },
@@ -7335,5 +7380,24 @@
     "S_RANK_PRE": "Bu yıl UnoRouter’daki {users} kişi arasında şu dilimdesin",
     "S_RANK_TEXT": "Burada olduğun için teşekkürler.",
     "S_OUTRO_TITLE": "İşte {year} yılın"
+  },
+  "DISCORD": {
+    "META": {
+      "TITLE": "{appName} Discord, topluluk ve destek",
+      "DESCRIPTION": "Destek, yeni model haberleri, ücretsiz katman yardımı ve değişiklik günlükleri için {appName} Discord'una katıl. Hesabını bağlayıp ücretsiz API bakiyesi kazan.",
+      "KEYWORDS": "{appName} discord, {appName} topluluk, {appName} destek, ücretsiz AI API discord, Janitor AI proxy discord"
+    },
+    "TITLE": "{appName} Discord",
+    "INTRO": "{appName} Discord'u, ekibin ve topluluğun her gün konuştuğu yer. Yardım iste, yeni modelleri ilk sen duy ve ücretsiz katmanı uygulamanda çalıştır.",
+    "JOIN": "Discord'a katıl",
+    "SUPPORT_TITLE": "Destek",
+    "SUPPORT_DESC": "Faturalama, API anahtarları veya başarısız istekler hakkında bir talep aç, ekibimiz seni orada yanıtlasın.",
+    "MODELS_TITLE": "Model haberleri",
+    "MODELS_DESC": "Yeni modeller, fiyat değişiklikleri ve değişiklik günlükleri önce sunucuda paylaşılır. Model isteğinde de bulunabilirsin.",
+    "FREE_TITLE": "Ücretsiz katman yardımı",
+    "FREE_DESC": "Ücretsiz modelleri Janitor AI, SillyTavern ve diğer uygulamalarda çalıştır, yoğun ücretsiz modellerde sırayı nasıl atlayacağını öğren.",
+    "REWARDS_TITLE": "Ücretsiz bakiye",
+    "REWARDS_DESC": "Ücretsiz API bakiyesi almak için Discord hesabını bağla, sunucuyu boostlayarak veya hata bildirerek daha fazlasını kazan.",
+    "REWARDS_LINK": "Discord ödülleri nasıl çalışır"
   }
 }

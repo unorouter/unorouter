@@ -24,6 +24,7 @@ const NAV_LINKS = [
   { href: "/pricing", key: msg("FOOTER.PRICING") },
   { href: "/docs/platform", key: msg("FOOTER.DOCUMENTATION") },
   { href: "/blog", key: msg("FOOTER.BLOG") },
+  { href: "/discord", key: msg("FOOTER.COMMUNITY") },
 ] as const;
 
 const EXTERNAL_NAV_LINKS = [

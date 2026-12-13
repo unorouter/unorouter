@@ -225,7 +225,7 @@
       "TITLE_END": "?"
     },
     "META": {
-      "TITLE": "{appName}: proxy gratis para Janitor AI, una clave para todos los modelos de IA",
+      "TITLE": "{appName}: proxy gratis para Janitor AI y todos los modelos",
       "DESCRIPTION": "Una clave compatible con OpenAI para GPT, Claude, Gemini, DeepSeek y GLM, más un proxy gratis para Janitor AI y SillyTavern. Modelos gratis, sin tarjeta de crédito.",
       "KEYWORDS": "proxy de IA gratis, proxy gratis para Janitor AI, proxy Janitor AI, API SillyTavern, API de IA gratis, API de IA, alternativa a OpenAI, API de Claude, API de GPT, API de Gemini, API de DeepSeek, router de IA, gateway de IA"
     },
@@ -633,6 +633,7 @@
     "POSTS": {
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Ya está aquí tu resumen de 2026",
+        "META_TITLE": "Ya está aquí tu resumen de 2026",
         "DESCRIPTION": "Tu año en {appName} en una sola página. Solicitudes, tokens, tus modelos favoritos, tu día con más actividad y tu posición.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Cada diciembre tu app de música te cuenta lo que escuchaste. Este año {appName} hace lo mismo con tu uso de la IA. Inicia sesión y abre <wrapped>tu resumen</wrapped> para ver todo tu 2026 en una sola página.",
@@ -647,6 +648,7 @@
       },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Los proveedores personalizados ya crean imágenes y vídeos en el chat",
+        "META_TITLE": "Proveedores personalizados: imágenes y vídeo en el chat",
         "DESCRIPTION": "Elige los modelos de imagen y vídeo de tu propio proveedor compatible con OpenAI en el chat de {appName}. Los prompts van directamente de tu navegador al proveedor y los resultados se guardan en tu dispositivo.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Hasta ahora, un proveedor personalizado en el chat de {appName} solo podía responder con texto. Desde hoy puedes elegir sus modelos de imagen y vídeo en el selector de modelos del chat, enviar un prompt y recibir la imagen o el clip en la conversación. Tu clave sigue sin salir nunca de tu dispositivo.",
@@ -663,6 +665,7 @@
       },
       "QRONOS_JOINS_PARTNERS": {
         "TITLE": "Qronos se une a los socios de {appName}",
+        "META_TITLE": "Qronos se une a los socios de {appName}",
         "DESCRIPTION": "Qronos AI ejecuta su gateway de LLM sobre {appName} y tiene una comunidad de Discord para rol con IA y narración. Quiénes son y cómo funciona nuestro programa de socios.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "<qronos>Qronos AI</qronos> es el primer proyecto de nuestro nuevo programa de socios. Aquí te contamos quiénes son y cómo puede unirse cualquier proyecto construido sobre {appName}.",
@@ -677,6 +680,7 @@
       },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "A dónde van tus solicitudes: etiquetas de proveedores, marcado de imágenes y novedades de privacidad",
+        "META_TITLE": "A dónde van tus solicitudes: proveedores y privacidad",
         "DESCRIPTION": "Cada página de modelo muestra ahora dónde tiene su sede cada proveedor y señala los países sin garantías de protección de datos de la UE. Aquí te explicamos qué significan las etiquetas, cómo elegir tu ruta y qué más ha cambiado.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Una pregunta de nuestro Discord: ¿por qué tantos proveedores en una página de modelo llevan una señal de advertencia roja? Buena pregunta. Este artículo explica las nuevas etiquetas, qué significan para tus datos y cómo elegir la ruta con la que te sientas cómodo.",
@@ -697,6 +701,7 @@
       },
       "LOREBARY_AND_YOUR_DATA": {
         "TITLE": "Qué pasó con LoreBary y qué guarda {appName} sobre ti",
+        "META_TITLE": "Qué pasó con LoreBary y qué guarda {appName}",
         "DESCRIPTION": "Durante cuatro días ofrecimos el modelo propio de LoreBary sin permiso. Esto es lo que pasó, lo que cambiamos y exactamente lo que {appName} guarda sobre ti.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Si usas LoreBary como proxy, probablemente has visto que rechaza {appName} desde el 29 de septiembre. Ese bloqueo es consecuencia de un error nuestro. Mereces una explicación honesta y una respuesta clara a la pregunta que surgió: qué pasa aquí con tus datos.",
@@ -715,6 +720,7 @@
       },
       "AI_MODEL_VERIFIER": {
         "TITLE": "El detector de Claude falsos ahora es una biblioteca de código abierto",
+        "META_TITLE": "Detector de Claude falsos, ahora de código abierto",
         "DESCRIPTION": "ai-model-verifier es el motor detrás de nuestro probador de modelos, publicado en npm bajo AGPL-3.0. Dale una URL base, una clave y un modelo y te dice si el endpoint sirve lo que vende, ahora con comprobación de la firma de razonamiento y de la facturación de tokens.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO_P1": "En abril <first>publicamos las cifras sobre revendedores falsos de Claude</first>: 183 canales en 8 proveedores que respondían como Kiro, Codeium u otro modelo con la etiqueta de Claude. Las sondas que los cazaron vivían dentro de nuestra canalización de sincronización. Ahora viven en un paquete que cualquiera puede instalar.",
@@ -741,6 +747,7 @@
       },
       "CLAUDE_OPUS_4_8_VS_4_6_VS_4_7_ROLEPLAY": {
         "TITLE": "Claude Opus 4.8 vs. 4.6 vs. 4.7 para rol: una clasificación práctica",
+        "META_TITLE": "Claude Opus 4.8 vs. 4.6 vs. 4.7 para rol",
         "DESCRIPTION": "Un jugador de rol clasifica tres versiones de Claude Opus en {appName}: memoria, profundidad emocional, iniciativa y escritura creativa. Gana 4.8, 4.6 supera a 4.7, y cada una brilla o falla en un punto claro.",
         "AUTHOR": "cacaliz",
         "INTRO": "Ejecutamos cada versión de Claude Opus en {appName}, así que cada nueva recibe la misma primera pregunta en nuestro <post_discord_community>Discord</post_discord_community>: ¿es buena para el rol? cacaliz pasó tres de ellas por sesiones largas y metidas en el personaje. Probadas: Claude Opus 4.7, 4.6 y 4.8, en lo que importa en el rol. Opus 5 quedó fuera a propósito, esto trata de un motor sólido para el día a día, no de la cima de la gama. Orden final: 4.8, luego 4.6, luego 4.7.",
@@ -759,6 +766,7 @@
       },
       "UNOROUTER_VS_MEGALLM": {
         "TITLE": "{appName} vs MegaLLM: el mismo gateway para código, más un cliente de chat",
+        "META_TITLE": "{appName} vs MegaLLM: gateway para código y chat",
         "DESCRIPTION": "MegaLLM es un popular gateway de modelos frontera para agentes de código. {appName} hace el mismo trabajo y añade un cliente de chat y personajes integrado. La diferencia es si solo escribes código o también quieres un lugar para chatear.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "MegaLLM es una pasarela limpia para agentes de código: una clave compatible con OpenAI, modelos de frontera, failover automático. {appName} hace lo mismo y añade una cosa que decide el encaje: un cliente de chat integrado.",
@@ -777,6 +785,7 @@
       },
       "UNOROUTER_VS_PORTKEY": {
         "TITLE": "{appName} vs Portkey: gateway de IA o plataforma LLMOps completa",
+        "META_TITLE": "{appName} vs Portkey: gateway de IA o LLMOps",
         "DESCRIPTION": "Portkey es una plataforma LLMOps empresarial con observabilidad, guardrails y gobernanza. {appName} es un gateway alojado más simple con cliente de chat integrado. La elección es cuanta plataforma necesitas de verdad.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Portkey y {appName} ponen ambos <post_what_is_an_llm_gateway>un endpoint compatible con OpenAI</post_what_is_an_llm_gateway> delante de cada modelo. A partir de ahí se separan. Portkey es una plataforma LLMOps completa para equipos de ingeniería. {appName} es la versión ligera: una clave, más de 200 modelos, un cliente de chat encima, nada que configurar.",
@@ -795,6 +804,7 @@
       },
       "UNOROUTER_VS_NANO_GPT": {
         "TITLE": "{appName} vs nano-gpt: mercado de chat o una clave para ambos",
+        "META_TITLE": "{appName} vs nano-gpt: chat o una clave para ambos",
         "DESCRIPTION": "nano-gpt ofrece un catalogo enorme de modelos tras una UI de chat. {appName} te da el mismo acceso de pago por uso mas una API de desarrollador real y un cliente de personajes integrado, bajo una clave limpia.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "nano-gpt y {appName} ofrecen ambos acceso de pago por uso a muchos modelos, sin suscripción. nano-gpt lidera con amplitud tras un mercado de chat. {appName} lidera con una clave compatible con OpenAI que funciona en un agente de código y en un cliente de chat. Mismos créditos, dos puertas distintas.",
@@ -813,6 +823,7 @@
       },
       "BEST_AI_GATEWAY_FOR_SILLYTAVERN": {
         "TITLE": "El mejor gateway de IA para SillyTavern en 2026",
+        "META_TITLE": "El mejor gateway de IA para SillyTavern en 2026",
         "DESCRIPTION": "SillyTavern necesita un endpoint compatible con OpenAI y una clave. Esto es lo que de verdad importa al elegir un gateway, y como conectar uno en menos de un minuto.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "SillyTavern es el frontend; no aloja modelos. Para usarlo <post_how_to_connect_any_llm_to_sillytavern>lo apuntas a un endpoint compatible con OpenAI y pegas una clave</post_how_to_connect_any_llm_to_sillytavern>. La pregunta es que gateway hay detras. La mayoría de guías te dan un solo proveedor; la mejor respuesta es una clave que llegue a muchos modelos y no caduque. Esto es lo que sopesar, y como encaja {appName}.",
@@ -831,6 +842,7 @@
       },
       "UNOROUTER_VS_RISUAI": {
         "TITLE": "{appName} vs RisuAI: portamos el motor de chat de personajes a un 2 en 1 alojado",
+        "META_TITLE": "{appName} vs RisuAI: chat de personajes alojado",
         "DESCRIPTION": "RisuAI es el front-end de chat de personajes para usuarios avanzados. {appName} portó su motor (lorebooks, macros CBS, triggers, regex, importación de tarjetas) a un producto alojado donde la misma clave también impulsa agentes de programación. No un rival, un 2 en 1.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "RisuAI es uno de los mejores frontends de chat de personajes que existen, y lo decimos habiendo estudiado su código de cerca. No intentamos superarlo. {appName} portó su motor a un producto alojado donde la misma clave también mueve tus agentes de código. Así que esto es una explicación 2 en 1, no un ataque.",
@@ -850,6 +862,7 @@
       },
       "UNOROUTER_VS_LITELLM": {
         "TITLE": "{appName} vs LiteLLM: gateway alojado o proxy autoalojado",
+        "META_TITLE": "{appName} vs LiteLLM: alojado o autoalojado",
         "DESCRIPTION": "LiteLLM es el proxy LLM autoalojado más popular. {appName} es un gateway alojado con cliente de chat integrado. La verdadera elección es si quieres operar la infraestructura tú mismo.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "LiteLLM es el proxy de referencia del código abierto: un servidor en Python con licencia MIT que ejecutas tú mismo. {appName} <post_what_is_an_llm_gateway>resuelve lo mismo</post_what_is_an_llm_gateway>, alojado, con un cliente encima. La elección es simple: operar el proxy o solo llamar a un endpoint.",
@@ -868,6 +881,7 @@
       },
       "FEATURED_ON": {
         "TITLE": "Dónde encontrar {appName}: nuestros listados en directorios",
+        "META_TITLE": "Dónde encontrar {appName}: nuestros listados en directorios",
         "DESCRIPTION": "{appName} aparece en los directorios de herramientas de IA y de startups. Aquí puede encontrarnos, verificar los listados y leer opiniones independientes.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Parte de ser una <post_what_is_an_llm_gateway>pasarela de IA fiable</post_what_is_an_llm_gateway> es ser fácil de encontrar y fácil de verificar. {appName} aparece en los directorios que los desarrolladores realmente revisan antes de confiar una clave API a un nuevo proveedor. Esta es la lista actualizada.",
@@ -883,6 +897,7 @@
       },
       "LAUNCH": {
         "TITLE": "¿Qué es {appName}? Por qué lo creamos",
+        "META_TITLE": "¿Qué es {appName}? Por qué lo creamos",
         "DESCRIPTION": "Caídas cada quince días. Modelos premium silenciosamente sustituidos por clones baratos. Explotamos, lanzamos nuestro propio router y lo hicimos paranoico con ambos. Aquí está la historia del lanzamiento.",
         "AUTHOR": "Equipo {appName}",
         "INTRO": "El mercado barato de APIs de IA tiene dos problemas. Los proveedores caen mucho, y algunos <post_ai_model_verifier>reenvían silenciosamente tu solicitud a un modelo más débil</post_ai_model_verifier> mientras te cobran por el insignia. {appName} está construido para arreglar ambos.",
@@ -899,6 +914,7 @@
       },
       "AGENT_READY": {
         "TITLE": "Apuntamos el escáner de agentes de Cloudflare a nuestro sitio. Volvió 100/100.",
+        "META_TITLE": "El escáner de agentes de Cloudflare nos dio 100/100",
         "DESCRIPTION": "Cloudflare acaba de lanzar un escáner que califica qué tan preparado está tu sitio para agentes de IA. Sacamos un 100/100 perfecto y la calificación más alta de Nivel 5. Aquí está exactamente lo que verifica y por qué la mayoría de sitios fallan.",
         "AUTHOR": "Equipo {appName}",
         "INTRO": "Un agente de IA llega a tu dominio. ¿Puede descubrir quién eres, <post_launch>qué ofreces</post_launch>, cómo hablar contigo y cómo pagarte? Esa es la pregunta que el escáner Is Your Site Agent-Ready de Cloudflare intenta responder. Lo apuntamos a {appDomain} y obtuvimos un 100/100 perfecto con la calificación de nivel superior 5 Agent-Native.",
@@ -919,6 +935,7 @@
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "Claude falso: cómo saber si un modelo es realmente Claude",
+        "META_TITLE": "Claude falso: cómo saber si un modelo es real",
         "DESCRIPTION": "El Claude barato suele ser otro modelo que lleva el nombre de Claude. Por qué preguntarle al modelo no demuestra nada, por qué su fecha de corte de conocimiento es una suposición y qué comprobaciones descubren de verdad una falsificación.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO_P1": "Claude es uno de los modelos más buscados y uno de los más caros. Esa diferencia ha creado un mercado de revendedores que ofrecen «el mismo Claude» por una fracción del precio. Algunos venden Claude de verdad. Muchos no: <post_launch>responden con un modelo más barato y le ponen el nombre de Claude</post_launch>.",
@@ -956,6 +973,7 @@
       },
       "SIX_INPUT_IMAGE_MODELS": {
         "TITLE": "¿Qué modelos de imagen realmente aceptan 6 entradas de referencia? Ejecutamos el benchmark.",
+        "META_TITLE": "Modelos de imagen con 6 entradas de referencia",
         "DESCRIPTION": "Muchos modelos de imagen anuncian edición multi-referencia, pero la disponibilidad entre revendedores varía enormemente. Enviamos un prompt fijo de composición de escena con 6 imágenes a cada canal de imágenes de nuestro catálogo. 332 ejecuciones de canal, 136 modelos únicos, 54 con al menos un proveedor verificado que pasa.",
         "AUTHOR": "Equipo {appName}",
         "INTRO_P1": "Los modelos de imagen modernos pueden tomar múltiples imágenes de referencia más un prompt de texto y componerlos en una sola salida. <s>Un prompt, N referencias, una composición</s>. Útil para novelas visuales, material de marca con personajes consistentes, maquetas de productos, paneles de cómic y cualquier flujo que necesite ensamblar una escena desde partes conocidas.",
@@ -988,6 +1006,7 @@
       },
       "DISCORD_COMMUNITY": {
         "TITLE": "Únete al Discord de {appName}, obtén saldo gratis",
+        "META_TITLE": "Únete al Discord de {appName}, obtén saldo gratis",
         "DESCRIPTION": "Vincula tu cuenta por $1, impulsa el servidor por $1 cada mes, caza bugs por hasta $50. Acabamos de abrir el Discord de {appName}.",
         "AUTHOR": "Equipo {appName}",
         "INTRO": "Abrimos un Discord comunitario para {appName}. Es donde lanzamos changelogs, recibimos tickets de soporte, ejecutamos un programa de bug bounty y <post_server_tag_cuts_free_model_wait>te pagamos en saldo por participar</post_server_tag_cuts_free_model_wait>. Esta publicación explica cada forma en que el servidor te entrega créditos gratis.",
@@ -1005,6 +1024,7 @@
       },
       "FREE_MODELS_AGGREGATED": {
         "TITLE": "Modelos gratis de {appName}: plan gratuito y límites explicados",
+        "META_TITLE": "Modelos gratis de {appName}: plan gratuito y límites",
         "DESCRIPTION": "Conectamos unos 50 proveedores gratuitos a {appName}: más de 130 modelos gratuitos, un endpoint compatible con OpenAI, $0 por token. Heredan los límites de cada proveedor, que no podemos modificar, más un límite ligero de 1 solicitud por minuto que añadimos para mantener el uso compartido en condiciones justas. Aquí va la versión sin rodeos.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "El ecosistema de LLMs gratuitos es real, pero está muy fragmentado: NVIDIA, Cloudflare, Gemini, Mistral, Z.ai, ModelScope y decenas de otros ofrecen capacidad genuita, pero detrás de decenas de páginas de registro, formatos de clave incompatibles y APIs dispares. Descubrimos, probamos y unificamos todos los proveedores permanentemente gratuitos que encontramos en {appName}. El resultado: <free>más de 130 modelos gratuitos</free> de unos 50 proveedores detrás de un único endpoint compatible con OpenAI y una sola clave.",
@@ -1033,6 +1053,7 @@
       },
       "UNOROUTER_VS_OPENROUTER": {
         "TITLE": "{appName} frente a OpenRouter: una comparación honesta",
+        "META_TITLE": "{appName} frente a OpenRouter: una comparación honesta",
         "DESCRIPTION": "{appName} y OpenRouter ponen muchos modelos tras una sola clave compatible con OpenAI. La diferencia es lo que va encima: una API sin interfaz, o una API más un cliente de chat y personajes integrado. Aquí la versión honesta.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "OpenRouter te da una clave para cada modelo. {appName} también. La diferencia cabe en una línea: OpenRouter es solo la API, {appName} es la API más un cliente de chat y personajes integrado en la misma clave. Esa es toda la comparación.",
@@ -1058,6 +1079,7 @@
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "Las mejores alternativas a OpenRouter en 2026",
+        "META_TITLE": "Las mejores alternativas a OpenRouter en 2026",
         "DESCRIPTION": "OpenRouter no es la única forma de alcanzar muchos modelos con una sola clave. Aquí están las alternativas que vale la pena conocer en 2026, para que sirve cada una y como elegir.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "OpenRouter es una opción sólida por defecto para una clave sobre muchos modelos, pero no es la única, ni el mejor encaje para cada uso. La elección correcta depende de lo que más te importe: precio, amplitud, forma de facturación o tener un cliente de chat propio. Aquí tienes un mapa honesto, y dónde encaja {appName}.",
@@ -1083,6 +1105,7 @@
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
         "TITLE": "{appName}: la alternativa open source a OpenRouter",
+        "META_TITLE": "{appName}: la alternativa open source a OpenRouter",
         "DESCRIPTION": "OpenRouter es de código cerrado. {appName} hace el mismo trabajo de una clave y más de 200 modelos con todo el stack público bajo licencias OSI, autoalojable y con un nivel gratuito alojado para probar.",
         "AUTHOR": "El equipo de {appName}",
         "INTRO": "Buscar una alternativa open source a OpenRouter suele significar una de tres cosas: quieres leer el código que maneja tus prompts, quieres ejecutar la pasarela tú mismo o quieres salir de una caja negra. {appName} cubre las tres. El mismo esquema de una clave y más de 200 modelos, con todo el stack público.",
@@ -1108,6 +1131,7 @@
       },
       "WHAT_IS_AN_LLM_GATEWAY": {
         "TITLE": "¿Qué es una pasarela de LLM?",
+        "META_TITLE": "¿Qué es una pasarela de LLM?",
         "DESCRIPTION": "Una pasarela de LLM es un endpoint y una clave que enruta peticiones a muchos proveedores de modelos. Aquí está qué hace, por qué ayuda y quién necesita una de verdad.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Una pasarela de LLM es un solo endpoint de API que se sienta delante de muchos proveedores de modelos y enruta tu petición al modelo que pidas. En vez de tener una clave, una URL base y la rareza de cada SDK por laboratorio, tienes una clave y un endpoint compatible con OpenAI, y la pasarela hace el resto. Es la misma idea que una pasarela de API en el backend clásico, aplicada a los modelos de lenguaje. Aquí está lo que te aporta.",
@@ -1133,6 +1157,7 @@
       },
       "HOW_TO_CONNECT_ANY_LLM_TO_SILLYTAVERN": {
         "TITLE": "Cómo conectar cualquier LLM a SillyTavern",
+        "META_TITLE": "Cómo conectar cualquier LLM a SillyTavern",
         "DESCRIPTION": "SillyTavern puede hablar con casi cualquier modelo a traves de un endpoint compatible con OpenAI. Aquí está la configuración exacta, como cambiar de modelos y como arreglar errores comunes.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "SillyTavern es un frontend, no un host de modelos. Para usarlo lo apuntas a un endpoint compatible con OpenAI y pegas una clave, y entonces puede manejar casi cualquier modelo detras de ese endpoint. La forma más limpia de alcanzar muchos modelos es <post_best_ai_gateway_for_sillytavern>una pasarela</post_best_ai_gateway_for_sillytavern>, así una clave y una URL base desbloquean todo el catalogo en vez de un solo proveedor. Aquí está la configuración exacta, más como cambiar de modelos y arreglar los errores que la gente suele encontrar.",
@@ -1151,6 +1176,7 @@
       },
       "ONE_API_KEY_FOR_CLAUDE_CODE_AND_ROLEPLAY": {
         "TITLE": "Una clave de API para Claude Code y el chat de personajes",
+        "META_TITLE": "Una clave de API para Claude Code y el chat de personajes",
         "DESCRIPTION": "Los agentes de programación y los clientes de chat de personajes hablan APIs compatibles con OpenAI. Así una sola clave impulsa Claude Code y tus chats de personajes desde un único saldo.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Los agentes de programación y los clientes de chat de personajes parecen mundos distintos, pero bajo el capó hablan el mismo idioma: Chat Completions compatible con OpenAI. Eso significa que una clave y un endpoint pueden servir a ambos. Puedes ejecutar Claude Code contra un gateway para tu trabajo real y luego usar la misma clave para el chat de personajes por la tarde, facturado desde un único saldo. Así funciona y por eso resulta cómodo.",
@@ -1169,6 +1195,7 @@
       },
       "UNOROUTER_VS_JANITORAI": {
         "TITLE": "{appName} frente a Janitor.AI: el backend, más un chat propio",
+        "META_TITLE": "{appName} vs Janitor.AI: backend y chat propio",
         "DESCRIPTION": "Janitor.AI es un front-end de chat de personajes que necesita un backend. {appName} es ese backend con una sola clave, y además incluye su propio chat de personajes, así que puedes quedarte en un mismo lugar.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Janitor.AI es un enorme front-end de chat de personajes, pero no ejecuta modelos. Lo apuntas a un proxy. {appName} es ese proxy, una sola clave para más de 200 modelos, y además incluye su propio chat de personajes y dirige agentes de programación con la misma clave. Así que esto no es realmente un rival. Es el backend que Janitor te pide traer, más un lugar donde chatear si lo quieres.",
@@ -1187,6 +1214,7 @@
       },
       "UNOROUTER_VS_CHARACTER_AI": {
         "TITLE": "{appName} frente a Character.AI: modelos abiertos y una clave de verdad",
+        "META_TITLE": "{appName} vs Character.AI: modelos abiertos y clave",
         "DESCRIPTION": "Character.AI es un chat cerrado y filtrado, sin API ni elección de modelo. {appName} es abierto: más de 200 modelos, una clave real compatible con OpenAI, tus datos en local, y la misma clave también programa.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Character.AI es el chat de personajes más grande, pero es un jardín amurallado: sin API pública, un solo modelo propio que no puedes cambiar, un filtro estricto y tus chats en sus servidores. {appName} es lo opuesto en todos los ejes, y hace dos trabajos con una sola clave: chat de personajes y agentes de programación. Si has chocado contra los muros de Character.AI, aquí tienes la versión abierta.",
@@ -1205,6 +1233,7 @@
       },
       "UNOROUTER_VS_SILLYTAVERN": {
         "TITLE": "{appName} frente a SillyTavern: la misma profundidad, alojada, con una sola clave",
+        "META_TITLE": "{appName} vs SillyTavern: alojado, una sola clave",
         "DESCRIPTION": "SillyTavern es el front-end de personajes para usuarios avanzados que autoalojas y alimentas con tus propias claves. {appName} tiene la misma profundidad alojada, donde la clave es la cuenta y además ejecuta agentes de programación.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "SillyTavern es el front-end de chat de personajes más profundo que existe, y nos encanta, importamos sus tarjetas y entramos en él. Pero es BYOK y lo ejecutas tú mismo. {appName} lleva la misma profundidad de lorebooks, presets y tarjetas a un producto alojado donde una sola clave también ejecuta tus agentes de programación. La misma potencia, nada de configuración, y un 2 en 1 de verdad.",
@@ -1224,6 +1253,7 @@
       },
       "UNOROUTER_VS_CHUB": {
         "TITLE": "{appName} frente a Chub / Venus: la profundidad de las tarjetas, más código con una sola clave",
+        "META_TITLE": "{appName} vs Chub / Venus: tarjetas y código",
         "DESCRIPTION": "Chub (Venus) es una biblioteca de tarjetas y un chat con modelos por niveles o BYOK. {appName} tiene la profundidad de tarjetas y lorebooks más de 200 modelos en una sola clave que además ejecuta agentes de programación.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Chub y su front-end Venus están hechos para el rol de usuarios avanzados: tarjetas, lorebooks, información de mundo profunda. Pero los modelos llegan como pequeños niveles de pago o con tu propia clave pegada. {appName} conserva la profundidad de tarjetas e información de mundo, añade más de 200 modelos actuales en una sola clave, y esa misma clave también ejecuta tus agentes de programación. El ecosistema de tarjetas que te gusta, sin el techo de los niveles, y un 2 en 1 por encima.",
@@ -1242,6 +1272,7 @@
       },
       "UNOROUTER_VS_MARINARA": {
         "TITLE": "{appName} frente a Marinara: portamos el motor de presets a un 2 en 1",
+        "META_TITLE": "{appName} vs Marinara: motor de presets 2 en 1",
         "DESCRIPTION": "Marinara Engine es una app independiente y autoalojada de rol, novela visual y juego, construida en torno a 22 agentes integrados. {appName} lleva la misma idea de canalización de agentes a un producto alojado donde una sola clave también ejecuta agentes de programación.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Marinara Engine construyó uno de los sistemas de agentes más limpios del rol: 22 agentes integrados, una canalización de tres fases y un motor de presets estilo <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>, todo en una app independiente que ejecutas tú mismo. Lo estudiamos de cerca y llevamos la idea de canalización de agentes a {appName}, y luego la pusimos en un sitio nuevo, un producto alojado donde la misma clave también ejecuta tus agentes de programación. Así que esta es una explicación de 2 en 1, escrita por gente que respeta el motor.",
@@ -1261,6 +1292,7 @@
       },
       "UNOROUTER_VS_LUMIVERSE": {
         "TITLE": "{appName} frente a Lumiverse: las ideas de memoria, alojadas, más código",
+        "META_TITLE": "{appName} vs Lumiverse: memoria alojada y código",
         "DESCRIPTION": "Lumiverse es una suite de rol de código disponible cuyo Memory Cortex (grafo de entidades, consolidaciones por niveles, bóvedas entre chats) es la memoria de rol más profunda que existe. {appName} lleva las mismas ideas a un 2 en 1 alojado donde una sola clave también ejecuta agentes de programación, y es de uso comercial libre.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Lumiverse llevó la memoria de rol y la transparencia del prompt más lejos que la mayoría: un grafo de memoria, una tubería de interceptores, un desglose etiquetado de cada segmento del prompt. Lo estudiamos y llevamos esas ideas a {appName}, en un producto alojado donde la misma clave también ejecuta tus agentes de programación. Esta es una explicación de 2 en 1, escrita por gente que admira el motor.",
@@ -1280,6 +1312,7 @@
       },
       "UNOROUTER_VS_LIBRECHAT": {
         "TITLE": "{appName} frente a LibreChat: chat multimodelo, alojado, más chat de personajes",
+        "META_TITLE": "{appName} vs LibreChat: chat multimodelo alojado",
         "DESCRIPTION": "LibreChat es un clon de ChatGPT autoalojado, MIT y BYOK. {appName} es chat multimodelo alojado donde la clave es la cuenta, más un cliente de personajes de verdad, en una sola clave que además programa.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "LibreChat es el principal clon de ChatGPT de código abierto: lo autoalojas, traes la clave de cada proveedor, cambias de modelo a mitad del hilo. {appName} responde al mismo deseo, pero alojado, donde la clave es la cuenta, y añade <chat>un chat de personajes completo</chat>, no solo un asistente. El mismo espíritu abierto y multimodelo, nada de operaciones, y un 2 en 1 de verdad.",
@@ -1299,6 +1332,7 @@
       },
       "UNOROUTER_VS_OPEN_WEBUI": {
         "TITLE": "{appName} frente a Open WebUI: más de 200 modelos alojados, sin Ollama, más chat de personajes",
+        "META_TITLE": "{appName} vs Open WebUI: 200+ modelos sin Ollama",
         "DESCRIPTION": "Open WebUI es una interfaz de chat autoalojada, centrada en Ollama, que ejecutas y configuras con claves. {appName} son más de 200 modelos alojados en una sola clave, sin infraestructura, más un cliente de personajes de verdad, y la clave también programa.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Open WebUI es una popular interfaz de chat autoalojada, nacida en torno a Ollama y crecida hasta ser una plataforma completa que ejecutas tú mismo. {appName} responde al mismo deseo sin la infraestructura: más de 200 modelos alojados en una sola clave, sin Ollama, sin servidor, más <chat>un cliente de personajes</chat>, y la misma clave ejecuta agentes de programación. La misma idea, cero operaciones, y un 2 en 1.",
@@ -1318,6 +1352,7 @@
       },
       "UNOROUTER_VS_AGNAI": {
         "TITLE": "{appName} frente a Agnai: la misma profundidad de rol, alojada, con una sola clave",
+        "META_TITLE": "{appName} vs Agnai: misma profundidad de rol, alojada",
         "DESCRIPTION": "Agnai es un front-end de rol de código abierto cuyo rasgo distintivo es el multijugador real: varios humanos y varios bots en un mismo chat. {appName} tiene profundidad de rol para un solo usuario, alojada, donde la clave es la cuenta y además ejecuta agentes de programación.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Agnai es un potente front-end de rol de código abierto, y su rasgo distintivo es el multijugador real: varios jugadores humanos y varios bots compartiendo un mismo chat mediante un sistema de invitaciones, además de sus propios modelos alojados y el cómputo gratuito de AI Horde. {appName} lleva rol profundo para un solo usuario a un producto alojado donde la clave es la cuenta y la misma clave también ejecuta tus agentes de programación. Fortalezas distintas, una comparación honesta, y un 2 en 1 de verdad.",
@@ -1337,6 +1372,7 @@
       },
       "UNOROUTER_VS_SPICYCHAT": {
         "TITLE": "{appName} frente a SpicyChat: el camino fácil, más profundidad, modelos y código",
+        "META_TITLE": "{appName} vs SpicyChat: camino fácil y más código",
         "DESCRIPTION": "SpicyChat es un sitio de rol sin configuración cuya memoria y contexto quedan tras niveles de pago. {appName} mantiene el arranque fácil pero añade más de 200 modelos que eliges, lorebooks profundos, y una clave que además ejecuta agentes de programación.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "SpicyChat gana en facilidad: eliges un personaje, chateas, sin configuración. En 2026 añadió lorebooks, chats grupales y Semantic Memory, pero la profundidad de verdad (una ventana de contexto mayor, su modelo SpicyXL, más memoria) queda tras niveles de pago, y sigue siendo un solo modelo de la casa. {appName} mantiene el arranque sin configuración y te da lo que SpicyChat racionea: más de 200 modelos que eliges, lorebooks y presets profundos por defecto, y una clave que además ejecuta tus agentes de programación. La puerta fácil, más el superconjunto que hay detrás.",
@@ -1355,6 +1391,7 @@
       },
       "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
         "TITLE": "Cómo conectar {appName} a Nevika",
+        "META_TITLE": "Cómo conectar {appName} a Nevika",
         "DESCRIPTION": "Nevika acepta cualquier endpoint compatible con OpenAI como proxy personalizado. Aquí tienes la configuración en un minuto, qué modelo elegir y los dos errores que aparecen.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "<nevika>Nevika</nevika> es una plataforma de rol con IA con memoria a largo plazo y miles de personajes de la comunidad. No aloja modelos, así que necesita un endpoint al que enviar sus prompts. Nevika creó una <setup>página de configuración para {appName}</setup> con la URL base ya rellenada, así que esto lleva alrededor de un minuto.",
@@ -1369,6 +1406,7 @@
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "La etiqueta de servidor ahora reduce tu espera en los modelos gratuitos",
+        "META_TITLE": "La etiqueta de servidor reduce tu espera gratis",
         "DESCRIPTION": "Llevar la etiqueta de Discord de {appName} acorta un 25 por ciento tu ventana de límite en los modelos gratuitos: un modelo que podías usar una vez por minuto ahora lo puedes usar cada 45 segundos.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Los <post_free_models_aggregated>modelos gratuitos</post_free_models_aggregated> en {appName} están limitados a una petición correcta por minuto. Ese límite existe porque los proveedores upstream nos limitan, no porque queramos hacerte esperar. Llevar la etiqueta de nuestro servidor de Discord ahora acorta tu parte de esa espera un 25 por ciento.",
@@ -1386,6 +1424,7 @@
       },
       "CONSENT_FOR_FREE_MODELS": {
         "TITLE": "Los modelos gratuitos ahora piden tu consentimiento",
+        "META_TITLE": "Los modelos gratuitos ahora piden tu consentimiento",
         "DESCRIPTION": "Los modelos gratuitos los prestan proveedores que pueden usar tus entradas para sus propios fines. Ahora lo confirmas una vez por modelo. Aquí te explicamos por qué y cómo.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "Los modelos gratuitos de {appName} son gratuitos por una razón: los proveedores que hay detrás pueden usar lo que envías para sus propios fines, por ejemplo para entrenar sus modelos. La normativa de protección de datos de la UE exige tu consentimiento informado para ello, así que cada modelo gratuito ahora te lo pide una vez antes de usarlo. Se basa en las <post_where_your_requests_go>etiquetas de proveedores que presentamos ayer</post_where_your_requests_go>.",
@@ -1405,6 +1444,7 @@
       },
       "CONSENT_PER_PROVIDER": {
         "TITLE": "Consentimiento por proveedor, para modelos gratuitos y de pago",
+        "META_TITLE": "Consentimiento por proveedor, gratis y de pago",
         "DESCRIPTION": "En {appName}, el consentimiento ya no va ligado al modelo gratuito, sino al proveedor, y un solo consentimiento cubre todos los modelos que ofrece ese proveedor, de pago o gratuitos. Aquí te contamos quién lo pide, cómo dar tu consentimiento u oponerte y qué verán los clientes de la API.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "El 16 de octubre empezamos a pedirte el consentimiento una vez por cada modelo gratuito, como explicamos en <post_consent_for_free_models>este artículo anterior</post_consent_for_free_models>. Ese sistema se sustituye ahora por otro más sencillo y más amplio: das tu consentimiento una vez por <s>proveedor</s>, y ese consentimiento cubre todos los modelos que ofrece ese proveedor. Todavía no se bloquea nada, así que puedes configurarlo a tu ritmo.",
@@ -1426,6 +1466,7 @@
       },
       "BEST_JANITOR_AI_PROXY": {
         "TITLE": "Mejor proxy para Janitor AI en 2026: gratis y de pago",
+        "META_TITLE": "Mejor proxy para Janitor AI en 2026: gratis y de pago",
         "DESCRIPTION": "Qué hace un proxy en Janitor AI, qué lo hace bueno para roleplay y cómo se comparan las opciones gratis y de pago, incluido dónde encaja {appName} y dónde no.",
         "META_DESCRIPTION": "Qué es un proxy de Janitor AI, qué hace bueno a uno para roleplay y una comparación honesta de opciones gratis y de pago en 2026.",
         "AUTHOR": "Equipo de {appName}",
@@ -1453,6 +1494,7 @@
       },
       "FREE_DEEPSEEK_API_KEY": {
         "TITLE": "Cómo conseguir una API key de DeepSeek gratis en 2026",
+        "META_TITLE": "Cómo conseguir una API key de DeepSeek gratis en 2026",
         "DESCRIPTION": "La API propia de DeepSeek es de pago. Así puedes usar modelos DeepSeek gratis con una clave compatible con OpenAI, cuáles son los límites y cómo usarla en tu código, Janitor AI o SillyTavern.",
         "META_DESCRIPTION": "La API propia de DeepSeek es de pago. Consigue una clave gratis para modelos DeepSeek con una API compatible con OpenAI, con límites y configuración.",
         "AUTHOR": "Equipo de {appName}",
@@ -1478,6 +1520,7 @@
       },
       "FREE_AI_API": {
         "TITLE": "API LLM gratis en 2026: más de 150 modelos de IA con una clave",
+        "META_TITLE": "API LLM gratis en 2026: más de 150 modelos de IA",
         "DESCRIPTION": "Modelos de chat, imagen, embeddings y voz que puedes usar gratis con una API compatible con OpenAI, cuáles son los límites y cómo empezar en dos minutos.",
         "META_DESCRIPTION": "API LLM gratis con más de 150 modelos de chat, imagen, embeddings y voz en una clave compatible con OpenAI. Límites, ejemplos y configuración en 2 minutos.",
         "AUTHOR": "Equipo de {appName}",
@@ -1503,6 +1546,7 @@
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "Cómo nuestro motor de sincronización aprendió a mantener honestas 1.000 vías",
+        "META_TITLE": "Cómo nuestro motor de sincronización vigila 1.000 vías",
         "DESCRIPTION": "new-api-sync empezó como un script que copiaba precios. Diez meses después prueba, tarifica y vigila cada ruta que servimos. Qué hace y qué huecos fue cerrando uno a uno.",
         "AUTHOR": "Equipo de {appName}",
         "INTRO_P1": "Cada modelo en {appName} se sirve a través de una o varias vías, es decir, una ruta hacia un proveedor upstream que ejecuta el modelo. Algo tiene que decidir qué vías existen, si funcionan, si son lo que dicen ser y cuánto cuestan. Eso es <sync>new-api-sync</sync>, nuestro motor de sincronización de código abierto.",
@@ -2854,7 +2898,8 @@
     "BADGE_VERIFIED_ON": "Verificado en {name}",
     "AUP": "Política de uso aceptable",
     "IMPRESSUM": "Aviso legal",
-    "CONSENTS": "Consentimientos"
+    "CONSENTS": "Consentimientos",
+    "COMMUNITY": "Comunidad"
   },
   "PRIVACY": {
     "META": {
@@ -7335,5 +7380,24 @@
     "S_RANK_PRE": "De {users} personas en UnoRouter este año, estás en el",
     "S_RANK_TEXT": "Gracias por estar aquí.",
     "S_OUTRO_TITLE": "Así fue tu {year}"
+  },
+  "DISCORD": {
+    "META": {
+      "TITLE": "{appName} Discord: comunidad y soporte",
+      "DESCRIPTION": "Únete al Discord de {appName} para soporte, novedades de modelos, ayuda con el plan gratuito y changelogs. Vincula tu cuenta y reclama saldo API gratis.",
+      "KEYWORDS": "discord de {appName}, comunidad de {appName}, soporte de {appName}, discord de API de IA gratis, discord proxy Janitor AI"
+    },
+    "TITLE": "Discord de {appName}",
+    "INTRO": "En el Discord de {appName} el equipo y la comunidad conversan a diario. Pide ayuda, entérate primero de los nuevos modelos y haz que el plan gratuito funcione en tu app.",
+    "JOIN": "Unirse al Discord",
+    "SUPPORT_TITLE": "Soporte",
+    "SUPPORT_DESC": "Abre un ticket sobre facturación, claves API o solicitudes fallidas y el equipo te responde allí.",
+    "MODELS_TITLE": "Novedades de modelos",
+    "MODELS_DESC": "Los nuevos modelos, cambios de precio y changelogs se publican primero en el servidor. También puedes pedir modelos.",
+    "FREE_TITLE": "Ayuda con el plan gratuito",
+    "FREE_DESC": "Haz funcionar los modelos gratuitos en Janitor AI, SillyTavern y otras apps, y aprende a saltarte la cola en los modelos gratuitos con mucha demanda.",
+    "REWARDS_TITLE": "Saldo gratis",
+    "REWARDS_DESC": "Vincula tu cuenta de Discord para reclamar saldo API gratis y gana más impulsando el servidor o reportando errores.",
+    "REWARDS_LINK": "Cómo funcionan las recompensas de Discord"
   }
 }
