@@ -1,6 +1,6 @@
-import { ComparePage } from "@/components/pages/navbar/models/compare/compare-page";
+import { CompareLanding } from "@/components/pages/navbar/models/compare/compare-page";
 import { localeUrl } from "@/i18n/navigation";
-import { emptyPageData, getComparePageData } from "@/lib/api/page-data";
+import { emptyPageData, getCompareLandingData } from "@/lib/api/page-data";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbListSchema } from "@/lib/seo/structured-data";
@@ -24,7 +24,7 @@ export default async function Page(props: {
 }) {
   const locale = await serverLocale(props);
   const t = await getTranslations({ locale });
-  const data = await getComparePageData([]).catch(() => emptyPageData());
+  const data = await getCompareLandingData().catch(() => emptyPageData());
 
   return (
     <>
@@ -39,7 +39,7 @@ export default async function Page(props: {
         ])}
       />
       <HydrationBoundary state={data.dehydrated}>
-        <ComparePage />
+        <CompareLanding />
       </HydrationBoundary>
     </>
   );

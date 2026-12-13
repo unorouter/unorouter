@@ -457,8 +457,9 @@
         "TITLE": "AI 모델 비교 - {appName}",
         "DESCRIPTION": "{appName}에서 AI 모델을 나란히 비교: 가격, 컨텍스트 길이, 기능, 지연 시간, 사용량. 플래그십, 저렴한 모델, 코딩 프리셋으로 시작하세요.",
         "KEYWORDS": "AI 모델 비교, 모델 비교, LLM 비교, AI 가격",
-        "TITLE_COMBO": "{models} - AI 모델 비교",
-        "DESCRIPTION_COMBO": "{models}을(를) 가격, 컨텍스트 길이, 기능, 사용량으로 비교하세요."
+        "TITLE_COMBO": "{models} 비교",
+        "DESCRIPTION_COMBO": "{models}을(를) 가격, 컨텍스트 길이, 기능, 사용량으로 비교하세요.",
+        "DESCRIPTION_PAIR": "{a} 및 {b} 모델을 100만 토큰당 가격(입력 {aIn} 대 {bIn}, 출력 {aOut} 대 {bOut}), 컨텍스트 창({aCtx} 대 {bCtx}), 속도, 가동률, 기능으로 비교합니다."
       },
       "OVERVIEW": "개요",
       "PRICING": "가격",
@@ -472,7 +473,28 @@
       "CLEAR": "지우기",
       "FROM": "제공",
       "SELECT_MODEL": "모델 선택",
-      "POPULAR": "인기 비교"
+      "POPULAR": "인기 비교",
+      "PROVIDERS": "제공업체",
+      "SUMMARY": {
+        "HEADING": "{a} 또는 {b}, 어느 쪽이 더 나을까요?",
+        "PRICE_CHEAPER": "{cheaper} 모델이 더 저렴합니다. 가격은 입력 100만 토큰당 {cIn}, 출력 100만 토큰당 {cOut}이고 {pricier} 모델은 각각 {pIn}, {pOut}입니다. 출력 토큰 1개당 입력 토큰 3개라는 일반적인 비율에서는 {pricier} 모델의 비용이 {ratio}배입니다.",
+        "PRICE_SPLIT": "두 모델 중 어느 쪽도 입력과 출력 모두에서 저렴하지는 않습니다. 입력은 {inWinner} 모델이 100만 토큰당 {inLow}(상대 모델 {inHigh})로 더 저렴하고, 출력은 {outWinner} 모델이 100만 토큰당 {outLow}(상대 모델 {outHigh})로 더 저렴합니다.",
+        "PRICE_SAME": "두 모델의 가격은 같습니다. 입력 100만 토큰당 {in}, 출력 100만 토큰당 {out}입니다.",
+        "FREE": "{name} 모델은 {appName}에서 무료로 사용할 수 있습니다.",
+        "CONTEXT_BIGGER": "{bigger} 모델은 최대 {bigCtx} 토큰의 컨텍스트를 처리하며, 이는 {smaller} 모델의 {smallCtx}보다 {ratio}배 큽니다. 더 긴 문서와 대화를 한 번의 요청에 담을 수 있습니다.",
+        "CONTEXT_SAME": "두 모델 모두 최대 {ctx} 토큰의 컨텍스트를 처리합니다.",
+        "MAX_OUTPUT": "한 번의 응답에서 {a} 모델은 최대 {aOut} 토큰, {b} 모델은 최대 {bOut} 토큰을 출력할 수 있습니다.",
+        "CAPS_ONLY": "{features} 기능은 {name} 모델만 지원합니다.",
+        "CAPS_BOTH": "두 모델 모두 {features} 기능을 지원합니다.",
+        "LATENCY": "지난 24시간 동안 {appName}에서 {faster} 모델이 더 빠르게 응답했으며, 평균 지연 시간은 {fastMs}, {slower} 모델은 {slowMs}였습니다.",
+        "UPTIME": "지난 24시간 동안 측정한 가동률은 {a} 모델 {aUp}, {b} 모델 {bUp}였습니다.",
+        "PROVIDERS": "{appName}에서 {a} 모델은 {aCount, plural, other {#곳}}의 제공업체, {b} 모델은 {bCount, plural, other {#곳}}의 제공업체가 서비스합니다.",
+        "USAGE": "지난주 {appName}에서 {a} 모델은 {aTok} 토큰, {b} 모델은 {bTok} 토큰을 처리했습니다.",
+        "TABLE_HEADING": "사양과 가격 나란히 비교",
+        "DETAILS_HEADING": "모델 상세 정보",
+        "DETAILS_LINK": "{name} 가격, 제공업체, 사양",
+        "MORE_HEADING": "다른 비교"
+      }
     },
     "LIST": {
       "TOKENS": "토큰",

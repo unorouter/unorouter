@@ -457,8 +457,9 @@
         "TITLE": "Yapay Zeka Modellerini Karşılaştır - {appName}",
         "DESCRIPTION": "{appName} üzerinde AI modellerini yan yana karşılaştırın: fiyat, bağlam uzunluğu, yetenek, gecikme ve kullanım. Amiral gemisi, uygun fiyat ya da kodlama ön ayarları.",
         "KEYWORDS": "yapay zeka modellerini karşılaştır, model karşılaştırma, LLM karşılaştırma, yapay zeka fiyatları",
-        "TITLE_COMBO": "{models} - Yapay Zeka Model Karşılaştırması",
-        "DESCRIPTION_COMBO": "{models} modellerini fiyat, bağlam uzunluğu, yetenekler ve kullanıma göre karşılaştırın."
+        "TITLE_COMBO": "{models} Karşılaştırması",
+        "DESCRIPTION_COMBO": "{models} modellerini fiyat, bağlam uzunluğu, yetenekler ve kullanıma göre karşılaştırın.",
+        "DESCRIPTION_PAIR": "{a} ve {b}, milyon token başına fiyat (girdi {aIn} ve {bIn}, çıktı {aOut} ve {bOut}), bağlam penceresi ({aCtx} ve {bCtx}), hız, erişilebilirlik ve yetenekler açısından karşılaştırıldı."
       },
       "OVERVIEW": "Genel bakış",
       "PRICING": "Fiyatlandırma",
@@ -472,7 +473,28 @@
       "CLEAR": "Temizle",
       "FROM": "sağlayan",
       "SELECT_MODEL": "Bir model seçin",
-      "POPULAR": "Popüler karşılaştırmalar"
+      "POPULAR": "Popüler karşılaştırmalar",
+      "PROVIDERS": "Sağlayıcılar",
+      "SUMMARY": {
+        "HEADING": "Hangisi daha iyi, {a} mı {b} mi?",
+        "PRICE_CHEAPER": "{cheaper} daha ucuz model. Milyon girdi tokenı başına {cIn}, milyon çıktı tokenı başına {cOut} tutuyor, {pricier} için bu rakamlar {pIn} ve {pOut}. Çıktı tokenı başına üç girdi tokenı olan tipik bir kullanımda {pricier} {ratio} kat daha pahalıya geliyor.",
+        "PRICE_SPLIT": "Modellerden hiçbiri iki tarafta birden daha ucuz değil. {inWinner} girdide daha ucuz, milyon token başına {inLow} karşısında {inHigh}, {outWinner} ise çıktıda daha ucuz, milyon token başına {outLow} karşısında {outHigh}.",
+        "PRICE_SAME": "İki modelin fiyatı aynı, milyon girdi tokenı başına {in} ve milyon çıktı tokenı başına {out}.",
+        "FREE": "{name}, {appName} üzerinde ücretsiz kullanılabilir.",
+        "CONTEXT_BIGGER": "{bigger} {bigCtx} tokena kadar bağlam kabul ediyor, bu {smaller} modelinin {smallCtx} değerinin {ratio} katı, böylece daha uzun belgeler ve sohbetler tek bir isteğe sığıyor.",
+        "CONTEXT_SAME": "İki model de {ctx} tokena kadar bağlam kabul ediyor.",
+        "MAX_OUTPUT": "{a} tek yanıtta {aOut} tokena kadar, {b} ise {bOut} tokena kadar yazabiliyor.",
+        "CAPS_ONLY": "{features} desteği yalnızca {name} modelinde var.",
+        "CAPS_BOTH": "{features} desteği iki modelde de var.",
+        "LATENCY": "Son 24 saatte {faster}, {appName} üzerinde daha hızlı yanıt verdi, ortalama gecikmesi {fastMs} iken {slower} için bu değer {slowMs} oldu.",
+        "UPTIME": "Son 24 saatte ölçülen erişilebilirlik {a} için {aUp}, {b} için {bUp} oldu.",
+        "PROVIDERS": "{appName} üzerinde {a} {aCount, plural, other {# sağlayıcı}} üzerinden, {b} ise {bCount, plural, other {# sağlayıcı}} üzerinden sunuluyor.",
+        "USAGE": "Geçen hafta {a}, {appName} üzerinde {aTok} token işledi, {b} ise {bTok} token işledi.",
+        "TABLE_HEADING": "Özellikler ve fiyatlar yan yana",
+        "DETAILS_HEADING": "Model ayrıntıları",
+        "DETAILS_LINK": "{name} fiyatları, sağlayıcıları ve özellikleri",
+        "MORE_HEADING": "Diğer karşılaştırmalar"
+      }
     },
     "LIST": {
       "TOKENS": "token",

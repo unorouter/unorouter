@@ -5,6 +5,7 @@ import { hasRealVendor, modelMatchesSlug, unwrap } from "@/lib/utils/base";
 import { fetchPerfSummary } from "@/server/models/perf-metrics/perf-metrics.service";
 import {
   getCatalog,
+  getModelByName,
   getSubscriptionPlansSummary,
 } from "@/server/models/pricing/pricing.service";
 import { dehydrate, QueryClient } from "@tanstack/react-query";
@@ -122,17 +123,60 @@ export async function getModelsPageData() {
   };
 }
 
-export async function getComparePageData(slugs: readonly string[]) {
+export async function getCompareLandingData() {
   const seeded = await seedCatalogClient();
+  return { dehydrated: dehydrate(seeded.qc) };
+}
+
+// Never dehydrate the full catalog here, it was 600 KB of every pair page.
+export async function getComparePairData(slugs: readonly string[]) {
+  const [catalog, rankings, perf] = await Promise.all([
+    getCatalog(true),
+    fetchRankings("week").catch(() => null),
+    fetchPerfSummary(24).catch(() => null),
+  ]);
   const models = slugs.flatMap((slug) => {
-    const found = seeded.browse.models.find((m) =>
+    const found = catalog.models.find((m) =>
       modelMatchesSlug(m.model_name, slug),
     );
     return found ? [found] : [];
   });
-  const missing =
-    seeded.browse.models.length > 0 && models.length < slugs.length;
-  return { dehydrated: dehydrate(seeded.qc), models, missing };
+  const names = new Set(models.map((m) => m.model_name));
+  const details = await Promise.all(
+    models.map((m) => getModelByName(m.model_name)),
+  );
+  return {
+    models,
+    catalog: catalog.models,
+    missing: catalog.models.length > 0 && models.length < slugs.length,
+    ranks: (rankings?.models ?? [])
+      .filter((r) => names.has(r.model_name))
+      .map((r) => ({ model_name: r.model_name, total_tokens: r.total_tokens })),
+    perfs: (perf?.models ?? [])
+      .filter((p) => names.has(p.model_name))
+      .map((p) => ({
+        model_name: p.model_name,
+        avg_latency_ms: p.avg_latency_ms,
+        avg_tps: p.avg_tps,
+      })),
+    providers: models.map((m, i) => ({
+      model_name: m.model_name,
+      count: details[i]?.enable_groups.length ?? 0,
+    })),
+  };
+}
+
+export type ComparePairData = Awaited<ReturnType<typeof getComparePairData>>;
+
+export function emptyComparePairData(): ComparePairData {
+  return {
+    models: [],
+    catalog: [],
+    missing: false,
+    ranks: [],
+    perfs: [],
+    providers: [],
+  };
 }
 
 // Must NOT be cached, or a momentary upstream 5xx sticks (~200 RSC errors/day).

@@ -457,8 +457,9 @@
         "TITLE": "So sánh mô hình AI - {appName}",
         "DESCRIPTION": "So sánh các mô hình AI cạnh nhau trên {appName}: giá, độ dài ngữ cảnh, khả năng, độ trễ và mức sử dụng. Bắt đầu từ preset mô hình hàng đầu, giá rẻ hoặc lập trình.",
         "KEYWORDS": "so sánh mô hình AI, so sánh mô hình, so sánh LLM, giá AI",
-        "TITLE_COMBO": "{models} - So sánh mô hình AI",
-        "DESCRIPTION_COMBO": "So sánh {models} theo giá, độ dài ngữ cảnh, khả năng và mức sử dụng."
+        "TITLE_COMBO": "So sánh {models}",
+        "DESCRIPTION_COMBO": "So sánh {models} theo giá, độ dài ngữ cảnh, khả năng và mức sử dụng.",
+        "DESCRIPTION_PAIR": "So sánh {a} và {b} theo giá mỗi triệu token ({aIn} so với {bIn} đầu vào, {aOut} so với {bOut} đầu ra), cửa sổ ngữ cảnh ({aCtx} so với {bCtx}), tốc độ, thời gian hoạt động và tính năng."
       },
       "OVERVIEW": "Tổng quan",
       "PRICING": "Giá",
@@ -472,7 +473,28 @@
       "CLEAR": "Xóa",
       "FROM": "bởi",
       "SELECT_MODEL": "Chọn một mô hình",
-      "POPULAR": "So sánh phổ biến"
+      "POPULAR": "So sánh phổ biến",
+      "PROVIDERS": "Nhà cung cấp",
+      "SUMMARY": {
+        "HEADING": "{a} hay {b}, mô hình nào tốt hơn?",
+        "PRICE_CHEAPER": "{cheaper} là mô hình rẻ hơn. Giá là {cIn} cho mỗi triệu token đầu vào và {cOut} cho mỗi triệu token đầu ra, so với {pIn} và {pOut} của {pricier}. Với tỷ lệ thông thường là ba token đầu vào cho mỗi token đầu ra, {pricier} đắt gấp {ratio} lần.",
+        "PRICE_SPLIT": "Không mô hình nào rẻ hơn ở cả hai phía. {inWinner} rẻ hơn ở đầu vào, {inLow} mỗi triệu token so với {inHigh}, còn {outWinner} rẻ hơn ở đầu ra, {outLow} mỗi triệu token so với {outHigh}.",
+        "PRICE_SAME": "Hai mô hình có cùng mức giá, {in} cho mỗi triệu token đầu vào và {out} cho mỗi triệu token đầu ra.",
+        "FREE": "{name} được dùng miễn phí trên {appName}.",
+        "CONTEXT_BIGGER": "{bigger} nhận tối đa {bigCtx} token ngữ cảnh, gấp {ratio} lần mức {smallCtx} của {smaller}, nên tài liệu và hội thoại dài hơn vẫn vừa trong một yêu cầu.",
+        "CONTEXT_SAME": "Cả hai mô hình đều nhận tối đa {ctx} token ngữ cảnh.",
+        "MAX_OUTPUT": "{a} có thể viết tối đa {aOut} token trong một phản hồi, {b} tối đa {bOut}.",
+        "CAPS_ONLY": "Chỉ {name} hỗ trợ {features}.",
+        "CAPS_BOTH": "Cả hai mô hình đều hỗ trợ {features}.",
+        "LATENCY": "Trong 24 giờ qua, {faster} phản hồi nhanh hơn trên {appName}, với độ trễ trung bình {fastMs} so với {slowMs} của {slower}.",
+        "UPTIME": "Thời gian hoạt động đo được trong 24 giờ qua là {aUp} với {a} và {bUp} với {b}.",
+        "PROVIDERS": "Trên {appName}, {a} được phục vụ bởi {aCount, plural, other {# nhà cung cấp}} và {b} bởi {bCount, plural, other {# nhà cung cấp}}.",
+        "USAGE": "Tuần qua, {a} đã xử lý {aTok} token trên {appName} và {b} đã xử lý {bTok}.",
+        "TABLE_HEADING": "Thông số và giá đặt cạnh nhau",
+        "DETAILS_HEADING": "Chi tiết mô hình",
+        "DETAILS_LINK": "{name}, giá, nhà cung cấp và thông số",
+        "MORE_HEADING": "So sánh khác"
+      }
     },
     "LIST": {
       "TOKENS": "token",

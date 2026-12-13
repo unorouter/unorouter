@@ -457,8 +457,9 @@
         "TITLE": "对比 AI 模型 - {appName}",
         "DESCRIPTION": "在 {appName} 上并排对比各家 AI 模型的价格、上下文长度、能力、延迟和使用量。可以从旗舰、高性价比或编程这三类预设入手开始比较。",
         "KEYWORDS": "对比 AI 模型，模型对比，LLM 对比，AI 价格",
-        "TITLE_COMBO": "{models} - AI 模型对比",
-        "DESCRIPTION_COMBO": "按价格、上下文长度、能力和使用量对比 {models}。"
+        "TITLE_COMBO": "{models} 对比",
+        "DESCRIPTION_COMBO": "按价格、上下文长度、能力和使用量对比 {models}。",
+        "DESCRIPTION_PAIR": "从每百万 token 价格（输入 {aIn} 对 {bIn}，输出 {aOut} 对 {bOut}）、上下文窗口（{aCtx} 对 {bCtx}）、速度、可用率和功能等方面对比 {a} 与 {b}。"
       },
       "OVERVIEW": "概览",
       "PRICING": "价格",
@@ -472,7 +473,28 @@
       "CLEAR": "清除",
       "FROM": "来自",
       "SELECT_MODEL": "选择一个模型",
-      "POPULAR": "热门对比"
+      "POPULAR": "热门对比",
+      "PROVIDERS": "供应商",
+      "SUMMARY": {
+        "HEADING": "{a} 和 {b}，哪个更好？",
+        "PRICE_CHEAPER": "{cheaper} 是更便宜的模型。每百万输入 token {cIn}，每百万输出 token {cOut}，而 {pricier} 分别为 {pIn} 和 {pOut}。按每 1 个输出 token 对应 3 个输入 token 的常见比例计算，{pricier} 的费用是其 {ratio} 倍。",
+        "PRICE_SPLIT": "两个模型都不是在输入和输出上同时更便宜。{inWinner} 的输入更便宜，每百万 token {inLow}，对比 {inHigh}。{outWinner} 的输出更便宜，每百万 token {outLow}，对比 {outHigh}。",
+        "PRICE_SAME": "两个模型价格相同，每百万输入 token {in}，每百万输出 token {out}。",
+        "FREE": "{name} 可在 {appName} 上免费使用。",
+        "CONTEXT_BIGGER": "{bigger} 最多支持 {bigCtx} token 的上下文，是 {smaller} 的 {smallCtx} 的 {ratio} 倍，单次请求可以放入更长的文档和对话。",
+        "CONTEXT_SAME": "两个模型都支持最多 {ctx} token 的上下文。",
+        "MAX_OUTPUT": "单次回复中，{a} 最多可输出 {aOut} token，{b} 最多 {bOut} token。",
+        "CAPS_ONLY": "只有 {name} 支持{features}。",
+        "CAPS_BOTH": "两个模型都支持{features}。",
+        "LATENCY": "过去 24 小时内，{faster} 在 {appName} 上响应更快，平均延迟为 {fastMs}，而 {slower} 为 {slowMs}。",
+        "UPTIME": "过去 24 小时测得的可用率，{a} 为 {aUp}，{b} 为 {bUp}。",
+        "PROVIDERS": "在 {appName} 上，{a} 由 {aCount, plural, other {# 家}}供应商提供，{b} 由 {bCount, plural, other {# 家}}供应商提供。",
+        "USAGE": "过去一周，{a} 在 {appName} 上处理了 {aTok} token，{b} 处理了 {bTok} token。",
+        "TABLE_HEADING": "规格与价格对比",
+        "DETAILS_HEADING": "模型详情",
+        "DETAILS_LINK": "{name} 价格、供应商与规格",
+        "MORE_HEADING": "更多对比"
+      }
     },
     "LIST": {
       "TOKENS": "Token",

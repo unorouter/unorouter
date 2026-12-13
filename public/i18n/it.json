@@ -457,8 +457,9 @@
         "TITLE": "Confronta modelli IA - {appName}",
         "DESCRIPTION": "Confronta i modelli di IA fianco a fianco su {appName}: prezzi, lunghezza del contesto, capacità, latenza e utilizzo. Parti dai preset top, economici o coding.",
         "KEYWORDS": "confronta modelli IA, confronto modelli, confronto LLM, prezzi IA",
-        "TITLE_COMBO": "{models} - Confronto modelli IA",
-        "DESCRIPTION_COMBO": "Confronta {models} per prezzo, lunghezza del contesto, capacità e utilizzo."
+        "TITLE_COMBO": "Confronto {models}",
+        "DESCRIPTION_COMBO": "Confronta {models} per prezzo, lunghezza del contesto, capacità e utilizzo.",
+        "DESCRIPTION_PAIR": "{a} e {b} a confronto per prezzo per milione di token ({aIn} contro {bIn} in input, {aOut} contro {bOut} in output), finestra di contesto ({aCtx} contro {bCtx}), velocità, disponibilità e funzionalità."
       },
       "OVERVIEW": "Panoramica",
       "PRICING": "Prezzi",
@@ -472,7 +473,28 @@
       "CLEAR": "Pulisci",
       "FROM": "di",
       "SELECT_MODEL": "Seleziona un modello",
-      "POPULAR": "Confronti popolari"
+      "POPULAR": "Confronti popolari",
+      "PROVIDERS": "Provider",
+      "SUMMARY": {
+        "HEADING": "Meglio {a} o {b}?",
+        "PRICE_CHEAPER": "{cheaper} è il modello più economico. Costa {cIn} per milione di token in input e {cOut} per milione di token in output, contro {pIn} e {pOut} di {pricier}. Con un mix tipico di tre token in input per ogni token in output, {pricier} costa {ratio} volte tanto.",
+        "PRICE_SPLIT": "Nessuno dei due modelli è più economico su entrambi i fronti. {inWinner} costa meno in input, {inLow} per milione di token contro {inHigh}, mentre {outWinner} costa meno in output, {outLow} per milione di token contro {outHigh}.",
+        "PRICE_SAME": "I due modelli costano uguale, {in} per milione di token in input e {out} per milione di token in output.",
+        "FREE": "{name} si può usare gratis su {appName}.",
+        "CONTEXT_BIGGER": "{bigger} accetta fino a {bigCtx} token di contesto, {ratio} volte i {smallCtx} di {smaller}, quindi gestisce documenti e conversazioni più lunghi in una sola richiesta.",
+        "CONTEXT_SAME": "Entrambi i modelli accettano fino a {ctx} token di contesto.",
+        "MAX_OUTPUT": "{a} può scrivere fino a {aOut} token per risposta e {b} fino a {bOut}.",
+        "CAPS_ONLY": "Solo {name} supporta {features}.",
+        "CAPS_BOTH": "Entrambi i modelli supportano {features}.",
+        "LATENCY": "Nelle ultime 24 ore {faster} ha risposto più velocemente su {appName}, con una latenza media di {fastMs} contro {slowMs} di {slower}.",
+        "UPTIME": "La disponibilità misurata nelle ultime 24 ore è stata del {aUp} per {a} e del {bUp} per {b}.",
+        "PROVIDERS": "Su {appName}, {a} è servito da {aCount, plural, one {# provider} other {# provider}} e {b} da {bCount, plural, one {# provider} other {# provider}}.",
+        "USAGE": "Nell'ultima settimana {a} ha elaborato {aTok} token su {appName} e {b} ne ha elaborati {bTok}.",
+        "TABLE_HEADING": "Specifiche e prezzi a confronto",
+        "DETAILS_HEADING": "Dettagli dei modelli",
+        "DETAILS_LINK": "{name}, prezzi, provider e specifiche",
+        "MORE_HEADING": "Altri confronti"
+      }
     },
     "LIST": {
       "TOKENS": "token",
