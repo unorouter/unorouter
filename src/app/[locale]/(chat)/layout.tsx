@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/components/provider/app/language-provider";
 import { AuthRedirectCleanup } from "@/components/provider/app/auth-redirect-cleanup";
 import { PullToRefresh } from "@/components/pages/sidebar/chat/layout/pull-to-refresh";
 import { BackupReminder } from "@/components/pages/sidebar/chat/layout/backup-reminder";
@@ -38,23 +39,25 @@ export default async function ChatLayout(props: Props) {
   ]);
 
   return (
-    <AuthHydration withBestKey>
-      <ChatStoreProvider data={chatStoreCookie}>
-        <ChatRuntimeProvider>
-          <ViewportFixes />
-          <BackupReminder />
-          <PriceWatch />
-          <PullToRefresh />
-          <SidebarLayout
-            before={<AuthRedirectCleanup />}
-            navConfig="chat"
-            chatContent={<ConversationList />}
-          >
-            {props.children}
-          </SidebarLayout>
-          <RpDialogs />
-        </ChatRuntimeProvider>
-      </ChatStoreProvider>
-    </AuthHydration>
+    <LanguageProvider scope="all">
+      <AuthHydration withBestKey>
+        <ChatStoreProvider data={chatStoreCookie}>
+          <ChatRuntimeProvider>
+            <ViewportFixes />
+            <BackupReminder />
+            <PriceWatch />
+            <PullToRefresh />
+            <SidebarLayout
+              before={<AuthRedirectCleanup />}
+              navConfig="chat"
+              chatContent={<ConversationList />}
+            >
+              {props.children}
+            </SidebarLayout>
+            <RpDialogs />
+          </ChatRuntimeProvider>
+        </ChatStoreProvider>
+      </AuthHydration>
+    </LanguageProvider>
   );
 }

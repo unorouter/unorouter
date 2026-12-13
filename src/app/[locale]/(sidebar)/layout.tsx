@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/components/provider/app/language-provider";
 import { SidebarLayout } from "@/components/layout/sidebar/sidebar-layout";
 import { AuthRedirectCleanup } from "@/components/provider/app/auth-redirect-cleanup";
 import { APP_VALUES } from "@/lib/config/constants";
@@ -40,10 +41,12 @@ export default async function DashboardLayout(props: DashboardLayoutProps) {
   );
 
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <SidebarLayout before={<AuthRedirectCleanup />}>
-        {props.children}
-      </SidebarLayout>
-    </HydrationBoundary>
+    <LanguageProvider scope="all">
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <SidebarLayout before={<AuthRedirectCleanup />}>
+          {props.children}
+        </SidebarLayout>
+      </HydrationBoundary>
+    </LanguageProvider>
   );
 }

@@ -20,7 +20,7 @@ export function Providers(props: {
     <QueryProvider>
       <JotaiProvider>
         <UserThemeStoreProvider data={props.userTheme}>
-          <LanguageProvider>
+          <LanguageProvider scope="root">
             <ThemeProvider>
               <UserThemeProvider>
                 <WebMcpProvider />
