@@ -538,7 +538,8 @@
       "BASIS_SCC": "표준계약조항",
       "UNKNOWN": "이 제공업체의 데이터 보호 정보가 없습니다"
     },
-    "DIRECTORY_TITLE": "전체 모델"
+    "DIRECTORY_TITLE": "전체 모델",
+    "FREE_API_GUIDES": "무료 API 가이드"
   },
   "RANKINGS": {
     "META": {
@@ -1076,11 +1077,11 @@
         "META_DESCRIPTION": "{appName}는 무료인가요? 네. OpenAI 호환 엔드포인트 하나로 무료 AI 모델을 토큰당 $0에 사용할 수 있습니다. 무료 티어 범위, 업스트림 한도, 분당 1회 제한을 설명합니다."
       },
       "UNOROUTER_VS_OPENROUTER": {
-        "TITLE": "{appName} 대 OpenRouter: 정직한 비교",
-        "META_TITLE": "{appName} 대 OpenRouter: 정직한 비교",
-        "DESCRIPTION": "{appName}와 OpenRouter 모두 많은 모델을 하나의 OpenAI 호환 키 뒤에 둡니다. 차이는 그 위에 무엇이 올라가는가입니다. 인터페이스 없는 API인가, 아니면 API에 더해 내장된 채팅 및 캐릭터 클라이언트인가. 여기 정직한 버전이 있습니다.",
+        "TITLE": "OpenRouter 대안: {appName} 대 OpenRouter, 솔직한 비교",
+        "META_TITLE": "OpenRouter 대안: {appName} 대 OpenRouter",
+        "DESCRIPTION": "OpenRouter 대안을 찾고 있나요? {appName}은 OpenRouter처럼 200개 이상의 모델을 OpenAI 호환 키 하나로 제공하면서, 크레딧 구매 시 수수료가 없고, 첫날부터 무료 등급을 열어 두며, 채팅 클라이언트도 내장하고 있습니다.",
         "AUTHOR": "{appName} 팀",
-        "INTRO": "OpenRouter는 모든 모델에 하나의 키를 줍니다. {appName}도 그렇습니다. 차이는 한 줄에 담깁니다. OpenRouter는 API뿐이고, {appName}은 같은 키 위의 API에 더해 내장 채팅 및 캐릭터 클라이언트입니다. 이게 비교의 전부입니다.",
+        "INTRO": "코드에서 똑같이 작동하는 OpenRouter 대안을 원한다면 {appName}으로 그대로 바꾸면 됩니다. 기본 URL을 <c>https://api.unorouter.com/v1</c>로 바꾸고 OpenAI SDK는 그대로 두면, 같은 키로 200개 이상의 모델에 접근할 수 있습니다. 차이는 과금, 무료 등급, API 위에 얹힌 기능에 있으며 아래에서 하나씩 설명합니다.",
         "H_LANES": "API인가, API에 클라이언트를 더한 것인가",
         "P_LANES": "OpenRouter, LiteLLM, <post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey>는 엔드포인트를 주고 거기서 멈춥니다. 인터페이스는 직접 만듭니다. {appName}은 둘 다 제공합니다. 코딩 에이전트용 깔끔한 API와, 하나의 키, 하나의 카탈로그, 하나의 잔액을 공유하는 내장 채팅 및 캐릭터 클라이언트입니다.",
         "H_MODELS": "모델과 가격",
@@ -1088,7 +1089,7 @@
         "H_RP": "OpenRouter가 빠뜨리는 것",
         "P_RP": "<post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, Codex</post_one_api_key_for_claude_code_and_roleplay>를 {appName}에 향하게 하면 어떤 OpenAI 엔드포인트처럼 작동합니다. 같은 키가 완전한 캐릭터 클라이언트(페르소나, 로어북, 프리셋, SillyTavern 카드 가져오기)도 구동하고 SillyTavern, Janitor.AI, Chub에 그대로 들어갑니다. OpenRouter는 순수 API여서 모든 인터페이스가 당신 몫입니다.",
         "H_MIGRATE": "전환은 한 줄",
-        "P_MIGRATE": "클라이언트를 <c>https://api.unorouter.com/v1</c>로 향하게 하고 코드는 그대로 두세요. 같은 키가 채팅 클라이언트의 사용자 지정 엔드포인트 칸에서 작동하므로 관리할 두 번째 계정이 없습니다.",
+        "P_MIGRATE": "클라이언트를 <c>https://api.unorouter.com/v1</c>로 향하게 하고 코드는 그대로 두세요. 아래 예시처럼 기본 URL, 키, 모델 이름만 바뀝니다. 같은 키를 채팅 앱의 사용자 지정 엔드포인트 입력란에도 쓸 수 있어 계정을 따로 관리할 필요가 없습니다.",
         "H_VERDICT": "고르는 법",
         "P_VERDICT": "코드만 짜고 가장 넓은 카탈로그를 원하나요? OpenRouter로 충분합니다. 마진 없는 자체 호스팅 라우팅? <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>을 쓰세요. 코딩 에이전트와 진짜 채팅 클라이언트를 구동하는 하나의 키? 그게 {appName}입니다.",
         "CTA": "사용해 볼 준비가 되었나요? <register>무료 계정 만들기</register> 또는 <models>모델 둘러보기</models>.",
@@ -1099,7 +1100,9 @@
         "FAQ_2_A": "네. {appName} 키 하나가 OpenAI 호환 API를 통해 Claude Code, Cline, OpenCode에서 작동하고, 같은 계정에 SillyTavern이나 JanitorAI에도 바로 연결되는 완전한 캐릭터 채팅 클라이언트가 포함됩니다.",
         "FAQ_3_Q": "OpenRouter에서 {appName}으로 어떻게 갈아타나요?",
         "FAQ_3_A": "클라이언트를 https://api.unorouter.com/v1 로 향하게 하고 코드는 그대로 두세요. API는 OpenAI 호환이고, 모델 이름은 GET /v1/models 에서 가져오며, Anthropic과 Gemini 네이티브 엔드포인트도 제공됩니다.",
-        "META_DESCRIPTION": "{appName}와 OpenRouter 모두 OpenAI 호환 키 하나로 많은 모델을 제공합니다. 차이는 API만 있는지, 채팅과 캐릭터 클라이언트까지 있는지입니다."
+        "META_DESCRIPTION": "{appName}은 OpenRouter 대안입니다. OpenAI 호환 키 하나로 200개 이상의 모델, 크레딧 구매 수수료 없음, 첫날부터 무료 등급, 채팅 클라이언트 제공.",
+        "H_FREE": "무료 등급 비교",
+        "P_FREE": "OpenRouter의 무료 모델은 $10어치 크레딧을 구매하기 전까지 하루 50회 요청으로 제한됩니다. {appName}에서는 구매 없이 첫날부터 무료 모델마다 계정당 분당 1회 요청을 허용합니다. 아래 숫자는 실시간 카탈로그에서 가져오며, 제한에 대한 자세한 내용은 <post_free_ai_api>무료 AI API 가이드</post_free_ai_api>에서 설명합니다."
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "2026년 최고의 OpenRouter 대안",
@@ -1517,56 +1520,58 @@
         "FAQ_3_A": "무료 모델 중에서는 DeepSeek와 GLM 계열이 캐릭터 카드를 가장 잘 따르고 긴 이야기의 일관성을 가장 잘 유지합니다. 같은 캐릭터로 deepseek-v4.1-flash-1017:free와 glm-5.3-flash:free를 써 보고 마음에 드는 것을 고르세요."
       },
       "FREE_DEEPSEEK_API_KEY": {
-        "TITLE": "2026 DeepSeek API 키 무료로 받는 방법",
-        "META_TITLE": "2026 DeepSeek API 키 무료로 받는 방법",
-        "DESCRIPTION": "DeepSeek 공식 API는 유료입니다. OpenAI 호환 키로 DeepSeek 모델을 무료로 호출하는 방법, 제한 사항, 그리고 코드나 Janitor AI, SillyTavern에서 쓰는 방법을 소개합니다.",
-        "META_DESCRIPTION": "DeepSeek 공식 API는 유료입니다. OpenAI 호환 API로 DeepSeek 모델을 쓰는 무료 키, 제한과 설정을 한곳에 정리했습니다.",
+        "TITLE": "무료 DeepSeek API: 2026년에 무료 DeepSeek API 키 받는 방법",
+        "META_TITLE": "무료 DeepSeek API: 무료 DeepSeek API 키 받기 (2026)",
+        "DESCRIPTION": "DeepSeek 자체 API는 유료입니다. OpenAI 호환 키 하나로 DeepSeek 모델을 무료로 호출하는 방법, 지금 무료인 DeepSeek 모델, 제한, 바로 복사해 쓸 수 있는 코드를 소개합니다.",
+        "META_DESCRIPTION": "OpenAI 호환 키 하나로 쓰는 무료 DeepSeek API. 실시간 무료 DeepSeek 모델 목록, 실제 요청 한도, 복사해 쓰는 Python과 curl 코드.",
         "AUTHOR": "{appName} 팀",
-        "INTRO": "DeepSeek 공식 플랫폼은 모든 토큰에 요금을 매기므로, DeepSeek에서 직접 무료 API 키를 받을 수는 없습니다. 그래도 DeepSeek 모델은 무료로 호출할 수 있습니다. {appName}은 OpenAI 호환 키 하나로 DeepSeek 모델을 무료 등급으로 제공합니다. 그 키를 2분 만에 받는 방법과 활용법을 알아봅니다.",
+        "INTRO": "DeepSeek 공식 플랫폼은 모든 토큰에 요금을 부과하므로 DeepSeek 자체는 무료 API 키를 나눠 주지 않습니다. 그래도 DeepSeek 모델을 무료로 호출할 수 있습니다. {appName}은 <c>https://api.unorouter.com/v1</c>용 OpenAI 호환 키 하나로 무료 등급의 DeepSeek 모델을 제공하며, 신용카드 없이 모델당 분당 1회 요청을 허용합니다.",
         "H_FREE": "DeepSeek API는 무료인가요?",
-        "P_FREE": "DeepSeek에서 직접 쓰면 무료가 아닙니다. 공식 플랫폼은 토큰당 과금입니다. 무료로 쓰려면 여유 용량으로 DeepSeek 모델을 돌리는 게이트웨이를 거쳐야 합니다. {appName}에서는 <c>:free</c>로 끝나는 모든 모델 ID가 무료이며, 이 글을 쓰는 시점에는 <c>deepseek-v4.1-flash-1017:free</c>, <c>deepseek-v4-pro:free</c>, <c>deepseek-chat:free</c>가 포함됩니다. 무료 모델은 용량에 따라 바뀌므로, 지금 무료인 모델은 <models>모델 페이지</models>에서 확인하세요.",
+        "P_FREE": "DeepSeek에서 직접 받을 수는 없습니다. 그 플랫폼은 토큰당 과금이기 때문입니다. 무료로 쓰려면 DeepSeek 모델을 무료 용량으로 운영하는 게이트웨이를 이용하면 됩니다. {appName}에서는 <c>:free</c>로 끝나는 모델 ID가 모두 무료입니다. 아래 목록은 실시간 카탈로그에서 가져오므로 오늘 어떤 DeepSeek 모델이 무료인지 보여 주며, 유료 버전은 <models>모델 페이지</models>에 있습니다.",
         "H_GET": "2분 만에 키 받기",
         "P_GET": "<register>계정을 만드세요</register>. Google, Discord, GitHub로 로그인하는 것이 가장 빠릅니다. 토큰 페이지를 열고 API 키를 복사하면 설정은 끝입니다. 카드도 충전도 필요 없습니다. 이 키는 OpenAI 호환 라이브러리나 클라이언트라면 어디서든 작동합니다.",
         "H_CALL": "키로 DeepSeek 호출하기",
-        "P_CALL": "base URL을 <c>https://api.unorouter.com/v1</c>로 설정하고, 키를 Bearer 토큰으로 사용하고, 무료 DeepSeek 모델을 고르세요. 예를 들어 <c>POST /v1/chat/completions</c>에 <c>model: deepseek-v4.1-flash-1017:free</c>를 지정합니다. 스트리밍과 도구 호출은 OpenAI API와 똑같이 작동하므로, 기존 코드는 base URL과 모델 이름만 바꾸면 됩니다.",
+        "P_CALL": "기본 URL을 <c>https://api.unorouter.com/v1</c>로 설정하고, 키를 Bearer 토큰으로 사용해 <c>POST /v1/chat/completions</c>에서 무료 DeepSeek 모델을 고르세요. 스트리밍과 도구 호출은 OpenAI API와 똑같이 작동하므로 기존 코드는 기본 URL과 모델 이름만 바꾸면 됩니다. 아래 예시는 지금 무료인 모델을 사용합니다.",
         "H_LIMITS": "무료 사용 제한",
-        "P_LIMITS": "무료 모델은 모델과 계정마다 약 1분에 1회 요청을 허용합니다. 더 빠르게 보내면 Retry-After 헤더와 함께 HTTP 429가 반환됩니다. 그 시간만큼 기다리거나, 별도 한도를 가진 다른 무료 모델로 바꾸세요. 모든 제한과 오류 코드는 <docs>문서</docs>에 나와 있습니다. 꾸준한 트래픽이 필요하다면 같은 키로 쓰는 유료 DeepSeek 모델이 입력 토큰 100만 개당 약 $0.16부터 시작합니다.",
+        "P_LIMITS": "무료 모델은 모델과 계정마다 분당 1회 요청을 허용합니다. 더 빠르게 보내면 Retry-After 헤더와 함께 HTTP 429가 반환됩니다. 그만큼 기다리거나 별도 한도가 있는 다른 무료 모델로 바꾸세요. 모든 제한과 오류 코드는 <docs>문서</docs>에 나와 있습니다. 꾸준한 트래픽이 필요하다면 같은 키로 쓰는 유료 DeepSeek 모델이 월 요금 없이 토큰당 과금됩니다.",
         "H_USE": "앱에서 사용하기",
         "P_USE": "같은 키를 Cline, OpenCode 같은 코딩 에이전트, <janitor>Janitor AI</janitor>와 SillyTavern의 롤플레이, 그리고 내장 <chat>채팅</chat>에서 쓸 수 있습니다. 앱이나 모델마다 따로 키를 만들 필요가 없습니다.",
         "CTA": "<register>무료 키를 받고</register> <models>지금 무료인 DeepSeek 모델을 확인하세요</models>.",
-        "TLDR": "DeepSeek 공식 API는 유료입니다. DeepSeek를 무료로 쓰려면 {appName} 계정을 만들고 API 키를 복사한 뒤, https://api.unorouter.com/v1에서 deepseek-v4.1-flash-1017:free처럼 :free로 끝나는 모델을 호출하세요. 무료 등급은 모델당 약 1분에 1회 요청을 허용합니다.",
+        "TLDR": "DeepSeek 자체 API는 유료입니다. DeepSeek를 무료로 쓰려면 {appName} 계정을 만들고 API 키를 복사한 다음, https://api.unorouter.com/v1에서 :free로 끝나는 DeepSeek 모델을 호출하세요. 무료 등급은 모델당 분당 1회 요청을 허용하며 신용카드는 필요 없습니다.",
         "FAQ_1_Q": "DeepSeek API는 무료인가요?",
         "FAQ_1_A": "토큰당 과금하는 DeepSeek 공식 플랫폼에서는 무료가 아닙니다. {appName}에서는 :free로 끝나는 모델 ID로 DeepSeek 모델을 무료로 쓸 수 있습니다.",
         "FAQ_2_Q": "DeepSeek API 키를 무료로 받으려면?",
         "FAQ_2_A": "Google, Discord, GitHub로 {appName}에 가입하고 토큰 페이지에서 키를 복사한 뒤, base URL https://api.unorouter.com/v1과 무료 DeepSeek 모델로 사용하세요. 신용카드는 필요 없습니다.",
         "FAQ_3_Q": "무료 DeepSeek API의 제한은?",
-        "FAQ_3_A": "모델과 계정마다 약 1분에 1회 요청입니다. 더 빠른 요청에는 Retry-After 헤더와 함께 HTTP 429가 반환되니, 기다리거나 다른 무료 모델로 바꾸세요."
+        "FAQ_3_A": "모델과 계정마다 분당 1회 요청입니다. 더 빠르게 요청하면 Retry-After 헤더와 함께 HTTP 429가 반환되니, 기다리거나 다른 무료 모델로 바꾸세요."
       },
       "FREE_AI_API": {
-        "TITLE": "무료 LLM API 2026: 키 하나로 150개 이상의 AI 모델",
-        "META_TITLE": "무료 LLM API 2026: 키 하나로 150개 이상의 AI 모델",
-        "DESCRIPTION": "OpenAI 호환 API 하나로 무료로 호출할 수 있는 채팅, 이미지, 임베딩, 음성 모델과 그 제한, 그리고 2분 만에 시작하는 방법을 소개합니다.",
-        "META_DESCRIPTION": "무료 LLM API로 채팅, 이미지, 임베딩, 음성 모델 150개 이상을 OpenAI 호환 키 하나로. 제한, 예제, 2분 설정까지 정리했습니다.",
+        "TITLE": "무료 AI API: OpenAI 호환 키 하나로 100개 이상의 무료 모델",
+        "META_TITLE": "무료 AI API: 무료 모델 100개 이상, 키 하나, 카드 불필요",
+        "DESCRIPTION": "채팅, 이미지, 임베딩 모델을 OpenAI 호환 키 하나로 쓰는 무료 AI API입니다. 지금 무료인 모델, 실제 제한, 바로 복사해 쓸 수 있는 코드를 확인하세요.",
+        "META_DESCRIPTION": "OpenAI 호환 키 하나로 100개 이상의 무료 채팅, 이미지, 임베딩 모델을 쓰는 무료 AI API. 실시간 무료 모델 목록, 솔직한 제한, 복사해 쓰는 코드.",
         "AUTHOR": "{appName} 팀",
-        "INTRO": "대부분의 무료 AI API는 한 제공업체의 작은 모델과 빠듯한 일일 한도만 줍니다. {appName}은 찾을 수 있는 모든 무료 티어를 OpenAI 호환 키 하나 뒤에 모았습니다. 글을 쓰는 시점에 150개 이상의 무료 모델이 있으며, GPT, Gemini, Claude Haiku, DeepSeek, GLM, Qwen 채팅 모델부터 이미지, 임베딩, 음성 모델까지 포함됩니다.",
-        "H_WHAT": "이 AI API에서 무료인 것",
-        "P_WHAT": "<c>:free</c>로 끝나는 모델 ID는 모두 무료입니다. 현재 채팅 모델 100개 이상, 이미지 모델 약 30개, 검색과 RAG용 임베딩 모델, 음성 모델이 있습니다. 무료 용량은 여러 제공업체에서 오기 때문에 목록이 바뀝니다. 지금 무료인 모델은 <models>모델 페이지</models>에서 언제든 확인할 수 있습니다.",
+        "INTRO": "네, 무료 AI API가 있습니다. {appName}에서는 <c>https://api.unorouter.com/v1</c>용 OpenAI 호환 키 하나를 받으며, <c>:free</c>로 끝나는 모델 ID는 모두 무료입니다. 신용카드 없이 Google, Discord, GitHub로 가입할 수 있고, 무료 모델은 각각 계정당 분당 1회 요청을 허용합니다. 아래 목록은 실시간 카탈로그에서 가져오므로 오늘 무료인 모델을 보여 줍니다.",
+        "H_WHAT": "지금 무료인 모델",
+        "P_WHAT": "무료 용량은 여러 제공업체에서 오기 때문에 목록이 바뀝니다. 코딩, 글쓰기, 롤플레이용 채팅 모델과 함께 이미지 모델, 검색과 RAG용 임베딩 모델도 있습니다. 이 섹션은 사람이 직접 입력한 것이 아니라 {appName} 카탈로그에서 생성되며, <models>모델 페이지</models>에서 모든 모델의 컨텍스트 길이와 가격을 볼 수 있습니다.",
         "H_START": "무료 AI API 사용법: 2분 만에 시작하기",
-        "P_START": "Google, Discord, GitHub로 <register>계정을 만들고</register> 토큰 페이지에서 키를 복사한 다음, base URL을 <c>https://api.unorouter.com/v1</c>로 설정하세요. OpenAI SDK나 호환 클라이언트라면 수정 없이 작동합니다. <c>gemini-3.8-flash:free</c> 같은 모델로 <c>POST /v1/chat/completions</c>를 보내면 됩니다. 신용카드는 필요 없습니다.",
+        "P_START": "<register>계정을 만들고</register> 토큰 페이지에서 키를 복사한 다음, 기본 URL을 <c>https://api.unorouter.com/v1</c>로 설정하세요. OpenAI SDK나 호환 클라이언트라면 수정 없이 작동합니다. 아래 예시는 지금 무료인 모델을 호출하므로 붙여 넣고 바로 실행할 수 있습니다.",
         "H_IMAGE": "무료 AI 이미지 생성 API",
-        "P_IMAGE": "이미지 모델은 같은 키로 <c>POST /v1/images/generations</c>에서 사용합니다. <c>flux-2-dev:free</c>로 시작하기 좋고, 애니메이션 스타일과 사진 스타일의 무료 모델도 있습니다. 코드 없이 내장 <image>이미지 스튜디오</image>에서 써 볼 수도 있습니다.",
+        "P_IMAGE": "이미지 모델은 같은 키로 <c>POST /v1/images/generations</c>에서 사용합니다. 무료 모델은 사진 스타일부터 애니메이션 스타일까지 다양하며, 오늘 무료인 모델 수는 위 숫자에서 확인할 수 있습니다. 코드 없이 내장 <image>이미지 스튜디오</image>에서 써 볼 수도 있습니다.",
         "H_LIMITS": "무료 AI API 제한은?",
-        "P_LIMITS": "무료 모델은 모델과 계정마다 분당 약 1회 요청을 허용합니다. 더 빠르게 호출하면 Retry-After 헤더와 함께 HTTP 429가 반환됩니다. 무료 모델마다 별도 한도가 있으므로 모델을 번갈아 써도 됩니다. 일부 무료 제공업체는 프롬프트를 보관하거나 학습에 사용합니다. 이런 제공업체에는 요청이 전달되기 전에 한 번 동의를 받습니다. 모든 제한과 오류 코드는 <docs>문서</docs>에 나와 있습니다.",
+        "P_LIMITS": "저희 자체 한도는 무료 모델과 계정마다 분당 1회 요청입니다. 더 빠르게 호출하면 Retry-After 헤더와 함께 HTTP 429가 반환됩니다. 무료 모델마다 별도 한도가 있으므로 여러 모델에 트래픽을 나눌 수 있습니다. 업스트림 제공업체도 자체 일일 할당량이 있어 무료 모델이 한동안 붐빌 수 있습니다. 일부 무료 제공업체는 프롬프트를 보관하거나 학습에 사용하며, 이런 제공업체에는 요청이 전달되기 전에 한 번 동의를 받습니다. 모든 제한과 오류 코드는 <docs>문서</docs>에 나와 있습니다.",
         "H_PAID": "언제 유료로 전환할까",
         "P_PAID": "안정적인 처리량이나 최상위 모델이 필요할 때 결제하세요. 그러면 같은 키로 토큰당 과금되는 유료 모델도 쓸 수 있으며, 만료되지 않는 $1 충전부터 시작할 수 있고 코드는 바꿀 필요가 없습니다. <pricing>요금</pricing>을 확인하세요.",
         "CTA": "<register>무료 키를 받거나</register> <models>무료 모델을 둘러보세요</models>.",
-        "TLDR": "{appName}은 https://api.unorouter.com/v1 의 OpenAI 호환 키 하나로 150개 이상의 무료 모델(채팅, 이미지, 임베딩, 음성)을 쓸 수 있는 무료 AI API입니다. :free로 끝나는 모델은 모두 무료이며, 모델당 분당 약 1회 요청할 수 있습니다.",
+        "TLDR": "{appName}은 무료 AI API입니다. https://api.unorouter.com/v1용 OpenAI 호환 키 하나로 100개 이상의 무료 채팅, 이미지, 임베딩 모델을 쓸 수 있고, :free로 끝나는 모델 ID는 모두 무료입니다. 무료 모델은 각각 계정당 분당 1회 요청을 허용하며 신용카드는 필요 없습니다.",
         "FAQ_1_Q": "무료 AI API가 있나요?",
-        "FAQ_1_A": "네. {appName}은 OpenAI 호환 키 하나로 150개 이상의 모델을 무료로 제공합니다. :free로 끝나는 모델 ID는 모두 무료이며, Google, Discord, GitHub로 가입하면 되고 카드는 필요 없습니다.",
+        "FAQ_1_A": "네. {appName}은 OpenAI 호환 키 하나로 100개 이상의 무료 모델을 제공합니다. :free로 끝나는 모델 ID는 모두 무료입니다. Google, Discord, GitHub로 가입하면 되고 카드는 필요 없습니다.",
         "FAQ_2_Q": "무료 AI 이미지 생성 API가 있나요?",
-        "FAQ_2_A": "네. flux-2-dev:free 같은 무료 이미지 모델은 같은 {appName} 키로 POST /v1/images/generations에서 실행됩니다.",
+        "FAQ_2_A": "네. 무료 이미지 모델은 같은 {appName} 키로 POST /v1/images/generations에서 작동하며, ID는 다른 무료 모델처럼 :free로 끝납니다.",
         "FAQ_3_Q": "무료 AI API 제한은 어떻게 되나요?",
-        "FAQ_3_A": "모델과 계정마다 분당 약 1회 요청입니다. 더 빠르게 호출하면 Retry-After 헤더와 함께 HTTP 429가 반환되니, 기다리거나 다른 무료 모델로 바꾸세요."
+        "FAQ_3_A": "무료 모델과 계정마다 분당 1회 요청입니다. 더 빠르게 호출하면 Retry-After 헤더와 함께 HTTP 429가 반환되니, 기다리거나 다른 무료 모델로 바꾸세요.",
+        "H_COMPARE": "다른 무료 AI API와 비교",
+        "P_COMPARE": "OpenRouter는 $10어치 크레딧을 구매하기 전까지 무료 모델을 하루 50회 요청으로 제한합니다. 모델 개발사의 자체 무료 등급은 있다 해도 그 회사 모델만 다룹니다. {appName}은 분당 제한 외에 자체 일일 한도를 두지 않으며 모든 모델 계열을 키 하나로 제공합니다. 수수료와 기능은 <post_unorouter_vs_openrouter>OpenRouter 비교</post_unorouter_vs_openrouter>에서 자세히 다룹니다."
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "동기화 엔진이 1,000개 경로를 정직하게 지키게 되기까지",
@@ -1599,9 +1604,40 @@
         "META_DESCRIPTION": "new-api-sync가 가격 복사 도구에서 {appName}의 모든 경로를 테스트하고, 가격을 매기고, 감시하는 엔진으로 성장한 과정과 그동안 메워 온 빈틈.",
         "CODE_LINK": "코드 보기",
         "P_COMPAT": "{appName} 전용이 아닙니다. 동기화 엔진은 수정하지 않은 것을 포함해 new-api 기반의 어떤 게이트웨이와도 작동합니다. 그곳에서는 자신이 만든 경로만 관리하고 여러분의 경로, 모델, 가격, 그룹은 건드리지 않으므로, 이미 운영 중인 게이트웨이에 그대로 연결할 수 있습니다."
+      },
+      "FREE_CLAUDE_API": {
+        "TITLE": "무료 Claude API: 2026년에 Claude 모델을 무료로 쓰는 방법",
+        "META_TITLE": "무료 Claude API: Claude 모델 무료로 쓰기 (2026)",
+        "DESCRIPTION": "Anthropic의 API는 유료입니다. 지금 OpenAI 호환 키 하나로 무료로 호출할 수 있는 Claude 모델, 제한, 바로 복사해 쓸 수 있는 코드, 유료 Opus와 Sonnet을 함께 쓰는 방법을 소개합니다.",
+        "META_DESCRIPTION": "OpenAI 호환 키 하나로 쓰는 무료 Claude API. 실시간 무료 Claude 모델 목록, 요청 한도, Python과 curl 코드, 같은 키로 쓰는 유료 Opus와 Sonnet.",
+        "AUTHOR": "{appName} 팀",
+        "INTRO": "Anthropic 자체 API는 모든 토큰에 요금을 부과하므로 Anthropic에서 무료 Claude API 키를 받을 수는 없습니다. 그래도 Claude 모델에 무료 용량이 있을 때는 {appName}에서 Claude를 무료로 호출할 수 있습니다. 무료 모델은 <c>:free</c>로 끝나고, <c>https://api.unorouter.com/v1</c>용 OpenAI 호환 키 하나로 작동하며, 신용카드가 필요 없고 각각 분당 1회 요청을 허용합니다. 아래 목록은 실시간 카탈로그에서 가져옵니다.",
+        "H_FREE": "지금 무료인 Claude 모델",
+        "P_FREE": "이 글을 쓰는 시점에 무료 Claude 모델은 Haiku 모델이며, 무료 용량은 제공업체에 따라 생겼다 사라졌다 합니다. 이 목록은 {appName} 카탈로그에서 생성되므로 페이지를 열 때마다 최신 상태입니다. 비어 있다면 지금은 무료 Claude 모델이 없는 것이고, 같은 키의 다른 무료 모델은 계속 쓸 수 있습니다.",
+        "H_GET": "무료 키 받기",
+        "P_GET": "Google, Discord, GitHub로 <register>계정을 만들고</register> 토큰 페이지를 열어 API 키를 복사하세요. 카드도 충전도 필요 없습니다. 같은 키로 카탈로그의 모든 모델을 무료든 유료든 쓸 수 있습니다.",
+        "H_CALL": "OpenAI SDK로 Claude 호출하기",
+        "P_CALL": "기본 URL을 <c>https://api.unorouter.com/v1</c>로 설정하고 무료 모델 ID로 <c>POST /v1/chat/completions</c>를 보내세요. 스트리밍과 도구 호출은 다른 OpenAI 호환 API와 똑같이 작동합니다. Anthropic의 기본 Messages 형식도 지원하며, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>가 이 형식을 씁니다. 아래 예시는 지금 무료인 모델을 고릅니다.",
+        "H_LIMITS": "제한",
+        "P_LIMITS": "무료 모델은 각각 계정당 분당 1회 요청을 허용합니다. 더 빠르게 호출하면 Retry-After 헤더와 함께 HTTP 429가 반환됩니다. 무료 제공업체의 일일 용량이 바닥날 수도 있습니다. 일부 제공업체는 프롬프트를 보관하거나 학습에 사용하며, 이런 제공업체에는 요청이 전달되기 전에 한 번 동의를 받습니다. 모든 제한과 오류 코드는 <docs>문서</docs>에 나와 있습니다.",
+        "H_PAID": "Opus나 Sonnet이 필요할 때",
+        "P_PAID": "Opus와 Sonnet은 같은 키로 토큰당 과금됩니다. 만료되지 않는 $1 충전부터 시작할 수 있고 월 요금은 없습니다. 코드는 그대로이고 모델 이름만 바뀝니다. 현재 가격은 <models>모델 페이지</models>에 있고, 모든 Claude 제공업체에서 무엇을 테스트하는지는 <post_claude_authenticity>Claude가 진짜 Claude인지 확인하는 방법</post_claude_authenticity>에서 설명합니다.",
+        "CTA": "<register>무료 키를 받거나</register> <models>모든 Claude 모델과 가격을 확인하세요</models>.",
+        "TLDR": "Anthropic의 API는 유료지만, {appName}은 제공업체가 무료 용량을 내놓을 때마다 :free로 끝나는 모델 ID로 무료 Claude를 제공합니다. https://api.unorouter.com/v1에서 OpenAI 호환 키 하나를 신용카드 없이 쓰며, 모델당 분당 1회 요청입니다. Opus와 Sonnet은 같은 키로 토큰당 과금됩니다.",
+        "FAQ_1_Q": "무료 Claude API가 있나요?",
+        "FAQ_1_A": "Anthropic에는 없습니다. Anthropic의 API는 토큰당 과금입니다. {appName}은 무료 용량이 있는 Claude 모델을 :free로 끝나는 ID로, OpenAI 호환 키 하나로, 신용카드 없이 제공합니다.",
+        "FAQ_2_Q": "무료 Claude API 키는 어떻게 받나요?",
+        "FAQ_2_A": "{appName}에 Google, Discord, GitHub로 가입하고, 토큰 페이지에서 키를 복사한 다음, https://api.unorouter.com/v1에서 무료 Claude 모델을 호출하세요. 지금 어떤 Claude 모델이 무료인지는 모델 페이지에서 확인할 수 있습니다.",
+        "FAQ_3_Q": "무료 Claude API의 제한은 무엇인가요?",
+        "FAQ_3_A": "무료 모델과 계정마다 분당 1회 요청입니다. 더 빠르게 호출하면 Retry-After 헤더와 함께 HTTP 429가 반환됩니다. 꾸준한 트래픽에는 같은 키로 유료 Claude 모델을 사용하세요."
       }
     },
-    "TRENDING_MODELS": "이번 주 인기 모델"
+    "TRENDING_MODELS": "이번 주 인기 모델",
+    "FREE_LIVE": {
+      "COUNT": "지금 카탈로그에 무료 모델이 {total}개 있습니다. 채팅용 {chat}개, 이미지용 {image}개, 임베딩용 {embedding}개입니다.",
+      "NONE": "지금은 이 모델 중 무료인 것이 없습니다. 무료 용량은 생겼다 사라졌다 하니 나중에 다시 확인하거나 같은 키로 다른 무료 모델을 사용하세요.",
+      "NOTE": "{appName} 카탈로그에서 실시간으로 가져온 정보입니다. 무료 모델은 각각 계정당 분당 1회 요청을 허용합니다. 모든 모델과 가격은 <models>모델 페이지</models>에서 볼 수 있습니다."
+    }
   },
   "MODEL_PAGE": {
     "META_TITLE": "{name} API: {fixed, select, yes {요청당 가격} other {토큰당 가격}}, OpenAI 호환 | {appName}",
@@ -6593,7 +6629,8 @@
       "P_AVAILABILITY_WATCH": "돌아오는 순간 알림을 받으려면 여기서 관심 등록하세요:",
       "P_FREE_LIMITS_LINK": "정확한 한도, 헤더, 재시도 지침은 다음에 문서화되어 있습니다:",
       "ALT_CATALOG": "가격과 할인 배지가 있는 모델 카탈로그",
-      "P_AVAILABILITY_PIN": "제공자 그룹을 고정한 키는 고정된 그룹 안에서만 페일오버합니다. 다음을 참고하세요:"
+      "P_AVAILABILITY_PIN": "제공자 그룹을 고정한 키는 고정된 그룹 안에서만 페일오버합니다. 다음을 참고하세요:",
+      "P_FREE_GUIDES": "무료로 사용하는 방법과 OpenRouter에서 옮겨 오는 방법을 단계별로 안내합니다."
     },
     "NOTIFICATIONS": {
       "META": {

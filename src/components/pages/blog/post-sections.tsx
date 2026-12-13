@@ -60,7 +60,11 @@ const CTA_CHUNKS: Chunks = { ...PAGE_CHUNKS, ...POST_CHUNKS };
 // For custom post components, so they link the same way standard posts do.
 export const LINK_CHUNKS: Chunks = CTA_CHUNKS;
 
-export async function PostSections(props: { slug: BlogSlug; chunks?: Chunks }) {
+export async function PostSections(props: {
+  slug: BlogSlug;
+  chunks?: Chunks;
+  after?: Partial<Record<string, ReactNode>>;
+}) {
   const entry = BLOG_REGISTRY.find((e) => e.slug === props.slug);
   if (!entry) return null;
   const t = await getTranslations();
@@ -76,6 +80,7 @@ export async function PostSections(props: { slug: BlogSlug; chunks?: Chunks }) {
         <Fragment key={h.id}>
           <h2 id={h.id}>{t(key(h.i18nLeaf))}</h2>
           <p>{body(`P_${h.i18nLeaf.slice(2)}`)}</p>
+          {props.after?.[h.id]}
         </Fragment>
       ))}
 

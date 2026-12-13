@@ -1,3 +1,4 @@
+import { FREE_API_POSTS } from "@/components/pages/blog/free-api-posts";
 import { Link } from "@/i18n/navigation";
 import { APP_VALUES } from "@/lib/config/constants";
 import { JsonLd } from "@/lib/seo/json-ld";
@@ -71,6 +72,15 @@ export async function FaqSection() {
         <Link href="/docs/platform" className="underline underline-offset-4">
           {t("DOCS_PLATFORM.INDEX.META.TITLE", APP_VALUES)}
         </Link>
+        {FREE_API_POSTS.map((post) => (
+          <Link
+            key={post.slug}
+            href={{ pathname: "/blog/[slug]", params: { slug: post.slug } }}
+            className="underline underline-offset-4"
+          >
+            {t(post.title, APP_VALUES)}
+          </Link>
+        ))}
       </div>
     </section>
   );

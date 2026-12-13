@@ -538,7 +538,8 @@
       "BASIS_SCC": "Standart sözleşme maddeleri",
       "UNKNOWN": "Bu sağlayıcı için veri koruma bilgisi yok"
     },
-    "DIRECTORY_TITLE": "Tüm modeller"
+    "DIRECTORY_TITLE": "Tüm modeller",
+    "FREE_API_GUIDES": "Ücretsiz API rehberleri"
   },
   "RANKINGS": {
     "META": {
@@ -1076,11 +1077,11 @@
         "META_DESCRIPTION": "{appName} ücretsiz mi? Evet: tek bir OpenAI uyumlu uç noktada ücretsiz yapay zekâ modelleri, token başına $0. Ücretsiz katman, limitler ve dakikada 1 istek sınırımız."
       },
       "UNOROUTER_VS_OPENROUTER": {
-        "TITLE": "{appName} ve OpenRouter: dürüst bir karşılaştırma",
-        "META_TITLE": "{appName} ve OpenRouter: dürüst bir karşılaştırma",
-        "DESCRIPTION": "{appName} ve OpenRouter, birçok modeli tek bir OpenAI uyumlu anahtarın arkasına koyar. Fark, üstte ne olduğudur: arayüzsüz bir API mi, yoksa API artı yerleşik bir sohbet ve karakter istemcisi mi. İşte dürüst sürüm.",
+        "TITLE": "OpenRouter alternatifi: {appName} ve OpenRouter, dürüst bir karşılaştırma",
+        "META_TITLE": "OpenRouter alternatifi: {appName} ve OpenRouter",
+        "DESCRIPTION": "Bir OpenRouter alternatifi mi arıyorsunuz? {appName}, OpenRouter gibi 200+ modeli tek bir OpenAI uyumlu anahtarın arkasına koyar, kredi satın alırken ücret almaz, ücretsiz katmanını ilk günden açar ve yerleşik bir sohbet istemcisi ekler.",
         "AUTHOR": "{appName} ekibi",
-        "INTRO": "OpenRouter her model için tek bir anahtar verir. {appName} de öyle. Fark tek satıra sığar: OpenRouter yalnızca API'dir, {appName} ise aynı anahtar üzerinde API artı yerleşik bir sohbet ve karakter istemcisidir. Karşılaştırmanın tamamı bu.",
+        "INTRO": "Kodda aynı şekilde çalışan bir OpenRouter alternatifi istiyorsanız, {appName} doğrudan geçiş yapabileceğiniz bir seçenektir. Temel URL’yi <c>https://api.unorouter.com/v1</c> olarak değiştirin, OpenAI SDK’nızı koruyun ve aynı anahtar 200+ modele ulaşsın. Farklar faturalandırmada, ücretsiz katmanda ve API’nin üzerinde sunulanlarda yatıyor ve her biri aşağıda.",
         "H_LANES": "API, ya da API artı istemci",
         "P_LANES": "OpenRouter, LiteLLM ve <post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey> size bir uç nokta verir ve orada durur. Arayüzü siz kurarsınız. {appName} ikisini birden sunar: kod ajanları için temiz bir API ve tek anahtarı, tek kataloğu ve tek bakiyeyi paylaşan yerleşik bir sohbet ve karakter istemcisi.",
         "H_MODELS": "Modeller ve fiyat",
@@ -1088,7 +1089,7 @@
         "H_RP": "OpenRouter'ın dışarıda bıraktığı",
         "P_RP": "<post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline ya da Codex</post_one_api_key_for_claude_code_and_roleplay>'i {appName}'a yönlendirin, herhangi bir OpenAI uç noktası gibi çalışır. Aynı anahtar tam bir karakter istemcisini de sürer (persona, lorebook, preset, SillyTavern kart içe aktarımı) ve SillyTavern, Janitor.AI ya da Chub'a oturur. OpenRouter salt API'dir, dolayısıyla her arayüz sizin sırtınızdadır.",
         "H_MIGRATE": "Geçiş tek satır",
-        "P_MIGRATE": "İstemcinizi <c>https://api.unorouter.com/v1</c> adresine yönlendirin ve kodunuzu koruyun. Aynı anahtar bir sohbet istemcisinin özel uç nokta alanında çalışır, dolayısıyla yönetilecek ikinci bir hesap yoktur.",
+        "P_MIGRATE": "İstemcinizi <c>https://api.unorouter.com/v1</c> adresine yönlendirin ve kodunuzu koruyun. Aşağıdaki örnekte olduğu gibi yalnızca temel URL, anahtar ve model adı değişir. Aynı anahtar bir sohbet uygulamasının özel uç nokta alanında da çalışır, yani yönetilecek ikinci bir hesap olmaz.",
         "H_VERDICT": "Nasıl seçilir",
         "P_VERDICT": "Yalnızca kod yazıyor ve en geniş kataloğu mu istiyorsunuz? OpenRouter iş görür. Ek ücretsiz, kendi kendine barındırılan yönlendirme mi? <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> kullanın. Kod ajanınızı ve gerçek bir sohbet istemcisini süren tek bir anahtar mı? İşte o {appName}.",
         "CTA": "Denemeye hazır mısınız? <register>Ücretsiz hesap oluşturun</register> ya da <models>modellere göz atın</models>.",
@@ -1099,7 +1100,9 @@
         "FAQ_2_A": "Evet. Tek bir {appName} anahtarı, OpenAI uyumlu API üzerinden Claude Code, Cline ve OpenCode'da çalışır; aynı hesap, SillyTavern veya JanitorAI'ye de takılabilen eksiksiz bir karakter sohbet istemcisi içerir.",
         "FAQ_3_Q": "OpenRouter'dan {appName}'e nasıl geçerim?",
         "FAQ_3_A": "İstemcinizi https://api.unorouter.com/v1 adresine yönlendirin ve kodunuzu koruyun. API, OpenAI uyumludur, model adları GET /v1/models üzerinden gelir ve Anthropic ile Gemini yerel uç noktaları da sunulur.",
-        "META_DESCRIPTION": "{appName} ve OpenRouter birçok modeli tek OpenAI uyumlu anahtarla sunar. Fark üstte: arayüzsüz bir API mi, yoksa yerleşik sohbet ve karakter istemcisi mi?"
+        "META_DESCRIPTION": "{appName}, 200+ model için tek OpenAI uyumlu anahtar, komisyonsuz kredi, ilk günden ücretsiz katman ve sohbet istemcisi sunan bir OpenRouter alternatifidir.",
+        "H_FREE": "Ücretsiz katmanların karşılaştırması",
+        "P_FREE": "OpenRouter’ın ücretsiz modelleri, $10 kredi satın alana kadar günde 50 istekle sınırlıdır. {appName} üzerinde her ücretsiz model, hiçbir satın alma gerekmeden ilk günden hesap başına dakikada bir isteğe izin verir. Aşağıdaki sayılar canlı kataloğumuzdan okunur ve <post_free_ai_api>ücretsiz yapay zeka API rehberi</post_free_ai_api> limitleri ayrıntılı açıklar."
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "2026'da OpenRouter'a en iyi alternatifler",
@@ -1517,56 +1520,58 @@
         "FAQ_3_A": "Ücretsiz modeller arasında karakter kartlarına en iyi uyan ve uzun hikayeleri en tutarlı sürdüren DeepSeek ve GLM aileleridir. Aynı karakterle deepseek-v4.1-flash-1017:free ve glm-5.3-flash:free modellerini deneyin, beğendiğinizi kullanın."
       },
       "FREE_DEEPSEEK_API_KEY": {
-        "TITLE": "2026'da ücretsiz DeepSeek API anahtarı nasıl alınır",
-        "META_TITLE": "2026'da ücretsiz DeepSeek API anahtarı nasıl alınır",
-        "DESCRIPTION": "DeepSeek'in kendi API'si ücretli. DeepSeek modellerini OpenAI uyumlu bir anahtarla nasıl ücretsiz çağıracağınızı, sınırları ve kodunuzda, Janitor AI'da veya SillyTavern'de nasıl kullanacağınızı anlatıyoruz.",
-        "META_DESCRIPTION": "DeepSeek'in kendi API'si ücretli. DeepSeek modellerini OpenAI uyumlu bir API ile çalıştıran ücretsiz bir anahtar alın; sınırlar ve kurulum tek yerde.",
+        "TITLE": "Ücretsiz DeepSeek API: 2026’da ücretsiz DeepSeek API anahtarı nasıl alınır",
+        "META_TITLE": "Ücretsiz DeepSeek API: ücretsiz API anahtarı alın (2026)",
+        "DESCRIPTION": "DeepSeek’in kendi API hizmeti ücretlidir. DeepSeek modellerini tek bir OpenAI uyumlu anahtarla ücretsiz nasıl çağıracağınızı, şu an hangi DeepSeek modellerinin ücretsiz olduğunu, limitleri ve kopyalayabileceğiniz kodu burada bulabilirsiniz.",
+        "META_DESCRIPTION": "Tek bir OpenAI uyumlu anahtarla ücretsiz DeepSeek API. Ücretsiz DeepSeek modellerinin canlı listesi, gerçek limit ve Python ile curl için hazır kod.",
         "AUTHOR": "{appName} ekibi",
-        "INTRO": "DeepSeek'in resmi platformu her token için ücret alır, yani DeepSeek'in kendisinden ücretsiz API anahtarı yok. Yine de DeepSeek modellerini ücretsiz çağırabilirsiniz: {appName} bunları tek bir OpenAI uyumlu anahtarla ücretsiz katmanda sunar. Bu anahtarı iki dakikada nasıl alacağınızı ve onunla neler yapabileceğinizi anlatıyoruz.",
+        "INTRO": "DeepSeek’in resmi platformu her token için ücret alır, bu yüzden DeepSeek kendisi ücretsiz API anahtarı vermez. Yine de DeepSeek modellerini ücretsiz çağırabilirsiniz. {appName}, bunları <c>https://api.unorouter.com/v1</c> için tek bir OpenAI uyumlu anahtarla ücretsiz katmanda sunar, kredi kartı gerekmez ve model başına dakikada bir istek hakkı vardır.",
         "H_FREE": "DeepSeek API ücretsiz mi?",
-        "P_FREE": "Doğrudan DeepSeek'ten değil: platformu token başına ücretlidir. Ücretsiz erişim, DeepSeek modellerini ücretsiz kapasitede çalıştıran ağ geçitlerinden gelir. {appName}'de sonu <c>:free</c> ile biten her model id'si ücretsizdir ve bu yazı yazılırken bunlar arasında <c>deepseek-v4.1-flash-1017:free</c>, <c>deepseek-v4-pro:free</c> ve <c>deepseek-chat:free</c> var. Ücretsiz modeller kapasiteye göre gelip gider, bu yüzden şu anda nelerin ücretsiz olduğunu <models>modeller sayfası</models> gösterir.",
+        "P_FREE": "Doğrudan DeepSeek’ten değil, çünkü platformu token başına ücretlidir. Ücretsiz erişim, DeepSeek modellerini ücretsiz kapasitede çalıştıran ağ geçitlerinden gelir. {appName} üzerinde <c>:free</c> ile biten her model kimliği ücretsizdir. Aşağıdaki liste canlı kataloğumuzdan gelir, yani bugün hangi DeepSeek modellerinin ücretsiz olduğunu gösterir. <models>Modeller sayfasında</models> ücretli sürümler de var.",
         "H_GET": "Anahtarı iki dakikada alın",
-        "P_GET": "<register>Bir hesap oluşturun</register>; en hızlı yol Google, Discord veya GitHub ile giriş yapmaktır. Tokens sayfasını açın ve API anahtarınızı kopyalayın. Kurulumun tamamı bu: kart yok, bakiye yükleme yok. Anahtar, OpenAI uyumlu her kütüphane veya istemciyle çalışır.",
+        "P_GET": "<register>Bir hesap oluşturun</register>, en hızlı yol Google, Discord veya GitHub ile giriş yapmaktır. Tokens sayfasını açın ve API anahtarınızı kopyalayın. Kurulumun tamamı bu, kart yok, bakiye yükleme yok. Anahtar, OpenAI uyumlu her kütüphane veya istemciyle çalışır.",
         "H_CALL": "Anahtarla DeepSeek'i çağırın",
-        "P_CALL": "Base URL'yi <c>https://api.unorouter.com/v1</c> olarak ayarlayın, anahtarınızı Bearer token olarak kullanın ve ücretsiz bir DeepSeek modeli seçin, örneğin <c>POST /v1/chat/completions</c> üzerinde <c>model: deepseek-v4.1-flash-1017:free</c>. Akış ve araç çağrıları OpenAI API'sindekiyle aynı şekilde çalışır, bu yüzden mevcut kodda yalnızca base URL ve model adını değiştirmeniz yeterlidir.",
+        "P_CALL": "Temel URL olarak <c>https://api.unorouter.com/v1</c> ayarlayın, anahtarınızı Bearer token olarak kullanın ve <c>POST /v1/chat/completions</c> üzerinde ücretsiz bir DeepSeek modeli seçin. Akış ve araç çağrıları OpenAI API ile aynı şekilde çalışır, bu yüzden mevcut kodda yalnızca temel URL ve model adı değişir. Aşağıdaki örnek şu an ücretsiz olan bir modeli kullanır.",
         "H_LIMITS": "Sınırlar",
-        "P_LIMITS": "Ücretsiz modeller model ve hesap başına dakikada yaklaşık bir istek kabul eder. Daha hızlı giderseniz Retry-After başlığıyla HTTP 429 alırsınız: o kadar bekleyin ya da kendi kotası olan başka bir ücretsiz modele geçin. <docs>Belgeler</docs> tüm sınırları ve hata kodlarını listeler. Sürekli trafik için aynı anahtardaki ücretli DeepSeek modelleri milyon girdi token başına yaklaşık $0.16'dan başlar.",
+        "P_LIMITS": "Ücretsiz modeller model ve hesap başına dakikada bir isteğe izin verir. Daha hızlı giderseniz Retry-After başlığıyla HTTP 429 alırsınız. O süre kadar bekleyin veya kendi kotası olan başka bir ücretsiz modele geçin. <docs>Dokümantasyon</docs> her limiti ve hata kodunu listeler. Sürekli trafik için aynı anahtardaki ücretli DeepSeek modelleri, aylık ücret olmadan token başına faturalanır.",
         "H_USE": "Uygulamalarınızda kullanın",
         "P_USE": "Aynı anahtar Cline veya OpenCode gibi kodlama ajanlarında, <janitor>Janitor AI</janitor> ve SillyTavern'de rol yapmak için ve yerleşik <chat>sohbette</chat> çalışır. Her uygulama veya model için ayrı bir anahtara ihtiyacınız yok.",
         "CTA": "<register>Ücretsiz anahtarınızı alın</register> ve <models>şu anda hangi DeepSeek modellerinin ücretsiz olduğuna bakın</models>.",
-        "TLDR": "DeepSeek'in kendi API'si ücretli. DeepSeek'i ücretsiz kullanmak için bir {appName} hesabı oluşturun, API anahtarını kopyalayın ve https://api.unorouter.com/v1 adresinde deepseek-v4.1-flash-1017:free gibi sonu :free ile biten bir modeli çağırın. Ücretsiz katman model başına dakikada yaklaşık bir istek sunar.",
+        "TLDR": "DeepSeek’in kendi API hizmeti ücretlidir. DeepSeek’i ücretsiz kullanmak için bir {appName} hesabı oluşturun, API anahtarını kopyalayın ve https://api.unorouter.com/v1 adresinde :free ile biten bir DeepSeek modelini çağırın. Ücretsiz katman, kredi kartı olmadan model başına dakikada bir isteğe izin verir.",
         "FAQ_1_Q": "DeepSeek API ücretsiz mi?",
         "FAQ_1_A": "Token başına ücret alan DeepSeek'in kendi platformunda değil. {appName}, sonu :free ile biten her model id'si üzerinden DeepSeek modellerini ücretsiz sunar.",
         "FAQ_2_Q": "Ücretsiz DeepSeek API anahtarı nasıl alınır?",
         "FAQ_2_A": "{appName}'e Google, Discord veya GitHub ile kaydolun, anahtarınızı Tokens sayfasından kopyalayın ve https://api.unorouter.com/v1 base URL'si ile ücretsiz bir DeepSeek modeliyle kullanın. Kredi kartı gerekmez.",
         "FAQ_3_Q": "Ücretsiz DeepSeek API'nin sınırları neler?",
-        "FAQ_3_A": "Model ve hesap başına dakikada yaklaşık bir istek. Daha hızlı istekler Retry-After başlığıyla HTTP 429 alır; bekleyin ya da başka bir ücretsiz modele geçin."
+        "FAQ_3_A": "Model ve hesap başına dakikada bir istek. Daha hızlı istekler Retry-After başlığıyla HTTP 429 alır, bu yüzden bekleyin veya başka bir ücretsiz modele geçin."
       },
       "FREE_AI_API": {
-        "TITLE": "Ücretsiz LLM API 2026: tek anahtarla 150'den fazla yapay zeka modeli",
-        "META_TITLE": "Ücretsiz LLM API 2026, tek anahtarla 150+ model",
-        "DESCRIPTION": "Tek bir OpenAI uyumlu API üzerinden ücretsiz çağırabileceğiniz sohbet, görsel, embedding ve ses modelleri, limitleri ve iki dakikada nasıl başlayacağınız.",
-        "META_DESCRIPTION": "Ücretsiz LLM API: tek OpenAI uyumlu anahtarda 150'den fazla sohbet, görsel, embedding ve ses modeli. Limitler, örnekler ve 2 dakikada kurulum.",
+        "TITLE": "Ücretsiz yapay zeka API: tek bir OpenAI uyumlu anahtarda 100’den fazla ücretsiz model",
+        "META_TITLE": "Ücretsiz yapay zeka API: 100+ model, tek anahtar, kartsız",
+        "DESCRIPTION": "Sohbet, görsel ve embedding modelleri için tek bir OpenAI uyumlu anahtarla çalışan ücretsiz yapay zeka API. Şu an hangi modellerin ücretsiz olduğunu, gerçek limitleri ve kopyalayabileceğiniz kodu görün.",
+        "META_DESCRIPTION": "Tek OpenAI uyumlu anahtarda 100’den fazla ücretsiz sohbet, görsel ve embedding modeli sunan ücretsiz yapay zeka API. Canlı liste, dürüst limitler ve hazır kod.",
         "AUTHOR": "{appName} ekibi",
-        "INTRO": "Ücretsiz yapay zeka API hizmetlerinin çoğu size tek bir sağlayıcının küçük modelini ve dar bir günlük kota verir. {appName}, bulabildiğimiz her ücretsiz katmanı tek bir OpenAI uyumlu anahtarın arkasında toplar: bu yazı yazılırken 150'den fazla ücretsiz model, GPT, Gemini, Claude Haiku, DeepSeek, GLM ve Qwen sohbet modellerinden görsel, embedding ve ses modellerine kadar.",
-        "H_WHAT": "Bu yapay zeka API ile neler ücretsiz",
-        "P_WHAT": "<c>:free</c> ile biten her model kimliği ücretsizdir. Bugün bu, 100 üzeri sohbet modeli, yaklaşık 30 görsel modeli, arama ve RAG için embedding modelleri ve ses modelleri demek. Ücretsiz kapasite birçok sağlayıcıdan geldiği için liste değişir; şu an neyin ücretsiz olduğunu her zaman <models>modeller sayfası</models> gösterir.",
+        "INTRO": "Evet, ücretsiz bir yapay zeka API var. {appName} size <c>https://api.unorouter.com/v1</c> için tek bir OpenAI uyumlu anahtar verir ve <c>:free</c> ile biten her model kimliği ücretsizdir. Kredi kartı olmadan Google, Discord veya GitHub ile kaydolursunuz ve her ücretsiz model hesabınızda dakikada bir isteğe izin verir. Aşağıdaki liste canlı kataloğumuzdan okunur, yani bugün neyin ücretsiz olduğunu gösterir.",
+        "H_WHAT": "Şu anda hangi modeller ücretsiz",
+        "P_WHAT": "Ücretsiz kapasite birçok sağlayıcıdan geldiği için liste değişir. Kodlama, yazı ve rol yapma için sohbet modelleri, görsel modelleri ve arama ile RAG için embedding modelleriyle yan yana durur. Bu bölüm elle yazılmaz, {appName} kataloğundan oluşturulur ve <models>modeller sayfası</models> her modeli bağlam penceresi ve fiyatıyla gösterir.",
         "H_START": "Ücretsiz yapay zeka API nasıl kullanılır: iki dakikada başlayın",
-        "P_START": "Google, Discord veya GitHub ile <register>bir hesap oluşturun</register>, anahtarınızı Tokens sayfasından kopyalayın ve temel URL olarak <c>https://api.unorouter.com/v1</c> ayarlayın. Her OpenAI SDK ve uyumlu istemci değişiklik olmadan çalışır: <c>gemini-3.8-flash:free</c> gibi bir modelle <c>POST /v1/chat/completions</c> gönderin. Kredi kartı gerekmez.",
+        "P_START": "<register>Bir hesap oluşturun</register>, anahtarınızı Tokens sayfasından kopyalayın ve temel URL olarak <c>https://api.unorouter.com/v1</c> ayarlayın. Her OpenAI SDK ve uyumlu istemci değişiklik olmadan çalışır. Aşağıdaki örnek şu an ücretsiz olan bir modeli çağırır, yani yapıştırıp hemen çalıştırabilirsiniz.",
         "H_IMAGE": "Ücretsiz yapay zeka görsel oluşturma API",
-        "P_IMAGE": "Görsel modelleri aynı anahtarı <c>POST /v1/images/generations</c> üzerinde kullanır. <c>flux-2-dev:free</c> iyi bir başlangıçtır, ayrıca ücretsiz anime ve fotoğraf tarzı modeller de var. Bunları kod yazmadan yerleşik <image>görsel stüdyosunda</image> da deneyebilirsiniz.",
+        "P_IMAGE": "Görsel modelleri aynı anahtarı <c>POST /v1/images/generations</c> üzerinde kullanır. Ücretsiz olanlar fotoğraf tarzından anime tarzına kadar uzanır ve yukarıdaki sayı bugün kaçının ücretsiz olduğunu gösterir. Bunları kod yazmadan yerleşik <image>görsel stüdyosunda</image> da deneyebilirsiniz.",
         "H_LIMITS": "Ücretsiz yapay zeka API limitleri nelerdir?",
-        "P_LIMITS": "Ücretsiz modeller, model ve hesap başına dakikada yaklaşık bir isteğe izin verir; daha hızlı çağrılar Retry-After başlığıyla HTTP 429 alır. Her ücretsiz modelin kendi kotası vardır, bu yüzden modeller arasında geçiş yapmak serbesttir. Bazı ücretsiz sağlayıcılar istemleri saklar veya onlarla model eğitir; bunlar için herhangi bir istek onlara ulaşmadan önce bir kez onayınız istenir. <docs>Dokümantasyon</docs> her limiti ve hata kodunu listeler.",
+        "P_LIMITS": "Kendi sınırımız, ücretsiz model ve hesap başına dakikada bir istektir. Daha hızlı çağrılar Retry-After başlığıyla HTTP 429 alır. Her ücretsiz modelin kendi kotası vardır, bu yüzden trafiği birkaç modele dağıtabilirsiniz. Kaynak sağlayıcıların da kendi günlük kotaları olduğundan ücretsiz bir model bir süre meşgul olabilir. Bazı ücretsiz sağlayıcılar istemleri saklar veya onlarla model eğitir. Bunlar için herhangi bir istek onlara ulaşmadan önce bir kez onayınız istenir. <docs>Dokümantasyon</docs> her limiti ve hata kodunu listeler.",
         "H_PAID": "Ne zaman ödeme yapmalı",
         "P_PAID": "Sabit bir verim veya en üst düzey bir model gerektiğinde ödeyin. Aynı anahtar o zaman token başına ücretli modellere de ulaşır, hiç sona ermeyen $1 bakiye yüklemesinden başlayarak, ve kodunuzda hiçbir şey değişmez. <pricing>Fiyatlandırmaya</pricing> göz atın.",
         "CTA": "<register>Ücretsiz anahtarınızı alın</register> veya <models>ücretsiz modellere göz atın</models>.",
-        "TLDR": "{appName}, https://api.unorouter.com/v1 adresinde tek bir OpenAI uyumlu anahtarın arkasında 150'den fazla ücretsiz model (sohbet, görsel, embedding ve ses) sunan ücretsiz bir yapay zeka API hizmetidir. :free ile biten her model ücretsizdir, model başına dakikada yaklaşık bir istekle.",
+        "TLDR": "{appName} ücretsiz bir yapay zeka API hizmetidir. https://api.unorouter.com/v1 için tek bir OpenAI uyumlu anahtar 100’den fazla ücretsiz sohbet, görsel ve embedding modeline ulaşır ve :free ile biten her model kimliği ücretsizdir. Her ücretsiz model hesap başına dakikada bir isteğe izin verir, kredi kartı gerekmez.",
         "FAQ_1_Q": "Ücretsiz yapay zeka API var mı?",
-        "FAQ_1_A": "Evet. {appName}, tek bir OpenAI uyumlu anahtar üzerinden 150'den fazla modeli ücretsiz sunar. :free ile biten her model kimliği ücretsizdir; Google, Discord veya GitHub ile kaydolun, kart gerekmez.",
+        "FAQ_1_A": "Evet. {appName}, tek bir OpenAI uyumlu anahtar üzerinden 100’den fazla ücretsiz model sunar. :free ile biten her model kimliği ücretsizdir. Google, Discord veya GitHub ile kaydolun, kart gerekmez.",
         "FAQ_2_Q": "Ücretsiz yapay zeka görsel oluşturma API var mı?",
-        "FAQ_2_A": "Evet. flux-2-dev:free gibi ücretsiz görsel modelleri, aynı {appName} anahtarıyla POST /v1/images/generations üzerinde çalışır.",
+        "FAQ_2_A": "Evet. Ücretsiz görsel modelleri aynı {appName} anahtarıyla POST /v1/images/generations üzerinde çalışır ve kimlikleri, diğer tüm ücretsiz modeller gibi :free ile biter.",
         "FAQ_3_Q": "Ücretsiz yapay zeka API limitleri nelerdir?",
-        "FAQ_3_A": "Model ve hesap başına dakikada yaklaşık bir istek. Daha hızlı çağrılar Retry-After başlığıyla HTTP 429 alır; bekleyin veya başka bir ücretsiz modele geçin."
+        "FAQ_3_A": "Ücretsiz model ve hesap başına dakikada bir istek. Daha hızlı çağrılar Retry-After başlığıyla HTTP 429 alır, bu yüzden bekleyin veya başka bir ücretsiz modele geçin.",
+        "H_COMPARE": "Diğer ücretsiz yapay zeka API hizmetleriyle karşılaştırma",
+        "P_COMPARE": "OpenRouter, $10 kredi satın alana kadar ücretsiz modellerini günde 50 istekle sınırlar. Bir model üreticisinin kendi ücretsiz katmanı, varsa bile, yalnızca o şirketin modellerini kapsar. {appName} dakika başına limitin üstüne kendi günlük sınırını eklemez ve tüm model ailelerini tek anahtarda toplar. <post_unorouter_vs_openrouter>OpenRouter karşılaştırması</post_unorouter_vs_openrouter> ücretleri ve özellikleri ayrıntılı ele alır."
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "Senkronizasyon motorumuz 1.000 hattı dürüst tutmayı nasıl öğrendi",
@@ -1599,9 +1604,40 @@
         "META_DESCRIPTION": "new-api-sync'in bir fiyat kopyalayıcısından {appName} üzerindeki her hattı test eden, fiyatlandıran ve denetleyen motora nasıl dönüştüğü ve yol boyunca kapattığı açıklar.",
         "CODE_LINK": "Koda göz at",
         "P_COMPAT": "{appName} ile sınırlı değil. Senkronizasyon, değiştirilmemiş olanlar da dahil olmak üzere new-api tabanlı her ağ geçidiyle çalışır. Orada yalnızca kendi oluşturduğu hatları yönetir ve sizin hatlarınıza, modellerinize, fiyatlarınıza ve gruplarınıza dokunmaz. Böylece onu zaten işlettiğiniz bir ağ geçidine bağlayabilirsiniz."
+      },
+      "FREE_CLAUDE_API": {
+        "TITLE": "Ücretsiz Claude API: 2026’da Claude modellerini ücretsiz kullanma",
+        "META_TITLE": "Ücretsiz Claude API: Claude modelleri ücretsiz (2026)",
+        "DESCRIPTION": "Anthropic API hizmeti ücretlidir. Şu an tek bir OpenAI uyumlu anahtarla hangi Claude modellerini ücretsiz çağırabileceğinizi, limitleri, kopyalayabileceğiniz kodu ve ücretli Opus ile Sonnet’in nereye oturduğunu burada bulabilirsiniz.",
+        "META_DESCRIPTION": "Tek OpenAI uyumlu anahtarla ücretsiz Claude API. Ücretsiz Claude modellerinin canlı listesi, limit, Python ve curl kodu, aynı anahtarda ücretli Opus ve Sonnet.",
+        "AUTHOR": "{appName} ekibi",
+        "INTRO": "Anthropic’in kendi API hizmeti her token için ücret alır, bu yüzden Anthropic’ten ücretsiz bir Claude API anahtarı yoktur. Yine de bir Claude modelinin ücretsiz kapasitesi olduğunda Claude’u {appName} üzerinde ücretsiz çağırabilirsiniz. Ücretsiz modeller <c>:free</c> ile biter, <c>https://api.unorouter.com/v1</c> için tek bir OpenAI uyumlu anahtarla çalışır, kredi kartı gerektirmez ve her biri dakikada bir isteğe izin verir. Aşağıdaki liste canlı kataloğumuzdan okunur.",
+        "H_FREE": "Şu anda hangi Claude modelleri ücretsiz",
+        "P_FREE": "Bu yazı yazılırken ücretsiz Claude modeli bir Haiku modeli ve ücretsiz kapasite sağlayıcılara bağlı olarak gelip gidiyor. Bu liste {appName} kataloğundan oluşturulur, bu yüzden sayfayı her açtığınızda günceldir. Liste boşsa şu an hiçbir Claude modeli ücretsiz değildir ve aynı anahtardaki diğer ücretsiz modeller çalışmaya devam eder.",
+        "H_GET": "Ücretsiz bir anahtar alın",
+        "P_GET": "Google, Discord veya GitHub ile <register>bir hesap oluşturun</register>, Tokens sayfasını açın ve API anahtarınızı kopyalayın. Kart veya bakiye yükleme gerekmez. Aynı anahtar, ücretsiz ya da ücretli, katalogdaki her modelle çalışır.",
+        "H_CALL": "Claude’u OpenAI SDK ile çağırın",
+        "P_CALL": "Temel URL olarak <c>https://api.unorouter.com/v1</c> ayarlayın ve ücretsiz bir model kimliğiyle <c>POST /v1/chat/completions</c> gönderin. Akış ve araç çağrıları, OpenAI uyumlu her API’de olduğu gibi çalışır. Anthropic’in yerel Messages formatı da desteklenir ve <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> bunu kullanır. Aşağıdaki örnek şu an ücretsiz olan bir modeli seçer.",
+        "H_LIMITS": "Limitler",
+        "P_LIMITS": "Her ücretsiz model hesap başına dakikada bir isteğe izin verir. Daha hızlı çağrılar Retry-After başlığıyla HTTP 429 alır. Ücretsiz sağlayıcıların kendi günlük kapasitesi de tükenebilir. Bazıları istemleri saklar veya onlarla model eğitir. Bunlar için herhangi bir istek onlara ulaşmadan önce bir kez onayınız istenir. <docs>Dokümantasyon</docs> her limiti ve hata kodunu listeler.",
+        "H_PAID": "Opus veya Sonnet gerektiğinde",
+        "P_PAID": "Opus ve Sonnet aynı anahtarda token başına faturalanır, hiç sona ermeyen $1 bakiye yüklemesinden başlayarak ve aylık ücret olmadan. Kodunuz aynı kalır, yalnızca model adı değişir. Güncel fiyatlar <models>modeller sayfasında</models> yer alır ve <post_claude_authenticity>Claude’un gerçekten Claude olduğunu nasıl kontrol ediyoruz</post_claude_authenticity> yazısı her Claude sağlayıcısında neyi test ettiğimizi anlatır.",
+        "CTA": "<register>Ücretsiz anahtarınızı alın</register> veya <models>tüm Claude modellerini ve fiyatlarını görün</models>.",
+        "TLDR": "Anthropic API hizmeti ücretlidir, ancak {appName} bir sağlayıcı sunduğunda ücretsiz Claude kapasitesini :free ile biten model kimlikleri altında verir. https://api.unorouter.com/v1 adresinde tek bir OpenAI uyumlu anahtarı kredi kartı olmadan, model başına dakikada bir istekle kullanın. Opus ve Sonnet aynı anahtarda token başına faturalanır.",
+        "FAQ_1_Q": "Ücretsiz Claude API var mı?",
+        "FAQ_1_A": "Anthropic’ten yok, çünkü API hizmeti token başına ücretlidir. {appName}, ücretsiz kapasitesi olan Claude modellerini :free ile biten kimlikler altında, tek bir OpenAI uyumlu anahtarla ve kredi kartı olmadan sunar.",
+        "FAQ_2_Q": "Ücretsiz Claude API anahtarı nasıl alınır?",
+        "FAQ_2_A": "Google, Discord veya GitHub ile {appName} hesabı açın, anahtarınızı Tokens sayfasından kopyalayın ve https://api.unorouter.com/v1 adresinde ücretsiz bir Claude modelini çağırın. Modeller sayfası şu an hangi Claude modellerinin ücretsiz olduğunu gösterir.",
+        "FAQ_3_Q": "Ücretsiz Claude API limitleri nelerdir?",
+        "FAQ_3_A": "Ücretsiz model ve hesap başına dakikada bir istek. Daha hızlı çağrılar Retry-After başlığıyla HTTP 429 alır. Sürekli trafik için aynı anahtarda ücretli bir Claude modeli kullanın."
       }
     },
-    "TRENDING_MODELS": "Bu haftanın popüler modelleri"
+    "TRENDING_MODELS": "Bu haftanın popüler modelleri",
+    "FREE_LIVE": {
+      "COUNT": "Katalogda şu anda {total} ücretsiz model var, {chat} sohbet, {image} görsel ve {embedding} embedding modeli.",
+      "NONE": "Bu modellerin hiçbiri şu anda ücretsiz değil. Ücretsiz kapasite gelip gider, bu yüzden daha sonra tekrar bakın veya aynı anahtarla başka bir ücretsiz model kullanın.",
+      "NOTE": "{appName} kataloğundan canlı olarak okunur. Her ücretsiz model, hesap başına dakikada bir isteğe izin verir. <models>Modeller sayfası</models> her modeli fiyatıyla birlikte listeler."
+    }
   },
   "MODEL_PAGE": {
     "META_TITLE": "{name} API: {fixed, select, yes {istek başına fiyat} other {token başına fiyat}}, OpenAI uyumlu | {appName}",
@@ -6593,7 +6629,8 @@
       "P_AVAILABILITY_WATCH": "Geri döndüğü anda haber almak için onu şurada izleyin:",
       "P_FREE_LIMITS_LINK": "Kesin sınırlar, başlıklar ve yeniden deneme rehberi şurada belgeli:",
       "ALT_CATALOG": "Fiyatlar ve indirim rozetleriyle model kataloğu",
-      "P_AVAILABILITY_PIN": "Sağlayıcı gruplarını sabitleyen anahtarlar yalnızca sabitlenmiş grupları içinde yedeğe geçer, bkz."
+      "P_AVAILABILITY_PIN": "Sağlayıcı gruplarını sabitleyen anahtarlar yalnızca sabitlenmiş grupları içinde yedeğe geçer, bkz.",
+      "P_FREE_GUIDES": "Ücretsiz erişim ve OpenRouter’dan geçiş için adım adım rehberler."
     },
     "NOTIFICATIONS": {
       "META": {

@@ -538,7 +538,8 @@
       "BASIS_SCC": "標準契約條款",
       "UNKNOWN": "目前沒有此供應商的資料保護資訊"
     },
-    "DIRECTORY_TITLE": "全部模型"
+    "DIRECTORY_TITLE": "全部模型",
+    "FREE_API_GUIDES": "免費 API 指南"
   },
   "RANKINGS": {
     "META": {
@@ -1076,11 +1077,11 @@
         "META_DESCRIPTION": "{appName} 免費嗎？是的：一個 OpenAI 相容端點即可使用免費 AI 模型，每 token $0。說明免費額度範圍、上游限制以及每分鐘 1 次的上限。"
       },
       "UNOROUTER_VS_OPENROUTER": {
-        "TITLE": "{appName} 對比 OpenRouter：一次誠實的比較",
-        "META_TITLE": "{appName} 對比 OpenRouter：一次誠實的比較",
-        "DESCRIPTION": "{appName} 和 OpenRouter 都把眾多模型放在一個 OpenAI 相容金鑰之後。差別在於上層是什麼：一個無介面的 API，還是 API 加上內建的聊天與角色用戶端。這是誠實的版本。",
+        "TITLE": "OpenRouter 替代方案：{appName} 對比 OpenRouter，一次誠實的比較",
+        "META_TITLE": "OpenRouter 替代方案：{appName} 對比 OpenRouter",
+        "DESCRIPTION": "在找 OpenRouter 的替代方案？{appName} 和 OpenRouter 一樣，用一把 OpenAI 相容金鑰提供 200+ 模型，購買額度不收手續費，從第一天起開放免費方案，還內建了聊天用戶端。",
         "AUTHOR": "{appName} 團隊",
-        "INTRO": "OpenRouter給你一把通往所有模型的鑰匙。{appName}也是。差別只需一句話：OpenRouter只是API，而{appName}是API加上同一把鑰匙上內建的聊天與角色用戶端。這就是全部的比較。",
+        "INTRO": "如果你想要一個在程式碼層面用法完全相同的 OpenRouter 替代方案，{appName} 可以直接替換。把基礎 URL 改成 <c>https://api.unorouter.com/v1</c>，繼續用你的 OpenAI SDK，同一把金鑰就能呼叫 200+ 模型。差別在於計費、免費方案以及 API 之上的功能，下面逐一說明。",
         "H_LANES": "API，還是API加用戶端",
         "P_LANES": "OpenRouter、LiteLLM和<post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey>給你一個端點，然後就到此為止。介面要你自己搭。{appName}兩樣都給：一套乾淨的、面向編碼代理的API，加上共用同一把鑰匙、同一份目錄、同一筆餘額的內建聊天與角色用戶端。",
         "H_MODELS": "模型與價格",
@@ -1088,7 +1089,7 @@
         "H_RP": "OpenRouter漏掉的那部分",
         "P_RP": "把<post_one_api_key_for_claude_code_and_roleplay>Claude Code、Cline或Codex</post_one_api_key_for_claude_code_and_roleplay>指向{appName}，它就像任何OpenAI端點一樣運作。同一把鑰匙也驅動一個完整的角色用戶端（人設、世界書、預設、SillyTavern卡片匯入），並能直接接入SillyTavern、Janitor.AI或Chub。OpenRouter純是API層，所以每一個介面都得你自己帶。",
         "H_MIGRATE": "切換只需一行",
-        "P_MIGRATE": "把你的用戶端指向<c>https://api.unorouter.com/v1</c>，程式碼照舊。同一把鑰匙在聊天用戶端的自訂端點欄裡就能用，所以沒有第二個帳號要打理。",
+        "P_MIGRATE": "把用戶端指向 <c>https://api.unorouter.com/v1</c>，程式碼保持不變。如下方範例所示，只需改基礎 URL、金鑰和模型名稱。同一把金鑰也可以填進聊天應用程式的自訂端點欄位，不必再管理第二個帳號。",
         "H_VERDICT": "怎麼選",
         "P_VERDICT": "只寫程式碼、想要最廣的目錄？OpenRouter夠用。想要零加價的自架路由？用<post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>。想要一把鑰匙既驅動你的編碼代理，又驅動一個真正的聊天用戶端？那就是{appName}。",
         "CTA": "準備好試試了嗎？<register>建立免費帳戶</register> 或 <models>瀏覽模型</models>。",
@@ -1099,7 +1100,9 @@
         "FAQ_2_A": "可以。一把 {appName} 金鑰透過 OpenAI 相容 API 就能在 Claude Code、Cline 和 OpenCode 中使用，同一帳號還內建完整的角色聊天客戶端，也能直接接入 SillyTavern 或 JanitorAI。",
         "FAQ_3_Q": "如何從 OpenRouter 切換到 {appName}？",
         "FAQ_3_A": "把客戶端指向 https://api.unorouter.com/v1，程式碼保持不變。API 與 OpenAI 相容，模型名稱透過 GET /v1/models 取得，Anthropic 和 Gemini 的原生端點同樣可用。",
-        "META_DESCRIPTION": "{appName} 和 OpenRouter 都用一把 OpenAI 相容金鑰接入眾多模型。差別在於是否內建聊天與角色用戶端。"
+        "META_DESCRIPTION": "{appName} 是 OpenRouter 的替代方案，一把 OpenAI 相容金鑰呼叫 200+ 模型，購買額度無手續費，第一天起即有免費方案，並附帶聊天用戶端。",
+        "H_FREE": "免費方案比較",
+        "P_FREE": "OpenRouter 的免費模型在你購買 $10 額度之前，每天限 50 次請求。在 {appName} 上，從第一天起每個免費模型每個帳號每分鐘可請求一次，不需購買。下方數字讀取自我們的即時目錄，<post_free_ai_api>免費 AI API 指南</post_free_ai_api>詳細說明了這些限制。"
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "2026 年最佳的 OpenRouter 替代方案",
@@ -1517,56 +1520,58 @@
         "FAQ_3_A": "在免費模型中，DeepSeek 和 GLM 系列最能遵循角色卡，長篇劇情也最連貫。用同一個角色試試 deepseek-v4.1-flash-1017:free 和 glm-5.3-flash:free，留下你喜歡的那個。"
       },
       "FREE_DEEPSEEK_API_KEY": {
-        "TITLE": "2026 如何免費取得 DeepSeek API 金鑰",
-        "META_TITLE": "2026 如何免費取得 DeepSeek API 金鑰",
-        "DESCRIPTION": "DeepSeek 官方 API 是付費的。本文說明如何透過相容 OpenAI 的金鑰免費呼叫 DeepSeek 模型、有哪些限制，以及如何在程式、Janitor AI 或 SillyTavern 中使用。",
-        "META_DESCRIPTION": "DeepSeek 官方 API 要付費。取得一把免費金鑰，透過相容 OpenAI 的 API 呼叫 DeepSeek 模型，限制與設定一次說清楚。",
+        "TITLE": "免費 DeepSeek API：2026 年如何免費取得 DeepSeek API 金鑰",
+        "META_TITLE": "免費 DeepSeek API：免費取得 DeepSeek API 金鑰（2026）",
+        "DESCRIPTION": "DeepSeek 官方 API 是付費的。本文介紹如何用一把 OpenAI 相容金鑰免費呼叫 DeepSeek 模型、現在哪些 DeepSeek 模型免費、有哪些限制，以及可直接複製的程式碼。",
+        "META_DESCRIPTION": "用一把 OpenAI 相容金鑰免費呼叫 DeepSeek API。即時免費 DeepSeek 模型清單、真實的速率限制，以及可直接複製的 Python 和 curl 程式碼。",
         "AUTHOR": "{appName} 團隊",
-        "INTRO": "DeepSeek 官方平台按 token 計費，所以 DeepSeek 本身不提供免費 API 金鑰。但你還是可以免費呼叫 DeepSeek 模型：{appName} 透過一把相容 OpenAI 的金鑰，以免費方案提供這些模型。以下教你兩分鐘拿到金鑰，以及能用它做什麼。",
+        "INTRO": "DeepSeek 官方平台按 token 計費，所以 DeepSeek 自己不提供免費 API 金鑰。但你仍然可以免費呼叫 DeepSeek 模型。{appName} 透過一把用於 <c>https://api.unorouter.com/v1</c> 的 OpenAI 相容金鑰，以免費方案提供這些模型，不需要信用卡，每個模型每分鐘可請求一次。",
         "H_FREE": "DeepSeek API 是免費的嗎？",
-        "P_FREE": "DeepSeek 官方不免費：它的平台按 token 付費。免費使用來自那些用免費算力執行 DeepSeek 模型的閘道。在 {appName} 上，所有以 <c>:free</c> 結尾的模型 ID 都不用錢，撰寫本文時包括 <c>deepseek-v4.1-flash-1017:free</c>、<c>deepseek-v4-pro:free</c> 和 <c>deepseek-chat:free</c>。免費模型會隨算力增減，所以請以<models>模型頁面</models>上目前顯示的免費模型為準。",
+        "P_FREE": "DeepSeek 官方不提供，因為其平台按 token 付費。免費呼叫來自那些用免費算力執行 DeepSeek 模型的閘道。在 {appName} 上，所有以 <c>:free</c> 結尾的模型 ID 都不收費。下方清單讀取自我們的即時目錄，顯示今天哪些 DeepSeek 模型免費，<models>模型頁面</models>上也有付費版本。",
         "H_GET": "兩分鐘拿到金鑰",
-        "P_GET": "<register>建立帳號</register>，最快的方式是用 Google、Discord 或 GitHub 登入。開啟 Tokens 頁面，複製你的 API 金鑰。設定就這樣：不用綁卡，不用儲值。這把金鑰適用於任何相容 OpenAI 的函式庫或用戶端。",
+        "P_GET": "<register>建立帳號</register>，最快的方式是用 Google、Discord 或 GitHub 登入。開啟 Tokens 頁面，複製你的 API 金鑰。設定就這樣，不用綁卡，不用儲值。這把金鑰適用於任何相容 OpenAI 的函式庫或用戶端。",
         "H_CALL": "用它呼叫 DeepSeek",
-        "P_CALL": "把 base URL 設為 <c>https://api.unorouter.com/v1</c>，把金鑰當作 Bearer token，再選一個免費的 DeepSeek 模型，例如在 <c>POST /v1/chat/completions</c> 上使用 <c>model: deepseek-v4.1-flash-1017:free</c>。串流輸出和工具呼叫的用法與 OpenAI API 完全相同，所以現有程式碼只需要改 base URL 和模型名稱。",
+        "P_CALL": "把基礎 URL 設為 <c>https://api.unorouter.com/v1</c>，用你的金鑰作為 Bearer 權杖，在 <c>POST /v1/chat/completions</c> 上選擇一個免費的 DeepSeek 模型。串流輸出和工具呼叫與 OpenAI 的 API 完全一樣，所以現有程式碼只需改基礎 URL 和模型名稱。下方範例使用的是目前免費的模型。",
         "H_LIMITS": "有哪些限制",
-        "P_LIMITS": "免費模型每個帳號每個模型每分鐘約可請求一次。請求太快會收到帶 Retry-After 標頭的 HTTP 429：等待對應的時間，或改用另一個免費模型，每個模型都有各自的額度。<docs>文件</docs>列出了所有限制和錯誤碼。如果流量穩定，同一把金鑰上的付費 DeepSeek 模型起價約為每百萬輸入 token $0.16。",
+        "P_LIMITS": "免費模型每個模型每個帳號每分鐘可請求一次。請求過快會收到帶 Retry-After 標頭的 HTTP 429。等待相應時間，或改用另一個有獨立額度的免費模型。<docs>文件</docs>列出了所有限制和錯誤碼。如果需要穩定的流量，同一把金鑰上的付費 DeepSeek 模型按 token 計費，沒有月費。",
         "H_USE": "在你的應用程式中使用",
         "P_USE": "同一把金鑰可用於 Cline、OpenCode 等編碼代理，可用於 <janitor>Janitor AI</janitor> 和 SillyTavern 的角色扮演，也能用在內建的<chat>聊天</chat>。不需要為每個應用程式或每個模型另外準備金鑰。",
         "CTA": "<register>取得免費金鑰</register>，並<models>查看目前有哪些 DeepSeek 模型免費</models>。",
-        "TLDR": "DeepSeek 官方 API 要付費。想免費用 DeepSeek，就建立 {appName} 帳號，複製 API 金鑰，在 https://api.unorouter.com/v1 呼叫以 :free 結尾的模型，例如 deepseek-v4.1-flash-1017:free。免費方案每個模型每分鐘約可請求一次。",
+        "TLDR": "DeepSeek 官方 API 是付費的。想免費使用 DeepSeek，只要建立 {appName} 帳號，複製 API 金鑰，在 https://api.unorouter.com/v1 呼叫以 :free 結尾的 DeepSeek 模型。免費方案每個模型每分鐘可請求一次，不需要信用卡。",
         "FAQ_1_Q": "DeepSeek API 是免費的嗎？",
         "FAQ_1_A": "在 DeepSeek 官方平台上不免費，它按 token 計費。{appName} 透過所有以 :free 結尾的模型 ID 免費提供 DeepSeek 模型。",
         "FAQ_2_Q": "如何免費取得 DeepSeek API 金鑰？",
         "FAQ_2_A": "用 Google、Discord 或 GitHub 註冊 {appName}，在 Tokens 頁面複製金鑰，搭配 base URL https://api.unorouter.com/v1 和一個免費 DeepSeek 模型使用即可。不需要信用卡。",
         "FAQ_3_Q": "免費 DeepSeek API 有什麼限制？",
-        "FAQ_3_A": "每個帳號每個模型每分鐘約一次請求。請求太快會收到帶 Retry-After 標頭的 HTTP 429；請等待，或改用另一個免費模型。"
+        "FAQ_3_A": "每個模型每個帳號每分鐘一次請求。請求過快會收到帶 Retry-After 標頭的 HTTP 429，請稍候或改用其他免費模型。"
       },
       "FREE_AI_API": {
-        "TITLE": "免費 LLM API（2026）：一把金鑰呼叫超過 150 個 AI 模型",
-        "META_TITLE": "免費 LLM API（2026）：一把金鑰呼叫超過 150 個 AI 模型",
-        "DESCRIPTION": "透過一個相容 OpenAI 的 API 免費呼叫的聊天、圖像、嵌入和語音模型，有哪些限制，以及如何在兩分鐘內上手。",
-        "META_DESCRIPTION": "免費 LLM API：一把相容 OpenAI 的金鑰即可呼叫超過 150 個聊天、圖像、嵌入和語音模型。限制說明、範例，兩分鐘完成設定。",
+        "TITLE": "免費 AI API：一把 OpenAI 相容金鑰呼叫 100 多個免費模型",
+        "META_TITLE": "免費 AI API：100+ 免費模型，一把金鑰，免綁卡",
+        "DESCRIPTION": "一個免費 AI API，用一把 OpenAI 相容金鑰呼叫聊天、圖像和嵌入模型。看看現在哪些模型免費、真實的限制，以及可直接複製的程式碼。",
+        "META_DESCRIPTION": "免費 AI API，一把 OpenAI 相容金鑰即可使用 100 多個免費的聊天、圖像和嵌入模型。即時免費模型清單、如實說明的限制和可直接複製的程式碼。",
         "AUTHOR": "{appName} 團隊",
-        "INTRO": "大多數免費 AI API 只給你一家供應商的小模型，外加很緊的每日額度。{appName} 把我們能找到的所有免費額度都放在一把相容 OpenAI 的金鑰後面：撰寫本文時有超過 150 個免費模型，從 GPT、Gemini、Claude Haiku、DeepSeek、GLM 和 Qwen 的聊天模型，到圖像、嵌入和語音模型。",
-        "H_WHAT": "這個 AI API 有哪些免費內容",
-        "P_WHAT": "所有以 <c>:free</c> 結尾的模型 ID 都不用錢。目前包括 100 多個聊天模型、約 30 個圖像模型、用於搜尋和 RAG 的嵌入模型，以及語音模型。免費算力來自許多供應商，所以清單會變動；<models>模型頁面</models>隨時顯示目前免費的模型。",
+        "INTRO": "是的，免費 AI API 確實存在。{appName} 給你一把用於 <c>https://api.unorouter.com/v1</c> 的 OpenAI 相容金鑰，所有以 <c>:free</c> 結尾的模型 ID 都不收費。用 Google、Discord 或 GitHub 註冊即可，不需要信用卡，每個免費模型在你的帳號下每分鐘可請求一次。下方清單讀取自我們的即時目錄，顯示的是今天免費的模型。",
+        "H_WHAT": "現在有哪些免費模型",
+        "P_WHAT": "免費算力來自許多供應商，所以清單會變動。這裡既有用於程式設計、寫作和角色扮演的聊天模型，也有圖像模型以及用於搜尋和 RAG 的嵌入模型。本節由 {appName} 的模型目錄自動產生，而非手動輸入，<models>模型頁面</models>列出了每個模型的上下文長度和價格。",
         "H_START": "免費 AI API 怎麼用：兩分鐘上手",
-        "P_START": "用 Google、Discord 或 GitHub <register>建立帳號</register>，在 Tokens 頁面複製金鑰，並把 base URL 設為 <c>https://api.unorouter.com/v1</c>。任何 OpenAI SDK 或相容用戶端都不需修改：用 <c>gemini-3.8-flash:free</c> 這類模型送出 <c>POST /v1/chat/completions</c> 即可。不需要信用卡。",
+        "P_START": "<register>建立帳號</register>，在 Tokens 頁面複製金鑰，並把基礎 URL 設為 <c>https://api.unorouter.com/v1</c>。任何 OpenAI SDK 或相容用戶端都不需修改。下方範例呼叫的是目前免費的模型，貼上後即可執行。",
         "H_IMAGE": "免費 AI 圖片生成 API",
-        "P_IMAGE": "圖像模型使用同一把金鑰呼叫 <c>POST /v1/images/generations</c>。<c>flux-2-dev:free</c> 是不錯的起點，另外也有免費的動漫風格和寫實照片風格模型。你也可以不寫程式，直接在內建的<image>圖像工作室</image>裡試用。",
+        "P_IMAGE": "圖像模型使用同一把金鑰呼叫 <c>POST /v1/images/generations</c>。免費圖像模型涵蓋寫實照片風格到動漫風格，上方的數字顯示今天有多少個免費。你也可以不寫程式，直接在內建的<image>圖像工作室</image>裡試用。",
         "H_LIMITS": "免費 AI API 有什麼限制？",
-        "P_LIMITS": "免費模型每個帳號每個模型每分鐘約可請求一次；更快的呼叫會收到帶 Retry-After 標頭的 HTTP 429。每個免費模型都有各自的額度，所以可以在模型之間輪換。部分免費供應商會保存提示詞或用來訓練；對於這些供應商，在任何請求送達之前，會先徵求你一次同意。<docs>文件</docs>列出了所有限制和錯誤碼。",
+        "P_LIMITS": "我們自己的上限是每個免費模型每個帳號每分鐘一次請求。更快的呼叫會收到帶 Retry-After 標頭的 HTTP 429。每個免費模型都有各自的額度，所以可以把流量分散到多個模型上。上游供應商也有自己的每日配額，因此某個免費模型可能會忙碌一段時間。部分免費供應商會保存提示詞或用來訓練，對於這些供應商，在任何請求送達之前，會先徵求你一次同意。<docs>文件</docs>列出了所有限制和錯誤碼。",
         "H_PAID": "什麼時候該付費",
         "P_PAID": "當你需要穩定的吞吐量或頂級模型時再付費。到時同一把金鑰就能按 token 計費呼叫付費模型，最低儲值 $1 且永不過期，程式碼完全不用改。詳見<pricing>價格</pricing>。",
         "CTA": "<register>取得免費金鑰</register>，或<models>瀏覽免費模型</models>。",
-        "TLDR": "{appName} 是免費 AI API，在 https://api.unorouter.com/v1 用一把相容 OpenAI 的金鑰即可使用超過 150 個免費模型（聊天、圖像、嵌入和語音）。所有以 :free 結尾的模型都不用錢，每個模型每分鐘約可請求一次。",
+        "TLDR": "{appName} 是一個免費 AI API。一把用於 https://api.unorouter.com/v1 的 OpenAI 相容金鑰即可呼叫 100 多個免費的聊天、圖像和嵌入模型，所有以 :free 結尾的模型 ID 都不收費。每個免費模型每個帳號每分鐘可請求一次，不需要信用卡。",
         "FAQ_1_Q": "有免費的 AI API 嗎？",
-        "FAQ_1_A": "有。{appName} 透過一把相容 OpenAI 的金鑰免費提供超過 150 個模型。所有以 :free 結尾的模型 ID 都不用錢；用 Google、Discord 或 GitHub 註冊，不需信用卡。",
+        "FAQ_1_A": "有。{appName} 透過一把 OpenAI 相容金鑰提供 100 多個免費模型。所有以 :free 結尾的模型 ID 都不收費。用 Google、Discord 或 GitHub 註冊，不用綁卡。",
         "FAQ_2_Q": "有免費的 AI 圖片生成 API 嗎？",
-        "FAQ_2_A": "有。flux-2-dev:free 等免費圖像模型可以用同一把 {appName} 金鑰在 POST /v1/images/generations 上執行。",
+        "FAQ_2_A": "可以。免費圖像模型使用同一把 {appName} 金鑰呼叫 POST /v1/images/generations，它們的 ID 和其他免費模型一樣以 :free 結尾。",
         "FAQ_3_Q": "免費 AI API 有什麼限制？",
-        "FAQ_3_A": "每個帳號每個模型每分鐘約一次請求。更快的呼叫會收到帶 Retry-After 標頭的 HTTP 429；請稍候，或改用另一個免費模型。"
+        "FAQ_3_A": "每個免費模型每個帳號每分鐘一次請求。更快的呼叫會收到帶 Retry-After 標頭的 HTTP 429，請稍候或改用其他免費模型。",
+        "H_COMPARE": "與其他免費 AI API 的比較",
+        "P_COMPARE": "OpenRouter 的免費模型在你購買 $10 額度之前，每天限 50 次請求。模型廠商自己的免費方案（如果有的話）只涵蓋該公司自家的模型。{appName} 在每分鐘限制之外不另設每日上限，並且所有模型系列都在同一把金鑰上。<post_unorouter_vs_openrouter>OpenRouter 比較</post_unorouter_vs_openrouter>一文詳細介紹了費用和功能。"
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "我們的同步引擎如何學會讓 1,000 條通道保持誠實",
@@ -1599,9 +1604,40 @@
         "META_DESCRIPTION": "new-api-sync 如何從一個價格複製工具成長為測試、定價並監管 {appName} 每條通道的引擎，以及它一路補上的漏洞。",
         "CODE_LINK": "查看程式碼",
         "P_COMPAT": "它並不侷限於 {appName}。同步引擎適用於任何基於 new-api 的閘道，包括未經修改的原版。在那裡，它只管理自己建立的通道，不會動到你自己的通道、模型、價格與群組，所以你可以直接把它接到你已在運作的閘道上。"
+      },
+      "FREE_CLAUDE_API": {
+        "TITLE": "免費 Claude API：2026 年如何免費使用 Claude 模型",
+        "META_TITLE": "免費 Claude API：免費使用 Claude 模型（2026）",
+        "DESCRIPTION": "Anthropic 的 API 是付費的。本文介紹現在用一把 OpenAI 相容金鑰可以免費呼叫哪些 Claude 模型、有哪些限制、可直接複製的程式碼，以及付費的 Opus 和 Sonnet 怎麼用。",
+        "META_DESCRIPTION": "用一把 OpenAI 相容金鑰免費呼叫 Claude API。即時免費 Claude 模型清單、速率限制、Python 和 curl 程式碼，同一把金鑰還能用付費的 Opus 和 Sonnet。",
+        "AUTHOR": "{appName} 團隊",
+        "INTRO": "Anthropic 官方 API 按 token 計費，所以 Anthropic 不提供免費的 Claude API 金鑰。不過只要某個 Claude 模型有免費算力，你就可以在 {appName} 上免費呼叫 Claude。免費模型以 <c>:free</c> 結尾，透過一把用於 <c>https://api.unorouter.com/v1</c> 的 OpenAI 相容金鑰呼叫，不需要信用卡，每個模型每分鐘可請求一次。下方清單讀取自我們的即時目錄。",
+        "H_FREE": "現在有哪些免費的 Claude 模型",
+        "P_FREE": "截至撰寫本文時，免費的 Claude 模型是一款 Haiku 模型，免費算力會隨供應商時有時無。這份清單由 {appName} 的模型目錄自動產生，每次開啟頁面都是最新的。如果清單是空的，表示目前沒有免費的 Claude 模型，但同一把金鑰上的其他免費模型仍然可用。",
+        "H_GET": "取得免費金鑰",
+        "P_GET": "用 Google、Discord 或 GitHub <register>建立帳號</register>，開啟 Tokens 頁面並複製你的 API 金鑰。不用綁卡，也不用儲值。同一把金鑰可以呼叫目錄中的所有模型，無論免費還是付費。",
+        "H_CALL": "用 OpenAI SDK 呼叫 Claude",
+        "P_CALL": "把基礎 URL 設為 <c>https://api.unorouter.com/v1</c>，用一個免費模型 ID 送出 <c>POST /v1/chat/completions</c>。串流輸出和工具呼叫與任何 OpenAI 相容 API 一樣。我們也支援 Anthropic 原生的 Messages 格式，<post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> 用的就是它。下方範例選用的是目前免費的模型。",
+        "H_LIMITS": "限制",
+        "P_LIMITS": "每個免費模型每個帳號每分鐘可請求一次。更快的呼叫會收到帶 Retry-After 標頭的 HTTP 429。免費供應商自身的每日算力也可能用完。部分供應商會保存提示詞或用來訓練，對於這些供應商，在任何請求送達之前，會先徵求你一次同意。<docs>文件</docs>列出了所有限制和錯誤碼。",
+        "H_PAID": "需要 Opus 或 Sonnet 時",
+        "P_PAID": "Opus 和 Sonnet 在同一把金鑰上按 token 計費，最低儲值 $1，餘額永不過期，也沒有月費。程式碼保持不變，只需改模型名稱。目前價格請見<models>模型頁面</models>，<post_claude_authenticity>我們如何驗證 Claude 是真的 Claude</post_claude_authenticity>介紹了我們對每個 Claude 供應商做的測試。",
+        "CTA": "<register>取得免費金鑰</register>，或<models>查看所有 Claude 模型及價格</models>。",
+        "TLDR": "Anthropic 的 API 是付費的，但只要有供應商提供免費算力，{appName} 就會以 :free 結尾的模型 ID 提供免費的 Claude。在 https://api.unorouter.com/v1 使用一把 OpenAI 相容金鑰，不需要信用卡，每個模型每分鐘一次請求。Opus 和 Sonnet 在同一把金鑰上按 token 計費。",
+        "FAQ_1_Q": "有免費的 Claude API 嗎？",
+        "FAQ_1_A": "Anthropic 官方沒有，其 API 按 token 計費。{appName} 以 :free 結尾的 ID 提供有免費算力的 Claude 模型，透過一把 OpenAI 相容金鑰呼叫，不需要信用卡。",
+        "FAQ_2_Q": "如何取得免費的 Claude API 金鑰？",
+        "FAQ_2_A": "用 Google、Discord 或 GitHub 註冊 {appName}，在 Tokens 頁面複製金鑰，然後在 https://api.unorouter.com/v1 呼叫免費的 Claude 模型。模型頁面會顯示目前哪些 Claude 模型免費。",
+        "FAQ_3_Q": "免費 Claude API 有哪些限制？",
+        "FAQ_3_A": "每個免費模型每個帳號每分鐘一次請求。更快的呼叫會收到帶 Retry-After 標頭的 HTTP 429。如需穩定的流量，請在同一把金鑰上使用付費的 Claude 模型。"
       }
     },
-    "TRENDING_MODELS": "本週熱門模型"
+    "TRENDING_MODELS": "本週熱門模型",
+    "FREE_LIVE": {
+      "COUNT": "目錄中目前有 {total} 個免費模型，其中聊天模型 {chat} 個，圖像模型 {image} 個，嵌入模型 {embedding} 個。",
+      "NONE": "這些模型目前都不免費。免費算力時有時無，請稍後再回來看看，或用同一把金鑰呼叫其他免費模型。",
+      "NOTE": "資料即時讀取自 {appName} 的模型目錄。每個免費模型每個帳號每分鐘可請求一次。<models>模型頁面</models>列出了所有模型及其價格。"
+    }
   },
   "MODEL_PAGE": {
     "META_TITLE": "{name} API：{fixed, select, yes {按次價格} other {每 token 價格}}，相容 OpenAI｜{appName}",
@@ -6593,7 +6629,8 @@
       "P_AVAILABILITY_WATCH": "想在它回歸的那一刻收到提醒，請在這裡關注它：",
       "P_FREE_LIMITS_LINK": "確切的上限、回應標頭與重試指引記錄在：",
       "ALT_CATALOG": "帶價格與折扣徽章的模型目錄",
-      "P_AVAILABILITY_PIN": "釘選了供應商群組的金鑰只在其釘選群組內切換，見："
+      "P_AVAILABILITY_PIN": "釘選了供應商群組的金鑰只在其釘選群組內切換，見：",
+      "P_FREE_GUIDES": "逐步指南，教你免費使用，以及如何從 OpenRouter 轉移過來。"
     },
     "NOTIFICATIONS": {
       "META": {
