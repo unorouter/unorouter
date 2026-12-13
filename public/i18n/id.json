@@ -633,6 +633,7 @@
     "POSTS": {
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Kilas balik 2026 kamu sudah hadir",
+        "META_TITLE": "Kilas balik 2026 kamu sudah hadir",
         "DESCRIPTION": "Setahunmu di {appName} dalam satu halaman. Permintaan, token, model favoritmu, hari tersibukmu, dan peringkatmu.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Setiap Desember aplikasi musikmu menunjukkan apa saja yang kamu dengarkan. Tahun ini {appName} melakukan hal yang sama untuk pemakaian AI kamu. Masuk lalu buka <wrapped>kilas balikmu</wrapped> untuk melihat seluruh tahun 2026 kamu dalam satu halaman.",
@@ -647,6 +648,7 @@
       },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "Penyedia khusus kini bisa membuat gambar dan video di chat",
+        "META_TITLE": "Penyedia khusus kini bisa membuat gambar dan video di chat",
         "DESCRIPTION": "Pilih model gambar dan video dari penyedia kompatibel OpenAI milikmu sendiri di chat {appName}. Prompt dikirim langsung dari browsermu ke penyedia, dan hasilnya disimpan di perangkatmu.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Sampai sekarang, penyedia khusus di chat {appName} hanya bisa menjawab dengan teks. Mulai hari ini kamu bisa memilih model gambar dan videonya di pemilih model chat, mengirim prompt, dan menerima gambar atau klipnya di percakapan. Kuncimu tetap tidak pernah meninggalkan perangkatmu.",
@@ -663,6 +665,7 @@
       },
       "QRONOS_JOINS_PARTNERS": {
         "TITLE": "Qronos bergabung dengan mitra {appName}",
+        "META_TITLE": "Qronos bergabung dengan mitra {appName}",
         "DESCRIPTION": "Qronos AI menjalankan gateway LLM mereka di {appName} dan mengelola komunitas Discord untuk roleplay AI dan bercerita. Siapa mereka, dan bagaimana program mitra kami bekerja.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "<qronos>Qronos AI</qronos> adalah proyek pertama dalam program mitra baru kami. Berikut siapa mereka, dan bagaimana setiap proyek yang dibangun di {appName} bisa bergabung.",
@@ -677,6 +680,7 @@
       },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "Ke mana permintaanmu pergi: label penyedia, penandaan gambar, dan pembaruan privasi",
+        "META_TITLE": "Ke mana permintaanmu pergi, label dan privasi",
         "DESCRIPTION": "Setiap halaman model kini menunjukkan di mana setiap penyedia berbasis dan menandai negara tanpa perlindungan data UE. Berikut arti label tersebut, cara memilih rutemu, dan apa lagi yang berubah.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Sebuah pertanyaan dari Discord kami: kenapa begitu banyak penyedia di halaman model memakai tanda peringatan merah? Pertanyaan yang wajar. Tulisan ini menjelaskan label baru, artinya bagi datamu, dan cara memilih rute yang membuatmu nyaman.",
@@ -697,6 +701,7 @@
       },
       "LOREBARY_AND_YOUR_DATA": {
         "TITLE": "Apa yang terjadi dengan LoreBary, dan apa yang disimpan {appName} tentang kamu",
+        "META_TITLE": "LoreBary dan data yang disimpan {appName}",
         "DESCRIPTION": "Selama empat hari kami menyediakan model internal LoreBary tanpa izin. Inilah yang terjadi, apa yang kami ubah, dan apa saja yang disimpan {appName} tentang kamu.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Kalau kamu memakai LoreBary sebagai proxy, kamu mungkin melihat LoreBary menolak {appName} sejak 29 September. Pemblokiran itu akibat kesalahan kami. Kamu layak mendapat penjelasan yang jujur dan jawaban yang jelas atas pertanyaan yang muncul: apa yang terjadi pada datamu di sini.",
@@ -715,6 +720,7 @@
       },
       "AI_MODEL_VERIFIER": {
         "TITLE": "Pendeteksi Claude palsu kini menjadi pustaka sumber terbuka",
+        "META_TITLE": "Pendeteksi Claude palsu kini sumber terbuka",
         "DESCRIPTION": "ai-model-verifier adalah mesin di balik penguji model kami, diterbitkan di npm dengan lisensi AGPL-3.0. Beri dia URL dasar, kunci, dan model, lalu dia memberi tahu apakah endpoint menyajikan apa yang dijualnya, kini dengan pemeriksaan tanda tangan penalaran dan penagihan token.",
         "AUTHOR": "Tim {appName}",
         "INTRO_P1": "Pada bulan April kami <first>menerbitkan angka-angka tentang penjual ulang Claude palsu</first>: 183 kanal di 8 penyedia yang menjawab sebagai Kiro, Codeium, atau model lain yang memakai label nama Claude. Probe yang menangkap mereka hidup di dalam pipeline sinkronisasi kami. Kini probe itu hidup dalam paket yang bisa dipasang siapa saja.",
@@ -741,6 +747,7 @@
       },
       "CLAUDE_OPUS_4_8_VS_4_6_VS_4_7_ROLEPLAY": {
         "TITLE": "Claude Opus 4.8 vs 4.6 vs 4.7 untuk roleplay: peringkat berdasarkan pengalaman langsung",
+        "META_TITLE": "Claude Opus 4.8 vs 4.6 vs 4.7 untuk roleplay",
         "DESCRIPTION": "Seorang pemain roleplay memeringkat tiga versi Claude Opus di {appName}: memori, kedalaman emosi, daya dorong, dan penulisan kreatif. 4.8 menang, 4.6 mengalahkan 4.7, dan masing-masing menang atau tergelincir di satu titik yang jelas.",
         "AUTHOR": "cacaliz",
         "INTRO": "Kami menjalankan setiap versi Claude Opus di {appName}, jadi setiap versi baru mendapat pertanyaan pertama yang sama di <post_discord_community>Discord</post_discord_community> kami: apakah bagus untuk roleplay? cacaliz menguji tiga di antaranya lewat sesi panjang sambil tetap dalam karakter. Yang diuji: Claude Opus 4.7, 4.6, dan 4.8, pada hal-hal yang penting dalam RP. Opus 5 sengaja tidak diikutkan, ini soal andalan harian yang kuat, bukan puncak jajaran. Urutan akhir: 4.8, lalu 4.6, lalu 4.7.",
@@ -759,6 +766,7 @@
       },
       "UNOROUTER_VS_MEGALLM": {
         "TITLE": "{appName} vs MegaLLM: gateway koding yang sama, plus klien chat",
+        "META_TITLE": "{appName} vs MegaLLM, gateway koding plus chat",
         "DESCRIPTION": "MegaLLM adalah gateway model frontier populer untuk agen koding. {appName} melakukan pekerjaan yang sama dan menambahkan klien chat dan karakter bawaan. Bedanya apakah kamu hanya menulis kode atau juga ingin tempat untuk mengobrol.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "MegaLLM adalah gateway bersih untuk agen kode: satu kunci kompatibel OpenAI, model frontier, failover otomatis. {appName} melakukan pekerjaan yang sama dan menambahkan satu hal yang menentukan kecocokan: klien chat bawaan.",
@@ -777,6 +785,7 @@
       },
       "UNOROUTER_VS_PORTKEY": {
         "TITLE": "{appName} vs Portkey: gateway AI atau platform LLMOps lengkap",
+        "META_TITLE": "{appName} vs Portkey, gateway AI atau LLMOps",
         "DESCRIPTION": "Portkey adalah platform LLMOps enterprise dengan observability, guardrail, dan tata kelola. {appName} adalah gateway terkelola yang lebih ramping dengan klien chat bawaan. Pilihannya adalah seberapa banyak platform yang benar-benar Anda butuhkan.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Portkey dan {appName} sama-sama menaruh <post_what_is_an_llm_gateway>endpoint kompatibel OpenAI</post_what_is_an_llm_gateway> di depan setiap model. Dari sana keduanya berpisah. Portkey adalah platform LLMOps lengkap untuk tim rekayasa. {appName} adalah versi ramping dari ide yang sama: satu kunci, 200+ model, klien chat di atasnya, tanpa yang perlu dikonfigurasi.",
@@ -795,6 +804,7 @@
       },
       "UNOROUTER_VS_NANO_GPT": {
         "TITLE": "{appName} vs nano-gpt: marketplace chat atau satu kunci untuk keduanya",
+        "META_TITLE": "{appName} vs nano-gpt, satu key untuk keduanya",
         "DESCRIPTION": "nano-gpt menawarkan katalog model yang besar di balik UI chat. {appName} memberi Anda akses bayar sesuai pemakaian yang sama plus API developer sungguhan dan klien karakter bawaan, di bawah satu kunci yang bersih.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "nano-gpt dan {appName} sama-sama menawarkan akses bayar sesuai pemakaian ke banyak model, tanpa langganan. nano-gpt unggul dengan keluasan di balik pasar chat. {appName} unggul dengan satu kunci kompatibel OpenAI yang bekerja di agen kode dan klien chat. Kredit sama, dua pintu berbeda.",
@@ -813,6 +823,7 @@
       },
       "BEST_AI_GATEWAY_FOR_SILLYTAVERN": {
         "TITLE": "Gateway AI terbaik untuk SillyTavern pada 2026",
+        "META_TITLE": "Gateway AI terbaik untuk SillyTavern pada 2026",
         "DESCRIPTION": "SillyTavern butuh endpoint kompatibel OpenAI dan sebuah kunci. Inilah yang benar-benar penting saat memilih gateway, dan cara menghubungkan satu dalam waktu kurang dari satu menit.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "SillyTavern adalah frontend; ia tidak menghosting model. Untuk memakainya, <post_how_to_connect_any_llm_to_sillytavern>Anda mengarahkannya ke endpoint kompatibel OpenAI dan menempelkan sebuah kunci</post_how_to_connect_any_llm_to_sillytavern>. Pertanyaannya, gateway mana yang ada di belakangnya. Sebagian besar panduan menyodorkan satu penyedia, jawaban yang lebih baik adalah satu kunci yang menjangkau banyak model dan tidak kedaluwarsa. Inilah yang perlu ditimbang, dan bagaimana {appName} cocok.",
@@ -831,6 +842,7 @@
       },
       "UNOROUTER_VS_RISUAI": {
         "TITLE": "{appName} vs RisuAI: kami mem-port mesin obrolan karakter ke 2-dalam-1 yang di-host",
+        "META_TITLE": "{appName} vs RisuAI, chat karakter 2-dalam-1",
         "DESCRIPTION": "RisuAI adalah front-end obrolan karakter untuk pengguna mahir. {appName} mem-port mesinnya (lorebook, makro CBS, trigger, regex, impor kartu) ke produk yang di-host di mana kunci yang sama juga menggerakkan agen coding. Bukan saingan, melainkan 2-dalam-1.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "RisuAI adalah salah satu frontend chat karakter terbaik yang ada, dan kami mengatakannya setelah mempelajari kodenya dari dekat. Kami tidak mencoba mengunggulinya. {appName} memindahkan mesinnya ke produk terhosting di mana kunci yang sama juga menggerakkan agen kodemu. Jadi ini penjelasan 2 dalam 1, bukan serangan.",
@@ -850,6 +862,7 @@
       },
       "UNOROUTER_VS_LITELLM": {
         "TITLE": "{appName} vs LiteLLM: gateway terkelola atau proxy swakelola",
+        "META_TITLE": "{appName} vs LiteLLM, gateway terkelola atau proxy",
         "DESCRIPTION": "LiteLLM adalah proxy LLM swakelola paling populer. {appName} adalah gateway terkelola dengan klien chat bawaan. Pilihan sebenarnya adalah apakah kamu ingin menjalankan infrastruktur sendiri.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "LiteLLM adalah proxy acuan dunia open source: server Python berlisensi MIT yang kamu jalankan sendiri. {appName} <post_what_is_an_llm_gateway>menjawab kebutuhan yang sama</post_what_is_an_llm_gateway>, terhosting, dengan klien di atasnya. Pilihannya sederhana: mengoperasikan proxy atau sekadar memanggil endpoint.",
@@ -868,6 +881,7 @@
       },
       "FEATURED_ON": {
         "TITLE": "Tempat menemukan {appName}: daftar direktori kami",
+        "META_TITLE": "Tempat menemukan {appName}: daftar direktori kami",
         "DESCRIPTION": "{appName} terdaftar di berbagai direktori alat AI dan startup. Di sini Anda dapat menemukan kami, memverifikasi daftarnya, dan membaca ulasan independen.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Bagian dari menjadi <post_what_is_an_llm_gateway>gateway AI yang tepercaya</post_what_is_an_llm_gateway> adalah mudah ditemukan dan mudah diverifikasi. {appName} terdaftar di direktori yang benar-benar diperiksa para pengembang sebelum mempercayakan kunci API kepada penyedia baru. Inilah daftar terbarunya.",
@@ -883,6 +897,7 @@
       },
       "LAUNCH": {
         "TITLE": "Apa itu {appName} dan kenapa kami membangunnya",
+        "META_TITLE": "Apa itu {appName} dan kenapa kami membangunnya",
         "DESCRIPTION": "Pemadaman setiap minggu. Model premium diam-diam diganti dengan klon murah. Kami marah, meluncurkan router kami sendiri, dan membuatnya paranoid tentang keduanya. Berikut kisah peluncurannya.",
         "AUTHOR": "tim {appName}",
         "INTRO": "Pasar AI API murah memiliki dua masalah. Penyedia sering turun, dan beberapa di antaranya <post_ai_model_verifier>diam-diam meneruskan permintaan Anda ke model yang lebih lemah</post_ai_model_verifier> sambil tetap menagih Anda untuk flagship. {appName} dibangun untuk memperbaiki keduanya.",
@@ -899,6 +914,7 @@
       },
       "AGENT_READY": {
         "TITLE": "Kami mengarahkan agent scanner Cloudflare ke situs kami. Hasilnya 100/100.",
+        "META_TITLE": "Agent scanner Cloudflare memberi situs kami 100/100",
         "DESCRIPTION": "Cloudflare baru meluncurkan scanner yang menilai seberapa siap situs Anda untuk agen AI. Kami mencapai 100/100 sempurna dan peringkat Level 5 teratas. Inilah persis apa yang diperiksanya dan mengapa sebagian besar situs gagal.",
         "AUTHOR": "tim {appName}",
         "INTRO": "Sebuah agen AI mendekati domain Anda. Bisakah ia mencari tahu siapa Anda, <post_launch>apa yang Anda tawarkan</post_launch>, bagaimana berbicara dengan Anda, dan bagaimana membayar Anda? Itulah pertanyaan yang coba dijawab scanner Is Your Site Agent-Ready dari Cloudflare. Kami mengarahkannya ke {appDomain} dan kembali dengan 100/100 sempurna dengan peringkat Level 5 Agent-Native teratas.",
@@ -919,6 +935,7 @@
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "Claude palsu: cara tahu apakah model benar-benar Claude",
+        "META_TITLE": "Claude palsu, cara mengenalinya",
         "DESCRIPTION": "Claude murah sering kali adalah model lain yang memakai nama Claude. Mengapa bertanya kepada model tidak membuktikan apa pun, mengapa batas pengetahuan hanyalah tebakan, dan pemeriksaan apa yang benar-benar bisa menangkap yang palsu.",
         "AUTHOR": "Tim {appName}",
         "INTRO_P1": "Claude adalah salah satu model yang paling dicari sekaligus salah satu yang paling mahal. Selisih itu melahirkan pasar reseller yang menjual “Claude yang sama” dengan harga jauh lebih murah. Sebagian memang benar-benar menjual Claude. Banyak yang tidak: <post_launch>mereka menjawab dengan model yang lebih murah lalu menempelkan nama Claude padanya</post_launch>.",
@@ -956,6 +973,7 @@
       },
       "SIX_INPUT_IMAGE_MODELS": {
         "TITLE": "Model gambar mana yang benar-benar menerima 6 input referensi? Kami menjalankan benchmark.",
+        "META_TITLE": "Model gambar dengan 6 input referensi, benchmark",
         "DESCRIPTION": "Banyak model gambar mengiklankan pengeditan multi-referensi, tetapi ketersediaan di seluruh reseller sangat bervariasi. Kami mengirim prompt komposisi adegan 6 gambar tetap ke setiap saluran gambar di katalog kami. 332 channel run, 136 model unik, 54 dengan setidaknya satu penyedia yang terverifikasi lulus.",
         "AUTHOR": "tim {appName}",
         "INTRO_P1": "Model gambar modern dapat mengambil beberapa gambar referensi plus satu prompt teks dan menyusunnya menjadi satu output. <s>Satu prompt, N referensi, satu komposit</s>. Berguna untuk visual novel, materi merek dengan karakter konsisten, mockup produk, panel komik, dan alur kerja apa pun yang membutuhkan adegan yang dirakit dari bagian yang diketahui.",
@@ -988,6 +1006,7 @@
       },
       "DISCORD_COMMUNITY": {
         "TITLE": "Bergabunglah dengan Discord {appName}, dapatkan saldo gratis",
+        "META_TITLE": "Bergabunglah dengan Discord {appName}, dapatkan saldo gratis",
         "DESCRIPTION": "Tautkan akun Anda untuk $1, boost server untuk $1 setiap bulan, buru bug hingga $50. Kami baru saja membuka Discord {appName}.",
         "AUTHOR": "tim {appName}",
         "INTRO": "Kami membuka Discord komunitas untuk {appName}. Di situlah kami merilis changelog, mengambil tiket dukungan, menjalankan bug bounty, dan <post_server_tag_cuts_free_model_wait>membayar Anda dalam saldo karena berpartisipasi</post_server_tag_cuts_free_model_wait>. Postingan ini menjelaskan setiap cara server memberi Anda kredit gratis.",
@@ -1005,6 +1024,7 @@
       },
       "FREE_MODELS_AGGREGATED": {
         "TITLE": "Model gratis {appName}: paket gratis dan batasannya",
+        "META_TITLE": "Model gratis {appName}, paket gratis dan batasan",
         "DESCRIPTION": "Kami menghubungkan sekitar 50 penyedia gratis ke {appName}: 130+ model gratis, satu endpoint kompatibel OpenAI, $0 per token. Mereka membawa batas dari upstream yang tidak bisa kami naikkan, ditambah batas ringan 1 permintaan per menit yang kami tambahkan agar penggunaan pool bersama tetap adil. Ini versi jujurnya.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Ekosistem LLM gratis memang nyata, tapi terpencar-pencar: NVIDIA, Cloudflare, Gemini, Mistral, Z.ai, ModelScope, dan puluhan lainnya masing-masing menawarkan kapasitas gratis yang sesungguhnya, tapi tersembunyi di balik puluhan halaman pendaftaran, format kunci yang berbeda-beda, dan API yang tidak kompatibel satu sama lain. Kami menemukan, menguji, dan menggabungkan setiap penyedia gratis permanen yang bisa kami temukan ke dalam {appName}. Hasilnya: <free>130+ model gratis</free> dari sekitar 50 penyedia di balik satu endpoint kompatibel OpenAI dan satu kunci.",
@@ -1033,6 +1053,7 @@
       },
       "UNOROUTER_VS_OPENROUTER": {
         "TITLE": "{appName} vs OpenRouter: perbandingan yang jujur",
+        "META_TITLE": "{appName} vs OpenRouter: perbandingan yang jujur",
         "DESCRIPTION": "{appName} dan OpenRouter sama-sama menempatkan banyak model di balik satu kunci yang kompatibel dengan OpenAI. Bedanya ada pada apa yang berada di atasnya: API tanpa antarmuka, atau API plus klien chat dan karakter bawaan. Inilah versi jujurnya.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "OpenRouter memberi kamu satu kunci untuk setiap model. {appName} juga. Bedanya muat dalam satu baris: OpenRouter hanya API, sedangkan {appName} adalah API plus klien chat dan karakter bawaan pada kunci yang sama. Itulah seluruh perbandingannya.",
@@ -1058,6 +1079,7 @@
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "Alternatif OpenRouter terbaik pada 2026",
+        "META_TITLE": "Alternatif OpenRouter terbaik pada 2026",
         "DESCRIPTION": "OpenRouter bukan satu-satunya cara menjangkau banyak model dengan satu kunci. Inilah alternatif yang layak diketahui pada 2026, untuk apa masing-masing, dan cara memilih.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "OpenRouter adalah pilihan default yang solid untuk satu kunci ke banyak model, tetapi bukan satu-satunya opsi, dan bukan yang paling cocok untuk setiap pemakaian. Pilihan yang tepat bergantung pada apa yang paling kamu pentingkan: harga, keluasan, bentuk penagihan, atau punya klien chat sendiri. Ini peta yang jujur, dan di mana {appName} berada.",
@@ -1083,6 +1105,7 @@
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
         "TITLE": "{appName}: alternatif OpenRouter yang open source",
+        "META_TITLE": "{appName}: alternatif OpenRouter yang open source",
         "DESCRIPTION": "OpenRouter tertutup kodenya. {appName} mengerjakan tugas yang sama, satu kunci dan 200+ model, dengan seluruh stack publik di bawah lisensi OSI, bisa di-self-host, dan ada tier gratis hosted untuk dicoba.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Mencari alternatif OpenRouter yang open source biasanya berarti salah satu dari tiga hal: Anda ingin membaca kode yang menangani prompt Anda, ingin menjalankan gateway sendiri, atau ingin keluar dari kotak hitam. {appName} mencakup ketiganya. Skema yang sama, satu kunci dan 200+ model, seluruh stack publik.",
@@ -1108,6 +1131,7 @@
       },
       "WHAT_IS_AN_LLM_GATEWAY": {
         "TITLE": "Apa itu gateway LLM?",
+        "META_TITLE": "Apa itu gateway LLM?",
         "DESCRIPTION": "Gateway LLM adalah satu endpoint dan kunci yang merutekan permintaan ke banyak penyedia model. Inilah apa yang dilakukannya, mengapa membantu, dan siapa yang benar-benar membutuhkannya.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Gateway LLM adalah satu endpoint API yang duduk di depan banyak penyedia model dan merutekan permintaan Anda ke model mana pun yang Anda minta. Alih-alih memegang kunci, URL dasar, dan keanehan SDK terpisah untuk tiap lab, Anda memegang satu kunci dan satu endpoint kompatibel OpenAI, dan gateway menangani sisanya. Ini ide yang sama dengan gateway API pada pekerjaan backend klasik, diterapkan pada model bahasa. Inilah yang Anda dapat darinya.",
@@ -1133,6 +1157,7 @@
       },
       "HOW_TO_CONNECT_ANY_LLM_TO_SILLYTAVERN": {
         "TITLE": "Cara menghubungkan LLM apa pun ke SillyTavern",
+        "META_TITLE": "Cara menghubungkan LLM apa pun ke SillyTavern",
         "DESCRIPTION": "SillyTavern bisa berbicara dengan hampir semua model lewat satu endpoint kompatibel OpenAI. Inilah penyiapan persisnya, cara berganti model, dan cara memperbaiki galat umum.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "SillyTavern adalah frontend, bukan host model. Untuk memakainya, Anda mengarahkannya ke endpoint kompatibel OpenAI dan menempelkan kunci, lalu ia bisa menggerakkan hampir semua model di balik endpoint itu. Cara terbersih menjangkau banyak model adalah <post_best_ai_gateway_for_sillytavern>gateway</post_best_ai_gateway_for_sillytavern>, jadi satu kunci dan URL dasar membuka seluruh katalog alih-alih satu penyedia. Inilah penyiapan persisnya, plus cara berganti model dan memperbaiki galat yang biasanya ditemui orang.",
@@ -1151,6 +1176,7 @@
       },
       "ONE_API_KEY_FOR_CLAUDE_CODE_AND_ROLEPLAY": {
         "TITLE": "Satu kunci API untuk Claude Code dan obrolan karakter",
+        "META_TITLE": "Satu kunci API untuk Claude Code dan obrolan karakter",
         "DESCRIPTION": "Agen coding dan klien obrolan karakter sama-sama berbicara API yang kompatibel dengan OpenAI. Inilah cara satu kunci menjalankan Claude Code dan obrolan karakter Anda dari satu saldo.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Agen coding dan klien obrolan karakter terasa seperti dunia yang berbeda, tetapi di balik layar mereka berbicara bahasa yang sama: Chat Completions yang kompatibel dengan OpenAI. Artinya satu kunci dan satu endpoint bisa melayani keduanya. Anda dapat menjalankan Claude Code terhadap sebuah gateway untuk pekerjaan nyata Anda, lalu menggunakan kunci yang sama untuk obrolan karakter di malam hari, ditagih dari satu saldo. Inilah cara kerjanya dan mengapa praktis.",
@@ -1169,6 +1195,7 @@
       },
       "UNOROUTER_VS_JANITORAI": {
         "TITLE": "{appName} vs Janitor.AI: backend-nya, plus chat milik Anda sendiri",
+        "META_TITLE": "{appName} vs Janitor.AI, backend plus chat sendiri",
         "DESCRIPTION": "Janitor.AI adalah front-end character chat yang butuh backend. {appName} adalah backend itu dengan satu key, dan punya character chat sendiri juga, jadi Anda bisa tetap di satu tempat.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Janitor.AI adalah front-end character chat yang besar, tapi tidak menjalankan model. Anda mengarahkannya ke sebuah proxy. {appName} adalah proxy itu, satu key untuk 200+ model, dan juga hadir dengan character chat sendiri serta menggerakkan coding agent dari key yang sama. Jadi ini bukan benar-benar rival. Ini adalah backend yang diminta Janitor untuk Anda bawa, plus tempat untuk chat kalau Anda mau.",
@@ -1187,6 +1214,7 @@
       },
       "UNOROUTER_VS_CHARACTER_AI": {
         "TITLE": "{appName} vs Character.AI: model terbuka dan key sungguhan",
+        "META_TITLE": "{appName} vs Character.AI, model terbuka dan key asli",
         "DESCRIPTION": "Character.AI adalah chat tertutup dan terfilter tanpa API dan tanpa pilihan model. {appName} terbuka: 200+ model, key OpenAI-compatible sungguhan, data Anda lokal, dan key yang sama juga untuk coding.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Character.AI adalah character chat terbesar, tapi ia adalah taman berpagar: tanpa API publik, satu model internal yang tidak bisa Anda ubah, filter ketat, dan chat Anda tersimpan di server mereka. {appName} adalah kebalikannya di setiap sisi, dan melakukan dua tugas dengan satu key: character chat dan coding agent. Kalau Anda sudah membentur tembok Character.AI, inilah versi terbukanya.",
@@ -1205,6 +1233,7 @@
       },
       "UNOROUTER_VS_SILLYTAVERN": {
         "TITLE": "{appName} vs SillyTavern: kedalaman yang sama, ter-hosting, dengan satu key",
+        "META_TITLE": "{appName} vs SillyTavern, ter-hosting, satu key",
         "DESCRIPTION": "SillyTavern adalah front-end character untuk power-user yang Anda self-host dan Anda beri key sendiri. {appName} punya kedalaman yang sama secara ter-hosting, di mana key-nya sekaligus akunnya dan juga menjalankan coding agent.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "SillyTavern adalah front-end character chat paling mendalam yang ada, dan kami menyukainya, kami mengimpor kartunya dan memasang diri ke dalamnya. Tapi ia BYOK dan Anda menjalankannya sendiri. {appName} membawa kedalaman lorebook, preset, dan kartu yang sama ke produk ter-hosting di mana satu key juga menjalankan coding agent Anda. Kekuatan yang sama, tanpa setup, dan 2-in-1 sungguhan.",
@@ -1224,6 +1253,7 @@
       },
       "UNOROUTER_VS_CHUB": {
         "TITLE": "{appName} vs Chub / Venus: kedalaman kartunya, plus coding dengan satu key",
+        "META_TITLE": "{appName} vs Chub / Venus, kedalaman kartu plus coding",
         "DESCRIPTION": "Chub (Venus) adalah pustaka kartu dan chat dengan model bertingkat atau BYOK. {appName} punya kedalaman kartu dan lorebook plus 200+ model dengan satu key yang juga menjalankan coding agent.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Chub dan front-end Venus-nya dibangun untuk role-play power-user: kartu, lorebook, world info yang mendalam. Tapi model datang sebagai tier berbayar kecil atau key sendiri yang Anda tempelkan. {appName} mempertahankan kedalaman kartu dan world info, menambahkan 200+ model terkini dengan satu key, dan key yang sama itu juga menjalankan coding agent Anda. Ekosistem kartu yang Anda sukai, tanpa batas tier, plus 2-in-1 di atasnya.",
@@ -1242,6 +1272,7 @@
       },
       "UNOROUTER_VS_MARINARA": {
         "TITLE": "{appName} vs Marinara: kami memindahkan preset engine-nya ke dalam 2-in-1",
+        "META_TITLE": "{appName} vs Marinara, preset engine dalam 2-in-1",
         "DESCRIPTION": "Marinara Engine adalah aplikasi role-play, visual-novel, dan game swakelola yang berdiri sendiri, dibangun di sekitar 22 agen bawaan. {appName} mengusung ide agent-pipeline yang sama dalam produk ter-hosting di mana satu key juga menjalankan coding agent Anda.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Marinara Engine membangun salah satu sistem agen paling rapi di role-play: 22 agen bawaan, pipeline tiga-fase, dan preset engine bergaya <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>, semuanya dalam aplikasi berdiri sendiri yang Anda jalankan sendiri. Kami mempelajarinya dengan cermat dan membawa ide agent-pipeline ke dalam {appName}, lalu menempatkannya di tempat baru, sebuah produk ter-hosting di mana key yang sama juga menjalankan coding agent Anda. Jadi ini adalah penjelasan 2-dalam-1, ditulis oleh orang-orang yang menghormati engine-nya.",
@@ -1261,6 +1292,7 @@
       },
       "UNOROUTER_VS_LUMIVERSE": {
         "TITLE": "{appName} vs Lumiverse: ide memori-nya, ter-hosting, plus coding",
+        "META_TITLE": "{appName} vs Lumiverse, ide memori, ter-hosting",
         "DESCRIPTION": "Lumiverse adalah suite role-play source-available yang Memory Cortex-nya (graf entitas, konsolidasi berjenjang, vault lintas-chat) adalah memori RP terdalam yang ada. {appName} mengusung ide yang sama dalam 2-dalam-1 ter-hosting di mana satu key juga menjalankan coding agent, dan gratis dipakai secara komersial.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Lumiverse mendorong memori role-play dan transparansi prompt lebih jauh dari kebanyakan: graf memori, pipeline interceptor, rincian berlabel dari setiap segmen prompt. Kami mempelajarinya dan membawa ide-ide itu ke dalam {appName}, dalam produk ter-hosting di mana key yang sama juga menjalankan coding agent Anda. Ini adalah penjelasan 2-in-1, ditulis oleh orang-orang yang mengagumi engine-nya.",
@@ -1280,6 +1312,7 @@
       },
       "UNOROUTER_VS_LIBRECHAT": {
         "TITLE": "{appName} vs LibreChat: chat multi-model, ter-hosting, plus character chat",
+        "META_TITLE": "{appName} vs LibreChat, chat multi-model plus karakter",
         "DESCRIPTION": "LibreChat adalah tiruan ChatGPT yang self-host, MIT, BYOK. {appName} adalah chat multi-model ter-hosting di mana key-nya sekaligus akunnya, plus character client sungguhan, dengan satu key yang juga bisa coding.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "LibreChat adalah tiruan ChatGPT open-source terdepan: self-host, bawa key setiap provider, ganti model di tengah thread. {appName} menjawab keinginan yang sama, tapi ter-hosting, di mana key-nya sekaligus akunnya, dan menambahkan <chat>character chat penuh</chat>, bukan sekadar asisten. Semangat terbuka multi-model yang sama, tanpa ops, dan 2-in-1 sungguhan.",
@@ -1299,6 +1332,7 @@
       },
       "UNOROUTER_VS_OPEN_WEBUI": {
         "TITLE": "{appName} vs Open WebUI: 200+ model ter-hosting, tanpa Ollama, plus character chat",
+        "META_TITLE": "{appName} vs Open WebUI, 200+ model tanpa Ollama",
         "DESCRIPTION": "Open WebUI adalah UI chat self-host yang mengutamakan Ollama, yang Anda jalankan dan Anda beri key. {appName} adalah 200+ model ter-hosting dengan satu key, tanpa infra, plus character client sungguhan, dan key-nya juga bisa coding.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Open WebUI adalah UI chat self-host yang populer, lahir di sekitar Ollama dan tumbuh menjadi platform penuh yang Anda jalankan sendiri. {appName} menjawab keinginan yang sama tanpa infra: 200+ model ter-hosting dengan satu key, tanpa Ollama, tanpa server, plus <chat>character client</chat>, dan key yang sama menjalankan coding agent. Ide yang sama, tanpa ops, dan 2-in-1.",
@@ -1318,6 +1352,7 @@
       },
       "UNOROUTER_VS_AGNAI": {
         "TITLE": "{appName} vs Agnai: kedalaman RP yang sama, ter-hosting, dengan satu key",
+        "META_TITLE": "{appName} vs Agnai, kedalaman RP, satu key",
         "DESCRIPTION": "Agnai adalah frontend RP open-source yang unggulannya adalah multiplayer sejati: beberapa manusia dan beberapa bot dalam satu chat. {appName} punya kedalaman RP satu-pengguna secara ter-hosting, di mana key-nya sekaligus akunnya dan juga menjalankan coding agent Anda.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Agnai adalah frontend role-play open-source yang kuat, dan unggulannya adalah multiplayer nyata: beberapa pemain manusia dan beberapa bot berbagi satu chat lewat sistem undangan, plus model ter-hosting-nya sendiri dan komputasi AI Horde gratis. {appName} mengusung RP satu-pengguna yang mendalam dalam produk ter-hosting di mana key-nya sekaligus akunnya dan key yang sama juga menjalankan coding agent Anda. Kekuatan berbeda, satu perbandingan yang jujur, dan 2-dalam-1 sungguhan.",
@@ -1337,6 +1372,7 @@
       },
       "UNOROUTER_VS_SPICYCHAT": {
         "TITLE": "{appName} vs SpicyChat: jalur mudahnya, plus kedalaman, model, dan coding",
+        "META_TITLE": "{appName} vs SpicyChat, jalur mudah plus kedalaman",
         "DESCRIPTION": "SpicyChat adalah situs RP tanpa setup yang memori dan konteksnya dikunci di balik tier berbayar. {appName} mempertahankan awalan yang mudah tapi menambahkan 200+ model yang Anda pilih, lorebook yang mendalam, dan key yang juga menjalankan coding agent Anda.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "SpicyChat menang pada kemudahan: pilih character, chat, tanpa setup. Pada 2026 ia menambahkan lorebook, group chat, dan Semantic Memory, tapi kedalaman sebenarnya (jendela konteks yang lebih besar, model SpicyXL-nya, memori lebih banyak) duduk di balik tier berbayar, dan ia tetap satu model rumahan. {appName} mempertahankan awalan tanpa setup dan memberi Anda apa yang ditakar SpicyChat: 200+ model yang Anda pilih, lorebook dan preset yang mendalam secara default, dan key yang juga menjalankan coding agent Anda. Pintu yang mudah, plus superset di baliknya.",
@@ -1355,6 +1391,7 @@
       },
       "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
         "TITLE": "Cara menghubungkan {appName} ke Nevika",
+        "META_TITLE": "Cara menghubungkan {appName} ke Nevika",
         "DESCRIPTION": "Nevika menerima endpoint apa pun yang kompatibel dengan OpenAI sebagai custom proxy. Ini setup satu menitnya, model mana yang dipilih, dan dua error yang paling sering muncul.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "<nevika>Nevika</nevika> adalah platform roleplay AI dengan memori jangka panjang dan ribuan character buatan komunitas. Ia tidak menghosting model, jadi butuh endpoint untuk mengirim prompt. Nevika membuat <setup>halaman setup untuk {appName}</setup> dengan base URL sudah terisi, jadi ini makan waktu sekitar semenit.",
@@ -1369,6 +1406,7 @@
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "Tag server kini memangkas waktu tunggu model gratismu",
+        "META_TITLE": "Tag server kini memangkas waktu tunggu model gratis",
         "DESCRIPTION": "Memakai tag Discord {appName} memperpendek jendela batas laju pada model gratis sebesar 25 persen: model yang tadinya bisa dipanggil sekali per menit kini bisa dipanggil setiap 45 detik.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "<post_free_models_aggregated>Model gratis</post_free_models_aggregated> di {appName} dibatasi satu permintaan berhasil per menit. Batas itu ada karena penyedia upstream membatasi kami, bukan karena kami ingin membuatmu menunggu. Memakai tag server Discord kami kini memangkas bagianmu dari waktu tunggu itu sebesar 25 persen.",
@@ -1386,6 +1424,7 @@
       },
       "CONSENT_FOR_FREE_MODELS": {
         "TITLE": "Model gratis kini meminta persetujuanmu",
+        "META_TITLE": "Model gratis kini meminta persetujuanmu",
         "DESCRIPTION": "Model gratis disediakan oleh penyedia yang dapat menggunakan masukanmu untuk tujuan mereka sendiri. Sekarang kamu mengonfirmasinya sekali per model. Ini alasan dan caranya.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Model gratis di {appName} gratis karena suatu alasan: penyedia di baliknya dapat menggunakan apa yang kamu kirim untuk tujuan mereka sendiri, misalnya untuk melatih model mereka. Hukum perlindungan data UE mensyaratkan persetujuanmu yang terinformasi untuk itu, jadi setiap model gratis kini memintanya sekali sebelum digunakan. Ini melanjutkan <post_where_your_requests_go>label penyedia yang kami perkenalkan kemarin</post_where_your_requests_go>.",
@@ -1405,6 +1444,7 @@
       },
       "CONSENT_PER_PROVIDER": {
         "TITLE": "Persetujuan per penyedia, untuk model gratis dan berbayar",
+        "META_TITLE": "Persetujuan per penyedia, model gratis dan berbayar",
         "DESCRIPTION": "Persetujuan di {appName} kini melekat pada penyedia, bukan lagi pada model gratis, dan satu persetujuan mencakup setiap model yang dilayani penyedia itu, berbayar maupun gratis. Berikut siapa yang meminta, cara menyetujui atau mengajukan keberatan, dan apa yang akan dilihat klien API.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Pada 16 Oktober kami mulai meminta persetujuanmu sekali per model gratis, seperti dijelaskan dalam <post_consent_for_free_models>tulisan sebelumnya ini</post_consent_for_free_models>. Sistem itu kini diganti dengan yang lebih sederhana dan lebih luas: kamu memberikan persetujuan sekali per <s>Penyedia</s>, dan persetujuan itu mencakup setiap model yang dilayani penyedia tersebut. Belum ada yang diblokir, jadi kamu bisa mengaturnya dengan santai.",
@@ -1426,6 +1466,7 @@
       },
       "BEST_JANITOR_AI_PROXY": {
         "TITLE": "Proxy Janitor AI terbaik 2026: gratis dan berbayar",
+        "META_TITLE": "Proxy Janitor AI terbaik 2026",
         "DESCRIPTION": "Apa fungsi proxy di Janitor AI, apa yang membuat proxy bagus untuk roleplay, dan perbandingan opsi gratis dan berbayar, termasuk kapan {appName} cocok dan kapan tidak.",
         "META_DESCRIPTION": "Apa itu proxy Janitor AI, ciri proxy yang bagus untuk roleplay, dan perbandingan jujur opsi gratis dan berbayar di 2026.",
         "AUTHOR": "Tim {appName}",
@@ -1453,6 +1494,7 @@
       },
       "FREE_DEEPSEEK_API_KEY": {
         "TITLE": "Cara mendapatkan API key DeepSeek gratis di 2026",
+        "META_TITLE": "Cara mendapatkan API key DeepSeek gratis di 2026",
         "DESCRIPTION": "API resmi DeepSeek berbayar. Berikut cara memanggil model DeepSeek secara gratis lewat key kompatibel OpenAI, batasannya, dan cara memakainya di kode kamu, Janitor AI, atau SillyTavern.",
         "META_DESCRIPTION": "API resmi DeepSeek berbayar. Dapatkan key gratis yang menjalankan model DeepSeek lewat API kompatibel OpenAI, lengkap dengan batas dan cara pengaturannya.",
         "AUTHOR": "Tim {appName}",
@@ -1478,6 +1520,7 @@
       },
       "FREE_AI_API": {
         "TITLE": "API LLM Gratis 2026: lebih dari 150 model AI dengan satu key",
+        "META_TITLE": "API LLM Gratis 2026, 150+ model dengan satu key",
         "DESCRIPTION": "Model chat, gambar, embedding, dan suara yang bisa kamu panggil gratis lewat satu API yang kompatibel OpenAI, apa saja batasnya, dan cara mulai dalam dua menit.",
         "META_DESCRIPTION": "API LLM gratis dengan lebih dari 150 model chat, gambar, embedding, dan suara di satu key yang kompatibel OpenAI. Batas, contoh, dan setup dalam 2 menit.",
         "AUTHOR": "Tim {appName}",
@@ -1503,6 +1546,7 @@
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "Bagaimana mesin sinkronisasi kami belajar menjaga 1.000 jalur tetap jujur",
+        "META_TITLE": "Mesin sinkronisasi dan 1.000 jalur yang jujur",
         "DESCRIPTION": "new-api-sync berawal sebagai skrip yang menyalin harga. Sepuluh bulan kemudian, ia menguji, menetapkan harga, dan mengawasi setiap rute yang kami layani. Apa yang dilakukannya, dan celah yang ditutupnya satu per satu.",
         "AUTHOR": "Tim {appName}",
         "INTRO_P1": "Setiap model di {appName} dilayani oleh satu jalur atau lebih, yaitu rute ke upstream yang menjalankan model tersebut. Sesuatu harus memutuskan jalur mana yang ada, apakah jalur itu berfungsi, apakah benar seperti yang diklaim, dan berapa biayanya. Itulah <sync>new-api-sync</sync>, mesin sinkronisasi sumber terbuka kami.",
@@ -2854,7 +2898,8 @@
     "BADGE_VERIFIED_ON": "Terverifikasi di {name}",
     "AUP": "Kebijakan Penggunaan yang Dapat Diterima",
     "IMPRESSUM": "Informasi Hukum",
-    "CONSENTS": "Persetujuan"
+    "CONSENTS": "Persetujuan",
+    "COMMUNITY": "Komunitas"
   },
   "PRIVACY": {
     "META": {
@@ -7335,5 +7380,24 @@
     "S_RANK_PRE": "Dari {users} orang di UnoRouter tahun ini, kamu termasuk",
     "S_RANK_TEXT": "Terima kasih sudah ada di sini.",
     "S_OUTRO_TITLE": "Itulah tahun {year} kamu"
+  },
+  "DISCORD": {
+    "META": {
+      "TITLE": "Discord {appName}, komunitas dan dukungan",
+      "DESCRIPTION": "Gabung Discord {appName} untuk dukungan, kabar model baru, bantuan paket gratis, dan changelog. Tautkan akunmu untuk klaim saldo API gratis.",
+      "KEYWORDS": "discord {appName}, komunitas {appName}, dukungan {appName}, discord API AI gratis, discord proxy Janitor AI"
+    },
+    "TITLE": "Discord {appName}",
+    "INTRO": "Discord {appName} adalah tempat tim dan komunitas mengobrol setiap hari. Minta bantuan, dengar kabar model baru lebih dulu, dan buat paket gratis jalan di aplikasimu.",
+    "JOIN": "Gabung ke Discord",
+    "SUPPORT_TITLE": "Dukungan",
+    "SUPPORT_DESC": "Buka tiket soal tagihan, API key, atau permintaan yang gagal, dan staf akan menjawabmu di sana.",
+    "MODELS_TITLE": "Kabar model",
+    "MODELS_DESC": "Model baru, perubahan harga, dan changelog diumumkan lebih dulu di server. Kamu juga bisa meminta model.",
+    "FREE_TITLE": "Bantuan paket gratis",
+    "FREE_DESC": "Jalankan model gratis di Janitor AI, SillyTavern, dan aplikasi lain, serta pelajari cara melewati antrean di model gratis yang ramai.",
+    "REWARDS_TITLE": "Saldo gratis",
+    "REWARDS_DESC": "Tautkan akun Discord untuk klaim saldo API gratis, dan dapatkan lebih banyak dengan mem-boost server atau melaporkan bug.",
+    "REWARDS_LINK": "Cara kerja hadiah Discord"
   }
 }

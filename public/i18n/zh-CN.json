@@ -633,6 +633,7 @@
     "POSTS": {
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "你的 2026 年度回顾来了",
+        "META_TITLE": "你的 2026 年度回顾来了",
         "DESCRIPTION": "用一页看完你在 {appName} 的一年。请求数、Token、最常用的模型、最忙的一天以及你的排名。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "每年十二月，音乐应用都会告诉你这一年听了什么。今年 {appName} 也为你的 AI 使用做了同样的事。登录后打开<wrapped>你的年度回顾</wrapped>，就能在一页里看到你的整个 2026 年。",
@@ -647,6 +648,7 @@
       },
       "CUSTOM_PROVIDER_IMAGES_VIDEOS": {
         "TITLE": "自定义提供商现在可以在聊天中生成图像和视频",
+        "META_TITLE": "自定义提供商现在可以在聊天中生成图像和视频",
         "DESCRIPTION": "在 {appName} 聊天中选择你自己的 OpenAI 兼容提供商的图像和视频模型。提示词从你的浏览器直接发送给提供商，结果保存在你的设备上。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "此前，{appName} 聊天中的自定义提供商只能用文字回复。从今天起，你可以在聊天的模型选择器中选择它的图像和视频模型，发送提示词，并在对话中收到图片或视频片段。你的密钥依然从不离开你的设备。",
@@ -663,6 +665,7 @@
       },
       "QRONOS_JOINS_PARTNERS": {
         "TITLE": "Qronos 成为 {appName} 合作伙伴",
+        "META_TITLE": "Qronos 成为 {appName} 合作伙伴",
         "DESCRIPTION": "Qronos AI 在 {appName} 上运行其 LLM 网关，并运营一个面向 AI 角色扮演和故事创作的 Discord 社区。介绍他们是谁，以及我们的合作伙伴计划如何运作。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "<qronos>Qronos AI</qronos> 是我们新合作伙伴计划中的第一个项目。下面介绍他们是谁，以及任何基于 {appName} 构建的项目如何加入。",
@@ -677,6 +680,7 @@
       },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "你的请求去了哪里：提供方标签、图像标识与隐私更新",
+        "META_TITLE": "你的请求去了哪里：提供方标签、图像标识与隐私更新",
         "DESCRIPTION": "每个模型页面现在都会显示各提供方的所在地，并标出缺乏欧盟数据保护保障的国家。下面说明这些标签的含义、如何选择你的路线，以及其他变化。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "来自我们 Discord 的一个问题：为什么模型页面上有那么多提供方带着红色警告标志？问得好。本文解释新标签是什么、对你的数据意味着什么，以及如何选择让你放心的路线。",
@@ -697,6 +701,7 @@
       },
       "LOREBARY_AND_YOUR_DATA": {
         "TITLE": "LoreBary 事件经过，以及 {appName} 会保存你的哪些数据",
+        "META_TITLE": "LoreBary 事件经过，以及 {appName} 会保存你的哪些数据",
         "DESCRIPTION": "有四天时间，我们在未经许可的情况下提供了 LoreBary 的自有模型。这里说明发生了什么、我们做了哪些改变，以及 {appName} 到底保存你的哪些数据。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "如果你把 LoreBary 当作代理使用，大概已经发现它从 9 月 29 日起拒绝 {appName}。这次封禁源于我们犯的错。你应该得到一个坦诚的说明，也应该清楚地知道由此引出的问题的答案：你的数据在这里会怎样处理。",
@@ -715,6 +720,7 @@
       },
       "AI_MODEL_VERIFIER": {
         "TITLE": "假 Claude 检测器现已成为开源库",
+        "META_TITLE": "假 Claude 检测器现已成为开源库",
         "DESCRIPTION": "ai-model-verifier 是我们模型测试器背后的引擎，现以 AGPL-3.0 许可证发布在 npm 上。给它一个基础 URL、一个密钥和一个模型，它就能告诉你该端点提供的是否是它所售卖的模型，现在还新增了思考签名和 token 计费检查。",
         "AUTHOR": "{appName} 团队",
         "INTRO_P1": "四月份我们<first>公布了假 Claude 转售商的数据</first>：8 家供应商的 183 个通道以 Kiro、Codeium 或其他挂着 Claude 名牌的模型作答。抓到它们的探针当时位于我们的同步流水线内部。现在它们位于一个任何人都可以安装的软件包中。",
@@ -741,6 +747,7 @@
       },
       "CLAUDE_OPUS_4_8_VS_4_6_VS_4_7_ROLEPLAY": {
         "TITLE": "角色扮演的 Claude Opus 4.8 对 4.6 对 4.7：亲手实测排名",
+        "META_TITLE": "角色扮演的 Claude Opus 4.8 对 4.6 对 4.7：亲手实测排名",
         "DESCRIPTION": "一位角色扮演玩家在 {appName} 上从记忆力、情感深度、推进力和创意写作四方面为三个 Claude Opus 版本排名。4.8 胜出，4.6 力压 4.7，每个版本都有各自明显的强项与短板。",
         "AUTHOR": "cacaliz",
         "INTRO": "我们在 {appName} 上运行每一个 Claude Opus 版本，所以每出一个新版本，我们的 <post_discord_community>Discord</post_discord_community> 里都会冒出同一个第一问题：它适合角色扮演吗？cacaliz 用漫长的、全程入戏的会话跑了其中三个。测试对象为 Claude Opus 4.7、4.6 和 4.8，围绕角色扮演中真正要紧的方面。Opus 5 是故意排除在外的，这篇讲的是一个可靠的日常主力，而非顶级款。最终排序：4.8，其次 4.6，然后 4.7。",
@@ -759,6 +766,7 @@
       },
       "UNOROUTER_VS_MEGALLM": {
         "TITLE": "{appName} 对比 MegaLLM：同样的编程网关，外加一个聊天客户端",
+        "META_TITLE": "{appName} 对比 MegaLLM：同样的编程网关，外加一个聊天客户端",
         "DESCRIPTION": "MegaLLM 是面向编程智能体的热门前沿模型网关。{appName} 做同样的事，并加上一个内置的聊天与角色客户端。区别在于你只写代码，还是也想要一个聊天的地方。",
         "AUTHOR": "{appName}团队",
         "INTRO": "MegaLLM是一个面向编码代理的干净网关：一把兼容OpenAI的钥匙、前沿模型、自动故障切换。{appName}做同样的事，并加了一样能决定是否合适的东西：一个内置的聊天客户端。",
@@ -777,6 +785,7 @@
       },
       "UNOROUTER_VS_PORTKEY": {
         "TITLE": "{appName} 对比 Portkey：AI 网关，还是完整的 LLMOps 平台",
+        "META_TITLE": "{appName} 对比 Portkey：AI 网关，还是完整的 LLMOps 平台",
         "DESCRIPTION": "Portkey 是一个面向企业的 LLMOps 平台，具备可观测性、护栏和治理能力。{appName} 是一个更精简的托管网关，内置聊天客户端。关键在于你究竟需要多少平台能力。",
         "AUTHOR": "{appName}团队",
         "INTRO": "Portkey和{appName}都在每个模型前面放了<post_what_is_an_llm_gateway>一个兼容OpenAI的端点</post_what_is_an_llm_gateway>。从那以后就分道扬镳。Portkey是面向工程团队的完整LLMOps平台。{appName}是同一想法的精简版：一把钥匙、200多个模型、上面一个聊天客户端，没什么要配置的。",
@@ -795,6 +804,7 @@
       },
       "UNOROUTER_VS_NANO_GPT": {
         "TITLE": "{appName} 对比 nano-gpt：聊天市场，还是一把密钥两头通吃",
+        "META_TITLE": "{appName} 对比 nano-gpt：聊天市场，还是一把密钥两头通吃",
         "DESCRIPTION": "nano-gpt 在聊天界面背后提供一个庞大的模型目录。{appName} 给你同样的按量付费访问，外加一套真正的开发者 API 和内置的角色客户端，都在一把干净的密钥之下。",
         "AUTHOR": "{appName}团队",
         "INTRO": "nano-gpt和{appName}都提供无需订阅、按用量付费地访问许多模型。nano-gpt在一个聊天市场后面以广度取胜。{appName}以一把在编码代理和聊天客户端里都能用的、兼容OpenAI的钥匙取胜。同样的额度，两扇不同的门。",
@@ -813,6 +823,7 @@
       },
       "BEST_AI_GATEWAY_FOR_SILLYTAVERN": {
         "TITLE": "2026 年最适合 SillyTavern 的 AI 网关",
+        "META_TITLE": "2026 年最适合 SillyTavern 的 AI 网关",
         "DESCRIPTION": "SillyTavern 需要一个 OpenAI 兼容的端点和一把密钥。这里讲清楚挑选网关时真正重要的是什么，以及如何在一分钟内连上。",
         "AUTHOR": "{appName}团队",
         "INTRO": "SillyTavern 是前端，它本身不托管模型。要用它，<post_how_to_connect_any_llm_to_sillytavern>你把它指向一个 OpenAI 兼容的端点并粘上一把密钥</post_how_to_connect_any_llm_to_sillytavern>。问题在于背后是哪个网关。大多数教程递给你单一供应商，而更好的答案是一把能触达众多模型、又不会过期的密钥。下面讲该权衡什么，以及 {appName} 如何契合。",
@@ -831,6 +842,7 @@
       },
       "UNOROUTER_VS_RISUAI": {
         "TITLE": "{appName} 对比 RisuAI：我们把角色聊天引擎移植进了一个托管式 2 合 1",
+        "META_TITLE": "{appName} 对比 RisuAI：我们把角色聊天引擎移植进了一个托管式 2 合 1",
         "DESCRIPTION": "RisuAI 是面向高级用户的角色聊天前端。{appName} 把它的引擎（世界书、CBS 宏、触发器、正则、卡片导入）移植进了一个托管式产品，在那里同一把密钥也能驱动编程智能体。不是对手，而是 2 合 1。",
         "AUTHOR": "{appName}团队",
         "INTRO": "RisuAI是现有最好的角色聊天前端之一，我们是在近距离研究过它的源码后这么说的。我们没想着盖过它。{appName}把它的引擎移植进了一个托管产品，在那里同一把钥匙也驱动你的编码代理。所以这是一份2合1的说明，而不是攻击。",
@@ -850,6 +862,7 @@
       },
       "UNOROUTER_VS_LITELLM": {
         "TITLE": "{appName} 对比 LiteLLM：托管网关还是自托管代理",
+        "META_TITLE": "{appName} 对比 LiteLLM：托管网关还是自托管代理",
         "DESCRIPTION": "LiteLLM 是最受欢迎的自托管 LLM 代理。{appName} 是内置聊天客户端的托管网关。真正的选择在于你是否想自己运维基础设施。",
         "AUTHOR": "{appName}团队",
         "INTRO": "LiteLLM是开源世界里的标杆代理：一台你自己运行的、采用MIT许可的Python服务器。{appName}以托管方式<post_what_is_an_llm_gateway>满足同样的需求</post_what_is_an_llm_gateway>，并在上面加了一个客户端。选择很简单：运营代理，还是只调用一个端点。",
@@ -868,6 +881,7 @@
       },
       "FEATURED_ON": {
         "TITLE": "在哪里找到{appName}：我们的目录收录",
+        "META_TITLE": "在哪里找到{appName}：我们的目录收录",
         "DESCRIPTION": "{appName}已收录于各大 AI 工具与创业产品目录。您可以在这里找到我们、核实收录信息并阅读独立评价。",
         "AUTHOR": "{appName}团队",
         "INTRO": "成为<post_what_is_an_llm_gateway>值得信赖的 AI 网关</post_what_is_an_llm_gateway>，意味着易于查找、易于核实。{appName}已收录在开发者真正会查看的目录中，他们会在把 API 密钥托付给新服务商之前先核实。以下是持续更新的清单。",
@@ -883,6 +897,7 @@
       },
       "LAUNCH": {
         "TITLE": "{appName} 是什么？我们为什么做它",
+        "META_TITLE": "{appName} 是什么？我们为什么做它",
         "DESCRIPTION": "三天两头宕机，旗舰模型还被偷偷换成廉价仿品。忍无可忍，我们自己上手做了路由器，并且对这两件事都偏执到极点。这就是上线故事。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "廉价 AI API 市场有两大顽疾。提供方频繁宕机，还有些会<post_ai_model_verifier>悄悄把您的请求转发到更弱的模型</post_ai_model_verifier>，却仍按旗舰模型向您收费。{appName} 正是为解决这两个问题而生。",
@@ -899,6 +914,7 @@
       },
       "AGENT_READY": {
         "TITLE": "我们让 Cloudflare 的 AI Agent 扫描器扫了我们的站。结果：100/100。",
+        "META_TITLE": "我们让 Cloudflare 的 AI Agent 扫描器扫了我们的站。结果：100/100。",
         "DESCRIPTION": "Cloudflare 刚上线了一款扫描器，用来评估你的站点对 AI Agent 的就绪程度。我们拿到了满分 100/100 和最高 Level 5。它到底在查什么，以及为什么大多数站点都过不了关。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "一个 AI 代理来到你的域名前。它能不能搞清楚你是谁、<post_launch>提供什么</post_launch>、怎么和你对话、怎么向你付款？这正是 Cloudflare 的 Is Your Site Agent-Ready 扫描器要回答的问题。我们把它指向 {appDomain}，拿回了一份完美的 100/100，连同最高的第 5 级 Agent-Native 评级。",
@@ -919,6 +935,7 @@
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "假 Claude：如何判断模型是不是真的 Claude",
+        "META_TITLE": "假 Claude：如何判断模型是不是真的 Claude",
         "DESCRIPTION": "便宜的 Claude 往往是顶着 Claude 名字的其他模型。为什么直接问模型证明不了任何事，为什么知识截止日期只是猜测，以及哪些检查真正能揪出假货。",
         "AUTHOR": "{appName} 团队",
         "INTRO_P1": "Claude 是最受欢迎的模型之一，也是最贵的模型之一。这个价格差催生了一个转售市场，有人以零头的价格出售“同样的 Claude”。有些确实在卖 Claude，但很多并不是：<post_launch>它们用更便宜的模型来回答，再贴上 Claude 的名字</post_launch>。",
@@ -956,6 +973,7 @@
       },
       "SIX_INPUT_IMAGE_MODELS": {
         "TITLE": "到底哪些图像模型真的能接受 6 张参考图？我们跑了基准测试。",
+        "META_TITLE": "到底哪些图像模型真的能接受 6 张参考图？我们跑了基准测试。",
         "DESCRIPTION": "很多图像模型都宣称支持多参考图编辑，但在不同分销商处的可用性差别极大。我们把一段固定的 6 图场景合成 prompt 发给目录里的每一个图像通道。332 次通道运行，136 个独立模型，54 个至少有一个经过验证的可用提供商。",
         "AUTHOR": "{appName} 团队",
         "INTRO_P1": "新一代图像模型可以接受多张参考图加一段文本 prompt，把它们合成成一张输出。<s>一个 prompt，N 张参考，一张合成图</s>。这对视觉小说、保持人物一致的品牌素材、产品 mockup、漫画分镜，以及任何要把已知素材拼成一个场景的工作流都很有用。",
@@ -988,6 +1006,7 @@
       },
       "DISCORD_COMMUNITY": {
         "TITLE": "加入 {appName} Discord，领取免费余额",
+        "META_TITLE": "加入 {appName} Discord，领取免费余额",
         "DESCRIPTION": "绑定账号即得 1 美元，助推服务器每月再得 1 美元，提交漏洞最高 50 美元。{appName} 的 Discord 刚刚上线。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "我们为 {appName} 开了一个社区 Discord。这里发布更新日志、处理工单、运营漏洞赏金，并<post_server_tag_cuts_free_model_wait>直接用余额回报你的参与</post_server_tag_cuts_free_model_wait>。本文列出了服务器里所有可以白嫖额度的途径。",
@@ -1005,6 +1024,7 @@
       },
       "FREE_MODELS_AGGREGATED": {
         "TITLE": "{appName} 免费模型：免费额度与限制说明",
+        "META_TITLE": "{appName} 免费模型：免费额度与限制说明",
         "DESCRIPTION": "我们把约 50 家免费提供商接入了 {appName}：130+ 个免费模型，一个兼容 OpenAI 的端点，每个 token 0 美元。它们带着我们无法提高的上游限制，另外我们自己加了一个每分钟 1 次的轻量限制，让共享资源池保持公平。以下是不加修饰的说明。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "免费 LLM 资源确实存在，但非常分散：NVIDIA、Cloudflare、Gemini、Mistral、Z.ai、ModelScope 以及其他几十家都在提供真实的免费算力，却分布在几十个注册页面、几十种密钥格式和互不兼容的 API 之后。我们把能找到的每一家长期免费的提供商都发现、测试并整合进了 {appName}。结果是：来自约 50 家提供商的 <free>130+ 个免费模型</free>，集中在一个兼容 OpenAI 的端点和一个密钥之后。",
@@ -1033,6 +1053,7 @@
       },
       "UNOROUTER_VS_OPENROUTER": {
         "TITLE": "{appName} 对比 OpenRouter：一次诚实的比较",
+        "META_TITLE": "{appName} 对比 OpenRouter：一次诚实的比较",
         "DESCRIPTION": "{appName} 和 OpenRouter 都把众多模型放在一个 OpenAI 兼容密钥之后。区别在于上层是什么：一个无界面的 API，还是 API 加上内置的聊天与角色客户端。这是诚实的版本。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "OpenRouter给你一把通向所有模型的钥匙。{appName}也是。差别只需一句话：OpenRouter只是API，而{appName}是API加上同一把钥匙上内置的聊天与角色客户端。这就是全部的对比。",
@@ -1058,6 +1079,7 @@
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "2026 年最佳的 OpenRouter 替代方案",
+        "META_TITLE": "2026 年最佳的 OpenRouter 替代方案",
         "DESCRIPTION": "用一把密钥触达众多模型，OpenRouter 并非唯一的路。下面是 2026 年值得了解的替代方案、各自擅长什么，以及如何挑选。",
         "AUTHOR": "{appName}团队",
         "INTRO": "OpenRouter是用一把钥匙触及众多模型的一个扎实的默认选择，但它不是唯一的选项，也不是每种用途的最佳匹配。正确的选择取决于你最在意什么：价格、广度、计费形态，还是拥有一个属于自己的聊天客户端。这里是一份诚实的地图，以及{appName}落在何处。",
@@ -1083,6 +1105,7 @@
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
         "TITLE": "{appName}：开源的 OpenRouter 替代品",
+        "META_TITLE": "{appName}：开源的 OpenRouter 替代品",
         "DESCRIPTION": "OpenRouter 是闭源的。{appName} 同样做到一把密钥调用 200 多个模型，但整个技术栈都以 OSI 许可证公开，可自托管，还提供托管版免费额度供你试用。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "寻找开源的 OpenRouter 替代品，通常是出于三个原因之一：你想读到处理你提示词的代码，你想自己运行网关，或者你想摆脱黑箱。{appName} 三者兼顾。同样是一把密钥、200 多个模型的方案，整个技术栈全部公开。",
@@ -1108,6 +1131,7 @@
       },
       "WHAT_IS_AN_LLM_GATEWAY": {
         "TITLE": "什么是 LLM 网关？",
+        "META_TITLE": "什么是 LLM 网关？",
         "DESCRIPTION": "LLM 网关是一个端点和一把密钥，把请求路由到众多模型供应商。下面讲它做什么、为何有帮助，以及谁真正需要它。",
         "AUTHOR": "{appName}团队",
         "INTRO": "LLM 网关是一个单一的 API 端点，坐落在众多模型供应商前面，把你的请求路由到你所要的那个模型。与其为每个实验室分别持有一把密钥、一个基础 URL 和各自的 SDK 怪癖，不如持有一把密钥和一个兼容 OpenAI 的端点，其余的交给网关处理。这与经典后端工作中的 API 网关是同一个想法，只是用到了语言模型上。下面讲它给你带来什么。",
@@ -1133,6 +1157,7 @@
       },
       "HOW_TO_CONNECT_ANY_LLM_TO_SILLYTAVERN": {
         "TITLE": "如何把任意 LLM 连接到 SillyTavern",
+        "META_TITLE": "如何把任意 LLM 连接到 SillyTavern",
         "DESCRIPTION": "SillyTavern 能通过一个兼容 OpenAI 的端点与几乎任何模型对话。下面是确切的设置、如何换模型，以及如何修复常见错误。",
         "AUTHOR": "{appName}团队",
         "INTRO": "SillyTavern 是一个前端，不是模型宿主。要用它，你把它指向一个兼容 OpenAI 的端点并粘上一把密钥，随后它就能驱动那个端点背后几乎任何模型。触达众多模型最干净的办法是<post_best_ai_gateway_for_sillytavern>网关</post_best_ai_gateway_for_sillytavern>，于是一把密钥和一个基础 URL 解锁整个目录，而不是单一供应商。下面是确切的设置，外加如何换模型，以及如何修复人们通常会碰到的错误。",
@@ -1151,6 +1176,7 @@
       },
       "ONE_API_KEY_FOR_CLAUDE_CODE_AND_ROLEPLAY": {
         "TITLE": "一把 API 密钥，同时用于 Claude Code 和角色聊天",
+        "META_TITLE": "一把 API 密钥，同时用于 Claude Code 和角色聊天",
         "DESCRIPTION": "编程智能体和角色聊天客户端都讲 OpenAI 兼容 API。这里讲讲一把密钥如何从同一份余额驱动 Claude Code 和你的角色聊天。",
         "AUTHOR": "{appName}团队",
         "INTRO": "编程智能体和角色聊天客户端感觉像是两个不同的世界，但在底层它们讲同一种语言：OpenAI 兼容的 Chat Completions。这意味着一把密钥、一个端点就能同时服务两者。你可以让 Claude Code 接入一个网关来处理真正的工作，晚上再用同一把密钥进行角色聊天，全部从同一份余额中扣费。下面讲讲它如何运作，以及为何如此便利。",
@@ -1169,6 +1195,7 @@
       },
       "UNOROUTER_VS_JANITORAI": {
         "TITLE": "{appName} 对比 Janitor.AI：既是后端，又自带聊天",
+        "META_TITLE": "{appName} 对比 Janitor.AI：既是后端，又自带聊天",
         "DESCRIPTION": "Janitor.AI 是一个需要后端的角色聊天前端。{appName} 就是那个后端，只要一把密钥，而且它自己也带角色聊天，让你一站搞定。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "Janitor.AI 是一个体量巨大的角色聊天前端，但它并不运行模型。你得给它接一个代理。{appName} 就是那个代理，一把密钥连接 200 多个模型，它还自带角色聊天，用同一把密钥驱动编程智能体。所以这其实算不上竞争对手。它就是 Janitor 要你自备的那个后端，外加一个想聊天时随时可用的地方。",
@@ -1187,6 +1214,7 @@
       },
       "UNOROUTER_VS_CHARACTER_AI": {
         "TITLE": "{appName} 对比 Character.AI：开放模型和一把真正的密钥",
+        "META_TITLE": "{appName} 对比 Character.AI：开放模型和一把真正的密钥",
         "DESCRIPTION": "Character.AI 是一个封闭、过滤严格的聊天，没有 API，也没得选模型。{appName} 是开放的：200 多个模型，一把真正的 OpenAI-compatible 密钥，数据存在本地，同一把密钥还能写代码。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "Character.AI 是体量最大的角色聊天，但它是一座围墙花园：没有公开 API，只有一个改不了的自家模型，一套严格的过滤，你的聊天全在他们服务器上。{appName} 在每一个维度上都是反过来的，而且一把密钥干两件事：角色聊天和编程智能体。如果你已经撞上了 Character.AI 的墙，这就是那个开放版本。",
@@ -1205,6 +1233,7 @@
       },
       "UNOROUTER_VS_SILLYTAVERN": {
         "TITLE": "{appName} 对比 SillyTavern：一样的深度，托管好，一把密钥",
+        "META_TITLE": "{appName} 对比 SillyTavern：一样的深度，托管好，一把密钥",
         "DESCRIPTION": "SillyTavern 是给高级用户的角色前端，你自己托管、自己喂密钥。{appName} 把同样的深度做成托管版，密钥就是账号，还能运行编程智能体。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "SillyTavern 是现存最有深度的角色聊天前端，我们很喜欢它，会导入它的卡片、也会填进去用。但它是 BYOK，而且要你自己运行。{appName} 把同样的 lorebook、preset、卡片深度带进一个托管产品，一把密钥还能运行你的编程智能体。同样的强大，省掉全部搭建，一个真正的 2合1。",
@@ -1224,6 +1253,7 @@
       },
       "UNOROUTER_VS_CHUB": {
         "TITLE": "{appName} 对比 Chub / Venus：卡片深度，外加一把密钥写代码",
+        "META_TITLE": "{appName} 对比 Chub / Venus：卡片深度，外加一把密钥写代码",
         "DESCRIPTION": "Chub（Venus）是一个卡片库加聊天，模型分档收费或 BYOK。{appName} 有卡片和 lorebook 的深度，外加一把密钥连接 200 多个模型，还能运行编程智能体。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "Chub 和它的 Venus 前端是为高级用户的扮演打造的：卡片、lorebooks、深度世界信息。但模型要么是几个小型付费档，要么是你自己粘进去的密钥。{appName} 保留卡片和世界信息的深度，加上 200 多个当下的模型，只要一把密钥，而且这把密钥还能运行你的编程智能体。你喜欢的那套卡片生态，没有分档天花板，还多一个 2合1。",
@@ -1242,6 +1272,7 @@
       },
       "UNOROUTER_VS_MARINARA": {
         "TITLE": "{appName} 对比 Marinara：我们把 preset 引擎搬进了一个 2合1",
+        "META_TITLE": "{appName} 对比 Marinara：我们把 preset 引擎搬进了一个 2合1",
         "DESCRIPTION": "Marinara Engine 是一个独立、自托管的扮演、视觉小说和游戏应用，围绕 22 个内置智能体打造。{appName} 把同样的智能体管线思路装进一个托管产品，同一把密钥还能运行编程智能体。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "Marinara Engine 打造了扮演领域里更干净的智能体系统之一：22 个内置智能体、一条三阶段管线，以及一个 <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> 风格的 preset 引擎，全都装在一个你自己运行的独立应用里。我们仔细研究了它，把智能体管线的思路带进了 {appName}，然后把它安放到一个新地方，一个托管产品，同一把密钥还能运行你的编程智能体。所以这是一篇 2合1 的说明，出自一群尊重这个引擎的人之手。",
@@ -1261,6 +1292,7 @@
       },
       "UNOROUTER_VS_LUMIVERSE": {
         "TITLE": "{appName} 对比 Lumiverse：记忆的思路，托管好，外加代码",
+        "META_TITLE": "{appName} 对比 Lumiverse：记忆的思路，托管好，外加代码",
         "DESCRIPTION": "Lumiverse 是一套源码可得的扮演套件，它的 Memory Cortex（实体图谱、分层归并、跨聊天保险库）是当下最有深度的 RP 记忆。{appName} 把同样的思路装进一个托管的 2合1，一把密钥同时还能运行编程智能体，而且可以免费商用。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "Lumiverse 把扮演的记忆和 prompt 透明度推得比大多数都远：一张记忆图谱、一条拦截器管线、每一段 prompt 的带标签拆解。我们研究了它，把那些思路带进了 {appName}，装进一个托管产品，同一把密钥还能运行你的编程智能体。这是一篇 2合1 的说明，出自一群欣赏这个引擎的人之手。",
@@ -1280,6 +1312,7 @@
       },
       "UNOROUTER_VS_LIBRECHAT": {
         "TITLE": "{appName} 对比 LibreChat：多模型聊天，托管好，外加角色聊天",
+        "META_TITLE": "{appName} 对比 LibreChat：多模型聊天，托管好，外加角色聊天",
         "DESCRIPTION": "LibreChat 是一个自托管、MIT 许可、BYOK 的 ChatGPT 克隆。{appName} 是托管的多模型聊天，密钥就是账号，外加一个真正的角色客户端，一把密钥还能写代码。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "LibreChat 是领先的开源 ChatGPT 克隆：自己托管，自备每家供应商的密钥，对话中途换模型。{appName} 回应了同样的需求，但是托管的，密钥就是账号，而且它加了<chat>一个完整的角色聊天</chat>，不只是个助手。同样开放、多模型的精神，没有那些运维，还是一个真正的 2合1。",
@@ -1299,6 +1332,7 @@
       },
       "UNOROUTER_VS_OPEN_WEBUI": {
         "TITLE": "{appName} 对比 Open WebUI：200 多个托管模型，不用 Ollama，外加角色聊天",
+        "META_TITLE": "{appName} 对比 Open WebUI：200+ 托管模型",
         "DESCRIPTION": "Open WebUI 是一个自托管、以 Ollama 为先的聊天界面，你自己运行、自己配密钥。{appName} 是 200 多个托管模型，一把密钥，无需基础设施，外加一个真正的角色客户端，密钥还能写代码。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "Open WebUI 是一个热门的自托管聊天界面，围绕 Ollama 而生，长成了一个要你自己运行的完整平台。{appName} 回应了同样的需求，却不用基础设施：200 多个托管模型，一把密钥，不用 Ollama，不用服务器，外加<chat>一个角色客户端</chat>，同一把密钥还能运行编程智能体。同样的思路，零运维，一个 2合1。",
@@ -1318,6 +1352,7 @@
       },
       "UNOROUTER_VS_AGNAI": {
         "TITLE": "{appName} 对比 Agnai：一样的 RP 深度，托管好，一把密钥",
+        "META_TITLE": "{appName} 对比 Agnai：一样的 RP 深度，托管好，一把密钥",
         "DESCRIPTION": "Agnai 是一个开源 RP 前端，它的亮点是真正的多人：一个聊天里有多个真人和多个机器人。{appName} 把有深度的单用户 RP 做成托管，密钥就是账号，还能运行编程智能体。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "Agnai 是一个强大的开源扮演前端，它的亮点是真正的多人：几个真人玩家和几个机器人通过一套邀请系统共用一个聊天，外加它自己的托管模型和免费的 AI Horde 算力。{appName} 把有深度的单用户 RP 带进一个托管产品，密钥就是账号，同一把密钥还能运行你的编程智能体。各有所长，一次诚实的比较，一个真正的 2合1。",
@@ -1337,6 +1372,7 @@
       },
       "UNOROUTER_VS_SPICYCHAT": {
         "TITLE": "{appName} 对比 SpicyChat：轻松那条路，外加深度、模型和代码",
+        "META_TITLE": "{appName} 对比 SpicyChat：轻松那条路，外加深度、模型和代码",
         "DESCRIPTION": "SpicyChat 是一个零配置的 RP 网站，它的记忆和上下文被拦在付费档后面。{appName} 保留那份轻松的开局，还加上 200+ 个由你挑的模型、深度 lorebooks，以及一把还能运行编程智能体的密钥。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "SpicyChat 赢在轻松：挑个角色，开聊，不用配置。2026 年它加上了 lorebooks、群聊和 Semantic Memory，但真正的深度（更大的上下文窗口、它的 SpicyXL 模型、更多记忆）坐在付费档后面，而且它仍然只有一个自家模型。{appName} 保留了零配置的开局，还给你 SpicyChat 一点点计量放出的那些东西：200+ 个由你挑的模型、默认就有的深度 lorebooks 和 presets，以及一把还能运行你编程智能体的密钥。那扇好进的门，加上门后的超集。",
@@ -1355,6 +1391,7 @@
       },
       "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
         "TITLE": "如何把 {appName} 接入 Nevika",
+        "META_TITLE": "如何把 {appName} 接入 Nevika",
         "DESCRIPTION": "Nevika 接受任意 OpenAI 兼容端点作为自定义代理。这里给出一分钟的配置流程、该选哪个模型，以及大家最常撞到的两个报错。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "<nevika>Nevika</nevika> 是一个带长期记忆和上千个社区角色的 AI 角色扮演平台。它不托管模型，所以需要一个端点来发送提示词。Nevika 做了一个 <setup>{appName} 配置页面</setup>，base URL 已经预填好，所以大约一分钟就能搞定。",
@@ -1369,6 +1406,7 @@
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "服务器标签现在能缩短你的免费模型等待时间",
+        "META_TITLE": "服务器标签现在能缩短你的免费模型等待时间",
         "DESCRIPTION": "佩戴 {appName} 的 Discord 标签，可将免费模型的限流窗口缩短 25%：原本每分钟只能调用一次的模型，现在每 45 秒就能调用一次。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "{appName} 上的<post_free_models_aggregated>免费模型</post_free_models_aggregated>限制为每分钟一次成功请求。这个限制的存在，是因为上游供应商在限制我们，而不是我们想让你等待。现在佩戴我们的 Discord 服务器标签，可以把属于你的那部分等待缩短 25%。",
@@ -1386,6 +1424,7 @@
       },
       "CONSENT_FOR_FREE_MODELS": {
         "TITLE": "免费模型现在需要你的同意",
+        "META_TITLE": "免费模型现在需要你的同意",
         "DESCRIPTION": "免费模型由可能将你的输入用于自身目的的提供商提供。现在你需要为每个模型确认一次。下面说明原因和方法。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "{appName} 上的免费模型之所以免费是有原因的：其背后的提供商可能将你发送的内容用于自身目的，例如训练他们的模型。欧盟数据保护法要求为此取得你的知情同意，因此每个免费模型现在都会在你使用前询问一次。这是对<post_where_your_requests_go>我们昨天推出的提供商标识</post_where_your_requests_go>的补充。",
@@ -1405,6 +1444,7 @@
       },
       "CONSENT_PER_PROVIDER": {
         "TITLE": "按提供商同意，适用于免费和付费模型",
+        "META_TITLE": "按提供商同意，适用于免费和付费模型",
         "DESCRIPTION": "{appName} 上的同意现在针对提供商而非免费模型，一次同意即覆盖该提供商提供的所有模型，无论付费还是免费。下面说明哪些提供商需要同意、如何同意或提出反对，以及 API 客户端会看到什么。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "自 10 月 16 日起，我们开始为每个免费模型征求一次你的同意，详见<post_consent_for_free_models>此前的这篇文章</post_consent_for_free_models>。这套机制现已被一个更简单、覆盖面更广的机制取代：你只需对每个<s>提供商</s>同意一次，该同意即适用于该提供商提供的所有模型。目前还不会拦截任何请求，你可以按自己的节奏完成设置。",
@@ -1426,6 +1466,7 @@
       },
       "BEST_JANITOR_AI_PROXY": {
         "TITLE": "2026 Janitor AI 代理推荐：免费与付费对比",
+        "META_TITLE": "2026 Janitor AI 代理推荐：免费与付费对比",
         "DESCRIPTION": "Janitor AI 里的代理是做什么的，什么样的代理适合角色扮演，免费和付费方案如何比较，以及 {appName} 适合与不适合的场景。",
         "META_DESCRIPTION": "Janitor AI 代理是什么，怎样的代理适合角色扮演，以及 2026 年免费与付费代理的真实对比。",
         "AUTHOR": "{appName} 团队",
@@ -1453,6 +1494,7 @@
       },
       "FREE_DEEPSEEK_API_KEY": {
         "TITLE": "2026 如何免费获取 DeepSeek API 密钥",
+        "META_TITLE": "2026 如何免费获取 DeepSeek API 密钥",
         "DESCRIPTION": "DeepSeek 官方 API 是收费的。本文介绍如何通过兼容 OpenAI 的密钥免费调用 DeepSeek 模型、有哪些限制，以及如何在代码、Janitor AI 或 SillyTavern 中使用。",
         "META_DESCRIPTION": "DeepSeek 官方 API 收费。获取一把免费密钥，通过兼容 OpenAI 的 API 调用 DeepSeek 模型，限制与设置一次讲清。",
         "AUTHOR": "{appName} 团队",
@@ -1478,6 +1520,7 @@
       },
       "FREE_AI_API": {
         "TITLE": "免费 LLM API（2026）：一个密钥调用超过 150 个 AI 模型",
+        "META_TITLE": "免费 LLM API（2026）：一个密钥调用超过 150 个 AI 模型",
         "DESCRIPTION": "通过一个兼容 OpenAI 的 API 免费调用的聊天、图像、嵌入和语音模型，有哪些限制，以及如何在两分钟内上手。",
         "META_DESCRIPTION": "免费 LLM API：一个兼容 OpenAI 的密钥即可调用超过 150 个聊天、图像、嵌入和语音模型。限制说明、示例，两分钟完成配置。",
         "AUTHOR": "{appName} 团队",
@@ -1503,6 +1546,7 @@
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "我们的同步引擎如何学会让 1,000 条通道保持诚实",
+        "META_TITLE": "我们的同步引擎如何学会让 1,000 条通道保持诚实",
         "DESCRIPTION": "new-api-sync 最初只是一个复制价格的脚本。十个月后，它会测试、定价并监管我们提供的每一条通道。本文介绍它做什么，以及它逐一补上的漏洞。",
         "AUTHOR": "{appName} 团队",
         "INTRO_P1": "{appName} 上的每个模型都由一条或多条通道提供，通道就是通往运行该模型的上游的一条路由。总得有东西来决定有哪些通道、它们能否正常工作、是否名副其实，以及成本是多少。这就是我们的开源同步引擎 <sync>new-api-sync</sync>。",
@@ -2854,7 +2898,8 @@
     "BADGE_VERIFIED_ON": "已在 {name} 验证",
     "AUP": "使用政策",
     "IMPRESSUM": "法律声明",
-    "CONSENTS": "同意"
+    "CONSENTS": "同意",
+    "COMMUNITY": "社区"
   },
   "PRIVACY": {
     "META": {
@@ -7335,5 +7380,24 @@
     "S_RANK_PRE": "在今年使用 UnoRouter 的 {users} 位用户中，你位列",
     "S_RANK_TEXT": "感谢有你。",
     "S_OUTRO_TITLE": "这就是你的 {year} 年"
+  },
+  "DISCORD": {
+    "META": {
+      "TITLE": "{appName} Discord 社区与支持",
+      "DESCRIPTION": "加入 {appName} Discord，获取技术支持、新模型动态、免费额度帮助和更新日志。绑定账号即可领取免费 API 余额。",
+      "KEYWORDS": "{appName} discord, {appName} 社区, {appName} 支持, 免费 AI API discord, Janitor AI 代理 discord"
+    },
+    "TITLE": "{appName} Discord",
+    "INTRO": "{appName} Discord 是团队与社区每天交流的地方。你可以在这里求助，第一时间了解新模型，并让免费额度在你的应用里跑起来。",
+    "JOIN": "加入 Discord",
+    "SUPPORT_TITLE": "技术支持",
+    "SUPPORT_DESC": "就账单、API 密钥或请求失败提交工单，工作人员会在这里回复你。",
+    "MODELS_TITLE": "模型动态",
+    "MODELS_DESC": "新模型、价格调整和更新日志会第一时间发布在服务器里，你也可以在这里申请想要的模型。",
+    "FREE_TITLE": "免费额度帮助",
+    "FREE_DESC": "让免费模型在 Janitor AI、SillyTavern 和其他应用中跑起来，并了解如何在繁忙的免费模型上跳过排队。",
+    "REWARDS_TITLE": "免费余额",
+    "REWARDS_DESC": "绑定你的 Discord 账号即可领取免费 API 余额，助力服务器或报告错误还能赚取更多。",
+    "REWARDS_LINK": "Discord 奖励如何运作"
   }
 }

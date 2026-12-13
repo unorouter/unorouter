@@ -15,6 +15,7 @@ export type StaticRoute = Exclude<
 export const pathnames = {
   "/": "/",
   "/contact": "/contact",
+  "/discord": "/discord",
   "/models": {
     de: "/modelle",
     fr: "/modeles",
