@@ -2302,7 +2302,6 @@ export const FOOTER_BADGES: {
     name: "FastD",
     alt: "Featured on FastD",
     width: 103,
-    follow: true,
   },
   {
     href: "https://skachat.xyz/?utm_source=badge",
@@ -2310,7 +2309,6 @@ export const FOOTER_BADGES: {
     name: "SkaChat",
     alt: "Featured on SkaChat",
     width: 103,
-    follow: true,
   },
   {
     href: "https://xlayers.dev/?utm_source=badge",
@@ -2318,7 +2316,6 @@ export const FOOTER_BADGES: {
     name: "Xlayers",
     alt: "Featured on Xlayers",
     width: 103,
-    follow: true,
   },
   {
     href: "https://upperstory.io/?utm_source=badge",
@@ -2326,7 +2323,6 @@ export const FOOTER_BADGES: {
     name: "Upperstory",
     alt: "Featured on Upperstory",
     width: 103,
-    follow: true,
   },
   {
     href: "https://xemvip.com/?utm_source=badge",
@@ -2334,7 +2330,6 @@ export const FOOTER_BADGES: {
     name: "XemVIP",
     alt: "Featured on XemVIP",
     width: 103,
-    follow: true,
   },
   {
     href: "https://zerocostai.pro",
