@@ -7,6 +7,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { loadPreviewFont } from "@/lib/theme/font-links";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 
@@ -14,9 +15,9 @@ export type PickerOption = {
   value: string;
   label: string;
   swatch?: string;
-  // CSS variable of a self-hosted font; the label renders in it once scrolled
+  // A self-hosted theme font; the label loads and renders in it once scrolled
   // into view, so opening the menu does not fetch every font file at once.
-  fontVar?: string;
+  font?: { id: string; family: string };
 };
 
 type Props = {
@@ -68,8 +69,8 @@ export function Picker(props: Props) {
                   style={{ backgroundColor: opt.swatch }}
                 />
               )}
-              {opt.fontVar ? (
-                <FontPreviewLabel label={opt.label} fontVar={opt.fontVar} />
+              {opt.font ? (
+                <FontPreviewLabel label={opt.label} font={opt.font} />
               ) : (
                 <span className="truncate">{opt.label}</span>
               )}
@@ -81,23 +82,28 @@ export function Picker(props: Props) {
   );
 }
 
-function FontPreviewLabel(props: { label: string; fontVar: string }) {
+function FontPreviewLabel(props: {
+  label: string;
+  font: { id: string; family: string };
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el || visible) return;
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) setVisible(true);
+      if (!entries.some((e) => e.isIntersecting)) return;
+      loadPreviewFont(props.font.id);
+      setVisible(true);
     });
     io.observe(el);
     return () => io.disconnect();
-  }, [visible]);
+  }, [visible, props.font.id]);
   return (
     <span
       ref={ref}
       className="truncate"
-      style={visible ? { fontFamily: `var(${props.fontVar})` } : undefined}
+      style={visible ? { fontFamily: `"${props.font.family}"` } : undefined}
     >
       {props.label}
     </span>

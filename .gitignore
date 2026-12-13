@@ -49,6 +49,7 @@ pnpm-lock.yaml
 # generated
 *d.json.ts
 public/search-index.*.json
+/public/theme-fonts/
 
 # claude
 .claude

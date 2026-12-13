@@ -4,8 +4,7 @@ import { ClientRuntimeGuards } from "@/components/provider/app/client-runtime-gu
 import { InteractiveWidgetMeta } from "@/components/provider/app/interactive-widget-meta";
 import { SwRegister } from "@/components/provider/app/sw-register";
 import { Providers } from "@/components/provider/providers";
-import { buildThemeCss, googleFontHref } from "@/lib/theme/build-css";
-import { allFontVariablesClass } from "@/lib/theme/fonts";
+import { buildThemeCss, themeFontHrefs } from "@/lib/theme/build-css";
 import { migrateTheme } from "@/lib/theme/migrate";
 import { INITIAL_USER_THEME, USER_THEME_KEY } from "@/lib/theme/theme-types";
 import { APP_VALUES } from "@/lib/config/constants";
@@ -105,7 +104,7 @@ export default async function LocaleLayout(props: Props) {
   const rawTheme = await getCookieValue<unknown>(USER_THEME_KEY);
   const userTheme = rawTheme === undefined ? undefined : migrateTheme(rawTheme);
   const themeCss = userTheme ? buildThemeCss(userTheme) : DEFAULT_THEME_CSS;
-  const fontHref = userTheme ? googleFontHref(userTheme) : null;
+  const fontHrefs = userTheme ? themeFontHrefs(userTheme) : [];
 
   return (
     <html lang={params.locale} suppressHydrationWarning>
@@ -120,12 +119,12 @@ export default async function LocaleLayout(props: Props) {
         {/* Plain style, no href/precedence: React's float cache discards the
             textContent UserThemeProvider mutates for live edits. */}
         <style id="user-theme" dangerouslySetInnerHTML={{ __html: themeCss }} />
-        {fontHref && (
-          <link id="user-theme-font" rel="stylesheet" href={fontHref} />
-        )}
+        {fontHrefs.map((href) => (
+          <link key={href} rel="stylesheet" href={href} data-theme-font="" />
+        ))}
       </head>
       <body
-        className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${allFontVariablesClass} flex min-h-dvh flex-col font-sans antialiased`}
+        className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} flex min-h-dvh flex-col font-sans antialiased`}
       >
         <JsonLd id="organization-jsonld" data={buildOrganizationSchema()} />
         <JsonLd id="website-jsonld" data={buildWebSiteSchema(params.locale)} />

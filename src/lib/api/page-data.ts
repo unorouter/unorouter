@@ -1,5 +1,9 @@
 import { env } from "@/lib/config/env";
 import { getRankings, getTopUpInfo, type PricingCatalogData } from "@/openapi";
+import {
+  comparePresets,
+  popularPairs,
+} from "@/components/pages/navbar/models/compare/compare-presets";
 import { sortModels } from "@/lib/api/model-sort";
 import { queryKeys } from "@/lib/react-query/keys";
 import { hasRealVendor, modelMatchesSlug, unwrap } from "@/lib/utils/base";
@@ -85,19 +89,6 @@ export async function getTrendingModels(limit: number) {
     .slice(0, limit);
 }
 
-async function seedCatalogClient() {
-  const qc = new QueryClient();
-  const [browse, rankings, perf] = await Promise.all([
-    getCatalog(true),
-    fetchRankings("week").catch(() => null),
-    fetchPerfSummary(24).catch(() => null),
-  ]);
-  qc.setQueryData(queryKeys.pricingBrowse(), browse);
-  qc.setQueryData(queryKeys.rankings("week"), rankings);
-  qc.setQueryData(queryKeys.perfMetricsSummary(24), perf);
-  return { qc, browse };
-}
-
 // Only the first screen of the table ships in the HTML. Dehydrating the whole
 // catalog plus rankings and perf put about 680 KB of JSON into every response,
 // so the browser fetches the rest after hydration.
@@ -136,9 +127,19 @@ export async function getModelsPageData() {
   };
 }
 
+// Only the preset cards and popular pairs, the picker loads the catalog on open.
 export async function getCompareLandingData() {
-  const seeded = await seedCatalogClient();
-  return { dehydrated: dehydrate(seeded.qc) };
+  const [catalog, rankings] = await Promise.all([
+    getCatalog(true),
+    fetchRankings("week").catch(() => null),
+  ]);
+  const rankMap = new Map(
+    (rankings?.models ?? []).map((row) => [row.model_name, row]),
+  );
+  return {
+    presets: comparePresets(catalog.models, rankMap),
+    pairs: popularPairs(catalog.models),
+  };
 }
 
 // Never dehydrate the full catalog here, it was 600 KB of every pair page.

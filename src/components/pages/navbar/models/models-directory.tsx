@@ -1,5 +1,6 @@
-import { Link } from "@/i18n/navigation";
+import { localeUrl } from "@/i18n/navigation";
 import { hasRealVendor, modelHref, vendorSlug } from "@/lib/utils/base";
+import type { Locale } from "next-intl";
 
 type DirectoryModel = { model_name: string; vendor: string };
 
@@ -25,7 +26,10 @@ export function directoryModels(models: readonly DirectoryModel[]) {
     }));
 }
 
+// Over a thousand links for crawlers: plain anchors with the styling on the
+// container, since a next-intl Link costs a lazy flight row per item.
 export function ModelsDirectory(props: {
+  locale: Locale;
   title: string;
   groups: ReturnType<typeof directoryModels>;
 }) {
@@ -36,31 +40,30 @@ export function ModelsDirectory(props: {
         <h2 className="text-muted-foreground mb-4 text-sm font-bold tracking-wider uppercase">
           {props.title}
         </h2>
-        <div className="columns-2 gap-6 md:columns-3 lg:columns-4 xl:columns-5">
+        <div className="text-muted-foreground [&_a:hover]:text-foreground [&_h3]:text-foreground columns-2 gap-6 text-xs md:columns-3 lg:columns-4 xl:columns-5 [&_h3]:mb-1 [&_h3]:font-semibold [&_h3_a:hover]:underline [&_li]:mb-0.5 [&_li]:truncate [&_ul]:mb-4">
           {props.groups.map((group) => (
-            <div key={group.vendor} className="mb-4 break-inside-avoid">
-              <h3 className="mb-1 text-xs font-semibold">
-                <Link
-                  href={{
+            <div key={group.vendor} className="break-inside-avoid">
+              <h3>
+                <a
+                  href={localeUrl(props.locale, {
                     pathname: "/models/[...slug]",
                     params: { slug: [vendorSlug(group.vendor)] },
-                  }}
-                  prefetch={false}
-                  className="hover:underline"
+                  })}
                 >
                   {group.vendor}
-                </Link>
+                </a>
               </h3>
-              <ul className="space-y-0.5">
+              <ul>
                 {group.models.map((name) => (
-                  <li key={name} className="truncate">
-                    <Link
-                      href={modelHref(name, group.vendor)}
-                      prefetch={false}
-                      className="text-muted-foreground hover:text-foreground text-xs transition-colors"
+                  <li key={name}>
+                    <a
+                      href={localeUrl(
+                        props.locale,
+                        modelHref(name, group.vendor),
+                      )}
                     >
                       {name}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>

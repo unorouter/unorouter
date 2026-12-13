@@ -103,6 +103,7 @@ export default async function Page(props: {
       <ModelsPage firstScreen={data.firstScreen} />
 
       <ModelsDirectory
+        locale={locale}
         title={t("MODELS.DIRECTORY_TITLE")}
         groups={copy.directory.groups}
       />

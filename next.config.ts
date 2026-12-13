@@ -148,6 +148,25 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Font files are named by content hash; the per font CSS keeps its name.
+      {
+        source: "/theme-fonts/:file*.woff2",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/theme-fonts/:file*.css",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=86400",
+          },
+        ],
+      },
       // A cached SW serves a stale precache manifest that 404s after a deploy.
       {
         source: "/sw-worker/:path*",

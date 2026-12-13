@@ -3,14 +3,14 @@
 import {
   buildBackgroundCss,
   buildThemeCss,
-  googleFontHref,
+  themeFontHrefs,
 } from "@/lib/theme/build-css";
+import { syncThemeFontLinks } from "@/lib/theme/font-links";
 import { themeBackgroundAtoms, userThemeAtom } from "@/lib/theme/theme-store";
 import { useAtomValue } from "jotai";
 import { useEffect } from "react";
 
 const BG_STYLE_ID = "user-theme-bg";
-const FONT_LINK_ID = "user-theme-font";
 
 export function UserThemeProvider(props: { children: React.ReactNode }) {
   const theme = useAtomValue(userThemeAtom);
@@ -27,21 +27,7 @@ export function UserThemeProvider(props: { children: React.ReactNode }) {
   }, [theme]);
 
   useEffect(() => {
-    const href = googleFontHref(theme);
-    const existing = document.getElementById(FONT_LINK_ID);
-    if (!href) {
-      existing?.remove();
-      return;
-    }
-    if (existing instanceof HTMLLinkElement) {
-      if (existing.href !== href) existing.href = href;
-      return;
-    }
-    const link = document.createElement("link");
-    link.id = FONT_LINK_ID;
-    link.rel = "stylesheet";
-    link.href = href;
-    document.head.appendChild(link);
+    syncThemeFontLinks(themeFontHrefs(theme));
   }, [theme]);
 
   useEffect(() => {

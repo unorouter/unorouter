@@ -99,7 +99,7 @@ function FontField(props: {
     ...FONT_OPTIONS.filter((f) => f.kinds.includes(kind)).map((f) => ({
       value: f.id,
       label: f.label,
-      fontVar: f.varName,
+      font: { id: f.id, family: f.family },
     })),
     { value: CUSTOM, label: t("THEME.FONT_CUSTOM") },
   ];
