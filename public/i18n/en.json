@@ -457,8 +457,9 @@
         "TITLE": "Compare AI Models - {appName}",
         "DESCRIPTION": "Compare AI models side by side on {appName}: pricing, context length, capabilities, latency and usage. Start from flagship, affordable or coding presets.",
         "KEYWORDS": "compare AI models, model comparison, LLM comparison, AI pricing",
-        "TITLE_COMBO": "{models} - AI Model Comparison",
-        "DESCRIPTION_COMBO": "Compare {models} on key metrics including price, context length, capabilities and usage."
+        "TITLE_COMBO": "{models} Comparison",
+        "DESCRIPTION_COMBO": "Compare {models} on key metrics including price, context length, capabilities and usage.",
+        "DESCRIPTION_PAIR": "{a} vs {b} compared on price per million tokens ({aIn} vs {bIn} input, {aOut} vs {bOut} output), context window ({aCtx} vs {bCtx}), speed, uptime and capabilities."
       },
       "OVERVIEW": "Overview",
       "PRICING": "Pricing",
@@ -472,7 +473,28 @@
       "CLEAR": "Clear",
       "FROM": "from",
       "SELECT_MODEL": "Select a model",
-      "POPULAR": "Popular comparisons"
+      "POPULAR": "Popular comparisons",
+      "PROVIDERS": "Providers",
+      "SUMMARY": {
+        "HEADING": "Which is better, {a} or {b}?",
+        "PRICE_CHEAPER": "{cheaper} is the cheaper model. It costs {cIn} per million input tokens and {cOut} per million output tokens, compared with {pIn} and {pOut} for {pricier}. At a typical mix of three input tokens per output token, {pricier} costs {ratio} times as much.",
+        "PRICE_SPLIT": "Neither model is cheaper on both sides. {inWinner} costs less for input at {inLow} per million tokens against {inHigh}, while {outWinner} costs less for output at {outLow} per million tokens against {outHigh}.",
+        "PRICE_SAME": "Both models cost the same, {in} per million input tokens and {out} per million output tokens.",
+        "FREE": "{name} is free to use on {appName}.",
+        "CONTEXT_BIGGER": "{bigger} accepts up to {bigCtx} tokens of context, {ratio} times the {smallCtx} of {smaller}, so longer documents and conversations fit into one request.",
+        "CONTEXT_SAME": "Both models accept up to {ctx} tokens of context.",
+        "MAX_OUTPUT": "{a} can write up to {aOut} tokens in one reply and {b} up to {bOut}.",
+        "CAPS_ONLY": "Only {name} supports {features}.",
+        "CAPS_BOTH": "Both models support {features}.",
+        "LATENCY": "Over the last 24 hours {faster} responded faster on {appName}, with an average latency of {fastMs} against {slowMs} for {slower}.",
+        "UPTIME": "Measured uptime over the last 24 hours was {aUp} for {a} and {bUp} for {b}.",
+        "PROVIDERS": "On {appName}, {a} is served by {aCount, plural, one {# provider} other {# providers}} and {b} by {bCount, plural, one {# provider} other {# providers}}.",
+        "USAGE": "In the past week {a} processed {aTok} tokens on {appName} and {b} processed {bTok}.",
+        "TABLE_HEADING": "Specs and prices side by side",
+        "DETAILS_HEADING": "Model details",
+        "DETAILS_LINK": "{name} pricing, providers and specs",
+        "MORE_HEADING": "More comparisons"
+      }
     },
     "LIST": {
       "TOKENS": "tokens",

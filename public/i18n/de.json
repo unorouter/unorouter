@@ -457,8 +457,9 @@
         "TITLE": "KI-Modelle vergleichen - {appName}",
         "DESCRIPTION": "Vergleiche KI-Modelle nebeneinander auf {appName}: Preise, Kontextlänge, Fähigkeiten, Latenz und Nutzung. Starte mit Presets für Flaggschiff, günstig oder Coding.",
         "KEYWORDS": "KI-Modelle vergleichen, Modellvergleich, LLM-Vergleich, KI-Preise",
-        "TITLE_COMBO": "{models} - KI-Modellvergleich",
-        "DESCRIPTION_COMBO": "Vergleiche {models} nach Preis, Kontextlänge, Fähigkeiten und Nutzung."
+        "TITLE_COMBO": "{models} im Vergleich",
+        "DESCRIPTION_COMBO": "Vergleiche {models} nach Preis, Kontextlänge, Fähigkeiten und Nutzung.",
+        "DESCRIPTION_PAIR": "{a} und {b} im Vergleich nach Preis pro Million Tokens ({aIn} vs. {bIn} Eingabe, {aOut} vs. {bOut} Ausgabe), Kontextfenster ({aCtx} vs. {bCtx}), Geschwindigkeit, Verfügbarkeit und Funktionen."
       },
       "OVERVIEW": "Übersicht",
       "PRICING": "Preise",
@@ -472,7 +473,28 @@
       "CLEAR": "Leeren",
       "FROM": "von",
       "SELECT_MODEL": "Modell auswählen",
-      "POPULAR": "Beliebte Vergleiche"
+      "POPULAR": "Beliebte Vergleiche",
+      "PROVIDERS": "Anbieter",
+      "SUMMARY": {
+        "HEADING": "Was ist besser, {a} oder {b}?",
+        "PRICE_CHEAPER": "{cheaper} ist das günstigere Modell. Es kostet {cIn} pro Million Eingabe-Tokens und {cOut} pro Million Ausgabe-Tokens, gegenüber {pIn} und {pOut} bei {pricier}. Bei einem typischen Verhältnis von drei Eingabe-Tokens pro Ausgabe-Token kostet {pricier} das {ratio}-Fache.",
+        "PRICE_SPLIT": "Keines der Modelle ist auf beiden Seiten günstiger. {inWinner} kostet bei der Eingabe weniger, {inLow} pro Million Tokens statt {inHigh}, während {outWinner} bei der Ausgabe günstiger ist, {outLow} pro Million Tokens statt {outHigh}.",
+        "PRICE_SAME": "Beide Modelle kosten gleich viel, {in} pro Million Eingabe-Tokens und {out} pro Million Ausgabe-Tokens.",
+        "FREE": "{name} ist auf {appName} kostenlos nutzbar.",
+        "CONTEXT_BIGGER": "{bigger} verarbeitet bis zu {bigCtx} Tokens Kontext, das {ratio}-Fache der {smallCtx} von {smaller}, und bringt damit längere Dokumente und Unterhaltungen in einer Anfrage unter.",
+        "CONTEXT_SAME": "Beide Modelle verarbeiten bis zu {ctx} Tokens Kontext.",
+        "MAX_OUTPUT": "{a} schreibt bis zu {aOut} Tokens in einer Antwort, {b} bis zu {bOut}.",
+        "CAPS_ONLY": "Nur {name} unterstützt {features}.",
+        "CAPS_BOTH": "Beide Modelle unterstützen {features}.",
+        "LATENCY": "In den letzten 24 Stunden antwortete {faster} auf {appName} schneller, mit einer durchschnittlichen Latenz von {fastMs} gegenüber {slowMs} bei {slower}.",
+        "UPTIME": "Die gemessene Verfügbarkeit der letzten 24 Stunden lag bei {aUp} für {a} und {bUp} für {b}.",
+        "PROVIDERS": "Auf {appName} wird {a} von {aCount, plural, one {# Anbieter} other {# Anbietern}} bereitgestellt und {b} von {bCount, plural, one {# Anbieter} other {# Anbietern}}.",
+        "USAGE": "In der vergangenen Woche verarbeitete {a} auf {appName} {aTok} Tokens und {b} {bTok}.",
+        "TABLE_HEADING": "Daten und Preise im direkten Vergleich",
+        "DETAILS_HEADING": "Modelldetails",
+        "DETAILS_LINK": "{name} Preise, Anbieter und Daten",
+        "MORE_HEADING": "Weitere Vergleiche"
+      }
     },
     "LIST": {
       "TOKENS": "Tokens",

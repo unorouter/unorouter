@@ -457,8 +457,9 @@
         "TITLE": "Bandingkan Model AI - {appName}",
         "DESCRIPTION": "Bandingkan model AI berdampingan di {appName}: harga, panjang konteks, kemampuan, latensi, dan penggunaan. Mulai dari preset model unggulan, terjangkau, atau coding.",
         "KEYWORDS": "bandingkan model AI, perbandingan model, perbandingan LLM, harga AI",
-        "TITLE_COMBO": "{models} - Perbandingan Model AI",
-        "DESCRIPTION_COMBO": "Bandingkan {models} berdasarkan harga, panjang konteks, kemampuan, dan penggunaan."
+        "TITLE_COMBO": "Perbandingan {models}",
+        "DESCRIPTION_COMBO": "Bandingkan {models} berdasarkan harga, panjang konteks, kemampuan, dan penggunaan.",
+        "DESCRIPTION_PAIR": "Perbandingan {a} dan {b} berdasarkan harga per juta token ({aIn} dan {bIn} input, {aOut} dan {bOut} output), jendela konteks ({aCtx} dan {bCtx}), kecepatan, uptime, dan kemampuan."
       },
       "OVERVIEW": "Ringkasan",
       "PRICING": "Harga",
@@ -472,7 +473,28 @@
       "CLEAR": "Bersihkan",
       "FROM": "oleh",
       "SELECT_MODEL": "Pilih model",
-      "POPULAR": "Perbandingan populer"
+      "POPULAR": "Perbandingan populer",
+      "PROVIDERS": "Penyedia",
+      "SUMMARY": {
+        "HEADING": "Mana yang lebih baik, {a} atau {b}?",
+        "PRICE_CHEAPER": "{cheaper} adalah model yang lebih murah. Harganya {cIn} per juta token input dan {cOut} per juta token output, dibandingkan {pIn} dan {pOut} untuk {pricier}. Dengan rasio umum tiga token input untuk setiap token output, biaya {pricier} {ratio} kali lipat.",
+        "PRICE_SPLIT": "Tidak ada model yang lebih murah di kedua sisi. {inWinner} lebih murah untuk input, {inLow} per juta token dibandingkan {inHigh}, sedangkan {outWinner} lebih murah untuk output, {outLow} per juta token dibandingkan {outHigh}.",
+        "PRICE_SAME": "Kedua model berharga sama, {in} per juta token input dan {out} per juta token output.",
+        "FREE": "{name} bisa dipakai gratis di {appName}.",
+        "CONTEXT_BIGGER": "{bigger} menerima hingga {bigCtx} token konteks, {ratio} kali dari {smallCtx} milik {smaller}, sehingga dokumen dan percakapan yang lebih panjang muat dalam satu permintaan.",
+        "CONTEXT_SAME": "Kedua model menerima hingga {ctx} token konteks.",
+        "MAX_OUTPUT": "{a} bisa menulis hingga {aOut} token dalam satu jawaban dan {b} hingga {bOut}.",
+        "CAPS_ONLY": "Hanya {name} yang mendukung {features}.",
+        "CAPS_BOTH": "Kedua model mendukung {features}.",
+        "LATENCY": "Dalam 24 jam terakhir {faster} merespons lebih cepat di {appName}, dengan latensi rata-rata {fastMs} dibandingkan {slowMs} untuk {slower}.",
+        "UPTIME": "Uptime terukur dalam 24 jam terakhir adalah {aUp} untuk {a} dan {bUp} untuk {b}.",
+        "PROVIDERS": "Di {appName}, {a} dilayani oleh {aCount, plural, other {# penyedia}} dan {b} oleh {bCount, plural, other {# penyedia}}.",
+        "USAGE": "Dalam seminggu terakhir {a} memproses {aTok} token di {appName} dan {b} memproses {bTok}.",
+        "TABLE_HEADING": "Spesifikasi dan harga berdampingan",
+        "DETAILS_HEADING": "Detail model",
+        "DETAILS_LINK": "{name}, harga, penyedia, dan spesifikasi",
+        "MORE_HEADING": "Perbandingan lainnya"
+      }
     },
     "LIST": {
       "TOKENS": "token",

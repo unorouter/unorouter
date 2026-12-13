@@ -457,8 +457,9 @@
         "TITLE": "AIモデルを比較 - {appName}",
         "DESCRIPTION": "{appName} で AI モデルを並べて比較。価格、コンテキスト長、機能、レイテンシ、利用状況を一覧でき、フラッグシップ、低価格、コーディングのプリセットから始められます。",
         "KEYWORDS": "AIモデル比較, モデル比較, LLM比較, AI価格",
-        "TITLE_COMBO": "{models} - AIモデル比較",
-        "DESCRIPTION_COMBO": "{models}を価格、コンテキスト長、機能、利用状況で比較。"
+        "TITLE_COMBO": "{models} 比較",
+        "DESCRIPTION_COMBO": "{models}を価格、コンテキスト長、機能、利用状況で比較。",
+        "DESCRIPTION_PAIR": "{a}と{b}を、100万トークンあたりの料金（入力{aIn}対{bIn}、出力{aOut}対{bOut}）、コンテキストウィンドウ（{aCtx}対{bCtx}）、速度、稼働率、機能で比較します。"
       },
       "OVERVIEW": "概要",
       "PRICING": "価格",
@@ -472,7 +473,28 @@
       "CLEAR": "クリア",
       "FROM": "提供",
       "SELECT_MODEL": "モデルを選択",
-      "POPULAR": "人気の比較"
+      "POPULAR": "人気の比較",
+      "PROVIDERS": "プロバイダー",
+      "SUMMARY": {
+        "HEADING": "{a}と{b}、どちらを選ぶべきか",
+        "PRICE_CHEAPER": "{cheaper}のほうが安価なモデルです。入力100万トークンあたり{cIn}、出力100万トークンあたり{cOut}で、{pricier}は{pIn}と{pOut}です。出力1トークンに対して入力3トークンという一般的な比率では、{pricier}の費用は{ratio}倍になります。",
+        "PRICE_SPLIT": "入力と出力の両方で安いモデルはありません。入力は{inWinner}のほうが安く、100万トークンあたり{inLow}対{inHigh}です。出力は{outWinner}のほうが安く、100万トークンあたり{outLow}対{outHigh}です。",
+        "PRICE_SAME": "両モデルの料金は同じで、入力100万トークンあたり{in}、出力100万トークンあたり{out}です。",
+        "FREE": "{name}は{appName}で無料で利用できます。",
+        "CONTEXT_BIGGER": "{bigger}は最大{bigCtx}トークンのコンテキストを扱え、{smaller}の{smallCtx}の{ratio}倍です。長い文書や会話も1回のリクエストに収まります。",
+        "CONTEXT_SAME": "両モデルとも最大{ctx}トークンのコンテキストを扱えます。",
+        "MAX_OUTPUT": "1回の応答で{a}は最大{aOut}トークン、{b}は最大{bOut}トークンを出力できます。",
+        "CAPS_ONLY": "{features}に対応しているのは{name}だけです。",
+        "CAPS_BOTH": "両モデルとも{features}に対応しています。",
+        "LATENCY": "過去24時間、{appName}では{faster}のほうが速く応答し、平均レイテンシは{fastMs}でした。{slower}は{slowMs}です。",
+        "UPTIME": "過去24時間に計測した稼働率は、{a}が{aUp}、{b}が{bUp}でした。",
+        "PROVIDERS": "{appName}では、{a}は{aCount, plural, other {#社}}のプロバイダー、{b}は{bCount, plural, other {#社}}のプロバイダーから提供されています。",
+        "USAGE": "過去1週間に{appName}で{a}は{aTok}トークン、{b}は{bTok}トークンを処理しました。",
+        "TABLE_HEADING": "仕様と料金の比較表",
+        "DETAILS_HEADING": "モデルの詳細",
+        "DETAILS_LINK": "{name}の料金、プロバイダー、仕様",
+        "MORE_HEADING": "その他の比較"
+      }
     },
     "LIST": {
       "TOKENS": "トークン",

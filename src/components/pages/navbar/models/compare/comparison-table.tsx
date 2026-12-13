@@ -16,10 +16,15 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { modelHref } from "@/lib/utils/base";
 import { formatMsDate } from "@/lib/utils/format/date";
-import { formatTokenCount, formatTokens } from "@/lib/utils/format/number";
+import {
+  formatPct,
+  formatTokenCount,
+  formatTokens,
+} from "@/lib/utils/format/number";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { MODALITY } from "../detail/header/model-modality-chip";
+import { compareName } from "./compare-text";
 
 function ModalityIcons(props: { modalities: string[] }) {
   if (props.modalities.length === 0)
@@ -57,10 +62,17 @@ type Row = {
 
 type Section = { title: string; rows: Row[] };
 
+export type ComparePerf = Pick<
+  ModelSummary,
+  "model_name" | "avg_latency_ms" | "avg_tps"
+>;
+export type CompareRank = Pick<RankedModel, "model_name" | "total_tokens">;
+
 export function ComparisonTable(props: {
   models: PricingCatalogModel[];
-  rankMap: Map<string, RankedModel>;
-  perfMap: Map<string, ModelSummary>;
+  rankMap: Map<string, CompareRank>;
+  perfMap: Map<string, ComparePerf>;
+  providerMap: Map<string, number>;
   onRemove: (name: string) => void;
 }) {
   const t = useTranslations();
@@ -156,6 +168,17 @@ export function ComparisonTable(props: {
           },
           best: (m) => perf(m)?.avg_tps ?? null,
         },
+        {
+          label: t("MODELS.TABLE.UPTIME"),
+          render: (m) =>
+            typeof m.uptime_24h === "number" ? formatPct(m.uptime_24h, 1) : "-",
+          best: (m) => m.uptime_24h ?? null,
+        },
+        {
+          label: t("MODELS.COMPARE.PROVIDERS"),
+          render: (m) => props.providerMap.get(m.model_name) || "-",
+          best: (m) => props.providerMap.get(m.model_name) || null,
+        },
       ],
     },
     {
@@ -200,10 +223,6 @@ export function ComparisonTable(props: {
     },
   ];
 
-  const gridCols = {
-    gridTemplateColumns: `minmax(9rem,1fr) repeat(${models.length}, minmax(10rem,1fr))`,
-  };
-
   const bestNameFor = (row: Row): string | null => {
     if (!row.best || !highlight) return null;
     let bestName: string | null = null;
@@ -229,71 +248,84 @@ export function ComparisonTable(props: {
       </div>
 
       <div className="overflow-x-auto">
-        <div className="min-w-fit">
-          <div
-            className="border-border grid items-end gap-3 border-b pb-3"
-            style={gridCols}
-          >
-            <span />
-            {models.map((m) => (
-              <div key={m.model_name} className="flex flex-col gap-1">
-                <div className="flex items-center justify-between gap-2">
-                  <VendorIcon vendor={m.vendor} size={20} />
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    onClick={() => props.onRemove(m.model_name)}
-                    aria-label={t("MODELS.COMPARE.REMOVE")}
-                    className="h-6 w-6"
-                  >
-                    <Icon name="x" className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
-                <Link
-                  href={modelHref(m.model_name, m.vendor)}
-                  prefetch={false}
-                  className="hover:decoration-foreground truncate font-mono text-sm font-medium underline decoration-transparent underline-offset-4"
+        <table className="w-full min-w-fit border-collapse text-left">
+          <thead>
+            <tr className="border-border border-b">
+              <td className="w-36 pb-3" />
+              {models.map((m) => (
+                <th
+                  key={m.model_name}
+                  scope="col"
+                  className="min-w-40 pb-3 align-bottom font-normal"
                 >
-                  {m.model_name}
-                </Link>
-              </div>
-            ))}
-          </div>
-
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <VendorIcon vendor={m.vendor} size={20} />
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        onClick={() => props.onRemove(m.model_name)}
+                        aria-label={t("MODELS.COMPARE.REMOVE")}
+                        className="h-6 w-6"
+                      >
+                        <Icon name="x" className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                    <Link
+                      href={modelHref(m.model_name, m.vendor)}
+                      prefetch={false}
+                      className="hover:decoration-foreground truncate text-sm font-medium underline decoration-transparent underline-offset-4"
+                    >
+                      {compareName(m)}
+                    </Link>
+                    <span className="text-muted-foreground truncate font-mono text-xs">
+                      {m.model_name}
+                    </span>
+                  </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
           {sections.map((section) => (
-            <div key={section.title}>
-              <div className="text-muted-foreground px-1 pt-5 pb-2 font-mono text-xs font-medium uppercase">
-                {section.title}
-              </div>
+            <tbody key={section.title}>
+              <tr>
+                <th
+                  scope="colgroup"
+                  colSpan={models.length + 1}
+                  className="text-muted-foreground px-1 pt-5 pb-2 font-mono text-xs font-medium uppercase"
+                >
+                  {section.title}
+                </th>
+              </tr>
               {section.rows.map((row) => {
                 const best = bestNameFor(row);
                 return (
-                  <div
-                    key={row.label}
-                    className="border-border/40 grid items-center gap-3 border-b py-2.5"
-                    style={gridCols}
-                  >
-                    <span className="text-muted-foreground font-mono text-xs">
+                  <tr key={row.label} className="border-border/40 border-b">
+                    <th
+                      scope="row"
+                      className="text-muted-foreground py-2.5 pr-3 font-mono text-xs font-normal"
+                    >
                       {row.label}
-                    </span>
+                    </th>
                     {models.map((m) => (
-                      <div
-                        key={m.model_name}
-                        className={cn(
-                          "font-mono text-sm",
-                          best === m.model_name &&
-                            "rounded bg-emerald-500/10 px-1.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-400",
-                        )}
-                      >
-                        {row.render(m)}
-                      </div>
+                      <td key={m.model_name} className="py-2.5 pr-3">
+                        <div
+                          className={cn(
+                            "font-mono text-sm",
+                            best === m.model_name &&
+                              "inline-block rounded bg-emerald-500/10 px-1.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-400",
+                          )}
+                        >
+                          {row.render(m)}
+                        </div>
+                      </td>
                     ))}
-                  </div>
+                  </tr>
                 );
               })}
-            </div>
+            </tbody>
           ))}
-        </div>
+        </table>
       </div>
     </div>
   );

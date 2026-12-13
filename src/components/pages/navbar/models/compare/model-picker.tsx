@@ -18,6 +18,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import type { PricingCatalogModel } from "@/openapi";
+import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -38,7 +39,7 @@ function groupByType(
 }
 
 export function ModelPicker(props: {
-  models: PricingCatalogModel[];
+  models?: PricingCatalogModel[];
   selected: string[];
   onAdd: (name: string) => void;
   variant?: "button" | "slot";
@@ -47,8 +48,10 @@ export function ModelPicker(props: {
   const [open, setOpen] = useState(false);
   const [typeFilter, setTypeFilter] = useState<string | null>(null);
   const isSlot = props.variant === "slot";
+  // Pair pages ship no catalog, so the list loads when the picker first opens.
+  const catalog = usePricingBrowseQuery(open && !props.models);
 
-  const available = props.models.filter(
+  const available = (props.models ?? catalog.data?.models ?? []).filter(
     (m) => !props.selected.includes(m.model_name),
   );
   const byType = groupByType(available);

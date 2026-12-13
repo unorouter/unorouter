@@ -457,8 +457,9 @@
         "TITLE": "Porównaj modele AI - {appName}",
         "DESCRIPTION": "Porównuj modele AI obok siebie w {appName}: ceny, długość kontekstu, możliwości, opóźnienia i użycie. Zacznij od presetów flagowych, przystępnych lub do kodowania.",
         "KEYWORDS": "porównaj modele AI, porównanie modeli, porównanie LLM, ceny AI",
-        "TITLE_COMBO": "{models} - Porównanie modeli AI",
-        "DESCRIPTION_COMBO": "Porównaj {models} według ceny, długości kontekstu, możliwości i użycia."
+        "TITLE_COMBO": "Porównanie {models}",
+        "DESCRIPTION_COMBO": "Porównaj {models} według ceny, długości kontekstu, możliwości i użycia.",
+        "DESCRIPTION_PAIR": "Porównanie {a} i {b} pod względem ceny za milion tokenów ({aIn} wobec {bIn} na wejściu, {aOut} wobec {bOut} na wyjściu), okna kontekstu ({aCtx} wobec {bCtx}), szybkości, dostępności i możliwości."
       },
       "OVERVIEW": "Przegląd",
       "PRICING": "Ceny",
@@ -472,7 +473,28 @@
       "CLEAR": "Wyczyść",
       "FROM": "od",
       "SELECT_MODEL": "Wybierz model",
-      "POPULAR": "Popularne porównania"
+      "POPULAR": "Popularne porównania",
+      "PROVIDERS": "Dostawcy",
+      "SUMMARY": {
+        "HEADING": "Co lepsze, {a} czy {b}?",
+        "PRICE_CHEAPER": "{cheaper} jest tańszym modelem. Kosztuje {cIn} za milion tokenów wejściowych i {cOut} za milion tokenów wyjściowych, wobec {pIn} i {pOut} w przypadku {pricier}. Przy typowej proporcji trzech tokenów wejściowych na jeden wyjściowy {pricier} kosztuje {ratio} razy więcej.",
+        "PRICE_SPLIT": "Żaden z modeli nie jest tańszy po obu stronach. {inWinner} jest tańszy na wejściu, {inLow} za milion tokenów wobec {inHigh}, a {outWinner} jest tańszy na wyjściu, {outLow} za milion tokenów wobec {outHigh}.",
+        "PRICE_SAME": "Oba modele kosztują tyle samo, {in} za milion tokenów wejściowych i {out} za milion tokenów wyjściowych.",
+        "FREE": "{name} jest dostępny za darmo w {appName}.",
+        "CONTEXT_BIGGER": "{bigger} przyjmuje do {bigCtx} tokenów kontekstu, {ratio} razy więcej niż {smallCtx} w {smaller}, więc w jednym zapytaniu mieszczą się dłuższe dokumenty i rozmowy.",
+        "CONTEXT_SAME": "Oba modele przyjmują do {ctx} tokenów kontekstu.",
+        "MAX_OUTPUT": "{a} może napisać do {aOut} tokenów w jednej odpowiedzi, a {b} do {bOut}.",
+        "CAPS_ONLY": "Tylko {name} obsługuje {features}.",
+        "CAPS_BOTH": "Oba modele obsługują {features}.",
+        "LATENCY": "W ciągu ostatnich 24 godzin {faster} odpowiadał w {appName} szybciej, ze średnim opóźnieniem {fastMs} wobec {slowMs} w przypadku {slower}.",
+        "UPTIME": "Zmierzona dostępność w ciągu ostatnich 24 godzin wyniosła {aUp} dla {a} i {bUp} dla {b}.",
+        "PROVIDERS": "W {appName} {a} ma {aCount, plural, one {# dostawcę} few {# dostawców} many {# dostawców} other {# dostawcy}}, a {b} {bCount, plural, one {# dostawcę} few {# dostawców} many {# dostawców} other {# dostawcy}}.",
+        "USAGE": "W ostatnim tygodniu {a} przetworzył w {appName} {aTok} tokenów, a {b} {bTok}.",
+        "TABLE_HEADING": "Parametry i ceny obok siebie",
+        "DETAILS_HEADING": "Szczegóły modeli",
+        "DETAILS_LINK": "{name}, ceny, dostawcy i parametry",
+        "MORE_HEADING": "Więcej porównań"
+      }
     },
     "LIST": {
       "TOKENS": "tokenów",

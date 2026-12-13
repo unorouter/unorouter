@@ -457,8 +457,9 @@
         "TITLE": "對比 AI 模型 - {appName}",
         "DESCRIPTION": "在 {appName} 上並排比較各家 AI 模型的價格、上下文長度、能力、延遲與使用量。可以從旗艦、高性價比或程式設計這三類預設開始比較。",
         "KEYWORDS": "對比 AI 模型，模型對比，LLM 對比，AI 價格",
-        "TITLE_COMBO": "{models} - AI 模型對比",
-        "DESCRIPTION_COMBO": "按價格、上下文長度、能力和使用量對比 {models}。"
+        "TITLE_COMBO": "{models} 比較",
+        "DESCRIPTION_COMBO": "按價格、上下文長度、能力和使用量對比 {models}。",
+        "DESCRIPTION_PAIR": "從每百萬 token 價格（輸入 {aIn} 對 {bIn}，輸出 {aOut} 對 {bOut}）、上下文視窗（{aCtx} 對 {bCtx}）、速度、可用率和功能等方面比較 {a} 與 {b}。"
       },
       "OVERVIEW": "概覽",
       "PRICING": "價格",
@@ -472,7 +473,28 @@
       "CLEAR": "清除",
       "FROM": "來自",
       "SELECT_MODEL": "選擇一個模型",
-      "POPULAR": "熱門比較"
+      "POPULAR": "熱門比較",
+      "PROVIDERS": "供應商",
+      "SUMMARY": {
+        "HEADING": "{a} 和 {b}，哪個更好？",
+        "PRICE_CHEAPER": "{cheaper} 是較便宜的模型。每百萬輸入 token {cIn}，每百萬輸出 token {cOut}，而 {pricier} 分別為 {pIn} 和 {pOut}。以每 1 個輸出 token 對應 3 個輸入 token 的常見比例計算，{pricier} 的費用是其 {ratio} 倍。",
+        "PRICE_SPLIT": "兩個模型都不是在輸入和輸出上同時較便宜。{inWinner} 的輸入較便宜，每百萬 token {inLow}，相較 {inHigh}。{outWinner} 的輸出較便宜，每百萬 token {outLow}，相較 {outHigh}。",
+        "PRICE_SAME": "兩個模型價格相同，每百萬輸入 token {in}，每百萬輸出 token {out}。",
+        "FREE": "{name} 可在 {appName} 上免費使用。",
+        "CONTEXT_BIGGER": "{bigger} 最多支援 {bigCtx} token 的上下文，是 {smaller} 的 {smallCtx} 的 {ratio} 倍，單次請求可放入更長的文件和對話。",
+        "CONTEXT_SAME": "兩個模型都支援最多 {ctx} token 的上下文。",
+        "MAX_OUTPUT": "單次回覆中，{a} 最多可輸出 {aOut} token，{b} 最多 {bOut} token。",
+        "CAPS_ONLY": "只有 {name} 支援{features}。",
+        "CAPS_BOTH": "兩個模型都支援{features}。",
+        "LATENCY": "過去 24 小時內，{faster} 在 {appName} 上回應較快，平均延遲為 {fastMs}，而 {slower} 為 {slowMs}。",
+        "UPTIME": "過去 24 小時測得的可用率，{a} 為 {aUp}，{b} 為 {bUp}。",
+        "PROVIDERS": "在 {appName} 上，{a} 由 {aCount, plural, other {# 家}}供應商提供，{b} 由 {bCount, plural, other {# 家}}供應商提供。",
+        "USAGE": "過去一週，{a} 在 {appName} 上處理了 {aTok} token，{b} 處理了 {bTok} token。",
+        "TABLE_HEADING": "規格與價格對照",
+        "DETAILS_HEADING": "模型詳情",
+        "DETAILS_LINK": "{name} 價格、供應商與規格",
+        "MORE_HEADING": "更多比較"
+      }
     },
     "LIST": {
       "TOKENS": "Token",

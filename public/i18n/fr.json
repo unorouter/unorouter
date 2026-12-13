@@ -457,8 +457,9 @@
         "TITLE": "Comparer les modèles IA - {appName}",
         "DESCRIPTION": "Comparez les modèles d'IA côte à côte sur {appName} : prix, longueur de contexte, capacités, latence et usage. Partez des presets phares, abordables ou code.",
         "KEYWORDS": "comparer modèles IA, comparaison de modèles, comparaison LLM, tarifs IA",
-        "TITLE_COMBO": "{models} - Comparaison de modèles IA",
-        "DESCRIPTION_COMBO": "Comparez {models} par prix, longueur de contexte, capacités et usage."
+        "TITLE_COMBO": "Comparatif {models}",
+        "DESCRIPTION_COMBO": "Comparez {models} par prix, longueur de contexte, capacités et usage.",
+        "DESCRIPTION_PAIR": "{a} et {b} comparés sur le prix par million de tokens ({aIn} contre {bIn} en entrée, {aOut} contre {bOut} en sortie), la fenêtre de contexte ({aCtx} contre {bCtx}), la vitesse, la disponibilité et les capacités."
       },
       "OVERVIEW": "Aperçu",
       "PRICING": "Tarifs",
@@ -472,7 +473,28 @@
       "CLEAR": "Effacer",
       "FROM": "de",
       "SELECT_MODEL": "Sélectionner un modèle",
-      "POPULAR": "Comparaisons populaires"
+      "POPULAR": "Comparaisons populaires",
+      "PROVIDERS": "Fournisseurs",
+      "SUMMARY": {
+        "HEADING": "{a} ou {b}, lequel choisir ?",
+        "PRICE_CHEAPER": "{cheaper} est le modèle le moins cher. Il coûte {cIn} par million de tokens en entrée et {cOut} par million de tokens en sortie, contre {pIn} et {pOut} pour {pricier}. Avec un mélange typique de trois tokens en entrée pour un token en sortie, {pricier} coûte {ratio} fois plus.",
+        "PRICE_SPLIT": "Aucun des deux modèles n'est moins cher sur les deux postes. {inWinner} coûte moins en entrée, {inLow} par million de tokens contre {inHigh}, tandis que {outWinner} coûte moins en sortie, {outLow} par million de tokens contre {outHigh}.",
+        "PRICE_SAME": "Les deux modèles coûtent le même prix, {in} par million de tokens en entrée et {out} par million de tokens en sortie.",
+        "FREE": "{name} est utilisable gratuitement sur {appName}.",
+        "CONTEXT_BIGGER": "{bigger} accepte jusqu'à {bigCtx} tokens de contexte, soit {ratio} fois les {smallCtx} de {smaller}, ce qui permet de traiter des documents et des conversations plus longs en une seule requête.",
+        "CONTEXT_SAME": "Les deux modèles acceptent jusqu'à {ctx} tokens de contexte.",
+        "MAX_OUTPUT": "{a} peut générer jusqu'à {aOut} tokens par réponse, et {b} jusqu'à {bOut}.",
+        "CAPS_ONLY": "Seul {name} prend en charge {features}.",
+        "CAPS_BOTH": "Les deux modèles prennent en charge {features}.",
+        "LATENCY": "Au cours des dernières 24 heures, {faster} a répondu plus vite sur {appName}, avec une latence moyenne de {fastMs} contre {slowMs} pour {slower}.",
+        "UPTIME": "La disponibilité mesurée sur les dernières 24 heures était de {aUp} pour {a} et de {bUp} pour {b}.",
+        "PROVIDERS": "Sur {appName}, {a} est servi par {aCount, plural, one {# fournisseur} other {# fournisseurs}} et {b} par {bCount, plural, one {# fournisseur} other {# fournisseurs}}.",
+        "USAGE": "La semaine dernière, {a} a traité {aTok} tokens sur {appName} et {b} en a traité {bTok}.",
+        "TABLE_HEADING": "Caractéristiques et prix côte à côte",
+        "DETAILS_HEADING": "Détails des modèles",
+        "DETAILS_LINK": "{name}, prix, fournisseurs et caractéristiques",
+        "MORE_HEADING": "Autres comparaisons"
+      }
     },
     "LIST": {
       "TOKENS": "tokens",
