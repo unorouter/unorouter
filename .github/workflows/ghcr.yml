@@ -4,11 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    # A pin-only commit (build-local.sh or this workflow) must not rebuild the
-    # same tree and roll the pods a second time.
+    # A manifest-only commit (the pin from build-local.sh or this workflow, or a
+    # hook Job) must not rebuild the same tree and roll the pods a second time.
     paths-ignore:
-      - k8s/deployment.yaml
-      - k8s/sourcemaps.yaml
+      - k8s/**
       - renovate.json
 
 concurrency:

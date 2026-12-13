@@ -1,0 +1,63 @@
+# After every sync: drop the edge copies of the rendered HTML so no page outlives the build it
+# names chunks from (the HTML cache rules keep anonymous pages up to a day, CDN-Cache-Control in
+# src/proxy.ts). PostSync fires once the Deployment is healthy, so the next fetch renders on the
+# new pods. Only the locale prefixes and the homes, never /_next/static and never everything.
+# Token: OpenBao cloudflare-edge purge_token, Cache Purge on unorouter.com only. Egress: infra
+# services/networkpolicies.yaml edge-purge.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: edge-purge
+  namespace: services
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: { app: edge-purge }
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: purge
+          image: python:3.14-alpine@sha256:f6a589d43c42b9e7f7dc67a12d37132491f362859a5d750607710cc56da3bc72
+          command: [python3, -c]
+          args:
+            - |
+              import json, os, urllib.request
+              # LOCALES in src/lib/config/constants.ts
+              locales = os.environ["LOCALES"].split()
+              host = "unorouter.com"
+              def purge(body):
+                  req = urllib.request.Request(
+                      f"https://api.cloudflare.com/client/v4/zones/{os.environ['ZONE_ID']}/purge_cache",
+                      data=json.dumps(body).encode(), method="POST",
+                      headers={"Authorization": f"Bearer {os.environ['CF_PURGE_TOKEN']}", "Content-Type": "application/json"})
+                  with urllib.request.urlopen(req, timeout=30) as res:
+                      out = json.load(res)
+                  print(list(body), "ok" if out.get("success") else out.get("errors"), flush=True)
+                  if not out.get("success"):
+                      raise SystemExit(1)
+              purge({"prefixes": [f"{host}/{l}/" for l in locales]})
+              purge({"files": [f"https://{host}/"] + [f"https://{host}/{l}" for l in locales]})
+          env:
+            - { name: ZONE_ID, value: bc178db579d52011b4b2998da622b9e3 }
+            - name: LOCALES
+              value: en de fr it es pt-BR ja ko ru tr ar he hi id pl vi zh-CN zh-TW
+            - name: CF_PURGE_TOKEN
+              valueFrom: { secretKeyRef: { name: edge-purge, key: token } }
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
