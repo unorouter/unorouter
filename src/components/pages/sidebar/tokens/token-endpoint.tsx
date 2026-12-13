@@ -84,6 +84,7 @@ export function TokenEndpoint() {
           </Button>
         </div>
         <ShikiHighlighter
+          engine="javascript"
           language="bash"
           theme={{ dark: "vitesse-dark", light: "vitesse-light" }}
           addDefaultStyles={false}

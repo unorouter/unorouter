@@ -10,6 +10,19 @@ import * as schema from "../schema";
 
 let _db: LibSQLDatabase<typeof schema> | null = null;
 
+// Bun reuses a keep-alive socket Turso already closed, so the request dies with
+// ECONNRESET before reaching the server, and one fresh attempt answers it.
+async function fetchRetryingReset(input: Request | string | URL) {
+  const spare = input instanceof Request ? input.clone() : input;
+  try {
+    return await fetch(input);
+  } catch (e) {
+    if (!(e instanceof Error && "code" in e && e.code === "ECONNRESET"))
+      throw e;
+    return fetch(spare);
+  }
+}
+
 export function getDb(): LibSQLDatabase<typeof schema> {
   if (_db) return _db;
 
@@ -19,6 +32,7 @@ export function getDb(): LibSQLDatabase<typeof schema> {
   const client = createClient({
     url: serverEnv.tursoUrl,
     authToken: serverEnv.tursoToken,
+    fetch: fetchRetryingReset,
   });
 
   _db = drizzle(client, { schema });

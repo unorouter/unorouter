@@ -17,8 +17,8 @@ export default function GlobalError(props: RouteErrorProps) {
 
   useEffect(() => {
     console.error(props.error);
-    captureCaughtError({ source: "global.error", error: props.error });
-    recoverChunkError(props.error);
+    if (!recoverChunkError(props.error))
+      captureCaughtError({ source: "global.error", error: props.error });
   }, [props.error]);
 
   const details = formatError(props.error);
