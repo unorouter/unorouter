@@ -182,7 +182,7 @@ export const FOOTER_BADGES: {
     lightBg: true,
   },
   {
-    href: "https://sumodir.com",
+    href: "https://sumodir.com/item/unorouter-unoroutercom-en",
     src: "https://sumodir.com/badge.png",
     name: "SumoDir",
     width: 111,
@@ -2447,7 +2447,7 @@ export const FOOTER_TEXT_LINKS = [
     label: "What Is Ai Tools",
   },
   { href: "https://wtai.cc/item/unorouter", label: "WTAI Navigation" },
-  { href: "https://tap4ai.org/", label: "Tap4 AI Tools Diresctory" },
+  { href: "https://tap4ai.org/explore", label: "Tap4 AI Tools Diresctory" },
   { href: "https://youwant.ai", label: "YouWant.ai" },
   { href: "https://describepicture.cc/", label: "AI Image Describer" },
   { href: "https://genify.dev", label: "Genify" },
