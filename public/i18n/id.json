@@ -232,13 +232,15 @@
     "FAQ": {
       "TITLE": "Pertanyaan seputar {appName}",
       "Q1": "Apakah {appName} gratis?",
-      "A1": "Ya. Semua model berakhiran :free tidak dipungut biaya, dengan batas sekitar satu permintaan per menit per model. Model berbayar dibayar sesuai pemakaian mulai dari top up $1, dan saldo itu tidak pernah kedaluwarsa. Tidak perlu kartu kredit untuk mulai.",
-      "Q2": "Apakah {appName} aman?",
-      "A2": "Chat di aplikasi chat {appName} disimpan di browser kamu, bukan di server kami. Beberapa penyedia menyimpan input atau memakainya untuk melatih model; untuk penyedia seperti itu kamu melihat pemberitahuan atau memberi persetujuan sekali per penyedia sebelum ada permintaan yang sampai ke mereka. Seluruh kodenya open source.",
+      "A1": "Ya. Semua model berakhiran :free tidak dipungut biaya, dengan batas sekitar satu permintaan per menit per model. Model berbayar dibayar sesuai pemakaian mulai dari top up $1, dan saldo itu tidak pernah kedaluwarsa. Langganan bersifat opsional dan memberi kredit hingga 2x jika pemakaianmu bisa diperkirakan. Tidak perlu kartu kredit untuk mulai.",
+      "Q2": "Apakah {appName} aman dan terpercaya?",
+      "A2": "{appName} dijalankan oleh usaha perorangan yang berbasis di Jerman, dan pemberitahuan hukum mencantumkan alamat serta nomor PPN-nya. Chat di aplikasi chat {appName} disimpan di browsermu, dan gateway tidak menyimpan prompt maupun balasanmu, hanya data yang dibutuhkan untuk penagihan. Kunci API disimpan dalam bentuk hash, dan kami tidak melatih model dengan datamu. Beberapa penyedia menyimpan input atau melatih model dengannya, dan untuk penyedia tersebut kamu melihat pemberitahuan atau memberi persetujuan sekali per penyedia sebelum permintaan apa pun sampai ke mereka. Pembayaran diproses lewat Stripe, Creem, dan NowPayments, dan kami tidak pernah menerima nomor kartumu secara lengkap. Situs, gateway, sinkronisasi, dan bot Discord bersifat open source di GitHub.",
       "Q3": "Bagaimana cara memakai {appName} di Janitor AI?",
       "A3": "Buat API key, tempel https://api.unorouter.com/v1/chat/completions sebagai Proxy URL di Janitor AI, pilih model gratis, lalu lakukan hard refresh pada halaman. Panduan Janitor AI menjelaskan setiap kolom.",
       "Q4": "Apakah {appName} sedang down?",
-      "A4": "Biasanya tidak: kalau model gratis berhenti menjawab, semua penyedia model itu sedang sibuk selama beberapa menit. Pindah ke model gratis lain, atau cek halaman status yang menampilkan setiap model secara langsung."
+      "A4": "Biasanya tidak: kalau model gratis berhenti menjawab, semua penyedia model itu sedang sibuk selama beberapa menit. Pindah ke model gratis lain, atau cek halaman status yang menampilkan setiap model secara langsung.",
+      "Q5": "Apa itu {appName}?",
+      "A5": "{appName} adalah satu kunci API untuk GPT, Claude, Gemini, DeepSeek, GLM, dan banyak model AI lainnya. Endpoint-nya kompatibel dengan OpenAI, dan ada juga endpoint yang kompatibel dengan Anthropic dan Gemini, jadi bisa dipakai di aplikasimu sendiri, agen coding, dan klien chat seperti Janitor AI dan SillyTavern. Kamu juga bisa chat dengan model dan karakter langsung di situs ini."
     }
   },
   "MODELS": {
@@ -919,7 +921,7 @@
       },
       "LAUNCH": {
         "TITLE": "Apa itu {appName} dan kenapa kami membangunnya",
-        "META_TITLE": "Apa itu {appName} dan kenapa kami membangunnya",
+        "META_TITLE": "Apa itu {appName}? API AI gratis, satu kunci",
         "DESCRIPTION": "Pemadaman setiap minggu. Model premium diam-diam diganti dengan klon murah. Kami marah, meluncurkan router kami sendiri, dan membuatnya paranoid tentang keduanya. Berikut kisah peluncurannya.",
         "AUTHOR": "tim {appName}",
         "INTRO": "Pasar AI API murah memiliki dua masalah. Penyedia sering turun, dan beberapa di antaranya <post_ai_model_verifier>diam-diam meneruskan permintaan Anda ke model yang lebih lemah</post_ai_model_verifier> sambil tetap menagih Anda untuk flagship. {appName} dibangun untuk memperbaiki keduanya.",
@@ -932,7 +934,7 @@
         "H_NEXT": "Apa selanjutnya",
         "P_NEXT": "Kami merilis mingguan. Harapkan lebih banyak model, <rankings>sinyal kesehatan yang lebih ketat</rankings> menggerakkan fallback yang lebih cerdas, dashboard biaya dan latensi yang lebih kaya, dan integrasi yang lebih dalam dengan terminal dan IDE tempat Anda sudah hidup.",
         "CTA": "Siap mencobanya? <register>Ambil kunci API</register> atau <models>jelajahi katalog model</models>.",
-        "META_DESCRIPTION": "{appName} adalah satu kunci API kompatibel OpenAI untuk banyak model AI, dibuat setelah gangguan tiap dua minggu dan model premium yang diam-diam ditukar dengan tiruan murah."
+        "META_DESCRIPTION": "{appName} adalah satu kunci API kompatibel OpenAI untuk banyak model AI, termasuk model gratis tanpa kartu kredit. Ini kisah kenapa kami membangunnya."
       },
       "AGENT_READY": {
         "TITLE": "Kami mengarahkan agent scanner Cloudflare ke situs kami. Hasilnya 100/100.",
