@@ -10,6 +10,7 @@ type Props = {
 export function Highlight(props: Props) {
   return (
     <ShikiHighlighter
+      engine="javascript"
       language={props.language ?? "json"}
       theme={{ dark: "vitesse-dark", light: "github-light-high-contrast" }}
       addDefaultStyles={false}

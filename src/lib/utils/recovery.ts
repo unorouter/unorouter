@@ -94,8 +94,8 @@ export async function repairChunks(error: unknown): Promise<void> {
 // session flag stops a loop when the chunk is truly gone, and without session
 // storage there is no auto reload at all. Caches AND the worker go before the
 // reload: deleting caches alone left a wedged worker serving it the same way.
-export function recoverChunkError(error: unknown): void {
-  if (!isChunkLoadError(error)) return;
+export function recoverChunkError(error: unknown): boolean {
+  if (!isChunkLoadError(error)) return false;
   const session = webStorage("sessionStorage");
   const willReload = !!session && !session.getItem(CHUNK_RELOAD_KEY);
   logChatDebug("chunk.load_error", {
@@ -105,9 +105,10 @@ export function recoverChunkError(error: unknown): void {
     ),
     willReload,
   });
-  if (!session || !willReload) return;
+  if (!session || !willReload) return false;
   session.setItem(CHUNK_RELOAD_KEY, "1");
   void repairChunks(error).then(() => window.location.reload());
+  return true;
 }
 
 export function formatError(error: Error & { digest?: string }) {

@@ -164,7 +164,11 @@ function ChatSidebarNav(props: { authenticated: boolean; isPartner: boolean }) {
       .map((item) =>
         item.href === "/chat" ? { ...item, onClick: newThread } : item,
       );
-    const items = accountItems.toSpliced(1, 0, ...entries);
+    const items = [
+      ...accountItems.slice(0, 1),
+      ...entries,
+      ...accountItems.slice(1),
+    ];
     return <NavGroup label={t("SIDEBAR.MENU")} items={items} />;
   }
 

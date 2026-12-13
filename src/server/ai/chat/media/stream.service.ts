@@ -1,4 +1,4 @@
-import type { Static } from "elysia";
+import { NotFoundError, type Static } from "elysia";
 import type { streamBody } from "@/lib/validation/chat";
 import { msg } from "@/lib/config/constants";
 import { logger } from "@/lib/utils/logger";
@@ -34,6 +34,6 @@ export async function streamMedia(
     case "embedding":
       return handleEmbeddingStream(apiKey, body, model);
     default:
-      throw new Error(msg("ERRORS.NOT_FOUND"));
+      throw new NotFoundError(msg("ERRORS.NOT_FOUND"));
   }
 }

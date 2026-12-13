@@ -39,8 +39,8 @@ export function ErrorFallback(props: ErrorFallbackProps) {
 
   useEffect(() => {
     console.error(props.error);
-    captureCaughtError({ source: "route.error", error: props.error });
-    recoverChunkError(props.error);
+    if (!recoverChunkError(props.error))
+      captureCaughtError({ source: "route.error", error: props.error });
   }, [props.error]);
 
   const details = formatError(props.error);

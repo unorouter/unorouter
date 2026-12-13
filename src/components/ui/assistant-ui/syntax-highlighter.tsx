@@ -10,6 +10,7 @@ export const ShikiSyntaxHighlighter: FC<
 > = ({ code, language, components: _components, ...props }) => {
   return (
     <ShikiHighlighter
+      engine="javascript"
       {...props}
       language={language}
       theme={{ dark: "vitesse-dark", light: "vitesse-light" }}

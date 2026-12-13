@@ -105,6 +105,8 @@ export function uid(length = 21): string {
 export function copyToClipboardAsync(
   getData: () => Promise<string>,
 ): Promise<void> {
+  if (typeof ClipboardItem === "undefined")
+    return getData().then((t) => navigator.clipboard.writeText(t));
   const blob = getData().then((t) => new Blob([t], { type: "text/plain" }));
   // Without this a getData rejection reports as UNHANDLED even though write() is caught.
   blob.catch(() => {});
