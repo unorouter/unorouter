@@ -147,7 +147,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sitemapVendorSlugs = [
     ...new Set(
       pricing.models
-        .filter((m) => hasRealVendor(m.vendor))
+        .filter((m) => m.online && hasRealVendor(m.vendor))
         .map((m) => vendorSlug(m.vendor)),
     ),
   ];

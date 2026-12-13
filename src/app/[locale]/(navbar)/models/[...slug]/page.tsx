@@ -57,10 +57,8 @@ export async function generateMetadata(props: PageProps) {
 
   if (resolved.kind === "vendor") {
     const vendor = resolved.vendor;
-    const values = vendorMetaValues(
-      vendor,
-      await getVendorCatalog(vendor).catch(() => []),
-    );
+    const models = await getVendorCatalog(vendor).catch(() => null);
+    const values = vendorMetaValues(vendor, models ?? []);
     return getPageMetadata({
       locale,
       href: vendorHref(vendor),
@@ -70,7 +68,12 @@ export async function generateMetadata(props: PageProps) {
       ogImage: ogBadge("sponsor", locale),
       locales: MODEL_PAGE_LOCALES,
       // "unknown" collects models with no vendor; it is not a real provider.
-      robots: indexed && vendorSlug(vendor) !== "unknown",
+      // A vendor with nothing online renders an empty list. A failed fetch keeps
+      // the index so an outage cannot deindex every vendor.
+      robots:
+        indexed &&
+        vendorSlug(vendor) !== "unknown" &&
+        (models === null || models.some((m) => m.online)),
     });
   }
 
