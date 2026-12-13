@@ -136,7 +136,7 @@ export default async function Page(props: {
   if (data.missing) notFound();
   const models = data.models;
   // Catalog fetch failed, so there is nothing to compare against.
-  if (models.length === 0) return <CompareLanding />;
+  if (models.length === 0) return <CompareLanding presets={[]} pairs={[]} />;
 
   const combo = comboTitle(models);
   const crumbs = [

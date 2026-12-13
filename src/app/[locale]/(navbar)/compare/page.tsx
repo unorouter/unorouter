@@ -1,11 +1,10 @@
 import { CompareLanding } from "@/components/pages/navbar/models/compare/compare-page";
 import { localeUrl } from "@/i18n/navigation";
-import { emptyPageData, getCompareLandingData } from "@/lib/api/page-data";
+import { getCompareLandingData } from "@/lib/api/page-data";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbListSchema } from "@/lib/seo/structured-data";
 import { serverLocale } from "@/lib/utils/server";
-import { HydrationBoundary } from "@tanstack/react-query";
 import { getTranslations } from "next-intl/server";
 
 export function generateMetadata(props: {
@@ -24,7 +23,10 @@ export default async function Page(props: {
 }) {
   const locale = await serverLocale(props);
   const t = await getTranslations({ locale });
-  const data = await getCompareLandingData().catch(() => emptyPageData());
+  const data = await getCompareLandingData().catch(() => ({
+    presets: [],
+    pairs: [],
+  }));
 
   return (
     <>
@@ -38,9 +40,7 @@ export default async function Page(props: {
           },
         ])}
       />
-      <HydrationBoundary state={data.dehydrated}>
-        <CompareLanding />
-      </HydrationBoundary>
+      <CompareLanding presets={data.presets} pairs={data.pairs} />
     </>
   );
 }

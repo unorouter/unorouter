@@ -1,4 +1,4 @@
-import { FONT_OPTIONS } from "@/lib/theme/fonts";
+import { FONT_OPTIONS, themeFontHref } from "@/lib/theme/fonts";
 import {
   accentVars,
   chartShades,
@@ -50,17 +50,11 @@ export function customFontName(
   return normFontFamily(s.slice(CUSTOM.length + 1));
 }
 
+const FONT_TOKENS = ["font-sans", "font-display", "font-mono"];
+
 // We build the URL, so only fonts.googleapis.com is ever reachable. The weight
 // list is the point: a family loaded at 400 alone leaves every bold synthetic.
-export function googleFontHref(theme: UserTheme): string | null {
-  const names: string[] = [];
-  for (const scope of THEME_SCOPES) {
-    const all = modeValues(theme, scope).all ?? {};
-    for (const id of ["font-sans", "font-display", "font-mono"]) {
-      const name = customFontName(all[id]);
-      if (name && !names.includes(name)) names.push(name);
-    }
-  }
+function googleFontHref(names: string[]): string | null {
   if (names.length === 0) return null;
   const query = names
     .map(
@@ -69,6 +63,30 @@ export function googleFontHref(theme: UserTheme): string | null {
     )
     .join("&");
   return `https://fonts.googleapis.com/css2?${query}&display=swap`;
+}
+
+// Stylesheets for every non-default font the theme uses, self-hosted presets
+// first, then one Google Fonts URL for the custom names.
+export function themeFontHrefs(theme: UserTheme): string[] {
+  const presets: string[] = [];
+  const custom: string[] = [];
+  for (const scope of THEME_SCOPES) {
+    const all = modeValues(theme, scope).all ?? {};
+    for (const id of FONT_TOKENS) {
+      const value = all[id];
+      const name = customFontName(value);
+      if (name) {
+        if (!custom.includes(name)) custom.push(name);
+        continue;
+      }
+      const opt = FONT_OPTIONS.find((f) => f.id === value);
+      if (!opt) continue;
+      const href = themeFontHref(opt.id);
+      if (!presets.includes(href)) presets.push(href);
+    }
+  }
+  const google = googleFontHref(custom);
+  return google ? [...presets, google] : presets;
 }
 
 function fontFamilyFor(
@@ -83,7 +101,7 @@ function fontFamilyFor(
   const opt = FONT_OPTIONS.find(
     (f) => f.id === value && f.kinds.includes(kind),
   );
-  return opt ? `var(${opt.varName}), ${fallback}` : null;
+  return opt ? `"${opt.family}", ${fallback}` : null;
 }
 
 // Values come from pasted theme JSON and the cookie and land in a server-rendered

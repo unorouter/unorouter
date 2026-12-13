@@ -1,9 +1,7 @@
 "use client";
 
-import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
-import { useRankingsQuery } from "@/hooks/models/rankings-hook";
 import { useRouter } from "@/i18n/navigation";
-import type { PricingCatalogModel, RankedModel } from "@/openapi";
+import type { PricingCatalogModel } from "@/openapi";
 import { modelSlug } from "@/lib/utils/base";
 import { useTranslations } from "next-intl";
 import {
@@ -12,6 +10,7 @@ import {
   ComparisonTable,
 } from "./comparison-table";
 import { CompareBreadcrumb } from "./compare-breadcrumb";
+import type { CompareCardModel, ComparePreset } from "./compare-presets";
 import { ModelPicker } from "./model-picker";
 import { PopularPairs } from "./popular-pairs";
 import { PresetCards } from "./preset-cards";
@@ -30,14 +29,12 @@ function useCompareNav() {
   };
 }
 
-export function CompareLanding() {
+export function CompareLanding(props: {
+  presets: ComparePreset[];
+  pairs: [CompareCardModel, CompareCardModel][];
+}) {
   const t = useTranslations();
   const goTo = useCompareNav();
-  const models = usePricingBrowseQuery().data?.models ?? [];
-  const rankings = useRankingsQuery("week");
-  const rankMap = new Map<string, RankedModel>(
-    (rankings.data?.models ?? []).map((row) => [row.model_name, row]),
-  );
 
   return (
     <div className="mx-auto max-w-6xl px-6 pt-24 pb-16">
@@ -48,7 +45,7 @@ export function CompareLanding() {
       <p className="text-muted-foreground mb-8 text-sm">
         {t("MODELS.COMPARE.SUBTITLE")}
       </p>
-      <PresetCards models={models} rankMap={rankMap} onSelect={goTo} />
+      <PresetCards presets={props.presets} onSelect={goTo} />
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ModelPicker
           selected={[]}
@@ -61,7 +58,7 @@ export function CompareLanding() {
           variant="slot"
         />
       </div>
-      <PopularPairs models={models} />
+      <PopularPairs pairs={props.pairs} />
     </div>
   );
 }
