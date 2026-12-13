@@ -81,6 +81,20 @@ export async function ModelCrossLinks(props: {
             </Link>
           ))}
         </div>
+        {base.startsWith("claude") && (
+          <p className="mt-4 text-sm">
+            <Link
+              href={{
+                pathname: "/blog/[slug]",
+                params: { slug: "free-claude-api" },
+              }}
+              prefetch={false}
+              className="underline underline-offset-4"
+            >
+              {t("BLOG.POSTS.FREE_CLAUDE_API.TITLE", APP_VALUES)}
+            </Link>
+          </p>
+        )}
         {base.startsWith("deepseek") && (
           <p className="mt-4 text-sm">
             <Link

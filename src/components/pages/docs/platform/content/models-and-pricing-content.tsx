@@ -5,6 +5,7 @@ import {
   DocPageLink,
   DocSection,
 } from "@/components/pages/docs/doc-parts";
+import { FREE_API_POSTS } from "@/components/pages/blog/free-api-posts";
 import { APP_VALUES } from "@/lib/config/constants";
 import { getTranslations } from "next-intl/server";
 import { docKey } from "../../doc-template";
@@ -52,6 +53,18 @@ export async function ModelsAndPricingContent() {
             {t("DOCS_PLATFORM.ERRORS_AND_RATE_LIMITS.TITLE")}
           </DocPageLink>
         </p>
+        <p>{k("P_FREE_GUIDES")}</p>
+        <ul>
+          {FREE_API_POSTS.map((post) => (
+            <li key={post.slug}>
+              <DocAppLink
+                href={{ pathname: "/blog/[slug]", params: { slug: post.slug } }}
+              >
+                {t(post.title, APP_VALUES)}
+              </DocAppLink>
+            </li>
+          ))}
+        </ul>
       </DocSection>
       <DocSection id="discounts" title={k("H_DISCOUNTS")}>
         <p>{k("P_DISCOUNTS_1")}</p>

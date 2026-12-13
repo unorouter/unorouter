@@ -536,7 +536,8 @@
       "BASIS_SCC": "Klausul kontrak standar",
       "UNKNOWN": "Tidak ada informasi perlindungan data untuk penyedia ini"
     },
-    "DIRECTORY_TITLE": "Semua model"
+    "DIRECTORY_TITLE": "Semua model",
+    "FREE_API_GUIDES": "Panduan API gratis"
   },
   "RANKINGS": {
     "META": {
@@ -1074,11 +1075,11 @@
         "META_DESCRIPTION": "Apakah {appName} gratis? Ya: model AI gratis lewat satu endpoint kompatibel OpenAI, $0 per token. Apa saja yang termasuk paket gratis, batas penyedia, dan batas 1 permintaan per menit."
       },
       "UNOROUTER_VS_OPENROUTER": {
-        "TITLE": "{appName} vs OpenRouter: perbandingan yang jujur",
-        "META_TITLE": "{appName} vs OpenRouter: perbandingan yang jujur",
-        "DESCRIPTION": "{appName} dan OpenRouter sama-sama menempatkan banyak model di balik satu kunci yang kompatibel dengan OpenAI. Bedanya ada pada apa yang berada di atasnya: API tanpa antarmuka, atau API plus klien chat dan karakter bawaan. Inilah versi jujurnya.",
+        "TITLE": "Alternatif OpenRouter: {appName} vs OpenRouter, perbandingan yang jujur",
+        "META_TITLE": "Alternatif OpenRouter: {appName} vs OpenRouter",
+        "DESCRIPTION": "Cari alternatif OpenRouter? {appName} menaruh 200+ model di balik satu key yang kompatibel OpenAI seperti OpenRouter, tidak memungut biaya saat kamu membeli kredit, membuka paket gratis sejak hari pertama, dan menambahkan klien chat bawaan.",
         "AUTHOR": "Tim {appName}",
-        "INTRO": "OpenRouter memberi kamu satu kunci untuk setiap model. {appName} juga. Bedanya muat dalam satu baris: OpenRouter hanya API, sedangkan {appName} adalah API plus klien chat dan karakter bawaan pada kunci yang sama. Itulah seluruh perbandingannya.",
+        "INTRO": "Kalau kamu mencari alternatif OpenRouter yang bekerja sama persis di kode, {appName} bisa langsung menggantikannya. Ubah base URL ke <c>https://api.unorouter.com/v1</c>, tetap pakai SDK OpenAI kamu, dan key yang sama menjangkau 200+ model. Perbedaannya ada di penagihan, paket gratis, dan apa yang tersedia di atas API, dan semuanya dibahas di bawah.",
         "H_LANES": "API, atau API plus klien",
         "P_LANES": "OpenRouter, LiteLLM, dan <post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey> memberi kamu endpoint lalu berhenti di situ. Antarmukanya kamu bangun sendiri. {appName} memberi keduanya: API bersih untuk agen kode dan klien chat serta karakter bawaan yang berbagi satu kunci, satu katalog, dan satu saldo.",
         "H_MODELS": "Model dan harga",
@@ -1086,7 +1087,7 @@
         "H_RP": "Yang ditinggalkan OpenRouter",
         "P_RP": "Arahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, atau Codex</post_one_api_key_for_claude_code_and_roleplay> ke {appName} dan ia bekerja seperti endpoint OpenAI mana pun. Kunci yang sama juga menggerakkan klien karakter lengkap (persona, lorebook, preset, impor kartu SillyTavern) dan cocok ke SillyTavern, Janitor.AI, atau Chub. OpenRouter murni API, jadi setiap antarmuka jadi tanggunganmu.",
         "H_MIGRATE": "Beralih hanya satu baris",
-        "P_MIGRATE": "Arahkan klienmu ke <c>https://api.unorouter.com/v1</c> dan pertahankan kodemu. Kunci yang sama bekerja di kolom endpoint kustom sebuah klien chat, jadi tidak ada akun kedua untuk dikelola.",
+        "P_MIGRATE": "Arahkan klien kamu ke <c>https://api.unorouter.com/v1</c> dan pertahankan kode kamu. Hanya base URL, key, dan nama model yang berubah, seperti di contoh di bawah. Key yang sama juga bisa dipakai di kolom custom endpoint aplikasi chat, jadi tidak ada akun kedua yang perlu diurus.",
         "H_VERDICT": "Cara memilih",
         "P_VERDICT": "Hanya menulis kode dan mau katalog terluas? OpenRouter oke. Routing swakelola tanpa markup? Pakai <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>. Satu kunci yang menggerakkan agen kodemu dan klien chat sungguhan? Itulah {appName}.",
         "CTA": "Siap mencoba? <register>Buat akun gratis</register> atau <models>jelajahi modelnya</models>.",
@@ -1097,7 +1098,9 @@
         "FAQ_2_A": "Bisa. Satu kunci {appName} bekerja di Claude Code, Cline, dan OpenCode lewat API yang kompatibel dengan OpenAI, dan akun yang sama menyertakan klien chat karakter lengkap yang juga bisa dipasang di SillyTavern atau JanitorAI.",
         "FAQ_3_Q": "Bagaimana cara pindah dari OpenRouter ke {appName}?",
         "FAQ_3_A": "Arahkan klienmu ke https://api.unorouter.com/v1 dan pertahankan kodemu. API-nya kompatibel dengan OpenAI, nama model berasal dari GET /v1/models, dan endpoint native Anthropic dan Gemini juga dilayani.",
-        "META_DESCRIPTION": "{appName} dan OpenRouter sama-sama menaruh banyak model di balik satu kunci kompatibel OpenAI. Bedanya: API saja, atau API plus klien obrolan dan karakter."
+        "META_DESCRIPTION": "{appName} adalah alternatif OpenRouter dengan satu key kompatibel OpenAI untuk 200+ model, tanpa biaya beli kredit, paket gratis sejak hari pertama, dan klien chat.",
+        "H_FREE": "Perbandingan paket gratis",
+        "P_FREE": "Model gratis OpenRouter dibatasi 50 request per hari sampai kamu membeli kredit $10. Di {appName}, setiap model gratis mengizinkan satu request per menit per akun sejak hari pertama, tanpa perlu membeli apa pun. Angka di bawah dibaca dari katalog live kami, dan <post_free_ai_api>panduan API AI gratis</post_free_ai_api> menjelaskan batasnya secara lengkap."
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "Alternatif OpenRouter terbaik pada 2026",
@@ -1515,56 +1518,58 @@
         "FAQ_3_A": "Di antara model gratis, keluarga DeepSeek dan GLM paling baik mengikuti kartu karakter dan menjaga cerita panjang tetap koheren. Coba deepseek-v4.1-flash-1017:free dan glm-5.3-flash:free dengan karakter yang sama, lalu pakai yang kamu suka."
       },
       "FREE_DEEPSEEK_API_KEY": {
-        "TITLE": "Cara mendapatkan API key DeepSeek gratis di 2026",
-        "META_TITLE": "Cara mendapatkan API key DeepSeek gratis di 2026",
-        "DESCRIPTION": "API resmi DeepSeek berbayar. Berikut cara memanggil model DeepSeek secara gratis lewat key kompatibel OpenAI, batasannya, dan cara memakainya di kode kamu, Janitor AI, atau SillyTavern.",
-        "META_DESCRIPTION": "API resmi DeepSeek berbayar. Dapatkan key gratis yang menjalankan model DeepSeek lewat API kompatibel OpenAI, lengkap dengan batas dan cara pengaturannya.",
+        "TITLE": "API DeepSeek gratis: cara mendapatkan API key DeepSeek gratis di 2026",
+        "META_TITLE": "API DeepSeek gratis: dapatkan API key gratis (2026)",
+        "DESCRIPTION": "API resmi DeepSeek berbayar. Begini cara memanggil model DeepSeek secara gratis lewat satu key yang kompatibel OpenAI, model DeepSeek mana yang gratis sekarang, batasnya, dan kode yang bisa kamu salin.",
+        "META_DESCRIPTION": "API DeepSeek gratis lewat satu key yang kompatibel OpenAI. Daftar live model DeepSeek gratis, batas yang sebenarnya, dan kode siap salin untuk Python dan curl.",
         "AUTHOR": "Tim {appName}",
-        "INTRO": "Platform resmi DeepSeek menagih setiap token, jadi tidak ada API key gratis dari DeepSeek sendiri. Kamu tetap bisa memanggil model DeepSeek secara gratis: {appName} menyediakannya di tier gratis lewat satu key kompatibel OpenAI. Berikut cara mendapatkan key itu dalam dua menit dan apa saja yang bisa kamu lakukan dengannya.",
+        "INTRO": "Platform resmi DeepSeek menagih setiap token, jadi DeepSeek sendiri tidak membagikan API key gratis. Tapi kamu tetap bisa memanggil model DeepSeek secara gratis. {appName} menyediakannya di paket gratis lewat satu key yang kompatibel OpenAI untuk <c>https://api.unorouter.com/v1</c>, tanpa kartu kredit dan dengan satu request per menit per model.",
         "H_FREE": "Apakah API DeepSeek gratis?",
-        "P_FREE": "Tidak langsung dari DeepSeek: platformnya bayar per token. Akses gratis datang dari gateway yang menjalankan model DeepSeek di kapasitas gratis. Di {appName}, setiap model id yang berakhiran <c>:free</c> tidak dipungut biaya, dan saat tulisan ini dibuat itu mencakup <c>deepseek-v4.1-flash-1017:free</c>, <c>deepseek-v4-pro:free</c>, dan <c>deepseek-chat:free</c>. Model gratis datang dan pergi mengikuti kapasitas, jadi <models>halaman model</models> menunjukkan apa yang gratis saat ini.",
+        "P_FREE": "Tidak langsung dari DeepSeek, karena platformnya bayar per token. Akses gratis datang dari gateway yang menjalankan model DeepSeek di kapasitas gratis. Di {appName}, setiap ID model yang berakhiran <c>:free</c> tidak dipungut biaya. Daftar di bawah berasal dari katalog live kami, jadi menunjukkan model DeepSeek mana yang gratis hari ini, dan <models>halaman model</models> juga memuat versi berbayarnya.",
         "H_GET": "Dapatkan key dalam dua menit",
-        "P_GET": "<register>Buat akun</register>, cara tercepat adalah masuk dengan Google, Discord, atau GitHub. Buka halaman Tokens dan salin API key kamu. Itu saja pengaturannya: tanpa kartu, tanpa top up. Key ini bisa dipakai dengan library atau klien apa pun yang kompatibel OpenAI.",
+        "P_GET": "<register>Buat akun</register>, cara tercepat adalah masuk dengan Google, Discord, atau GitHub. Buka halaman Tokens dan salin API key kamu. Itu saja pengaturannya, tanpa kartu dan tanpa top up. Key ini bisa dipakai dengan library atau klien apa pun yang kompatibel OpenAI.",
         "H_CALL": "Panggil DeepSeek dengan key itu",
-        "P_CALL": "Atur base URL ke <c>https://api.unorouter.com/v1</c>, pakai key kamu sebagai Bearer token, dan pilih model DeepSeek gratis, misalnya <c>model: deepseek-v4.1-flash-1017:free</c> di <c>POST /v1/chat/completions</c>. Streaming dan tool call bekerja sama seperti di API OpenAI, jadi kode yang sudah ada cukup diganti base URL dan nama modelnya.",
+        "P_CALL": "Atur base URL ke <c>https://api.unorouter.com/v1</c>, pakai key kamu sebagai token Bearer, lalu pilih model DeepSeek gratis di <c>POST /v1/chat/completions</c>. Streaming dan tool call bekerja sama seperti di API OpenAI, jadi kode yang sudah ada cukup diganti base URL dan nama modelnya. Contoh di bawah memakai model yang gratis saat ini.",
         "H_LIMITS": "Batasannya",
-        "P_LIMITS": "Model gratis mengizinkan sekitar satu permintaan per menit per model dan akun. Kalau lebih cepat, kamu mendapat HTTP 429 dengan header Retry-After: tunggu selama itu, atau beralih ke model gratis lain yang punya jatahnya sendiri. <docs>Dokumentasi</docs> mencantumkan semua batas dan kode error. Untuk trafik yang stabil, model DeepSeek berbayar di key yang sama mulai dari sekitar $0.16 per juta token input.",
+        "P_LIMITS": "Model gratis mengizinkan satu request per menit per model dan akun. Kalau lebih cepat, kamu mendapat HTTP 429 dengan header Retry-After. Tunggu selama itu, atau ganti ke model gratis lain yang punya jatahnya sendiri. <docs>Dokumentasi</docs> mencantumkan setiap batas dan kode error. Untuk trafik yang stabil, model DeepSeek berbayar di key yang sama ditagih per token tanpa biaya bulanan.",
         "H_USE": "Pakai di aplikasi kamu",
         "P_USE": "Key yang sama bisa dipakai untuk coding agent seperti Cline atau OpenCode, untuk roleplay di <janitor>Janitor AI</janitor> dan SillyTavern, dan di <chat>chat</chat> bawaan. Kamu tidak perlu key terpisah untuk tiap aplikasi atau model.",
         "CTA": "<register>Dapatkan key gratis kamu</register> dan <models>lihat model DeepSeek mana yang gratis saat ini</models>.",
-        "TLDR": "API resmi DeepSeek berbayar. Untuk memakai DeepSeek gratis, buat akun {appName}, salin API key, lalu panggil model yang berakhiran :free, seperti deepseek-v4.1-flash-1017:free, di https://api.unorouter.com/v1. Tier gratis mengizinkan sekitar satu permintaan per menit per model.",
+        "TLDR": "API resmi DeepSeek berbayar. Untuk memakai DeepSeek secara gratis, buat akun {appName}, salin API key, lalu panggil model DeepSeek yang berakhiran :free di https://api.unorouter.com/v1. Paket gratis mengizinkan satu request per menit per model, tanpa kartu kredit.",
         "FAQ_1_Q": "Apakah API DeepSeek gratis?",
         "FAQ_1_A": "Tidak di platform resmi DeepSeek, yang menagih per token. {appName} menyediakan model DeepSeek secara gratis lewat model id apa pun yang berakhiran :free.",
         "FAQ_2_Q": "Bagaimana cara mendapatkan API key DeepSeek gratis?",
         "FAQ_2_A": "Daftar di {appName} dengan Google, Discord, atau GitHub, salin key kamu dari halaman Tokens, lalu pakai dengan base URL https://api.unorouter.com/v1 dan model DeepSeek gratis. Tidak perlu kartu kredit.",
         "FAQ_3_Q": "Apa batasan API DeepSeek gratis?",
-        "FAQ_3_A": "Sekitar satu permintaan per menit per model dan akun. Permintaan yang lebih cepat mendapat HTTP 429 dengan header Retry-After; tunggu atau beralih ke model gratis lain."
+        "FAQ_3_A": "Satu request per menit per model dan akun. Request yang lebih cepat mendapat HTTP 429 dengan header Retry-After, jadi tunggu atau ganti ke model gratis lain."
       },
       "FREE_AI_API": {
-        "TITLE": "API LLM Gratis 2026: lebih dari 150 model AI dengan satu key",
-        "META_TITLE": "API LLM Gratis 2026, 150+ model dengan satu key",
-        "DESCRIPTION": "Model chat, gambar, embedding, dan suara yang bisa kamu panggil gratis lewat satu API yang kompatibel OpenAI, apa saja batasnya, dan cara mulai dalam dua menit.",
-        "META_DESCRIPTION": "API LLM gratis dengan lebih dari 150 model chat, gambar, embedding, dan suara di satu key yang kompatibel OpenAI. Batas, contoh, dan setup dalam 2 menit.",
+        "TITLE": "API AI gratis: lebih dari 100 model gratis di satu key yang kompatibel OpenAI",
+        "META_TITLE": "API AI gratis: 100+ model, satu key, tanpa kartu",
+        "DESCRIPTION": "API AI gratis untuk model chat, gambar, dan embedding di balik satu key yang kompatibel OpenAI. Lihat model mana yang gratis sekarang, batas yang sebenarnya, dan kode yang bisa langsung kamu salin.",
+        "META_DESCRIPTION": "API AI gratis dengan lebih dari 100 model chat, gambar, dan embedding di satu key yang kompatibel OpenAI. Daftar live, batas yang jujur, dan kode siap salin.",
         "AUTHOR": "Tim {appName}",
-        "INTRO": "Kebanyakan API AI gratis cuma memberi model kecil dari satu penyedia dengan kuota harian yang ketat. {appName} mengumpulkan setiap paket gratis yang bisa kami temukan di balik satu key yang kompatibel OpenAI: saat tulisan ini dibuat ada lebih dari 150 model gratis, mulai dari model chat GPT, Gemini, Claude Haiku, DeepSeek, GLM, dan Qwen sampai model gambar, embedding, dan suara.",
-        "H_WHAT": "Apa saja yang gratis di API AI ini",
-        "P_WHAT": "Setiap ID model yang berakhiran <c>:free</c> tidak dipungut biaya. Saat ini jumlahnya lebih dari 100 model chat, sekitar 30 model gambar, model embedding untuk pencarian dan RAG, serta model suara. Kapasitas gratis datang dari banyak penyedia, jadi daftarnya berubah; <models>halaman model</models> selalu menunjukkan apa yang gratis saat ini.",
+        "INTRO": "Ya, API AI gratis itu ada. {appName} memberi kamu satu key yang kompatibel OpenAI untuk <c>https://api.unorouter.com/v1</c>, dan setiap ID model yang berakhiran <c>:free</c> tidak dipungut biaya. Kamu daftar dengan Google, Discord, atau GitHub tanpa kartu kredit, dan setiap model gratis mengizinkan satu request per menit di akun kamu. Daftar di bawah dibaca dari katalog live kami, jadi menunjukkan apa yang gratis hari ini.",
+        "H_WHAT": "Model mana yang gratis sekarang",
+        "P_WHAT": "Kapasitas gratis datang dari banyak penyedia, jadi daftarnya terus berubah. Model chat untuk coding, menulis, dan roleplay berdampingan dengan model gambar serta model embedding untuk pencarian dan RAG. Bagian ini dibuat dari katalog {appName}, bukan diketik manual, dan <models>halaman model</models> menampilkan setiap model beserta context window dan harganya.",
         "H_START": "Cara pakai API AI gratis dalam dua menit",
-        "P_START": "<register>Buat akun</register> dengan Google, Discord, atau GitHub, salin key kamu dari halaman Tokens, lalu atur base URL ke <c>https://api.unorouter.com/v1</c>. SDK OpenAI atau klien kompatibel apa pun langsung jalan tanpa diubah: kirim <c>POST /v1/chat/completions</c> dengan model seperti <c>gemini-3.8-flash:free</c>. Tidak perlu kartu kredit.",
+        "P_START": "<register>Buat akun</register>, salin key kamu dari halaman Tokens, lalu atur base URL ke <c>https://api.unorouter.com/v1</c>. SDK OpenAI atau klien kompatibel apa pun langsung jalan tanpa diubah. Contoh di bawah memanggil model yang gratis saat ini, jadi kamu bisa langsung tempel dan jalankan.",
         "H_IMAGE": "API generate gambar AI gratis",
-        "P_IMAGE": "Model gambar memakai key yang sama di <c>POST /v1/images/generations</c>. <c>flux-2-dev:free</c> cocok untuk mulai, dan ada juga model gratis bergaya anime dan foto. Kamu juga bisa mencobanya tanpa kode di <image>studio gambar</image> bawaan.",
+        "P_IMAGE": "Model gambar memakai key yang sama di <c>POST /v1/images/generations</c>. Yang gratis mulai dari gaya foto sampai gaya anime, dan angka di atas menunjukkan berapa yang gratis hari ini. Kamu juga bisa mencobanya tanpa kode di <image>studio gambar</image> bawaan.",
         "H_LIMITS": "Berapa batas API AI gratis?",
-        "P_LIMITS": "Model gratis mengizinkan sekitar satu request per menit per model dan akun; panggilan yang lebih cepat mendapat HTTP 429 dengan header Retry-After. Setiap model gratis punya jatahnya sendiri, jadi bergantian antar model diperbolehkan. Beberapa penyedia gratis menyimpan prompt atau melatih model dengannya; untuk mereka kamu dimintai persetujuan sekali sebelum ada request yang sampai ke sana. <docs>Dokumentasi</docs> mencantumkan setiap batas dan kode error.",
+        "P_LIMITS": "Batas dari kami sendiri adalah satu request per menit per model gratis dan akun. Panggilan yang lebih cepat mendapat HTTP 429 dengan header Retry-After. Setiap model gratis punya jatahnya sendiri, jadi kamu bisa menyebar trafik ke beberapa model. Penyedia di hulu juga punya kuota harian sendiri, jadi model gratis kadang sibuk untuk sementara. Beberapa penyedia gratis menyimpan prompt atau melatih model dengannya, dan untuk mereka kamu dimintai persetujuan sekali sebelum ada request yang sampai ke sana. <docs>Dokumentasi</docs> mencantumkan setiap batas dan kode error.",
         "H_PAID": "Kapan perlu bayar",
         "P_PAID": "Bayar saat kamu butuh throughput yang stabil atau model kelas atas. Key yang sama lalu bisa mengakses model berbayar per token, mulai dari top up $1 yang tidak pernah kedaluwarsa, tanpa mengubah apa pun di kode kamu. Lihat <pricing>harga</pricing>.",
         "CTA": "<register>Dapatkan key gratis kamu</register> atau <models>lihat model gratis</models>.",
-        "TLDR": "{appName} adalah API AI gratis dengan lebih dari 150 model gratis (chat, gambar, embedding, dan suara) di balik satu key yang kompatibel OpenAI di https://api.unorouter.com/v1. Setiap model yang berakhiran :free tidak dipungut biaya, dengan sekitar satu request per menit per model.",
+        "TLDR": "{appName} adalah API AI gratis. Satu key yang kompatibel OpenAI untuk https://api.unorouter.com/v1 menjangkau lebih dari 100 model chat, gambar, dan embedding gratis, dan setiap ID model yang berakhiran :free tidak dipungut biaya. Setiap model gratis mengizinkan satu request per menit per akun, tanpa perlu kartu kredit.",
         "FAQ_1_Q": "Apakah ada API AI gratis?",
-        "FAQ_1_A": "Ada. {appName} menyediakan lebih dari 150 model gratis lewat satu key yang kompatibel OpenAI. Setiap ID model yang berakhiran :free tidak dipungut biaya; daftar dengan Google, Discord, atau GitHub, tanpa kartu.",
+        "FAQ_1_A": "Ada. {appName} menyediakan lebih dari 100 model gratis lewat satu key yang kompatibel OpenAI. Setiap ID model yang berakhiran :free tidak dipungut biaya. Daftar dengan Google, Discord, atau GitHub, tanpa kartu.",
         "FAQ_2_Q": "Apakah ada API generate gambar AI gratis?",
-        "FAQ_2_A": "Ada. Model gambar gratis seperti flux-2-dev:free berjalan di POST /v1/images/generations dengan key {appName} yang sama.",
+        "FAQ_2_A": "Ada. Model gambar gratis berjalan di POST /v1/images/generations dengan key {appName} yang sama, dan ID-nya berakhiran :free seperti model gratis lainnya.",
         "FAQ_3_Q": "Berapa batas API AI gratis?",
-        "FAQ_3_A": "Sekitar satu request per menit per model dan akun. Panggilan yang lebih cepat mendapat HTTP 429 dengan header Retry-After; tunggu atau ganti ke model gratis lain."
+        "FAQ_3_A": "Satu request per menit per model gratis dan akun. Panggilan yang lebih cepat mendapat HTTP 429 dengan header Retry-After, jadi tunggu atau ganti ke model gratis lain.",
+        "H_COMPARE": "Perbandingan dengan API AI gratis lainnya",
+        "P_COMPARE": "OpenRouter membatasi model gratisnya di 50 request per hari sampai kamu membeli kredit $10. Paket gratis dari pembuat model sendiri, kalau ada, hanya mencakup model perusahaan itu. {appName} tidak menambahkan batas harian sendiri di atas batas per menit dan menaruh semua keluarga model di satu key. <post_unorouter_vs_openrouter>Perbandingan dengan OpenRouter</post_unorouter_vs_openrouter> membahas biaya dan fitur secara detail."
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "Bagaimana mesin sinkronisasi kami belajar menjaga 1.000 jalur tetap jujur",
@@ -1597,9 +1602,40 @@
         "META_DESCRIPTION": "Bagaimana new-api-sync tumbuh dari penyalin harga menjadi mesin yang menguji, menetapkan harga, dan mengawasi setiap jalur di {appName}, beserta celah yang ditutupnya di sepanjang jalan.",
         "CODE_LINK": "Lihat kodenya",
         "P_COMPAT": "Ia tidak terikat pada {appName}. Sinkronisasi ini bekerja dengan gateway apa pun yang dibangun di atas new-api, termasuk yang belum dimodifikasi. Di sana ia hanya mengelola jalur yang ia buat sendiri dan tidak menyentuh jalur, model, harga, maupun grup milik Anda, sehingga Anda bisa memasangnya pada gateway yang sudah Anda jalankan."
+      },
+      "FREE_CLAUDE_API": {
+        "TITLE": "API Claude gratis: cara memakai model Claude secara gratis di 2026",
+        "META_TITLE": "API Claude gratis: pakai model Claude gratis (2026)",
+        "DESCRIPTION": "API Anthropic berbayar. Ini model Claude mana yang bisa kamu panggil gratis sekarang lewat satu key yang kompatibel OpenAI, batasnya, kode yang bisa kamu salin, dan posisi Opus serta Sonnet berbayar.",
+        "META_DESCRIPTION": "API Claude gratis lewat satu key kompatibel OpenAI. Daftar live model Claude gratis, batas request, kode Python dan curl, plus Opus dan Sonnet berbayar.",
+        "AUTHOR": "Tim {appName}",
+        "INTRO": "API milik Anthropic menagih setiap token, jadi tidak ada API key Claude gratis dari Anthropic. Tapi kamu tetap bisa memanggil Claude secara gratis di {appName} setiap kali ada model Claude dengan kapasitas gratis. Model gratis berakhiran <c>:free</c>, berjalan di satu key yang kompatibel OpenAI untuk <c>https://api.unorouter.com/v1</c>, tidak perlu kartu kredit, dan masing-masing mengizinkan satu request per menit. Daftar di bawah dibaca dari katalog live kami.",
+        "H_FREE": "Model Claude mana yang gratis sekarang",
+        "P_FREE": "Saat tulisan ini dibuat, model Claude yang gratis adalah model Haiku, dan kapasitas gratis datang dan pergi mengikuti penyedia. Daftar ini dibuat dari katalog {appName}, jadi selalu terbaru setiap kali kamu membuka halaman. Kalau kosong, berarti saat ini tidak ada model Claude yang gratis, dan model gratis lain di key yang sama tetap berjalan.",
+        "H_GET": "Dapatkan key gratis",
+        "P_GET": "<register>Buat akun</register> dengan Google, Discord, atau GitHub, buka halaman Tokens, lalu salin API key kamu. Tidak perlu kartu dan tidak perlu top up. Key yang sama bisa dipakai untuk semua model di katalog, gratis maupun berbayar.",
+        "H_CALL": "Panggil Claude dengan SDK OpenAI",
+        "P_CALL": "Atur base URL ke <c>https://api.unorouter.com/v1</c> dan kirim <c>POST /v1/chat/completions</c> dengan ID model gratis. Streaming dan tool call bekerja seperti di API apa pun yang kompatibel OpenAI. Format Messages asli Anthropic juga didukung, dan format itulah yang dipakai <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>. Contoh di bawah memilih model yang gratis saat ini.",
+        "H_LIMITS": "Batasannya",
+        "P_LIMITS": "Setiap model gratis mengizinkan satu request per menit per akun. Panggilan yang lebih cepat mendapat HTTP 429 dengan header Retry-After. Penyedia gratis juga bisa kehabisan kapasitas harian mereka sendiri. Sebagian menyimpan prompt atau melatih model dengannya, dan untuk mereka kamu dimintai persetujuan sekali sebelum ada request yang sampai ke sana. <docs>Dokumentasi</docs> mencantumkan setiap batas dan kode error.",
+        "H_PAID": "Saat kamu butuh Opus atau Sonnet",
+        "P_PAID": "Opus dan Sonnet ditagih per token di key yang sama, mulai dari top up $1 yang tidak pernah kedaluwarsa dan tanpa biaya bulanan. Kode kamu tetap sama, hanya nama modelnya yang berubah. Harga terbaru ada di <models>halaman model</models>, dan <post_claude_authenticity>cara kami memastikan Claude benar-benar Claude</post_claude_authenticity> menjelaskan apa yang kami uji pada setiap penyedia Claude.",
+        "CTA": "<register>Dapatkan key gratis kamu</register> atau <models>lihat semua model Claude dan harganya</models>.",
+        "TLDR": "API Anthropic berbayar, tapi {appName} menyediakan kapasitas Claude gratis dengan ID model berakhiran :free setiap kali ada penyedia yang menawarkannya. Pakai satu key yang kompatibel OpenAI di https://api.unorouter.com/v1 tanpa kartu kredit, dengan satu request per menit per model. Opus dan Sonnet ditagih per token di key yang sama.",
+        "FAQ_1_Q": "Apakah ada API Claude gratis?",
+        "FAQ_1_A": "Tidak dari Anthropic, yang API-nya ditagih per token. {appName} menyediakan model Claude dengan kapasitas gratis di bawah ID berakhiran :free, lewat satu key yang kompatibel OpenAI dan tanpa kartu kredit.",
+        "FAQ_2_Q": "Bagaimana cara mendapatkan API key Claude gratis?",
+        "FAQ_2_A": "Daftar di {appName} dengan Google, Discord, atau GitHub, salin key kamu dari halaman Tokens, lalu panggil model Claude gratis di https://api.unorouter.com/v1. Halaman model menunjukkan model Claude mana yang gratis sekarang.",
+        "FAQ_3_Q": "Berapa batas API Claude gratis?",
+        "FAQ_3_A": "Satu request per menit per model gratis dan akun. Panggilan yang lebih cepat mendapat HTTP 429 dengan header Retry-After. Untuk trafik yang stabil, pakai model Claude berbayar di key yang sama."
       }
     },
-    "TRENDING_MODELS": "Model populer minggu ini"
+    "TRENDING_MODELS": "Model populer minggu ini",
+    "FREE_LIVE": {
+      "COUNT": "Saat ini ada {total} model gratis di katalog, {chat} untuk chat, {image} untuk gambar, dan {embedding} untuk embedding.",
+      "NONE": "Saat ini tidak ada model ini yang gratis. Kapasitas gratis datang dan pergi, jadi cek lagi nanti atau pakai model gratis lain dengan key yang sama.",
+      "NOTE": "Dibaca langsung dari katalog {appName}. Setiap model gratis mengizinkan satu request per menit per akun. <models>Halaman model</models> mencantumkan setiap model beserta harganya."
+    }
   },
   "MODEL_PAGE": {
     "META_TITLE": "{name} API: {fixed, select, yes {harga per permintaan} other {harga per token}}, kompatibel OpenAI | {appName}",
@@ -6591,7 +6627,8 @@
       "P_AVAILABILITY_WATCH": "Agar diberi tahu begitu ia kembali, pantau di",
       "P_FREE_LIMITS_LINK": "Batas pasti, header, dan panduan coba ulang terdokumentasi di",
       "ALT_CATALOG": "Katalog model dengan harga dan lencana diskon",
-      "P_AVAILABILITY_PIN": "Kunci yang menyematkan grup penyedia hanya failover di dalam grup sematannya, lihat"
+      "P_AVAILABILITY_PIN": "Kunci yang menyematkan grup penyedia hanya failover di dalam grup sematannya, lihat",
+      "P_FREE_GUIDES": "Panduan langkah demi langkah untuk akses gratis dan untuk pindah dari OpenRouter."
     },
     "NOTIFICATIONS": {
       "META": {

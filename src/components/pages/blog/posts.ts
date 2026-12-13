@@ -14,6 +14,12 @@ import { ConsentForFreeModelsContent } from "@/components/pages/blog/posts/2026-
 import { ConsentPerProviderContent } from "@/components/pages/blog/posts/2026-10-21-consent-per-provider-content";
 import { QronosJoinsPartnersContent } from "@/components/pages/blog/posts/2026-10-23-qronos-joins-partners-content";
 import { CustomProviderImagesVideosContent } from "@/components/pages/blog/posts/2026-11-24-custom-provider-images-videos-content";
+import {
+  FreeAiApiContent,
+  FreeClaudeApiContent,
+  FreeDeepseekApiKeyContent,
+  UnorouterVsOpenrouterContent,
+} from "@/components/pages/blog/posts/free-api-posts-content";
 import { BLOG_REGISTRY, type BlogSlug } from "@/i18n/registry";
 import { APP_VALUES } from "@/lib/config/constants";
 import type {
@@ -41,6 +47,10 @@ const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
   "qronos-joins-partners": QronosJoinsPartnersContent,
   "custom-provider-images-videos": CustomProviderImagesVideosContent,
   "sync-engine-story": SyncEngineStoryContent,
+  "free-ai-api": FreeAiApiContent,
+  "free-deepseek-api-key": FreeDeepseekApiKeyContent,
+  "free-claude-api": FreeClaudeApiContent,
+  "unorouter-vs-openrouter": UnorouterVsOpenrouterContent,
 };
 
 const POSTS: BlogPost<BlogSlug>[] = BLOG_REGISTRY.map((entry) => ({
@@ -72,6 +82,7 @@ const GEO_SLUGS = [
   "best-janitor-ai-proxy",
   "free-deepseek-api-key",
   "free-ai-api",
+  "free-claude-api",
 ] as const;
 const GEO_POSTS: ReadonlySet<string> = new Set(GEO_SLUGS);
 
@@ -120,14 +131,14 @@ export function getAdjacentPosts(slug: string): {
 // Pages that already rank pass readers on to posts on the same search intent.
 const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
   "unorouter-vs-openrouter": [
+    "free-ai-api",
     "best-openrouter-alternatives-2026",
     "open-source-openrouter-alternative",
-    "what-is-an-llm-gateway",
   ],
   "free-models-aggregated": [
     "free-ai-api",
     "free-deepseek-api-key",
-    "server-tag-cuts-free-model-wait",
+    "free-claude-api",
   ],
   launch: [
     "claude-authenticity",
@@ -141,6 +152,7 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
     "qronos-joins-partners",
   ],
   "claude-authenticity": [
+    "free-claude-api",
     "ai-model-verifier",
     "claude-opus-4-8-vs-4-6-vs-4-7-roleplay",
     "where-your-requests-go",
@@ -157,13 +169,23 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
   ],
   "free-ai-api": [
     "free-deepseek-api-key",
-    "free-models-aggregated",
-    "best-janitor-ai-proxy",
+    "free-claude-api",
+    "unorouter-vs-openrouter",
   ],
   "free-deepseek-api-key": [
     "free-ai-api",
-    "free-models-aggregated",
+    "free-claude-api",
     "best-janitor-ai-proxy",
+  ],
+  "free-claude-api": [
+    "free-ai-api",
+    "one-api-key-for-claude-code-and-roleplay",
+    "claude-authenticity",
+  ],
+  "best-openrouter-alternatives-2026": [
+    "unorouter-vs-openrouter",
+    "open-source-openrouter-alternative",
+    "free-ai-api",
   ],
 };
 
@@ -202,6 +224,10 @@ const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
   aider: ["free-deepseek-api-key"],
   zed: ["free-deepseek-api-key"],
   codex: ["one-api-key-for-claude-code-and-roleplay"],
+  "claude-code": [
+    "free-claude-api",
+    "one-api-key-for-claude-code-and-roleplay",
+  ],
   "gemini-cli": ["free-ai-api"],
   hermes: ["free-ai-api"],
   openclaw: ["free-ai-api"],

@@ -1,4 +1,5 @@
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { FREE_API_POSTS } from "@/components/pages/blog/free-api-posts";
 import {
   directoryModels,
   ModelsDirectory,
@@ -106,6 +107,30 @@ export default async function Page(props: {
         title={t("MODELS.DIRECTORY_TITLE")}
         groups={copy.directory.groups}
       />
+
+      <section className="border-border/50 border-t px-4 py-8 md:px-6">
+        <div className="mx-auto w-full max-w-360">
+          <h2 className="text-muted-foreground mb-4 text-sm font-bold tracking-wider uppercase">
+            {t("MODELS.FREE_API_GUIDES")}
+          </h2>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {FREE_API_POSTS.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={{
+                    pathname: "/blog/[slug]",
+                    params: { slug: post.slug },
+                  }}
+                  prefetch={false}
+                  className="underline underline-offset-4"
+                >
+                  {t(post.title, APP_VALUES)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {data.vendorNames.length > 0 && (
         <section className="border-border/50 border-t px-4 py-8 md:px-6">

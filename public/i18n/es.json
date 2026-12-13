@@ -536,7 +536,8 @@
       "BASIS_SCC": "Cláusulas contractuales tipo",
       "UNKNOWN": "Sin información de protección de datos para este proveedor"
     },
-    "DIRECTORY_TITLE": "Todos los modelos"
+    "DIRECTORY_TITLE": "Todos los modelos",
+    "FREE_API_GUIDES": "Guías de API gratis"
   },
   "RANKINGS": {
     "META": {
@@ -1074,11 +1075,11 @@
         "META_DESCRIPTION": "¿{appName} es gratis? Sí: modelos de IA gratuitos en un endpoint compatible con OpenAI, $0 por token. Qué cubre el plan gratuito, los límites y nuestro tope de 1 por minuto."
       },
       "UNOROUTER_VS_OPENROUTER": {
-        "TITLE": "{appName} frente a OpenRouter: una comparación honesta",
-        "META_TITLE": "{appName} frente a OpenRouter: una comparación honesta",
-        "DESCRIPTION": "{appName} y OpenRouter ponen muchos modelos tras una sola clave compatible con OpenAI. La diferencia es lo que va encima: una API sin interfaz, o una API más un cliente de chat y personajes integrado. Aquí la versión honesta.",
+        "TITLE": "Alternativa a OpenRouter: {appName} frente a OpenRouter, una comparación honesta",
+        "META_TITLE": "Alternativa a OpenRouter: {appName} frente a OpenRouter",
+        "DESCRIPTION": "¿Buscas una alternativa a OpenRouter? {appName} reúne más de 200 modelos con una clave compatible con OpenAI como OpenRouter, no cobra comisión al comprar créditos, abre su plan gratuito desde el primer día y añade un cliente de chat integrado.",
         "AUTHOR": "Equipo de {appName}",
-        "INTRO": "OpenRouter te da una clave para cada modelo. {appName} también. La diferencia cabe en una línea: OpenRouter es solo la API, {appName} es la API más un cliente de chat y personajes integrado en la misma clave. Esa es toda la comparación.",
+        "INTRO": "Si buscas una alternativa a OpenRouter que funcione igual en el código, {appName} es un cambio directo. Pon como URL base <c>https://api.unorouter.com/v1</c>, mantén tu SDK de OpenAI y la misma clave llega a más de 200 modelos. Las diferencias están en la facturación, el plan gratuito y lo que hay por encima de la API, y cada una se explica abajo.",
         "H_LANES": "API, o API más cliente",
         "P_LANES": "OpenRouter, LiteLLM y <post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey> te dan un endpoint y ahí paran. La interfaz la construyes tú. {appName} ofrece ambas cosas: una API limpia para agentes de código y un cliente de chat y personajes que comparten una clave, un catálogo y un saldo.",
         "H_MODELS": "Modelos y precio",
@@ -1086,7 +1087,7 @@
         "H_RP": "Lo que OpenRouter deja fuera",
         "P_RP": "Apunta <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline o Codex</post_one_api_key_for_claude_code_and_roleplay> a {appName} y funciona como cualquier endpoint de OpenAI. La misma clave también mueve un cliente de personajes completo (personas, lorebooks, presets, importación de tarjetas de SillyTavern) y encaja en SillyTavern, Janitor.AI o Chub. OpenRouter es solo API, así que cada interfaz corre de tu cuenta.",
         "H_MIGRATE": "Cambiar es una línea",
-        "P_MIGRATE": "Apunta tu cliente a <c>https://api.unorouter.com/v1</c> y conserva tu código. La misma clave funciona en el campo de endpoint personalizado de un cliente de chat, así que no hay una segunda cuenta que gestionar.",
+        "P_MIGRATE": "Apunta tu cliente a <c>https://api.unorouter.com/v1</c> y conserva tu código. Solo cambian la URL base, la clave y el nombre del modelo, como en el ejemplo de abajo. La misma clave funciona en el campo de endpoint personalizado de una app de chat, así que no hay una segunda cuenta que gestionar.",
         "H_VERDICT": "Cómo elegir",
         "P_VERDICT": "¿Solo escribes código y quieres el catálogo más amplio? OpenRouter va bien. ¿Enrutado autoalojado sin recargo? Usa <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>. ¿Una clave que mueva tu agente de código y un cliente de chat de verdad? Eso es {appName}.",
         "CTA": "¿Listo para probarlo? <register>Crea una cuenta gratis</register> o <models>explora los modelos</models>.",
@@ -1097,7 +1098,9 @@
         "FAQ_2_A": "Sí. Una sola clave de {appName} funciona en Claude Code, Cline y OpenCode a través de la API compatible con OpenAI, y la misma cuenta incluye un cliente completo de chat de personajes que también encaja en SillyTavern o JanitorAI.",
         "FAQ_3_Q": "¿Cómo me cambio de OpenRouter a {appName}?",
         "FAQ_3_A": "Apunta tu cliente a https://api.unorouter.com/v1 y conserva tu código. La API es compatible con OpenAI, los nombres de los modelos vienen de GET /v1/models, y también se sirven los endpoints nativos de Anthropic y Gemini.",
-        "META_DESCRIPTION": "{appName} y OpenRouter ofrecen muchos modelos con una clave compatible con OpenAI. La diferencia: solo API, o API más un cliente de chat y personajes."
+        "META_DESCRIPTION": "{appName} es una alternativa a OpenRouter con una clave compatible con OpenAI para 200+ modelos, sin comisión en créditos, gratis desde el primer día y con chat.",
+        "H_FREE": "Planes gratuitos comparados",
+        "P_FREE": "Los modelos gratis de OpenRouter están limitados a 50 solicitudes al día hasta que hayas comprado $10 de créditos. En {appName} cada modelo gratis permite una solicitud por minuto por cuenta desde el primer día, sin necesidad de comprar nada. Las cifras de abajo se leen de nuestro catálogo en vivo, y la <post_free_ai_api>guía de la API de IA gratis</post_free_ai_api> explica los límites en detalle."
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "Las mejores alternativas a OpenRouter en 2026",
@@ -1515,56 +1518,58 @@
         "FAQ_3_A": "Las familias DeepSeek y GLM son las que mejor siguen las fichas de personaje y mantienen coherentes las historias largas entre los modelos gratis. Prueba deepseek-v4.1-flash-1017:free y glm-5.3-flash:free con el mismo personaje y quédate con el que más te guste."
       },
       "FREE_DEEPSEEK_API_KEY": {
-        "TITLE": "Cómo conseguir una API key de DeepSeek gratis en 2026",
-        "META_TITLE": "Cómo conseguir una API key de DeepSeek gratis en 2026",
-        "DESCRIPTION": "La API propia de DeepSeek es de pago. Así puedes usar modelos DeepSeek gratis con una clave compatible con OpenAI, cuáles son los límites y cómo usarla en tu código, Janitor AI o SillyTavern.",
-        "META_DESCRIPTION": "La API propia de DeepSeek es de pago. Consigue una clave gratis para modelos DeepSeek con una API compatible con OpenAI, con límites y configuración.",
+        "TITLE": "API de DeepSeek gratis: cómo conseguir una API key de DeepSeek gratis en 2026",
+        "META_TITLE": "API de DeepSeek gratis: consigue tu API key (2026)",
+        "DESCRIPTION": "La API oficial de DeepSeek es de pago. Así puedes usar modelos de DeepSeek gratis con una clave compatible con OpenAI, qué modelos son gratis ahora mismo, los límites y código para copiar.",
+        "META_DESCRIPTION": "API de DeepSeek gratis con una clave compatible con OpenAI. Lista en vivo de modelos DeepSeek gratis, el límite real y código para Python y curl.",
         "AUTHOR": "Equipo de {appName}",
-        "INTRO": "La plataforma oficial de DeepSeek cobra cada token, así que DeepSeek no ofrece una API key gratis. Aun así puedes usar modelos DeepSeek gratis: {appName} los ofrece en un plan gratuito con una sola clave compatible con OpenAI. Así consigues esa clave en dos minutos y esto es lo que puedes hacer con ella.",
+        "INTRO": "La plataforma oficial de DeepSeek cobra cada token, así que DeepSeek no regala una API key. Aun así puedes usar modelos de DeepSeek gratis. {appName} los ofrece en un plan gratuito con una clave compatible con OpenAI para <c>https://api.unorouter.com/v1</c>, sin tarjeta de crédito y con una solicitud por minuto por modelo.",
         "H_FREE": "¿La API de DeepSeek es gratis?",
-        "P_FREE": "No directamente desde DeepSeek: su plataforma cobra por token. El acceso gratis llega a través de gateways que ejecutan modelos DeepSeek con capacidad gratuita. En {appName}, cada id de modelo que termina en <c>:free</c> no cuesta nada, y al momento de escribir esto eso incluye <c>deepseek-v4.1-flash-1017:free</c>, <c>deepseek-v4-pro:free</c> y <c>deepseek-chat:free</c>. Los modelos gratis van y vienen según la capacidad, así que la <models>página de modelos</models> muestra lo que es gratis ahora mismo.",
+        "P_FREE": "No directamente de DeepSeek, porque su plataforma cobra por token. El acceso gratis viene de pasarelas que ejecutan modelos de DeepSeek con capacidad gratuita. En {appName} cualquier ID de modelo que termine en <c>:free</c> no cuesta nada. La lista de abajo sale de nuestro catálogo en vivo, así que muestra qué modelos de DeepSeek son gratis hoy, y la <models>página de modelos</models> también tiene las versiones de pago.",
         "H_GET": "Consigue la clave en dos minutos",
-        "P_GET": "<register>Crea una cuenta</register>; lo más rápido es iniciar sesión con Google, Discord o GitHub. Abre la página Tokens y copia tu clave API. Esa es toda la configuración: sin tarjeta y sin recarga. La clave funciona con cualquier librería o cliente compatible con OpenAI.",
+        "P_GET": "<register>Crea una cuenta</register>, lo más rápido es iniciar sesión con Google, Discord o GitHub. Abre la página Tokens y copia tu clave API. Esa es toda la configuración, sin tarjeta y sin recarga. La clave funciona con cualquier librería o cliente compatible con OpenAI.",
         "H_CALL": "Llama a DeepSeek con ella",
-        "P_CALL": "Configura la base URL como <c>https://api.unorouter.com/v1</c>, usa tu clave como token Bearer y elige un modelo DeepSeek gratis, por ejemplo <c>model: deepseek-v4.1-flash-1017:free</c> en <c>POST /v1/chat/completions</c>. El streaming y las tool calls funcionan igual que con la API de OpenAI, así que en el código existente solo cambias la base URL y el nombre del modelo.",
+        "P_CALL": "Pon como URL base <c>https://api.unorouter.com/v1</c>, usa tu clave como token Bearer y elige un modelo de DeepSeek gratis en <c>POST /v1/chat/completions</c>. El streaming y las llamadas a herramientas funcionan igual que con la API de OpenAI, así que en tu código solo cambian la URL base y el nombre del modelo. El ejemplo de abajo usa un modelo que es gratis ahora mismo.",
         "H_LIMITS": "Los límites",
-        "P_LIMITS": "Los modelos gratis permiten alrededor de una petición por minuto por modelo y cuenta. Si vas más rápido recibes HTTP 429 con una cabecera Retry-After: espera ese tiempo o cambia a otro modelo gratis, que tiene su propio cupo. La <docs>documentación</docs> recoge cada límite y código de error. Para tráfico constante, los modelos DeepSeek de pago con la misma clave empiezan en unos $0.16 por millón de tokens de entrada.",
+        "P_LIMITS": "Los modelos gratis permiten una solicitud por minuto por modelo y cuenta. Si vas más rápido recibes HTTP 429 con un encabezado Retry-After. Espera ese tiempo o cambia a otro modelo gratis, que tiene su propia cuota. La <docs>documentación</docs> recoge cada límite y código de error. Para un tráfico constante, los modelos de DeepSeek de pago con la misma clave se cobran por token, sin cuota mensual.",
         "H_USE": "Úsala en tus apps",
         "P_USE": "La misma clave sirve para agentes de código como Cline u OpenCode, para roleplay en <janitor>Janitor AI</janitor> y SillyTavern, y en el <chat>chat</chat> integrado. No necesitas una clave distinta para cada app o modelo.",
         "CTA": "<register>Consigue tu clave gratis</register> y <models>mira qué modelos DeepSeek son gratis ahora mismo</models>.",
-        "TLDR": "La API propia de DeepSeek es de pago. Para usar DeepSeek gratis, crea una cuenta en {appName}, copia la clave API y llama a un modelo que termine en :free, como deepseek-v4.1-flash-1017:free, en https://api.unorouter.com/v1. El plan gratuito permite alrededor de una petición por minuto por modelo.",
+        "TLDR": "La API oficial de DeepSeek es de pago. Para usar DeepSeek gratis, crea una cuenta en {appName}, copia la clave API y llama a un modelo de DeepSeek que termine en :free en https://api.unorouter.com/v1. El plan gratuito permite una solicitud por minuto por modelo, sin tarjeta de crédito.",
         "FAQ_1_Q": "¿La API de DeepSeek es gratis?",
         "FAQ_1_A": "No en la plataforma propia de DeepSeek, que cobra por token. {appName} ofrece modelos DeepSeek gratis con cualquier id de modelo que termine en :free.",
         "FAQ_2_Q": "¿Cómo consigo una API key de DeepSeek gratis?",
         "FAQ_2_A": "Regístrate en {appName} con Google, Discord o GitHub, copia tu clave desde la página Tokens y úsala con la base URL https://api.unorouter.com/v1 y un modelo DeepSeek gratis. No hace falta tarjeta de crédito.",
         "FAQ_3_Q": "¿Cuáles son los límites de la API gratis de DeepSeek?",
-        "FAQ_3_A": "Alrededor de una petición por minuto por modelo y cuenta. Las peticiones más rápidas reciben HTTP 429 con una cabecera Retry-After; espera o cambia a otro modelo gratis."
+        "FAQ_3_A": "Una solicitud por minuto por modelo y cuenta. Las solicitudes más rápidas reciben HTTP 429 con un encabezado Retry-After, así que espera o cambia a otro modelo gratis."
       },
       "FREE_AI_API": {
-        "TITLE": "API LLM gratis en 2026: más de 150 modelos de IA con una clave",
-        "META_TITLE": "API LLM gratis en 2026: más de 150 modelos de IA",
-        "DESCRIPTION": "Modelos de chat, imagen, embeddings y voz que puedes usar gratis con una API compatible con OpenAI, cuáles son los límites y cómo empezar en dos minutos.",
-        "META_DESCRIPTION": "API LLM gratis con más de 150 modelos de chat, imagen, embeddings y voz en una clave compatible con OpenAI. Límites, ejemplos y configuración en 2 minutos.",
+        "TITLE": "API de IA gratis: más de 100 modelos gratis con una clave compatible con OpenAI",
+        "META_TITLE": "API de IA gratis: 100+ modelos, una clave, sin tarjeta",
+        "DESCRIPTION": "Una API de IA gratis para modelos de chat, imagen y embeddings con una sola clave compatible con OpenAI. Qué modelos son gratis ahora mismo, los límites reales y código para copiar.",
+        "META_DESCRIPTION": "API de IA gratis con más de 100 modelos de chat, imagen y embeddings en una clave compatible con OpenAI. Lista en vivo, límites honestos y código listo.",
         "AUTHOR": "Equipo de {appName}",
-        "INTRO": "La mayoría de las API de IA gratis te dan el modelo pequeño de un solo proveedor y un límite diario muy justo. {appName} reúne todos los planes gratuitos que encontramos detrás de una sola clave compatible con OpenAI: al momento de escribir esto, más de 150 modelos gratis, desde modelos de chat de GPT, Gemini, Claude Haiku, DeepSeek, GLM y Qwen hasta modelos de imagen, embeddings y voz.",
-        "H_WHAT": "¿Qué es gratis en esta API de IA?",
-        "P_WHAT": "Cualquier ID de modelo que termine en <c>:free</c> no cuesta nada. Hoy son más de 100 modelos de chat, unos 30 modelos de imagen, modelos de embeddings para búsqueda y RAG, y modelos de voz. La capacidad gratuita viene de muchos proveedores, así que la lista cambia; la <models>página de modelos</models> siempre muestra lo que es gratis ahora mismo.",
+        "INTRO": "Sí, existe una API de IA gratis. {appName} te da una clave compatible con OpenAI para <c>https://api.unorouter.com/v1</c>, y cualquier ID de modelo que termine en <c>:free</c> no cuesta nada. Te registras con Google, Discord o GitHub sin tarjeta de crédito, y cada modelo gratis permite una solicitud por minuto en tu cuenta. La lista de abajo se lee de nuestro catálogo en vivo, así que muestra lo que es gratis hoy.",
+        "H_WHAT": "Qué modelos son gratis ahora mismo",
+        "P_WHAT": "La capacidad gratuita viene de muchos proveedores, así que la lista cambia. Los modelos de chat para programar, escribir y hacer rol conviven con modelos de imagen y modelos de embeddings para búsqueda y RAG. Esta sección se genera desde el catálogo de {appName}, no se escribe a mano, y la <models>página de modelos</models> muestra cada modelo con su ventana de contexto y su precio.",
         "H_START": "Cómo usar una API de IA gratis en dos minutos",
-        "P_START": "<register>Crea una cuenta</register> con Google, Discord o GitHub, copia tu clave en la página Tokens y pon como URL base <c>https://api.unorouter.com/v1</c>. Cualquier SDK de OpenAI o cliente compatible funciona sin cambios: envía <c>POST /v1/chat/completions</c> con un modelo como <c>gemini-3.8-flash:free</c>. No necesitas tarjeta de crédito.",
+        "P_START": "<register>Crea una cuenta</register>, copia tu clave en la página Tokens y pon como URL base <c>https://api.unorouter.com/v1</c>. Cualquier SDK de OpenAI o cliente compatible funciona sin cambios. El ejemplo de abajo llama a un modelo que es gratis ahora mismo, así que puedes pegarlo y ejecutarlo.",
         "H_IMAGE": "API gratis para generar imágenes con IA",
-        "P_IMAGE": "Los modelos de imagen usan la misma clave en <c>POST /v1/images/generations</c>. <c>flux-2-dev:free</c> es un buen comienzo, y también hay modelos gratis de estilo anime y fotográfico. También puedes probarlos sin código en el <image>estudio de imágenes</image> integrado.",
+        "P_IMAGE": "Los modelos de imagen usan la misma clave en <c>POST /v1/images/generations</c>. Los gratis van del estilo fotográfico al estilo anime, y el número de arriba indica cuántos son gratis hoy. También puedes probarlos sin código en el <image>estudio de imágenes</image> integrado.",
         "H_LIMITS": "¿Qué límites tiene la API de IA gratis?",
-        "P_LIMITS": "Los modelos gratis permiten alrededor de una solicitud por minuto por modelo y cuenta; las llamadas más rápidas reciben HTTP 429 con un encabezado Retry-After. Cada modelo gratis tiene su propia cuota, así que puedes alternar entre modelos. Algunos proveedores gratuitos guardan los prompts o entrenan con ellos; para esos se te pide consentimiento una sola vez antes de que les llegue cualquier solicitud. La <docs>documentación</docs> enumera cada límite y código de error.",
+        "P_LIMITS": "Nuestro propio límite es una solicitud por minuto por modelo gratis y cuenta. Las llamadas más rápidas reciben HTTP 429 con un encabezado Retry-After. Cada modelo gratis tiene su propia cuota, así que puedes repartir el tráfico entre varios. Los proveedores de origen tienen además sus propias cuotas diarias, por lo que un modelo gratis puede estar ocupado durante un rato. Algunos proveedores gratuitos guardan los prompts o entrenan con ellos, y para esos se te pide el consentimiento una sola vez antes de que les llegue cualquier solicitud. La <docs>documentación</docs> recoge cada límite y código de error.",
         "H_PAID": "Cuándo pagar",
         "P_PAID": "Paga cuando necesites un rendimiento constante o un modelo de primer nivel. La misma clave llega entonces a los modelos de pago por token, desde una recarga de $1 que nunca caduca, sin cambiar nada en tu código. Consulta los <pricing>precios</pricing>.",
         "CTA": "<register>Consigue tu clave gratis</register> o <models>explora los modelos gratis</models>.",
-        "TLDR": "{appName} es una API de IA gratis con más de 150 modelos gratuitos (chat, imagen, embeddings y voz) detrás de una sola clave compatible con OpenAI en https://api.unorouter.com/v1. Cualquier modelo que termine en :free no cuesta nada, con alrededor de una solicitud por minuto por modelo.",
+        "TLDR": "{appName} es una API de IA gratis. Una clave compatible con OpenAI para https://api.unorouter.com/v1 da acceso a más de 100 modelos gratis de chat, imagen y embeddings, y cualquier ID de modelo que termine en :free no cuesta nada. Cada modelo gratis permite una solicitud por minuto por cuenta, y no hace falta tarjeta de crédito.",
         "FAQ_1_Q": "¿Hay alguna API de IA gratis?",
-        "FAQ_1_A": "Sí. {appName} ofrece más de 150 modelos gratis con una sola clave compatible con OpenAI. Cualquier ID de modelo que termine en :free no cuesta nada; regístrate con Google, Discord o GitHub, sin tarjeta.",
+        "FAQ_1_A": "Sí. {appName} ofrece más de 100 modelos gratis con una clave compatible con OpenAI. Cualquier ID de modelo que termine en :free no cuesta nada. Regístrate con Google, Discord o GitHub, sin tarjeta.",
         "FAQ_2_Q": "¿Hay una API gratis para generar imágenes con IA?",
-        "FAQ_2_A": "Sí. Modelos de imagen gratis como flux-2-dev:free funcionan en POST /v1/images/generations con la misma clave de {appName}.",
+        "FAQ_2_A": "Sí. Los modelos de imagen gratis funcionan en POST /v1/images/generations con la misma clave de {appName}, y sus ID terminan en :free como cualquier otro modelo gratis.",
         "FAQ_3_Q": "¿Qué límites tiene la API de IA gratis?",
-        "FAQ_3_A": "Alrededor de una solicitud por minuto por modelo y cuenta. Las llamadas más rápidas reciben HTTP 429 con un encabezado Retry-After; espera o cambia a otro modelo gratis."
+        "FAQ_3_A": "Una solicitud por minuto por modelo gratis y cuenta. Las llamadas más rápidas reciben HTTP 429 con un encabezado Retry-After, así que espera o cambia a otro modelo gratis.",
+        "H_COMPARE": "Cómo se compara con otras API de IA gratis",
+        "P_COMPARE": "OpenRouter limita sus modelos gratis a 50 solicitudes al día hasta que hayas comprado $10 de créditos. El plan gratuito de un fabricante de modelos, cuando existe, solo cubre los modelos de esa empresa. {appName} no añade ningún límite diario propio aparte del límite por minuto y reúne todas las familias de modelos en una sola clave. La <post_unorouter_vs_openrouter>comparación con OpenRouter</post_unorouter_vs_openrouter> detalla tarifas y funciones."
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "Cómo nuestro motor de sincronización aprendió a mantener honestas 1.000 vías",
@@ -1597,9 +1602,40 @@
         "META_DESCRIPTION": "Cómo new-api-sync pasó de copiar precios a ser el motor que prueba, tarifica y vigila cada vía de {appName}, y los huecos que fue cerrando por el camino.",
         "CODE_LINK": "Ver el código",
         "P_COMPAT": "No está atado a {appName}. La sincronización funciona con cualquier pasarela basada en new-api, incluso una sin modificar. Ahí solo gestiona las vías que ha creado y no toca tus propias vías, modelos, precios ni grupos, así que puedes conectarla a una pasarela que ya tengas en marcha."
+      },
+      "FREE_CLAUDE_API": {
+        "TITLE": "API de Claude gratis: cómo usar los modelos de Claude gratis en 2026",
+        "META_TITLE": "API de Claude gratis: usa Claude sin pagar (2026)",
+        "DESCRIPTION": "La API de Anthropic es de pago. Estos son los modelos de Claude que puedes usar gratis ahora mismo con una clave compatible con OpenAI, los límites, código para copiar y cómo encajan Opus y Sonnet de pago.",
+        "META_DESCRIPTION": "API de Claude gratis con una clave compatible con OpenAI. Lista en vivo, el límite, código para Python y curl, y Opus y Sonnet de pago en la misma clave.",
+        "AUTHOR": "Equipo de {appName}",
+        "INTRO": "La API oficial de Anthropic cobra cada token, así que Anthropic no da una API key de Claude gratis. Aun así puedes usar Claude gratis en {appName} siempre que un modelo de Claude tenga capacidad gratuita. Los modelos gratis terminan en <c>:free</c>, funcionan con una clave compatible con OpenAI para <c>https://api.unorouter.com/v1</c>, no necesitan tarjeta de crédito y permiten una solicitud por minuto cada uno. La lista de abajo se lee de nuestro catálogo en vivo.",
+        "H_FREE": "Qué modelos de Claude son gratis ahora mismo",
+        "P_FREE": "En el momento de escribir esto, el modelo de Claude gratis es un modelo Haiku, y la capacidad gratuita va y viene con los proveedores. Esta lista se genera desde el catálogo de {appName}, así que está al día cada vez que abres la página. Si está vacía, ningún modelo de Claude es gratis en este momento, y los demás modelos gratis con la misma clave siguen funcionando.",
+        "H_GET": "Consigue una clave gratis",
+        "P_GET": "<register>Crea una cuenta</register> con Google, Discord o GitHub, abre la página Tokens y copia tu clave API. No necesitas tarjeta ni recarga. La misma clave sirve para todos los modelos del catálogo, gratis o de pago.",
+        "H_CALL": "Llama a Claude con el SDK de OpenAI",
+        "P_CALL": "Pon como URL base <c>https://api.unorouter.com/v1</c> y envía <c>POST /v1/chat/completions</c> con un ID de modelo gratis. El streaming y las llamadas a herramientas funcionan como en cualquier API compatible con OpenAI. También se admite el formato nativo Messages de Anthropic, que es el que usa <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>. El ejemplo de abajo elige un modelo que es gratis ahora mismo.",
+        "H_LIMITS": "Los límites",
+        "P_LIMITS": "Cada modelo gratis permite una solicitud por minuto por cuenta. Las llamadas más rápidas reciben HTTP 429 con un encabezado Retry-After. Los proveedores gratuitos también pueden agotar su propia capacidad diaria. Algunos guardan los prompts o entrenan con ellos, y para esos se te pide el consentimiento una sola vez antes de que les llegue cualquier solicitud. La <docs>documentación</docs> recoge cada límite y código de error.",
+        "H_PAID": "Cuando necesitas Opus o Sonnet",
+        "P_PAID": "Opus y Sonnet se cobran por token con la misma clave, desde una recarga de $1 que nunca caduca y sin cuota mensual. Tu código no cambia, solo el nombre del modelo. Los precios actuales están en la <models>página de modelos</models>, y <post_claude_authenticity>cómo comprobamos que Claude es realmente Claude</post_claude_authenticity> explica qué probamos en cada proveedor de Claude.",
+        "CTA": "<register>Consigue tu clave gratis</register> o <models>mira cada modelo de Claude y su precio</models>.",
+        "TLDR": "La API de Anthropic es de pago, pero {appName} ofrece capacidad gratuita de Claude con ID de modelo que terminan en :free siempre que un proveedor la ofrezca. Usa una clave compatible con OpenAI en https://api.unorouter.com/v1 sin tarjeta de crédito, con una solicitud por minuto por modelo. Opus y Sonnet se cobran por token con la misma clave.",
+        "FAQ_1_Q": "¿Existe una API de Claude gratis?",
+        "FAQ_1_A": "No de Anthropic, cuya API cobra por token. {appName} ofrece modelos de Claude con capacidad gratuita con ID que terminan en :free, mediante una clave compatible con OpenAI y sin tarjeta de crédito.",
+        "FAQ_2_Q": "¿Cómo consigo una API key de Claude gratis?",
+        "FAQ_2_A": "Regístrate en {appName} con Google, Discord o GitHub, copia tu clave en la página Tokens y llama a un modelo de Claude gratis en https://api.unorouter.com/v1. La página de modelos muestra qué modelos de Claude son gratis ahora mismo.",
+        "FAQ_3_Q": "¿Qué límites tiene la API de Claude gratis?",
+        "FAQ_3_A": "Una solicitud por minuto por modelo gratis y cuenta. Las llamadas más rápidas reciben HTTP 429 con un encabezado Retry-After. Para un tráfico constante, usa un modelo de Claude de pago con la misma clave."
       }
     },
-    "TRENDING_MODELS": "Modelos en tendencia esta semana"
+    "TRENDING_MODELS": "Modelos en tendencia esta semana",
+    "FREE_LIVE": {
+      "COUNT": "Ahora mismo hay {total} modelos gratis en el catálogo, {chat} de chat, {image} de imagen y {embedding} de embeddings.",
+      "NONE": "Ninguno de estos modelos es gratis en este momento. La capacidad gratuita va y viene, así que vuelve a mirar más tarde o usa cualquier otro modelo gratis con la misma clave.",
+      "NOTE": "Leído en vivo del catálogo de {appName}. Cada modelo gratis permite una solicitud por minuto por cuenta. La <models>página de modelos</models> muestra cada modelo con su precio."
+    }
   },
   "MODEL_PAGE": {
     "META_TITLE": "{name} API: {fixed, select, yes {precio por solicitud} other {precio por token}}, compatible con OpenAI | {appName}",
@@ -6591,7 +6627,8 @@
       "P_AVAILABILITY_WATCH": "Para recibir aviso en cuanto vuelva, vigílalo en",
       "P_FREE_LIMITS_LINK": "Los topes exactos, cabeceras y pautas de reintento están documentados en",
       "ALT_CATALOG": "Catálogo de modelos con precios e insignias de descuento",
-      "P_AVAILABILITY_PIN": "Las claves que fijan grupos de proveedores solo conmutan dentro de sus grupos fijados, consulta"
+      "P_AVAILABILITY_PIN": "Las claves que fijan grupos de proveedores solo conmutan dentro de sus grupos fijados, consulta",
+      "P_FREE_GUIDES": "Guías paso a paso para el acceso gratuito y para cambiarte desde OpenRouter."
     },
     "NOTIFICATIONS": {
       "META": {

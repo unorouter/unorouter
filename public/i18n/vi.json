@@ -536,7 +536,8 @@
       "BASIS_SCC": "Điều khoản hợp đồng tiêu chuẩn",
       "UNKNOWN": "Không có thông tin bảo vệ dữ liệu cho nhà cung cấp này"
     },
-    "DIRECTORY_TITLE": "Tất cả mô hình"
+    "DIRECTORY_TITLE": "Tất cả mô hình",
+    "FREE_API_GUIDES": "Hướng dẫn API miễn phí"
   },
   "RANKINGS": {
     "META": {
@@ -1074,11 +1075,11 @@
         "META_DESCRIPTION": "{appName} có miễn phí không? Có: mô hình AI miễn phí qua một endpoint tương thích OpenAI, $0 mỗi token. Gói miễn phí gồm gì, giới hạn từ nhà cung cấp và mức 1 yêu cầu mỗi phút."
       },
       "UNOROUTER_VS_OPENROUTER": {
-        "TITLE": "{appName} so với OpenRouter: một so sánh trung thực",
-        "META_TITLE": "{appName} so với OpenRouter: một so sánh trung thực",
-        "DESCRIPTION": "{appName} và OpenRouter đều đặt nhiều mô hình sau một khóa tương thích OpenAI. Khác biệt nằm ở phần bên trên: một API không giao diện, hay một API cộng với máy khách trò chuyện và nhân vật tích hợp sẵn. Đây là phiên bản trung thực.",
+        "TITLE": "Giải pháp thay thế OpenRouter: {appName} so với OpenRouter, so sánh trung thực",
+        "META_TITLE": "Thay thế OpenRouter: {appName} so với OpenRouter",
+        "DESCRIPTION": "Đang tìm giải pháp thay thế OpenRouter? {appName} đặt hơn 200 mô hình sau một khóa tương thích OpenAI giống OpenRouter, không thu phí khi bạn mua tín dụng, mở gói miễn phí ngay từ ngày đầu và có sẵn client chat tích hợp.",
         "AUTHOR": "Nhóm {appName}",
-        "INTRO": "OpenRouter cho bạn một khóa cho mọi mô hình. {appName} cũng vậy. Khác biệt gói gọn trong một dòng: OpenRouter chỉ là API, còn {appName} là API cộng với một client chat và nhân vật tích hợp trên cùng một khóa. Đó là toàn bộ sự so sánh.",
+        "INTRO": "Nếu bạn cần một giải pháp thay thế OpenRouter hoạt động y hệt trong code, {appName} có thể thay vào ngay. Đổi base URL thành <c>https://api.unorouter.com/v1</c>, giữ nguyên SDK OpenAI, và cùng một khóa sẽ truy cập được hơn 200 mô hình. Khác biệt nằm ở cách tính phí, gói miễn phí và những gì có sẵn bên trên API, và từng điểm được trình bày bên dưới.",
         "H_LANES": "API, hay API cộng client",
         "P_LANES": "OpenRouter, LiteLLM và <post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey> cho bạn một endpoint rồi dừng ở đó. Giao diện bạn tự dựng. {appName} đưa cả hai: một API gọn cho agent lập trình và một client chat và nhân vật tích hợp cùng chia sẻ một khóa, một danh mục, một số dư.",
         "H_MODELS": "Mô hình và giá",
@@ -1086,7 +1087,7 @@
         "H_RP": "Điều OpenRouter bỏ sót",
         "P_RP": "Trỏ <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline hay Codex</post_one_api_key_for_claude_code_and_roleplay> tới {appName} và nó chạy như bất kỳ endpoint OpenAI nào. Cùng khóa đó cũng vận hành một client nhân vật đầy đủ (persona, lorebook, preset, nhập thẻ SillyTavern) và khớp vào SillyTavern, Janitor.AI hoặc Chub. OpenRouter thuần API, nên mọi giao diện là việc của bạn.",
         "H_MIGRATE": "Chuyển đổi chỉ một dòng",
-        "P_MIGRATE": "Trỏ client của bạn tới <c>https://api.unorouter.com/v1</c> và giữ nguyên mã. Cùng khóa đó hoạt động trong ô endpoint tùy chỉnh của một client chat, nên không có tài khoản thứ hai để quản lý.",
+        "P_MIGRATE": "Trỏ client của bạn đến <c>https://api.unorouter.com/v1</c> và giữ nguyên code. Chỉ base URL, khóa và tên mô hình thay đổi, như trong ví dụ bên dưới. Cùng một khóa cũng dùng được trong ô endpoint tùy chỉnh của ứng dụng chat, nên không cần quản lý thêm tài khoản thứ hai.",
         "H_VERDICT": "Chọn thế nào",
         "P_VERDICT": "Chỉ viết mã và muốn danh mục rộng nhất? OpenRouter ổn. Định tuyến tự lưu trữ không phụ phí? Dùng <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>. Một khóa vận hành agent lập trình của bạn và một client chat thực thụ? Đó là {appName}.",
         "CTA": "Sẵn sàng thử chưa? <register>Tạo tài khoản miễn phí</register> hoặc <models>duyệt các mô hình</models>.",
@@ -1097,7 +1098,9 @@
         "FAQ_2_A": "Có. Một khóa {appName} hoạt động trong Claude Code, Cline và OpenCode qua API tương thích OpenAI, và cùng tài khoản đó bao gồm một client chat nhân vật đầy đủ, cũng cắm được vào SillyTavern hoặc JanitorAI.",
         "FAQ_3_Q": "Làm sao để chuyển từ OpenRouter sang {appName}?",
         "FAQ_3_A": "Trỏ client của bạn tới https://api.unorouter.com/v1 và giữ nguyên mã. API tương thích OpenAI, tên mô hình lấy từ GET /v1/models, và các endpoint gốc của Anthropic và Gemini cũng được phục vụ.",
-        "META_DESCRIPTION": "{appName} và OpenRouter đều đặt nhiều mô hình sau một khóa tương thích OpenAI. Khác biệt: chỉ API, hay API kèm ứng dụng trò chuyện và nhân vật."
+        "META_DESCRIPTION": "{appName} là giải pháp thay thế OpenRouter với một khóa tương thích OpenAI cho 200+ mô hình, không phí mua tín dụng, gói miễn phí từ ngày đầu và client chat.",
+        "H_FREE": "So sánh gói miễn phí",
+        "P_FREE": "Các mô hình miễn phí của OpenRouter bị giới hạn ở 50 yêu cầu mỗi ngày cho đến khi bạn mua $10 tín dụng. Trên {appName}, mỗi mô hình miễn phí cho phép một yêu cầu mỗi phút cho mỗi tài khoản ngay từ ngày đầu, không cần mua gì. Các con số bên dưới được đọc từ danh mục trực tiếp của chúng tôi, và <post_free_ai_api>hướng dẫn API AI miễn phí</post_free_ai_api> giải thích đầy đủ các giới hạn."
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "Các lựa chọn thay thế OpenRouter tốt nhất năm 2026",
@@ -1515,56 +1518,58 @@
         "FAQ_3_A": "Trong các mô hình miễn phí, dòng DeepSeek và GLM bám theo thẻ nhân vật và giữ mạch truyện dài tốt nhất. Hãy thử deepseek-v4.1-flash-1017:free và glm-5.3-flash:free với cùng một nhân vật và giữ lại mô hình bạn thích."
       },
       "FREE_DEEPSEEK_API_KEY": {
-        "TITLE": "Cách lấy khóa API DeepSeek miễn phí năm 2026",
-        "META_TITLE": "Cách lấy khóa API DeepSeek miễn phí năm 2026",
-        "DESCRIPTION": "API chính thức của DeepSeek là trả phí. Đây là cách gọi mô hình DeepSeek miễn phí qua một khóa tương thích OpenAI, các giới hạn, và cách dùng trong code, Janitor AI hoặc SillyTavern.",
-        "META_DESCRIPTION": "API chính thức của DeepSeek là trả phí. Lấy khóa miễn phí chạy mô hình DeepSeek qua API tương thích OpenAI, kèm giới hạn và cách cài đặt.",
+        "TITLE": "API DeepSeek miễn phí: cách lấy khóa API DeepSeek miễn phí năm 2026",
+        "META_TITLE": "API DeepSeek miễn phí: lấy khóa API miễn phí (2026)",
+        "DESCRIPTION": "API chính thức của DeepSeek là trả phí. Đây là cách gọi mô hình DeepSeek miễn phí qua một khóa tương thích OpenAI, mô hình DeepSeek nào đang miễn phí, các giới hạn và code bạn có thể sao chép.",
+        "META_DESCRIPTION": "API DeepSeek miễn phí qua một khóa tương thích OpenAI. Danh sách trực tiếp các mô hình DeepSeek miễn phí, giới hạn thực tế và code Python, curl sẵn dùng.",
         "AUTHOR": "Đội ngũ {appName}",
-        "INTRO": "Nền tảng chính thức của DeepSeek tính phí từng token, nên DeepSeek không cấp khóa API miễn phí. Bạn vẫn có thể gọi mô hình DeepSeek miễn phí: {appName} cung cấp chúng ở gói miễn phí qua một khóa tương thích OpenAI duy nhất. Dưới đây là cách lấy khóa đó trong hai phút và những gì bạn có thể làm với nó.",
+        "INTRO": "Nền tảng chính thức của DeepSeek tính phí từng token, nên bản thân DeepSeek không phát khóa API miễn phí. Dù vậy bạn vẫn có thể gọi mô hình DeepSeek miễn phí. {appName} cung cấp chúng ở gói miễn phí qua một khóa tương thích OpenAI cho <c>https://api.unorouter.com/v1</c>, không cần thẻ tín dụng, với một yêu cầu mỗi phút cho mỗi mô hình.",
         "H_FREE": "API DeepSeek có miễn phí không?",
-        "P_FREE": "Không, nếu lấy trực tiếp từ DeepSeek: nền tảng của họ tính phí theo token. Quyền truy cập miễn phí đến từ các cổng chạy mô hình DeepSeek trên dung lượng miễn phí. Trên {appName}, mọi ID mô hình kết thúc bằng <c>:free</c> đều không tốn phí, và tại thời điểm viết bài gồm có <c>deepseek-v4.1-flash-1017:free</c>, <c>deepseek-v4-pro:free</c> và <c>deepseek-chat:free</c>. Mô hình miễn phí đến rồi đi theo dung lượng, nên <models>trang mô hình</models> cho biết mô hình nào đang miễn phí ngay lúc này.",
+        "P_FREE": "Không phải trực tiếp từ DeepSeek, vì nền tảng của họ tính phí theo token. Quyền truy cập miễn phí đến từ các gateway chạy mô hình DeepSeek trên dung lượng miễn phí. Trên {appName}, mọi ID mô hình kết thúc bằng <c>:free</c> đều không mất phí. Danh sách bên dưới lấy từ danh mục trực tiếp của chúng tôi, nên cho thấy mô hình DeepSeek nào đang miễn phí hôm nay, và <models>trang mô hình</models> cũng có các phiên bản trả phí.",
         "H_GET": "Lấy khóa trong hai phút",
-        "P_GET": "<register>Tạo tài khoản</register>, cách nhanh nhất là đăng nhập bằng Google, Discord hoặc GitHub. Mở trang Tokens và sao chép khóa API của bạn. Vậy là xong: không cần thẻ, không cần nạp tiền. Khóa này hoạt động với mọi thư viện hoặc client tương thích OpenAI.",
+        "P_GET": "<register>Tạo tài khoản</register>, cách nhanh nhất là đăng nhập bằng Google, Discord hoặc GitHub. Mở trang Tokens và sao chép khóa API của bạn. Vậy là xong, không cần thẻ, không cần nạp tiền. Khóa này hoạt động với mọi thư viện hoặc client tương thích OpenAI.",
         "H_CALL": "Gọi DeepSeek bằng khóa này",
-        "P_CALL": "Đặt base URL là <c>https://api.unorouter.com/v1</c>, dùng khóa của bạn làm Bearer token và chọn một mô hình DeepSeek miễn phí, ví dụ <c>model: deepseek-v4.1-flash-1017:free</c> trên <c>POST /v1/chat/completions</c>. Streaming và tool call hoạt động giống như với API của OpenAI, nên code hiện có chỉ cần đổi base URL và tên mô hình.",
+        "P_CALL": "Đặt base URL là <c>https://api.unorouter.com/v1</c>, dùng khóa của bạn làm token Bearer và chọn một mô hình DeepSeek miễn phí trên <c>POST /v1/chat/completions</c>. Streaming và gọi công cụ hoạt động giống như với API của OpenAI, nên code có sẵn chỉ cần đổi base URL và tên mô hình. Ví dụ bên dưới dùng một mô hình đang miễn phí.",
         "H_LIMITS": "Giới hạn của gói miễn phí",
-        "P_LIMITS": "Mô hình miễn phí cho phép khoảng một yêu cầu mỗi phút cho mỗi mô hình và tài khoản. Gửi nhanh hơn, bạn sẽ nhận HTTP 429 kèm header Retry-After: hãy chờ đúng khoảng đó, hoặc chuyển sang mô hình miễn phí khác vốn có hạn mức riêng. <docs>Tài liệu</docs> liệt kê mọi giới hạn và mã lỗi. Với lưu lượng ổn định, các mô hình DeepSeek trả phí trên cùng khóa bắt đầu từ khoảng $0.16 cho mỗi triệu token đầu vào.",
+        "P_LIMITS": "Mô hình miễn phí cho phép một yêu cầu mỗi phút cho mỗi mô hình và tài khoản. Gọi nhanh hơn bạn sẽ nhận HTTP 429 kèm header Retry-After. Hãy chờ đúng khoảng đó, hoặc chuyển sang mô hình miễn phí khác vốn có hạn mức riêng. <docs>Tài liệu</docs> liệt kê mọi giới hạn và mã lỗi. Với lưu lượng ổn định, các mô hình DeepSeek trả phí trên cùng khóa tính phí theo token, không có phí hằng tháng.",
         "H_USE": "Dùng trong ứng dụng của bạn",
         "P_USE": "Cùng một khóa dùng được cho các agent lập trình như Cline hoặc OpenCode, cho roleplay trong <janitor>Janitor AI</janitor> và SillyTavern, và trong <chat>chat</chat> tích hợp sẵn. Bạn không cần khóa riêng cho từng ứng dụng hay từng mô hình.",
         "CTA": "<register>Lấy khóa miễn phí</register> và <models>xem mô hình DeepSeek nào đang miễn phí ngay lúc này</models>.",
-        "TLDR": "API chính thức của DeepSeek là trả phí. Để dùng DeepSeek miễn phí, hãy tạo tài khoản {appName}, sao chép khóa API và gọi một mô hình kết thúc bằng :free, như deepseek-v4.1-flash-1017:free, tại https://api.unorouter.com/v1. Gói miễn phí cho phép khoảng một yêu cầu mỗi phút cho mỗi mô hình.",
+        "TLDR": "API chính thức của DeepSeek là trả phí. Để dùng DeepSeek miễn phí, hãy tạo tài khoản {appName}, sao chép khóa API và gọi một mô hình DeepSeek kết thúc bằng :free tại https://api.unorouter.com/v1. Gói miễn phí cho phép một yêu cầu mỗi phút cho mỗi mô hình, không cần thẻ tín dụng.",
         "FAQ_1_Q": "API DeepSeek có miễn phí không?",
         "FAQ_1_A": "Không trên nền tảng chính thức của DeepSeek, nơi tính phí theo token. {appName} cung cấp mô hình DeepSeek miễn phí qua mọi ID mô hình kết thúc bằng :free.",
         "FAQ_2_Q": "Làm sao để lấy khóa API DeepSeek miễn phí?",
         "FAQ_2_A": "Đăng ký {appName} bằng Google, Discord hoặc GitHub, sao chép khóa từ trang Tokens, rồi dùng nó với base URL https://api.unorouter.com/v1 và một mô hình DeepSeek miễn phí. Không cần thẻ tín dụng.",
         "FAQ_3_Q": "API DeepSeek miễn phí có giới hạn gì?",
-        "FAQ_3_A": "Khoảng một yêu cầu mỗi phút cho mỗi mô hình và tài khoản. Yêu cầu nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After; hãy chờ hoặc chuyển sang mô hình miễn phí khác."
+        "FAQ_3_A": "Một yêu cầu mỗi phút cho mỗi mô hình và tài khoản. Yêu cầu nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After, vì vậy hãy chờ hoặc chuyển sang mô hình miễn phí khác."
       },
       "FREE_AI_API": {
-        "TITLE": "API LLM miễn phí 2026: hơn 150 mô hình AI với một khóa",
-        "META_TITLE": "API LLM miễn phí 2026: hơn 150 mô hình, một khóa",
-        "DESCRIPTION": "Các mô hình chat, hình ảnh, embedding và giọng nói bạn có thể gọi miễn phí qua một API tương thích OpenAI, giới hạn là gì và cách bắt đầu trong hai phút.",
-        "META_DESCRIPTION": "API LLM miễn phí với hơn 150 mô hình chat, hình ảnh, embedding và giọng nói trên một khóa tương thích OpenAI. Giới hạn, ví dụ và cài đặt trong 2 phút.",
+        "TITLE": "API AI miễn phí: hơn 100 mô hình miễn phí trên một khóa tương thích OpenAI",
+        "META_TITLE": "API AI miễn phí: 100+ mô hình, một khóa, không cần thẻ",
+        "DESCRIPTION": "API AI miễn phí cho các mô hình chat, hình ảnh và embedding sau một khóa tương thích OpenAI. Xem mô hình nào đang miễn phí, giới hạn thực tế và code bạn có thể sao chép.",
+        "META_DESCRIPTION": "API AI miễn phí với hơn 100 mô hình chat, hình ảnh và embedding trên một khóa tương thích OpenAI. Danh sách trực tiếp, giới hạn rõ ràng và code sẵn dùng.",
         "AUTHOR": "Đội ngũ {appName}",
-        "INTRO": "Phần lớn API AI miễn phí chỉ cho bạn một mô hình nhỏ của một nhà cung cấp kèm hạn mức hằng ngày eo hẹp. {appName} gom mọi gói miễn phí chúng tôi tìm được về sau một khóa tương thích OpenAI: tại thời điểm viết bài là hơn 150 mô hình miễn phí, từ các mô hình chat GPT, Gemini, Claude Haiku, DeepSeek, GLM và Qwen đến mô hình hình ảnh, embedding và giọng nói.",
-        "H_WHAT": "API AI này miễn phí những gì",
-        "P_WHAT": "Mọi ID mô hình kết thúc bằng <c>:free</c> đều không mất phí. Hiện tại đó là hơn 100 mô hình chat, khoảng 30 mô hình hình ảnh, các mô hình embedding cho tìm kiếm và RAG, cùng các mô hình giọng nói. Dung lượng miễn phí đến từ nhiều nhà cung cấp nên danh sách luôn thay đổi; <models>trang mô hình</models> luôn cho thấy những gì đang miễn phí lúc này.",
+        "INTRO": "Có, API AI miễn phí là có thật. {appName} cho bạn một khóa tương thích OpenAI cho <c>https://api.unorouter.com/v1</c>, và mọi ID mô hình kết thúc bằng <c>:free</c> đều không mất phí. Bạn đăng ký bằng Google, Discord hoặc GitHub mà không cần thẻ tín dụng, và mỗi mô hình miễn phí cho phép một yêu cầu mỗi phút trên tài khoản của bạn. Danh sách bên dưới được đọc từ danh mục trực tiếp của chúng tôi, nên nó cho thấy những gì đang miễn phí hôm nay.",
+        "H_WHAT": "Những mô hình nào đang miễn phí",
+        "P_WHAT": "Dung lượng miễn phí đến từ nhiều nhà cung cấp nên danh sách luôn thay đổi. Các mô hình chat cho lập trình, viết lách và nhập vai nằm cạnh mô hình hình ảnh và mô hình embedding cho tìm kiếm và RAG. Phần này được tạo từ danh mục của {appName}, không phải gõ tay, và <models>trang mô hình</models> hiển thị mọi mô hình kèm cửa sổ ngữ cảnh và giá.",
         "H_START": "Cách dùng API AI miễn phí trong hai phút",
-        "P_START": "<register>Tạo tài khoản</register> bằng Google, Discord hoặc GitHub, sao chép khóa từ trang Tokens và đặt base URL là <c>https://api.unorouter.com/v1</c>. Mọi SDK OpenAI hay client tương thích đều chạy mà không cần sửa: gửi <c>POST /v1/chat/completions</c> với một mô hình như <c>gemini-3.8-flash:free</c>. Không cần thẻ tín dụng.",
+        "P_START": "<register>Tạo tài khoản</register>, sao chép khóa từ trang Tokens và đặt base URL là <c>https://api.unorouter.com/v1</c>. Mọi SDK OpenAI hay client tương thích đều chạy mà không cần sửa. Ví dụ bên dưới gọi một mô hình đang miễn phí, nên bạn có thể dán vào và chạy ngay.",
         "H_IMAGE": "API tạo ảnh AI miễn phí",
-        "P_IMAGE": "Mô hình hình ảnh dùng cùng khóa trên <c>POST /v1/images/generations</c>. <c>flux-2-dev:free</c> là lựa chọn tốt để bắt đầu, ngoài ra còn có các mô hình miễn phí phong cách anime và ảnh chụp. Bạn cũng có thể thử chúng mà không cần code trong <image>studio hình ảnh</image> tích hợp sẵn.",
+        "P_IMAGE": "Mô hình hình ảnh dùng cùng khóa trên <c>POST /v1/images/generations</c>. Các mô hình miễn phí trải từ phong cách ảnh chụp đến phong cách anime, và con số ở trên cho biết hôm nay có bao nhiêu mô hình miễn phí. Bạn cũng có thể thử chúng mà không cần code trong <image>studio hình ảnh</image> tích hợp sẵn.",
         "H_LIMITS": "Giới hạn của API AI miễn phí là gì?",
-        "P_LIMITS": "Mô hình miễn phí cho phép khoảng một yêu cầu mỗi phút cho mỗi mô hình và tài khoản; gọi nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After. Mỗi mô hình miễn phí có hạn mức riêng, nên bạn được phép luân phiên giữa các mô hình. Một số nhà cung cấp miễn phí lưu prompt hoặc dùng chúng để huấn luyện; với những nhà cung cấp này, bạn sẽ được hỏi đồng ý một lần trước khi có yêu cầu nào đến được họ. <docs>Tài liệu</docs> liệt kê mọi giới hạn và mã lỗi.",
+        "P_LIMITS": "Giới hạn của chính chúng tôi là một yêu cầu mỗi phút cho mỗi mô hình miễn phí và tài khoản. Gọi nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After. Mỗi mô hình miễn phí có hạn mức riêng, nên bạn có thể chia lưu lượng cho nhiều mô hình. Các nhà cung cấp gốc cũng có hạn mức hằng ngày riêng, nên một mô hình miễn phí có thể bận trong một lúc. Một số nhà cung cấp miễn phí lưu prompt hoặc dùng chúng để huấn luyện, và với những nhà cung cấp này bạn sẽ được hỏi đồng ý một lần trước khi có yêu cầu nào đến được họ. <docs>Tài liệu</docs> liệt kê mọi giới hạn và mã lỗi.",
         "H_PAID": "Khi nào nên trả phí",
         "P_PAID": "Hãy trả phí khi bạn cần thông lượng ổn định hoặc một mô hình hàng đầu. Khi đó cùng một khóa sẽ dùng được các mô hình trả phí theo token, bắt đầu từ lần nạp $1 không bao giờ hết hạn, và code của bạn không cần thay đổi gì. Xem <pricing>bảng giá</pricing>.",
         "CTA": "<register>Lấy khóa miễn phí</register> hoặc <models>xem các mô hình miễn phí</models>.",
-        "TLDR": "{appName} là API AI miễn phí với hơn 150 mô hình miễn phí (chat, hình ảnh, embedding và giọng nói) sau một khóa tương thích OpenAI tại https://api.unorouter.com/v1. Mọi mô hình kết thúc bằng :free đều không mất phí, với khoảng một yêu cầu mỗi phút cho mỗi mô hình.",
+        "TLDR": "{appName} là API AI miễn phí. Một khóa tương thích OpenAI cho https://api.unorouter.com/v1 truy cập được hơn 100 mô hình chat, hình ảnh và embedding miễn phí, và mọi ID mô hình kết thúc bằng :free đều không mất phí. Mỗi mô hình miễn phí cho phép một yêu cầu mỗi phút cho mỗi tài khoản, không cần thẻ tín dụng.",
         "FAQ_1_Q": "Có API AI miễn phí không?",
-        "FAQ_1_A": "Có. {appName} cung cấp hơn 150 mô hình miễn phí qua một khóa tương thích OpenAI. Mọi ID mô hình kết thúc bằng :free đều không mất phí; đăng ký bằng Google, Discord hoặc GitHub, không cần thẻ.",
+        "FAQ_1_A": "Có. {appName} cung cấp hơn 100 mô hình miễn phí qua một khóa tương thích OpenAI. Mọi ID mô hình kết thúc bằng :free đều không mất phí. Đăng ký bằng Google, Discord hoặc GitHub, không cần thẻ.",
         "FAQ_2_Q": "Có API tạo ảnh AI miễn phí không?",
-        "FAQ_2_A": "Có. Các mô hình hình ảnh miễn phí như flux-2-dev:free chạy trên POST /v1/images/generations với cùng khóa {appName}.",
+        "FAQ_2_A": "Có. Các mô hình hình ảnh miễn phí chạy trên POST /v1/images/generations với cùng khóa {appName}, và ID của chúng kết thúc bằng :free như mọi mô hình miễn phí khác.",
         "FAQ_3_Q": "Giới hạn của API AI miễn phí là gì?",
-        "FAQ_3_A": "Khoảng một yêu cầu mỗi phút cho mỗi mô hình và tài khoản. Gọi nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After; hãy chờ hoặc chuyển sang mô hình miễn phí khác."
+        "FAQ_3_A": "Một yêu cầu mỗi phút cho mỗi mô hình miễn phí và tài khoản. Gọi nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After, vì vậy hãy chờ hoặc chuyển sang mô hình miễn phí khác.",
+        "H_COMPARE": "So sánh với các API AI miễn phí khác",
+        "P_COMPARE": "OpenRouter giới hạn các mô hình miễn phí ở mức 50 yêu cầu mỗi ngày cho đến khi bạn mua $10 tín dụng. Gói miễn phí của chính hãng làm mô hình, nếu có, chỉ bao gồm mô hình của công ty đó. {appName} không thêm giới hạn hằng ngày nào ngoài giới hạn theo phút và đưa mọi dòng mô hình về một khóa. <post_unorouter_vs_openrouter>Bài so sánh với OpenRouter</post_unorouter_vs_openrouter> trình bày chi tiết về phí và tính năng."
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "Cách bộ máy đồng bộ của chúng tôi học được việc giữ 1.000 tuyến luôn trung thực",
@@ -1597,9 +1602,40 @@
         "META_DESCRIPTION": "Cách new-api-sync phát triển từ một công cụ sao chép giá thành bộ máy kiểm tra, định giá và giám sát mọi tuyến trên {appName}, cùng những lỗ hổng nó đã bịt lại trên đường đi.",
         "CODE_LINK": "Xem mã nguồn",
         "P_COMPAT": "Nó không bị gắn với {appName}. Bộ đồng bộ hoạt động với mọi gateway xây dựng trên new-api, kể cả bản chưa chỉnh sửa. Ở đó nó chỉ quản lý những tuyến do chính nó tạo ra và không đụng đến tuyến, mô hình, giá hay nhóm của riêng bạn, nên bạn có thể dùng nó cho gateway mà bạn đang vận hành."
+      },
+      "FREE_CLAUDE_API": {
+        "TITLE": "API Claude miễn phí: cách dùng mô hình Claude miễn phí năm 2026",
+        "META_TITLE": "API Claude miễn phí: dùng mô hình Claude miễn phí (2026)",
+        "DESCRIPTION": "API của Anthropic là trả phí. Đây là những mô hình Claude bạn có thể gọi miễn phí ngay bây giờ qua một khóa tương thích OpenAI, các giới hạn, code bạn có thể sao chép và vị trí của Opus, Sonnet trả phí.",
+        "META_DESCRIPTION": "API Claude miễn phí qua một khóa tương thích OpenAI. Danh sách trực tiếp mô hình Claude miễn phí, giới hạn, code Python và curl, cùng Opus và Sonnet trả phí.",
+        "AUTHOR": "Đội ngũ {appName}",
+        "INTRO": "API riêng của Anthropic tính phí từng token, nên Anthropic không có khóa API Claude miễn phí. Dù vậy bạn vẫn có thể gọi Claude miễn phí trên {appName} mỗi khi một mô hình Claude có dung lượng miễn phí. Các mô hình miễn phí kết thúc bằng <c>:free</c>, chạy trên một khóa tương thích OpenAI cho <c>https://api.unorouter.com/v1</c>, không cần thẻ tín dụng và mỗi mô hình cho phép một yêu cầu mỗi phút. Danh sách bên dưới được đọc từ danh mục trực tiếp của chúng tôi.",
+        "H_FREE": "Những mô hình Claude nào đang miễn phí",
+        "P_FREE": "Tại thời điểm viết bài, mô hình Claude miễn phí là một mô hình Haiku, và dung lượng miễn phí lúc có lúc không tùy theo nhà cung cấp. Danh sách này được tạo từ danh mục của {appName}, nên luôn cập nhật mỗi khi bạn mở trang. Nếu danh sách trống, hiện không có mô hình Claude nào miễn phí, và các mô hình miễn phí khác trên cùng khóa vẫn hoạt động.",
+        "H_GET": "Lấy khóa miễn phí",
+        "P_GET": "<register>Tạo tài khoản</register> bằng Google, Discord hoặc GitHub, mở trang Tokens và sao chép khóa API của bạn. Không cần thẻ và không cần nạp tiền. Cùng một khóa dùng được cho mọi mô hình trong danh mục, miễn phí hay trả phí.",
+        "H_CALL": "Gọi Claude bằng SDK OpenAI",
+        "P_CALL": "Đặt base URL là <c>https://api.unorouter.com/v1</c> và gửi <c>POST /v1/chat/completions</c> với ID của một mô hình miễn phí. Streaming và gọi công cụ hoạt động như với mọi API tương thích OpenAI. Định dạng Messages gốc của Anthropic cũng được hỗ trợ, và đó là định dạng mà <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> sử dụng. Ví dụ bên dưới chọn một mô hình đang miễn phí.",
+        "H_LIMITS": "Các giới hạn",
+        "P_LIMITS": "Mỗi mô hình miễn phí cho phép một yêu cầu mỗi phút cho mỗi tài khoản. Gọi nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After. Các nhà cung cấp miễn phí cũng có thể dùng hết dung lượng hằng ngày của riêng họ. Một số lưu prompt hoặc dùng chúng để huấn luyện, và với những nhà cung cấp này bạn sẽ được hỏi đồng ý một lần trước khi có yêu cầu nào đến được họ. <docs>Tài liệu</docs> liệt kê mọi giới hạn và mã lỗi.",
+        "H_PAID": "Khi bạn cần Opus hoặc Sonnet",
+        "P_PAID": "Opus và Sonnet tính phí theo token trên cùng khóa, bắt đầu từ lần nạp $1 không bao giờ hết hạn và không có phí hằng tháng. Code của bạn giữ nguyên, chỉ tên mô hình thay đổi. Giá hiện tại có trên <models>trang mô hình</models>, và bài <post_claude_authenticity>cách chúng tôi kiểm tra Claude có đúng là Claude</post_claude_authenticity> giải thích những gì chúng tôi kiểm thử ở mọi nhà cung cấp Claude.",
+        "CTA": "<register>Lấy khóa miễn phí</register> hoặc <models>xem mọi mô hình Claude và giá của chúng</models>.",
+        "TLDR": "API của Anthropic là trả phí, nhưng {appName} cung cấp dung lượng Claude miễn phí dưới các ID mô hình kết thúc bằng :free mỗi khi có nhà cung cấp mở ra. Dùng một khóa tương thích OpenAI tại https://api.unorouter.com/v1 không cần thẻ tín dụng, với một yêu cầu mỗi phút cho mỗi mô hình. Opus và Sonnet tính phí theo token trên cùng khóa.",
+        "FAQ_1_Q": "Có API Claude miễn phí không?",
+        "FAQ_1_A": "Không phải từ Anthropic, vì API của họ tính phí theo token. {appName} cung cấp các mô hình Claude có dung lượng miễn phí dưới ID kết thúc bằng :free, qua một khóa tương thích OpenAI và không cần thẻ tín dụng.",
+        "FAQ_2_Q": "Làm sao để lấy khóa API Claude miễn phí?",
+        "FAQ_2_A": "Đăng ký {appName} bằng Google, Discord hoặc GitHub, sao chép khóa từ trang Tokens và gọi một mô hình Claude miễn phí tại https://api.unorouter.com/v1. Trang mô hình cho biết mô hình Claude nào đang miễn phí.",
+        "FAQ_3_Q": "Giới hạn của API Claude miễn phí là gì?",
+        "FAQ_3_A": "Một yêu cầu mỗi phút cho mỗi mô hình miễn phí và tài khoản. Gọi nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After. Với lưu lượng ổn định, hãy dùng một mô hình Claude trả phí trên cùng khóa."
       }
     },
-    "TRENDING_MODELS": "Mô hình thịnh hành tuần này"
+    "TRENDING_MODELS": "Mô hình thịnh hành tuần này",
+    "FREE_LIVE": {
+      "COUNT": "Hiện có {total} mô hình miễn phí trong danh mục, gồm {chat} mô hình chat, {image} mô hình hình ảnh và {embedding} mô hình embedding.",
+      "NONE": "Hiện không có mô hình nào trong số này miễn phí. Dung lượng miễn phí lúc có lúc không, vì vậy hãy quay lại sau hoặc dùng bất kỳ mô hình miễn phí nào khác trên cùng khóa.",
+      "NOTE": "Đọc trực tiếp từ danh mục của {appName}. Mỗi mô hình miễn phí cho phép một yêu cầu mỗi phút cho mỗi tài khoản. <models>Trang mô hình</models> liệt kê mọi mô hình kèm giá."
+    }
   },
   "MODEL_PAGE": {
     "META_TITLE": "{name} API: {fixed, select, yes {giá mỗi yêu cầu} other {giá mỗi token}}, tương thích OpenAI | {appName}",
@@ -6591,7 +6627,8 @@
       "P_AVAILABILITY_WATCH": "Để được báo ngay khi nó quay lại, hãy theo dõi nó trong",
       "P_FREE_LIMITS_LINK": "Các mức trần chính xác, header và hướng dẫn thử lại được ghi trong",
       "ALT_CATALOG": "Danh mục mô hình với giá và huy hiệu giảm giá",
-      "P_AVAILABILITY_PIN": "Khóa ghim nhóm nhà cung cấp chỉ chuyển dự phòng trong các nhóm đã ghim, xem"
+      "P_AVAILABILITY_PIN": "Khóa ghim nhóm nhà cung cấp chỉ chuyển dự phòng trong các nhóm đã ghim, xem",
+      "P_FREE_GUIDES": "Hướng dẫn từng bước để truy cập miễn phí và chuyển từ OpenRouter sang."
     },
     "NOTIFICATIONS": {
       "META": {

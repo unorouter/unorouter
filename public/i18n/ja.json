@@ -536,7 +536,8 @@
       "BASIS_SCC": "標準契約条項",
       "UNKNOWN": "このプロバイダーのデータ保護情報はありません"
     },
-    "DIRECTORY_TITLE": "すべてのモデル"
+    "DIRECTORY_TITLE": "すべてのモデル",
+    "FREE_API_GUIDES": "無料APIガイド"
   },
   "RANKINGS": {
     "META": {
@@ -1074,11 +1075,11 @@
         "META_DESCRIPTION": "{appName}は無料？はい。OpenAI互換の1つのエンドポイントで無料AIモデルを使え、トークン単価は$0。無料枠の範囲、上流の制限、1分1リクエストの上限を解説。"
       },
       "UNOROUTER_VS_OPENROUTER": {
-        "TITLE": "{appName} と OpenRouter：正直な比較",
-        "META_TITLE": "{appName} と OpenRouter：正直な比較",
-        "DESCRIPTION": "{appName} も OpenRouter も、多くのモデルを1つの OpenAI 互換キーの背後に置きます。違いはその上に何が乗るかです。インターフェースのない API か、API に加えて組み込みのチャットおよびキャラクタークライアントか。これが正直な比較です。",
+        "TITLE": "OpenRouterの代替：{appName}とOpenRouterの正直な比較",
+        "META_TITLE": "OpenRouterの代替：{appName}とOpenRouterを比較",
+        "DESCRIPTION": "OpenRouterの代替をお探しですか。{appName}はOpenRouterと同じく200以上のモデルをOpenAI互換キー1つで使えるうえ、クレジット購入時の手数料がなく、初日から無料枠が使え、チャットクライアントも組み込まれています。",
         "AUTHOR": "{appName} チーム",
-        "INTRO": "OpenRouterはあらゆるモデルに一つのキーを与えます。{appName}も同じです。違いは一行に収まります。OpenRouterはAPIだけ、{appName}は同じキー上のAPIに加えて組み込みのチャットとキャラクターのクライアントです。比較はこれで全部です。",
+        "INTRO": "コード上は同じように動くOpenRouterの代替を探しているなら、{appName}にそのまま乗り換えられます。ベースURLを<c>https://api.unorouter.com/v1</c>に変えてOpenAIのSDKはそのまま使えば、同じキーで200以上のモデルに届きます。違いは課金、無料枠、APIの上にある機能で、それぞれ以下で説明します。",
         "H_LANES": "APIか、APIプラスクライアントか",
         "P_LANES": "OpenRouter、LiteLLM、<post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey>はエンドポイントを渡してそこで終わります。インターフェースは自分で作ります。{appName}は両方を届けます。コーディングエージェント向けの整ったAPIと、一つのキー、一つのカタログ、一つの残高を共有する組み込みのチャットとキャラクターのクライアントです。",
         "H_MODELS": "モデルと価格",
@@ -1086,7 +1087,7 @@
         "H_RP": "OpenRouterが省くもの",
         "P_RP": "<post_one_api_key_for_claude_code_and_roleplay>Claude Code、Cline、Codex</post_one_api_key_for_claude_code_and_roleplay>を{appName}に向ければ、どのOpenAIエンドポイントとも同じように動きます。同じキーはフルのキャラクタークライアント（ペルソナ、ロアブック、プリセット、SillyTavernカードの取り込み）も動かし、SillyTavern、Janitor.AI、Chubにそのまま収まります。OpenRouterは純粋なAPIなので、すべてのインターフェースはあなた任せです。",
         "H_MIGRATE": "乗り換えは一行",
-        "P_MIGRATE": "クライアントを<c>https://api.unorouter.com/v1</c>に向けて、コードはそのまま。同じキーがチャットクライアントのカスタムエンドポイント欄で動くので、管理する二つ目のアカウントはありません。",
+        "P_MIGRATE": "クライアントの接続先を<c>https://api.unorouter.com/v1</c>に変えれば、コードはそのままで構いません。下の例のとおり、変わるのはベースURL、キー、モデル名だけです。同じキーはチャットアプリのカスタムエンドポイント欄でも使えるので、別のアカウントを管理する必要はありません。",
         "H_VERDICT": "選び方",
         "P_VERDICT": "コードだけ書いて最も広いカタログが欲しい？OpenRouterで十分です。上乗せなしの自前ホスティングのルーティング？<post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>を。コーディングエージェントと本物のチャットクライアントを動かす一つのキー？それが{appName}です。",
         "CTA": "試す準備はできましたか？ <register>無料アカウントを作成</register> または <models>モデルを見る</models>。",
@@ -1097,7 +1098,9 @@
         "FAQ_2_A": "はい。{appName}のキー1つがOpenAI互換APIを通じてClaude Code、Cline、OpenCodeで動き、同じアカウントに本格的なキャラクターチャットクライアントも含まれ、SillyTavernやJanitorAIにもそのまま組み込めます。",
         "FAQ_3_Q": "OpenRouterから{appName}へはどう乗り換えますか？",
         "FAQ_3_A": "クライアントの接続先を https://api.unorouter.com/v1 に変えるだけで、コードはそのままです。APIはOpenAI互換で、モデル名は GET /v1/models から取得でき、AnthropicとGeminiのネイティブエンドポイントも提供されます。",
-        "META_DESCRIPTION": "{appName} も OpenRouter も多数のモデルを1つのOpenAI互換キーで提供。違いはチャットとキャラクタークライアントの有無。"
+        "META_DESCRIPTION": "{appName}はOpenRouterの代替です。OpenAI互換キー1つで200以上のモデル、クレジット購入手数料なし、初日から使える無料枠、チャットクライアント付き。",
+        "H_FREE": "無料枠の比較",
+        "P_FREE": "OpenRouterの無料モデルは、$10分のクレジットを購入するまで1日50リクエストに制限されています。{appName}では購入不要で、初日から無料モデルごとにアカウントあたり1分1リクエストまで使えます。下の数字はリアルタイムのカタログから取得しており、制限の詳細は<post_free_ai_api>無料AI APIガイド</post_free_ai_api>で説明しています。"
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
         "TITLE": "2026年のOpenRouterに代わるベストな選択肢",
@@ -1515,56 +1518,58 @@
         "FAQ_3_A": "無料モデルの中では、DeepSeekとGLMのファミリーがキャラクターカードに最もよく従い、長い物語の一貫性を保ちます。同じキャラクターで deepseek-v4.1-flash-1017:free と glm-5.3-flash:free を試し、気に入ったほうを使いましょう。"
       },
       "FREE_DEEPSEEK_API_KEY": {
-        "TITLE": "DeepSeek APIキーを無料で取得する方法【2026】",
-        "META_TITLE": "DeepSeek APIキーを無料で取得する方法【2026】",
-        "DESCRIPTION": "DeepSeek公式のAPIは有料です。OpenAI互換のキーでDeepSeekモデルを無料で呼び出す方法、制限、そしてコードやJanitor AI、SillyTavernでの使い方を紹介します。",
-        "META_DESCRIPTION": "DeepSeek公式APIは有料。OpenAI互換APIでDeepSeekモデルを無料で使えるキーの取得方法、制限、設定をまとめて解説。",
+        "TITLE": "無料 DeepSeek API：2026年に無料のDeepSeek APIキーを手に入れる方法",
+        "META_TITLE": "無料 DeepSeek API：無料でDeepSeek APIキーを取得【2026】",
+        "DESCRIPTION": "DeepSeek公式のAPIは有料です。OpenAI互換キー1つでDeepSeekのモデルを無料で呼び出す方法、今無料のDeepSeekモデル、制限、そのままコピーできるコードを紹介します。",
+        "META_DESCRIPTION": "OpenAI互換キー1つで使える無料のDeepSeek API。無料DeepSeekモデルのリアルタイム一覧、実際のレート制限、そのままコピーできるPythonとcurlのコード付き。",
         "AUTHOR": "{appName}チーム",
-        "INTRO": "DeepSeek公式のプラットフォームはすべてのトークンに課金するため、DeepSeek自身からは無料のAPIキーは手に入りません。それでもDeepSeekモデルは無料で呼び出せます。{appName}は1つのOpenAI互換キーで、無料枠としてDeepSeekモデルを提供しています。そのキーを2分で取得する方法と、できることを紹介します。",
+        "INTRO": "DeepSeekの公式プラットフォームはトークンごとに課金するため、DeepSeek自身は無料のAPIキーを配っていません。それでもDeepSeekのモデルは無料で呼び出せます。{appName}は<c>https://api.unorouter.com/v1</c>向けのOpenAI互換キー1つで、無料枠としてDeepSeekのモデルを提供しています。クレジットカードは不要で、モデルごとに1分1リクエストまで使えます。",
         "H_FREE": "DeepSeek APIは無料？",
-        "P_FREE": "DeepSeekから直接は無料ではなく、そのプラットフォームはトークン単位の従量課金です。無料で使えるのは、空き容量でDeepSeekモデルを動かすゲートウェイ経由です。{appName}では<c>:free</c>で終わるモデルIDはすべて無料で、執筆時点では<c>deepseek-v4.1-flash-1017:free</c>、<c>deepseek-v4-pro:free</c>、<c>deepseek-chat:free</c>が含まれます。無料モデルは容量に応じて入れ替わるため、今無料のものは<models>モデルページ</models>で確認してください。",
+        "P_FREE": "DeepSeekから直接は手に入りません。公式プラットフォームはトークン従量課金だからです。無料で使えるのは、DeepSeekのモデルを無料枠で動かしているゲートウェイ経由です。{appName}では<c>:free</c>で終わるモデルIDはすべて無料です。下の一覧はリアルタイムのカタログから取得しているので、今日どのDeepSeekモデルが無料かがわかります。有料版は<models>モデルページ</models>にあります。",
         "H_GET": "2分でキーを取得",
         "P_GET": "<register>アカウントを作成</register>します。最も早いのはGoogle、Discord、GitHubでのログインです。トークンページを開いてAPIキーをコピーすれば、設定はそれだけです。カードもチャージも不要です。このキーはOpenAI互換のライブラリやクライアントならどれでも使えます。",
         "H_CALL": "キーでDeepSeekを呼び出す",
-        "P_CALL": "ベースURLを<c>https://api.unorouter.com/v1</c>に設定し、キーをBearerトークンとして使い、無料のDeepSeekモデルを選びます。たとえば<c>POST /v1/chat/completions</c>で<c>model: deepseek-v4.1-flash-1017:free</c>を指定します。ストリーミングとツール呼び出しはOpenAIのAPIと同じように動くので、既存のコードはベースURLとモデル名を変えるだけです。",
+        "P_CALL": "ベースURLを<c>https://api.unorouter.com/v1</c>に設定し、キーをBearerトークンとして使い、<c>POST /v1/chat/completions</c>で無料のDeepSeekモデルを指定します。ストリーミングやツール呼び出しはOpenAIのAPIと同じように動くので、既存のコードはベースURLとモデル名を変えるだけです。下の例は今無料のモデルを使っています。",
         "H_LIMITS": "無料枠の制限",
-        "P_LIMITS": "無料モデルは、モデルとアカウントごとに約1分1リクエストまでです。それより速く送るとRetry-Afterヘッダー付きのHTTP 429が返ります。その時間だけ待つか、別枠を持つ別の無料モデルに切り替えてください。すべての制限とエラーコードは<docs>ドキュメント</docs>に載っています。安定したトラフィックが必要なら、同じキーで使える有料のDeepSeekモデルは入力100万トークンあたり約$0.16からです。",
+        "P_LIMITS": "無料モデルは、モデルとアカウントごとに1分1リクエストまでです。それより速く呼び出すとRetry-Afterヘッダー付きのHTTP 429が返ります。指定された時間だけ待つか、別枠を持つ別の無料モデルに切り替えてください。すべての制限とエラーコードは<docs>ドキュメント</docs>に載っています。安定したトラフィックが必要なら、同じキーで使える有料のDeepSeekモデルがトークン単位の課金で、月額料金はかかりません。",
         "H_USE": "アプリで使う",
         "P_USE": "同じキーがClineやOpenCodeなどのコーディングエージェント、<janitor>Janitor AI</janitor>やSillyTavernでのロールプレイ、そして内蔵の<chat>チャット</chat>で使えます。アプリごと、モデルごとに別のキーを用意する必要はありません。",
         "CTA": "<register>無料のキーを取得</register>して、<models>今無料のDeepSeekモデルを確認しましょう</models>。",
-        "TLDR": "DeepSeek公式のAPIは有料です。DeepSeekを無料で使うには、{appName}のアカウントを作成してAPIキーをコピーし、https://api.unorouter.com/v1 で deepseek-v4.1-flash-1017:free のような :free で終わるモデルを呼び出します。無料枠はモデルごとに約1分1リクエストです。",
+        "TLDR": "DeepSeek公式のAPIは有料です。DeepSeekを無料で使うには、{appName}のアカウントを作成してAPIキーをコピーし、https://api.unorouter.com/v1 で:freeで終わるDeepSeekモデルを呼び出します。無料枠はモデルごとに1分1リクエストまでで、クレジットカードは不要です。",
         "FAQ_1_Q": "DeepSeek APIは無料ですか？",
         "FAQ_1_A": "トークン単位で課金するDeepSeek公式プラットフォームでは無料ではありません。{appName}では、:free で終わるモデルIDならDeepSeekモデルを無料で使えます。",
         "FAQ_2_Q": "DeepSeek APIキーを無料で取得するには？",
         "FAQ_2_A": "Google、Discord、GitHubで{appName}に登録し、トークンページからキーをコピーして、ベースURL https://api.unorouter.com/v1 と無料のDeepSeekモデルで使います。クレジットカードは不要です。",
         "FAQ_3_Q": "無料のDeepSeek APIの制限は？",
-        "FAQ_3_A": "モデルとアカウントごとに約1分1リクエストです。それより速いリクエストにはRetry-Afterヘッダー付きのHTTP 429が返るので、待つか別の無料モデルに切り替えてください。"
+        "FAQ_3_A": "モデルとアカウントごとに1分1リクエストです。それより速く送るとRetry-Afterヘッダー付きのHTTP 429が返るので、待つか別の無料モデルに切り替えてください。"
       },
       "FREE_AI_API": {
-        "TITLE": "無料で使えるLLM API【2026】1つのキーで150以上のAIモデル",
-        "META_TITLE": "無料で使えるLLM API【2026】1つのキーで150以上のAIモデル",
-        "DESCRIPTION": "OpenAI互換のAPI 1つで無料で呼び出せるチャット、画像、埋め込み、音声モデルと、その制限、そして2分で始める方法を紹介します。",
-        "META_DESCRIPTION": "無料LLM APIでチャット、画像、埋め込み、音声の150以上のモデルをOpenAI互換キー1つで。制限、使用例、2分でできる設定を解説。",
+        "TITLE": "無料のAI API：OpenAI互換キー1つで100以上の無料モデル",
+        "META_TITLE": "無料のAI API：100以上の無料モデル、キー1つ、カード不要",
+        "DESCRIPTION": "チャット、画像、埋め込みモデルをOpenAI互換キー1つで使える無料のAI APIです。今無料のモデル、実際の制限、そのままコピーできるコードを紹介します。",
+        "META_DESCRIPTION": "OpenAI互換キー1つで100以上の無料チャット、画像、埋め込みモデルを使える無料のAI API。無料モデルのリアルタイム一覧、正直な制限、コピーして使えるコード付き。",
         "AUTHOR": "{appName}チーム",
-        "INTRO": "無料のAI APIの多くは、1社の小さなモデルと厳しい1日の上限しか提供しません。{appName}は見つけられる限りの無料枠をOpenAI互換のキー1つにまとめています。執筆時点で150以上の無料モデルがあり、GPT、Gemini、Claude Haiku、DeepSeek、GLM、Qwenのチャットモデルから、画像、埋め込み、音声モデルまでそろっています。",
-        "H_WHAT": "このAI APIで無料になるもの",
-        "P_WHAT": "<c>:free</c>で終わるモデルIDはすべて無料です。現在はチャットモデルが100以上、画像モデルが約30、検索やRAG向けの埋め込みモデル、そして音声モデルがあります。無料枠は多くのプロバイダーから提供されているため一覧は変わります。今無料のものは<models>モデルページ</models>でいつでも確認できます。",
+        "INTRO": "はい、無料のAI APIはあります。{appName}では<c>https://api.unorouter.com/v1</c>向けのOpenAI互換キーが1つ手に入り、<c>:free</c>で終わるモデルIDはすべて無料です。登録はGoogle、Discord、GitHubで行え、クレジットカードは不要です。無料モデルはそれぞれアカウントごとに1分1リクエストまで使えます。下の一覧はリアルタイムのカタログから取得しているので、今日無料のものが表示されます。",
+        "H_WHAT": "今無料のモデル",
+        "P_WHAT": "無料枠は多くのプロバイダーから提供されているため、一覧は変わります。コーディング、文章作成、ロールプレイ向けのチャットモデルに加え、画像モデルや検索とRAG向けの埋め込みモデルもあります。このセクションは手入力ではなく{appName}のカタログから自動生成しています。<models>モデルページ</models>では全モデルのコンテキスト長と価格を確認できます。",
         "H_START": "無料AI APIの使い方：2分で始める",
-        "P_START": "Google、Discord、GitHubで<register>アカウントを作成</register>し、Tokensページでキーをコピーして、ベースURLを<c>https://api.unorouter.com/v1</c>に設定します。OpenAIのSDKや互換クライアントならそのまま動きます。<c>gemini-3.8-flash:free</c>のようなモデルを指定して<c>POST /v1/chat/completions</c>を送るだけです。クレジットカードは不要です。",
+        "P_START": "<register>アカウントを作成</register>し、トークンページでキーをコピーして、ベースURLを<c>https://api.unorouter.com/v1</c>に設定します。OpenAIのSDKや互換クライアントならそのまま動きます。下の例は今無料のモデルを呼び出すので、貼り付けてすぐ実行できます。",
         "H_IMAGE": "無料のAI画像生成API",
-        "P_IMAGE": "画像モデルは同じキーで<c>POST /v1/images/generations</c>を使います。まずは<c>flux-2-dev:free</c>がおすすめで、アニメ風や写真風の無料モデルもあります。コードを書かずに、組み込みの<image>画像スタジオ</image>で試すこともできます。",
+        "P_IMAGE": "画像モデルは同じキーで<c>POST /v1/images/generations</c>を使います。無料モデルには写真風からアニメ風まであり、今日いくつ無料かは上の数字でわかります。コードを書かずに、組み込みの<image>画像スタジオ</image>で試すこともできます。",
         "H_LIMITS": "無料AI APIの制限は？",
-        "P_LIMITS": "無料モデルは、モデルとアカウントごとに約1分1リクエストまでです。それより速く呼び出すとRetry-Afterヘッダー付きのHTTP 429が返ります。無料モデルはそれぞれ別枠なので、モデルを切り替えて使っても問題ありません。一部の無料プロバイダーはプロンプトを保存したり学習に使ったりします。そうしたプロバイダーには、リクエストが届く前に一度だけ同意を確認します。すべての制限とエラーコードは<docs>ドキュメント</docs>に載っています。",
+        "P_LIMITS": "当社の上限は、無料モデルとアカウントごとに1分1リクエストです。それより速く呼び出すとRetry-Afterヘッダー付きのHTTP 429が返ります。無料モデルはそれぞれ別枠なので、複数のモデルにトラフィックを分散できます。上流のプロバイダーにも独自の1日あたりの上限があるため、無料モデルがしばらく混み合うこともあります。一部の無料プロバイダーはプロンプトを保存したり学習に使ったりします。そうしたプロバイダーには、リクエストが届く前に一度だけ同意を確認します。すべての制限とエラーコードは<docs>ドキュメント</docs>に載っています。",
         "H_PAID": "有料にすべきタイミング",
         "P_PAID": "安定したスループットや最先端のモデルが必要になったら有料に切り替えましょう。同じキーでトークン単位の有料モデルも使えるようになり、期限切れのない$1のチャージから始められます。コードは一切変える必要がありません。詳しくは<pricing>料金</pricing>をご覧ください。",
         "CTA": "<register>無料のキーを取得</register>するか、<models>無料モデルを見てみましょう</models>。",
-        "TLDR": "{appName}は、https://api.unorouter.com/v1 のOpenAI互換キー1つで150以上の無料モデル（チャット、画像、埋め込み、音声）を使える無料AI APIです。:free で終わるモデルはすべて無料で、モデルごとに約1分1リクエストまで使えます。",
+        "TLDR": "{appName}は無料のAI APIです。https://api.unorouter.com/v1 向けのOpenAI互換キー1つで100以上の無料チャット、画像、埋め込みモデルを使え、:freeで終わるモデルIDはすべて無料です。無料モデルはそれぞれアカウントごとに1分1リクエストまでで、クレジットカードは不要です。",
         "FAQ_1_Q": "無料で使えるAI APIはありますか？",
-        "FAQ_1_A": "あります。{appName}はOpenAI互換のキー1つで150以上のモデルを無料で提供しています。:free で終わるモデルIDはすべて無料で、Google、Discord、GitHubで登録でき、カードは不要です。",
+        "FAQ_1_A": "はい。{appName}はOpenAI互換キー1つで100以上の無料モデルを提供しています。:freeで終わるモデルIDはすべて無料です。Google、Discord、GitHubで登録でき、カードは不要です。",
         "FAQ_2_Q": "無料のAI画像生成APIはありますか？",
-        "FAQ_2_A": "あります。flux-2-dev:free などの無料画像モデルは、同じ{appName}のキーで POST /v1/images/generations から使えます。",
+        "FAQ_2_A": "はい。無料の画像モデルは同じ{appName}のキーで POST /v1/images/generations から使えます。IDはほかの無料モデルと同じく:freeで終わります。",
         "FAQ_3_Q": "無料AI APIの制限は？",
-        "FAQ_3_A": "モデルとアカウントごとに約1分1リクエストです。それより速いとRetry-Afterヘッダー付きのHTTP 429が返るので、待つか別の無料モデルに切り替えてください。"
+        "FAQ_3_A": "無料モデルとアカウントごとに1分1リクエストです。それより速く呼び出すとRetry-Afterヘッダー付きのHTTP 429が返るので、待つか別の無料モデルに切り替えてください。",
+        "H_COMPARE": "ほかの無料AI APIとの比較",
+        "P_COMPARE": "OpenRouterの無料モデルは、$10分のクレジットを購入するまで1日50リクエストに制限されています。モデル開発元の無料枠がある場合でも、その会社のモデルしか使えません。{appName}は1分あたりの制限以外に独自の1日上限を設けておらず、すべてのモデルファミリーを1つのキーで使えます。料金と機能の詳細は<post_unorouter_vs_openrouter>OpenRouterとの比較</post_unorouter_vs_openrouter>で解説しています。"
       },
       "SYNC_ENGINE_STORY": {
         "TITLE": "同期エンジンが1,000の経路を正直に保てるようになるまで",
@@ -1597,9 +1602,40 @@
         "META_DESCRIPTION": "new-api-syncが価格コピーツールから、{appName}のすべての経路をテストし、価格を決め、監視するエンジンへと成長した経緯と、その過程で埋めてきた穴。",
         "CODE_LINK": "コードを見る",
         "P_COMPAT": "{appName}専用ではありません。同期エンジンはnew-apiをベースにしたゲートウェイであれば、無改造のものも含めてどれでも動作します。その場合は自分で作成した経路だけを管理し、ご自身の経路やモデル、価格、グループには手を触れません。そのため、すでに運用しているゲートウェイにそのまま接続できます。"
+      },
+      "FREE_CLAUDE_API": {
+        "TITLE": "無料 Claude API：2026年にClaudeモデルを無料で使う方法",
+        "META_TITLE": "無料 Claude API：Claudeモデルを無料で使う【2026】",
+        "DESCRIPTION": "AnthropicのAPIは有料です。OpenAI互換キー1つで今無料で呼び出せるClaudeモデル、制限、そのままコピーできるコード、そして有料のOpusとSonnetの使い方を紹介します。",
+        "META_DESCRIPTION": "OpenAI互換キー1つで使える無料のClaude API。無料Claudeモデルのリアルタイム一覧、レート制限、Pythonとcurlのコード、同じキーで使える有料のOpusとSonnet。",
+        "AUTHOR": "{appName}チーム",
+        "INTRO": "Anthropic公式のAPIはトークンごとに課金するため、Anthropicから無料のClaude APIキーはもらえません。それでも、Claudeモデルに無料枠があるときは{appName}でClaudeを無料で呼び出せます。無料モデルのIDは<c>:free</c>で終わり、<c>https://api.unorouter.com/v1</c>向けのOpenAI互換キー1つで動きます。クレジットカードは不要で、それぞれ1分1リクエストまで使えます。下の一覧はリアルタイムのカタログから取得しています。",
+        "H_FREE": "今無料のClaudeモデル",
+        "P_FREE": "執筆時点で無料のClaudeモデルはHaikuモデルで、無料枠はプロバイダーによって増えたり減ったりします。この一覧は{appName}のカタログから自動生成しているので、ページを開くたびに最新の状態です。空の場合は現在無料のClaudeモデルはありませんが、同じキーでほかの無料モデルは引き続き使えます。",
+        "H_GET": "無料キーを取得する",
+        "P_GET": "Google、Discord、GitHubで<register>アカウントを作成</register>し、トークンページを開いてAPIキーをコピーします。カードもチャージも不要です。同じキーで、無料か有料かを問わずカタログのすべてのモデルを使えます。",
+        "H_CALL": "OpenAIのSDKでClaudeを呼び出す",
+        "P_CALL": "ベースURLを<c>https://api.unorouter.com/v1</c>に設定し、無料モデルのIDを指定して<c>POST /v1/chat/completions</c>を送ります。ストリーミングやツール呼び出しはほかのOpenAI互換APIと同じように動きます。AnthropicネイティブのMessages形式にも対応しており、<post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>はこちらを使います。下の例は今無料のモデルを選んでいます。",
+        "H_LIMITS": "制限",
+        "P_LIMITS": "無料モデルはそれぞれアカウントごとに1分1リクエストまでです。それより速く呼び出すとRetry-Afterヘッダー付きのHTTP 429が返ります。無料プロバイダー側の1日あたりの容量が尽きることもあります。一部のプロバイダーはプロンプトを保存したり学習に使ったりします。そうしたプロバイダーには、リクエストが届く前に一度だけ同意を確認します。すべての制限とエラーコードは<docs>ドキュメント</docs>に載っています。",
+        "H_PAID": "OpusやSonnetが必要なとき",
+        "P_PAID": "OpusとSonnetは同じキーでトークン単位の課金です。$1からチャージでき、残高に有効期限はなく、月額料金もありません。コードはそのままで、変えるのはモデル名だけです。最新の価格は<models>モデルページ</models>に、すべてのClaudeプロバイダーで何をテストしているかは<post_claude_authenticity>Claudeが本物のClaudeか確かめる方法</post_claude_authenticity>に載っています。",
+        "CTA": "<register>無料キーを取得</register>するか、<models>すべてのClaudeモデルと価格を見る</models>。",
+        "TLDR": "AnthropicのAPIは有料ですが、{appName}はプロバイダーが無料枠を提供しているとき、:freeで終わるモデルIDで無料のClaudeを提供しています。https://api.unorouter.com/v1 でOpenAI互換キー1つを使い、クレジットカードは不要で、モデルごとに1分1リクエストまでです。OpusとSonnetは同じキーでトークン単位の課金です。",
+        "FAQ_1_Q": "無料のClaude APIはありますか。",
+        "FAQ_1_A": "Anthropicからはありません。AnthropicのAPIはトークン単位の課金です。{appName}は無料枠のあるClaudeモデルを:freeで終わるIDで、OpenAI互換キー1つで、クレジットカードなしで提供しています。",
+        "FAQ_2_Q": "無料のClaude APIキーはどうやって手に入れますか。",
+        "FAQ_2_A": "{appName}にGoogle、Discord、GitHubで登録し、トークンページでキーをコピーして、https://api.unorouter.com/v1 で無料のClaudeモデルを呼び出します。今どのClaudeモデルが無料かはモデルページで確認できます。",
+        "FAQ_3_Q": "無料のClaude APIの制限は何ですか。",
+        "FAQ_3_A": "無料モデルとアカウントごとに1分1リクエストです。それより速く呼び出すとRetry-Afterヘッダー付きのHTTP 429が返ります。安定したトラフィックには、同じキーで有料のClaudeモデルを使ってください。"
       }
     },
-    "TRENDING_MODELS": "今週のトレンドモデル"
+    "TRENDING_MODELS": "今週のトレンドモデル",
+    "FREE_LIVE": {
+      "COUNT": "現在カタログにある無料モデルは{total}個です。内訳はチャット用が{chat}個、画像用が{image}個、埋め込み用が{embedding}個です。",
+      "NONE": "現在、これらのモデルに無料のものはありません。無料枠は増えたり減ったりするので、後でもう一度確認するか、同じキーで別の無料モデルを使ってください。",
+      "NOTE": "{appName}のカタログからリアルタイムで取得しています。無料モデルはそれぞれアカウントごとに1分1リクエストまで使えます。全モデルと価格は<models>モデルページ</models>で確認できます。"
+    }
   },
   "MODEL_PAGE": {
     "META_TITLE": "{name} API：{fixed, select, yes {リクエスト単価} other {トークン単価}}、OpenAI互換 | {appName}",
@@ -6591,7 +6627,8 @@
       "P_AVAILABILITY_WATCH": "復帰した瞬間に通知を受けるには、こちらでウォッチしてください：",
       "P_FREE_LIMITS_LINK": "正確な上限、ヘッダー、リトライ指針は次に記載：",
       "ALT_CATALOG": "価格と割引バッジつきのモデルカタログ",
-      "P_AVAILABILITY_PIN": "プロバイダグループをピン留めしたキーは、ピン留めしたグループ内でのみフェイルオーバーします。次を参照："
+      "P_AVAILABILITY_PIN": "プロバイダグループをピン留めしたキーは、ピン留めしたグループ内でのみフェイルオーバーします。次を参照：",
+      "P_FREE_GUIDES": "無料で使う方法とOpenRouterからの乗り換え方法を順を追って解説するガイドです。"
     },
     "NOTIFICATIONS": {
       "META": {
