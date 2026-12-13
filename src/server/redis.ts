@@ -12,6 +12,9 @@ export function connectRedis(opts: { offlineQueue: boolean }): Redis | null {
   return new Redis({
     sentinels,
     name: serverEnv.redisMasterName,
+    // the data nodes only; the Sentinels themselves take no auth
+    username: serverEnv.redisUsername,
+    password: serverEnv.redisPassword,
     enableOfflineQueue: opts.offlineQueue,
     maxRetriesPerRequest: 1,
     lazyConnect: false,

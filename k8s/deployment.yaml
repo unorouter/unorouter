@@ -92,6 +92,9 @@ spec:
             - name: REDIS_SENTINEL_ADDRS
               value: newapi-redis-ha-0.newapi-redis-ha.services.svc.cluster.local:26379,newapi-redis-ha-1.newapi-redis-ha.services.svc.cluster.local:26379,newapi-redis-ha-2.newapi-redis-ha.services.svc.cluster.local:26379
             - { name: REDIS_MASTER_NAME, value: newapi }
+            - { name: REDIS_USERNAME, value: app }
+            - name: REDIS_PASSWORD
+              valueFrom: { secretKeyRef: { name: newapi-redis, key: APP_PASSWORD } }
           ports:
             - containerPort: 3000
           # readiness gates traffic on deps (db/upstream); generous timeout, deps can be slow

@@ -27,6 +27,8 @@ export const serverEnv = {
   // them; without, they live only in the writing process (dev).
   redisSentinels: process.env.REDIS_SENTINEL_ADDRS ?? "",
   redisMasterName: process.env.REDIS_MASTER_NAME ?? "newapi",
+  redisUsername: process.env.REDIS_USERNAME,
+  redisPassword: process.env.REDIS_PASSWORD,
 } as const;
 
 if (typeof window === "undefined" && !process.env.NEXT_PHASE) {
