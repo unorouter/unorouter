@@ -57,6 +57,8 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   const hasCompat = COMPAT_ROWS.some((row) => guide.compatibility[row.key]);
   const hasGotchas = (guide.gotchaKeys?.length ?? 0) > 0;
   const faq = guide.faq ?? [];
+  const definition = guide.definition;
+  const errors = guide.errors;
   const relatedPosts = getGuideRelatedPosts(guide.slug);
 
   const fullUrl = guide.apiPath
@@ -73,6 +75,9 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
     depth: 2,
   });
   const tocItems: TOCItemType[] = [
+    ...(definition
+      ? [h2(t(definition.titleKey, APP_VALUES), "#what-is-a-proxy")]
+      : []),
     ...(hasOverview
       ? [h2(t("DOCS.SETUP_GUIDE.TOC_OVERVIEW"), "#overview")]
       : []),
@@ -95,6 +100,16 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
       : []),
     h2(t("DOCS.SETUP_GUIDE.TOC_MODELS"), "#models"),
     ...(hasGotchas ? [h2(t("DOCS.SETUP_GUIDE.TOC_GOTCHAS"), "#gotchas")] : []),
+    ...(errors
+      ? [
+          h2(t(errors.titleKey, APP_VALUES), "#errors"),
+          ...errors.items.map((item) => ({
+            title: t(item.titleKey, APP_VALUES),
+            url: `#error-${item.id}`,
+            depth: 3,
+          })),
+        ]
+      : []),
     ...(faq.length > 0 ? [h2(t("DOCS.SETUP_GUIDE.TOC_FAQ"), "#faq")] : []),
   ];
 
@@ -199,6 +214,17 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
           }
         />
 
+        {definition ? (
+          <section className="mt-12">
+            <h2 className="mb-4 text-2xl font-semibold" id="what-is-a-proxy">
+              {t(definition.titleKey, APP_VALUES)}
+            </h2>
+            <p className="text-muted-foreground text-sm">
+              {t(definition.bodyKey, APP_VALUES)}
+            </p>
+          </section>
+        ) : null}
+
         {/* Overview (only when the guide defines a description) */}
         {hasOverview && (
           <section className="mt-12">
@@ -285,6 +311,19 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                 </li>
               ))}
             </ol>
+
+            {errors ? (
+              <p className="text-muted-foreground mt-6 text-sm">
+                {t.rich(errors.hintKey, {
+                  ...APP_VALUES,
+                  errors: (chunks) => (
+                    <a href="#errors" className="underline underline-offset-4">
+                      {chunks}
+                    </a>
+                  ),
+                })}
+              </p>
+            ) : null}
 
             {/* CLI shell quickstart (OS tabs) when present */}
             {osVariants ? (
@@ -417,6 +456,32 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                 </li>
               ))}
             </ul>
+          </section>
+        ) : null}
+
+        {errors ? (
+          <section className="mt-12">
+            <h2 className="mb-4 text-2xl font-semibold" id="errors">
+              {t(errors.titleKey, APP_VALUES)}
+            </h2>
+            <p className="text-muted-foreground mb-6 text-sm">
+              {t(errors.descKey, APP_VALUES)}
+            </p>
+            <div className="space-y-6">
+              {errors.items.map((item) => (
+                <div key={item.id}>
+                  <h3
+                    className="mb-2 text-lg font-semibold"
+                    id={`error-${item.id}`}
+                  >
+                    {t(item.titleKey, APP_VALUES)}
+                  </h3>
+                  <p className="text-muted-foreground text-sm">
+                    {t(item.bodyKey, APP_VALUES)}
+                  </p>
+                </div>
+              ))}
+            </div>
           </section>
         ) : null}
 

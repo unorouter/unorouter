@@ -1425,9 +1425,9 @@
         "META_DESCRIPTION": "{appName} の同意が提供者ごとになりました。一度の同意で、その提供者の有料と無料のすべてのモデルが対象になります。"
       },
       "BEST_JANITOR_AI_PROXY": {
-        "TITLE": "Janitor AIのおすすめプロキシ2026：無料と有料を比較",
-        "DESCRIPTION": "Janitor AIでプロキシが何をするのか、ロールプレイに向くプロキシの条件、そして無料と有料の選択肢の比較を紹介します。{appName}が合う場合と合わない場合も正直に書きます。",
-        "META_DESCRIPTION": "Janitor AIのプロキシとは何か、ロールプレイ向きの条件、2026年の無料と有料プロキシを正直に比較します。",
+        "TITLE": "Janitor AIの無料プロキシおすすめ2026：比較",
+        "DESCRIPTION": "Janitor AIのロールプレイに最適な無料プロキシはどれか。無料と有料の選択肢をモデル、レート制限、価格、プライバシーで比較し、{appName}が向いている場面とそうでない場面も解説します。",
+        "META_DESCRIPTION": "2026年版、Janitor AIに最適な無料プロキシ。無料と有料の選択肢をモデル、レート制限、価格、プライバシーで比較し、率直な結論を出します。",
         "AUTHOR": "{appName}チーム",
         "INTRO": "Janitor AI独自のモデルは無料ですが制限があるため、本格的にロールプレイをする人の多くはプロキシを接続します。どれが最適かは3つの点で決まります。どのモデルが使えるか、どれくらいの頻度でメッセージを送れるか、そして使い続けたときの費用です。判断の基準と、選択肢の正直な比較を紹介します。",
         "H_WHAT": "Janitor AIのプロキシとは？",
@@ -1439,13 +1439,13 @@
         "H_FREE": "無料と有料、どちらがいい？",
         "P_FREE": "ほとんどのロールプレイは無料モデルで十分です。制限は質ではなく速度にあります。{appName}では同じモデルへのメッセージの間に約1分待ちますが、別の無料モデルに切り替えれば待ち時間はリセットされます。待たずに長いセッションを続けたいとき、またはClaudeのような最先端モデルを使いたいときに課金しましょう。従量課金なので、実際にチャットした夜の分だけ支払えば済みます。",
         "H_SETUP": "Janitor AIでのプロキシ設定方法",
-        "P_SETUP": "Janitor AIでAPI Settingsを開き、設定を追加して、Proxy URLに<c>https://api.unorouter.com/v1/chat/completions</c>、Model Nameに<c>deepseek-v4.1-flash-1017:free</c>などのモデル、そしてキーを貼り付けます。保存したら、ページをハードリロードしてください。<janitor>Janitor AIプロキシガイド</janitor>では、すべての項目とよくあるエラーを解説しています。",
+        "P_SETUP": "Janitor AIでAPI Settingsを開き、設定を追加して、Proxy URLに<c>https://api.unorouter.com/v1/chat/completions</c>、Model Nameに<c>deepseek-v4.1-flash-1017:free</c>などのモデル、そしてキーを貼り付けます。保存したら、ページをハードリロードしてください。<janitor>Janitor AIプロキシ設定</janitor>ガイドでは、すべての項目とよくあるエラーを解説しています。",
         "H_PICK": "どれを選ぶべき？",
         "P_PICK": "良いモデルで、1日の上限なしに無料でロールプレイしたいなら{appName}。すでにOpenRouterのクレジットを払っているなら、そのままで構いません。1つのモデルだけを毎日何時間も使うなら、公式APIやサブスクリプションのほうが安くなることもあります。どれを選ぶにしても、決める前に同じキャラクターで2つか3つの無料モデルを試してください。モデル同士の違いは、プロキシ同士の違いよりも大きいからです。",
-        "CTA": "試してみませんか？<register>無料アカウントを作成</register>して、<janitor>Janitor AIプロキシガイド</janitor>に従うか、<models>無料モデルを見てみましょう</models>。",
+        "CTA": "試してみませんか？<register>無料アカウントを作成</register>して、<janitor>Janitor AIプロキシ設定</janitor>ガイドに従うか、<models>無料モデルを見てみましょう</models>。",
         "TLDR": "Janitor AIのプロキシとは、JanitorのAPI Settingsで接続するOpenAI互換のAPIです。ロールプレイに最適なのは、DeepSeekやGLMのような強いモデルを実用的なレート制限で使えるものです。{appName}ならそれらをモデルごとに約1分1リクエストで無料提供し、1日の上限はなく、同じキーで有料モデルも使えます。",
-        "FAQ_1_Q": "Janitor AIのプロキシとは何ですか？",
-        "FAQ_1_A": "Janitor AIが独自モデルの代わりにチャットを送る、外部のOpenAI互換APIです。API SettingsでProxy URL、モデル名、APIキーを指定して追加します。",
+        "FAQ_1_Q": "Janitor AIに最適な無料プロキシは？",
+        "FAQ_1_A": "多くの人にとっては、DeepSeekやGLMのようなロールプレイに強いモデルを、実用的なレート制限で無料提供しているものです。{appName}はモデルごとにおよそ1分に1回、1日の上限なしでそれを提供しています。OpenRouterの無料モデルは、10ドル分のクレジットを購入するまで1日50リクエストまでです。",
         "FAQ_2_Q": "Janitor AIの無料プロキシはありますか？",
         "FAQ_2_A": "あります。{appName}は無料のDeepSeek、GLM、ほか100以上のモデルを提供しています。プロキシURLは https://api.unorouter.com/v1/chat/completions で、:free で終わるモデルならどれでも選べます。",
         "FAQ_3_Q": "Janitor AIのロールプレイにおすすめの無料モデルは？",
@@ -2139,12 +2139,12 @@
     },
     "JANITOR_AI": {
       "META": {
-        "TITLE": "Janitor AIプロキシ設定ガイド（2026）：無料URL | {appName}",
-        "DESCRIPTION": "URL：https://api.unorouter.com/v1/chat/completions。Janitor AIでDeepSeekとGLMが無料。",
-        "KEYWORDS": "Janitor AI 無料プロキシ, Janitor AI プロキシ 無料, Janitor AI おすすめ無料プロキシ, Janitor AI プロキシ URL, Janitor AI プロキシ, Janitor AI 無料モデル, {appName} Janitor AI"
+        "TITLE": "Janitor AIプロキシ設定：無料の{appName}ガイド",
+        "DESCRIPTION": "Janitor AIのプロキシURLはhttps://api.unorouter.com/v1/chat/completions。無料のDeepSeekとGLMモデル、2分で終わる設定、401・403・429・503の対処法を解説します。",
+        "KEYWORDS": "Janitor AI プロキシ, Janitor AI プロキシ 設定, Janitor AI プロキシURL, Janitor AI プロキシとは, Janitor AI 無料プロキシ, Janitor AI プロキシ エラー, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
-      "TITLE": "Janitor AIプロキシガイド：無料プロキシの設定",
+      "TITLE": "Janitor AIプロキシ設定：無料のURLとモデル",
       "SUBTITLE": "{appName} を無料のカスタムプロキシとして Janitor.AI に接続します。無料モデルと、API Settings パネルが求める正確な URL 形式を紹介します。",
       "INTRO_TITLE": "Janitor.AI とは",
       "INTRO_DESC": "Janitor.AI は、OpenAI 互換のプロキシなら何でも使えるブラウザ型のキャラクターチャットです。{appName} は API Settings パネルから追加でき、無料モデルに加えて、同じキーで有料モデルも使えます。",
@@ -2196,7 +2196,28 @@
       "FAQ_7_Q": "Janitor AI でエラー 403（Forbidden）が表示されるのはなぜですか？",
       "FAQ_7_A": "そのキーではこのモデルを使えません。多くは残高ゼロのまま有料モデルを選んでいる場合か、特定のモデルや IP アドレスに制限されたキーの場合です。:free で終わるモデルを選ぶか、チャージするか、APIキー ページでキーの制限を確認してください。",
       "FAQ_8_Q": "ボットがまったく返信しません。{appName} が落ちていますか？",
-      "FAQ_8_A": "たいていは、その無料モデルのプロバイダーがすべて混雑しているか、モデル名に誤字があります。別の無料モデルに切り替えて再試行してください。ステータスページで、現在オンラインのモデルを確認できます。"
+      "FAQ_8_A": "たいていは、その無料モデルのプロバイダーがすべて混雑しているか、モデル名に誤字があります。別の無料モデルに切り替えて再試行してください。ステータスページで、現在オンラインのモデルを確認できます。",
+      "WHAT_TITLE": "Janitor AIのプロキシとは？",
+      "WHAT_DESC": "Janitor AIのプロキシとは、Janitor自身のモデルの代わりにキャラクターの返信を書く外部のAIサービスです。Janitorは、あなたが選んだOpenAI互換APIのアドレス（Proxy URL）にチャットを送り、APIキーと、返答するモデルの名前も一緒に渡します。{appName}の場合、Proxy URLはhttps://api.unorouter.com/v1/chat/completions、キーはAPIキーページのもの、モデルはモデルページにある任意のIDで、たとえば:freeで終わる無料モデルを使えます。キャラクターはそのままで、裏で動くモデルだけが変わります。",
+      "ERRORS": {
+        "TITLE": "Janitor AIプロキシのエラーと対処法",
+        "DESC": "以下は、{appName}へのリクエストが失敗したときにJanitorが表示するエラーと、その原因および対処法です。変更したら必ず保存し、Ctrl+Shift+Rでハードリロードしてから再度試してください。",
+        "HINT": "設定後にエラーが出る場合は、<errors>Janitor AIプロキシのエラーと対処法</errors>を確認してください。",
+        "NETWORK_TITLE": "Network error",
+        "NETWORK_DESC": "Janitorがプロキシから応答を受け取れず、リクエストが{appName}に届かなかったか、接続が切れました。Proxy URLが前後に空白のない https://api.unorouter.com/v1/chat/completions そのものになっているか、JanitorのAdd /chat/completionsのチェックボックスがオフになっているかを確認してください。保存してハードリロードし、もう一度試します。それでも失敗する場合は、janitorai.comで広告ブロッカー、プライバシー系の拡張機能、VPNを一時停止して再度テストしてください。",
+        "FETCH_TITLE": "Failed to fetch",
+        "FETCH_DESC": "リクエストが完了しなかったときにブラウザ自身が出すメッセージです。よくある原因は、Proxy URLの誤りや不足です。たとえば/chat/completionsのないベースURL、httpsではなくhttp、ドメインの入力ミスなどです。完全なURLを貼り直し、保存してハードリロードしてください。不安定な接続や、リクエストをブロックする拡張機能が原因のこともあります。",
+        "E401_TITLE": "401 Unauthorized",
+        "E401_DESC": "{appName}がAPIキーを受け付けませんでした。キーが未入力、入力ミス、削除済み、または無効になっています。APIキーページからキーをコピーし直してください。キーはsk-で始まり、Bearerという語も空白も付けずに入力します。そのうえで、同じページでキーがまだ有効か確認してください。",
+        "E403_TITLE": "403 Forbidden",
+        "E403_DESC": "キーは有効ですが、このリクエストは許可されていません。理由はエラーメッセージに書かれています。多いのは、無料モデルのプロバイダーに対して先に同意が必要なケースです。キーを持つアカウントにログインした状態でメッセージ内のリンクを開き、一度だけ同意してください。残高のない状態で有料モデルを使った場合も403になるので、チャージするか:freeで終わるモデルを選んでください。特定のモデルやIPアドレスに制限されたキーはそれ以外をすべてブロックするため、APIキーページでキーの設定を確認してください。",
+        "E429_TITLE": "429 Too Many Requests",
+        "E429_DESC": "レート制限に達しました。無料モデルは、モデルとアカウントごとにおよそ1分に1回のリクエストまでです。メッセージは「Too many requests」で始まり、あと何秒待てばよいかが書かれています。料金はかかりません。カウントダウンが終わるまで待つか、別の無料モデルに切り替えてください。モデルごとに別の枠があります。すぐに再送しても解決しません。有料モデルには1分あたりの制限はありません。「Free tier limit reached」というバナーは{appName}ではなく、Janitor自身のモデルのものです。",
+        "E503_TITLE": "503 Service Unavailable",
+        "E503_DESC": "そのモデルを提供しているプロバイダーがすべて混み合っています。たいていは各プロバイダー自身のレート制限に達したためです。メッセージには、そのモデルのプロバイダーがすべてビジーであること、そしてスペルミスではないことが書かれています。料金はかかりません。別の無料モデルに切り替えるか、数分後に再度試してください。混み合ったプロバイダーは再テストされ、自動的に復帰します。キーが課金グループに固定されているというメッセージの場合は、APIキーページでキーのグループをautoに設定してください。",
+        "EMPTY_TITLE": "返信が空、または途中で切れる",
+        "EMPTY_DESC": "文の途中で止まる返信は、たいてい応答の長さの上限に達しています。Janitorの生成設定で最大トークン数を上げてください。推論モデルは書き始める前に、その枠の一部を思考に使うため、上限をさらに高くするか、推論しないモデルを選んでください。とても長いチャットはモデルのコンテキストウィンドウを超えることがあるので、Janitorのコンテキストサイズを下げるか、新しいチャットを始めてください。無料モデルが何も返さない状態が続く場合は、そのプロバイダーに障害が起きている可能性が高いので、別のモデルに切り替えてください。"
+      }
     },
     "RISUAI": {
       "META": {
@@ -2244,8 +2265,8 @@
     },
     "CHUB": {
       "META": {
-        "TITLE": "Chub AI（Venus）リバースプロキシ：URLと無料モデル | {appName}",
-        "DESCRIPTION": "Chub AIを{appName}に接続。https://api.unorouter.com/v1/chat/completions を貼るだけ。",
+        "TITLE": "Chub AIリバースプロキシ設定：無料の{appName}ガイド",
+        "DESCRIPTION": "{appName}をChub AI（Venus）の無料リバースプロキシとして使えます。Secretsにhttps://api.unorouter.com/v1とキーを貼り付け、無料モデルを選べばすぐにチャットできます。",
         "KEYWORDS": "Chub AI, Venus AI, Chub リバースプロキシ, {appName} Chub, AIキャラクターチャット, OpenAI互換API, Chub OpenAI セットアップ"
       },
       "BADGE": "Chub / Venus",
@@ -2310,8 +2331,8 @@
     },
     "OPEN_WEBUI": {
       "META": {
-        "TITLE": "Open WebUIの設定：無料のOpenAI互換API | {appName}",
-        "DESCRIPTION": "Open WebUI を管理パネルの OpenAI 接続として {appName} に接続します。モデル選択がカタログから埋まります。無料モデルも使えます。",
+        "TITLE": "Open WebUI×{appName}：無料OpenAI APIの設定",
+        "DESCRIPTION": "Open WebUIを無料のOpenAI互換APIにつなぎます。管理者設定で{appName}を接続として追加し、ベースURLとキーを貼り付ければ、すべてのモデルが表示されます。",
         "KEYWORDS": "Open WebUI, Open WebUI OpenAI 接続, {appName} Open WebUI, セルフホスト型 ChatGPT"
       },
       "BADGE": "Open WebUI",
@@ -2578,8 +2599,8 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Codeの設定：無料のOpenAI互換API | {appName}",
-        "DESCRIPTION": "Roo Code を OpenAI Compatible で {appName} に接続。計画、コード、QA の各ロールが1つのベースURLを共有します。無料モデルも使えます。",
+        "TITLE": "Roo Code×{appName}：無料APIの設定",
+        "DESCRIPTION": "無料のAPIキーでRoo Codeを使えます。{appName}をOpenAI Compatibleプロバイダーとして追加し、ベースURLとキーを貼り付ければ、すべてのモードで無料または有料のモデルを選べます。",
         "KEYWORDS": "Roo Code, Roo Code セットアップ, マルチエージェント VSCode, {appName} Roo Code, OpenAI Compatible, コーディングエージェント"
       },
       "BADGE": "Roo Code",

@@ -67,12 +67,20 @@ export default async function SetupGuidePage(props: PageProps) {
       {guide.faq && guide.faq.length > 0 && (
         <JsonLd
           id={`${guide.slug}-faq`}
-          data={buildFAQPageSchema(
-            guide.faq.map((item) => ({
+          data={buildFAQPageSchema([
+            ...(guide.definition
+              ? [
+                  {
+                    question: t(guide.definition.titleKey, APP_VALUES),
+                    answer: t(guide.definition.bodyKey, APP_VALUES),
+                  },
+                ]
+              : []),
+            ...guide.faq.map((item) => ({
               question: t(item.questionKey, APP_VALUES),
               answer: t(item.answerKey, APP_VALUES),
             })),
-          )}
+          ])}
         />
       )}
       {guide.customComponent === "cc-switch" ? (

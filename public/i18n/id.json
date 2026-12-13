@@ -1425,9 +1425,9 @@
         "META_DESCRIPTION": "Persetujuan di {appName} kini per penyedia: satu persetujuan mencakup semua modelnya, gratis maupun berbayar. Cara menyetujui, menolak, dan dampaknya."
       },
       "BEST_JANITOR_AI_PROXY": {
-        "TITLE": "Proxy Janitor AI terbaik 2026: gratis dan berbayar",
-        "DESCRIPTION": "Apa fungsi proxy di Janitor AI, apa yang membuat proxy bagus untuk roleplay, dan perbandingan opsi gratis dan berbayar, termasuk kapan {appName} cocok dan kapan tidak.",
-        "META_DESCRIPTION": "Apa itu proxy Janitor AI, ciri proxy yang bagus untuk roleplay, dan perbandingan jujur opsi gratis dan berbayar di 2026.",
+        "TITLE": "Proxy Gratis Terbaik untuk Janitor AI 2026",
+        "DESCRIPTION": "Proxy gratis mana yang paling cocok untuk roleplay di Janitor AI, bagaimana opsi gratis dan berbayar dibandingkan dari sisi model, batas permintaan, harga dan privasi, serta di mana {appName} cocok dan di mana tidak.",
+        "META_DESCRIPTION": "Proxy gratis terbaik untuk Janitor AI di 2026. Opsi gratis dan berbayar dibandingkan dari model, batas, harga dan privasi, dengan kesimpulan jujur.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Model bawaan Janitor AI gratis tapi terbatas, jadi kebanyakan orang yang serius roleplay memasang proxy. Mana yang terbaik tergantung tiga hal: model apa yang disediakan, seberapa sering kamu bisa mengirim pesan, dan berapa biayanya begitu kamu ketagihan. Berikut cara menilainya, dan ulasan jujur tentang pilihan yang ada.",
         "H_WHAT": "Apa fungsi proxy di Janitor AI",
@@ -1439,13 +1439,13 @@
         "H_FREE": "Gratis atau berbayar?",
         "P_FREE": "Model gratis sudah cukup untuk sebagian besar roleplay. Batasannya ada di kecepatan, bukan kualitas: di {appName} kamu menunggu sekitar satu menit antar pesan ke model yang sama, dan beralih ke model gratis lain mereset waktu tunggunya. Bayar kalau kamu ingin sesi panjang tanpa menunggu, atau model kelas atas seperti Claude. Bayar sesuai pemakaian berarti kamu hanya mengeluarkan uang di malam-malam saat kamu benar-benar chat.",
         "H_SETUP": "Cara mengaturnya",
-        "P_SETUP": "Di Janitor AI buka API Settings, tambahkan konfigurasi, tempel <c>https://api.unorouter.com/v1/chat/completions</c> sebagai Proxy URL, model seperti <c>deepseek-v4.1-flash-1017:free</c> sebagai Model Name, dan key kamu. Simpan, lalu hard refresh halaman. <janitor>Panduan proxy Janitor AI</janitor> membahas setiap kolom dan error yang sering dialami pengguna.",
+        "P_SETUP": "Di Janitor AI buka API Settings, tambahkan konfigurasi, tempel <c>https://api.unorouter.com/v1/chat/completions</c> sebagai Proxy URL, model seperti <c>deepseek-v4.1-flash-1017:free</c> sebagai Model Name, dan key kamu. Simpan, lalu hard refresh halaman. Panduan <janitor>setup proxy Janitor AI</janitor> membahas setiap kolom dan error yang sering dialami pengguna.",
         "H_PICK": "Mana yang harus dipilih",
         "P_PICK": "Mau roleplay gratis dengan model bagus dan tanpa batas harian? {appName}. Sudah bayar kredit OpenRouter? Tetap pakai itu. Hanya pakai satu model dan chat berjam-jam setiap hari? API resminya atau langganan bisa lebih murah. Apa pun pilihanmu, coba dua atau tiga model gratis dengan karakter yang sama sebelum memutuskan; perbedaan antar model lebih besar daripada perbedaan antar proxy.",
-        "CTA": "Siap mencoba? <register>Buat akun gratis</register>, lalu ikuti <janitor>panduan proxy Janitor AI</janitor> atau <models>lihat model gratis</models>.",
+        "CTA": "Siap mencoba? <register>Buat akun gratis</register>, lalu ikuti panduan <janitor>setup proxy Janitor AI</janitor> atau <models>lihat model gratis</models>.",
         "TLDR": "Proxy Janitor AI adalah API kompatibel OpenAI yang kamu hubungkan di API Settings Janitor. Proxy terbaik untuk roleplay menyediakan model kuat seperti DeepSeek dan GLM dengan batas permintaan yang layak. {appName} menyediakannya gratis dengan sekitar satu permintaan per menit per model, tanpa batas harian, dan model berbayar di key yang sama.",
-        "FAQ_1_Q": "Apa itu proxy di Janitor AI?",
-        "FAQ_1_A": "Proxy adalah API eksternal yang kompatibel OpenAI, tempat Janitor AI mengirim chat kamu sebagai pengganti model bawaannya. Kamu menambahkannya di API Settings dengan Proxy URL, nama model, dan API key.",
+        "FAQ_1_Q": "Apa proxy gratis terbaik untuk Janitor AI?",
+        "FAQ_1_A": "Bagi kebanyakan orang, proxy yang menyediakan model roleplay kuat seperti DeepSeek dan GLM secara gratis dengan batas permintaan yang wajar. {appName} memberi sekitar satu permintaan per menit per model tanpa batas harian. Model gratis OpenRouter dibatasi 50 permintaan sehari sampai kamu membeli kredit $10.",
         "FAQ_2_Q": "Apakah ada proxy Janitor AI gratis?",
         "FAQ_2_A": "Ada. {appName} menyediakan DeepSeek, GLM gratis, dan lebih dari 100 model lainnya. URL proxy-nya https://api.unorouter.com/v1/chat/completions; pilih model apa pun yang berakhiran :free.",
         "FAQ_3_Q": "Model gratis apa yang terbaik untuk roleplay Janitor AI?",
@@ -2139,12 +2139,12 @@
     },
     "JANITOR_AI": {
       "META": {
-        "TITLE": "Panduan Proxy Janitor AI (2026): URL Gratis dan Pengaturan | {appName}",
-        "DESCRIPTION": "URL proxy: https://api.unorouter.com/v1/chat/completions. DeepSeek dan GLM gratis untuk Janitor AI, pengaturan dua menit, dan langkah muat ulang.",
-        "KEYWORDS": "proxy gratis Janitor AI, Janitor AI proxy gratis, proxy gratis terbaik untuk Janitor AI, URL proxy Janitor AI, proxy Janitor AI, model gratis Janitor AI, {appName} Janitor AI"
+        "TITLE": "Proxy Janitor AI: Panduan Setup Gratis {appName}",
+        "DESCRIPTION": "URL proxy Janitor AI https://api.unorouter.com/v1/chat/completions, model DeepSeek dan GLM gratis, setup dua menit, solusi error 401, 403, 429, 503.",
+        "KEYWORDS": "proxy Janitor AI, setup proxy Janitor AI, URL proxy Janitor AI, apa itu proxy di Janitor AI, proxy gratis Janitor AI, error proxy Janitor AI, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
-      "TITLE": "Panduan Proxy Janitor AI: Atur Proxy Gratis",
+      "TITLE": "Proxy Janitor AI: Setup, URL Gratis dan Model",
       "SUBTITLE": "Hubungkan {appName} ke Janitor.AI sebagai proxy kustom gratis, dengan model gratis dan format URL tepat yang diminta panel API Settings.",
       "INTRO_TITLE": "Apa itu Janitor.AI?",
       "INTRO_DESC": "Janitor.AI adalah platform chat karakter berbasis browser yang menerima proxy apa pun yang kompatibel dengan OpenAI. {appName} dipasang di panel API Settings dan memberi kamu model gratis, ditambah model berbayar dengan key yang sama.",
@@ -2196,7 +2196,28 @@
       "FAQ_7_Q": "Kenapa Janitor AI menampilkan error 403 (Forbidden)?",
       "FAQ_7_A": "Key kamu tidak diizinkan memakai model itu: biasanya model berbayar dengan saldo kosong, atau key yang dibatasi ke model atau alamat IP tertentu. Pilih model berakhiran :free, isi saldo, atau cek batasan key di halaman Kunci API.",
       "FAQ_8_Q": "Bot sama sekali tidak membalas. Apakah {appName} sedang down?",
-      "FAQ_8_A": "Biasanya semua penyedia untuk model gratis itu sedang sibuk, atau nama modelnya salah ketik. Ganti ke model gratis lain lalu coba lagi. Halaman status menampilkan model mana yang sedang online saat ini."
+      "FAQ_8_A": "Biasanya semua penyedia untuk model gratis itu sedang sibuk, atau nama modelnya salah ketik. Ganti ke model gratis lain lalu coba lagi. Halaman status menampilkan model mana yang sedang online saat ini.",
+      "WHAT_TITLE": "Apa itu proxy di Janitor AI?",
+      "WHAT_DESC": "Proxy di Janitor AI adalah layanan AI luar yang menulis balasan karaktermu, menggantikan model bawaan Janitor. Janitor mengirim obrolanmu ke alamat API kompatibel OpenAI yang kamu pilih, yaitu Proxy URL, bersama API key dan nama model yang harus menjawab. Dengan {appName}, Proxy URL adalah https://api.unorouter.com/v1/chat/completions, key diambil dari halaman Kunci API, dan modelnya bisa id apa saja dari halaman model, misalnya model gratis yang berakhiran :free. Karaktermu tetap sama. Hanya model di baliknya yang berubah.",
+      "ERRORS": {
+        "TITLE": "Error proxy Janitor AI dan solusinya",
+        "DESC": "Setiap error di bawah adalah pesan yang ditampilkan Janitor saat permintaan ke {appName} gagal, lengkap dengan penyebab dan solusinya. Simpan setiap perubahan, lalu hard refresh dengan Ctrl+Shift+R sebelum mencoba lagi.",
+        "HINT": "Muncul error setelah setup? Lihat <errors>Error proxy Janitor AI dan solusinya</errors>.",
+        "NETWORK_TITLE": "Network error",
+        "NETWORK_DESC": "Janitor tidak mendapat jawaban dari proxy, jadi permintaan tidak pernah sampai ke {appName} atau koneksinya terputus. Pastikan Proxy URL persis https://api.unorouter.com/v1/chat/completions tanpa spasi di depan atau belakang, dan kotak centang Add /chat/completions di Janitor dalam keadaan mati. Simpan, hard refresh, lalu coba lagi. Kalau masih gagal, jeda ad blocker, ekstensi privasi, atau VPN untuk janitorai.com lalu uji sekali lagi.",
+        "FETCH_TITLE": "Failed to fetch",
+        "FETCH_DESC": "Ini pesan dari browser sendiri saat permintaan tidak selesai. Penyebab umumnya adalah Proxy URL yang salah atau tidak lengkap, misalnya base URL tanpa /chat/completions, http alih alih https, atau salah ketik di domain. Tempel lagi URL lengkapnya, simpan, lalu hard refresh. Koneksi yang tidak stabil atau ekstensi yang memblokir permintaan juga bisa menyebabkannya.",
+        "E401_TITLE": "401 Unauthorized",
+        "E401_DESC": "{appName} tidak menerima API key. Key kosong, salah ketik, dihapus, atau dinonaktifkan. Salin lagi dari halaman Kunci API. Key diawali sk- dan dimasukkan ke kolom tanpa kata Bearer dan tanpa spasi. Lalu cek di halaman yang sama bahwa key masih aktif.",
+        "E403_TITLE": "403 Forbidden",
+        "E403_DESC": "Key berfungsi, tetapi permintaan ini tidak diizinkan, dan pesan error menyebutkan alasannya. Sering kali penyedia model gratis butuh persetujuanmu dulu. Buka tautan di pesan itu saat masuk ke akun pemilik key, lalu beri persetujuan sekali. Model berbayar dengan saldo habis juga memberi 403, jadi isi saldo atau pilih model berakhiran :free. Key yang dibatasi ke model atau alamat IP tertentu memblokir yang lain, jadi cek pengaturannya di halaman Kunci API.",
+        "E429_TITLE": "429 Too Many Requests",
+        "E429_DESC": "Kamu terkena batas permintaan. Model gratis mengizinkan sekitar satu permintaan per menit per model dan akun. Pesannya diawali Too many requests dan menyebutkan berapa detik harus menunggu, dan tidak ada biaya. Tunggu hitung mundurnya atau pindah ke model gratis lain yang punya jatahnya sendiri. Mengirim ulang langsung tidak membantu. Model berbayar tidak punya batas per menit. Spanduk Free tier limit reached berasal dari model bawaan Janitor, bukan dari {appName}.",
+        "E503_TITLE": "503 Service Unavailable",
+        "E503_DESC": "Semua penyedia yang melayani model itu sedang sibuk, biasanya karena terkena batas permintaannya sendiri. Pesannya menyebutkan bahwa semua penyedia model sedang sibuk dan ini bukan salah ketik. Tidak ada biaya. Pindah ke model gratis lain atau coba lagi beberapa menit lagi, karena penyedia yang sibuk diuji ulang dan kembali dengan sendirinya. Kalau pesannya bilang key kamu dipatok ke grup penagihan, ubah grup key menjadi auto di halaman Kunci API.",
+        "EMPTY_TITLE": "Balasan kosong atau terpotong",
+        "EMPTY_DESC": "Balasan yang berhenti di tengah kalimat biasanya terkena batas panjang respons, jadi naikkan pengaturan max tokens di pengaturan generasi Janitor. Model reasoning memakai sebagian anggaran itu untuk berpikir sebelum menulis, jadi beri batas lebih tinggi atau pilih model tanpa reasoning. Obrolan yang sangat panjang bisa melebihi context window model, jadi kecilkan ukuran konteks di Janitor atau mulai obrolan baru. Kalau model gratis terus tidak mengembalikan apa pun, penyedianya kemungkinan bermasalah, jadi pindah ke model lain."
+      }
     },
     "RISUAI": {
       "META": {
@@ -2244,8 +2265,8 @@
     },
     "CHUB": {
       "META": {
-        "TITLE": "Reverse Proxy Chub AI (Venus): URL dan Model Gratis | {appName}",
-        "DESCRIPTION": "Hubungkan Chub AI (Venus) ke {appName} sebagai reverse proxy: tempel https://api.unorouter.com/v1/chat/completions, pilih model gratis, lalu mengobrol.",
+        "TITLE": "Setup Reverse Proxy Chub AI: Panduan Gratis {appName}",
+        "DESCRIPTION": "Pakai {appName} sebagai reverse proxy gratis untuk Chub AI (Venus). Tempel https://api.unorouter.com/v1 dan key di Secrets, pilih model gratis.",
         "KEYWORDS": "Chub AI, Venus AI, reverse proxy Chub, {appName} Chub, obrolan karakter AI, API kompatibel OpenAI, pengaturan Chub OpenAI"
       },
       "BADGE": "Chub / Venus",
@@ -2310,8 +2331,8 @@
     },
     "OPEN_WEBUI": {
       "META": {
-        "TITLE": "Open WebUI: pengaturan dengan API kompatibel OpenAI gratis | {appName}",
-        "DESCRIPTION": "Hubungkan Open WebUI ke {appName} sebagai koneksi OpenAI di panel admin. Pemilih model terisi dari katalog. Termasuk model gratis.",
+        "TITLE": "Open WebUI dengan {appName}: Setup OpenAI API Gratis",
+        "DESCRIPTION": "Hubungkan Open WebUI ke API kompatibel OpenAI gratis. Tambahkan {appName} sebagai koneksi di pengaturan admin, tempel base URL dan key, model muncul.",
         "KEYWORDS": "Open WebUI, koneksi OpenAI Open WebUI, {appName} Open WebUI, antarmuka ChatGPT swakelola"
       },
       "BADGE": "Open WebUI",
@@ -2578,8 +2599,8 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code: pengaturan dengan API kompatibel OpenAI gratis | {appName}",
-        "DESCRIPTION": "Hubungkan Roo Code ke {appName} sebagai penyedia OpenAI Compatible agar peran perencanaan, kode, dan QA-nya memakai satu base URL. Termasuk model gratis.",
+        "TITLE": "Roo Code dengan {appName}: Setup API Gratis",
+        "DESCRIPTION": "Pakai Roo Code dengan API key gratis. Tambahkan {appName} sebagai penyedia OpenAI Compatible, tempel base URL dan key, lalu pilih model untuk setiap mode.",
         "KEYWORDS": "Roo Code, pengaturan Roo Code, multi-agen VSCode, {appName} Roo Code, OpenAI Compatible, agen koding"
       },
       "BADGE": "Roo Code",

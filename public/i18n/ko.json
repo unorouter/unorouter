@@ -1425,9 +1425,9 @@
         "META_DESCRIPTION": "{appName}의 동의는 이제 제공자 단위입니다. 한 번 동의하면 그 제공자의 유료, 무료 모델 전체에 적용됩니다. 동의와 이의 제기 방법을 알려 드립니다."
       },
       "BEST_JANITOR_AI_PROXY": {
-        "TITLE": "2026 Janitor AI 프록시 추천: 무료와 유료 비교",
-        "DESCRIPTION": "Janitor AI에서 프록시가 하는 일, 롤플레이에 좋은 프록시의 조건, 무료와 유료 선택지 비교를 정리했습니다. {appName}이 맞는 경우와 맞지 않는 경우도 솔직하게 다룹니다.",
-        "META_DESCRIPTION": "Janitor AI 프록시란 무엇인지, 롤플레이에 좋은 조건, 2026년 무료와 유료 프록시를 솔직하게 비교합니다.",
+        "TITLE": "2026 Janitor AI 무료 프록시 추천 비교",
+        "DESCRIPTION": "Janitor AI 롤플레이에 가장 좋은 무료 프록시는 무엇인지, 무료와 유료 선택지를 모델, 요청 한도, 가격, 개인정보 기준으로 비교하고, {appName}이 맞는 경우와 맞지 않는 경우를 정리했습니다.",
+        "META_DESCRIPTION": "2026년 Janitor AI에 가장 좋은 무료 프록시. 무료와 유료 선택지를 모델, 요청 한도, 가격, 개인정보 기준으로 비교하고 솔직한 결론을 냅니다.",
         "AUTHOR": "{appName} 팀",
         "INTRO": "Janitor AI 자체 모델은 무료지만 제한이 있어서, 롤플레이를 진지하게 하는 사람들은 대부분 프록시를 연결합니다. 어떤 프록시가 가장 좋은지는 세 가지에 달려 있습니다. 어떤 모델을 제공하는지, 메시지를 얼마나 자주 보낼 수 있는지, 그리고 계속 쓰게 됐을 때 비용이 얼마인지입니다. 판단 기준과 선택지를 솔직하게 살펴봅니다.",
         "H_WHAT": "Janitor AI 프록시란?",
@@ -1439,13 +1439,13 @@
         "H_FREE": "무료와 유료, 무엇이 나을까?",
         "P_FREE": "대부분의 롤플레이는 무료 모델로 충분합니다. 한계는 품질이 아니라 속도입니다. {appName}에서는 같은 모델에 메시지를 보낼 때 약 1분을 기다리지만, 다른 무료 모델로 바꾸면 대기 시간이 초기화됩니다. 기다림 없이 긴 세션을 원하거나 Claude 같은 최첨단 모델을 원할 때 결제하세요. 사용한 만큼만 내는 방식이라 실제로 채팅한 날 저녁에만 비용이 듭니다.",
         "H_SETUP": "Janitor AI 프록시 설정 방법",
-        "P_SETUP": "Janitor AI에서 API Settings를 열고 설정을 추가한 뒤, Proxy URL에 <c>https://api.unorouter.com/v1/chat/completions</c>, Model Name에 <c>deepseek-v4.1-flash-1017:free</c> 같은 모델, 그리고 키를 붙여 넣으세요. 저장한 다음 페이지를 강력 새로고침하세요. <janitor>Janitor AI 프록시 가이드</janitor>에서 모든 항목과 자주 겪는 오류를 안내합니다.",
+        "P_SETUP": "Janitor AI에서 API Settings를 열고 설정을 추가한 뒤, Proxy URL에 <c>https://api.unorouter.com/v1/chat/completions</c>, Model Name에 <c>deepseek-v4.1-flash-1017:free</c> 같은 모델, 그리고 키를 붙여 넣으세요. 저장한 다음 페이지를 강력 새로고침하세요. <janitor>Janitor AI 프록시 설정</janitor> 가이드에서 모든 항목과 자주 겪는 오류를 안내합니다.",
         "H_PICK": "어떤 것을 골라야 할까?",
         "P_PICK": "좋은 모델로 하루 한도 없이 무료 롤플레이를 하고 싶다면 {appName}입니다. 이미 OpenRouter 크레딧을 구매했다면 그대로 쓰세요. 한 모델만 매일 몇 시간씩 쓴다면 공식 API나 구독이 더 저렴할 수 있습니다. 무엇을 고르든 정하기 전에 같은 캐릭터로 무료 모델 두세 개를 시험해 보세요. 모델 간 차이가 프록시 간 차이보다 큽니다.",
-        "CTA": "써 볼 준비가 되셨나요? <register>무료 계정을 만든</register> 다음 <janitor>Janitor AI 프록시 가이드</janitor>를 따라 하거나 <models>무료 모델을 둘러보세요</models>.",
+        "CTA": "써 볼 준비가 되셨나요? <register>무료 계정을 만든</register> 다음 <janitor>Janitor AI 프록시 설정</janitor> 가이드를 따라 하거나 <models>무료 모델을 둘러보세요</models>.",
         "TLDR": "Janitor AI 프록시는 Janitor의 API Settings에서 연결하는 OpenAI 호환 API입니다. 롤플레이에 가장 좋은 프록시는 DeepSeek, GLM 같은 강력한 모델을 쓸 만한 속도 제한으로 제공합니다. {appName}은 이 모델들을 모델당 약 1분에 1회 요청으로 무료 제공하며, 하루 한도가 없고 같은 키로 유료 모델도 쓸 수 있습니다.",
-        "FAQ_1_Q": "Janitor AI에서 프록시란 무엇인가요?",
-        "FAQ_1_A": "Janitor AI가 자체 모델 대신 채팅을 보내는 외부 OpenAI 호환 API입니다. API Settings에서 Proxy URL, 모델 이름, API 키를 입력해 추가합니다.",
+        "FAQ_1_Q": "Janitor AI에 가장 좋은 무료 프록시는 무엇인가요?",
+        "FAQ_1_A": "대부분의 사람에게는 DeepSeek나 GLM처럼 롤플레이에 강한 모델을 쓸 만한 요청 한도로 무료 제공하는 곳입니다. {appName}은 모델마다 대략 1분에 한 번, 하루 한도 없이 이를 제공합니다. OpenRouter의 무료 모델은 10달러어치 크레딧을 사기 전까지 하루 50회 요청으로 제한됩니다.",
         "FAQ_2_Q": "Janitor AI 무료 프록시가 있나요?",
         "FAQ_2_A": "네. {appName}은 무료 DeepSeek, GLM 외 100개 이상의 모델을 제공합니다. 프록시 URL은 https://api.unorouter.com/v1/chat/completions이며, :free로 끝나는 모델이면 무엇이든 고를 수 있습니다.",
         "FAQ_3_Q": "Janitor AI 롤플레이에 가장 좋은 무료 모델은?",
@@ -2139,12 +2139,12 @@
     },
     "JANITOR_AI": {
       "META": {
-        "TITLE": "Janitor AI 프록시 가이드(2026): 무료 설정 | {appName}",
-        "DESCRIPTION": "URL: https://api.unorouter.com/v1/chat/completions. 무료 DeepSeek, GLM 지원.",
-        "KEYWORDS": "Janitor AI 무료 프록시, 재니터 AI 무료 프록시, Janitor AI 추천 무료 프록시, Janitor AI 프록시 URL, Janitor AI 프록시, Janitor AI 무료 모델, {appName} Janitor AI"
+        "TITLE": "Janitor AI 프록시 설정: 무료 {appName} 가이드",
+        "DESCRIPTION": "Janitor AI 프록시 URL은 https://api.unorouter.com/v1/chat/completions입니다. 무료 DeepSeek와 GLM 모델, 2분 설정, 401, 403, 429, 503 해결법을 안내합니다.",
+        "KEYWORDS": "Janitor AI 프록시, Janitor AI 프록시 설정, Janitor AI 프록시 URL, Janitor AI 프록시란, Janitor AI 무료 프록시, Janitor AI 프록시 오류, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
-      "TITLE": "Janitor AI 프록시 가이드: 무료 프록시 설정",
+      "TITLE": "Janitor AI 프록시 설정: 무료 URL과 모델",
       "SUBTITLE": "{appName}을 Janitor.AI에 무료 사용자 지정 프록시로 연결하세요. 무료 모델과 API Settings 패널이 요구하는 정확한 URL 형식을 안내합니다.",
       "INTRO_TITLE": "Janitor.AI란?",
       "INTRO_DESC": "Janitor.AI는 OpenAI 호환 프록시라면 무엇이든 사용할 수 있는 브라우저 기반 캐릭터 채팅 플랫폼입니다. {appName}은 API Settings 패널에서 추가하며, 무료 모델과 함께 같은 키로 유료 모델도 쓸 수 있습니다.",
@@ -2196,7 +2196,28 @@
       "FAQ_7_Q": "왜 Janitor AI에 403 (Forbidden) 오류가 뜨나요?",
       "FAQ_7_A": "키에 해당 모델을 사용할 권한이 없습니다. 보통 잔액이 없는 상태에서 유료 모델을 쓰거나, 키가 특정 모델이나 IP 주소로 제한된 경우입니다. :free로 끝나는 모델을 고르거나, 잔액을 충전하거나, API 키 페이지에서 키의 제한 설정을 확인하세요.",
       "FAQ_8_Q": "봇이 전혀 답하지 않아요. {appName}에 장애가 있나요?",
-      "FAQ_8_A": "대개 해당 무료 모델의 모든 제공업체가 혼잡하거나 모델 이름에 오타가 있는 경우입니다. 다른 무료 모델로 바꾼 뒤 다시 시도하세요. 상태 페이지에서 지금 온라인인 모델을 확인할 수 있습니다."
+      "FAQ_8_A": "대개 해당 무료 모델의 모든 제공업체가 혼잡하거나 모델 이름에 오타가 있는 경우입니다. 다른 무료 모델로 바꾼 뒤 다시 시도하세요. 상태 페이지에서 지금 온라인인 모델을 확인할 수 있습니다.",
+      "WHAT_TITLE": "Janitor AI에서 프록시란 무엇인가요?",
+      "WHAT_DESC": "Janitor AI의 프록시는 Janitor 자체 모델 대신 캐릭터의 답장을 써 주는 외부 AI 서비스입니다. Janitor는 사용자가 고른 OpenAI 호환 API 주소, 즉 Proxy URL로 대화를 보내고, API 키와 답할 모델의 이름도 함께 전달합니다. {appName}에서는 Proxy URL이 https://api.unorouter.com/v1/chat/completions이고, 키는 API 키 페이지에서 가져오며, 모델은 모델 페이지의 아무 ID나 쓸 수 있습니다. 예를 들어 :free로 끝나는 무료 모델이 있습니다. 캐릭터는 그대로이고, 그 뒤에서 답하는 모델만 바뀝니다.",
+      "ERRORS": {
+        "TITLE": "Janitor AI 프록시 오류와 해결법",
+        "DESC": "아래는 {appName}으로 보낸 요청이 실패했을 때 Janitor가 보여 주는 오류와 그 원인, 해결법입니다. 바꾼 내용은 모두 저장하고, 다시 테스트하기 전에 Ctrl+Shift+R로 강력 새로고침하세요.",
+        "HINT": "설정 후 오류가 나나요? <errors>Janitor AI 프록시 오류와 해결법</errors>을 확인하세요.",
+        "NETWORK_TITLE": "Network error",
+        "NETWORK_DESC": "Janitor가 프록시로부터 아무 응답도 받지 못했습니다. 요청이 {appName}에 도달하지 못했거나 연결이 끊긴 것입니다. Proxy URL이 앞뒤 공백 없이 정확히 https://api.unorouter.com/v1/chat/completions인지, Janitor의 Add /chat/completions 체크박스가 꺼져 있는지 확인하세요. 저장하고 강력 새로고침한 뒤 다시 시도하세요. 그래도 실패하면 janitorai.com에서 광고 차단기, 개인정보 보호 확장 프로그램, VPN을 잠시 끄고 한 번 더 테스트하세요.",
+        "FETCH_TITLE": "Failed to fetch",
+        "FETCH_DESC": "요청이 완료되지 않았을 때 브라우저가 직접 띄우는 메시지입니다. 흔한 원인은 잘못되었거나 불완전한 Proxy URL입니다. 예를 들어 /chat/completions가 빠진 기본 URL, https 대신 http, 도메인 오타 등이 있습니다. 전체 URL을 다시 붙여 넣고 저장한 뒤 강력 새로고침하세요. 불안정한 연결이나 요청을 막는 확장 프로그램도 원인이 될 수 있습니다.",
+        "E401_TITLE": "401 Unauthorized",
+        "E401_DESC": "{appName}이 API 키를 받아들이지 않았습니다. 키가 없거나, 잘못 입력되었거나, 삭제 또는 비활성화된 상태입니다. API 키 페이지에서 키를 다시 복사하세요. 키는 sk-로 시작하며, Bearer라는 단어와 공백 없이 입력합니다. 그런 다음 같은 페이지에서 키가 아직 활성화되어 있는지 확인하세요.",
+        "E403_TITLE": "403 Forbidden",
+        "E403_DESC": "키는 유효하지만 이 요청은 허용되지 않으며, 오류 메시지에 이유가 적혀 있습니다. 흔한 경우는 무료 모델의 제공자에 먼저 동의가 필요한 경우입니다. 키를 소유한 계정에 로그인한 상태로 메시지의 링크를 열고 한 번만 동의하세요. 잔액이 없는 상태에서 유료 모델을 써도 403이 나오니, 충전하거나 :free로 끝나는 모델을 고르세요. 특정 모델이나 IP 주소로 제한된 키는 그 밖의 모든 요청을 막으므로, API 키 페이지에서 키 설정을 확인하세요.",
+        "E429_TITLE": "429 Too Many Requests",
+        "E429_DESC": "요청 한도에 걸렸습니다. 무료 모델은 모델과 계정마다 대략 1분에 한 번 요청할 수 있습니다. 메시지는 \"Too many requests\"로 시작하고 몇 초를 기다려야 하는지 알려 주며, 요금은 부과되지 않습니다. 카운트다운이 끝날 때까지 기다리거나, 별도 한도가 있는 다른 무료 모델로 바꾸세요. 바로 다시 보내도 소용없습니다. 유료 모델에는 분당 한도가 없습니다. \"Free tier limit reached\" 배너는 {appName}이 아니라 Janitor 자체 모델에서 나온 것입니다.",
+        "E503_TITLE": "503 Service Unavailable",
+        "E503_DESC": "그 모델을 제공하는 모든 제공자가 지금 바쁩니다. 보통 각 제공자가 자체 요청 한도에 걸렸기 때문입니다. 메시지에는 해당 모델의 모든 제공자가 바쁘며 철자 오류가 아니라고 적혀 있습니다. 요금은 부과되지 않습니다. 다른 무료 모델로 바꾸거나 몇 분 뒤 다시 시도하세요. 바쁜 제공자는 다시 테스트되어 자동으로 복구됩니다. 키가 결제 그룹에 고정되어 있다는 메시지라면 API 키 페이지에서 키의 그룹을 auto로 설정하세요.",
+        "EMPTY_TITLE": "빈 답장 또는 중간에 끊긴 답장",
+        "EMPTY_DESC": "문장 중간에 멈춘 답장은 대개 응답 길이 한도에 걸린 것이므로, Janitor의 생성 설정에서 최대 토큰 수를 올리세요. 추론 모델은 글을 쓰기 전에 그 예산 일부를 생각하는 데 쓰므로, 한도를 더 높이거나 추론하지 않는 모델을 고르세요. 아주 긴 대화는 모델의 컨텍스트 창을 넘길 수 있으니, Janitor의 컨텍스트 크기를 줄이거나 새 대화를 시작하세요. 무료 모델이 계속 아무것도 돌려주지 않는다면 제공자에 문제가 있을 가능성이 높으니 다른 모델로 바꾸세요."
+      }
     },
     "RISUAI": {
       "META": {
@@ -2244,8 +2265,8 @@
     },
     "CHUB": {
       "META": {
-        "TITLE": "Chub AI(Venus) 리버스 프록시 설정 | {appName}",
-        "DESCRIPTION": "Chub AI를 {appName}에 연결: https://api.unorouter.com/v1/chat/completions 입력.",
+        "TITLE": "Chub AI 리버스 프록시 설정: 무료 {appName} 가이드",
+        "DESCRIPTION": "{appName}을 무료 Chub AI(Venus) 리버스 프록시로 쓰세요. Secrets에 https://api.unorouter.com/v1과 키를 붙여 넣고 무료 모델을 고르면 바로 대화할 수 있습니다.",
         "KEYWORDS": "Chub AI, Venus AI, Chub 리버스 프록시, {appName} Chub, AI 캐릭터 채팅, OpenAI 호환 API, Chub OpenAI 설정"
       },
       "BADGE": "Chub / Venus",
@@ -2310,8 +2331,8 @@
     },
     "OPEN_WEBUI": {
       "META": {
-        "TITLE": "Open WebUI 설정: 무료 OpenAI 호환 API | {appName}",
-        "DESCRIPTION": "관리자 패널에서 OpenAI 연결로 Open WebUI를 {appName}에 연결하세요. 모델 선택기가 카탈로그로 채워집니다. 무료 모델 포함.",
+        "TITLE": "Open WebUI와 {appName}: 무료 OpenAI API 설정",
+        "DESCRIPTION": "Open WebUI를 무료 OpenAI 호환 API에 연결하세요. 관리자 설정에서 {appName}을 연결로 추가하고 기본 URL과 키를 붙여 넣으면 모든 모델이 나타납니다.",
         "KEYWORDS": "Open WebUI, Open WebUI OpenAI 연결, {appName} Open WebUI, 자체 호스팅 ChatGPT"
       },
       "BADGE": "Open WebUI",
@@ -2578,8 +2599,8 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code 설정: 무료 OpenAI 호환 API | {appName}",
-        "DESCRIPTION": "Roo Code를 OpenAI Compatible 제공자로 {appName}에 연결하면 기획, 코드, QA 역할이 하나의 기본 URL을 공유합니다. 무료 모델 포함.",
+        "TITLE": "Roo Code와 {appName}: 무료 API 설정",
+        "DESCRIPTION": "무료 API 키로 Roo Code를 쓰세요. {appName}을 OpenAI Compatible 제공자로 추가하고 기본 URL과 키를 붙여 넣으면 모든 모드에서 무료 또는 유료 모델을 고를 수 있습니다.",
         "KEYWORDS": "Roo Code, Roo Code 설정, 멀티 에이전트 VSCode, {appName} Roo Code, OpenAI Compatible, 코딩 에이전트"
       },
       "BADGE": "Roo Code",

@@ -49,7 +49,15 @@ export interface SetupGuide {
     descKey: TranslationKey;
     steps: SetupStep[];
   };
+  /** Short definition shown above the overview, also emitted as FAQ schema. */
+  definition?: { titleKey: TranslationKey; bodyKey: TranslationKey };
   gotchaKeys?: TranslationKey[];
+  errors?: {
+    titleKey: TranslationKey;
+    descKey: TranslationKey;
+    hintKey: TranslationKey;
+    items: { id: string; titleKey: TranslationKey; bodyKey: TranslationKey }[];
+  };
   faq?: { questionKey: TranslationKey; answerKey: TranslationKey }[];
   quickStart?: Record<OS, string>;
   quickConfig?: string;
@@ -952,6 +960,52 @@ Function Call Type: Tool Call`,
         bodyKey: "DOCS.JANITOR_AI.STEP_6_DESC",
       },
     ],
+    definition: {
+      titleKey: "DOCS.JANITOR_AI.WHAT_TITLE",
+      bodyKey: "DOCS.JANITOR_AI.WHAT_DESC",
+    },
+    errors: {
+      titleKey: "DOCS.JANITOR_AI.ERRORS.TITLE",
+      descKey: "DOCS.JANITOR_AI.ERRORS.DESC",
+      hintKey: "DOCS.JANITOR_AI.ERRORS.HINT",
+      items: [
+        {
+          id: "network-error",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.NETWORK_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.NETWORK_DESC",
+        },
+        {
+          id: "failed-to-fetch",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.FETCH_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.FETCH_DESC",
+        },
+        {
+          id: "401",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.E401_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.E401_DESC",
+        },
+        {
+          id: "403",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.E403_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.E403_DESC",
+        },
+        {
+          id: "429",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.E429_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.E429_DESC",
+        },
+        {
+          id: "503",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.E503_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.E503_DESC",
+        },
+        {
+          id: "empty-replies",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.EMPTY_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.EMPTY_DESC",
+        },
+      ],
+    },
     gotchaKeys: [
       "DOCS.JANITOR_AI.GOTCHA_1",
       "DOCS.JANITOR_AI.GOTCHA_2",

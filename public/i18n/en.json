@@ -1425,9 +1425,9 @@
         "META_DESCRIPTION": "Consent on {appName} now belongs to the provider: one consent covers all its models, paid or free. Who asks, how to consent or object, and what APIs see."
       },
       "BEST_JANITOR_AI_PROXY": {
-        "TITLE": "Best Janitor AI proxy in 2026: free and paid options compared",
-        "DESCRIPTION": "What a proxy does in Janitor AI, what makes one good for roleplay, and how the free and paid options compare, including where {appName} fits and where it does not.",
-        "META_DESCRIPTION": "What a Janitor AI proxy is, what makes a good one for roleplay, and an honest comparison of free and paid options in 2026.",
+        "TITLE": "Best Free Proxy for Janitor AI in 2026, Compared",
+        "DESCRIPTION": "Which free proxy works best for Janitor AI roleplay, how the free and paid options compare on models, rate limits, price and privacy, and where {appName} fits and where it does not.",
+        "META_DESCRIPTION": "The best free proxy for Janitor AI in 2026. Free and paid options compared on models, rate limits, price and privacy, with an honest verdict.",
         "AUTHOR": "{appName} team",
         "INTRO": "Janitor AI's own model is free but limited, so most people who roleplay seriously plug in a proxy. Which one is best depends on three things: which models it serves, how often you can send a message, and what it costs once you are hooked. Here is how to judge them, and an honest look at the options.",
         "H_WHAT": "What a proxy does in Janitor AI",
@@ -1439,13 +1439,13 @@
         "H_FREE": "Free or paid?",
         "P_FREE": "Free models are enough for most roleplay. Their limit is speed, not quality: on {appName} you wait about a minute between messages to the same model, and switching to another free model resets the wait. Pay when you want long sessions without waiting, or a frontier model like Claude. Pay as you go means you only spend on the evenings you actually chat.",
         "H_SETUP": "How to set it up",
-        "P_SETUP": "In Janitor AI open API Settings, add a configuration, paste <c>https://api.unorouter.com/v1/chat/completions</c> as the Proxy URL, a model such as <c>deepseek-v4.1-flash-1017:free</c> as the Model Name, and your key. Save, then hard refresh the page. The <janitor>Janitor AI proxy guide</janitor> walks through every field and the errors people hit.",
+        "P_SETUP": "In Janitor AI open API Settings, add a configuration, paste <c>https://api.unorouter.com/v1/chat/completions</c> as the Proxy URL, a model such as <c>deepseek-v4.1-flash-1017:free</c> as the Model Name, and your key. Save, then hard refresh the page. The <janitor>Janitor AI proxy setup</janitor> guide walks through every field and the errors people hit.",
         "H_PICK": "Which one to pick",
         "P_PICK": "Want free roleplay with good models and no daily cap? {appName}. Already pay for OpenRouter credits? Keep it. Only ever use one model and chat for hours daily? Its official API or a subscription can be cheaper. Whatever you choose, test two or three free models with the same character before you settle; the difference between them is bigger than the difference between proxies.",
-        "CTA": "Ready to try it? <register>Create a free account</register>, then follow the <janitor>Janitor AI proxy guide</janitor> or <models>browse the free models</models>.",
+        "CTA": "Ready to try it? <register>Create a free account</register>, then follow the <janitor>Janitor AI proxy setup</janitor> guide or <models>browse the free models</models>.",
         "TLDR": "A Janitor AI proxy is an OpenAI compatible API you connect in Janitor's API Settings. The best one for roleplay serves strong models like DeepSeek and GLM with a usable rate limit. {appName} offers them free at about one request per minute per model, with no daily cap and paid models on the same key.",
-        "FAQ_1_Q": "What is a proxy in Janitor AI?",
-        "FAQ_1_A": "It is an external OpenAI compatible API that Janitor AI sends your chats to instead of its own model. You add it under API Settings with a Proxy URL, a model name and an API key.",
+        "FAQ_1_Q": "What is the best free proxy for Janitor AI?",
+        "FAQ_1_A": "For most people it is one that serves strong roleplay models like DeepSeek and GLM for free with a usable rate limit. {appName} does that at about one request per minute per model with no daily cap. OpenRouter's free models stop at 50 requests a day until you buy $10 of credits.",
         "FAQ_2_Q": "Is there a free Janitor AI proxy?",
         "FAQ_2_A": "Yes. {appName} serves free DeepSeek, GLM and over 100 other models. The proxy URL is https://api.unorouter.com/v1/chat/completions; pick any model ending in :free.",
         "FAQ_3_Q": "Which free model is best for Janitor AI roleplay?",
@@ -2139,12 +2139,12 @@
     },
     "JANITOR_AI": {
       "META": {
-        "TITLE": "Janitor AI Proxy Guide (2026): Free Proxy URL and Setup | {appName}",
-        "DESCRIPTION": "Proxy URL: https://api.unorouter.com/v1/chat/completions. Free DeepSeek and GLM models for Janitor AI, a two-minute setup and the refresh step most guides miss.",
-        "KEYWORDS": "free proxy for Janitor AI, Janitor AI free proxy, best free proxy for Janitor AI, Janitor AI proxy URL, Janitor AI proxy, free Janitor AI models, {appName} Janitor AI"
+        "TITLE": "Janitor AI Proxy Setup: Free {appName} Guide",
+        "DESCRIPTION": "Janitor AI proxy URL https://api.unorouter.com/v1/chat/completions, free DeepSeek and GLM models, a two minute setup and fixes for 401, 403, 429 and 503.",
+        "KEYWORDS": "Janitor AI proxy, Janitor AI proxy setup, Janitor AI proxy URL, what is a proxy in Janitor AI, Janitor AI free proxy, Janitor AI proxy error, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
-      "TITLE": "Janitor AI Proxy Guide: Free Proxy Setup",
+      "TITLE": "Janitor AI Proxy Setup: Free URL and Models",
       "SUBTITLE": "Connect {appName} to Janitor.AI as a free custom proxy, with free models and the exact URL format its API Settings panel expects.",
       "INTRO_TITLE": "What is Janitor.AI?",
       "INTRO_DESC": "Janitor.AI is a browser-based character chat platform that accepts any OpenAI-compatible proxy. {appName} plugs in at the API Settings panel and gives you free models, with paid models on the same key.",
@@ -2196,7 +2196,28 @@
       "FAQ_7_Q": "Why does Janitor AI show error 403 (Forbidden)?",
       "FAQ_7_A": "Your key is not allowed to use that model: usually a paid model on an empty balance, or a key limited to certain models or IP addresses. Pick a model ending in :free, top up, or check the key''s restrictions on the Tokens page.",
       "FAQ_8_Q": "The bot does not reply at all. Is {appName} down?",
-      "FAQ_8_A": "Usually every provider for that free model is busy, or the model name has a typo. Switch to another free model and try again. The status page shows which models are online right now."
+      "FAQ_8_A": "Usually every provider for that free model is busy, or the model name has a typo. Switch to another free model and try again. The status page shows which models are online right now.",
+      "WHAT_TITLE": "What is a proxy in Janitor AI?",
+      "WHAT_DESC": "A proxy in Janitor AI is the outside AI service that writes your character's replies instead of Janitor's own model. Janitor sends your chat to an OpenAI compatible API address you choose, the Proxy URL, together with your API key and the name of the model that should answer. With {appName} the Proxy URL is https://api.unorouter.com/v1/chat/completions, the key comes from your API keys page, and the model is any id from the models page, such as a free one ending in :free. Your characters stay the same. Only the model behind them changes.",
+      "ERRORS": {
+        "TITLE": "Janitor AI proxy errors and fixes",
+        "DESC": "Each error below is what Janitor shows when a request to {appName} fails, with its cause and the fix. Save every change, then hard refresh with Ctrl+Shift+R before you test again.",
+        "HINT": "Getting an error after setup? See <errors>Janitor AI proxy errors and fixes</errors>.",
+        "NETWORK_TITLE": "Network error",
+        "NETWORK_DESC": "Janitor got no answer from the proxy, so the request never reached {appName} or the connection dropped. Check that the Proxy URL is exactly https://api.unorouter.com/v1/chat/completions with no space before or after it, and that Janitor's Add /chat/completions checkbox is off. Save, hard refresh and try again. If it still fails, pause ad blockers, privacy extensions or a VPN for janitorai.com and test once more.",
+        "FETCH_TITLE": "Failed to fetch",
+        "FETCH_DESC": "This is the browser's own message when a request does not complete. The usual cause is a wrong or incomplete Proxy URL, for example the base URL without /chat/completions, http instead of https, or a typo in the domain. Paste the full URL again, save and hard refresh. An unstable connection or an extension that blocks requests can cause it too.",
+        "E401_TITLE": "401 Unauthorized",
+        "E401_DESC": "{appName} did not accept the API key. It is missing, mistyped, deleted or disabled. Copy it again from your API keys page. A key starts with sk- and goes into the field without the word Bearer and without spaces. Then check on the same page that the key is still enabled.",
+        "E403_TITLE": "403 Forbidden",
+        "E403_DESC": "The key works, but this request is not allowed, and the error message names the reason. Often a free model's providers need your consent first. Open the link in the message while logged in to the account that owns the key and grant it once. A paid model with no balance left also gives 403, so top up or pick a model ending in :free. A key limited to certain models or IP addresses blocks everything else, so check its settings on the API keys page.",
+        "E429_TITLE": "429 Too Many Requests",
+        "E429_DESC": "You hit a rate limit. Free models allow about one request per minute per model and account. The message starts with Too many requests and says how many seconds to wait, and nothing is charged. Wait out the countdown or switch to another free model, which has its own allowance. Resending right away does not help. Paid models have no per minute limit. A banner saying Free tier limit reached comes from Janitor's own model, not from {appName}.",
+        "E503_TITLE": "503 Service Unavailable",
+        "E503_DESC": "Every provider serving that model is busy right now, usually because it hit its own rate limit. The message says all providers for the model are busy and that this is not a spelling error. Nothing is charged. Switch to another free model or try again in a few minutes, since busy providers are retested and come back on their own. If the message says your key is pinned to a billing group, set the key's group to auto on the API keys page.",
+        "EMPTY_TITLE": "Empty or cut off replies",
+        "EMPTY_DESC": "A reply that stops mid sentence usually ran into the response length limit, so raise the max tokens setting in Janitor's generation settings. Reasoning models spend part of that budget on thinking before they write, so give them a higher limit or pick a model without reasoning. A very long chat can outgrow the model's context window, so lower Janitor's context size or start a new chat. If a free model keeps returning nothing, its provider is likely failing, so switch to another model."
+      }
     },
     "RISUAI": {
       "META": {
@@ -2244,8 +2265,8 @@
     },
     "CHUB": {
       "META": {
-        "TITLE": "Chub AI (Venus) Reverse Proxy Setup: URL and Free Models | {appName}",
-        "DESCRIPTION": "Connect Chub AI (Venus) to {appName} as a reverse proxy: paste https://api.unorouter.com/v1/chat/completions, pick a free model and start chatting.",
+        "TITLE": "Chub AI Reverse Proxy Setup: Free {appName} Guide",
+        "DESCRIPTION": "Use {appName} as a free Chub AI (Venus) reverse proxy. Paste https://api.unorouter.com/v1 and your key in Secrets, pick a free model and start chatting.",
         "KEYWORDS": "Chub AI, Venus AI, Chub reverse proxy, {appName} Chub, AI character chat, OpenAI-compatible API, Chub OpenAI setup"
       },
       "BADGE": "Chub / Venus",
@@ -2310,8 +2331,8 @@
     },
     "OPEN_WEBUI": {
       "META": {
-        "TITLE": "Open WebUI Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect Open WebUI to {appName} as an OpenAI connection in the admin panel. The model picker fills from the catalog. Free models included.",
+        "TITLE": "Open WebUI with {appName}: Free OpenAI API Setup",
+        "DESCRIPTION": "Connect Open WebUI to a free OpenAI compatible API. Add {appName} as a connection in admin settings, paste the base URL and key, and every model appears.",
         "KEYWORDS": "Open WebUI, Open WebUI OpenAI connection, {appName} Open WebUI, self-hosted ChatGPT UI"
       },
       "BADGE": "Open WebUI",
@@ -2578,8 +2599,8 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect Roo Code to {appName} as an OpenAI Compatible provider so its planning, code, and QA roles share one base URL. Free models included.",
+        "TITLE": "Roo Code with {appName}: Free API Setup",
+        "DESCRIPTION": "Use Roo Code with a free API key. Add {appName} as an OpenAI Compatible provider, paste the base URL and key, and pick free or paid models for every mode.",
         "KEYWORDS": "Roo Code, Roo Code setup, multi-agent VSCode, {appName} Roo Code, OpenAI Compatible, coding agent"
       },
       "BADGE": "Roo Code",
