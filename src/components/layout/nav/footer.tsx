@@ -233,7 +233,7 @@ export function Footer() {
         </div>
 
         {/* Every badge and text link must stay in the home page's server-rendered DOM:
-            huzzler, dododirectory and saasbison auto-delist when their link is missing.
+            huzzler and dododirectory auto-delist when their link is missing.
             They are sponsored nofollow because a required badge is a link exchange
             under Google's link spam policy; `follow` badges are the exceptions whose
             directory delists on a nofollow link. */}
