@@ -1465,10 +1465,10 @@
         "META_DESCRIPTION": "{appName} üzerinde onay artık sağlayıcıya ait; tek onay o sağlayıcının ücretli ve ücretsiz tüm modellerini kapsar. Onay, itiraz ve API istemcileri burada."
       },
       "BEST_JANITOR_AI_PROXY": {
-        "TITLE": "2026'nın en iyi Janitor AI proxy'si: ücretsiz ve ücretli",
+        "TITLE": "Janitor AI için En İyi Ücretsiz Proxy 2026",
         "META_TITLE": "2026'nın en iyi Janitor AI proxy'si",
-        "DESCRIPTION": "Janitor AI'da proxy ne işe yarar, rol yapma için iyi bir proxy'yi ne belirler ve ücretsiz ile ücretli seçenekler nasıl karşılaştırılır; {appName} nerede uygun, nerede değil.",
-        "META_DESCRIPTION": "Janitor AI proxy nedir, rol yapma için iyi bir proxy nasıl olmalı ve 2026'da ücretsiz ile ücretli seçeneklerin dürüst bir karşılaştırması.",
+        "DESCRIPTION": "Janitor AI rol yapma için en iyi ücretsiz proxy hangisi, ücretsiz ve ücretli seçenekler modeller, istek sınırları, fiyat ve gizlilik açısından nasıl karşılaştırılır ve {appName} nerede uyar, nerede uymaz.",
+        "META_DESCRIPTION": "2026''da Janitor AI için en iyi ücretsiz proxy. Ücretsiz ve ücretli seçenekler modeller, sınırlar, fiyat ve gizliliğe göre, dürüst bir sonuçla.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Janitor AI'ın kendi modeli ücretsiz ama sınırlı, bu yüzden ciddi rol yapanların çoğu bir proxy bağlıyor. Hangisinin en iyi olduğu üç şeye bağlı: hangi modelleri sunduğu, ne sıklıkla mesaj gönderebildiğiniz ve alıştıktan sonra size neye mal olduğu. Burada onları nasıl değerlendireceğinizi ve seçeneklere dürüst bir bakışı bulacaksınız.",
         "H_WHAT": "Janitor AI'da proxy ne işe yarar",
@@ -1480,13 +1480,13 @@
         "H_FREE": "Ücretsiz mi, ücretli mi?",
         "P_FREE": "Rol yapmanın çoğu için ücretsiz modeller yeterlidir. Sınırları kalite değil hızdır: {appName}'de aynı modele gönderilen mesajlar arasında yaklaşık bir dakika beklersiniz ve başka bir ücretsiz modele geçmek bekleme süresini sıfırlar. Beklemeden uzun oturumlar ya da Claude gibi en üst düzey bir model istediğinizde ödeme yapın. Kullandıkça öde, yalnızca gerçekten sohbet ettiğiniz akşamlar için harcama yapmanız demektir.",
         "H_SETUP": "Nasıl kurulur",
-        "P_SETUP": "Janitor AI'da API Settings'i açın, bir yapılandırma ekleyin, Proxy URL olarak <c>https://api.unorouter.com/v1/chat/completions</c>, Model Name olarak <c>deepseek-v4.1-flash-1017:free</c> gibi bir model ve anahtarınızı yapıştırın. Kaydedin, ardından sayfayı önbelleği temizleyerek yenileyin. <janitor>Janitor AI proxy rehberi</janitor> her alanı ve kullanıcıların karşılaştığı hataları adım adım anlatır.",
+        "P_SETUP": "Janitor AI'da API Settings'i açın, bir yapılandırma ekleyin, Proxy URL olarak <c>https://api.unorouter.com/v1/chat/completions</c>, Model Name olarak <c>deepseek-v4.1-flash-1017:free</c> gibi bir model ve anahtarınızı yapıştırın. Kaydedin, ardından sayfayı önbelleği temizleyerek yenileyin. <janitor>Janitor AI proxy kurulumu</janitor> rehberi her alanı ve kullanıcıların karşılaştığı hataları adım adım anlatır.",
         "H_PICK": "Hangisini seçmeli",
         "P_PICK": "İyi modellerle ve günlük sınır olmadan ücretsiz rol yapmak mı istiyorsunuz? {appName}. Zaten OpenRouter kredisi mi ödüyorsunuz? Onda kalın. Yalnızca tek bir model mi kullanıyor ve her gün saatlerce mi sohbet ediyorsunuz? Onun resmi API'si ya da bir abonelik daha ucuz olabilir. Hangisini seçerseniz seçin, karar vermeden önce aynı karakterle iki ya da üç ücretsiz modeli deneyin; modeller arasındaki fark, proxy'ler arasındaki farktan daha büyüktür.",
-        "CTA": "Denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register>, ardından <janitor>Janitor AI proxy rehberini</janitor> izleyin ya da <models>ücretsiz modellere göz atın</models>.",
+        "CTA": "Denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register>, ardından <janitor>Janitor AI proxy kurulumu</janitor> rehberini izleyin ya da <models>ücretsiz modellere göz atın</models>.",
         "TLDR": "Janitor AI proxy, Janitor'ın API Settings bölümünde bağladığınız OpenAI uyumlu bir API'dir. Rol yapma için en iyisi, DeepSeek ve GLM gibi güçlü modelleri kullanılabilir bir istek sınırıyla sunar. {appName} bunları model başına dakikada yaklaşık bir istekle, günlük sınır olmadan ve aynı anahtarda ücretli modellerle ücretsiz sunar.",
-        "FAQ_1_Q": "Janitor AI proxy nedir?",
-        "FAQ_1_A": "Janitor AI'ın sohbetlerinizi kendi modeli yerine gönderdiği harici, OpenAI uyumlu bir API'dir. API Settings altında bir Proxy URL, bir model adı ve bir API anahtarıyla eklenir.",
+        "FAQ_1_Q": "Janitor AI için en iyi ücretsiz proxy hangisi?",
+        "FAQ_1_A": "Çoğu kişi için DeepSeek ve GLM gibi güçlü rol yapma modellerini kullanılabilir bir istek sınırıyla ücretsiz sunan proxy. {appName} bunu model başına dakikada yaklaşık bir istekle ve günlük sınır olmadan yapar. OpenRouter''ın ücretsiz modelleri, 10 $ kredi satın alana kadar günde 50 istekle sınırlıdır.",
         "FAQ_2_Q": "Ücretsiz Janitor AI proxy var mı?",
         "FAQ_2_A": "Evet. {appName} ücretsiz DeepSeek, GLM ve 100'den fazla başka model sunar. Proxy URL'si https://api.unorouter.com/v1/chat/completions; sonu :free ile biten herhangi bir modeli seçin.",
         "FAQ_3_Q": "Janitor AI rol yapma için en iyi ücretsiz model hangisi?",
@@ -2183,12 +2183,12 @@
     },
     "JANITOR_AI": {
       "META": {
-        "TITLE": "Janitor AI Proxy Rehberi (2026): Ücretsiz URL ve Kurulum | {appName}",
-        "DESCRIPTION": "Proxy URL'si: https://api.unorouter.com/v1/chat/completions. Janitor AI için ücretsiz DeepSeek ve GLM modelleri, iki dakikada kurulum ve yenileme adımı.",
-        "KEYWORDS": "Janitor AI ücretsiz proxy, Janitor AI için ücretsiz proxy, en iyi ücretsiz Janitor AI proxy, Janitor AI proxy URL, Janitor AI proxy, ücretsiz Janitor AI modelleri, {appName} Janitor AI"
+        "TITLE": "Janitor AI Proxy Kurulumu: Ücretsiz {appName} Rehberi",
+        "DESCRIPTION": "Janitor AI proxy URL https://api.unorouter.com/v1/chat/completions, ücretsiz DeepSeek ve GLM, iki dakikada kurulum ve 401, 403, 429, 503 çözümleri.",
+        "KEYWORDS": "Janitor AI proxy, Janitor AI proxy kurulumu, Janitor AI proxy URL, Janitor AI proxy nedir, Janitor AI ücretsiz proxy, Janitor AI proxy hatası, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
-      "TITLE": "Janitor AI Proxy Rehberi: Ücretsiz Proxy Kurulumu",
+      "TITLE": "Janitor AI Proxy Kurulumu: Ücretsiz URL ve Modeller",
       "SUBTITLE": "{appName} uygulamasını Janitor.AI’ye ücretsiz özel proxy olarak bağlayın; ücretsiz modeller ve API Settings panelinin beklediği tam URL biçimiyle.",
       "INTRO_TITLE": "Janitor.AI nedir?",
       "INTRO_DESC": "Janitor.AI, OpenAI uyumlu her proxy’yi kabul eden, tarayıcı tabanlı bir karakter sohbet platformudur. {appName}, API Settings panelinden eklenir ve size ücretsiz modeller sunar; ücretli modeller de aynı anahtarla çalışır.",
@@ -2240,7 +2240,28 @@
       "FAQ_7_Q": "Janitor AI neden 403 (Forbidden) hatası gösteriyor?",
       "FAQ_7_A": "Anahtarınızın bu modeli kullanma izni yok: genellikle bakiye sıfırken ücretli bir model seçilmiştir ya da anahtar belirli modeller veya IP adresleriyle sınırlandırılmıştır. Sonu :free ile biten bir model seçin, bakiye yükleyin veya API Anahtarları sayfasında anahtarın kısıtlamalarını kontrol edin.",
       "FAQ_8_Q": "Bot hiç yanıt vermiyor. {appName} çöktü mü?",
-      "FAQ_8_A": "Genellikle o ücretsiz modelin tüm sağlayıcıları meşguldür ya da model adında bir yazım hatası vardır. Başka bir ücretsiz modele geçip tekrar deneyin. Durum sayfası şu anda hangi modellerin çevrimiçi olduğunu gösterir."
+      "FAQ_8_A": "Genellikle o ücretsiz modelin tüm sağlayıcıları meşguldür ya da model adında bir yazım hatası vardır. Başka bir ücretsiz modele geçip tekrar deneyin. Durum sayfası şu anda hangi modellerin çevrimiçi olduğunu gösterir.",
+      "WHAT_TITLE": "Janitor AI''da proxy nedir?",
+      "WHAT_DESC": "Janitor AI''da proxy, karakterinizin yanıtlarını Janitor''ın kendi modeli yerine yazan harici yapay zekâ hizmetidir. Janitor sohbetinizi seçtiğiniz OpenAI uyumlu API adresine, yani Proxy URL''ye, API anahtarınız ve yanıt vermesi gereken modelin adıyla birlikte gönderir. {appName} ile Proxy URL https://api.unorouter.com/v1/chat/completions olur, anahtar API Anahtarları sayfanızdan gelir ve model, modeller sayfasındaki herhangi bir id olabilir, örneğin :free ile biten ücretsiz bir model. Karakterleriniz aynı kalır. Yalnızca arkalarındaki model değişir.",
+      "ERRORS": {
+        "TITLE": "Janitor AI proxy hataları ve çözümleri",
+        "DESC": "Aşağıdaki her hata, {appName} isteği başarısız olduğunda Janitor''ın gösterdiği mesajdır ve nedeni ile çözümü yanında yer alır. Her değişikliği kaydedin, tekrar denemeden önce Ctrl+Shift+R ile sayfayı yenileyin.",
+        "HINT": "Kurulumdan sonra hata mı alıyorsunuz? <errors>Janitor AI proxy hataları ve çözümleri</errors> bölümüne bakın.",
+        "NETWORK_TITLE": "Network error",
+        "NETWORK_DESC": "Janitor proxy''den yanıt alamadı, yani istek {appName}''a hiç ulaşmadı ya da bağlantı koptu. Proxy URL''nin önünde ve arkasında boşluk olmadan tam olarak https://api.unorouter.com/v1/chat/completions olduğunu ve Janitor''daki Add /chat/completions kutusunun kapalı olduğunu kontrol edin. Kaydedin, önbelleği temizleyerek yenileyin ve tekrar deneyin. Hâlâ olmuyorsa janitorai.com için reklam engelleyicileri, gizlilik eklentilerini veya VPN''i duraklatıp bir kez daha deneyin.",
+        "FETCH_TITLE": "Failed to fetch",
+        "FETCH_DESC": "Bu, bir istek tamamlanmadığında tarayıcının kendi mesajıdır. Genellikle neden yanlış veya eksik bir Proxy URL''dir, örneğin /chat/completions olmadan temel URL, https yerine http ya da alan adında bir yazım hatası. Tam URL''yi yeniden yapıştırın, kaydedin ve sayfayı yenileyin. Kararsız bir bağlantı veya istekleri engelleyen bir eklenti de buna yol açabilir.",
+        "E401_TITLE": "401 Unauthorized",
+        "E401_DESC": "{appName} API anahtarını kabul etmedi. Anahtar eksik, yanlış yazılmış, silinmiş veya devre dışı. API Anahtarları sayfanızdan yeniden kopyalayın. Anahtar sk- ile başlar ve alana Bearer kelimesi olmadan, boşluksuz yapıştırılır. Ardından aynı sayfada anahtarın hâlâ etkin olduğunu kontrol edin.",
+        "E403_TITLE": "403 Forbidden",
+        "E403_DESC": "Anahtar çalışıyor ama bu isteğe izin verilmiyor ve nedeni hata mesajında yazar. Çoğu zaman ücretsiz bir modelin sağlayıcıları önce onayınızı ister. Anahtarın sahibi olan hesapla giriş yapmışken mesajdaki bağlantıyı açın ve onayı bir kez verin. Bakiyesi bitmiş ücretli bir model de 403 verir, bu yüzden bakiye yükleyin ya da :free ile biten bir model seçin. Belirli modellerle veya IP adresleriyle sınırlanmış bir anahtar diğer her şeyi engeller, ayarlarını API Anahtarları sayfasında kontrol edin.",
+        "E429_TITLE": "429 Too Many Requests",
+        "E429_DESC": "Bir istek sınırına takıldınız. Ücretsiz modeller model ve hesap başına dakikada yaklaşık bir isteğe izin verir. Mesaj Too many requests ile başlar ve kaç saniye beklemeniz gerektiğini söyler, hiçbir ücret alınmaz. Geri sayımı bekleyin ya da kendi hakkı olan başka bir ücretsiz modele geçin. Hemen yeniden göndermek işe yaramaz. Ücretli modellerde dakika başı sınır yoktur. Free tier limit reached yazan afiş {appName}''dan değil, Janitor''ın kendi modelinden gelir.",
+        "E503_TITLE": "503 Service Unavailable",
+        "E503_DESC": "Bu modeli sunan tüm sağlayıcılar şu anda meşgul, genellikle kendi istek sınırlarına takıldıkları için. Mesaj, modelin tüm sağlayıcılarının meşgul olduğunu ve bunun bir yazım hatası olmadığını söyler. Hiçbir ücret alınmaz. Başka bir ücretsiz modele geçin veya birkaç dakika sonra tekrar deneyin, çünkü meşgul sağlayıcılar yeniden test edilir ve kendiliğinden geri gelir. Mesaj anahtarınızın bir faturalama grubuna sabitlendiğini söylüyorsa, API Anahtarları sayfasında anahtarın grubunu auto yapın.",
+        "EMPTY_TITLE": "Boş veya yarıda kesilen yanıtlar",
+        "EMPTY_DESC": "Cümlenin ortasında duran bir yanıt genellikle yanıt uzunluğu sınırına takılmıştır, bu yüzden Janitor''ın üretim ayarlarındaki max tokens değerini artırın. Akıl yürüten modeller bu bütçenin bir kısmını yazmadan önce düşünmeye harcar, onlara daha yüksek bir sınır verin ya da akıl yürütmesiz bir model seçin. Çok uzun bir sohbet modelin bağlam penceresini aşabilir, Janitor''ın bağlam boyutunu düşürün veya yeni bir sohbet başlatın. Ücretsiz bir model sürekli boş dönüyorsa sağlayıcısı büyük ihtimalle sorun yaşıyordur, başka bir modele geçin."
+      }
     },
     "RISUAI": {
       "META": {
@@ -2288,8 +2309,8 @@
     },
     "CHUB": {
       "META": {
-        "TITLE": "Chub AI (Venus) Ters Proxy: URL ve Ücretsiz Modeller | {appName}",
-        "DESCRIPTION": "Chub AI'ı (Venus) ters proxy olarak {appName}'a bağlayın: https://api.unorouter.com/v1/chat/completions adresini yapıştırın, ücretsiz model seçin.",
+        "TITLE": "Chub AI Reverse Proxy Kurulumu: Ücretsiz {appName}",
+        "DESCRIPTION": "{appName}''ı ücretsiz Chub AI (Venus) reverse proxy olarak kullanın. Secrets''a https://api.unorouter.com/v1 ve anahtarınızı girin, ücretsiz model seçin.",
         "KEYWORDS": "Chub AI, Venus AI, Chub ters proxy, {appName} Chub, yapay zeka karakter sohbeti, OpenAI uyumlu API, Chub OpenAI kurulumu"
       },
       "BADGE": "Chub / Venus",
@@ -2354,8 +2375,8 @@
     },
     "OPEN_WEBUI": {
       "META": {
-        "TITLE": "Open WebUI kurulumu: ücretsiz OpenAI uyumlu API | {appName}",
-        "DESCRIPTION": "Open WebUI''yi yönetici panelinden {appName}''e OpenAI bağlantısı olarak bağlayın. Model seçici kataloğdan dolar. Ücretsiz modeller dahil.",
+        "TITLE": "{appName} ile Open WebUI: Ücretsiz OpenAI API",
+        "DESCRIPTION": "Open WebUI''ı ücretsiz, OpenAI uyumlu bir API''ye bağlayın. {appName}''ı yönetici ayarlarında bağlantı olarak ekleyin, URL ve anahtarı girin.",
         "KEYWORDS": "Open WebUI, Open WebUI OpenAI bağlantısı, {appName} Open WebUI, kendi sunucunda barındırılan ChatGPT arayüzü"
       },
       "BADGE": "Open WebUI",
@@ -2622,8 +2643,8 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code kurulumu: ücretsiz OpenAI uyumlu API | {appName}",
-        "DESCRIPTION": "Roo Code''u {appName}''e OpenAI Compatible sağlayıcı olarak bağlayın; planlama, kod ve QA rolleri tek temel URL''yi paylaşsın. Ücretsiz modeller dahil.",
+        "TITLE": "{appName} ile Roo Code: Ücretsiz API Kurulumu",
+        "DESCRIPTION": "Roo Code''u ücretsiz API anahtarıyla kullanın. {appName}''ı OpenAI Compatible sağlayıcı olarak ekleyin, URL ve anahtarı girin, model seçin.",
         "KEYWORDS": "Roo Code, Roo Code kurulumu, çok ajanli VSCode, {appName} Roo Code, OpenAI Uyumlu, kodlama ajanı"
       },
       "BADGE": "Roo Code",

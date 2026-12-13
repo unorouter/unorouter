@@ -1465,10 +1465,10 @@
         "META_DESCRIPTION": "Trên {appName}, sự đồng ý giờ gắn với nhà cung cấp và áp dụng cho mọi mô hình của họ, trả phí hay miễn phí. Ai hỏi, cách đồng ý, phản đối và API thấy gì."
       },
       "BEST_JANITOR_AI_PROXY": {
-        "TITLE": "Proxy Janitor AI tốt nhất 2026: so sánh miễn phí và trả phí",
+        "TITLE": "Proxy miễn phí tốt nhất cho Janitor AI 2026",
         "META_TITLE": "Proxy Janitor AI tốt nhất 2026: miễn phí và trả phí",
-        "DESCRIPTION": "Proxy làm gì trong Janitor AI, điều gì khiến một proxy tốt cho roleplay, và so sánh các lựa chọn miễn phí với trả phí, kể cả khi nào {appName} phù hợp và khi nào không.",
-        "META_DESCRIPTION": "Proxy Janitor AI là gì, thế nào là một proxy tốt cho roleplay, và so sánh trung thực các lựa chọn miễn phí và trả phí năm 2026.",
+        "DESCRIPTION": "Proxy miễn phí nào hợp nhất cho nhập vai trên Janitor AI, các lựa chọn miễn phí và trả phí so sánh thế nào về mô hình, giới hạn yêu cầu, giá và quyền riêng tư, và {appName} phù hợp ở đâu, không phù hợp ở đâu.",
+        "META_DESCRIPTION": "Proxy miễn phí tốt nhất cho Janitor AI năm 2026. So sánh lựa chọn miễn phí và trả phí theo mô hình, giới hạn, giá và quyền riêng tư, kèm kết luận rõ ràng.",
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Mô hình riêng của Janitor AI miễn phí nhưng bị giới hạn, nên phần lớn người chơi roleplay nghiêm túc đều gắn một proxy. Proxy nào tốt nhất phụ thuộc vào ba điều: nó cung cấp mô hình nào, bạn gửi tin nhắn được thường xuyên đến đâu, và chi phí ra sao khi bạn đã mê. Dưới đây là cách đánh giá, cùng cái nhìn trung thực về các lựa chọn.",
         "H_WHAT": "Proxy Janitor AI là gì?",
@@ -1480,13 +1480,13 @@
         "H_FREE": "Miễn phí hay trả phí?",
         "P_FREE": "Mô hình miễn phí là đủ cho hầu hết các buổi roleplay. Giới hạn của chúng là tốc độ, không phải chất lượng: trên {appName} bạn chờ khoảng một phút giữa các tin nhắn tới cùng một mô hình, và chuyển sang mô hình miễn phí khác sẽ đặt lại thời gian chờ. Hãy trả phí khi bạn muốn các phiên dài không phải chờ, hoặc một mô hình hàng đầu như Claude. Trả theo mức dùng nghĩa là bạn chỉ tốn tiền vào những buổi tối bạn thực sự chat.",
         "H_SETUP": "Cách cài đặt proxy Janitor AI",
-        "P_SETUP": "Trong Janitor AI, mở API Settings, thêm một cấu hình, dán <c>https://api.unorouter.com/v1/chat/completions</c> vào Proxy URL, một mô hình như <c>deepseek-v4.1-flash-1017:free</c> vào Model Name, và khóa của bạn. Lưu lại, rồi làm mới cứng trang. <janitor>Hướng dẫn proxy Janitor AI</janitor> đi qua từng trường và các lỗi người dùng hay gặp.",
+        "P_SETUP": "Trong Janitor AI, mở API Settings, thêm một cấu hình, dán <c>https://api.unorouter.com/v1/chat/completions</c> vào Proxy URL, một mô hình như <c>deepseek-v4.1-flash-1017:free</c> vào Model Name, và khóa của bạn. Lưu lại, rồi làm mới cứng trang. Hướng dẫn <janitor>cài đặt proxy Janitor AI</janitor> đi qua từng trường và các lỗi người dùng hay gặp.",
         "H_PICK": "Nên chọn proxy nào",
         "P_PICK": "Muốn roleplay miễn phí với mô hình tốt và không giới hạn mỗi ngày? Chọn {appName}. Đã trả tiền tín dụng OpenRouter? Cứ giữ nó. Chỉ dùng một mô hình và chat hàng giờ mỗi ngày? API chính thức của nó hoặc một gói thuê bao có thể rẻ hơn. Dù chọn gì, hãy thử hai hoặc ba mô hình miễn phí với cùng một nhân vật trước khi quyết định; khác biệt giữa các mô hình lớn hơn khác biệt giữa các proxy.",
-        "CTA": "Sẵn sàng thử chưa? <register>Tạo tài khoản miễn phí</register>, rồi làm theo <janitor>hướng dẫn proxy Janitor AI</janitor> hoặc <models>xem các mô hình miễn phí</models>.",
+        "CTA": "Sẵn sàng thử chưa? <register>Tạo tài khoản miễn phí</register>, rồi làm theo hướng dẫn <janitor>cài đặt proxy Janitor AI</janitor> hoặc <models>xem các mô hình miễn phí</models>.",
         "TLDR": "Proxy Janitor AI là một API tương thích OpenAI mà bạn kết nối trong API Settings của Janitor. Proxy tốt nhất cho roleplay cung cấp các mô hình mạnh như DeepSeek và GLM với giới hạn tốc độ dùng được. {appName} cung cấp chúng miễn phí với khoảng một yêu cầu mỗi phút cho mỗi mô hình, không giới hạn mỗi ngày và có mô hình trả phí trên cùng một khóa.",
-        "FAQ_1_Q": "Proxy trong Janitor AI là gì?",
-        "FAQ_1_A": "Đó là một API bên ngoài tương thích OpenAI mà Janitor AI gửi cuộc trò chuyện của bạn tới thay vì mô hình riêng của nó. Bạn thêm nó trong API Settings với Proxy URL, tên mô hình và khóa API.",
+        "FAQ_1_Q": "Proxy miễn phí tốt nhất cho Janitor AI là gì?",
+        "FAQ_1_A": "Với đa số người dùng, đó là proxy cung cấp miễn phí các mô hình nhập vai mạnh như DeepSeek và GLM với giới hạn yêu cầu dùng được. {appName} cho khoảng một yêu cầu mỗi phút cho mỗi mô hình, không giới hạn theo ngày. Mô hình miễn phí của OpenRouter dừng ở 50 yêu cầu mỗi ngày cho tới khi bạn mua 10 $ tín dụng.",
         "FAQ_2_Q": "Có proxy Janitor AI miễn phí không?",
         "FAQ_2_A": "Có. {appName} cung cấp DeepSeek, GLM miễn phí và hơn 100 mô hình khác. URL proxy là https://api.unorouter.com/v1/chat/completions; chọn bất kỳ mô hình nào kết thúc bằng :free.",
         "FAQ_3_Q": "Mô hình miễn phí nào tốt nhất cho roleplay Janitor AI?",
@@ -2183,12 +2183,12 @@
     },
     "JANITOR_AI": {
       "META": {
-        "TITLE": "Hướng dẫn proxy Janitor AI (2026): URL miễn phí và cài đặt | {appName}",
-        "DESCRIPTION": "URL proxy: https://api.unorouter.com/v1/chat/completions. DeepSeek và GLM miễn phí cho Janitor AI, cài đặt trong hai phút và bước tải lại thường bị bỏ sót.",
-        "KEYWORDS": "proxy miễn phí Janitor AI, Janitor AI proxy miễn phí, proxy miễn phí tốt nhất cho Janitor AI, URL proxy Janitor AI, proxy Janitor AI, mô hình miễn phí Janitor AI, {appName} Janitor AI"
+        "TITLE": "Proxy Janitor AI: Hướng dẫn cài đặt miễn phí {appName}",
+        "DESCRIPTION": "Proxy URL Janitor AI https://api.unorouter.com/v1/chat/completions, DeepSeek và GLM miễn phí, cài trong hai phút, cách sửa lỗi 401, 403, 429, 503.",
+        "KEYWORDS": "proxy Janitor AI, cài đặt proxy Janitor AI, Janitor AI proxy URL, proxy trong Janitor AI là gì, proxy miễn phí Janitor AI, lỗi proxy Janitor AI, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
-      "TITLE": "Hướng dẫn proxy Janitor AI: Cài đặt proxy miễn phí",
+      "TITLE": "Proxy Janitor AI: Cài đặt, URL miễn phí và mô hình",
       "SUBTITLE": "Kết nối {appName} với Janitor.AI như một proxy tùy chỉnh miễn phí, với các mô hình miễn phí và đúng định dạng URL mà bảng API Settings yêu cầu.",
       "INTRO_TITLE": "Janitor.AI là gì?",
       "INTRO_DESC": "Janitor.AI là nền tảng trò chuyện với nhân vật trên trình duyệt, chấp nhận mọi proxy tương thích OpenAI. {appName} được thêm vào bảng API Settings và cho bạn các mô hình miễn phí, cùng các mô hình trả phí dùng chung một khóa.",
@@ -2240,7 +2240,28 @@
       "FAQ_7_Q": "Vì sao Janitor AI báo lỗi 403 (Forbidden)?",
       "FAQ_7_A": "Khóa của bạn không được phép dùng mô hình đó: thường là mô hình trả phí khi số dư bằng 0, hoặc khóa bị giới hạn ở một số mô hình hay địa chỉ IP. Hãy chọn mô hình có đuôi :free, nạp thêm tiền, hoặc kiểm tra giới hạn của khóa trên trang API Key.",
       "FAQ_8_Q": "Bot hoàn toàn không trả lời. Có phải {appName} đang gặp sự cố?",
-      "FAQ_8_A": "Thường là mọi nhà cung cấp của mô hình miễn phí đó đều đang bận, hoặc tên mô hình bị gõ sai. Hãy chuyển sang mô hình miễn phí khác và thử lại. Trang trạng thái cho biết những mô hình nào đang trực tuyến."
+      "FAQ_8_A": "Thường là mọi nhà cung cấp của mô hình miễn phí đó đều đang bận, hoặc tên mô hình bị gõ sai. Hãy chuyển sang mô hình miễn phí khác và thử lại. Trang trạng thái cho biết những mô hình nào đang trực tuyến.",
+      "WHAT_TITLE": "Proxy trong Janitor AI là gì?",
+      "WHAT_DESC": "Proxy trong Janitor AI là dịch vụ AI bên ngoài viết câu trả lời cho nhân vật thay cho mô hình riêng của Janitor. Janitor gửi cuộc trò chuyện tới một địa chỉ API tương thích OpenAI do bạn chọn, gọi là Proxy URL, kèm khóa API và tên mô hình sẽ trả lời. Với {appName}, Proxy URL là https://api.unorouter.com/v1/chat/completions, khóa lấy từ trang API Key, còn mô hình là bất kỳ id nào trên trang mô hình, ví dụ một mô hình miễn phí có đuôi :free. Nhân vật giữ nguyên. Chỉ mô hình phía sau thay đổi.",
+      "ERRORS": {
+        "TITLE": "Lỗi proxy Janitor AI và cách sửa",
+        "DESC": "Mỗi lỗi dưới đây là thông báo Janitor hiện khi yêu cầu tới {appName} thất bại, kèm nguyên nhân và cách sửa. Lưu mọi thay đổi, rồi làm mới cứng bằng Ctrl+Shift+R trước khi thử lại.",
+        "HINT": "Gặp lỗi sau khi cài đặt? Xem <errors>Lỗi proxy Janitor AI và cách sửa</errors>.",
+        "NETWORK_TITLE": "Network error",
+        "NETWORK_DESC": "Janitor không nhận được phản hồi từ proxy, nên yêu cầu chưa tới được {appName} hoặc kết nối bị ngắt. Kiểm tra Proxy URL đúng chính xác https://api.unorouter.com/v1/chat/completions, không có khoảng trắng ở đầu hay cuối, và ô Add /chat/completions trong Janitor đang tắt. Lưu, làm mới cứng rồi thử lại. Nếu vẫn lỗi, tạm tắt trình chặn quảng cáo, tiện ích bảo mật hoặc VPN cho janitorai.com và thử thêm lần nữa.",
+        "FETCH_TITLE": "Failed to fetch",
+        "FETCH_DESC": "Đây là thông báo của chính trình duyệt khi một yêu cầu không hoàn tất. Nguyên nhân thường gặp là Proxy URL sai hoặc thiếu, ví dụ base URL không có /chat/completions, dùng http thay vì https, hoặc gõ sai tên miền. Dán lại URL đầy đủ, lưu và làm mới cứng. Kết nối chập chờn hoặc tiện ích chặn yêu cầu cũng có thể gây ra lỗi này.",
+        "E401_TITLE": "401 Unauthorized",
+        "E401_DESC": "{appName} không chấp nhận khóa API. Khóa bị thiếu, gõ sai, đã xóa hoặc đã tắt. Sao chép lại từ trang API Key. Khóa bắt đầu bằng sk- và được dán vào ô mà không có chữ Bearer, không có khoảng trắng. Sau đó kiểm tra trên cùng trang rằng khóa vẫn đang bật.",
+        "E403_TITLE": "403 Forbidden",
+        "E403_DESC": "Khóa vẫn hoạt động nhưng yêu cầu này không được phép, và thông báo lỗi nêu rõ lý do. Thường thì nhà cung cấp của mô hình miễn phí cần bạn đồng ý trước. Mở liên kết trong thông báo khi đang đăng nhập tài khoản sở hữu khóa và đồng ý một lần. Mô hình trả phí khi hết số dư cũng trả về 403, vì vậy hãy nạp tiền hoặc chọn mô hình có đuôi :free. Khóa bị giới hạn ở một số mô hình hoặc địa chỉ IP sẽ chặn mọi thứ khác, nên hãy kiểm tra cài đặt của khóa trên trang API Key.",
+        "E429_TITLE": "429 Too Many Requests",
+        "E429_DESC": "Bạn đã chạm giới hạn yêu cầu. Mô hình miễn phí cho phép khoảng một yêu cầu mỗi phút cho mỗi mô hình và tài khoản. Thông báo bắt đầu bằng Too many requests và cho biết phải chờ bao nhiêu giây, và không bị tính phí. Chờ hết đếm ngược hoặc chuyển sang mô hình miễn phí khác, mỗi mô hình có hạn mức riêng. Gửi lại ngay không giúp gì. Mô hình trả phí không có giới hạn theo phút. Biểu ngữ Free tier limit reached đến từ mô hình riêng của Janitor, không phải từ {appName}.",
+        "E503_TITLE": "503 Service Unavailable",
+        "E503_DESC": "Mọi nhà cung cấp phục vụ mô hình đó đang bận, thường vì họ chạm giới hạn yêu cầu của chính mình. Thông báo cho biết tất cả nhà cung cấp của mô hình đang bận và đây không phải lỗi chính tả. Không bị tính phí. Chuyển sang mô hình miễn phí khác hoặc thử lại sau vài phút, vì các nhà cung cấp bận sẽ được kiểm tra lại và tự quay lại. Nếu thông báo nói khóa của bạn bị ghim vào một nhóm thanh toán, hãy đặt nhóm của khóa thành auto trên trang API Key.",
+        "EMPTY_TITLE": "Câu trả lời trống hoặc bị cắt",
+        "EMPTY_DESC": "Câu trả lời dừng giữa chừng thường đã chạm giới hạn độ dài phản hồi, vì vậy hãy tăng max tokens trong cài đặt tạo văn bản của Janitor. Mô hình suy luận dùng một phần ngân sách đó để suy nghĩ trước khi viết, nên hãy cho chúng giới hạn cao hơn hoặc chọn mô hình không suy luận. Một cuộc trò chuyện rất dài có thể vượt cửa sổ ngữ cảnh của mô hình, vì vậy hãy giảm kích thước ngữ cảnh trong Janitor hoặc bắt đầu cuộc trò chuyện mới. Nếu một mô hình miễn phí liên tục không trả về gì, nhà cung cấp của nó có thể đang lỗi, hãy chuyển sang mô hình khác."
+      }
     },
     "RISUAI": {
       "META": {
@@ -2288,8 +2309,8 @@
     },
     "CHUB": {
       "META": {
-        "TITLE": "Cài proxy ngược cho Chub AI (Venus): URL và mô hình miễn phí | {appName}",
-        "DESCRIPTION": "Kết nối Chub AI (Venus) với {appName} làm proxy ngược: dán https://api.unorouter.com/v1/chat/completions, chọn một mô hình miễn phí và trò chuyện.",
+        "TITLE": "Reverse proxy Chub AI: Cài đặt miễn phí với {appName}",
+        "DESCRIPTION": "Dùng {appName} làm reverse proxy miễn phí cho Chub AI (Venus). Dán https://api.unorouter.com/v1 và khóa vào Secrets, chọn mô hình miễn phí và trò chuyện.",
         "KEYWORDS": "Chub AI, Venus AI, reverse proxy Chub, {appName} Chub, chat nhân vật AI, API tương thích OpenAI, thiết lập Chub với OpenAI"
       },
       "BADGE": "Chub / Venus",
@@ -2354,8 +2375,8 @@
     },
     "OPEN_WEBUI": {
       "META": {
-        "TITLE": "Open WebUI: cài đặt với API tương thích OpenAI miễn phí | {appName}",
-        "DESCRIPTION": "Kết nối Open WebUI với {appName} dưới dạng một kết nối OpenAI trong bảng quản trị. Bộ chọn mô hình được lấp đầy từ danh mục. Có sẵn mô hình miễn phí.",
+        "TITLE": "Open WebUI với {appName}: OpenAI API miễn phí",
+        "DESCRIPTION": "Kết nối Open WebUI với API tương thích OpenAI miễn phí. Thêm {appName} làm kết nối trong cài đặt admin, dán base URL và khóa, mọi mô hình sẽ hiện ra.",
         "KEYWORDS": "Open WebUI, kết nối OpenAI Open WebUI, {appName} Open WebUI, giao diện ChatGPT tự lưu trữ"
       },
       "BADGE": "Open WebUI",
@@ -2622,8 +2643,8 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code: cài đặt với API tương thích OpenAI miễn phí | {appName}",
-        "DESCRIPTION": "Kết nối Roo Code với {appName} dưới dạng nhà cung cấp OpenAI Compatible để các vai lập kế hoạch, viết mã và QA dùng chung một URL cơ sở. Có sẵn mô hình miễn phí.",
+        "TITLE": "Roo Code với {appName}: Cài đặt API miễn phí",
+        "DESCRIPTION": "Dùng Roo Code với khóa API miễn phí. Thêm {appName} làm nhà cung cấp OpenAI Compatible, dán base URL và khóa, rồi chọn mô hình cho từng chế độ.",
         "KEYWORDS": "Roo Code, cài đặt Roo Code, đa tác nhân VSCode, {appName} Roo Code, Tương thích OpenAI, tác nhân lập trình"
       },
       "BADGE": "Roo Code",

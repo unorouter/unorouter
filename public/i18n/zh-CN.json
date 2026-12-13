@@ -1465,10 +1465,10 @@
         "META_DESCRIPTION": "{appName} 的同意现在按提供商计算，一次同意即覆盖该提供商的所有付费和免费模型。说明如何同意或反对。"
       },
       "BEST_JANITOR_AI_PROXY": {
-        "TITLE": "2026 Janitor AI 代理推荐：免费与付费对比",
+        "TITLE": "2026 最佳 Janitor AI 免费代理对比",
         "META_TITLE": "2026 Janitor AI 代理推荐：免费与付费对比",
-        "DESCRIPTION": "Janitor AI 里的代理是做什么的，什么样的代理适合角色扮演，免费和付费方案如何比较，以及 {appName} 适合与不适合的场景。",
-        "META_DESCRIPTION": "Janitor AI 代理是什么，怎样的代理适合角色扮演，以及 2026 年免费与付费代理的真实对比。",
+        "DESCRIPTION": "哪款免费代理最适合 Janitor AI 角色扮演？从模型、速率限制、价格和隐私几方面对比免费与付费选项，并说明 {appName} 适合与不适合的场景。",
+        "META_DESCRIPTION": "2026 年最适合 Janitor AI 的免费代理。从模型、速率限制、价格和隐私对比免费与付费选项，给出坦诚的结论。",
         "AUTHOR": "{appName} 团队",
         "INTRO": "Janitor AI 自带的模型免费但限制多，所以认真玩角色扮演的人大多会接一个代理。哪个最好取决于三点：能用哪些模型，多久能发一条消息，以及用上瘾之后要花多少钱。下面讲讲怎么判断，并如实看看各个选项。",
         "H_WHAT": "Janitor AI 的代理是什么？",
@@ -1480,13 +1480,13 @@
         "H_FREE": "免费还是付费？",
         "P_FREE": "对大多数角色扮演来说，免费模型就够用了。它们的限制在于速度而非质量：在 {appName} 上，同一个模型的两条消息之间大约要等一分钟，换成另一个免费模型等待就会重新计算。想要不用等待的长时间对话，或想用 Claude 这类前沿模型时再付费。按量付费意味着你只在真正聊天的晚上花钱。",
         "H_SETUP": "如何设置",
-        "P_SETUP": "在 Janitor AI 中打开 API Settings，添加一个配置，在 Proxy URL 中粘贴 <c>https://api.unorouter.com/v1/chat/completions</c>，在 Model Name 中填入模型，例如 <c>deepseek-v4.1-flash-1017:free</c>，再填上你的密钥。保存后强制刷新页面。<janitor>Janitor AI 代理教程</janitor>会逐项讲解每个字段以及大家常遇到的错误。",
+        "P_SETUP": "在 Janitor AI 中打开 API Settings，添加一个配置，在 Proxy URL 中粘贴 <c>https://api.unorouter.com/v1/chat/completions</c>，在 Model Name 中填入模型，例如 <c>deepseek-v4.1-flash-1017:free</c>，再填上你的密钥。保存后强制刷新页面。<janitor>Janitor AI 代理设置</janitor>教程会逐项讲解每个字段以及大家常遇到的错误。",
         "H_PICK": "该选哪个",
         "P_PICK": "想要免费、模型好、没有每日上限的角色扮演？选 {appName}。已经买了 OpenRouter 积分？那就继续用。只用一个模型，每天聊好几个小时？它的官方 API 或订阅可能更便宜。不管选哪个，定下来之前先用同一个角色试两三个免费模型；模型之间的差别比代理之间的差别大得多。",
-        "CTA": "准备好试试了吗？<register>创建免费账号</register>，然后按照<janitor>Janitor AI 代理教程</janitor>操作，或<models>浏览免费模型</models>。",
+        "CTA": "准备好试试了吗？<register>创建免费账号</register>，然后按照<janitor>Janitor AI 代理设置</janitor>教程操作，或<models>浏览免费模型</models>。",
         "TLDR": "Janitor AI 代理是你在 Janitor 的 API Settings 中接入的兼容 OpenAI 的 API。最适合角色扮演的代理能提供 DeepSeek、GLM 这类强模型，且速率限制够用。{appName} 免费提供这些模型，每个模型每分钟大约一次请求，没有每日上限，同一把密钥还能用付费模型。",
-        "FAQ_1_Q": "Janitor AI 的代理是什么？",
-        "FAQ_1_A": "它是一个外部的兼容 OpenAI 的 API，Janitor AI 会把你的对话发给它，而不是发给自己的模型。你在 API Settings 中填入 Proxy URL、模型名称和 API 密钥即可添加。",
+        "FAQ_1_Q": "Janitor AI 最好的免费代理是哪个？",
+        "FAQ_1_A": "对大多数人来说，是能以可用的速率限制免费提供 DeepSeek、GLM 这类擅长角色扮演模型的代理。{appName} 每个模型大约每分钟一次请求，没有每日上限。OpenRouter 的免费模型在你购买 10 美元额度之前每天只能请求 50 次。",
         "FAQ_2_Q": "Janitor AI 有免费代理吗？",
         "FAQ_2_A": "有。{appName} 提供免费的 DeepSeek、GLM 以及 100 多个其他模型。代理 URL 是 https://api.unorouter.com/v1/chat/completions，选择任意以 :free 结尾的模型即可。",
         "FAQ_3_Q": "Janitor AI 角色扮演用哪个免费模型最好？",
@@ -2183,12 +2183,12 @@
     },
     "JANITOR_AI": {
       "META": {
-        "TITLE": "Janitor AI 代理教程（2026）：免费 URL 与设置 | {appName}",
-        "DESCRIPTION": "URL：https://api.unorouter.com/v1/chat/completions。Janitor AI 免费 DeepSeek、GLM。",
-        "KEYWORDS": "Janitor AI 免费代理, Janitor AI 代理 免费, Janitor AI 最好的免费代理, Janitor AI 代理 URL, Janitor AI 代理, Janitor AI 免费模型, {appName} Janitor AI"
+        "TITLE": "Janitor AI 代理设置：免费 {appName} 教程",
+        "DESCRIPTION": "Janitor AI 代理 URL 为 https://api.unorouter.com/v1/chat/completions。免费 DeepSeek 与 GLM 模型，两分钟完成设置，并附 401、403、429、503 的解决方法。",
+        "KEYWORDS": "Janitor AI 代理, Janitor AI 代理设置, Janitor AI 代理 URL, Janitor AI 代理是什么, Janitor AI 免费代理, Janitor AI 代理报错, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
-      "TITLE": "Janitor AI 代理教程：免费代理设置",
+      "TITLE": "Janitor AI 代理设置：免费 URL 与模型",
       "SUBTITLE": "将 {appName} 作为免费自定义代理接入 Janitor.AI，提供免费模型以及 API Settings 面板所需的准确 URL 格式。",
       "INTRO_TITLE": "什么是 Janitor.AI？",
       "INTRO_DESC": "Janitor.AI 是一个基于浏览器的角色聊天平台，支持任何兼容 OpenAI 的代理。在 API Settings 面板中添加 {appName}，即可使用免费模型，付费模型也能用同一个密钥。",
@@ -2240,7 +2240,28 @@
       "FAQ_7_Q": "为什么 Janitor AI 显示 403（Forbidden）错误？",
       "FAQ_7_A": "你的密钥无权使用该模型：通常是余额为零时选了付费模型，或者密钥被限制为只能使用特定模型或 IP 地址。请选择以 :free 结尾的模型、充值，或在 API 密钥页面检查该密钥的限制。",
       "FAQ_8_Q": "机器人完全不回复。{appName} 宕机了吗？",
-      "FAQ_8_A": "通常是该免费模型的所有提供商都在忙，或者模型名称有拼写错误。换一个免费模型再试。状态页面会显示当前哪些模型在线。"
+      "FAQ_8_A": "通常是该免费模型的所有提供商都在忙，或者模型名称有拼写错误。换一个免费模型再试。状态页面会显示当前哪些模型在线。",
+      "WHAT_TITLE": "Janitor AI 里的代理是什么？",
+      "WHAT_DESC": "Janitor AI 里的代理，是代替 Janitor 自带模型来撰写角色回复的外部 AI 服务。Janitor 会把你的对话发送到你指定的 OpenAI 兼容 API 地址，也就是 Proxy URL，同时附上你的 API 密钥和负责回答的模型名称。使用 {appName} 时，Proxy URL 是 https://api.unorouter.com/v1/chat/completions，密钥来自你的 API 密钥页面，模型可以是模型页面上的任意 ID，例如以 :free 结尾的免费模型。你的角色保持不变，变的只是背后的模型。",
+      "ERRORS": {
+        "TITLE": "Janitor AI 代理报错与解决方法",
+        "DESC": "下面列出向 {appName} 发出的请求失败时 Janitor 显示的各种错误，以及原因和解决方法。每次修改后都要保存，然后按 Ctrl+Shift+R 强制刷新再测试。",
+        "HINT": "设置后出现报错？请查看<errors>Janitor AI 代理报错与解决方法</errors>。",
+        "NETWORK_TITLE": "Network error",
+        "NETWORK_DESC": "Janitor 没有从代理收到任何响应，说明请求没有到达 {appName}，或者连接中断了。请确认 Proxy URL 正好是 https://api.unorouter.com/v1/chat/completions，前后没有空格，并且 Janitor 的 Add /chat/completions 复选框处于关闭状态。保存、强制刷新后再试一次。如果仍然失败，请在 janitorai.com 上暂停广告拦截器、隐私类扩展或 VPN，然后再测试一次。",
+        "FETCH_TITLE": "Failed to fetch",
+        "FETCH_DESC": "这是请求未能完成时浏览器自己给出的提示。常见原因是 Proxy URL 错误或不完整，例如只填了基础 URL 而缺少 /chat/completions，用了 http 而不是 https，或者域名有拼写错误。请重新粘贴完整 URL，保存并强制刷新。网络不稳定或拦截请求的浏览器扩展也可能导致这个问题。",
+        "E401_TITLE": "401 Unauthorized",
+        "E401_DESC": "{appName} 不接受这个 API 密钥。密钥缺失、输入有误、已删除或已被禁用。请从 API 密钥页面重新复制。密钥以 sk- 开头，填写时不要加 Bearer 字样，也不要带空格。然后在同一页面确认密钥仍处于启用状态。",
+        "E403_TITLE": "403 Forbidden",
+        "E403_DESC": "密钥有效，但这次请求不被允许，错误信息里会写明原因。常见情况是免费模型的提供方需要你先授予同意。请在登录拥有该密钥的账号后打开信息中的链接，授予一次即可。余额为零时使用付费模型也会返回 403，请充值或选择以 :free 结尾的模型。限定了特定模型或 IP 地址的密钥会拦截其他所有请求，请在 API 密钥页面检查它的设置。",
+        "E429_TITLE": "429 Too Many Requests",
+        "E429_DESC": "你触发了速率限制。免费模型每个模型、每个账号大约每分钟允许一次请求。提示信息以「Too many requests」开头，并写明还要等待多少秒，这不会产生任何费用。请等倒计时结束，或换用另一个免费模型，每个模型有各自的额度。立刻重发没有用。付费模型没有每分钟限制。写着「Free tier limit reached」的横幅来自 Janitor 自带的模型，而不是 {appName}。",
+        "E503_TITLE": "503 Service Unavailable",
+        "E503_DESC": "提供该模型的所有提供方目前都很忙，通常是因为它们触发了自身的速率限制。提示信息会说明该模型的所有提供方都在忙，并且这不是拼写错误。这不会产生任何费用。请换用另一个免费模型，或几分钟后再试，繁忙的提供方会被重新测试并自动恢复。如果提示说你的密钥被固定在某个计费分组，请在 API 密钥页面把密钥的分组设为 auto。",
+        "EMPTY_TITLE": "回复为空或被截断",
+        "EMPTY_DESC": "回复在句子中间停下，通常是触到了回复长度上限，请在 Janitor 的生成设置中调高最大 token 数。推理模型在写作前会把一部分额度用于思考，所以请给它们更高的上限，或选择不带推理的模型。很长的对话可能超出模型的上下文窗口，请调低 Janitor 的上下文大小，或开始新的对话。如果某个免费模型一直什么都不返回，很可能是它的提供方出了问题，请换用其他模型。"
+      }
     },
     "RISUAI": {
       "META": {
@@ -2288,8 +2309,8 @@
     },
     "CHUB": {
       "META": {
-        "TITLE": "Chub AI（Venus）反向代理设置：URL 与免费模型 | {appName}",
-        "DESCRIPTION": "在 Chub AI 中将{appName}设为反向代理：https://api.unorouter.com/v1/chat/completions。",
+        "TITLE": "Chub AI 反向代理设置：免费 {appName} 教程",
+        "DESCRIPTION": "把 {appName} 用作免费的 Chub AI（Venus）反向代理。在 Secrets 中粘贴 https://api.unorouter.com/v1 和密钥，选择免费模型即可开始聊天。",
         "KEYWORDS": "Chub AI, Venus AI, Chub 反向代理, {appName} Chub, AI 角色聊天, OpenAI 兼容 API, Chub OpenAI 设置"
       },
       "BADGE": "Chub / Venus",
@@ -2354,8 +2375,8 @@
     },
     "OPEN_WEBUI": {
       "META": {
-        "TITLE": "Open WebUI 配置：免费 OpenAI 兼容 API | {appName}",
-        "DESCRIPTION": "在管理面板中把 Open WebUI 作为 OpenAI 连接接入 {appName}。模型选择器会由目录填充。含免费模型。",
+        "TITLE": "Open WebUI 接入 {appName}：免费 OpenAI API 配置",
+        "DESCRIPTION": "把 Open WebUI 连接到免费的 OpenAI 兼容 API。在管理员设置中把 {appName} 添加为连接，粘贴基础 URL 和密钥，所有模型都会出现。",
         "KEYWORDS": "Open WebUI，Open WebUI OpenAI 连接，{appName} Open WebUI，自托管 ChatGPT 界面"
       },
       "BADGE": "Open WebUI",
@@ -2622,8 +2643,8 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code 配置：免费 OpenAI 兼容 API | {appName}",
-        "DESCRIPTION": "把 Roo Code 作为 OpenAI Compatible 提供商连接到 {appName}，让规划、编码和 QA 角色共用一个基础 URL。含免费模型。",
+        "TITLE": "Roo Code 接入 {appName}：免费 API 配置",
+        "DESCRIPTION": "用免费 API 密钥使用 Roo Code。把 {appName} 添加为 OpenAI Compatible 提供方，粘贴基础 URL 和密钥，即可为每种模式选择免费或付费模型。",
         "KEYWORDS": "Roo Code，Roo Code 设置，多代理 VSCode，{appName} Roo Code，OpenAI Compatible，编码代理"
       },
       "BADGE": "Roo Code",

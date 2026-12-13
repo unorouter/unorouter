@@ -1465,10 +1465,10 @@
         "META_DESCRIPTION": "Sur {appName}, le consentement vaut par fournisseur et couvre tous ses modèles, payants ou gratuits. Qui le demande, comment consentir ou vous opposer."
       },
       "BEST_JANITOR_AI_PROXY": {
-        "TITLE": "Meilleur proxy Janitor AI en 2026 : gratuit ou payant ?",
+        "TITLE": "Meilleur proxy gratuit pour Janitor AI 2026",
         "META_TITLE": "Meilleur proxy Janitor AI en 2026",
-        "DESCRIPTION": "Ce que fait un proxy dans Janitor AI, ce qui en fait un bon choix pour le roleplay, et comment se comparent les options gratuites et payantes, y compris là où {appName} a sa place et là où il ne l''a pas.",
-        "META_DESCRIPTION": "Qu''est-ce qu''un proxy Janitor AI, et qu''est-ce qui en fait un bon pour le roleplay ? Comparatif honnête des options gratuites et payantes en 2026.",
+        "DESCRIPTION": "Quel proxy gratuit convient le mieux au jeu de rôle sur Janitor AI, comment les options gratuites et payantes se comparent sur les modèles, les limites, le prix et la confidentialité, et où {appName} a sa place ou non.",
+        "META_DESCRIPTION": "Le meilleur proxy gratuit pour Janitor AI en 2026. Options gratuites et payantes comparées sur les modèles, les limites, le prix et la confidentialité.",
         "AUTHOR": "L''équipe {appName}",
         "INTRO": "Le modèle maison de Janitor AI est gratuit mais limité, alors la plupart des gens qui font du roleplay sérieusement branchent un proxy. Le meilleur dépend de trois choses : les modèles qu''il propose, la fréquence à laquelle vous pouvez envoyer un message, et ce qu''il coûte une fois que vous êtes accro. Voici comment les juger, et un regard honnête sur les options.",
         "H_WHAT": "C''est quoi un proxy sur Janitor AI ?",
@@ -1480,13 +1480,13 @@
         "H_FREE": "Gratuit ou payant ?",
         "P_FREE": "Les modèles gratuits suffisent pour la plupart des roleplays. Leur limite, c''est la vitesse, pas la qualité : sur {appName}, vous attendez environ une minute entre deux messages au même modèle, et passer à un autre modèle gratuit remet l''attente à zéro. Payez si vous voulez de longues sessions sans attendre, ou un modèle de pointe comme Claude. Avec le paiement à l''usage, vous ne dépensez que les soirs où vous discutez vraiment.",
         "H_SETUP": "Comment le configurer",
-        "P_SETUP": "Dans Janitor AI, ouvrez API Settings, ajoutez une configuration, collez <c>https://api.unorouter.com/v1/chat/completions</c> comme Proxy URL, un modèle comme <c>deepseek-v4.1-flash-1017:free</c> comme Model Name, puis votre clé. Enregistrez, puis rechargez la page en forçant le cache. Le <janitor>guide du proxy Janitor AI</janitor> détaille chaque champ et les erreurs courantes.",
+        "P_SETUP": "Dans Janitor AI, ouvrez API Settings, ajoutez une configuration, collez <c>https://api.unorouter.com/v1/chat/completions</c> comme Proxy URL, un modèle comme <c>deepseek-v4.1-flash-1017:free</c> comme Model Name, puis votre clé. Enregistrez, puis rechargez la page en forçant le cache. Le guide de <janitor>configuration du proxy Janitor AI</janitor> détaille chaque champ et les erreurs courantes.",
         "H_PICK": "Lequel choisir ?",
         "P_PICK": "Vous voulez du roleplay gratuit avec de bons modèles et sans plafond journalier ? {appName}. Vous payez déjà des crédits OpenRouter ? Gardez-le. Vous n''utilisez qu''un seul modèle et discutez des heures chaque jour ? Son API officielle ou un abonnement peut revenir moins cher. Quel que soit votre choix, testez deux ou trois modèles gratuits avec le même personnage avant de vous décider ; l''écart entre eux est plus grand que l''écart entre les proxys.",
-        "CTA": "Prêt à essayer ? <register>Créez un compte gratuit</register>, puis suivez le <janitor>guide du proxy Janitor AI</janitor> ou <models>parcourez les modèles gratuits</models>.",
+        "CTA": "Prêt à essayer ? <register>Créez un compte gratuit</register>, puis suivez le guide de <janitor>configuration du proxy Janitor AI</janitor> ou <models>parcourez les modèles gratuits</models>.",
         "TLDR": "Un proxy Janitor AI est une API compatible OpenAI que vous connectez dans les API Settings de Janitor. Le meilleur pour le roleplay propose des modèles solides comme DeepSeek et GLM avec une limite de débit utilisable. {appName} les offre gratuitement à environ une requête par minute et par modèle, sans plafond journalier et avec des modèles payants sur la même clé.",
-        "FAQ_1_Q": "Qu''est-ce qu''un proxy dans Janitor AI ?",
-        "FAQ_1_A": "C''est une API externe compatible OpenAI à laquelle Janitor AI envoie vos conversations au lieu de son propre modèle. Vous l''ajoutez dans API Settings avec une Proxy URL, un nom de modèle et une clé API.",
+        "FAQ_1_Q": "Quel est le meilleur proxy gratuit pour Janitor AI ?",
+        "FAQ_1_A": "Pour la plupart des gens, c''est un proxy qui sert gratuitement de bons modèles de jeu de rôle comme DeepSeek et GLM avec une limite de débit utilisable. {appName} le fait avec environ une requête par minute par modèle et sans plafond quotidien. Les modèles gratuits d''OpenRouter s''arrêtent à 50 requêtes par jour tant que vous n''avez pas acheté 10 $ de crédits.",
         "FAQ_2_Q": "Existe-t-il un proxy gratuit pour Janitor AI ?",
         "FAQ_2_A": "Oui. {appName} propose DeepSeek et GLM gratuits ainsi que plus de 100 autres modèles. L''URL du proxy est https://api.unorouter.com/v1/chat/completions ; choisissez n''importe quel modèle se terminant par :free.",
         "FAQ_3_Q": "Quel est le meilleur modèle gratuit pour le roleplay sur Janitor AI ?",
@@ -2183,12 +2183,12 @@
     },
     "JANITOR_AI": {
       "META": {
-        "TITLE": "Guide proxy Janitor AI (2026) : URL gratuite, configuration | {appName}",
-        "DESCRIPTION": "URL du proxy : https://api.unorouter.com/v1/chat/completions. DeepSeek et GLM gratuits pour Janitor AI, configuration en 2 min et l'étape d'actualisation.",
-        "KEYWORDS": "proxy gratuit Janitor AI, Janitor AI proxy gratuit, meilleur proxy gratuit pour Janitor AI, URL proxy Janitor AI, proxy Janitor AI, modèles gratuits Janitor AI, {appName} Janitor AI"
+        "TITLE": "Proxy Janitor AI : guide gratuit {appName}",
+        "DESCRIPTION": "URL du proxy Janitor AI https://api.unorouter.com/v1/chat/completions, DeepSeek et GLM gratuits, réglage en 2 minutes, solutions aux erreurs 401 à 503.",
+        "KEYWORDS": "proxy Janitor AI, configurer proxy Janitor AI, URL proxy Janitor AI, c''est quoi un proxy Janitor AI, proxy gratuit Janitor AI, erreur proxy Janitor AI, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
-      "TITLE": "Guide proxy Janitor AI : configurer un proxy gratuit",
+      "TITLE": "Proxy Janitor AI : configuration, URL et modèles gratuits",
       "SUBTITLE": "Connectez {appName} à Janitor.AI comme proxy personnalisé gratuit, avec des modèles gratuits et le format d’URL exact attendu par son panneau API Settings.",
       "INTRO_TITLE": "Qu'est-ce que Janitor.AI ?",
       "INTRO_DESC": "Janitor.AI est une plateforme de discussion avec des personnages dans le navigateur, qui accepte tout proxy compatible OpenAI. {appName} se configure dans le panneau API Settings et vous donne des modèles gratuits, ainsi que des modèles payants avec la même clé.",
@@ -2240,7 +2240,28 @@
       "FAQ_7_Q": "Pourquoi Janitor AI affiche-t-il l''erreur 403 (Forbidden) ?",
       "FAQ_7_A": "Votre clé n''a pas le droit d''utiliser ce modèle : en général un modèle payant avec un solde vide, ou une clé limitée à certains modèles ou adresses IP. Choisissez un modèle se terminant par :free, rechargez votre solde ou vérifiez les restrictions de la clé sur la page Clés API.",
       "FAQ_8_Q": "Le bot ne répond pas du tout. {appName} est-il en panne ?",
-      "FAQ_8_A": "En général, tous les fournisseurs de ce modèle gratuit sont occupés, ou le nom du modèle contient une faute de frappe. Passez à un autre modèle gratuit et réessayez. La page d''état indique quels modèles sont en ligne en ce moment."
+      "FAQ_8_A": "En général, tous les fournisseurs de ce modèle gratuit sont occupés, ou le nom du modèle contient une faute de frappe. Passez à un autre modèle gratuit et réessayez. La page d''état indique quels modèles sont en ligne en ce moment.",
+      "WHAT_TITLE": "Qu''est-ce qu''un proxy dans Janitor AI ?",
+      "WHAT_DESC": "Dans Janitor AI, un proxy est le service d''IA externe qui écrit les réponses de votre personnage à la place du modèle de Janitor. Janitor envoie votre chat à une adresse d''API compatible OpenAI de votre choix, la Proxy URL, avec votre clé API et le nom du modèle qui doit répondre. Avec {appName}, la Proxy URL est https://api.unorouter.com/v1/chat/completions, la clé vient de votre page Clés API et le modèle est n''importe quel identifiant de la page des modèles, par exemple un modèle gratuit se terminant par :free. Vos personnages restent les mêmes. Seul le modèle derrière eux change.",
+      "ERRORS": {
+        "TITLE": "Erreurs du proxy Janitor AI et solutions",
+        "DESC": "Chaque erreur ci-dessous correspond à ce que Janitor affiche quand une requête vers {appName} échoue, avec sa cause et la solution. Enregistrez chaque modification, puis rechargez la page avec Ctrl+Shift+R avant de tester à nouveau.",
+        "HINT": "Une erreur après la configuration ? Consultez <errors>Erreurs du proxy Janitor AI et solutions</errors>.",
+        "NETWORK_TITLE": "Network error",
+        "NETWORK_DESC": "Janitor n''a reçu aucune réponse du proxy. La requête n''a donc jamais atteint {appName}, ou la connexion a été coupée. Vérifiez que la Proxy URL est exactement https://api.unorouter.com/v1/chat/completions, sans espace avant ni après, et que la case Add /chat/completions de Janitor est décochée. Enregistrez, rechargez la page et réessayez. Si cela échoue encore, mettez en pause les bloqueurs de publicité, les extensions de confidentialité ou le VPN pour janitorai.com et testez une nouvelle fois.",
+        "FETCH_TITLE": "Failed to fetch",
+        "FETCH_DESC": "C''est le message du navigateur lui-même quand une requête n''aboutit pas. La cause habituelle est une Proxy URL fausse ou incomplète, par exemple l''URL de base sans /chat/completions, http au lieu de https ou une faute de frappe dans le domaine. Collez de nouveau l''URL complète, enregistrez et rechargez la page. Une connexion instable ou une extension qui bloque les requêtes peut aussi en être la cause.",
+        "E401_TITLE": "401 Unauthorized",
+        "E401_DESC": "{appName} n''a pas accepté la clé API. Elle est absente, mal saisie, supprimée ou désactivée. Copiez-la de nouveau depuis votre page Clés API. Une clé commence par sk- et se colle dans le champ sans le mot Bearer et sans espaces. Vérifiez ensuite sur la même page que la clé est toujours activée.",
+        "E403_TITLE": "403 Forbidden",
+        "E403_DESC": "La clé fonctionne, mais cette requête n''est pas autorisée, et le message d''erreur en donne la raison. Souvent, les fournisseurs d''un modèle gratuit demandent d''abord votre consentement. Ouvrez le lien du message en étant connecté au compte qui possède la clé et accordez-le une fois. Un modèle payant sans solde renvoie aussi 403, alors rechargez votre solde ou choisissez un modèle se terminant par :free. Une clé limitée à certains modèles ou adresses IP bloque tout le reste. Vérifiez ses réglages sur la page Clés API.",
+        "E429_TITLE": "429 Too Many Requests",
+        "E429_DESC": "Vous avez atteint une limite de débit. Les modèles gratuits autorisent environ une requête par minute par modèle et par compte. Le message commence par Too many requests et indique combien de secondes attendre, et rien n''est facturé. Attendez la fin du compte à rebours ou passez à un autre modèle gratuit, qui a sa propre limite. Renvoyer tout de suite ne sert à rien. Les modèles payants n''ont pas de limite par minute. Une bannière Free tier limit reached vient du modèle de Janitor lui-même, pas de {appName}.",
+        "E503_TITLE": "503 Service Unavailable",
+        "E503_DESC": "Tous les fournisseurs de ce modèle sont occupés en ce moment, en général parce qu''ils ont atteint leur propre limite de débit. Le message indique que tous les fournisseurs du modèle sont occupés et qu''il ne s''agit pas d''une faute de frappe. Rien n''est facturé. Passez à un autre modèle gratuit ou réessayez dans quelques minutes, car les fournisseurs occupés sont retestés et reviennent d''eux-mêmes. Si le message indique que votre clé est liée à un groupe de facturation, réglez le groupe de la clé sur auto dans la page Clés API.",
+        "EMPTY_TITLE": "Réponses vides ou coupées",
+        "EMPTY_DESC": "Une réponse qui s''arrête au milieu d''une phrase a généralement atteint la limite de longueur. Augmentez donc le réglage max tokens dans les paramètres de génération de Janitor. Les modèles de raisonnement consacrent une partie de ce budget à réfléchir avant d''écrire. Donnez-leur une limite plus haute ou choisissez un modèle sans raisonnement. Un chat très long peut dépasser la fenêtre de contexte du modèle, alors réduisez la taille de contexte dans Janitor ou commencez un nouveau chat. Si un modèle gratuit ne renvoie toujours rien, son fournisseur a sans doute un problème. Passez alors à un autre modèle."
+      }
     },
     "RISUAI": {
       "META": {
@@ -2288,8 +2309,8 @@
     },
     "CHUB": {
       "META": {
-        "TITLE": "Chub AI (Venus) : reverse proxy, URL et modèles gratuits | {appName}",
-        "DESCRIPTION": "Connectez Chub AI (Venus) à {appName} en reverse proxy : collez https://api.unorouter.com/v1/chat/completions, choisissez un modèle gratuit et discutez.",
+        "TITLE": "Reverse proxy Chub AI : guide gratuit {appName}",
+        "DESCRIPTION": "{appName} comme reverse proxy gratuit pour Chub AI (Venus). Collez https://api.unorouter.com/v1 et votre clé dans Secrets, puis un modèle gratuit.",
         "KEYWORDS": "Chub AI, Venus AI, reverse proxy Chub, {appName} Chub, chat de personnages IA, API compatible OpenAI, configuration Chub OpenAI"
       },
       "BADGE": "Chub / Venus",
@@ -2354,8 +2375,8 @@
     },
     "OPEN_WEBUI": {
       "META": {
-        "TITLE": "Open WebUI : configuration avec une API compatible OpenAI gratuite | {appName}",
-        "DESCRIPTION": "Connectez Open WebUI à {appName} comme connexion OpenAI dans le panneau d''administration. Le sélecteur de modèles se remplit depuis le catalogue. Modèles gratuits inclus.",
+        "TITLE": "Open WebUI avec {appName} : API OpenAI gratuite",
+        "DESCRIPTION": "Reliez Open WebUI à une API gratuite compatible OpenAI. Ajoutez {appName} dans les réglages admin, collez l''URL et la clé, et les modèles s''affichent.",
         "KEYWORDS": "Open WebUI, connexion OpenAI Open WebUI, {appName} Open WebUI, interface ChatGPT auto-hébergée"
       },
       "BADGE": "Open WebUI",
@@ -2622,8 +2643,8 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code : configuration avec une API compatible OpenAI gratuite | {appName}",
-        "DESCRIPTION": "Connectez Roo Code à {appName} comme fournisseur OpenAI Compatible pour que ses rôles planification, code et QA partagent une seule URL de base. Modèles gratuits inclus.",
+        "TITLE": "Roo Code avec {appName} : configuration API gratuite",
+        "DESCRIPTION": "Utilisez Roo Code avec une clé API gratuite. Ajoutez {appName} comme fournisseur OpenAI Compatible, collez l''URL et la clé, choisissez vos modèles.",
         "KEYWORDS": "Roo Code, configuration Roo Code, multi-agent VSCode, {appName} Roo Code, OpenAI Compatible, agent de code"
       },
       "BADGE": "Roo Code",
