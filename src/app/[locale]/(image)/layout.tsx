@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/components/provider/app/language-provider";
 import { AuthHydration } from "@/components/provider/state/auth-hydration";
 import { SidebarLayout } from "@/components/layout/sidebar/sidebar-layout";
 import { ImageSessionList } from "@/components/pages/sidebar/image/history/image-gallery";
@@ -8,14 +9,16 @@ export default async function ImageGroupLayout(props: {
   params: Promise<{ locale: string }>;
 }) {
   return (
-    <AuthHydration>
-      <SidebarLayout
-        before={<AuthRedirectCleanup />}
-        navConfig="generate"
-        chatContent={<ImageSessionList />}
-      >
-        {props.children}
-      </SidebarLayout>
-    </AuthHydration>
+    <LanguageProvider scope="all">
+      <AuthHydration>
+        <SidebarLayout
+          before={<AuthRedirectCleanup />}
+          navConfig="generate"
+          chatContent={<ImageSessionList />}
+        >
+          {props.children}
+        </SidebarLayout>
+      </AuthHydration>
+    </LanguageProvider>
   );
 }

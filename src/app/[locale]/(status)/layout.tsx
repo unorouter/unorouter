@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/components/provider/app/language-provider";
 import { ContentBoundary } from "@/components/elements/feedback/content-boundary";
 
 type Props = {
@@ -7,8 +8,10 @@ type Props = {
 
 export default async function StatusLayout(props: Props) {
   return (
-    <main className="bg-background flex-1">
-      <ContentBoundary>{props.children}</ContentBoundary>
-    </main>
+    <LanguageProvider scope="(status)">
+      <main className="bg-background flex-1">
+        <ContentBoundary>{props.children}</ContentBoundary>
+      </main>
+    </LanguageProvider>
   );
 }

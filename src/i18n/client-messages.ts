@@ -1,6 +1,10 @@
+import scopes from "@/i18n/client-scopes.generated.json";
 import { rec } from "@/lib/utils/base";
 
 type Messages = Record<string, unknown>;
+
+/** "all" is for the signed in app, whose client tree is too dynamic to scan. */
+export type ClientMessageScope = keyof typeof scopes | "all";
 
 const CLIENT_STRIPPED_NAMESPACES = [
   "TERMS",
@@ -57,7 +61,7 @@ function pruneDocsNamespace(
   return pruned;
 }
 
-export function pruneClientMessages(messages: Messages): Messages {
+function pruneAppMessages(messages: Messages): Messages {
   const prunedDocs = pruneDocsNamespace(messages.DOCS, CLIENT_DOCS_KEPT);
   const prunedDocsChat = pruneDocsNamespace(
     messages.DOCS_CHAT,
@@ -88,4 +92,67 @@ export function pruneClientMessages(messages: Messages): Messages {
   if (mcp)
     pruned.WELL_KNOWN = { MCP: { TOOLS: mcp.TOOLS, RESULTS: mcp.RESULTS } };
   return pruned;
+}
+
+function pickInto(
+  target: Messages,
+  source: Messages,
+  path: string[],
+  prefix: string | null,
+) {
+  const [head, ...rest] = path;
+  if (head === undefined) {
+    for (const [key, value] of Object.entries(source)) {
+      if (prefix === null || key.startsWith(prefix)) target[key] = value;
+    }
+    return;
+  }
+  const value = source[head];
+  if (value === undefined) return;
+  if (rest.length === 0 && prefix === null) {
+    target[head] = value;
+    return;
+  }
+  const child = rec(value);
+  if (!child) return;
+  const next: Messages = { ...rec(target[head]) };
+  pickInto(next, child, rest, prefix);
+  target[head] = next;
+}
+
+/** A selector is a key path (its whole subtree) or a path ending in `*`, a
+ * prefix of the last segment's name. */
+export function pickMessages(
+  messages: Messages,
+  selectors: readonly string[],
+): Messages {
+  const picked: Messages = {};
+  for (const selector of selectors) {
+    const partial = selector.endsWith("*");
+    const segments = (partial ? selector.slice(0, -1) : selector).split(".");
+    const prefix = partial ? (segments.pop() ?? "") : null;
+    pickInto(picked, messages, segments, prefix);
+  }
+  return picked;
+}
+
+const cache = new Map<string, Messages>();
+
+// Dev keeps every message, so a key added since the last scan renders instead
+// of throwing. `bun run build` rescans before every production build.
+export function clientMessages(
+  messages: Messages,
+  locale: string,
+  scope: ClientMessageScope,
+): Messages {
+  if (process.env.NODE_ENV !== "production") return messages;
+  const id = `${locale}|${scope}`;
+  const hit = cache.get(id);
+  if (hit) return hit;
+  const picked =
+    scope === "all"
+      ? pruneAppMessages(messages)
+      : pickMessages(messages, scopes[scope]);
+  cache.set(id, picked);
+  return picked;
 }
