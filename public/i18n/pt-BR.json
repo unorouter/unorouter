@@ -232,13 +232,15 @@
     "FAQ": {
       "TITLE": "Perguntas frequentes sobre o {appName}",
       "Q1": "O {appName} é grátis?",
-      "A1": "Sim. Todo modelo que termina em :free não custa nada, com limite de cerca de uma requisição por minuto por modelo. Os modelos pagos são cobrados conforme o uso, a partir de uma recarga de $1, e esse crédito nunca expira. Você não precisa de cartão de crédito para começar.",
-      "Q2": "O {appName} é seguro?",
-      "A2": "As conversas no app de chat do {appName} ficam salvas no seu navegador, não nos nossos servidores. Alguns provedores guardam as entradas ou treinam com elas; para esses, você vê um aviso ou dá seu consentimento uma vez por provedor antes que qualquer requisição chegue até eles. Todo o código é open source.",
+      "A1": "Sim. Todo modelo que termina em :free não custa nada, com limite de cerca de uma requisição por minuto por modelo. Os modelos pagos são cobrados conforme o uso, a partir de uma recarga de $1, e esse crédito nunca expira. As assinaturas são opcionais e dão até 2x de crédito se o seu uso for previsível. Você não precisa de cartão de crédito para começar.",
+      "Q2": "O {appName} é seguro e confiável?",
+      "A2": "O {appName} é operado por uma empresa individual sediada na Alemanha, e o aviso legal informa o endereço e o número de IVA. As conversas no app de chat do {appName} ficam no seu navegador, e o gateway não guarda seus prompts nem as respostas, só o que a cobrança precisa. As chaves de API são armazenadas com hash e não treinamos com seus dados. Alguns provedores guardam as entradas ou treinam com elas, e para esses você vê um aviso ou dá seu consentimento uma vez por provedor antes que qualquer requisição chegue até eles. Os pagamentos passam por Stripe, Creem e NowPayments, e nunca recebemos o número completo do seu cartão. O site, o gateway, a sincronização e o bot do Discord são open source no GitHub.",
       "Q3": "Como usar o {appName} no Janitor AI?",
       "A3": "Crie uma chave de API, cole https://api.unorouter.com/v1/chat/completions como Proxy URL no Janitor AI, escolha um modelo gratuito e recarregue a página limpando o cache. O guia do Janitor AI explica cada campo.",
       "Q4": "O {appName} está fora do ar?",
-      "A4": "Normalmente não: quando um modelo gratuito para de responder, todos os provedores desse modelo estão ocupados por alguns minutos. Troque para outro modelo gratuito ou confira a página de status, que mostra cada modelo ao vivo."
+      "A4": "Normalmente não: quando um modelo gratuito para de responder, todos os provedores desse modelo estão ocupados por alguns minutos. Troque para outro modelo gratuito ou confira a página de status, que mostra cada modelo ao vivo.",
+      "Q5": "O que é o {appName}?",
+      "A5": "O {appName} é uma única chave de API para GPT, Claude, Gemini, DeepSeek, GLM e muitos outros modelos de IA. O endpoint é compatível com OpenAI, e também há endpoints compatíveis com Anthropic e Gemini, então ele funciona nos seus apps, em agentes de programação e em clientes de chat como Janitor AI e SillyTavern. Você também pode conversar com os modelos e com personagens aqui mesmo no site."
     }
   },
   "MODELS": {

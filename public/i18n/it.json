@@ -232,13 +232,15 @@
     "FAQ": {
       "TITLE": "Domande frequenti su {appName}",
       "Q1": "{appName} è gratis?",
-      "A1": "Sì. Ogni modello che termina con :free non costa nulla, con un limite di circa una richiesta al minuto per modello. I modelli a pagamento si pagano a consumo partendo da una ricarica di $1, e il credito non scade mai. Per iniziare non serve una carta di credito.",
-      "Q2": "{appName} è sicuro?",
-      "A2": "Le chat nell''app di chat di {appName} sono salvate nel tuo browser, non sui nostri server. Alcuni fornitori conservano gli input o li usano per l''addestramento; per questi vedi un avviso oppure dai il consenso una volta per fornitore prima che qualsiasi richiesta li raggiunga. Tutto il codice è open source.",
+      "A1": "Sì. Ogni modello che termina con :free non costa nulla, con un limite di circa una richiesta al minuto per modello. I modelli a pagamento si pagano a consumo partendo da una ricarica di $1, e il credito non scade mai. Gli abbonamenti sono facoltativi e danno fino a 2x di credito se il tuo utilizzo è prevedibile. Per iniziare non serve una carta di credito.",
+      "Q2": "{appName} è sicuro e affidabile?",
+      "A2": "{appName} è gestito da una ditta individuale con sede in Germania, e le note legali riportano indirizzo e partita IVA. Le chat nell''app di chat di {appName} sono salvate nel tuo browser, e il gateway non conserva i tuoi prompt né le risposte, solo ciò che serve alla fatturazione. Le chiavi API sono salvate come hash e non addestriamo modelli con i tuoi dati. Alcuni fornitori conservano gli input o li usano per l''addestramento. Per questi vedi un avviso oppure dai il consenso una volta per fornitore prima che qualsiasi richiesta li raggiunga. I pagamenti passano da Stripe, Creem e NowPayments, e non riceviamo mai il numero completo della tua carta. Il sito, il gateway, la sincronizzazione e il bot Discord sono open source su GitHub.",
       "Q3": "Come si usa {appName} con Janitor AI?",
       "A3": "Crea una chiave API, incolla https://api.unorouter.com/v1/chat/completions come Proxy URL in Janitor AI, scegli un modello gratuito e ricarica la pagina svuotando la cache. La guida a Janitor AI spiega ogni campo.",
       "Q4": "{appName} è down?",
-      "A4": "Di solito no: quando un modello gratuito smette di rispondere, tutti i fornitori di quel modello sono occupati per qualche minuto. Passa a un altro modello gratuito o controlla la pagina di stato, che mostra ogni modello in tempo reale."
+      "A4": "Di solito no: quando un modello gratuito smette di rispondere, tutti i fornitori di quel modello sono occupati per qualche minuto. Passa a un altro modello gratuito o controlla la pagina di stato, che mostra ogni modello in tempo reale.",
+      "Q5": "Che cos''è {appName}?",
+      "A5": "{appName} è un''unica chiave API per GPT, Claude, Gemini, DeepSeek, GLM e molti altri modelli di IA. L''endpoint è compatibile con OpenAI, con anche endpoint compatibili con Anthropic e Gemini, quindi funziona nelle tue app, negli agenti di programmazione e nei client di chat come Janitor AI e SillyTavern. Puoi anche chattare con i modelli e con i personaggi direttamente qui sul sito."
     }
   },
   "MODELS": {

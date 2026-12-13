@@ -5,10 +5,22 @@ import { buildFAQPageSchema } from "@/lib/seo/structured-data";
 import { getTranslations } from "next-intl/server";
 
 const ENTRIES = [
-  { q: "HOME.FAQ.Q1", a: "HOME.FAQ.A1" },
-  { q: "HOME.FAQ.Q2", a: "HOME.FAQ.A2" },
-  { q: "HOME.FAQ.Q3", a: "HOME.FAQ.A3" },
-  { q: "HOME.FAQ.Q4", a: "HOME.FAQ.A4" },
+  { q: "HOME.FAQ.Q5", a: "HOME.FAQ.A5", links: [] },
+  { q: "HOME.FAQ.Q1", a: "HOME.FAQ.A1", links: [] },
+  {
+    q: "HOME.FAQ.Q2",
+    a: "HOME.FAQ.A2",
+    links: [
+      { href: "/impressum", label: "IMPRESSUM.TITLE" },
+      { href: "/privacy", label: "PRIVACY.TITLE" },
+    ],
+  },
+  { q: "HOME.FAQ.Q3", a: "HOME.FAQ.A3", links: [] },
+  {
+    q: "HOME.FAQ.Q4",
+    a: "HOME.FAQ.A4",
+    links: [{ href: "/status", label: "STATUS.TITLE" }],
+  },
 ] as const;
 
 // Answers the questions people type next to the brand ("is it free", "is it
@@ -18,6 +30,7 @@ export async function FaqSection() {
   const entries = ENTRIES.map((e) => ({
     question: t(e.q, APP_VALUES),
     answer: t(e.a, APP_VALUES),
+    links: e.links,
   }));
 
   return (
@@ -32,6 +45,15 @@ export async function FaqSection() {
             <dt className="font-semibold">{e.question}</dt>
             <dd className="text-muted-foreground mt-1 text-sm leading-relaxed">
               {e.answer}
+              {e.links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="text-foreground ml-2 underline underline-offset-4"
+                >
+                  {t(l.label)}
+                </Link>
+              ))}
             </dd>
           </div>
         ))}

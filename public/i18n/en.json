@@ -232,13 +232,15 @@
     "FAQ": {
       "TITLE": "Questions people ask about {appName}",
       "Q1": "Is {appName} free?",
-      "A1": "Yes. Every model ending in :free costs nothing, with a limit of about one request per minute per model. Paid models are pay as you go from a $1 top up, and that credit never expires. No credit card is needed to start.",
-      "Q2": "Is {appName} safe to use?",
-      "A2": "Chats in the {appName} chat app are stored in your browser, not on our servers. Some providers keep or train on inputs; for those you see a notice or give consent once per provider before any request reaches them. All of the code is open source.",
+      "A1": "Yes. Every model ending in :free costs nothing, with a limit of about one request per minute per model. Paid models are pay as you go from a $1 top up, and that credit never expires. Subscriptions are optional and give up to 2x credit if your usage is predictable. No credit card is needed to start.",
+      "Q2": "Is {appName} safe and legit?",
+      "A2": "{appName} is run by a sole proprietorship based in Germany, and the legal notice lists its address and VAT ID. Chats in the {appName} chat app are stored in your browser, and the gateway does not store your prompts or the replies, only what billing needs. API keys are stored hashed, and we do not train on your data. Some providers keep or train on inputs, so for those you see a notice or give consent once per provider before any request reaches them. Payments go through Stripe, Creem and NowPayments, and we never receive your full card number. The website, the gateway, the sync and the Discord bot are open source on GitHub.",
       "Q3": "How do I use {appName} with Janitor AI?",
       "A3": "Create an API key, paste https://api.unorouter.com/v1/chat/completions as the Proxy URL in Janitor AI, pick a free model and hard-refresh the page. The Janitor AI guide walks through every field.",
       "Q4": "Is {appName} down?",
-      "A4": "Usually not: when a free model stops answering, every provider for that model is busy for a few minutes. Switch to another free model, or check the status page, which shows each model live."
+      "A4": "Usually not: when a free model stops answering, every provider for that model is busy for a few minutes. Switch to another free model, or check the status page, which shows each model live.",
+      "Q5": "What is {appName}?",
+      "A5": "{appName} is one API key for GPT, Claude, Gemini, DeepSeek, GLM and many more AI models. The endpoint is OpenAI compatible, with Anthropic and Gemini compatible endpoints as well, so it works in your own apps, coding agents and chat clients such as Janitor AI and SillyTavern. You can also chat with the models and with characters right here on the site."
     }
   },
   "MODELS": {

@@ -232,13 +232,15 @@
     "FAQ": {
       "TITLE": "{appName} hakkında sık sorulan sorular",
       "Q1": "{appName} ücretsiz mi?",
-      "A1": "Evet. Sonu :free ile biten her model ücretsizdir; model başına dakikada yaklaşık bir istek sınırı vardır. Ücretli modellerde en az $1 bakiye yükleyip kullandıkça ödersiniz ve bu bakiyenin süresi hiç dolmaz. Başlamak için kredi kartı gerekmez.",
-      "Q2": "{appName} güvenli mi?",
-      "A2": "{appName} sohbet uygulamasındaki sohbetler sunucularımızda değil, tarayıcınızda saklanır. Bazı sağlayıcılar girdileri saklar veya onlarla model eğitir; bu sağlayıcılarda, herhangi bir istek onlara ulaşmadan önce bir bildirim görürsünüz ya da sağlayıcı başına bir kez onay verirsiniz. Kodun tamamı açık kaynaktır.",
+      "A1": "Evet. Sonu :free ile biten her model ücretsizdir; model başına dakikada yaklaşık bir istek sınırı vardır. Ücretli modellerde en az $1 bakiye yükleyip kullandıkça ödersiniz ve bu bakiyenin süresi hiç dolmaz. Abonelikler isteğe bağlıdır ve kullanımınız öngörülebilirse 2 kata kadar bakiye verir. Başlamak için kredi kartı gerekmez.",
+      "Q2": "{appName} güvenli ve güvenilir mi?",
+      "A2": "{appName}, Almanya merkezli bir şahıs işletmesi tarafından işletilir ve yasal bildirimde adresi ile KDV numarası yer alır. {appName} sohbet uygulamasındaki sohbetler tarayıcınızda saklanır ve ağ geçidi istemlerinizi ya da yanıtları saklamaz, yalnızca faturalandırmanın gerektirdiklerini tutar. API anahtarları hash olarak saklanır ve verilerinizle model eğitmeyiz. Bazı sağlayıcılar girdileri saklar veya onlarla model eğitir. Bu sağlayıcılarda, herhangi bir istek onlara ulaşmadan önce bir bildirim görürsünüz ya da sağlayıcı başına bir kez onay verirsiniz. Ödemeler Stripe, Creem ve NowPayments üzerinden yapılır ve tam kart numaranızı asla almayız. Web sitesi, ağ geçidi, senkronizasyon ve Discord botu GitHub üzerinde açık kaynaktır.",
       "Q3": "{appName} Janitor AI ile nasıl kullanılır?",
       "A3": "Bir API anahtarı oluşturun, Janitor AI içinde Proxy URL alanına https://api.unorouter.com/v1/chat/completions adresini yapıştırın, ücretsiz bir model seçin ve sayfayı önbelleği temizleyerek yenileyin. Janitor AI rehberi her alanı tek tek anlatır.",
       "Q4": "{appName} çöktü mü?",
-      "A4": "Genellikle hayır: ücretsiz bir model yanıt vermeyi bıraktığında, o modelin tüm sağlayıcıları birkaç dakikalığına meşguldür. Başka bir ücretsiz modele geçin veya her modeli canlı gösteren durum sayfasına bakın."
+      "A4": "Genellikle hayır: ücretsiz bir model yanıt vermeyi bıraktığında, o modelin tüm sağlayıcıları birkaç dakikalığına meşguldür. Başka bir ücretsiz modele geçin veya her modeli canlı gösteren durum sayfasına bakın.",
+      "Q5": "{appName} nedir?",
+      "A5": "{appName}, GPT, Claude, Gemini, DeepSeek, GLM ve daha birçok yapay zeka modeli için tek bir API anahtarıdır. Uç noktası OpenAI uyumludur, ayrıca Anthropic ve Gemini uyumlu uç noktalar da vardır. Bu yüzden kendi uygulamalarınızda, kodlama ajanlarında ve Janitor AI ile SillyTavern gibi sohbet istemcilerinde çalışır. Modellerle ve karakterlerle doğrudan bu sitede de sohbet edebilirsiniz."
     }
   },
   "MODELS": {

@@ -669,7 +669,7 @@ export const BLOG_REGISTRY = [
   {
     slug: "launch",
     date: "2026-04-17",
-    updated: "2026-04-18",
+    updated: "2026-12-13",
     tags: ["announcement", "product"],
     i18nKey: "BLOG.POSTS.LAUNCH",
     priority: 0.7,

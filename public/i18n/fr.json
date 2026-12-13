@@ -232,13 +232,15 @@
     "FAQ": {
       "TITLE": "Questions fréquentes sur {appName}",
       "Q1": "{appName} est-il gratuit ?",
-      "A1": "Oui. Tous les modèles se terminant par :free sont gratuits, avec une limite d''environ une requête par minute et par modèle. Les modèles payants se règlent à l''usage à partir d''une recharge de $1, et ce crédit n''expire jamais. Aucune carte bancaire n''est nécessaire pour commencer.",
-      "Q2": "{appName} est-il sûr ?",
-      "A2": "Les conversations dans l''app de chat {appName} sont stockées dans votre navigateur, pas sur nos serveurs. Certains fournisseurs conservent les saisies ou s''en servent pour entraîner leurs modèles ; pour ceux-là, vous voyez un avis ou donnez votre consentement une fois par fournisseur avant qu''une requête ne leur parvienne. Tout le code est open source.",
+      "A1": "Oui. Tous les modèles se terminant par :free sont gratuits, avec une limite d''environ une requête par minute et par modèle. Les modèles payants se règlent à l''usage à partir d''une recharge de $1, et ce crédit n''expire jamais. Les abonnements sont facultatifs et donnent jusqu''à 2x de crédit si votre usage est prévisible. Aucune carte bancaire n''est nécessaire pour commencer.",
+      "Q2": "{appName} est-il sûr et fiable ?",
+      "A2": "{appName} est exploité par une entreprise individuelle établie en Allemagne, et les mentions légales indiquent son adresse et son numéro de TVA. Les conversations dans l''app de chat {appName} sont stockées dans votre navigateur, et la passerelle ne conserve ni vos prompts ni les réponses, seulement ce dont la facturation a besoin. Les clés API sont stockées hachées et nous n''entraînons aucun modèle avec vos données. Certains fournisseurs conservent les saisies ou s''en servent pour l''entraînement. Pour ceux-là, vous voyez un avis ou donnez votre consentement une fois par fournisseur avant qu''une requête ne leur parvienne. Les paiements passent par Stripe, Creem et NowPayments, et nous ne recevons jamais votre numéro de carte complet. Le site, la passerelle, la synchronisation et le bot Discord sont open source sur GitHub.",
       "Q3": "Comment utiliser {appName} avec Janitor AI ?",
       "A3": "Créez une clé API, collez https://api.unorouter.com/v1/chat/completions comme Proxy URL dans Janitor AI, choisissez un modèle gratuit et rechargez la page en vidant le cache. Le guide Janitor AI détaille chaque champ.",
       "Q4": "{appName} est-il en panne ?",
-      "A4": "En général non : quand un modèle gratuit ne répond plus, tous les fournisseurs de ce modèle sont occupés pendant quelques minutes. Passez à un autre modèle gratuit ou consultez la page de statut, qui affiche chaque modèle en direct."
+      "A4": "En général non : quand un modèle gratuit ne répond plus, tous les fournisseurs de ce modèle sont occupés pendant quelques minutes. Passez à un autre modèle gratuit ou consultez la page de statut, qui affiche chaque modèle en direct.",
+      "Q5": "Qu''est-ce que {appName} ?",
+      "A5": "{appName} est une seule clé API pour GPT, Claude, Gemini, DeepSeek, GLM et bien d''autres modèles d''IA. Le point d''accès est compatible OpenAI, avec aussi des points d''accès compatibles Anthropic et Gemini. Il fonctionne donc dans vos propres apps, vos agents de code et des clients de chat comme Janitor AI et SillyTavern. Vous pouvez aussi discuter avec les modèles et avec des personnages directement sur le site."
     }
   },
   "MODELS": {
