@@ -50,7 +50,7 @@ export function FloatingIntegrationsMotion(props: {
   titles: Record<string, string>;
 }) {
   return (
-    <div className="pointer-events-none absolute -inset-x-32 -inset-y-24 z-20 hidden motion-reduce:hidden lg:block">
+    <div className="absolute inset-0">
       {PLACED.map((item) => (
         <Link
           key={item.slug}

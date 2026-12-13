@@ -9,13 +9,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { usePerfMetricsQuery } from "@/hooks/models/perf-metrics-hook";
-import {
-  CHART_ACCENT,
-  CHART_AXIS_TICK,
-  CHART_MARGIN,
-  CHART_TOOLTIP_LABEL_STYLE,
-  CHART_TOOLTIP_STYLE,
-} from "../shared/chart-primitives";
+import { RenderNear } from "@/components/elements/fx/render-near";
+import { LatencyChart } from "../shared/lazy-charts";
 import { StatusBox } from "../shared/status-box";
 import { cn } from "@/lib/utils";
 import { dayjs } from "@/lib/utils/format/date";
@@ -26,15 +21,6 @@ import { Icon } from "@/components/ui/icon";
 import { modelSlug } from "@/lib/utils/base";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import {
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 
 type Props = {
   modelName: string;
@@ -167,44 +153,12 @@ export function PerformanceSection(props: Props) {
             {t("MODELS.DETAIL.PERF_LATENCY_TREND")}
           </div>
           <div className="h-40 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={series} margin={CHART_MARGIN}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  className="stroke-border"
-                />
-                <XAxis
-                  dataKey="label"
-                  tick={CHART_AXIS_TICK}
-                  className="fill-muted-foreground"
-                  minTickGap={24}
-                />
-                <YAxis
-                  width={44}
-                  tick={CHART_AXIS_TICK}
-                  className="fill-muted-foreground"
-                  domain={[0, "dataMax"]}
-                  allowDecimals={false}
-                  tickFormatter={(value: number) => formatLatency(value)}
-                />
-                <Tooltip
-                  cursor={{ stroke: "var(--border)" }}
-                  contentStyle={CHART_TOOLTIP_STYLE}
-                  labelStyle={CHART_TOOLTIP_LABEL_STYLE}
-                  formatter={(value: number) => [
-                    formatLatency(value),
-                    t("MODELS.DETAIL.PERF_TTFT"),
-                  ]}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="ttft_ms"
-                  stroke={CHART_ACCENT}
-                  strokeWidth={2}
-                  dot={false}
-                />
-              </LineChart>
-            </ResponsiveContainer>
+            <RenderNear className="h-full w-full">
+              <LatencyChart
+                series={series}
+                seriesLabel={t("MODELS.DETAIL.PERF_TTFT")}
+              />
+            </RenderNear>
           </div>
         </div>
       )}

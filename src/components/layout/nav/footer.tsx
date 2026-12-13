@@ -43,6 +43,8 @@ const LEGAL_LINKS = [
 // These directories delist us when their plain text backlink is removed.
 // Same scroll speed on every row: the duration scales with the row length.
 const BADGE_ROWS = 3;
+// Badges that fill the widest screen, the seamless tail of each moving row.
+const MARQUEE_TAIL = 30;
 
 function FooterLinks(props: {
   links: typeof NAV_LINKS | typeof LEGAL_LINKS;
@@ -96,6 +98,64 @@ export function Footer() {
   const badgeRows = Array.from({ length: BADGE_ROWS }, (_, i) =>
     badgeItems.slice(i * perRow, (i + 1) * perRow),
   );
+
+  function badgeLink(item: (typeof badgeItems)[number], isDup: boolean) {
+    return "src" in item ? (
+      <NextLink
+        key={item.href}
+        {...("data" in item ? item.data : undefined)}
+        href={item.href}
+        target="_blank"
+        rel={
+          "follow" in item && item.follow
+            ? "noopener noreferrer"
+            : "sponsored nofollow noopener noreferrer"
+        }
+        className="shrink-0"
+        tabIndex={isDup ? -1 : undefined}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={item.src}
+          alt={
+            "alt" in item && item.alt
+              ? item.alt
+              : t(
+                  "verified" in item && item.verified
+                    ? "FOOTER.BADGE_VERIFIED_ON"
+                    : "FOOTER.BADGE_FEATURED_ON",
+                  { name: item.name },
+                )
+          }
+          width={item.width}
+          height={24}
+          loading="lazy"
+          decoding="async"
+          className={cn(
+            "h-6 w-auto max-w-none",
+            "lightBg" in item &&
+              item.lightBg &&
+              "rounded-sm bg-white/90 px-1 py-0.5",
+          )}
+        />
+      </NextLink>
+    ) : (
+      <NextLink
+        key={item.href}
+        href={item.href}
+        target="_blank"
+        rel={
+          "follow" in item && item.follow
+            ? "noopener noreferrer"
+            : "sponsored nofollow noopener noreferrer"
+        }
+        tabIndex={isDup ? -1 : undefined}
+        className="text-foreground/50 hover:text-foreground/70 shrink-0 text-xs whitespace-nowrap transition-colors"
+      >
+        {item.label}
+      </NextLink>
+    );
+  }
 
   const socialLinks = [
     {
@@ -247,82 +307,27 @@ export function Footer() {
               >
                 <div
                   className={cn(
-                    "flex w-max items-center gap-4",
+                    "relative flex w-max shrink-0 items-center gap-4 pr-4",
                     rowIndex % 2 === 0
                       ? "animate-marquee-slow"
                       : "animate-marquee-slow-reverse",
                   )}
                   style={{ animationDuration: `${row.length * 3}s` }}
                 >
-                  {(hydrated ? [false, true] : [false]).map((isDup) => (
+                  {row.map((item) => badgeLink(item, false))}
+                  {/* The track moves by its own width, so the copy only has to
+                      cover one viewport, not repeat the whole row. */}
+                  {hydrated && (
                     <div
-                      key={String(isDup)}
-                      className={cn(
-                        "flex shrink-0 items-center gap-4",
-                        isDup && "marquee-dup",
-                      )}
-                      aria-hidden={isDup || undefined}
-                      inert={isDup}
+                      className="marquee-dup absolute inset-y-0 left-full flex items-center gap-4"
+                      aria-hidden
+                      inert
                     >
-                      {row.map((item) =>
-                        "src" in item ? (
-                          <NextLink
-                            key={item.href}
-                            {...("data" in item ? item.data : undefined)}
-                            href={item.href}
-                            target="_blank"
-                            rel={
-                              "follow" in item && item.follow
-                                ? "noopener noreferrer"
-                                : "sponsored nofollow noopener noreferrer"
-                            }
-                            className="shrink-0"
-                            tabIndex={isDup ? -1 : undefined}
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={item.src}
-                              alt={
-                                "alt" in item && item.alt
-                                  ? item.alt
-                                  : t(
-                                      "verified" in item && item.verified
-                                        ? "FOOTER.BADGE_VERIFIED_ON"
-                                        : "FOOTER.BADGE_FEATURED_ON",
-                                      { name: item.name },
-                                    )
-                              }
-                              width={item.width}
-                              height={24}
-                              loading="lazy"
-                              decoding="async"
-                              className={cn(
-                                "h-6 w-auto max-w-none",
-                                "lightBg" in item &&
-                                  item.lightBg &&
-                                  "rounded-sm bg-white/90 px-1 py-0.5",
-                              )}
-                            />
-                          </NextLink>
-                        ) : (
-                          <NextLink
-                            key={item.href}
-                            href={item.href}
-                            target="_blank"
-                            rel={
-                              "follow" in item && item.follow
-                                ? "noopener noreferrer"
-                                : "sponsored nofollow noopener noreferrer"
-                            }
-                            tabIndex={isDup ? -1 : undefined}
-                            className="text-foreground/50 hover:text-foreground/70 shrink-0 text-xs whitespace-nowrap transition-colors"
-                          >
-                            {item.label}
-                          </NextLink>
-                        ),
-                      )}
+                      {row
+                        .slice(0, MARQUEE_TAIL)
+                        .map((item) => badgeLink(item, true))}
                     </div>
-                  ))}
+                  )}
                 </div>
                 <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-24 bg-linear-to-r to-transparent" />
                 <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-24 bg-linear-to-l to-transparent" />

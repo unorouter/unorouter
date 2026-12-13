@@ -41,11 +41,16 @@ const spaceGrotesk = Space_Grotesk({
   preload: false,
 });
 
+// next/font sizes every fallback off Arial, and a proportional stand in wraps
+// the mono chips differently, so the model header jumped when the font landed.
+// "JetBrains Mono Local" in globals.css is a real 0.6em monospace with its metrics.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   display: "optional",
   preload: false,
+  adjustFontFallback: false,
+  fallback: ["JetBrains Mono Local", "monospace"],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({

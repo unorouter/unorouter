@@ -1,8 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { usePricingVendorsQuery } from "@/hooks/models/pricing-hook";
 import { useLiveStats } from "@/hooks/ui/use-live-stats";
+import { useNearViewport } from "@/hooks/ui/use-near-viewport";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { modelHref } from "@/lib/utils/base";
@@ -12,13 +14,13 @@ type Props = {
   className?: string;
 };
 
+// Entries repeated after the track so the loop has no gap on the widest screen.
+const TAIL = 16;
+
 export function ModelTicker(props: Props) {
   const t = useTranslations();
-  const data = usePricingVendorsQuery().data;
-  const tps = useLiveStats().tps;
-  const models = (data?.model_vendors ?? []).filter((m) => m.chat);
-
-  const tripled = [...models, ...models, ...models];
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useNearViewport(ref);
 
   return (
     <div
@@ -33,38 +35,59 @@ export function ModelTicker(props: Props) {
           <span>{t("HOME.TICKER.LIVE_INFERENCE")}</span>
         </div>
 
-        <div className="relative flex-1 overflow-hidden">
-          <div className="animate-marquee flex gap-6 font-mono text-xs whitespace-nowrap">
-            {tripled.map((model, i) => {
-              return (
-                <Link
-                  key={`${model.model_name}-${i}`}
-                  href={modelHref(model.model_name, model.vendor)}
-                  // every ticker entry is in the viewport, so the default prefetch
-                  // rendered three model pages per listed model on each home view
-                  prefetch={false}
-                  className="flex items-center gap-3 opacity-60 transition-opacity hover:opacity-100"
-                >
-                  <VendorIcon
-                    vendor={model.vendor}
-                    size={16}
-                    className="shrink-0"
-                  />
-                  <span className="text-foreground text-[11px] font-medium tracking-wide uppercase">
-                    {model.model_name}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
+        <div ref={ref} className="relative h-4 flex-1 overflow-hidden">
+          {near && <TickerTrack />}
           <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r to-transparent" />
           <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l to-transparent" />
         </div>
 
-        <div className="text-foreground/70 shrink-0 font-mono text-xs font-medium">
-          <span>{t("HOME.TICKER.TPS")}</span>:{" "}
-          <span className="text-foreground font-bold">{tps}</span>
-        </div>
+        {near && <TickerTps label={t("HOME.TICKER.TPS")} />}
+      </div>
+    </div>
+  );
+}
+
+// Its own component so the 250ms live counter does not re-render the track.
+function TickerTps(props: { label: string }) {
+  const tps = useLiveStats().tps;
+  return (
+    <div className="text-foreground/70 shrink-0 font-mono text-xs font-medium">
+      <span>{props.label}</span>:{" "}
+      <span className="text-foreground font-bold">{tps}</span>
+    </div>
+  );
+}
+
+function TickerTrack() {
+  const data = usePricingVendorsQuery().data;
+  const models = (data?.model_vendors ?? []).filter((m) => m.chat);
+
+  const entry = (model: (typeof models)[number], copy: boolean) => (
+    <Link
+      key={`${model.model_name}-${copy}`}
+      href={modelHref(model.model_name, model.vendor)}
+      // every ticker entry is in the viewport, so the default prefetch
+      // rendered a model page per listed model on each home view
+      prefetch={false}
+      tabIndex={copy ? -1 : undefined}
+      className="flex shrink-0 items-center gap-3 opacity-60 transition-opacity hover:opacity-100"
+    >
+      <VendorIcon vendor={model.vendor} size={16} className="shrink-0" />
+      <span className="text-foreground text-[11px] font-medium tracking-wide uppercase">
+        {model.model_name}
+      </span>
+    </Link>
+  );
+
+  return (
+    <div className="animate-marquee relative flex h-4 w-max items-center gap-6 pr-6 font-mono text-xs whitespace-nowrap">
+      {models.map((m) => entry(m, false))}
+      <div
+        className="absolute inset-y-0 left-full flex items-center gap-6"
+        aria-hidden
+        inert
+      >
+        {models.slice(0, TAIL).map((m) => entry(m, true))}
       </div>
     </div>
   );

@@ -10,21 +10,8 @@ import { cn } from "@/lib/utils";
 import { formatUtcDay } from "@/lib/utils/format/date";
 import { formatPriceCompact, QUOTA_TO_USD } from "@/lib/utils/format/number";
 import { useTranslations } from "next-intl";
-import {
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import {
-  CHART_ACCENT,
-  CHART_AXIS_TICK,
-  CHART_MARGIN,
-  CHART_TOOLTIP_LABEL_STYLE,
-  CHART_TOOLTIP_STYLE,
-} from "../shared/chart-primitives";
+import { RenderNear } from "@/components/elements/fx/render-near";
+import { PriceLowChart } from "../shared/lazy-charts";
 
 type Theme = ReturnType<typeof getVendorTheme>;
 
@@ -89,40 +76,12 @@ export function PriceHistory(props: {
       </div>
       {points.length > 1 && (
         <div className="border-border/60 h-28 border-t px-2 pt-2">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={points} margin={CHART_MARGIN}>
-              <XAxis
-                dataKey="label"
-                tick={CHART_AXIS_TICK}
-                tickLine={false}
-                axisLine={false}
-                minTickGap={24}
-              />
-              <YAxis
-                tick={CHART_AXIS_TICK}
-                tickLine={false}
-                axisLine={false}
-                width={56}
-                tickFormatter={(v: number) => formatPriceCompact(v)}
-                domain={["auto", "auto"]}
-              />
-              <Tooltip
-                contentStyle={CHART_TOOLTIP_STYLE}
-                labelStyle={CHART_TOOLTIP_LABEL_STYLE}
-                formatter={(v) => [
-                  formatPriceCompact(Number(v)),
-                  t("MODEL_PAGE.PRICE_LOW_CHART"),
-                ]}
-              />
-              <Line
-                type="stepAfter"
-                dataKey="price"
-                stroke={CHART_ACCENT}
-                strokeWidth={1.5}
-                dot={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
+          <RenderNear className="h-full w-full">
+            <PriceLowChart
+              points={points}
+              seriesLabel={t("MODEL_PAGE.PRICE_LOW_CHART")}
+            />
+          </RenderNear>
         </div>
       )}
     </div>

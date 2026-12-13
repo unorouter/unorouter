@@ -16,7 +16,6 @@ import {
 import { modelSlug, vendorSlug } from "@/lib/utils/base";
 import { serverLocale } from "@/lib/utils/server";
 import { getCatalog } from "@/server/models/pricing/pricing.service";
-import { HydrationBoundary } from "@tanstack/react-query";
 import type { Locale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
@@ -101,9 +100,7 @@ export default async function Page(props: {
             })),
         })}
       />
-      <HydrationBoundary state={data.dehydrated}>
-        <ModelsPage />
-      </HydrationBoundary>
+      <ModelsPage firstScreen={data.firstScreen} />
 
       <ModelsDirectory
         title={t("MODELS.DIRECTORY_TITLE")}
