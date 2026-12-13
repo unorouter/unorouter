@@ -7,7 +7,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { matchPathname, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { matchPathname } from "@/i18n/match-pathname";
 import { LANGUAGES } from "@/lib/config/constants";
 import type { Locale } from "next-intl";
 import { useLocale, useTranslations } from "next-intl";

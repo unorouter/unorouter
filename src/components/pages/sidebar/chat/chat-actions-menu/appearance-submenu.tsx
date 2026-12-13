@@ -9,7 +9,8 @@ import {
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
-import { matchPathname, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { matchPathname } from "@/i18n/match-pathname";
 import { LANGUAGES } from "@/lib/config/constants";
 import {
   pullToRefreshAtom,
