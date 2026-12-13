@@ -1869,7 +1869,7 @@
     },
     "CLAUDE_CODE": {
       "META": {
-        "TITLE": "Claude Code Integration - {appName}",
+        "TITLE": "Claude Code mit {appName} nutzen",
         "DESCRIPTION": "Claude Code mit {appName} unter Windows, macOS und Linux: Anthropic Base URL und Schlüssel setzen, Modelle per /model wechseln und die Desktop-App einrichten.",
         "KEYWORDS": "Claude Code, Anthropic API, Claude Code Einrichtung, Cursor KI, {appName} Claude, Anthropic Alternative"
       },

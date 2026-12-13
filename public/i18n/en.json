@@ -1678,7 +1678,7 @@
       "RESET_NOTE": "Unused credit does not carry over to the next {period}."
     },
     "META": {
-      "TITLE": "{appName} Pricing: Free Models, Pay as You Go and Subscriptions",
+      "TITLE": "{appName} Pricing: Free Models, Pay per Use, Subscriptions",
       "DESCRIPTION": "Simple pricing for every AI model: free models, pay as you go or a subscription for better value. Works in your code, Claude Code, SillyTavern and RisuAI.",
       "KEYWORDS": "AI API pricing, AI subscription, pay per token, AI model pricing, cheap AI API, affordable AI, OpenAI-compatible pricing, multi-model API pricing"
     },

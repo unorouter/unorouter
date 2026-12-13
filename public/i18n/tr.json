@@ -6596,7 +6596,7 @@
     },
     "PLATFORM_API": {
       "META": {
-        "TITLE": "Platform API",
+        "TITLE": "Platform API'si",
         "DESCRIPTION": "Model kataloğunu ve güncel fiyatları anahtarsız okuyun; bakiyenizi, API anahtarlarınızı ve kullanım kayıtlarınızı erişim belirteciyle koddan alın.",
         "KEYWORDS": "platform api, model fiyatlandırma api, erişim belirteci, kullanım kayıtları api, kota api, programatik erişim, model kataloğu json"
       },

@@ -110,7 +110,8 @@ export async function pageMetadata(opts: {
 export const TITLE_LIMIT = 60;
 
 // Search results cut titles near 60 characters. A long title drops its brand
-// suffix rather than its subject; the brand still ships as og:site_name.
+// suffix (or leading "Brand:" label) rather than its subject; the brand still
+// ships as og:site_name.
 // A short title without the brand ("Cards", "Platform API") gets it appended.
 export function fitTitle(title: string): string {
   const suffix = ` | ${env.appName}`;
@@ -119,7 +120,9 @@ export function fitTitle(title: string): string {
   }
   if (title.length <= TITLE_LIMIT) return title;
   const match = title.match(new RegExp(`\\s*(?:[|\\-]|｜)\\s*${env.appName}$`));
-  return match ? title.slice(0, match.index) : title;
+  if (match) return title.slice(0, match.index);
+  const prefix = title.match(new RegExp(`^${env.appName}\\s*[:：]\\s*`));
+  return prefix ? title.slice(prefix[0].length) : title;
 }
 
 export function getPageMetadata(params: MetadataParams): Metadata {
