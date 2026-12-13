@@ -8,9 +8,11 @@ const localePattern = `/:locale(${LOCALES.join("|")})`;
 const statusHost = [{ type: "host", value: "status\\..*" }] as const;
 
 const nextConfig: NextConfig = {
-  // Turbopack reuses chunk filenames across builds with different bytes; the
-  // commit stamp makes an old page fetch its own chunks.
+  // Skew protection, a navigation across deploys becomes a full reload.
   deploymentId: process.env.NEXT_DEPLOYMENT_ID,
+  // Turbopack reuses plain chunk names across builds with different bytes, so
+  // assets go to content hashed /_next/static/immutable/ instead of a ?dpl= stamp.
+  supportsImmutableAssets: true,
   // Kept out of the served assets by the patched adapter, uploaded to GlitchTip.
   productionBrowserSourceMaps: true,
   // CI typechecks separately; inside next build it cost ~2.5 min per deploy.
