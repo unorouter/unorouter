@@ -34,6 +34,13 @@ export const MODEL_PAGE_LOCALES = [
   "de",
 ] as const satisfies readonly Locale[];
 
+// Blog posts and the blog index: the only languages with blog search clicks.
+export const BLOG_PAGE_LOCALES = [
+  "en",
+  "id",
+  "pt-BR",
+] as const satisfies readonly Locale[];
+
 function buildAlternateLanguages(
   locale: Locale,
   href: Pathname,

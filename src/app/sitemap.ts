@@ -2,7 +2,7 @@ import {
   COMPARE_PAIRS,
   compareHref,
 } from "@/components/pages/navbar/models/compare/compare-pairs";
-import { MODEL_PAGE_LOCALES } from "@/lib/seo/metadata";
+import { BLOG_PAGE_LOCALES, MODEL_PAGE_LOCALES } from "@/lib/seo/metadata";
 import { getPathname } from "@/i18n/navigation";
 import {
   BLOG_REGISTRY,
@@ -46,6 +46,9 @@ const REDIRECTED_ROUTES = new Set<string>(["/docs"]);
 const NOINDEX_ROUTES = new Set<string>(["/impressum"]);
 // App shells that render nothing a crawler can read.
 const THIN_ROUTES = new Set<string>(["/chat", "/image", "/status"]);
+const ROUTE_LOCALES: Partial<Record<StaticRoute, EntryOptions["locales"]>> = {
+  "/blog": BLOG_PAGE_LOCALES,
+};
 const LEGAL_DATES: Partial<Record<StaticRoute, SeoTimestampSlug>> = {
   "/privacy": "legal/privacy",
   "/terms": "legal/terms",
@@ -91,7 +94,11 @@ function sectionOptions(
     route in SECTION_PRIORITIES
       ? SECTION_PRIORITIES[route as keyof typeof SECTION_PRIORITIES]
       : DEFAULT_PRIORITY;
-  return { ...base, lastModified: lastModified[route] };
+  return {
+    ...base,
+    lastModified: lastModified[route],
+    locales: ROUTE_LOCALES[route],
+  };
 }
 
 function latest(dates: Iterable<Date | undefined>): Date | undefined {
@@ -181,6 +188,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: post.priority,
           changeFrequency: post.changeFrequency,
           lastModified: `blog/${post.slug}`,
+          locales: BLOG_PAGE_LOCALES,
         },
       ),
     ),

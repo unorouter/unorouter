@@ -2,7 +2,11 @@ import { Blog } from "@/components/pages/blog/blog";
 import { getAllPostsSorted, translated } from "@/components/pages/blog/posts";
 import { APP_VALUES } from "@/lib/config/constants";
 import { JsonLd } from "@/lib/seo/json-ld";
-import { getPageMetadata, ogBadge } from "@/lib/seo/metadata";
+import {
+  BLOG_PAGE_LOCALES,
+  getPageMetadata,
+  ogBadge,
+} from "@/lib/seo/metadata";
 import {
   buildBreadcrumbListSchema,
   buildCollectionPageSchema,
@@ -23,6 +27,8 @@ export async function generateMetadata(props: {
     description: t("BLOG.META_DESC", APP_VALUES),
     keywords: t("BLOG.META_KEYWORDS", APP_VALUES),
     ogImage: ogBadge("banner", locale),
+    locales: BLOG_PAGE_LOCALES,
+    robots: BLOG_PAGE_LOCALES.some((l) => l === locale),
   });
 }
 

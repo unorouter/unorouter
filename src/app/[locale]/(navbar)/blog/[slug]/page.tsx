@@ -5,6 +5,7 @@ import { APP_VALUES } from "@/lib/config/constants";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { dayjs } from "@/lib/utils/format/date";
 import {
+  BLOG_PAGE_LOCALES,
   getPageMetadata,
   getSeoTimestamps,
   notFoundMetadata,
@@ -44,6 +45,8 @@ export async function generateMetadata(props: PageProps) {
       publishedTime: dayjs(ts?.published ?? post.date).toISOString(),
       modifiedTime: dayjs(ts?.modified ?? post.date).toISOString(),
     },
+    locales: BLOG_PAGE_LOCALES,
+    robots: BLOG_PAGE_LOCALES.some((l) => l === locale),
   });
 }
 
