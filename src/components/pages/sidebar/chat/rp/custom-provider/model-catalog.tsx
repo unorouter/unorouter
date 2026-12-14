@@ -188,7 +188,7 @@ export function ModelCatalog(props: Props) {
             </span>
           </Button>
         )}
-        {terms.length > 0 && shownOff.length > 0 && (
+        {(terms.length > 0 || !showEnabled) && shownOff.length > 0 && (
           <Button
             type="button"
             variant="outline"

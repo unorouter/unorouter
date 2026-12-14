@@ -53,6 +53,7 @@ import { speakMessage } from "@/components/pages/sidebar/chat/rp/voice/voice-run
 import { useForkConversationMutation } from "@/hooks/ai/rp/conversations";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
+import { formatTokenCount } from "@/lib/utils/format/number";
 import {
   useMessageMeta,
   useStreamFlag,
@@ -1315,9 +1316,14 @@ const AssistantEditInPlace: FC<{ onClose: () => void }> = (props) => {
 
 const AssistantMessageMeta: FC = () => {
   const t = useTranslations();
+  const locale = useLocale();
   const meta = useMessageMeta();
+  const pricingQuery = usePricingCatalogQuery();
 
   if (!meta) return null;
+  const contextWindow = pricingQuery.data?.models.find(
+    (m) => m.model_name === meta.model,
+  )?.metadata?.contextWindow;
 
   const hasTokens = meta.inputTokens != null || meta.outputTokens != null;
   const hasCost = meta.cost != null && meta.cost > 0;
@@ -1328,7 +1334,10 @@ const AssistantMessageMeta: FC = () => {
       {hasTokens && (
         <>
           <span>
-            {meta.inputTokens ?? 0} {t("CHAT.TOKENS_IN")}
+            {contextWindow && meta.inputTokens
+              ? `${formatTokenCount(meta.inputTokens, locale)} / ${formatTokenCount(contextWindow, locale)}`
+              : (meta.inputTokens ?? 0)}{" "}
+            {t("CHAT.TOKENS_IN")}
           </span>
           <span>
             {meta.outputTokens ?? 0} {t("CHAT.TOKENS_OUT")}
