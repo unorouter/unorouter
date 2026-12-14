@@ -254,10 +254,6 @@ export type TldrI18nKey = {
   [K in TranslationKey]: K extends `${infer P}.TLDR` ? P : never;
 }[TranslationKey];
 
-export type MethodI18nKey = {
-  [K in TranslationKey]: K extends `${infer P}.METHOD` ? P : never;
-}[TranslationKey];
-
 type PostI18nKey = {
   [K in TranslationKey]: K extends `${infer P}.${PostLeaf}`
     ? `${P}.TITLE` extends TranslationKey

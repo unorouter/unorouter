@@ -17,7 +17,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   faqI18nKey,
-  methodI18nKey,
   tldrI18nKey,
   getAdjacentPosts,
   getPost,
@@ -43,7 +42,6 @@ export async function BlogPost(props: BlogPostProps) {
   const theme = getBlogTheme(post.category);
   const faqKey = faqI18nKey(post);
   const tldrKey = tldrI18nKey(post);
-  const methodKey = methodI18nKey(post);
   const minutes = estimateReadingMinutes(post.wordCount);
   const adjacent = getAdjacentPosts(post.slug);
   const related = getRelatedPosts(post.slug);
@@ -163,11 +161,6 @@ export async function BlogPost(props: BlogPostProps) {
               </p>
             )}
             <post.Component />
-            {methodKey && (
-              <p className="text-muted-foreground border-border mt-10 border-t pt-6 text-sm">
-                {t(`${methodKey}.METHOD`, APP_VALUES)}
-              </p>
-            )}
             {faqKey && (
               <section id="faq">
                 <h2>{t("BLOG.FAQ_TITLE")}</h2>

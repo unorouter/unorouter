@@ -65,6 +65,23 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     const guideSlug = ":slug((?!chat$|platform$|integrations$)[^/]+)";
+    const retiredPost = `:slug(${[
+      "unorouter-vs-megallm",
+      "unorouter-vs-portkey",
+      "unorouter-vs-nano-gpt",
+      "unorouter-vs-risuai",
+      "unorouter-vs-janitorai",
+      "unorouter-vs-character-ai",
+      "unorouter-vs-sillytavern",
+      "unorouter-vs-chub",
+      "unorouter-vs-marinara",
+      "unorouter-vs-lumiverse",
+      "unorouter-vs-librechat",
+      "unorouter-vs-open-webui",
+      "unorouter-vs-agnai",
+      "unorouter-vs-spicychat",
+      "best-ai-gateway-for-sillytavern",
+    ].join("|")})`;
     // Old asset and guide URLs stay alive for hotlinks and indexed pages.
     return [
       {
@@ -91,6 +108,16 @@ const nextConfig: NextConfig = {
       {
         source: `${localePattern}/docs/${guideSlug}`,
         destination: "/:locale/docs/integrations/:slug",
+        permanent: true,
+      },
+      {
+        source: `/blog/${retiredPost}`,
+        destination: "/blog/best-openrouter-alternatives-2026",
+        permanent: true,
+      },
+      {
+        source: `${localePattern}/blog/${retiredPost}`,
+        destination: "/:locale/blog/best-openrouter-alternatives-2026",
         permanent: true,
       },
     ];

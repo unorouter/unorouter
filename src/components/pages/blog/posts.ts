@@ -25,7 +25,6 @@ import { APP_VALUES } from "@/lib/config/constants";
 import type {
   BlogPost,
   FaqI18nKey,
-  MethodI18nKey,
   TldrI18nKey,
 } from "@/lib/types";
 import type { useTranslations } from "next-intl";
@@ -96,21 +95,6 @@ export function tldrI18nKey(post: BlogPost): TldrI18nKey | null {
   return post.i18nKey as TldrI18nKey;
 }
 
-export function methodI18nKey(post: BlogPost): MethodI18nKey | null {
-  if (!METHOD_POSTS.has(post.slug)) return null;
-  return post.i18nKey as MethodI18nKey;
-}
-
-const METHOD_POSTS = new Set<string>([
-  "unorouter-vs-risuai",
-  "unorouter-vs-sillytavern",
-  "unorouter-vs-marinara",
-  "unorouter-vs-lumiverse",
-  "unorouter-vs-librechat",
-  "unorouter-vs-open-webui",
-  "unorouter-vs-agnai",
-]);
-
 export function getPost(slug: string): BlogPost<BlogSlug> | undefined {
   return POSTS.find((p) => p.slug === slug);
 }
@@ -157,13 +141,8 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
     "claude-opus-4-8-vs-4-6-vs-4-7-roleplay",
     "where-your-requests-go",
   ],
-  "best-janitor-ai-proxy": [
-    "unorouter-vs-janitorai",
-    "free-deepseek-api-key",
-    "free-ai-api",
-  ],
+  "best-janitor-ai-proxy": ["free-deepseek-api-key", "free-ai-api"],
   "unorouter-vs-litellm": [
-    "unorouter-vs-portkey",
     "open-source-openrouter-alternative",
     "what-is-an-llm-gateway",
   ],
@@ -190,21 +169,12 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
 };
 
 const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
-  "janitor-ai": [
-    "best-janitor-ai-proxy",
-    "unorouter-vs-janitorai",
-    "free-deepseek-api-key",
-  ],
-  sillytavern: [
-    "how-to-connect-any-llm-to-sillytavern",
-    "best-ai-gateway-for-sillytavern",
-    "unorouter-vs-sillytavern",
-  ],
-  chub: ["unorouter-vs-chub", "best-janitor-ai-proxy"],
-  risuai: ["unorouter-vs-risuai"],
+  "janitor-ai": ["best-janitor-ai-proxy", "free-deepseek-api-key"],
+  sillytavern: ["how-to-connect-any-llm-to-sillytavern"],
+  chub: ["best-janitor-ai-proxy"],
   nevika: ["how-to-connect-unorouter-to-nevika"],
-  librechat: ["unorouter-vs-librechat", "free-ai-api"],
-  "open-webui": ["unorouter-vs-open-webui", "free-ai-api"],
+  librechat: ["free-ai-api"],
+  "open-webui": ["free-ai-api"],
   anythingllm: ["free-ai-api", "what-is-an-llm-gateway"],
   chatbox: ["free-ai-api", "free-deepseek-api-key"],
   lobechat: ["free-ai-api", "free-deepseek-api-key"],
