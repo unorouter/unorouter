@@ -36,8 +36,10 @@ export const viewport: Viewport = {
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-sans",
   subsets: ["latin"],
-  display: "optional",
+  display: "swap",
   preload: false,
+  // The generated Arial fallback fails where Arial is missing (Linux), which left only the browser's serif.
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 // next/font sizes every fallback off Arial, and a proportional stand in wraps
@@ -56,8 +58,10 @@ const jetbrainsMono = JetBrains_Mono({
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-display",
   subsets: ["latin"],
-  display: "optional",
+  display: "swap",
   preload: false,
+  // The generated Arial fallback fails where Arial is missing (Linux), which left only the browser's serif.
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 export async function generateMetadata(props: {
