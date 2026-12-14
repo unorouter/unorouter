@@ -126,12 +126,13 @@ export function TopUpSection() {
   const showPayPal = billing.paymentMethod === "paypal" && billing.enablePayPal;
   const showDigistore =
     billing.paymentMethod === "digistore" && billing.enableDigistore;
-  const showCard = billing.paymentMethod === "card" && billing.enableCard;
+  const showStripe = billing.cardRail === "stripe";
+  const showCreem = billing.cardRail === "creem";
   const grid = "grid grid-cols-2 gap-3 md:grid-cols-4";
 
   return (
     <div className="space-y-6">
-      {showCard && billing.enableStripe && amountOptions.length > 0 && (
+      {showStripe && amountOptions.length > 0 && (
         <div className={grid}>
           {amountOptions.map((amount) => (
             <TopUpTile
@@ -146,7 +147,7 @@ export function TopUpSection() {
         </div>
       )}
 
-      {showCard && billing.enableCreem && creemProducts.length > 0 && (
+      {showCreem && creemProducts.length > 0 && (
         <div className="space-y-3">
           <div className={grid}>
             {creemProducts.map((product, index) => (

@@ -3777,6 +3777,8 @@
     "PAYMENT_METHOD": {
       "LABEL": "Metode pembayaran",
       "CARD": "Kartu / Google & Apple Pay / Alipay",
+      "STRIPE": "Pix, UPI atau kartu",
+      "STRIPE_HINT": "melalui Stripe",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / kartu lain",
       "DIGISTORE": "Digistore24 (kartu, PayPal, dan lainnya)"

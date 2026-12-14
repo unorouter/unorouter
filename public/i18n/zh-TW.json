@@ -3777,6 +3777,8 @@
     "PAYMENT_METHOD": {
       "LABEL": "支付方式",
       "CARD": "信用卡 / Google & Apple Pay / 支付寶",
+      "STRIPE": "Pix、UPI 或信用卡",
+      "STRIPE_HINT": "透過 Stripe",
       "CRYPTO": "加密貨幣",
       "PAYPAL": "PayPal / 其他信用卡",
       "DIGISTORE": "Digistore24（信用卡、PayPal 等）"

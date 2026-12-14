@@ -6,13 +6,15 @@ import { atomWithStorage } from "jotai/utils";
 
 export const CLIENT_STORE_KEY = "client-store";
 
-export type PaymentMethod = "card" | "crypto" | "paypal" | "digistore";
+export type PaymentMethod =
+  "card" | "stripe" | "crypto" | "paypal" | "digistore";
 
 type ClientState = {
   apiKey: string | null;
   apiKeyRevealed: boolean;
   os: OS | undefined;
-  paymentMethod: PaymentMethod;
+  // Unset until the user picks one, so the billing hook can choose a default per locale.
+  paymentMethod: PaymentMethod | undefined;
   sidebarOpen: boolean;
   expanded: Record<string, boolean>;
   // Unix seconds of the last "Later" per user id, so a shared browser keeps each account's choice.
@@ -23,7 +25,7 @@ const INITIAL_CLIENT_STATE: ClientState = {
   apiKey: null,
   apiKeyRevealed: false,
   os: OS.WINDOWS,
-  paymentMethod: "card",
+  paymentMethod: undefined,
   sidebarOpen: true,
   expanded: {},
   connectNudgeSnoozed: {},

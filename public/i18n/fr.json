@@ -3777,6 +3777,8 @@
     "PAYMENT_METHOD": {
       "LABEL": "Mode de paiement",
       "CARD": "Carte / Google & Apple Pay / Alipay",
+      "STRIPE": "Pix, UPI ou carte",
+      "STRIPE_HINT": "via Stripe",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / autres cartes",
       "DIGISTORE": "Digistore24 (carte, PayPal et plus)"

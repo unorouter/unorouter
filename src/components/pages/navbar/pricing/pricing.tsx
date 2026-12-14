@@ -55,7 +55,7 @@ export function Pricing() {
 
   // Creem still requires a product_id even for a custom amount.
   const customTopUpProductId =
-    billing.paymentMethod === "card" && billing.enableCreem
+    billing.cardRail === "creem"
       ? ((topUpInfo?.creemProducts ?? [])
           .filter((p) => p.price > 0)
           .sort((a, b) => a.price - b.price)[0]?.productId ?? "")
@@ -113,7 +113,7 @@ export function Pricing() {
       }));
     }
 
-    if (billing.enableCreem && topUpInfo.creemProducts.length > 0) {
+    if (billing.cardRail === "creem" && topUpInfo.creemProducts.length > 0) {
       return topUpInfo.creemProducts.map((product) => ({
         key: product.productId,
         amount: product.price,
@@ -123,7 +123,7 @@ export function Pricing() {
       }));
     }
 
-    if (billing.enableStripe && (topUpInfo.amount_options ?? []).length > 0) {
+    if (billing.cardRail === "stripe") {
       return (topUpInfo.amount_options ?? []).map((amount) => ({
         key: `stripe-${amount}`,
         amount,

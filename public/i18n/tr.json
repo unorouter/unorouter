@@ -3777,6 +3777,8 @@
     "PAYMENT_METHOD": {
       "LABEL": "Ödeme yöntemi",
       "CARD": "Kart / Google & Apple Pay / Alipay",
+      "STRIPE": "Pix, UPI veya kart",
+      "STRIPE_HINT": "Stripe ile",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / diğer kartlar",
       "DIGISTORE": "Digistore24 (kart, PayPal ve daha fazlası)"

@@ -3777,6 +3777,8 @@
     "PAYMENT_METHOD": {
       "LABEL": "भुगतान विधि",
       "CARD": "कार्ड / Google & Apple Pay / Alipay",
+      "STRIPE": "Pix, UPI या कार्ड",
+      "STRIPE_HINT": "Stripe के ज़रिए",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / अन्य कार्ड",
       "DIGISTORE": "Digistore24 (कार्ड, PayPal और अन्य)"

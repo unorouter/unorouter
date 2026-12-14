@@ -7,6 +7,7 @@ import { handleElysia } from "@/lib/utils/base";
 import type { SubscriptionPlanDTO } from "@/openapi";
 import { paymentMethodAtom, type PaymentMethod } from "@/store/client-store";
 import { useAtom } from "jotai";
+import { useLocale } from "next-intl";
 import { useEffect } from "react";
 
 type SubscribeOptions = { onUnauthorized?: () => void };
@@ -27,11 +28,24 @@ function useCheckoutMutation() {
   });
 }
 
+// Which checkout serves the card style tabs. Undefined for crypto, PayPal and Digistore.
+function resolveCardRail(
+  method: PaymentMethod,
+  enableStripe: boolean,
+  enableCreem: boolean,
+): "stripe" | "creem" | undefined {
+  if (method === "stripe") return enableStripe ? "stripe" : undefined;
+  if (method !== "card") return undefined;
+  if (enableCreem) return "creem";
+  return enableStripe ? "stripe" : undefined;
+}
+
 export function useBillingActions() {
   const topUpInfoQuery = useTopUpInfoQuery();
   const subMutation = useCheckoutMutation();
   const topUpMutation = useCheckoutMutation();
-  const [paymentMethod, setPaymentMethod] = useAtom(paymentMethodAtom);
+  const [storedMethod, setPaymentMethod] = useAtom(paymentMethodAtom);
+  const locale = useLocale();
 
   const topUpInfo = topUpInfoQuery.data;
   const enableStripe = topUpInfo?.enable_stripe_topup ?? false;
@@ -55,9 +69,20 @@ export function useBillingActions() {
 
   const availableMethods: PaymentMethod[] = [];
   if (enableCard) availableMethods.push("card");
+  // With Creem off the card tab already runs on Stripe, a second tab would repeat it.
+  if (enableStripe && enableCreem) availableMethods.push("stripe");
   if (enablePayPal) availableMethods.push("paypal");
   if (enableCrypto) availableMethods.push("crypto");
   if (enableDigistore) availableMethods.push("digistore");
+
+  // Pix and UPI buyers would not look for them under "card".
+  const preferStripe =
+    (locale === "pt-BR" || locale === "hi") &&
+    availableMethods.includes("stripe");
+  const paymentMethod: PaymentMethod =
+    storedMethod ?? (preferStripe ? "stripe" : "card");
+
+  const cardRail = resolveCardRail(paymentMethod, enableStripe, enableCreem);
 
   // The stored choice can outlive its provider being switched off upstream, so
   // fall back to the first one still offered.
@@ -130,7 +155,7 @@ export function useBillingActions() {
         async () =>
           handleElysia(await sub["nowpayments-pay"].post(body)).pay_link,
       );
-    else if (enableStripe)
+    else if (cardRail === "stripe")
       subMutation.mutate(
         async () => handleElysia(await sub["stripe-pay"].post(body)).pay_link,
       );
@@ -138,6 +163,10 @@ export function useBillingActions() {
       subMutation.mutate(
         async () =>
           handleElysia(await sub["creem-pay"].post(body)).checkout_url,
+      );
+    else if (enableStripe)
+      subMutation.mutate(
+        async () => handleElysia(await sub["stripe-pay"].post(body)).pay_link,
       );
     else opts?.onUnauthorized?.();
   }
@@ -223,6 +252,7 @@ export function useBillingActions() {
     availableMethods,
     paymentMethod,
     setPaymentMethod,
+    cardRail,
     isSubMutating: subMutation.isPending,
     isTopUpMutating: topUpMutation.isPending,
     subscribe,

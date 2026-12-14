@@ -3777,6 +3777,8 @@
     "PAYMENT_METHOD": {
       "LABEL": "Phương thức thanh toán",
       "CARD": "Thẻ / Google & Apple Pay / Alipay",
+      "STRIPE": "Pix, UPI hoặc thẻ",
+      "STRIPE_HINT": "qua Stripe",
       "CRYPTO": "Tiền mã hoá",
       "PAYPAL": "PayPal / thẻ khác",
       "DIGISTORE": "Digistore24 (thẻ, PayPal và các phương thức khác)"

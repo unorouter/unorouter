@@ -41,6 +41,14 @@ export function PaymentMethodToggle(props: {
               {t("BILLING.PAYMENT_METHOD.CARD")}
             </TabsTrigger>
           )}
+          {billing.availableMethods.includes("stripe") && (
+            <TabsTrigger value="stripe">
+              {t("BILLING.PAYMENT_METHOD.STRIPE")}
+              <span className="text-muted-foreground text-[10px]">
+                {t("BILLING.PAYMENT_METHOD.STRIPE_HINT")}
+              </span>
+            </TabsTrigger>
+          )}
           {billing.availableMethods.includes("paypal") && (
             <TabsTrigger value="paypal">
               {t("BILLING.PAYMENT_METHOD.PAYPAL")}

@@ -3777,6 +3777,8 @@
     "PAYMENT_METHOD": {
       "LABEL": "אמצעי תשלום",
       "CARD": "כרטיס / Google & Apple Pay / Alipay",
+      "STRIPE": "Pix, UPI או כרטיס",
+      "STRIPE_HINT": "דרך Stripe",
       "CRYPTO": "קריפטו",
       "PAYPAL": "PayPal / כרטיסים אחרים",
       "DIGISTORE": "Digistore24 (כרטיס, PayPal ועוד)"
