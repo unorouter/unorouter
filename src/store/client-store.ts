@@ -14,7 +14,8 @@ type ClientState = {
   paymentMethod: PaymentMethod;
   sidebarOpen: boolean;
   expanded: Record<string, boolean>;
-  connectNudgeDismissed: boolean;
+  // Unix seconds of the last "Later" per user id, so a shared browser keeps each account's choice.
+  connectNudgeSnoozed: Record<string, number>;
 };
 
 const INITIAL_CLIENT_STATE: ClientState = {
@@ -24,7 +25,7 @@ const INITIAL_CLIENT_STATE: ClientState = {
   paymentMethod: "card",
   sidebarOpen: true,
   expanded: {},
-  connectNudgeDismissed: false,
+  connectNudgeSnoozed: {},
 };
 
 const clientStoreAtom = atomWithStorage<ClientState>(
@@ -41,7 +42,7 @@ export const apiKeyRevealedAtom = field("apiKeyRevealed");
 export const osAtom = field("os");
 export const paymentMethodAtom = field("paymentMethod");
 export const sidebarOpenAtom = field("sidebarOpen");
-export const connectNudgeDismissedAtom = field("connectNudgeDismissed");
+export const connectNudgeSnoozedAtom = field("connectNudgeSnoozed");
 
 export function obfuscateApiKey(key: string) {
   const prefix = key.slice(0, 6);

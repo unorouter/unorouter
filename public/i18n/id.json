@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "Akun tanpa login tertaut mendapat batas gratis lebih rendah. Gunakan akun Discord atau GitHub yang belum tertaut ke akun lain di sini.",
     "LINK_DISCORD": "Tautkan Discord",
     "LINK_GITHUB": "Tautkan GitHub",
-    "LATER": "Nanti"
+    "LATER": "Nanti",
+    "LINK_FAILED": "Gagal memulai penautan. Silakan coba lagi."
   }
 }

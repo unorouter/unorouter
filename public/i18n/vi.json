@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "Tài khoản chưa liên kết đăng nhập sẽ có giới hạn miễn phí thấp hơn. Hãy dùng tài khoản Discord hoặc GitHub chưa liên kết với tài khoản nào khác tại đây.",
     "LINK_DISCORD": "Liên kết Discord",
     "LINK_GITHUB": "Liên kết GitHub",
-    "LATER": "Để sau"
+    "LATER": "Để sau",
+    "LINK_FAILED": "Không thể bắt đầu liên kết. Vui lòng thử lại."
   }
 }

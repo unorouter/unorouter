@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "未绑定第三方登录的账号免费额度较低。请使用尚未绑定本站其他账号的 Discord 或 GitHub 账号。",
     "LINK_DISCORD": "绑定 Discord",
     "LINK_GITHUB": "绑定 GitHub",
-    "LATER": "稍后"
+    "LATER": "稍后",
+    "LINK_FAILED": "无法开始绑定，请重试。"
   }
 }

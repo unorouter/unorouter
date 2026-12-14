@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "Les comptes sans connexion associée ont une limite gratuite plus basse. Utilise un compte Discord ou GitHub qui n’est associé à aucun autre compte ici.",
     "LINK_DISCORD": "Associer Discord",
     "LINK_GITHUB": "Associer GitHub",
-    "LATER": "Plus tard"
+    "LATER": "Plus tard",
+    "LINK_FAILED": "Impossible de lancer l’association. Réessaie."
   }
 }

@@ -2112,6 +2112,7 @@ export interface UserSelfData {
   discord_id: string;
   display_name: string;
   email: string;
+  free_verified: boolean;
   github_id: string;
   google_id: string;
   group: string;

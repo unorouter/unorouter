@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "Konta bez połączonego logowania mają niższy darmowy limit. Użyj konta Discord lub GitHub, które nie jest tu połączone z innym kontem.",
     "LINK_DISCORD": "Połącz Discord",
     "LINK_GITHUB": "Połącz GitHub",
-    "LATER": "Później"
+    "LATER": "Później",
+    "LINK_FAILED": "Nie udało się rozpocząć łączenia. Spróbuj ponownie."
   }
 }

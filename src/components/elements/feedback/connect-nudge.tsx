@@ -6,39 +6,12 @@ import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useOAuthBind } from "@/hooks/auth/oauth-bind-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { cn } from "@/lib/utils";
-import type { UserSelfData } from "@/openapi";
-import { connectNudgeDismissedAtom } from "@/store/client-store";
+import { dayjs } from "@/lib/utils/format/date";
+import { connectNudgeSnoozedAtom } from "@/store/client-store";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 
-// Mirrors new-api's HasIdentity, where a GitHub account too new to vouch is flagged in the user setting.
-function githubVouched(user: UserSelfData): boolean {
-  if (!user.github_id) return false;
-  try {
-    const setting: unknown = JSON.parse(user.setting || "{}");
-    return !(
-      typeof setting === "object" &&
-      setting !== null &&
-      "unvouched_github" in setting &&
-      setting.unvouched_github === true
-    );
-  } catch {
-    return true;
-  }
-}
-
-function needsLinkedLogin(user: UserSelfData): boolean {
-  if (user.used_quota > 0) return false;
-  const linked = [
-    user.discord_id,
-    user.wechat_id,
-    user.google_id,
-    user.oidc_id,
-    user.telegram_id,
-    user.linux_do_id,
-  ].some(Boolean);
-  return !linked && !githubVouched(user);
-}
+const SNOOZE_SECONDS = 14 * 86400;
 
 type ConnectNudgeProps = {
   className?: string;
@@ -49,10 +22,13 @@ export function ConnectNudge(props: ConnectNudgeProps) {
   const hydrated = useHydrated();
   const user = useAuthQuery().data;
   const oauthBind = useOAuthBind();
-  const dismissed = useAtomValue(connectNudgeDismissedAtom);
-  const setDismissed = useSetAtom(connectNudgeDismissedAtom);
+  const snoozed = useAtomValue(connectNudgeSnoozedAtom);
+  const setSnoozed = useSetAtom(connectNudgeSnoozedAtom);
 
-  if (!hydrated || dismissed || !user || !needsLinkedLogin(user)) return null;
+  // An older gateway omits free_verified, which keeps the banner hidden.
+  if (!hydrated || !user || user.free_verified !== false) return null;
+  const snoozedAt = snoozed[String(user.id)] ?? 0;
+  if (dayjs().unix() - snoozedAt < SNOOZE_SECONDS) return null;
 
   const status = oauthBind.status;
   const showDiscord = !!status?.discord_oauth && !user.discord_id;
@@ -108,7 +84,13 @@ export function ConnectNudge(props: ConnectNudgeProps) {
             {t("CONNECT_NUDGE.LINK_GITHUB")}
           </Button>
         )}
-        <Button size="sm" variant="ghost" onClick={() => setDismissed(true)}>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() =>
+            setSnoozed({ ...snoozed, [String(user.id)]: dayjs().unix() })
+          }
+        >
           {t("CONNECT_NUDGE.LATER")}
         </Button>
       </div>

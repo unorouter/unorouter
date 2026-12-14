@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "ログイン連携のないアカウントは無料枠が低くなります。ここで他のアカウントに連携していないDiscordまたはGitHubアカウントを使ってください。",
     "LINK_DISCORD": "Discordを連携",
     "LINK_GITHUB": "GitHubを連携",
-    "LATER": "あとで"
+    "LATER": "あとで",
+    "LINK_FAILED": "連携を開始できませんでした。もう一度お試しください。"
   }
 }

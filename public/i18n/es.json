@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "Las cuentas sin un inicio de sesión vinculado tienen un límite gratuito más bajo. Usa una cuenta de Discord o GitHub que no esté vinculada a otra cuenta aquí.",
     "LINK_DISCORD": "Vincular Discord",
     "LINK_GITHUB": "Vincular GitHub",
-    "LATER": "Más tarde"
+    "LATER": "Más tarde",
+    "LINK_FAILED": "No se pudo iniciar la vinculación. Inténtalo de nuevo."
   }
 }

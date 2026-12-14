@@ -67,7 +67,7 @@ export function AccountCard() {
     return () => clearTimeout(timer);
   }, [countdown]);
 
-  // Opened from the link banner or returning from an OAuth bind.
+  // OAuth bind returns land on this section.
   useEffect(() => {
     if (focused) connectionsRef.current?.scrollIntoView({ block: "center" });
   }, [focused]);
@@ -322,9 +322,11 @@ export function AccountCard() {
         >
           <div className="space-y-1">
             <Label>{t("SETTINGS.ACCOUNT.OAUTH_BINDINGS")}</Label>
-            <p className="text-muted-foreground text-xs">
-              {t("SETTINGS.ACCOUNT.LINK_HINT")}
-            </p>
+            {user.free_verified === false && (
+              <p className="text-muted-foreground text-xs">
+                {t("SETTINGS.ACCOUNT.LINK_HINT")}
+              </p>
+            )}
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {renderOAuthBinding(

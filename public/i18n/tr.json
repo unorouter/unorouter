@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "Bağlı bir girişi olmayan hesapların ücretsiz limiti daha düşüktür. Burada başka bir hesaba bağlı olmayan bir Discord veya GitHub hesabı kullan.",
     "LINK_DISCORD": "Discord bağla",
     "LINK_GITHUB": "GitHub bağla",
-    "LATER": "Sonra"
+    "LATER": "Sonra",
+    "LINK_FAILED": "Bağlama başlatılamadı. Lütfen tekrar dene."
   }
 }

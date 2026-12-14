@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "Konten ohne verknüpften Login bekommen ein niedrigeres Gratis-Limit. Nutze ein Discord- oder GitHub-Konto, das hier mit keinem anderen Konto verknüpft ist.",
     "LINK_DISCORD": "Discord verknüpfen",
     "LINK_GITHUB": "GitHub verknüpfen",
-    "LATER": "Später"
+    "LATER": "Später",
+    "LINK_FAILED": "Verknüpfen konnte nicht gestartet werden. Bitte versuche es erneut."
   }
 }

@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "Accounts without a linked login get a lower free limit. Use a Discord or GitHub account that is not linked to another account here.",
     "LINK_DISCORD": "Link Discord",
     "LINK_GITHUB": "Link GitHub",
-    "LATER": "Later"
+    "LATER": "Later",
+    "LINK_FAILED": "Could not start linking. Please try again."
   }
 }

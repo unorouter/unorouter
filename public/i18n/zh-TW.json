@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "未綁定第三方登入的帳號免費額度較低。請使用尚未綁定本站其他帳號的 Discord 或 GitHub 帳號。",
     "LINK_DISCORD": "綁定 Discord",
     "LINK_GITHUB": "綁定 GitHub",
-    "LATER": "稍後"
+    "LATER": "稍後",
+    "LINK_FAILED": "無法開始綁定，請再試一次。"
   }
 }

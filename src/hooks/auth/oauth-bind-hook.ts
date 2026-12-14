@@ -4,11 +4,15 @@ import { buildOAuthAuthorizeUrl } from "@/components/pages/auth/oauth-buttons";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export function useOAuthBind() {
+  const t = useTranslations();
   const statusQuery = useStatusQuery();
-  const [pending, setPending] = useState<string | null>(null);
+  const pendingState = useState<string | null>(null);
+  const setPending = pendingState[1];
 
   async function bind(provider: string) {
     const status = statusQuery.data;
@@ -22,11 +26,14 @@ export function useOAuthBind() {
         }),
       );
       const url = buildOAuthAuthorizeUrl(provider, status, state);
-      if (url) window.location.href = url;
-    } finally {
+      if (!url) throw new Error(`no authorize url for ${provider}`);
+      // Stays pending on success so the button cannot fire twice while the page leaves.
+      window.location.href = url;
+    } catch {
       setPending(null);
+      toast.error(t("CONNECT_NUDGE.LINK_FAILED"));
     }
   }
 
-  return { status: statusQuery.data, pending, bind };
+  return { status: statusQuery.data, pending: pendingState[0], bind };
 }

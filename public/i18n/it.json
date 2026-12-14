@@ -7196,6 +7196,7 @@
     "DESCRIPTION": "Gli account senza un accesso collegato hanno un limite gratuito più basso. Usa un account Discord o GitHub non collegato a un altro account qui.",
     "LINK_DISCORD": "Collega Discord",
     "LINK_GITHUB": "Collega GitHub",
-    "LATER": "Più tardi"
+    "LATER": "Più tardi",
+    "LINK_FAILED": "Impossibile avviare il collegamento. Riprova."
   }
 }
