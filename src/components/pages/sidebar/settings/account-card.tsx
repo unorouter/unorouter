@@ -46,7 +46,10 @@ export function AccountCard() {
   const [bindError, setBindError] = useQueryState("bind_error");
   const oauthBind = useOAuthBind();
   const connectionsRef = useRef<HTMLDivElement>(null);
-  const focused = useQueryState("section")[0] === "connections";
+  const sectionState = useQueryState("section");
+  const focused = sectionState[0] === "connections";
+  const setSection = sectionState[1];
+  const hasUser = !!user;
 
   const [countdown, setCountdown] = useState(0);
   const [showEmailForm, setShowEmailForm] = useState(false);
@@ -67,10 +70,12 @@ export function AccountCard() {
     return () => clearTimeout(timer);
   }, [countdown]);
 
-  // OAuth bind returns land on this section.
+  // OAuth bind returns land on this section. The card renders nothing until the user loads.
   useEffect(() => {
-    if (focused) connectionsRef.current?.scrollIntoView({ block: "center" });
-  }, [focused]);
+    if (!focused || !hasUser) return;
+    connectionsRef.current?.scrollIntoView({ block: "center" });
+    void setSection(null);
+  }, [focused, hasUser, setSection]);
 
   useEffect(() => {
     if (!bindError) return;

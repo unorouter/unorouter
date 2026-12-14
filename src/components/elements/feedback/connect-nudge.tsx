@@ -7,11 +7,13 @@ import { useOAuthBind } from "@/hooks/auth/oauth-bind-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { cn } from "@/lib/utils";
 import { dayjs } from "@/lib/utils/format/date";
-import { connectNudgeSnoozedAtom } from "@/store/client-store";
+import {
+  CONNECT_NUDGE_SNOOZE_SECONDS,
+  connectNudgeSnoozedAtom,
+  snoozeConnectNudgeAtom,
+} from "@/store/client-store";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
-
-const SNOOZE_SECONDS = 14 * 86400;
 
 type ConnectNudgeProps = {
   className?: string;
@@ -23,12 +25,12 @@ export function ConnectNudge(props: ConnectNudgeProps) {
   const user = useAuthQuery().data;
   const oauthBind = useOAuthBind();
   const snoozed = useAtomValue(connectNudgeSnoozedAtom);
-  const setSnoozed = useSetAtom(connectNudgeSnoozedAtom);
+  const snooze = useSetAtom(snoozeConnectNudgeAtom);
 
   // An older gateway omits free_verified, which keeps the banner hidden.
   if (!hydrated || !user || user.free_verified !== false) return null;
   const snoozedAt = snoozed[String(user.id)] ?? 0;
-  if (dayjs().unix() - snoozedAt < SNOOZE_SECONDS) return null;
+  if (dayjs().unix() - snoozedAt < CONNECT_NUDGE_SNOOZE_SECONDS) return null;
 
   const status = oauthBind.status;
   const showDiscord = !!status?.discord_oauth && !user.discord_id;
@@ -84,13 +86,7 @@ export function ConnectNudge(props: ConnectNudgeProps) {
             {t("CONNECT_NUDGE.LINK_GITHUB")}
           </Button>
         )}
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() =>
-            setSnoozed({ ...snoozed, [String(user.id)]: dayjs().unix() })
-          }
-        >
+        <Button size="sm" variant="ghost" onClick={() => snooze(user.id)}>
           {t("CONNECT_NUDGE.LATER")}
         </Button>
       </div>

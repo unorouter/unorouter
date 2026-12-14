@@ -5,7 +5,7 @@ import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export function useOAuthBind() {
@@ -13,6 +13,15 @@ export function useOAuthBind() {
   const statusQuery = useStatusQuery();
   const pendingState = useState<string | null>(null);
   const setPending = pendingState[1];
+
+  // Back from the provider restores this page from bfcache with the buttons still pending.
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setPending(null);
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, [setPending]);
 
   async function bind(provider: string) {
     const status = statusQuery.data;

@@ -1,5 +1,6 @@
 import { jotaiCookieStorage, storeFieldAtom } from "@/lib/config/table-storage";
 import { OS } from "@/lib/types/enums";
+import { dayjs } from "@/lib/utils/format/date";
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 
@@ -43,6 +44,23 @@ export const osAtom = field("os");
 export const paymentMethodAtom = field("paymentMethod");
 export const sidebarOpenAtom = field("sidebarOpen");
 export const connectNudgeSnoozedAtom = field("connectNudgeSnoozed");
+
+export const CONNECT_NUDGE_SNOOZE_SECONDS = 14 * 86400;
+
+// Expired entries are dropped on every write so the cookie stays small.
+export const snoozeConnectNudgeAtom = atom(null, (get, set, userId: number) => {
+  const now = dayjs().unix();
+  const state = get(clientStoreAtom);
+  const kept = Object.fromEntries(
+    Object.entries(state.connectNudgeSnoozed ?? {}).filter(
+      (entry) => now - entry[1] < CONNECT_NUDGE_SNOOZE_SECONDS,
+    ),
+  );
+  set(clientStoreAtom, {
+    ...state,
+    connectNudgeSnoozed: { ...kept, [String(userId)]: now },
+  });
+});
 
 export function obfuscateApiKey(key: string) {
   const prefix = key.slice(0, 6);
