@@ -394,10 +394,25 @@ export function resumeVoice() {
 // The reply with every quote numbered, for a model to say who speaks each one.
 const THOUGHT = "\u2063";
 
-function attributionAsk(settings: VoiceSettingsRow, rawText: string) {
+function attributionAsk(
+  settings: VoiceSettingsRow,
+  rawText: string,
+  characterVoiceId: string | null,
+) {
   if (settings.readMode === "all") return null;
-  const names = namedSpeakers(settings).map((sp) => sp.name.trim());
-  if (names.length === 0) return null;
+  const speakers = namedSpeakers(settings);
+  // Every pick would land on the voice unclaimed lines already use.
+  const voice = characterVoiceId || settings.voiceId;
+  if (
+    speakers.every(
+      (sp) =>
+        sp.voiceId === voice &&
+        sp.speed === settings.speed &&
+        sp.volume === settings.volume,
+    )
+  )
+    return null;
+  const names = speakers.map((sp) => sp.name.trim());
   // Asterisk thoughts become quotes for reading; this copy keeps a mark on
   // them so the model can tell a thought from speech. Same quote positions,
   // so the numbering matches the read text.
@@ -534,7 +549,7 @@ export async function speak(
   stopVoice();
   const mine = generation;
   setPlayback({ key, paused: false, loading: true });
-  const ask = attributionAsk(settings, text);
+  const ask = attributionAsk(settings, text, characterVoiceId);
   const attribution = ask ? await attributeQuotes(settings, ask) : null;
   const attributed = attribution?.picks ?? null;
   if (mine !== generation) return;
