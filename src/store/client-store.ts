@@ -13,8 +13,9 @@ type ClientState = {
   apiKey: string | null;
   apiKeyRevealed: boolean;
   os: OS | undefined;
-  // Unset until the user picks one, so the billing hook can choose a default per locale.
-  paymentMethod: PaymentMethod | undefined;
+  paymentMethod: PaymentMethod;
+  // Unrelated writes persist the default method, so only this tells a real pick apart.
+  paymentMethodChosen: boolean;
   sidebarOpen: boolean;
   expanded: Record<string, boolean>;
   // Unix seconds of the last "Later" per user id, so a shared browser keeps each account's choice.
@@ -25,7 +26,8 @@ const INITIAL_CLIENT_STATE: ClientState = {
   apiKey: null,
   apiKeyRevealed: false,
   os: OS.WINDOWS,
-  paymentMethod: undefined,
+  paymentMethod: "card",
+  paymentMethodChosen: false,
   sidebarOpen: true,
   expanded: {},
   connectNudgeSnoozed: {},
@@ -44,6 +46,18 @@ export const apiKeyAtom = field("apiKey");
 export const apiKeyRevealedAtom = field("apiKeyRevealed");
 export const osAtom = field("os");
 export const paymentMethodAtom = field("paymentMethod");
+export const paymentMethodChosenAtom = field("paymentMethodChosen");
+
+export const choosePaymentMethodAtom = atom(
+  null,
+  (get, set, method: PaymentMethod) => {
+    set(clientStoreAtom, {
+      ...get(clientStoreAtom),
+      paymentMethod: method,
+      paymentMethodChosen: true,
+    });
+  },
+);
 export const sidebarOpenAtom = field("sidebarOpen");
 export const connectNudgeSnoozedAtom = field("connectNudgeSnoozed");
 

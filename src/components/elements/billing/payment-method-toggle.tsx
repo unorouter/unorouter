@@ -28,10 +28,10 @@ export function PaymentMethodToggle(props: {
       )}
       <Tabs
         className="min-w-0"
-        value={billing.paymentMethod}
+        value={billing.paymentMethod ?? ""}
         onValueChange={(value) => {
           const method = billing.availableMethods.find((m) => m === value);
-          if (method) billing.setPaymentMethod(method);
+          if (method) billing.choosePaymentMethod(method);
         }}
       >
         {/* Long localized labels (vi) overflow a phone; wrap instead of widening. Trigger height is overridden because h-[calc(100%-1px)] resolves against the wrapped list. */}

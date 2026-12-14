@@ -5,8 +5,13 @@ import { useApiMutation } from "@/lib/react-query/hooks";
 import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
 import type { SubscriptionPlanDTO } from "@/openapi";
-import { paymentMethodAtom, type PaymentMethod } from "@/store/client-store";
-import { useAtom } from "jotai";
+import {
+  choosePaymentMethodAtom,
+  paymentMethodAtom,
+  paymentMethodChosenAtom,
+  type PaymentMethod,
+} from "@/store/client-store";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useLocale } from "next-intl";
 import { useEffect } from "react";
 
@@ -30,7 +35,7 @@ function useCheckoutMutation() {
 
 // Which checkout serves the card style tabs. Undefined for crypto, PayPal and Digistore.
 function resolveCardRail(
-  method: PaymentMethod,
+  method: PaymentMethod | undefined,
   enableStripe: boolean,
   enableCreem: boolean,
 ): "stripe" | "creem" | undefined {
@@ -45,6 +50,8 @@ export function useBillingActions() {
   const subMutation = useCheckoutMutation();
   const topUpMutation = useCheckoutMutation();
   const [storedMethod, setPaymentMethod] = useAtom(paymentMethodAtom);
+  const methodChosen = useAtomValue(paymentMethodChosenAtom);
+  const choosePaymentMethod = useSetAtom(choosePaymentMethodAtom);
   const locale = useLocale();
 
   const topUpInfo = topUpInfoQuery.data;
@@ -79,15 +86,20 @@ export function useBillingActions() {
   const preferStripe =
     (locale === "pt-BR" || locale === "hi") &&
     availableMethods.includes("stripe");
-  const paymentMethod: PaymentMethod =
-    storedMethod ?? (preferStripe ? "stripe" : "card");
+  // Undefined until the offered methods are known, so the tab never flips under a click.
+  const paymentMethod: PaymentMethod | undefined = !topUpInfo
+    ? undefined
+    : !methodChosen && preferStripe
+      ? "stripe"
+      : storedMethod;
 
   const cardRail = resolveCardRail(paymentMethod, enableStripe, enableCreem);
 
   // The stored choice can outlive its provider being switched off upstream, so
   // fall back to the first one still offered.
   const firstAvailable = availableMethods[0];
-  const methodOffered = availableMethods.includes(paymentMethod);
+  const methodOffered =
+    !!paymentMethod && availableMethods.includes(paymentMethod);
   useEffect(() => {
     if (!topUpInfo || methodOffered || !firstAvailable) return;
     setPaymentMethod(firstAvailable);
@@ -251,7 +263,7 @@ export function useBillingActions() {
     enableCard,
     availableMethods,
     paymentMethod,
-    setPaymentMethod,
+    choosePaymentMethod,
     cardRail,
     isSubMutating: subMutation.isPending,
     isTopUpMutating: topUpMutation.isPending,
