@@ -46,7 +46,8 @@ const spaceGrotesk = Space_Grotesk({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  display: "optional",
+  // "optional" kept the fallback (Courier New on Windows) for the whole visit.
+  display: "swap",
   preload: false,
   adjustFontFallback: false,
   fallback: ["JetBrains Mono Local", "monospace"],
