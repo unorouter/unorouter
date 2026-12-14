@@ -271,6 +271,10 @@ export function buildThemeCss(theme: UserTheme): string {
             ),
           ),
         );
+        // body resolved var(--font-sans) once and its children inherit that
+        // family, so a scope root has to resolve its own value again.
+        if (scope !== "app" && fonts["font-sans"] !== undefined)
+          blocks.push(`${scopeSelector(scope)}{font-family:var(--font-sans);}`);
       }
     }
   }
