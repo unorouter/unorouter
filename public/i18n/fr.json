@@ -3877,7 +3877,8 @@
       "UNBIND": "Délier",
       "UNBOUND": "{provider} délié avec succès",
       "UNBIND_CONFIRM_TITLE": "Délier {provider} ?",
-      "UNBIND_CONFIRM_DESCRIPTION": "Votre compte {provider} sera déconnecté. Vous pourrez le lier à nouveau à tout moment."
+      "UNBIND_CONFIRM_DESCRIPTION": "Votre compte {provider} sera déconnecté. Vous pourrez le lier à nouveau à tout moment.",
+      "LINK_HINT": "Associer Discord ou GitHub augmente ta limite gratuite. Utilise une connexion qui n’est associée à aucun autre compte."
     },
     "SECURITY": {
       "TITLE": "Paramètres de sécurité",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "Solde gratuit",
     "REWARDS_DESC": "Liez votre compte Discord pour obtenir du solde API gratuit, et gagnez-en plus en boostant le serveur ou en signalant des bugs.",
     "REWARDS_LINK": "Comment fonctionnent les récompenses Discord"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Associe Discord ou GitHub pour augmenter ta limite gratuite",
+    "DESCRIPTION": "Les comptes sans connexion associée ont une limite gratuite plus basse. Utilise un compte Discord ou GitHub qui n’est associé à aucun autre compte ici.",
+    "LINK_DISCORD": "Associer Discord",
+    "LINK_GITHUB": "Associer GitHub",
+    "LATER": "Plus tard"
   }
 }

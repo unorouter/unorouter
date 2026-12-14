@@ -3877,7 +3877,8 @@
       "UNBIND": "Unbind",
       "UNBOUND": "{provider} सफलतापूर्वक unbound किया गया",
       "UNBIND_CONFIRM_TITLE": "{provider} unbind करें?",
-      "UNBIND_CONFIRM_DESCRIPTION": "आपका {provider} खाता disconnect हो जाएगा। आप किसी भी समय इसे फिर से bind कर सकते हैं।"
+      "UNBIND_CONFIRM_DESCRIPTION": "आपका {provider} खाता disconnect हो जाएगा। आप किसी भी समय इसे फिर से bind कर सकते हैं।",
+      "LINK_HINT": "Discord या GitHub लिंक करने से आपकी मुफ़्त सीमा बढ़ती है। ऐसा लॉगिन इस्तेमाल करें जो किसी दूसरे खाते से लिंक न हो।"
     },
     "SECURITY": {
       "TITLE": "सुरक्षा Settings",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "मुफ़्त बैलेंस",
     "REWARDS_DESC": "मुफ़्त API बैलेंस पाने के लिए अपना Discord खाता लिंक करें, और सर्वर को बूस्ट करके या बग बताकर और कमाएँ।",
     "REWARDS_LINK": "Discord रिवॉर्ड कैसे काम करते हैं"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "अपनी मुफ़्त सीमा बढ़ाने के लिए Discord या GitHub लिंक करें",
+    "DESCRIPTION": "बिना लिंक किए लॉगिन वाले खातों की मुफ़्त सीमा कम होती है। ऐसा Discord या GitHub खाता इस्तेमाल करें जो यहाँ किसी दूसरे खाते से लिंक न हो।",
+    "LINK_DISCORD": "Discord लिंक करें",
+    "LINK_GITHUB": "GitHub लिंक करें",
+    "LATER": "बाद में"
   }
 }

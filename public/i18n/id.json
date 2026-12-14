@@ -3877,7 +3877,8 @@
       "UNBIND": "Lepaskan",
       "UNBOUND": "{provider} berhasil dilepas",
       "UNBIND_CONFIRM_TITLE": "Lepaskan {provider}?",
-      "UNBIND_CONFIRM_DESCRIPTION": "Akun {provider} Anda akan diputus. Anda dapat mengikatnya kembali kapan saja."
+      "UNBIND_CONFIRM_DESCRIPTION": "Akun {provider} Anda akan diputus. Anda dapat mengikatnya kembali kapan saja.",
+      "LINK_HINT": "Menautkan Discord atau GitHub menaikkan batas gratismu. Gunakan login yang belum tertaut ke akun lain."
     },
     "SECURITY": {
       "TITLE": "Pengaturan Keamanan",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "Saldo gratis",
     "REWARDS_DESC": "Tautkan akun Discord untuk klaim saldo API gratis, dan dapatkan lebih banyak dengan mem-boost server atau melaporkan bug.",
     "REWARDS_LINK": "Cara kerja hadiah Discord"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Tautkan Discord atau GitHub untuk menaikkan batas gratismu",
+    "DESCRIPTION": "Akun tanpa login tertaut mendapat batas gratis lebih rendah. Gunakan akun Discord atau GitHub yang belum tertaut ke akun lain di sini.",
+    "LINK_DISCORD": "Tautkan Discord",
+    "LINK_GITHUB": "Tautkan GitHub",
+    "LATER": "Nanti"
   }
 }

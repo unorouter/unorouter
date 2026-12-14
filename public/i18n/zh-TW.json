@@ -3877,7 +3877,8 @@
       "UNBIND": "解除綁定",
       "UNBOUND": "{provider} 解除綁定成功",
       "UNBIND_CONFIRM_TITLE": "解除綁定 {provider}？",
-      "UNBIND_CONFIRM_DESCRIPTION": "您的 {provider} 帳號將被解除關聯。您可以隨時重新綁定。"
+      "UNBIND_CONFIRM_DESCRIPTION": "您的 {provider} 帳號將被解除關聯。您可以隨時重新綁定。",
+      "LINK_HINT": "綁定 Discord 或 GitHub 可提高免費額度。請使用尚未綁定其他帳號的登入方式。"
     },
     "SECURITY": {
       "TITLE": "安全設定",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "免費餘額",
     "REWARDS_DESC": "綁定你的 Discord 帳號即可領取免費 API 餘額，加強伺服器或回報錯誤還能賺取更多。",
     "REWARDS_LINK": "Discord 獎勵如何運作"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "綁定 Discord 或 GitHub，提高免費額度",
+    "DESCRIPTION": "未綁定第三方登入的帳號免費額度較低。請使用尚未綁定本站其他帳號的 Discord 或 GitHub 帳號。",
+    "LINK_DISCORD": "綁定 Discord",
+    "LINK_GITHUB": "綁定 GitHub",
+    "LATER": "稍後"
   }
 }

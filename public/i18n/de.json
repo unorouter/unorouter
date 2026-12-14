@@ -3877,7 +3877,8 @@
       "UNBIND": "Trennen",
       "UNBOUND": "{provider} erfolgreich getrennt",
       "UNBIND_CONFIRM_TITLE": "{provider} trennen?",
-      "UNBIND_CONFIRM_DESCRIPTION": "Dein {provider}-Konto wird getrennt. Du kannst es jederzeit erneut verknüpfen."
+      "UNBIND_CONFIRM_DESCRIPTION": "Dein {provider}-Konto wird getrennt. Du kannst es jederzeit erneut verknüpfen.",
+      "LINK_HINT": "Wenn du Discord oder GitHub verknüpfst, steigt dein Gratis-Limit. Nutze einen Login, der mit keinem anderen Konto verknüpft ist."
     },
     "SECURITY": {
       "TITLE": "Sicherheitseinstellungen",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "Gratis-Guthaben",
     "REWARDS_DESC": "Verknüpfe dein Discord-Konto, um kostenloses API-Guthaben zu erhalten, und sammle mehr durch Server-Boosts oder gemeldete Bugs.",
     "REWARDS_LINK": "So funktionieren die Discord-Belohnungen"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Verknüpfe Discord oder GitHub, um dein Gratis-Limit zu erhöhen",
+    "DESCRIPTION": "Konten ohne verknüpften Login bekommen ein niedrigeres Gratis-Limit. Nutze ein Discord- oder GitHub-Konto, das hier mit keinem anderen Konto verknüpft ist.",
+    "LINK_DISCORD": "Discord verknüpfen",
+    "LINK_GITHUB": "GitHub verknüpfen",
+    "LATER": "Später"
   }
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { MyFormInput } from "@/components/elements/form/my-form-input";
-import { buildOAuthAuthorizeUrl } from "@/components/pages/auth/oauth-buttons";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { confirm } from "@/components/ui/confirm";
@@ -20,9 +19,8 @@ import {
   useSendSettingsVerificationMutation,
   useUnbindOAuthMutation,
 } from "@/hooks/auth/settings-hook";
+import { useOAuthBind } from "@/hooks/auth/oauth-bind-hook";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
-import { rpc } from "@/lib/rpc";
-import { handleElysia } from "@/lib/utils/base";
 import {
   emailBindSchema,
   type EmailBindSchema,
@@ -46,7 +44,9 @@ export function AccountCard() {
   const sendVerificationMutation = useSendSettingsVerificationMutation();
   const unbindOAuthMutation = useUnbindOAuthMutation();
   const [bindError, setBindError] = useQueryState("bind_error");
-  const [bindLoading, setBindLoading] = useState<string | null>(null);
+  const oauthBind = useOAuthBind();
+  const connectionsRef = useRef<HTMLDivElement>(null);
+  const focused = useQueryState("section")[0] === "connections";
 
   const [countdown, setCountdown] = useState(0);
   const [showEmailForm, setShowEmailForm] = useState(false);
@@ -66,6 +66,11 @@ export function AccountCard() {
     const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
     return () => clearTimeout(timer);
   }, [countdown]);
+
+  // Opened from the link banner or returning from an OAuth bind.
+  useEffect(() => {
+    if (focused) connectionsRef.current?.scrollIntoView({ block: "center" });
+  }, [focused]);
 
   useEffect(() => {
     if (!bindError) return;
@@ -111,25 +116,6 @@ export function AccountCard() {
         },
       },
     );
-  }
-
-  async function handleOAuthBind(provider: string) {
-    const status = statusQuery.data;
-    if (!status) return;
-    setBindLoading(provider);
-    try {
-      const callbackUrl = `${window.location.origin}/api/auth/account/oauth/callback`;
-      const state = handleElysia(
-        await rpc.api.auth.account.oauth.state.get({
-          query: { provider, redirect: callbackUrl, action: "bind" },
-        }),
-      );
-
-      const url = buildOAuthAuthorizeUrl(provider, status, state);
-      if (url) window.location.href = url;
-    } finally {
-      setBindLoading(null);
-    }
   }
 
   async function handleOAuthUnbind(
@@ -202,10 +188,12 @@ export function AccountCard() {
           <Button
             variant="outline"
             size="sm"
-            disabled={bindLoading !== null}
-            onClick={() => handleOAuthBind(provider)}
+            disabled={oauthBind.pending !== null}
+            onClick={() => void oauthBind.bind(provider)}
           >
-            {bindLoading === provider ? "..." : t("SETTINGS.ACCOUNT.BIND")}
+            {oauthBind.pending === provider
+              ? "..."
+              : t("SETTINGS.ACCOUNT.BIND")}
           </Button>
         )}
       </div>
@@ -327,8 +315,17 @@ export function AccountCard() {
 
         <Separator />
 
-        <div className="space-y-3">
-          <Label>{t("SETTINGS.ACCOUNT.OAUTH_BINDINGS")}</Label>
+        <div
+          id="connections"
+          ref={connectionsRef}
+          className="scroll-mt-20 space-y-3"
+        >
+          <div className="space-y-1">
+            <Label>{t("SETTINGS.ACCOUNT.OAUTH_BINDINGS")}</Label>
+            <p className="text-muted-foreground text-xs">
+              {t("SETTINGS.ACCOUNT.LINK_HINT")}
+            </p>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {renderOAuthBinding(
               <Icon name="github" className="h-5 w-5" />,

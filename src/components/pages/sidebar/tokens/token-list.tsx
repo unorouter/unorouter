@@ -3,6 +3,7 @@
 import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { Icon } from "@/components/ui/icon";
+import { ConnectNudge } from "@/components/elements/feedback/connect-nudge";
 import { DataTable } from "@/components/elements/table/data-table";
 import { DataTableGlobalFilter } from "@/components/elements/table/data-table-global-filter";
 import { Button } from "@/components/ui/button";
@@ -107,6 +108,8 @@ export function TokenList() {
           {t("TOKEN.CREATE")}
         </Button>
       </div>
+
+      <ConnectNudge className="mb-6" />
 
       <TokenEndpoint />
 

@@ -3877,7 +3877,8 @@
       "UNBIND": "Unbind",
       "UNBOUND": "{provider} unbound successfully",
       "UNBIND_CONFIRM_TITLE": "Unbind {provider}?",
-      "UNBIND_CONFIRM_DESCRIPTION": "Your {provider} account will be disconnected. You can bind it again at any time."
+      "UNBIND_CONFIRM_DESCRIPTION": "Your {provider} account will be disconnected. You can bind it again at any time.",
+      "LINK_HINT": "Linking Discord or GitHub raises your free limit. Use a login that is not linked to another account."
     },
     "SECURITY": {
       "TITLE": "Security Settings",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "Free balance",
     "REWARDS_DESC": "Link your Discord account to claim free API balance, and earn more by boosting the server or reporting bugs.",
     "REWARDS_LINK": "How the Discord rewards work"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Link Discord or GitHub to raise your free limit",
+    "DESCRIPTION": "Accounts without a linked login get a lower free limit. Use a Discord or GitHub account that is not linked to another account here.",
+    "LINK_DISCORD": "Link Discord",
+    "LINK_GITHUB": "Link GitHub",
+    "LATER": "Later"
   }
 }

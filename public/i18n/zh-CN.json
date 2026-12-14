@@ -3877,7 +3877,8 @@
       "UNBIND": "解绑",
       "UNBOUND": "{provider} 解绑成功",
       "UNBIND_CONFIRM_TITLE": "解绑 {provider}？",
-      "UNBIND_CONFIRM_DESCRIPTION": "您的 {provider} 账号将被解除关联。您可以随时重新绑定。"
+      "UNBIND_CONFIRM_DESCRIPTION": "您的 {provider} 账号将被解除关联。您可以随时重新绑定。",
+      "LINK_HINT": "绑定 Discord 或 GitHub 可提高免费额度。请使用尚未绑定其他账号的登录方式。"
     },
     "SECURITY": {
       "TITLE": "安全设置",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "免费余额",
     "REWARDS_DESC": "绑定你的 Discord 账号即可领取免费 API 余额，助力服务器或报告错误还能赚取更多。",
     "REWARDS_LINK": "Discord 奖励如何运作"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "绑定 Discord 或 GitHub，提高免费额度",
+    "DESCRIPTION": "未绑定第三方登录的账号免费额度较低。请使用尚未绑定本站其他账号的 Discord 或 GitHub 账号。",
+    "LINK_DISCORD": "绑定 Discord",
+    "LINK_GITHUB": "绑定 GitHub",
+    "LATER": "稍后"
   }
 }

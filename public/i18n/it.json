@@ -3877,7 +3877,8 @@
       "UNBIND": "Scollega",
       "UNBOUND": "{provider} scollegato con successo",
       "UNBIND_CONFIRM_TITLE": "Scollegare {provider}?",
-      "UNBIND_CONFIRM_DESCRIPTION": "Il tuo account {provider} sarà disconnesso. Puoi ricollegarlo in qualsiasi momento."
+      "UNBIND_CONFIRM_DESCRIPTION": "Il tuo account {provider} sarà disconnesso. Puoi ricollegarlo in qualsiasi momento.",
+      "LINK_HINT": "Collegare Discord o GitHub aumenta il tuo limite gratuito. Usa un accesso non collegato a un altro account."
     },
     "SECURITY": {
       "TITLE": "Impostazioni di sicurezza",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "Credito gratuito",
     "REWARDS_DESC": "Collega il tuo account Discord per ottenere credito API gratuito e guadagnane altro con i boost al server o segnalando bug.",
     "REWARDS_LINK": "Come funzionano le ricompense Discord"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Collega Discord o GitHub per aumentare il tuo limite gratuito",
+    "DESCRIPTION": "Gli account senza un accesso collegato hanno un limite gratuito più basso. Usa un account Discord o GitHub non collegato a un altro account qui.",
+    "LINK_DISCORD": "Collega Discord",
+    "LINK_GITHUB": "Collega GitHub",
+    "LATER": "Più tardi"
   }
 }

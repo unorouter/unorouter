@@ -3877,7 +3877,8 @@
       "UNBIND": "Bağlantıyı Kaldır",
       "UNBOUND": "{provider} bağlantısı başarıyla kaldırıldı",
       "UNBIND_CONFIRM_TITLE": "{provider} bağlantısını kaldır?",
-      "UNBIND_CONFIRM_DESCRIPTION": "{provider} hesabınızın bağlantısı kesilecek. Herhangi bir zamanda yeniden bağlayabilirsiniz."
+      "UNBIND_CONFIRM_DESCRIPTION": "{provider} hesabınızın bağlantısı kesilecek. Herhangi bir zamanda yeniden bağlayabilirsiniz.",
+      "LINK_HINT": "Discord veya GitHub bağlamak ücretsiz limitini artırır. Başka bir hesaba bağlı olmayan bir giriş kullan."
     },
     "SECURITY": {
       "TITLE": "Güvenlik Ayarları",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "Ücretsiz bakiye",
     "REWARDS_DESC": "Ücretsiz API bakiyesi almak için Discord hesabını bağla, sunucuyu boostlayarak veya hata bildirerek daha fazlasını kazan.",
     "REWARDS_LINK": "Discord ödülleri nasıl çalışır"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Ücretsiz limitini artırmak için Discord veya GitHub bağla",
+    "DESCRIPTION": "Bağlı bir girişi olmayan hesapların ücretsiz limiti daha düşüktür. Burada başka bir hesaba bağlı olmayan bir Discord veya GitHub hesabı kullan.",
+    "LINK_DISCORD": "Discord bağla",
+    "LINK_GITHUB": "GitHub bağla",
+    "LATER": "Sonra"
   }
 }

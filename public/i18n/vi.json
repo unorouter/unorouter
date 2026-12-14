@@ -3877,7 +3877,8 @@
       "UNBIND": "Hủy liên kết",
       "UNBOUND": "Đã hủy liên kết {provider} thành công",
       "UNBIND_CONFIRM_TITLE": "Hủy liên kết {provider}?",
-      "UNBIND_CONFIRM_DESCRIPTION": "Tài khoản {provider} của bạn sẽ bị ngắt kết nối. Bạn có thể liên kết lại bất cứ lúc nào."
+      "UNBIND_CONFIRM_DESCRIPTION": "Tài khoản {provider} của bạn sẽ bị ngắt kết nối. Bạn có thể liên kết lại bất cứ lúc nào.",
+      "LINK_HINT": "Liên kết Discord hoặc GitHub sẽ tăng giới hạn miễn phí của bạn. Hãy dùng thông tin đăng nhập chưa liên kết với tài khoản khác."
     },
     "SECURITY": {
       "TITLE": "Cài đặt bảo mật",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "Số dư miễn phí",
     "REWARDS_DESC": "Liên kết tài khoản Discord để nhận số dư API miễn phí, và nhận thêm bằng cách boost máy chủ hoặc báo lỗi.",
     "REWARDS_LINK": "Phần thưởng Discord hoạt động thế nào"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Liên kết Discord hoặc GitHub để tăng giới hạn miễn phí",
+    "DESCRIPTION": "Tài khoản chưa liên kết đăng nhập sẽ có giới hạn miễn phí thấp hơn. Hãy dùng tài khoản Discord hoặc GitHub chưa liên kết với tài khoản nào khác tại đây.",
+    "LINK_DISCORD": "Liên kết Discord",
+    "LINK_GITHUB": "Liên kết GitHub",
+    "LATER": "Để sau"
   }
 }

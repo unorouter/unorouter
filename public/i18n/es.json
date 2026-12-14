@@ -3877,7 +3877,8 @@
       "UNBIND": "Desvincular",
       "UNBOUND": "{provider} desvinculado exitosamente",
       "UNBIND_CONFIRM_TITLE": "¿Desvincular {provider}?",
-      "UNBIND_CONFIRM_DESCRIPTION": "Tu cuenta de {provider} será desconectada. Puedes vincularla de nuevo en cualquier momento."
+      "UNBIND_CONFIRM_DESCRIPTION": "Tu cuenta de {provider} será desconectada. Puedes vincularla de nuevo en cualquier momento.",
+      "LINK_HINT": "Vincular Discord o GitHub aumenta tu límite gratuito. Usa un inicio de sesión que no esté vinculado a otra cuenta."
     },
     "SECURITY": {
       "TITLE": "Configuración de seguridad",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "Saldo gratis",
     "REWARDS_DESC": "Vincula tu cuenta de Discord para reclamar saldo API gratis y gana más impulsando el servidor o reportando errores.",
     "REWARDS_LINK": "Cómo funcionan las recompensas de Discord"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Vincula Discord o GitHub para aumentar tu límite gratuito",
+    "DESCRIPTION": "Las cuentas sin un inicio de sesión vinculado tienen un límite gratuito más bajo. Usa una cuenta de Discord o GitHub que no esté vinculada a otra cuenta aquí.",
+    "LINK_DISCORD": "Vincular Discord",
+    "LINK_GITHUB": "Vincular GitHub",
+    "LATER": "Más tarde"
   }
 }

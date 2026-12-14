@@ -3877,7 +3877,8 @@
       "UNBIND": "Odwiąż",
       "UNBOUND": "{provider} odwiązany pomyślnie",
       "UNBIND_CONFIRM_TITLE": "Odwiązać {provider}?",
-      "UNBIND_CONFIRM_DESCRIPTION": "Twoje konto {provider} zostanie odłączone. Możesz je powiązać ponownie w dowolnym momencie."
+      "UNBIND_CONFIRM_DESCRIPTION": "Twoje konto {provider} zostanie odłączone. Możesz je powiązać ponownie w dowolnym momencie.",
+      "LINK_HINT": "Połączenie Discorda lub GitHuba zwiększa Twój darmowy limit. Użyj logowania, które nie jest połączone z innym kontem."
     },
     "SECURITY": {
       "TITLE": "Ustawienia bezpieczeństwa",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "Darmowe saldo",
     "REWARDS_DESC": "Połącz konto Discord, by odebrać darmowe saldo API, i zdobywaj więcej, boostując serwer lub zgłaszając błędy.",
     "REWARDS_LINK": "Jak działają nagrody z Discorda"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Połącz Discord lub GitHub, aby zwiększyć darmowy limit",
+    "DESCRIPTION": "Konta bez połączonego logowania mają niższy darmowy limit. Użyj konta Discord lub GitHub, które nie jest tu połączone z innym kontem.",
+    "LINK_DISCORD": "Połącz Discord",
+    "LINK_GITHUB": "Połącz GitHub",
+    "LATER": "Później"
   }
 }

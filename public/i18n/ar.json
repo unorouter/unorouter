@@ -3877,7 +3877,8 @@
       "UNBIND": "فكّ الربط",
       "UNBOUND": "تمّ فكّ ربط {provider} بنجاح",
       "UNBIND_CONFIRM_TITLE": "فكّ ربط {provider}؟",
-      "UNBIND_CONFIRM_DESCRIPTION": "سيُفصل حسابك في {provider}. يمكنك ربطه مجدّداً في أيّ وقت."
+      "UNBIND_CONFIRM_DESCRIPTION": "سيُفصل حسابك في {provider}. يمكنك ربطه مجدّداً في أيّ وقت.",
+      "LINK_HINT": "ربط Discord أو GitHub يرفع حدك المجاني. استخدم تسجيل دخول غير مرتبط بحساب آخر."
     },
     "SECURITY": {
       "TITLE": "إعدادات الأمان",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "رصيد مجاني",
     "REWARDS_DESC": "اربط حساب ديسكورد لتحصل على رصيد API مجاني، واكسب المزيد بدعم الخادم بالبوست أو بالإبلاغ عن الأخطاء.",
     "REWARDS_LINK": "كيف تعمل مكافآت ديسكورد"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "اربط Discord أو GitHub لرفع حدك المجاني",
+    "DESCRIPTION": "الحسابات التي لا ترتبط بتسجيل دخول تحصل على حد مجاني أقل. استخدم حساب Discord أو GitHub غير مرتبط بحساب آخر هنا.",
+    "LINK_DISCORD": "ربط Discord",
+    "LINK_GITHUB": "ربط GitHub",
+    "LATER": "لاحقًا"
   }
 }

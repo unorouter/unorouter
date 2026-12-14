@@ -2,6 +2,7 @@
 
 import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
+import { ConnectNudge } from "@/components/elements/feedback/connect-nudge";
 import { Icon } from "@/components/ui/icon";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useUserDisplay } from "@/hooks/ui/user-display-hook";
@@ -74,6 +75,8 @@ export function Dashboard(props: DashboardProps) {
           </span>
         </div>
       </div>
+
+      <ConnectNudge className="mb-6" />
 
       <Tabs value={activeSection} onValueChange={setSection} className="gap-6">
         <TabsList variant="line">

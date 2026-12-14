@@ -3877,7 +3877,8 @@
       "UNBIND": "連携解除",
       "UNBOUND": "{provider} の連携を解除しました",
       "UNBIND_CONFIRM_TITLE": "{provider} の連携を解除しますか？",
-      "UNBIND_CONFIRM_DESCRIPTION": "{provider} アカウントの連携が解除されます。いつでも再度連携できます。"
+      "UNBIND_CONFIRM_DESCRIPTION": "{provider} アカウントの連携が解除されます。いつでも再度連携できます。",
+      "LINK_HINT": "DiscordかGitHubを連携すると無料枠が増えます。他のアカウントに連携していないログインを使ってください。"
     },
     "SECURITY": {
       "TITLE": "セキュリティ設定",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "無料残高",
     "REWARDS_DESC": "Discordアカウントを連携すると無料のAPI残高を受け取れます。サーバーのブーストやバグ報告でさらに増やせます。",
     "REWARDS_LINK": "Discord特典のしくみ"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "DiscordかGitHubを連携して無料枠を増やしましょう",
+    "DESCRIPTION": "ログイン連携のないアカウントは無料枠が低くなります。ここで他のアカウントに連携していないDiscordまたはGitHubアカウントを使ってください。",
+    "LINK_DISCORD": "Discordを連携",
+    "LINK_GITHUB": "GitHubを連携",
+    "LATER": "あとで"
   }
 }

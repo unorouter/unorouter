@@ -3877,7 +3877,8 @@
       "UNBIND": "연결 해제",
       "UNBOUND": "{provider} 연결이 해제됨",
       "UNBIND_CONFIRM_TITLE": "{provider} 연결을 해제하시겠습니까?",
-      "UNBIND_CONFIRM_DESCRIPTION": "{provider} 계정이 연결 해제됩니다. 언제든지 다시 연결할 수 있습니다."
+      "UNBIND_CONFIRM_DESCRIPTION": "{provider} 계정이 연결 해제됩니다. 언제든지 다시 연결할 수 있습니다.",
+      "LINK_HINT": "Discord나 GitHub를 연결하면 무료 한도가 늘어납니다. 다른 계정에 연결되지 않은 로그인을 사용하세요."
     },
     "SECURITY": {
       "TITLE": "보안 설정",
@@ -7189,5 +7190,12 @@
     "REWARDS_TITLE": "무료 잔액",
     "REWARDS_DESC": "Discord 계정을 연결하면 무료 API 잔액을 받을 수 있고, 서버 부스트나 버그 제보로 더 받을 수 있습니다.",
     "REWARDS_LINK": "Discord 보상은 어떻게 작동하나요"
+  },
+  "CONNECT_NUDGE": {
+    "TITLE": "Discord나 GitHub를 연결해 무료 한도를 늘리세요",
+    "DESCRIPTION": "로그인이 연결되지 않은 계정은 무료 한도가 더 낮습니다. 여기서 다른 계정에 연결되지 않은 Discord 또는 GitHub 계정을 사용하세요.",
+    "LINK_DISCORD": "Discord 연결",
+    "LINK_GITHUB": "GitHub 연결",
+    "LATER": "나중에"
   }
 }

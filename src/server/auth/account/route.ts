@@ -168,10 +168,12 @@ export const authRoute = new Elysia({ prefix: "/account" })
         });
 
       if (query.error) {
-        // A failed bind comes from settings; a failed login has no session yet.
+        // A failed bind has a session, a failed login has none yet.
         const { upstream } = await deriveUpstream({ request });
         if (upstream.headers[NEW_API_USER])
-          return to(`/settings?bind_error=${encodeURIComponent(query.error)}`);
+          return to(
+            `/settings?section=connections&bind_error=${encodeURIComponent(query.error)}`,
+          );
         return to(
           `/login?${new URLSearchParams({ [OAUTH_ERROR_QUERY]: query.error })}`,
         );
@@ -185,7 +187,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
         return to("/login");
 
       const data = res.data.data;
-      if (data.action === "bind") return to("/settings");
+      if (data.action === "bind") return to("/settings?section=connections");
 
       // A code is only good in the browser that started its flow: without this, a
       // code captured from the attacker's own login signed any victim into that account.

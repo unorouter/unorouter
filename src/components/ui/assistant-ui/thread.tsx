@@ -1,5 +1,6 @@
 "use client";
 
+import { ConnectNudge } from "@/components/elements/feedback/connect-nudge";
 import type { ChatUIMessage, CssVars } from "@/lib/types";
 import { Link } from "@/i18n/navigation";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
@@ -512,6 +513,7 @@ const ThreadWelcome: FC = () => {
             <span>{t("CHAT.LOCAL_ONLY_NOTICE")}</span>
           </Link>
           <StorageBlockedNotice />
+          <ConnectNudge className="w-full max-w-xl" />
           <ChatLoadout />
           <GreetingPreview />
           {env.discordUrl && (
