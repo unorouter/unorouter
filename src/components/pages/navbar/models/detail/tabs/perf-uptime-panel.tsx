@@ -52,7 +52,7 @@ export function PerfUptimePanel(props: { modelName: string; theme: Theme }) {
 
   return (
     <>
-      <section className="mt-12">
+      <section className="mt-8">
         <SectionHeading theme={props.theme} action={toggle}>
           {t("MODELS.DETAIL.UPTIME")}
         </SectionHeading>
@@ -63,7 +63,7 @@ export function PerfUptimePanel(props: { modelName: string; theme: Theme }) {
         />
       </section>
 
-      <section className="mt-12">
+      <section className="mt-8">
         <SectionHeading theme={props.theme}>
           {t("MODELS.DETAIL.PERFORMANCE")}
         </SectionHeading>

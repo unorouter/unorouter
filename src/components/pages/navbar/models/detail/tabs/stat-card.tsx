@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { type StatIntent } from "@/lib/utils/format/math";
 
-const STAT_INTENT_CLASS: Record<StatIntent, string> = {
+export const STAT_INTENT_CLASS: Record<StatIntent, string> = {
   default: "",
   warning: "text-amber-700 dark:text-amber-400",
   success: "text-emerald-700 dark:text-emerald-400",
@@ -14,13 +14,13 @@ export function StatCard(props: {
   intent?: StatIntent;
 }) {
   return (
-    <div className="border-border bg-background flex flex-col gap-1 rounded-md border p-3">
+    <div className="border-border bg-background flex flex-col gap-0.5 rounded-md border px-3 py-2">
       <span className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
         {props.label}
       </span>
       <span
         className={cn(
-          "text-foreground font-mono text-base font-semibold tabular-nums",
+          "text-foreground font-mono text-sm font-semibold tabular-nums",
           STAT_INTENT_CLASS[props.intent ?? "default"],
         )}
       >

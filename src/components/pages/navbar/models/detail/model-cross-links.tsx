@@ -44,7 +44,7 @@ export async function ModelCrossLinks(props: {
   return (
     <>
       {pairs.length > 0 && (
-        <section className="mt-12">
+        <section className="mt-8">
           <SectionHeading theme={props.theme}>
             {t("MODEL_PAGE.COMPARE_WITH_TITLE", { model: base })}
           </SectionHeading>
@@ -65,7 +65,7 @@ export async function ModelCrossLinks(props: {
           </div>
         </section>
       )}
-      <section className="mt-12">
+      <section className="mt-8">
         <SectionHeading theme={props.theme}>
           {t("MODEL_PAGE.USE_IN_TITLE", { model: base })}
         </SectionHeading>

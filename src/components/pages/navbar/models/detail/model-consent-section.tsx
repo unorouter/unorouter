@@ -31,13 +31,15 @@ export function ModelConsentSection(props: {
 
   if (!query.data) return null;
 
-  const providers = query.data.providers ?? [];
+  // Only providers with an active lane are listed, so the count, heading and
+  // grant-all button follow them too (an inactive one inflated "Consent to all").
+  const providers = (query.data.providers ?? []).filter((p) => p.active);
   const missing = providers.filter((p) => p.status === "missing");
   const covered = providers.filter((p) => p.status !== "missing");
-  const others = (query.data.other_providers ?? []).map(otherProviderRow);
-  const rows: ProviderRow[] = [...missing, ...covered, ...others].filter(
-    (p) => p.active,
-  );
+  const others = (query.data.other_providers ?? [])
+    .map(otherProviderRow)
+    .filter((p) => p.active);
+  const rows: ProviderRow[] = [...missing, ...covered, ...others];
   const handlers: ProviderHandlers = {
     open: (alias) => setGranting([alias]),
     revoke: (alias) => revokeMutation.mutate({ body: { alias } }),
@@ -45,7 +47,7 @@ export function ModelConsentSection(props: {
   };
 
   return (
-    <section className="mt-12">
+    <section className="mt-8">
       <SectionHeading
         theme={props.theme}
         action={
@@ -66,12 +68,14 @@ export function ModelConsentSection(props: {
             : t("PROVIDER_CONSENT.FOCUS.COVERED", { model: props.model })}
       </p>
       {rows.length > 0 && (
-        <ProviderList
-          id={DataTableId.PROVIDER_CONSENTS_MODEL}
-          providers={rows}
-          view="table"
-          handlers={handlers}
-        />
+        <div className="[&_td]:py-1.5 [&_td]:text-sm [&_th]:h-8 [&_th]:text-xs">
+          <ProviderList
+            id={DataTableId.PROVIDER_CONSENTS_MODEL}
+            providers={rows}
+            view="table"
+            handlers={handlers}
+          />
+        </div>
       )}
       <Link
         href={{ pathname: "/consents", query: { model: props.model } }}

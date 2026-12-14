@@ -24,7 +24,7 @@ export function SectionHeading(props: {
       <div
         className={cn(
           "flex flex-wrap items-center justify-between gap-2",
-          props.className ?? "mb-3",
+          props.className ?? "mb-2",
         )}
       >
         {heading}
@@ -35,7 +35,7 @@ export function SectionHeading(props: {
 
   if (props.icon) {
     return (
-      <div className={cn("flex items-center gap-2", props.className ?? "mb-3")}>
+      <div className={cn("flex items-center gap-2", props.className ?? "mb-2")}>
         {props.icon}
         {heading}
       </div>
@@ -43,7 +43,7 @@ export function SectionHeading(props: {
   }
 
   return (
-    <h2 className={cn(HEADING, props.className ?? "mb-3", props.theme.text)}>
+    <h2 className={cn(HEADING, props.className ?? "mb-2", props.theme.text)}>
       {props.children}
     </h2>
   );

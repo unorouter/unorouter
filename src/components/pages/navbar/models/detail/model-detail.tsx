@@ -283,7 +283,7 @@ print(res.choices[0].message.content)`;
               theme={theme}
             />
 
-            <section className="mt-12">
+            <section className="mt-8">
               <SectionHeading theme={theme}>
                 {t("MODEL_PAGE.PRICING_TITLE")}
               </SectionHeading>
@@ -315,7 +315,7 @@ print(res.choices[0].message.content)`;
                   </>
                 )}
               </div>
-              <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
+              <div className="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[11px]">
                 {contextTag && (
                   <span>
                     {t("MODEL_PAGE.CONTEXT_WINDOW")}{" "}
@@ -363,7 +363,7 @@ print(res.choices[0].message.content)`;
 
             <PerfUptimePanel modelName={m.model_name} theme={theme} />
 
-            <section className="mt-12">
+            <section className="mt-8">
               <ModelRankingSection
                 modelName={m.model_name}
                 vendorName={m.vendor}
@@ -371,7 +371,7 @@ print(res.choices[0].message.content)`;
             </section>
 
             {hasAnyParameter(m.metadata ?? EMPTY_METADATA) && (
-              <section className="mt-12">
+              <section className="mt-8">
                 <SectionHeading theme={theme}>
                   {t("MODELS.DETAIL.SUPPORTED_PARAMETERS")}
                 </SectionHeading>
@@ -389,7 +389,7 @@ print(res.choices[0].message.content)`;
               </section>
             )}
 
-            <section className="mt-12">
+            <section className="mt-8">
               <ModelFaq
                 model={m}
                 hasFreeTwin={props.models.some(
@@ -405,7 +405,7 @@ print(res.choices[0].message.content)`;
             />
 
             {(similar.sameVendor.length > 0 || similar.sameTag.length > 0) && (
-              <section className="mt-12">
+              <section className="mt-8">
                 <SectionHeading theme={theme}>
                   {t("MODEL_PAGE.SIMILAR_TITLE")}
                 </SectionHeading>
@@ -458,7 +458,7 @@ print(res.choices[0].message.content)`;
         }
         api={
           <>
-            <section className="mt-12">
+            <section className="mt-8">
               <SectionHeading theme={theme}>
                 {t("MODEL_PAGE.BASE_URL")}
               </SectionHeading>
@@ -477,7 +477,7 @@ print(res.choices[0].message.content)`;
               </div>
             </section>
 
-            <section className="mt-12">
+            <section className="mt-8">
               <SectionHeading theme={theme} className="mb-1">
                 {t("MODEL_PAGE.CODE_TITLE", { name: m.model_name })}
               </SectionHeading>
@@ -512,7 +512,7 @@ print(res.choices[0].message.content)`;
               />
             </section>
 
-            <section className="mt-12">
+            <section className="mt-8">
               <SectionHeading theme={theme}>
                 {t("MODEL_PAGE.AVAILABLE_ENDPOINTS")}
               </SectionHeading>
@@ -552,7 +552,7 @@ print(res.choices[0].message.content)`;
           </>
         }
         benchmarks={
-          <section className="mt-12">
+          <section className="mt-8">
             <BenchmarksSection modelName={m.model_name} vendorName={m.vendor} />
           </section>
         }
@@ -577,13 +577,13 @@ function PriceCell(props: {
   const t = useTranslations();
   const pct = discountPercent(props.value, props.original);
   return (
-    <div className="border-border bg-muted/20 min-w-36 flex-1 rounded-md border px-3 py-2.5">
+    <div className="border-border bg-muted/20 min-w-32 flex-1 rounded-md border px-3 py-1.5">
       <div className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
         {props.label}
       </div>
-      <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+      <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
         <span
-          className={cn("font-mono text-lg font-semibold", props.theme.text)}
+          className={cn("font-mono text-base font-semibold", props.theme.text)}
         >
           {formatPrice(props.value)}
         </span>

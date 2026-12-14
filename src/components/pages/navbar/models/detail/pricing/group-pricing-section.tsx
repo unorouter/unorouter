@@ -59,19 +59,19 @@ export function GroupPricingSection(props: {
   if (entries.length === 0) return null;
 
   return (
-    <div className="mt-6 overflow-hidden rounded-md border">
+    <div className="mt-4 overflow-hidden rounded-md border">
       {props.autoGroups && (
         <AutoGroupChain
           enableGroups={model.enable_groups}
           autoGroups={props.autoGroups}
           groupRatioMap={props.groupRatioMap}
-          className="border-border/60 border-b px-4 py-2"
+          className="border-border/60 border-b px-3 py-1"
         />
       )}
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="hover:bg-muted/30 flex w-full items-center gap-2 px-4 py-2.5 transition-colors"
+        className="hover:bg-muted/30 flex w-full items-center gap-2 px-3 py-2 transition-colors"
       >
         <Icon name="layers" className={cn("h-3.5 w-3.5", props.theme.text)} />
         <span className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
@@ -88,7 +88,7 @@ export function GroupPricingSection(props: {
         />
       </button>
       {open && (
-        <div className="border-border/60 space-y-4 border-t p-4">
+        <div className="border-border/60 space-y-3 border-t px-3 py-2">
           {hasGrid ? (
             <GroupGrid
               entries={entries}
@@ -173,16 +173,16 @@ function HealthCells(props: { health: GroupHealth | undefined }) {
   const h = props.health;
   return (
     <>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right">
+      <td className="text-muted-foreground py-1 pl-4 text-right">
         {h && h.ttftMs > 0 ? formatLatency(h.ttftMs) : "-"}
       </td>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right">
+      <td className="text-muted-foreground py-1 pl-4 text-right">
         {h ? formatPct(h.successRate) : "-"}
       </td>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right">
+      <td className="text-muted-foreground py-1 pl-4 text-right">
         {h?.uptimePct != null ? formatPct(h.uptimePct) : "-"}
       </td>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right">
+      <td className="text-muted-foreground py-1 pl-4 text-right">
         {h?.cacheHitPct != null ? formatPct(h.cacheHitPct) : "-"}
       </td>
     </>
@@ -211,16 +211,16 @@ function HealthHeaders() {
   const t = useTranslations();
   return (
     <>
-      <th className="py-1.5 pl-4 text-right font-normal">
+      <th className="py-1 pl-4 text-right font-normal">
         {t("MODELS.DETAIL.PERF_TTFT")}
       </th>
-      <th className="py-1.5 pl-4 text-right font-normal">
+      <th className="py-1 pl-4 text-right font-normal">
         {t("MODELS.DETAIL.PERF_SUCCESS")}
       </th>
-      <th className="py-1.5 pl-4 text-right font-normal">
+      <th className="py-1 pl-4 text-right font-normal">
         {t("MODELS.DETAIL.UPTIME")}
       </th>
-      <th className="py-1.5 pl-4 text-right font-normal">
+      <th className="py-1 pl-4 text-right font-normal">
         {t("MODELS.DETAIL.CACHE_HIT")}
       </th>
     </>
@@ -254,11 +254,11 @@ function GroupTable(props: {
       <table className={MINI_TABLE}>
         <thead>
           <tr className={MINI_TABLE_HEAD_ROW}>
-            <th className="w-full py-1.5 text-left font-normal">
+            <th className="w-full py-1 text-left font-normal">
               {t("MODELS.DETAIL.GROUP_HEADER_GROUP")}
             </th>
             {props.heads.map((head) => (
-              <th key={head} className="py-1.5 pl-4 text-right font-normal">
+              <th key={head} className="py-1 pl-4 text-right font-normal">
                 {head}
               </th>
             ))}
@@ -268,13 +268,13 @@ function GroupTable(props: {
         <tbody>
           {props.entries.map((ge) => (
             <tr key={ge.group} className={MINI_TABLE_BODY_ROW}>
-              <td className="text-muted-foreground py-1.5">
+              <td className="text-muted-foreground py-1">
                 <GroupNameCell group={ge.group} providers={props.providers} />
               </td>
               {props.prices(ge.ratio).map((price, i) => (
                 <td
                   key={i}
-                  className={cn("py-1.5 pl-4 text-right", props.theme.text)}
+                  className={cn("py-1 pl-4 text-right", props.theme.text)}
                 >
                   {price}
                 </td>
