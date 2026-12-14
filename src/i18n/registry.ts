@@ -57,7 +57,7 @@ function guideDate(slug: string): string {
 }
 
 const GUIDE_UPDATED: Record<string, string> = {
-  "janitor-ai": "2026-12-13",
+  "janitor-ai": "2026-12-14",
   "roo-code": "2026-12-13",
   "open-webui": "2026-12-13",
   chub: "2026-12-13",

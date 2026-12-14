@@ -990,6 +990,16 @@ Function Call Type: Tool Call`,
           bodyKey: "DOCS.JANITOR_AI.ERRORS.E403_DESC",
         },
         {
+          id: "404",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.E404_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.E404_DESC",
+        },
+        {
+          id: "model-not-found",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.MODEL_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.MODEL_DESC",
+        },
+        {
           id: "429",
           titleKey: "DOCS.JANITOR_AI.ERRORS.E429_TITLE",
           bodyKey: "DOCS.JANITOR_AI.ERRORS.E429_DESC",
@@ -998,6 +1008,11 @@ Function Call Type: Tool Call`,
           id: "503",
           titleKey: "DOCS.JANITOR_AI.ERRORS.E503_TITLE",
           bodyKey: "DOCS.JANITOR_AI.ERRORS.E503_DESC",
+        },
+        {
+          id: "context-too-long",
+          titleKey: "DOCS.JANITOR_AI.ERRORS.CONTEXT_TITLE",
+          bodyKey: "DOCS.JANITOR_AI.ERRORS.CONTEXT_DESC",
         },
         {
           id: "empty-replies",
