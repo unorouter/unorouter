@@ -34,7 +34,8 @@ async function buildFont(opt: (typeof FONT_OPTIONS)[number]) {
   const call = validateGoogleFontFunctionCall(opt.family.replace(/ /g, "_"), {
     weight: opt.weight,
     subsets: ["latin"],
-    display: "fallback",
+    // A theme font is chosen on purpose, so it swaps in however late it arrives.
+    display: "swap",
   });
   const axes = getFontAxes(
     call.fontFamily,
