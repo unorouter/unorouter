@@ -656,6 +656,32 @@
       "guide": "guide"
     },
     "POSTS": {
+      "CHUTES_FICOU_PAGO": {
+        "TITLE": "Chutes went paid? Free DeepSeek alternatives for Janitor AI",
+        "META_TITLE": "Chutes went paid? Free DeepSeek for Janitor AI",
+        "DESCRIPTION": "Chutes ended its free DeepSeek access. See what changed, where you can still use DeepSeek for free in Janitor AI, how to switch the proxy in 2 minutes and which other free options exist.",
+        "META_DESCRIPTION": "Chutes has no free plan anymore. How to use DeepSeek for free in Janitor AI with {appName}, the real limit and other free alternatives.",
+        "AUTHOR": "{appName} Team",
+        "INTRO": "For a long time Chutes was the usual way to use DeepSeek for free in Janitor AI. That is over. If your proxy stopped answering or started asking for credit, this post covers what changed at Chutes, where DeepSeek is still free and how to switch the proxy in Janitor in a few minutes.",
+        "H_CHANGED": "What changed at Chutes",
+        "P_CHANGED": "Chutes removed free access step by step. In its <chutes_news>announcement of February 27, 2026</chutes_news> it said the Early Access perk of 200 free requests per day was no longer sustainable and would be discontinued. TEE models left the perk the same day, and the 200 daily requests on other models lasted only until March 15. Today the <chutes_pricing>Chutes pricing page</chutes_pricing> only describes prepaid credits charged at each model's rate. So using DeepSeek through Chutes now costs money.",
+        "H_FREE": "Where to use DeepSeek for free today",
+        "P_FREE": "On {appName}, every model whose id ends in <c>:free</c> is free, with no credit card and no top up. Which DeepSeek models are free changes with available capacity, so the list below comes straight from our live catalog and shows the ones that are free right now. The paid versions of the same models are on the <models>models page</models> if you want them without a per minute limit.",
+        "H_SETUP": "How to switch the proxy in Janitor AI",
+        "P_SETUP": "<register>Create an account</register> on {appName}. Signing in with Google, Discord or GitHub is fastest. Copy your key from the API keys page. In Janitor, open a chat, click the gear icon, go to API Settings and click Add Configuration. Paste <c>https://api.unorouter.com/v1/chat/completions</c> into Proxy URL, the id of a DeepSeek model from the list above with <c>:free</c> at the end into Model Name, and your key into API Key. Click Add, then Save Settings, and hard refresh with Ctrl+Shift+R. The <janitor>full Janitor AI guide</janitor> shows every field and explains how to fix the common errors.",
+        "H_LIMITS": "The free tier limits",
+        "P_LIMITS": "Each free model allows about one request per minute per account. Send faster and you get a 429 error that starts with Too many requests and says how many seconds to wait, and nothing is charged. Wait that long or switch to another free model, which has its own allowance. Accounts without a linked Discord or GitHub get a lower limit. Link one in <settings>settings</settings> or top up any amount to raise it. Some free models ask for your consent the first time. If a 403 error with a link appears, open the link while logged in to your account and accept once.",
+        "H_OTHERS": "Other free options",
+        "P_OTHERS": "{appName} is not the only way out. OpenRouter also has free models with ids ending in <c>:free</c>, with a <openrouter_limits>limit of 50 requests per day</openrouter_limits> for accounts that bought fewer than 10 credits and 1000 per day after that. Google AI Studio has a <ai_studio>free tier for the Gemini API</ai_studio>, but on that tier your content may be used to improve Google's products. Every service has its own limit, so keeping more than one key at hand helps when one of them runs out.",
+        "CTA": "<register>Create your free account</register>, get the key and follow the <janitor>Janitor AI guide</janitor>. To use DeepSeek outside Janitor, see <post_free_deepseek_api_key>how to get a free DeepSeek API key</post_free_deepseek_api_key>.",
+        "TLDR": "Chutes ended its perk of 200 free requests per day in March 2026 and now charges prepaid credits. To use DeepSeek for free in Janitor AI, create an account on {appName}, copy the key and use the Proxy URL https://api.unorouter.com/v1/chat/completions with a DeepSeek model ending in :free. The limit is about one request per minute per model, with no credit card.",
+        "FAQ_1_Q": "Is Chutes still free?",
+        "FAQ_1_A": "No. The perk of 200 free requests per day ended on March 15, 2026, and the Chutes pricing page now only describes prepaid credits.",
+        "FAQ_2_Q": "How do I use DeepSeek for free in Janitor AI?",
+        "FAQ_2_A": "Create an account on {appName}, copy your key from the API keys page and, in Janitor, use the Proxy URL https://api.unorouter.com/v1/chat/completions with a DeepSeek model whose id ends in :free. No credit card is needed.",
+        "FAQ_3_Q": "What is the free DeepSeek limit on {appName}?",
+        "FAQ_3_A": "About one request per minute per model and account. Accounts without a linked Discord or GitHub get a lower limit, which goes up when you link one or top up any amount."
+      },
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Your 2026 Wrapped is here",
         "META_TITLE": "Your 2026 Wrapped is here",

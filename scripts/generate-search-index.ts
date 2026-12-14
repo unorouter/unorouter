@@ -1,4 +1,8 @@
-import { BLOG_REGISTRY, DOCS_REGISTRY } from "@/i18n/registry";
+import {
+  BLOG_REGISTRY,
+  blogServesLocale,
+  DOCS_REGISTRY,
+} from "@/i18n/registry";
 import { LOCALES, msg, type TranslationKey } from "@/lib/config/constants";
 import type { pathnames } from "@/i18n/routing";
 import { create, insert } from "@orama/orama";
@@ -29,15 +33,14 @@ const DOC_PAGES: IndexPage[] = DOCS_REGISTRY.map((d) => ({
   category: "Docs",
 }));
 
-const BLOG_PAGES: IndexPage[] = BLOG_REGISTRY.map((b) => ({
-  url: `/blog/${b.slug}`,
-  keyPrefix: b.i18nKey,
-  titleKey: msg(`${b.i18nKey}.TITLE`),
-  subtitleKey: msg(`${b.i18nKey}.DESCRIPTION`),
-  category: "Blog",
-}));
-
-const PAGES: IndexPage[] = [...DOC_PAGES, ...BLOG_PAGES];
+const blogPages = (locale: string): IndexPage[] =>
+  BLOG_REGISTRY.filter((b) => blogServesLocale(b, locale)).map((b) => ({
+    url: `/blog/${b.slug}`,
+    keyPrefix: b.i18nKey,
+    titleKey: msg(`${b.i18nKey}.TITLE`),
+    subtitleKey: msg(`${b.i18nKey}.DESCRIPTION`),
+    category: "Blog",
+  }));
 
 function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
   return path
@@ -87,7 +90,7 @@ async function generateSearchIndex() {
     const filePath = join(process.cwd(), "public", "i18n", `${locale}.json`);
     const messages = JSON.parse(readFileSync(filePath, "utf-8"));
 
-    for (const page of PAGES) {
+    for (const page of [...DOC_PAGES, ...blogPages(locale)]) {
       const section = getNestedValue(messages, page.keyPrefix);
       if (!section || typeof section !== "object") {
         error(

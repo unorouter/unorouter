@@ -2,7 +2,11 @@ import {
   COMPARE_PAIRS,
   compareHref,
 } from "@/components/pages/navbar/models/compare/compare-pairs";
-import { BLOG_PAGE_LOCALES, MODEL_PAGE_LOCALES } from "@/lib/seo/metadata";
+import {
+  BLOG_PAGE_LOCALES,
+  blogIndexLocales,
+  MODEL_PAGE_LOCALES,
+} from "@/lib/seo/metadata";
 import { getPathname } from "@/i18n/navigation";
 import {
   BLOG_REGISTRY,
@@ -188,7 +192,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: post.priority,
           changeFrequency: post.changeFrequency,
           lastModified: `blog/${post.slug}`,
-          locales: BLOG_PAGE_LOCALES,
+          locales: blogIndexLocales(post),
         },
       ),
     ),

@@ -1,11 +1,12 @@
 import { BlogPost } from "@/components/pages/blog/blog-post";
 import { faqI18nKey, getPost, translated } from "@/components/pages/blog/posts";
-import { localeUrl } from "@/i18n/navigation";
+import { localeUrl, redirect } from "@/i18n/navigation";
+import { blogServesLocale } from "@/i18n/registry";
 import { APP_VALUES } from "@/lib/config/constants";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { dayjs } from "@/lib/utils/format/date";
 import {
-  BLOG_PAGE_LOCALES,
+  blogIndexLocales,
   getPageMetadata,
   getSeoTimestamps,
   notFoundMetadata,
@@ -27,12 +28,13 @@ interface PageProps {
 export async function generateMetadata(props: PageProps) {
   const params = await props.params;
   const post = getPost(params.slug);
-  if (!post) return notFoundMetadata();
   const locale = await serverLocale(props);
+  if (!post || !blogServesLocale(post, locale)) return notFoundMetadata();
   const t = await getTranslations({ locale });
 
   const text = translated(t, post);
   const ts = getSeoTimestamps(`blog/${post.slug}`);
+  const indexed = blogIndexLocales(post);
 
   return getPageMetadata({
     locale,
@@ -45,8 +47,8 @@ export async function generateMetadata(props: PageProps) {
       publishedTime: dayjs(ts?.published ?? post.date).toISOString(),
       modifiedTime: dayjs(ts?.modified ?? post.date).toISOString(),
     },
-    locales: BLOG_PAGE_LOCALES,
-    robots: BLOG_PAGE_LOCALES.some((l) => l === locale),
+    locales: indexed,
+    robots: indexed.some((l) => l === locale),
   });
 }
 
@@ -56,6 +58,7 @@ export default async function BlogPostPage(props: PageProps) {
   if (!post) notFound();
 
   const locale = await serverLocale(props);
+  if (!blogServesLocale(post, locale)) redirect({ href: "/blog", locale });
   const t = await getTranslations({ locale });
   const ts = getSeoTimestamps(`blog/${post.slug}`);
   const faqKey = faqI18nKey(post);

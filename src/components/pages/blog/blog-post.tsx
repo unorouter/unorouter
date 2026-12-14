@@ -43,8 +43,8 @@ export async function BlogPost(props: BlogPostProps) {
   const faqKey = faqI18nKey(post);
   const tldrKey = tldrI18nKey(post);
   const minutes = estimateReadingMinutes(post.wordCount);
-  const adjacent = getAdjacentPosts(post.slug);
-  const related = getRelatedPosts(post.slug);
+  const adjacent = getAdjacentPosts(post.slug, locale);
+  const related = getRelatedPosts(post.slug, locale);
   const categoryLabel = t(`BLOG.CATEGORY.${upper(post.category)}`);
 
   const tocItems: TOCItemType[] = post.headings.map((h) => ({

@@ -14,7 +14,7 @@ export async function GET(
 ) {
   const locale = await serverLocale(props);
   const t = await getTranslations({ locale });
-  const posts = getAllPostsSorted();
+  const posts = getAllPostsSorted(locale);
   const siteUrl = `${env.siteOrigin}${localeUrl(locale, "/blog")}`;
 
   const feed = new Feed({

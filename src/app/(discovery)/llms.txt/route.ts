@@ -1,6 +1,10 @@
 import { SETUP_GUIDES } from "@/components/pages/docs/setup-guides";
 import { localeUrl } from "@/i18n/navigation";
-import { BLOG_REGISTRY, DOCS_REGISTRY } from "@/i18n/registry";
+import {
+  BLOG_REGISTRY,
+  blogServesLocale,
+  DOCS_REGISTRY,
+} from "@/i18n/registry";
 import { APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { rpc } from "@/lib/rpc";
@@ -60,7 +64,7 @@ export async function GET(request: Request) {
   lines.push("");
 
   lines.push(`## ${t("NAV.BLOG")}`);
-  for (const post of BLOG_REGISTRY) {
+  for (const post of BLOG_REGISTRY.filter((p) => blogServesLocale(p, locale))) {
     const title = t(`${post.i18nKey}.TITLE`, APP_VALUES);
     const note = t(`${post.i18nKey}.DESCRIPTION`, APP_VALUES);
     const url = `${env.siteOrigin}${localeUrl(locale, { pathname: "/blog/[slug]", params: { slug: post.slug } })}`;

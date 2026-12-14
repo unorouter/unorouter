@@ -158,6 +158,24 @@ export const LEGAL_REGISTRY = [
 
 export const BLOG_REGISTRY = [
   {
+    slug: "chutes-ficou-pago-deepseek-gratis",
+    date: "2026-12-14",
+    tags: ["guide", "product"],
+    i18nKey: "BLOG.POSTS.CHUTES_FICOU_PAGO",
+    priority: 0.8,
+    changeFrequency: "weekly",
+    category: "product",
+    wordCount: 700,
+    headings: [
+      { id: "o-que-mudou", i18nLeaf: "H_CHANGED", level: 2 },
+      { id: "deepseek-gratis", i18nLeaf: "H_FREE", level: 2 },
+      { id: "configurar", i18nLeaf: "H_SETUP", level: 2 },
+      { id: "limites", i18nLeaf: "H_LIMITS", level: 2 },
+      { id: "outras-opcoes", i18nLeaf: "H_OTHERS", level: 2 },
+    ],
+    locales: ["pt-BR"],
+  },
+  {
     slug: "free-claude-api",
     date: "2026-12-13",
     tags: ["guide", "product"],
@@ -695,6 +713,13 @@ export const BLOG_REGISTRY = [
 ] as const satisfies readonly BlogEntry[];
 
 export type BlogSlug = (typeof BLOG_REGISTRY)[number]["slug"];
+
+export function blogServesLocale(
+  entry: { slug: string; locales?: readonly string[] },
+  locale: string,
+): boolean {
+  return !entry.locales || entry.locales.includes(locale);
+}
 
 export type SeoTimestampSlug =
   | (typeof DOCS_REGISTRY)[number]["slug"]

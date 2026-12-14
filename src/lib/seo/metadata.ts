@@ -41,13 +41,21 @@ export const BLOG_PAGE_LOCALES = [
   "pt-BR",
 ] as const satisfies readonly Locale[];
 
+// A post written for one market is indexed only in its own languages.
+export function blogIndexLocales(entry: {
+  slug: string;
+  locales?: readonly Locale[];
+}): readonly Locale[] {
+  return entry.locales ?? BLOG_PAGE_LOCALES;
+}
+
 function buildAlternateLanguages(
   locale: Locale,
   href: Pathname,
   locales: readonly Locale[] = routing.locales,
 ): Record<string, string> | undefined {
   // A page outside its own hreflang set would break reciprocity for the whole cluster.
-  if (!locales.includes(locale)) return undefined;
+  if (!locales.includes(locale) || locales.length < 2) return undefined;
   const languages: Record<string, string> = {};
   for (const loc of locales) {
     languages[loc] = getPathname({ locale: loc, href });

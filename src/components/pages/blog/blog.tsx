@@ -10,7 +10,7 @@ import { Icon } from "@/components/ui/icon";
 export async function Blog() {
   const locale = await serverLocale();
   const t = await getTranslations();
-  const posts = getAllPostsSorted();
+  const posts = getAllPostsSorted(locale);
 
   const listPosts = posts.map((post) => {
     const tr = translated(t, post);

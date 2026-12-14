@@ -15,19 +15,24 @@ import { ConsentPerProviderContent } from "@/components/pages/blog/posts/2026-10
 import { QronosJoinsPartnersContent } from "@/components/pages/blog/posts/2026-10-23-qronos-joins-partners-content";
 import { CustomProviderImagesVideosContent } from "@/components/pages/blog/posts/2026-11-24-custom-provider-images-videos-content";
 import {
+  ChutesFicouPagoContent,
   FreeAiApiContent,
   FreeClaudeApiContent,
   FreeDeepseekApiKeyContent,
   UnorouterVsOpenrouterContent,
 } from "@/components/pages/blog/posts/free-api-posts-content";
-import { BLOG_REGISTRY, type BlogSlug } from "@/i18n/registry";
+import {
+  BLOG_REGISTRY,
+  blogServesLocale,
+  type BlogSlug,
+} from "@/i18n/registry";
 import { APP_VALUES } from "@/lib/config/constants";
 import type {
   BlogPost,
   FaqI18nKey,
   TldrI18nKey,
 } from "@/lib/types";
-import type { useTranslations } from "next-intl";
+import type { Locale, useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 
 const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
@@ -50,6 +55,7 @@ const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
   "free-deepseek-api-key": FreeDeepseekApiKeyContent,
   "free-claude-api": FreeClaudeApiContent,
   "unorouter-vs-openrouter": UnorouterVsOpenrouterContent,
+  "chutes-ficou-pago-deepseek-gratis": ChutesFicouPagoContent,
 };
 
 const POSTS: BlogPost<BlogSlug>[] = BLOG_REGISTRY.map((entry) => ({
@@ -62,13 +68,14 @@ const POSTS: BlogPost<BlogSlug>[] = BLOG_REGISTRY.map((entry) => ({
   wordCount: entry.wordCount,
   headings: entry.headings,
   heroImage: "heroImage" in entry ? entry.heroImage : undefined,
+  locales: "locales" in entry ? entry.locales : undefined,
 }));
 
-export function getAllPostsSorted(): BlogPost<BlogSlug>[] {
+export function getAllPostsSorted(locale: Locale): BlogPost<BlogSlug>[] {
   // Build date, not the clock: the clock publishes a scheduled post mid-session.
   const today = process.env.NEXT_PUBLIC_BUILD_DATE ?? "";
   return [...POSTS]
-    .filter((p) => p.date <= today)
+    .filter((p) => p.date <= today && blogServesLocale(p, locale))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -82,6 +89,7 @@ const GEO_SLUGS = [
   "free-deepseek-api-key",
   "free-ai-api",
   "free-claude-api",
+  "chutes-ficou-pago-deepseek-gratis",
 ] as const;
 const GEO_POSTS: ReadonlySet<string> = new Set(GEO_SLUGS);
 
@@ -99,11 +107,14 @@ export function getPost(slug: string): BlogPost<BlogSlug> | undefined {
   return POSTS.find((p) => p.slug === slug);
 }
 
-export function getAdjacentPosts(slug: string): {
+export function getAdjacentPosts(
+  slug: string,
+  locale: Locale,
+): {
   prev: BlogPost<BlogSlug> | null;
   next: BlogPost<BlogSlug> | null;
 } {
-  const sorted = getAllPostsSorted();
+  const sorted = getAllPostsSorted(locale);
   const index = sorted.findIndex((p) => p.slug === slug);
   if (index === -1) return { prev: null, next: null };
   return {
@@ -141,7 +152,11 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
     "claude-opus-4-8-vs-4-6-vs-4-7-roleplay",
     "where-your-requests-go",
   ],
-  "best-janitor-ai-proxy": ["free-deepseek-api-key", "free-ai-api"],
+  "best-janitor-ai-proxy": [
+    "chutes-ficou-pago-deepseek-gratis",
+    "free-deepseek-api-key",
+    "free-ai-api",
+  ],
   "unorouter-vs-litellm": [
     "open-source-openrouter-alternative",
     "what-is-an-llm-gateway",
@@ -152,6 +167,7 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
     "unorouter-vs-openrouter",
   ],
   "free-deepseek-api-key": [
+    "chutes-ficou-pago-deepseek-gratis",
     "free-ai-api",
     "free-claude-api",
     "best-janitor-ai-proxy",
@@ -169,9 +185,13 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
 };
 
 const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
-  "janitor-ai": ["best-janitor-ai-proxy", "free-deepseek-api-key"],
+  "janitor-ai": [
+    "chutes-ficou-pago-deepseek-gratis",
+    "best-janitor-ai-proxy",
+    "free-deepseek-api-key",
+  ],
   sillytavern: ["how-to-connect-any-llm-to-sillytavern"],
-  chub: ["best-janitor-ai-proxy"],
+  chub: ["chutes-ficou-pago-deepseek-gratis", "best-janitor-ai-proxy"],
   nevika: ["how-to-connect-unorouter-to-nevika"],
   librechat: ["free-ai-api"],
   "open-webui": ["free-ai-api"],
@@ -203,25 +223,38 @@ const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
   openclaw: ["free-ai-api"],
 };
 
-function published(slugs: BlogSlug[] | undefined): BlogPost<BlogSlug>[] {
-  const visible = new Set(getAllPostsSorted().map((p) => p.slug));
+function published(
+  slugs: BlogSlug[] | undefined,
+  locale: Locale,
+): BlogPost<BlogSlug>[] {
+  const visible = new Set(getAllPostsSorted(locale).map((p) => p.slug));
   return (slugs ?? [])
     .filter((s) => visible.has(s))
     .map((s) => getPost(s))
     .filter((p): p is BlogPost<BlogSlug> => p !== undefined);
 }
 
-export function getGuideRelatedPosts(guideSlug: string): BlogPost<BlogSlug>[] {
-  return published(GUIDE_RELATED_POSTS[guideSlug]);
+export function getGuideRelatedPosts(
+  guideSlug: string,
+  locale: Locale,
+): BlogPost<BlogSlug>[] {
+  return published(GUIDE_RELATED_POSTS[guideSlug], locale);
 }
 
-export function getRelatedPosts(slug: string, limit = 3): BlogPost<BlogSlug>[] {
+export function getRelatedPosts(
+  slug: string,
+  locale: Locale,
+  limit = 3,
+): BlogPost<BlogSlug>[] {
   const current = getPost(slug);
   if (!current) return [];
-  const pinned = published(RELATED_OVERRIDES[current.slug]);
+  const pinned = published(RELATED_OVERRIDES[current.slug], locale);
   const pinnedSlugs = new Set(pinned.map((p) => p.slug));
   const others = POSTS.filter(
-    (p) => p.slug !== slug && !pinnedSlugs.has(p.slug),
+    (p) =>
+      p.slug !== slug &&
+      !pinnedSlugs.has(p.slug) &&
+      blogServesLocale(p, locale),
   );
 
   const sameCategory = others.filter((p) => p.category === current.category);

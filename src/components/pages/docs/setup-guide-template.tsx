@@ -13,6 +13,7 @@ import { GuideIcon } from "@/components/pages/docs/guide-icon";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import { modelHref } from "@/lib/utils/base";
+import { serverLocale } from "@/lib/utils/server";
 import {
   getCachedFreeChatModels,
   getDocsApiKey,
@@ -59,7 +60,7 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   const faq = guide.faq ?? [];
   const definition = guide.definition;
   const errors = guide.errors;
-  const relatedPosts = getGuideRelatedPosts(guide.slug);
+  const relatedPosts = getGuideRelatedPosts(guide.slug, await serverLocale());
 
   const fullUrl = guide.apiPath
     ? `${guide.baseUrl}${guide.apiPath}`

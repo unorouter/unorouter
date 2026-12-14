@@ -21,7 +21,7 @@ import type { SQL } from "drizzle-orm";
 import type { SQLiteColumn, SQLiteTable } from "drizzle-orm/sqlite-core";
 import type { SqliteRemoteDatabase } from "drizzle-orm/sqlite-proxy";
 import type { MetadataRoute } from "next";
-import type { useTranslations } from "next-intl";
+import type { Locale, useTranslations } from "next-intl";
 import type { ComponentType, CSSProperties } from "react";
 
 export type TranslationKey = Parameters<
@@ -284,6 +284,7 @@ export type BlogPost<Slug extends string = string> = {
   wordCount: number;
   headings: readonly BlogHeading[];
   heroImage?: string;
+  locales?: readonly Locale[];
 };
 
 export type BlogListPost = {
@@ -340,6 +341,7 @@ export type BlogEntry = {
   wordCount: number;
   headings: readonly BlogHeading[];
   heroImage?: string;
+  locales?: readonly Locale[];
 };
 
 type ExportRow = Record<string, unknown> & { id: string };

@@ -37,7 +37,7 @@ export default async function BlogPage(props: {
 }) {
   const locale = await serverLocale(props);
   const t = await getTranslations({ locale });
-  const posts = getAllPostsSorted();
+  const posts = getAllPostsSorted(locale);
 
   return (
     <>

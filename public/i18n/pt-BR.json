@@ -656,6 +656,32 @@
       "guide": "guia"
     },
     "POSTS": {
+      "CHUTES_FICOU_PAGO": {
+        "TITLE": "Chutes ficou pago? Alternativas grátis para DeepSeek no Janitor AI",
+        "META_TITLE": "Chutes ficou pago? DeepSeek grátis no Janitor AI",
+        "DESCRIPTION": "O Chutes acabou com o acesso grátis ao DeepSeek. Veja o que mudou, onde ainda dá para usar DeepSeek de graça no Janitor AI, como trocar o proxy em 2 minutos e quais outras opções grátis existem.",
+        "META_DESCRIPTION": "O Chutes não tem mais plano grátis. Veja como usar DeepSeek grátis no Janitor AI com o {appName}, o limite real e outras alternativas grátis.",
+        "AUTHOR": "Equipe {appName}",
+        "INTRO": "Por muito tempo o Chutes foi o jeito mais comum de usar DeepSeek de graça no Janitor AI. Isso acabou. Se o seu proxy parou de responder ou começou a pedir crédito, aqui você vê o que mudou no Chutes, onde ainda dá para usar DeepSeek grátis e como trocar o proxy no Janitor em poucos minutos.",
+        "H_CHANGED": "O que mudou no Chutes",
+        "P_CHANGED": "O Chutes foi tirando o acesso grátis aos poucos. No <chutes_news>comunicado de 27 de fevereiro de 2026</chutes_news>, ele avisou que o benefício Early Access, com 200 requisições grátis por dia, não era mais sustentável e seria encerrado. Os modelos TEE saíram desse benefício no mesmo dia, e as 200 requisições diárias nos outros modelos valeram só até 15 de março. Hoje a <chutes_pricing>página de preços do Chutes</chutes_pricing> fala apenas de créditos pré-pagos, descontados pelo preço de cada modelo. Ou seja, para usar DeepSeek pelo Chutes agora é preciso pagar.",
+        "H_FREE": "Onde usar DeepSeek grátis hoje",
+        "P_FREE": "No {appName}, todo modelo cujo id termina em <c>:free</c> é grátis, sem cartão de crédito e sem recarga. Quais modelos DeepSeek estão grátis muda conforme a capacidade disponível, por isso a lista abaixo vem direto do nosso catálogo ao vivo e mostra os que estão grátis agora. As versões pagas dos mesmos modelos ficam na <models>página de modelos</models>, caso você queira usar sem limite por minuto.",
+        "H_SETUP": "Como trocar o proxy no Janitor AI",
+        "P_SETUP": "<register>Crie uma conta</register> no {appName}. O mais rápido é entrar com Google, Discord ou GitHub. Copie sua chave na página Chaves API. No Janitor, abra um chat, clique na engrenagem, entre em API Settings e clique em Add Configuration. Em Proxy URL cole <c>https://api.unorouter.com/v1/chat/completions</c>, em Model Name cole o id de um modelo DeepSeek da lista acima, com o <c>:free</c> no final, e em API Key cole a sua chave. Clique em Add, depois em Save Settings, e faça um hard refresh com Ctrl+Shift+R. O <janitor>guia completo do Janitor AI</janitor> mostra cada campo e explica como resolver os erros mais comuns.",
+        "H_LIMITS": "Os limites do plano grátis",
+        "P_LIMITS": "Cada modelo grátis permite cerca de uma requisição por minuto por conta. Se você mandar mais rápido, recebe um erro 429 que começa com Too many requests e diz em quantos segundos tentar de novo, e nada é cobrado. Espere esse tempo ou troque para outro modelo grátis, que tem a própria cota. Contas sem Discord ou GitHub vinculado têm um limite menor. Vincule um deles nas <settings>configurações</settings> ou faça uma recarga de qualquer valor para aumentar o limite. Alguns modelos grátis pedem seu consentimento na primeira vez. Se aparecer um erro 403 com um link, abra o link logado na sua conta e aceite uma vez.",
+        "H_OTHERS": "Outras opções grátis",
+        "P_OTHERS": "O {appName} não é a única saída. O OpenRouter também tem modelos grátis com id terminado em <c>:free</c>, com <openrouter_limits>limite de 50 requisições por dia</openrouter_limits> para quem comprou menos de 10 créditos e de 1000 por dia a partir daí. O Google AI Studio tem um <ai_studio>nível gratuito da API do Gemini</ai_studio>, mas nesse nível o conteúdo pode ser usado para melhorar os produtos do Google. Cada serviço tem o próprio limite, então ter mais de uma chave à mão ajuda quando um deles chega no teto.",
+        "CTA": "<register>Crie sua conta grátis</register>, pegue a chave e siga o <janitor>guia do Janitor AI</janitor>. Para usar DeepSeek fora do Janitor, veja <post_free_deepseek_api_key>como conseguir uma API key da DeepSeek grátis</post_free_deepseek_api_key>.",
+        "TLDR": "O Chutes encerrou o benefício de 200 requisições grátis por dia em março de 2026 e hoje cobra créditos pré-pagos. Para usar DeepSeek grátis no Janitor AI, crie uma conta no {appName}, copie a chave e use a Proxy URL https://api.unorouter.com/v1/chat/completions com um modelo DeepSeek terminado em :free. O limite é de cerca de uma requisição por minuto por modelo, sem cartão de crédito.",
+        "FAQ_1_Q": "O Chutes ainda é grátis?",
+        "FAQ_1_A": "Não. O benefício de 200 requisições grátis por dia terminou em 15 de março de 2026, e a página de preços do Chutes hoje só fala de créditos pré-pagos.",
+        "FAQ_2_Q": "Como usar DeepSeek grátis no Janitor AI?",
+        "FAQ_2_A": "Crie uma conta no {appName}, copie sua chave na página Chaves API e, no Janitor, use a Proxy URL https://api.unorouter.com/v1/chat/completions com um modelo DeepSeek cujo id termina em :free. Não precisa de cartão de crédito.",
+        "FAQ_3_Q": "Qual é o limite do DeepSeek grátis no {appName}?",
+        "FAQ_3_A": "Cerca de uma requisição por minuto por modelo e conta. Contas sem Discord ou GitHub vinculado têm um limite menor, que sobe quando você vincula um deles ou faz uma recarga de qualquer valor."
+      },
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Sua retrospectiva de 2026 chegou",
         "META_TITLE": "Sua retrospectiva de 2026 chegou",
