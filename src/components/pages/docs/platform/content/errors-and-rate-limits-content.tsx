@@ -1,4 +1,5 @@
 import {
+  DocAppLink,
   DocCode,
   DocImage,
   DocKbd,
@@ -73,6 +74,14 @@ export async function ErrorsAndRateLimitsContent() {
         <p>{k("P_FREE_MODEL_LIMIT_1")}</p>
         <DocCode code={RATE_LIMIT_HEADERS} lang="text" />
         <p>{k("P_FREE_MODEL_LIMIT_2")}</p>
+        <p>
+          {t.rich(docKey(P, "P_FREE_MODEL_LIMIT_TAG"), {
+            ...APP_VALUES,
+            discord: (chunks) => (
+              <DocAppLink href="/discord">{chunks}</DocAppLink>
+            ),
+          })}
+        </p>
       </DocSection>
       <DocSection id="trial-caps" title={k("H_TRIAL_CAPS")}>
         <p>{k("P_TRIAL_CAPS_1")}</p>

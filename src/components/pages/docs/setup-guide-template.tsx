@@ -478,7 +478,17 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                     {t(item.titleKey, APP_VALUES)}
                   </h3>
                   <p className="text-muted-foreground text-sm">
-                    {t(item.bodyKey, APP_VALUES)}
+                    {t.rich(item.bodyKey, {
+                      ...APP_VALUES,
+                      discord: (chunks) => (
+                        <Link
+                          href="/discord"
+                          className="underline underline-offset-4"
+                        >
+                          {chunks}
+                        </Link>
+                      ),
+                    })}
                   </p>
                 </div>
               ))}
