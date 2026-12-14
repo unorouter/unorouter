@@ -162,7 +162,8 @@ function buildHealthMap(
       // Uptime comes from channel transition history, so a group with no
       // recorded flips has none rather than 0%.
       uptimePct: g.uptime_percent ?? null,
-      cacheHitPct: g.cache_hit_percent ?? null,
+      // A lane that never reported a cache read shows no data, like uptime.
+      cacheHitPct: g.cache_hit_percent || null,
     });
   return map;
 }

@@ -1407,6 +1407,7 @@
     "AT_CAPACITY_BODY": "Every upstream provider has hit its rate limit. The model comes back automatically once limits lift, usually within hours. Try again in a little while or switch to another model.",
     "OWN_PURPOSE_TITLE": "Some providers of this model keep or train on your inputs",
     "OWN_PURPOSE_BODY": "At least one provider of this model keeps your inputs, uses them for its own purposes such as training AI models, or has not said what it does with them. Do not enter personal data of others or sensitive data. You can object at any time in your account settings or via \"Manage consents\" in the chat.",
+    "OWN_PURPOSE_BODY_SHORT": "Do not enter personal data of others or sensitive data. You can object at any time in your account settings or via \"Manage consents\" in the chat.",
     "OFFLINE_REQUEST_CTA": "Request this model on Discord",
     "OVERVIEW_TAB": "Overview",
     "API_TAB": "API",

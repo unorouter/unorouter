@@ -1381,6 +1381,7 @@
     "AT_CAPACITY_BODY": "Każdy dostawca nadrzędny osiągnął swój limit szybkości. Model wraca automatycznie, gdy limity ustąpią, zwykle w ciągu kilku godzin. Spróbuj ponownie za chwilę albo przełącz się na inny model.",
     "OWN_PURPOSE_TITLE": "Niektórzy dostawcy tego modelu przechowują Twoje dane wejściowe lub trenują na nich",
     "OWN_PURPOSE_BODY": "Co najmniej jeden dostawca tego modelu przechowuje Twoje dane wejściowe, wykorzystuje je do własnych celów, np. do trenowania modeli AI, albo nie podał, co z nimi robi. Nie wprowadzaj danych osobowych osób trzecich ani danych wrażliwych. Możesz w każdej chwili wnieść sprzeciw w ustawieniach konta lub przez „Zarządzaj zgodami” w czacie.",
+    "OWN_PURPOSE_BODY_SHORT": "Nie wprowadzaj danych osobowych osób trzecich ani danych wrażliwych. Możesz w każdej chwili wnieść sprzeciw w ustawieniach konta lub przez „Zarządzaj zgodami” w czacie.",
     "OFFLINE_REQUEST_CTA": "Poproś o ten model na Discordzie",
     "OVERVIEW_TAB": "Przegląd",
     "API_TAB": "API",

@@ -1381,6 +1381,7 @@
     "AT_CAPACITY_BODY": "Setiap penyedia upstream telah mencapai batas lajunya. Model kembali otomatis begitu batasnya longgar, biasanya dalam hitungan jam. Coba lagi sebentar lagi atau beralih ke model lain.",
     "OWN_PURPOSE_TITLE": "Beberapa penyedia model ini menyimpan input Anda atau melatih model dengannya",
     "OWN_PURPOSE_BODY": "Setidaknya satu penyedia model ini menyimpan input Anda, menggunakannya untuk tujuannya sendiri seperti melatih model AI, atau tidak menjelaskan apa yang dilakukannya dengan input tersebut. Jangan masukkan data pribadi orang lain atau data sensitif. Anda dapat mengajukan keberatan kapan saja di pengaturan akun atau melalui \"Kelola persetujuan\" di chat.",
+    "OWN_PURPOSE_BODY_SHORT": "Jangan masukkan data pribadi orang lain atau data sensitif. Anda dapat mengajukan keberatan kapan saja di pengaturan akun atau melalui \"Kelola persetujuan\" di chat.",
     "OFFLINE_REQUEST_CTA": "Minta model ini di Discord",
     "OVERVIEW_TAB": "Ikhtisar",
     "API_TAB": "API",

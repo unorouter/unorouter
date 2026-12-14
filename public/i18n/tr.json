@@ -1381,6 +1381,7 @@
     "AT_CAPACITY_BODY": "Her üst akış sağlayıcısı hız sınırına ulaştı. Sınırlar kalkınca model otomatik olarak geri gelir, genellikle birkaç saat içinde. Biraz sonra tekrar deneyin ya da başka bir modele geçin.",
     "OWN_PURPOSE_TITLE": "Bu modelin bazı sağlayıcıları girdilerinizi saklar veya onlarla eğitim yapar",
     "OWN_PURPOSE_BODY": "Bu modelin en az bir sağlayıcısı girdilerinizi saklar, yapay zeka modeli eğitmek gibi kendi amaçları için kullanır ya da onlarla ne yaptığını belirtmemiştir. Üçüncü kişilerin kişisel verilerini veya hassas veriler girmeyin. Hesap ayarlarınızdan veya sohbetteki \"Onayları yönet\" bölümünden istediğiniz zaman itiraz edebilirsiniz.",
+    "OWN_PURPOSE_BODY_SHORT": "Üçüncü kişilerin kişisel verilerini veya hassas veriler girmeyin. Hesap ayarlarınızdan veya sohbetteki \"Onayları yönet\" bölümünden istediğiniz zaman itiraz edebilirsiniz.",
     "OFFLINE_REQUEST_CTA": "Bu modeli Discord'da iste",
     "OVERVIEW_TAB": "Genel bakış",
     "API_TAB": "API",

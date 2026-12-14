@@ -13,23 +13,25 @@ export async function OwnPurposeNotice(props: {
     (p) => p.prompts === "none",
   ).length;
   return (
-    <div className="border-warning/40 bg-warning/10 mt-6 flex max-w-2xl items-start gap-3 rounded-lg border p-4 text-left">
-      <Icon name="brain" className="text-warning mt-0.5 h-5 w-5 shrink-0" />
-      <div className="space-y-2 text-sm">
-        <p className="font-semibold">{t("MODEL_PAGE.OWN_PURPOSE_TITLE")}</p>
-        <p className="text-foreground/70">{t("MODEL_PAGE.OWN_PURPOSE_BODY")}</p>
-        <p className="text-foreground/90">
+    <div className="border-warning/40 bg-warning/10 mt-4 flex max-w-3xl items-start gap-2.5 rounded-md border px-3 py-2 text-left text-xs leading-relaxed">
+      <Icon name="brain" className="text-warning mt-0.5 h-4 w-4 shrink-0" />
+      <p className="text-foreground/75">
+        <span className="text-foreground font-semibold">
+          {t("MODEL_PAGE.OWN_PURPOSE_TITLE")}
+        </span>{" "}
+        {t("MODEL_PAGE.OWN_PURPOSE_BODY_SHORT")}{" "}
+        <span className="text-foreground/90">
           {answerOnly > 0
             ? t("MODEL_PAGE.OWN_PURPOSE_OBJECT_OK", { count: answerOnly })
             : t("MODEL_PAGE.OWN_PURPOSE_OBJECT_BLOCKED")}
-        </p>
+        </span>{" "}
         <Link
           href="/privacy"
-          className="text-foreground hover:text-warning inline-flex items-center gap-1.5 font-medium"
+          className="text-foreground hover:text-warning font-medium underline underline-offset-2"
         >
           {t("CONSENT.PRIVACY_LINK")}
         </Link>
-      </div>
+      </p>
     </div>
   );
 }

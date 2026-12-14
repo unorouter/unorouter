@@ -1381,6 +1381,7 @@
     "AT_CAPACITY_BODY": "Chaque fournisseur amont a atteint sa limite de débit. Le modèle revient automatiquement dès que les limites se lèvent, généralement en quelques heures. Réessayez dans un moment ou passez à un autre modèle.",
     "OWN_PURPOSE_TITLE": "Certains fournisseurs de ce modèle conservent vos saisies ou s’en servent pour l’entraînement",
     "OWN_PURPOSE_BODY": "Au moins un fournisseur de ce modèle conserve vos saisies, les utilise à ses propres fins, par exemple pour entraîner des modèles d’IA, ou n’a pas indiqué ce qu’il en fait. Ne saisissez pas de données personnelles de tiers ni de données sensibles. Vous pouvez vous y opposer à tout moment dans les paramètres de votre compte ou via « Gérer les consentements » dans le chat.",
+    "OWN_PURPOSE_BODY_SHORT": "Ne saisissez pas de données personnelles de tiers ni de données sensibles. Vous pouvez vous y opposer à tout moment dans les paramètres de votre compte ou via « Gérer les consentements » dans le chat.",
     "OFFLINE_REQUEST_CTA": "Demander ce modèle sur Discord",
     "OVERVIEW_TAB": "Aperçu",
     "API_TAB": "API",

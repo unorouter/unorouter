@@ -1381,6 +1381,7 @@
     "AT_CAPACITY_BODY": "Jeder Upstream-Anbieter hat sein Ratenlimit erreicht. Das Modell kommt automatisch zurück, sobald die Limits fallen, meist innerhalb von Stunden. Versuche es später erneut oder wechsle zu einem anderen Modell.",
     "OWN_PURPOSE_TITLE": "Einige Anbieter dieses Modells speichern deine Eingaben oder trainieren damit",
     "OWN_PURPOSE_BODY": "Mindestens ein Anbieter dieses Modells speichert deine Eingaben, nutzt sie für eigene Zwecke wie das Training von KI-Modellen oder hat nicht angegeben, was er damit macht. Gib keine personenbezogenen Daten Dritter und keine sensiblen Daten ein. Du kannst jederzeit in deinen Kontoeinstellungen oder über „Einwilligungen verwalten“ im Chat widersprechen.",
+    "OWN_PURPOSE_BODY_SHORT": "Gib keine personenbezogenen Daten Dritter und keine sensiblen Daten ein. Du kannst jederzeit in deinen Kontoeinstellungen oder über „Einwilligungen verwalten“ im Chat widersprechen.",
     "OFFLINE_REQUEST_CTA": "Dieses Modell auf Discord anfragen",
     "OVERVIEW_TAB": "Übersicht",
     "API_TAB": "API",
