@@ -2556,6 +2556,6 @@ export const FOOTER_TEXT_LINKS = [
     label: "Agent Skills Hub",
     follow: true,
   },
-  { href: "https://ai-tower.io", label: "AI Tower" },
+  { href: "https://ai-tower.io/product/unorouter/", label: "AI Tower" },
   { href: "https://aixlist.com/", label: "AIXList", follow: true },
 ] as const;
