@@ -2023,7 +2023,17 @@
       "TERMUX_STEP_5_TITLE": "Start SillyTavern",
       "TERMUX_STEP_5_DESC": "Open http://127.0.0.1:8000 in your phone browser and follow the setup steps above. Keep Termux running in the background while you chat. To start it again later, run these two commands.",
       "TERMUX_STEP_6_TITLE": "Update SillyTavern",
-      "TERMUX_STEP_6_DESC": "Run this whenever you want the newest version. Your characters and chats are kept."
+      "TERMUX_STEP_6_DESC": "Run this whenever you want the newest version. Your characters and chats are kept.",
+      "EXTENSION": {
+        "TITLE": "One click setup with the {appName} extension",
+        "DESC": "On SillyTavern 1.20.0 or newer, or on its staging branch, the <repo>{appName} extension for SillyTavern</repo> adds {appName} by name, so the URL and the model list are already set up. Version 1.19 and older cannot load it, so use the manual setup below there.",
+        "STEP_1_TITLE": "Install the extension",
+        "STEP_1_DESC": "In SillyTavern, open Extensions, click Install extension, paste this URL and confirm.",
+        "STEP_2_TITLE": "Pick {appName} as the source",
+        "STEP_2_DESC": "Open API Connections and set API to Chat Completion. In the Chat Completion Source dropdown, choose {appName} in the Custom Providers group.",
+        "STEP_3_TITLE": "Paste your key and connect",
+        "STEP_3_DESC": "Paste your API key, which starts with sk-, click Connect and choose a model. free-auto is preselected and sends each message to whichever free model has room."
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2155,7 +2165,19 @@
       "GOTCHA_1": "Uncheck Autofill Request URL before pasting anything. While on, RisuAI rewrites your URL to its own default and silently breaks the connection.",
       "GOTCHA_2": "Autofill Request URL is a global Advanced Settings toggle, so it applies to every custom model slot. If a working setup stops responding, check it there.",
       "GOTCHA_3": "The key goes in Key/Password. To send an extra header instead, use Additional Parameters with the header::Authorization syntax.",
-      "GOTCHA_4": "Custom Models has no model dropdown. Copy-paste the exact model name from {appName}''s models page instead of retyping it."
+      "GOTCHA_4": "Custom Models has no model dropdown. Copy-paste the exact model name from {appName}''s models page instead of retyping it.",
+      "PLUGIN": {
+        "TITLE": "Setup with the {appName} plugin",
+        "DESC": "The <repo>{appName} plugin for RisuAI</repo> adds {appName} models as providers, with free-auto and every free model listed by default. RisuAI checks the repository for new versions of the plugin. The manual OpenAI compatible setup below keeps working without it.",
+        "STEP_1_TITLE": "Download the plugin",
+        "STEP_1_DESC": "Download unorouter.js from the plugin repository with this link.",
+        "STEP_2_TITLE": "Import it in RisuAI",
+        "STEP_2_DESC": "Open Settings, then Plugins, import unorouter.js and confirm the prompt. Paste your API key, which starts with sk-, into the plugin's api_key field.",
+        "STEP_3_TITLE": "Pick a model",
+        "STEP_3_DESC": "Open Settings, then Chat Bot, and pick a model from the Plugins group, for example the {appName} free-auto entry.",
+        "STEP_4_TITLE": "Allow it once",
+        "STEP_4_DESC": "Send a message. RisuAI asks once whether the plugin may act as a provider. Answer yes."
+      }
     },
     "CHUB": {
       "META": {

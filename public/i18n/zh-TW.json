@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "啟動 SillyTavern",
       "TERMUX_STEP_5_DESC": "在手機瀏覽器中開啟 http://127.0.0.1:8000，然後依照上方的設定步驟操作。聊天時請讓 Termux 在背景持續執行。之後要再次啟動，執行這兩個指令即可。",
       "TERMUX_STEP_6_TITLE": "更新 SillyTavern",
-      "TERMUX_STEP_6_DESC": "想要最新版本時執行此指令。你的角色和聊天紀錄都會保留。"
+      "TERMUX_STEP_6_DESC": "想要最新版本時執行此指令。你的角色和聊天紀錄都會保留。",
+      "EXTENSION": {
+        "TITLE": "使用 {appName} 擴充功能一鍵設定",
+        "DESC": "在 SillyTavern 1.20.0 或更新版本，或其 staging 分支上，<repo>SillyTavern 的 {appName} 擴充功能</repo>會依名稱加入 {appName}，網址與模型清單都已預先設定好。1.19 及更舊的版本無法載入此擴充功能，請改用下方的手動設定。",
+        "STEP_1_TITLE": "安裝擴充功能",
+        "STEP_1_DESC": "在 SillyTavern 中開啟 Extensions，點選 Install extension，貼上此網址並確認。",
+        "STEP_2_TITLE": "選擇 {appName} 作為來源",
+        "STEP_2_DESC": "開啟 API Connections，將 API 設為 Chat Completion。在 Chat Completion Source 下拉式選單中，選擇 Custom Providers 群組下的 {appName}。",
+        "STEP_3_TITLE": "貼上金鑰並連線",
+        "STEP_3_DESC": "貼上以 sk- 開頭的 API 金鑰，點選 Connect 並挑選模型。free-auto 已預先選取，會把每則訊息送到目前還有空位的免費模型。"
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "在貼上任何內容之前，先取消勾選 Autofill Request URL。它開著時，RisuAI 會把你的網址改寫成自己的預設值，並在無聲無息中弄壞連線。",
       "GOTCHA_2": "Autofill Request URL 是 Advanced Settings 中的全域開關，因此會套用到每一個自訂模型欄位。如果原本正常的設定突然沒有回應，請到那裡檢查這個開關。",
       "GOTCHA_3": "金鑰要填在 Key/Password 中。如果想改為送出一個額外的標頭，請在 Additional Parameters 中使用 header::Authorization 語法。",
-      "GOTCHA_4": "Custom Models 沒有模型下拉選單。請從 {appName} 的模型頁面複製貼上精確的模型名稱，不要手動重打。"
+      "GOTCHA_4": "Custom Models 沒有模型下拉選單。請從 {appName} 的模型頁面複製貼上精確的模型名稱，不要手動重打。",
+      "PLUGIN": {
+        "TITLE": "使用 {appName} 外掛設定",
+        "DESC": "<repo>RisuAI 的 {appName} 外掛</repo>會把 {appName} 模型新增為供應商，並預設列出 free-auto 與所有免費模型。RisuAI 會在儲存庫中檢查外掛的新版本。即使不用外掛，下方的手動 OpenAI 相容設定也照樣可用。",
+        "STEP_1_TITLE": "下載外掛",
+        "STEP_1_DESC": "透過這個連結從外掛儲存庫下載 unorouter.js。",
+        "STEP_2_TITLE": "匯入到 RisuAI",
+        "STEP_2_DESC": "開啟 Settings，接著進入 Plugins，匯入 unorouter.js 並確認提示。把以 sk- 開頭的 API 金鑰貼到外掛的 api_key 欄位中。",
+        "STEP_3_TITLE": "選擇模型",
+        "STEP_3_DESC": "開啟 Settings，接著進入 Chat Bot，從 Plugins 群組中選擇一個模型，例如 {appName} free-auto 項目。",
+        "STEP_4_TITLE": "授權一次",
+        "STEP_4_DESC": "傳送一則訊息。RisuAI 會詢問一次是否允許該外掛作為供應商運作。選擇是即可。"
+      }
     },
     "CHUB": {
       "META": {

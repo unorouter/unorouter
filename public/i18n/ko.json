@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "SillyTavern 실행",
       "TERMUX_STEP_5_DESC": "휴대폰 브라우저에서 http://127.0.0.1:8000 을 열고 위의 설정 단계를 따르세요. 채팅하는 동안 Termux를 백그라운드에서 계속 실행해 두세요. 나중에 다시 시작하려면 이 두 명령을 실행하면 됩니다.",
       "TERMUX_STEP_6_TITLE": "SillyTavern 업데이트",
-      "TERMUX_STEP_6_DESC": "최신 버전이 필요할 때 실행하세요. 캐릭터와 채팅은 그대로 유지됩니다."
+      "TERMUX_STEP_6_DESC": "최신 버전이 필요할 때 실행하세요. 캐릭터와 채팅은 그대로 유지됩니다.",
+      "EXTENSION": {
+        "TITLE": "{appName} 확장 프로그램으로 원클릭 설정",
+        "DESC": "SillyTavern 1.20.0 이상이나 staging 브랜치에서는 <repo>SillyTavern용 {appName} 확장 프로그램</repo>이 {appName}을 이름으로 추가하므로 URL과 모델 목록이 이미 설정되어 있습니다. 1.19 이하 버전은 이를 불러올 수 없으니 아래의 수동 설정을 사용하세요.",
+        "STEP_1_TITLE": "확장 프로그램 설치",
+        "STEP_1_DESC": "SillyTavern에서 Extensions를 열고 Install extension을 클릭한 뒤 이 URL을 붙여 넣고 확인하세요.",
+        "STEP_2_TITLE": "소스로 {appName} 선택",
+        "STEP_2_DESC": "API Connections를 열고 API를 Chat Completion으로 설정하세요. Chat Completion Source 드롭다운의 Custom Providers 그룹에서 {appName}을 선택하세요.",
+        "STEP_3_TITLE": "키를 붙여 넣고 연결",
+        "STEP_3_DESC": "sk-로 시작하는 API 키를 붙여 넣고 Connect를 클릭한 뒤 모델을 고르세요. free-auto가 미리 선택되어 있으며, 각 메시지를 여유가 있는 무료 모델로 보냅니다."
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "무엇이든 붙여 넣기 전에 Autofill Request URL을 끄세요. 켜져 있는 동안 RisuAI는 URL을 자체 기본값으로 고쳐 써서 연결을 조용히 망가뜨립니다.",
       "GOTCHA_2": "Autofill Request URL은 Advanced Settings의 전역 토글이라 모든 사용자 지정 모델 슬롯에 적용됩니다. 잘 되던 설정이 갑자기 응답하지 않으면 그곳을 확인하세요.",
       "GOTCHA_3": "키는 Key/Password에 넣습니다. 대신 추가 헤더를 보내려면 Additional Parameters에서 header::Authorization 문법을 사용하세요.",
-      "GOTCHA_4": "Custom Models에는 모델 드롭다운이 없습니다. 직접 타이핑하지 말고 {appName} 모델 페이지에서 정확한 모델 이름을 복사해 붙여 넣으세요."
+      "GOTCHA_4": "Custom Models에는 모델 드롭다운이 없습니다. 직접 타이핑하지 말고 {appName} 모델 페이지에서 정확한 모델 이름을 복사해 붙여 넣으세요.",
+      "PLUGIN": {
+        "TITLE": "{appName} 플러그인으로 설정하기",
+        "DESC": "<repo>RisuAI용 {appName} 플러그인</repo>은 {appName} 모델을 제공자로 추가하며, free-auto와 모든 무료 모델이 기본으로 목록에 들어갑니다. RisuAI는 저장소에서 플러그인의 새 버전을 확인합니다. 아래의 수동 OpenAI 호환 설정은 플러그인 없이도 계속 작동합니다.",
+        "STEP_1_TITLE": "플러그인 다운로드",
+        "STEP_1_DESC": "이 링크로 플러그인 저장소에서 unorouter.js를 다운로드하세요.",
+        "STEP_2_TITLE": "RisuAI로 가져오기",
+        "STEP_2_DESC": "Settings를 열고 이어서 Plugins를 연 뒤 unorouter.js를 가져오고 확인 창을 승인하세요. sk-로 시작하는 API 키를 플러그인의 api_key 칸에 붙여 넣으세요.",
+        "STEP_3_TITLE": "모델 고르기",
+        "STEP_3_DESC": "Settings를 열고 이어서 Chat Bot을 연 뒤 Plugins 그룹에서 모델을 고르세요. 예를 들어 {appName} free-auto 항목입니다.",
+        "STEP_4_TITLE": "한 번만 허용하기",
+        "STEP_4_DESC": "메시지를 보내세요. RisuAI가 플러그인이 제공자로 동작해도 되는지 한 번 묻습니다. 예라고 답하세요."
+      }
     },
     "CHUB": {
       "META": {

@@ -49,6 +49,12 @@ export interface SetupGuide {
     descKey: TranslationKey;
     steps: SetupStep[];
   };
+  extension?: {
+    titleKey: TranslationKey;
+    descKey: TranslationKey;
+    href: string;
+    steps: SetupStep[];
+  };
   /** Short definition shown above the overview, also emitted as FAQ schema. */
   definition?: { titleKey: TranslationKey; bodyKey: TranslationKey };
   gotchaKeys?: TranslationKey[];
@@ -856,6 +862,29 @@ Function Call Type: Tool Call`,
         bodyKey: "DOCS.SILLYTAVERN.STEP_6_DESC",
       },
     ],
+    extension: {
+      titleKey: "DOCS.SILLYTAVERN.EXTENSION.TITLE",
+      descKey: "DOCS.SILLYTAVERN.EXTENSION.DESC",
+      href: "https://github.com/unorouter/sillytavern-unorouter",
+      steps: [
+        {
+          titleKey: "DOCS.SILLYTAVERN.EXTENSION.STEP_1_TITLE",
+          bodyKey: "DOCS.SILLYTAVERN.EXTENSION.STEP_1_DESC",
+          code: {
+            lang: "text",
+            value: "https://github.com/unorouter/sillytavern-unorouter",
+          },
+        },
+        {
+          titleKey: "DOCS.SILLYTAVERN.EXTENSION.STEP_2_TITLE",
+          bodyKey: "DOCS.SILLYTAVERN.EXTENSION.STEP_2_DESC",
+        },
+        {
+          titleKey: "DOCS.SILLYTAVERN.EXTENSION.STEP_3_TITLE",
+          bodyKey: "DOCS.SILLYTAVERN.EXTENSION.STEP_3_DESC",
+        },
+      ],
+    },
     install: {
       titleKey: "DOCS.SILLYTAVERN.TERMUX_TITLE",
       descKey: "DOCS.SILLYTAVERN.TERMUX_DESC",
@@ -1112,6 +1141,34 @@ Function Call Type: Tool Call`,
         bodyKey: "DOCS.RISUAI.STEP_6_DESC",
       },
     ],
+    extension: {
+      titleKey: "DOCS.RISUAI.PLUGIN.TITLE",
+      descKey: "DOCS.RISUAI.PLUGIN.DESC",
+      href: "https://github.com/unorouter/risu-unorouter-plugin",
+      steps: [
+        {
+          titleKey: "DOCS.RISUAI.PLUGIN.STEP_1_TITLE",
+          bodyKey: "DOCS.RISUAI.PLUGIN.STEP_1_DESC",
+          code: {
+            lang: "text",
+            value:
+              "https://github.com/unorouter/risu-unorouter-plugin/raw/main/unorouter.js",
+          },
+        },
+        {
+          titleKey: "DOCS.RISUAI.PLUGIN.STEP_2_TITLE",
+          bodyKey: "DOCS.RISUAI.PLUGIN.STEP_2_DESC",
+        },
+        {
+          titleKey: "DOCS.RISUAI.PLUGIN.STEP_3_TITLE",
+          bodyKey: "DOCS.RISUAI.PLUGIN.STEP_3_DESC",
+        },
+        {
+          titleKey: "DOCS.RISUAI.PLUGIN.STEP_4_TITLE",
+          bodyKey: "DOCS.RISUAI.PLUGIN.STEP_4_DESC",
+        },
+      ],
+    },
     gotchaKeys: [
       "DOCS.RISUAI.GOTCHA_1",
       "DOCS.RISUAI.GOTCHA_2",

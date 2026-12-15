@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "شغّل SillyTavern",
       "TERMUX_STEP_5_DESC": "افتح http://127.0.0.1:8000 في متصفح هاتفك واتبع خطوات الإعداد أعلاه. اترك Termux يعمل في الخلفية أثناء الدردشة. لتشغيله مرة أخرى لاحقًا، نفّذ هذين الأمرين.",
       "TERMUX_STEP_6_TITLE": "حدّث SillyTavern",
-      "TERMUX_STEP_6_DESC": "نفّذ هذا متى أردت أحدث إصدار. تبقى شخصياتك ومحادثاتك كما هي."
+      "TERMUX_STEP_6_DESC": "نفّذ هذا متى أردت أحدث إصدار. تبقى شخصياتك ومحادثاتك كما هي.",
+      "EXTENSION": {
+        "TITLE": "إعداد بنقرة واحدة عبر إضافة {appName}",
+        "DESC": "في SillyTavern 1.20.0 أو أحدث، أو على فرع staging، تضيف <repo>إضافة {appName} لـ SillyTavern</repo> مزوّد {appName} باسمه، فيكون الرابط وقائمة النماذج جاهزين مسبقًا. الإصدار 1.19 وما قبله لا يستطيع تحميلها، لذا استخدم الإعداد اليدوي أدناه هناك.",
+        "STEP_1_TITLE": "ثبّت الإضافة",
+        "STEP_1_DESC": "في SillyTavern، افتح Extensions وانقر Install extension، ثمّ الصق هذا الرابط وأكّد.",
+        "STEP_2_TITLE": "اختر {appName} كمصدر",
+        "STEP_2_DESC": "افتح API Connections واضبط API على Chat Completion. في القائمة المنسدلة Chat Completion Source، اختر {appName} ضمن مجموعة Custom Providers.",
+        "STEP_3_TITLE": "الصق مفتاحك واتّصل",
+        "STEP_3_DESC": "الصق مفتاح API الذي يبدأ بـ sk-، ثمّ انقر Connect واختر نموذجًا. يكون free-auto محدّدًا مسبقًا، ويرسل كل رسالة إلى أي نموذج مجاني لديه سعة متاحة."
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "ألغِ تفعيل Autofill Request URL قبل لصق أي شيء. ما دام مفعّلًا، يعيد RisuAI كتابة رابطك إلى قيمته الافتراضية ويعطّل الاتّصال بصمت.",
       "GOTCHA_2": "إن Autofill Request URL مفتاح عام في Advanced Settings، لذا فهو يسري على كل خانة نموذج مخصص. وإذا توقف إعداد كان يعمل عن الاستجابة، فتحقق منه هناك.",
       "GOTCHA_3": "يوضع المفتاح في Key/Password. ولإرسال ترويسة إضافية بدلًا من ذلك، استخدم Additional Parameters بصيغة header::Authorization.",
-      "GOTCHA_4": "لا توجد قائمة نماذج منسدلة في Custom Models. انسخ اسم النموذج تمامًا من صفحة النماذج في {appName} بدل كتابته يدويًا."
+      "GOTCHA_4": "لا توجد قائمة نماذج منسدلة في Custom Models. انسخ اسم النموذج تمامًا من صفحة النماذج في {appName} بدل كتابته يدويًا.",
+      "PLUGIN": {
+        "TITLE": "الإعداد باستخدام إضافة {appName}",
+        "DESC": "تضيف <repo>إضافة {appName} لـ RisuAI</repo> نماذج {appName} كمزوّدين، مع free-auto وكل النماذج المجانية مدرجة افتراضيًا. يتحقّق RisuAI من المستودع بحثًا عن إصدارات جديدة من الإضافة. ويظل الإعداد اليدوي المتوافق مع OpenAI أدناه يعمل من دونها.",
+        "STEP_1_TITLE": "نزّل الإضافة",
+        "STEP_1_DESC": "نزّل unorouter.js من مستودع الإضافة عبر هذا الرابط.",
+        "STEP_2_TITLE": "استوردها في RisuAI",
+        "STEP_2_DESC": "افتح Settings ثمّ Plugins، واستورد unorouter.js وأكّد الطلب. الصق مفتاح API الخاص بك، الذي يبدأ بـ sk-، في حقل api_key الخاص بالإضافة.",
+        "STEP_3_TITLE": "اختر نموذجًا",
+        "STEP_3_DESC": "افتح Settings ثمّ Chat Bot، واختر نموذجًا من مجموعة Plugins، مثل إدخال {appName} free-auto.",
+        "STEP_4_TITLE": "اسمح لها مرة واحدة",
+        "STEP_4_DESC": "أرسل رسالة. يسألك RisuAI مرة واحدة إن كان مسموحًا للإضافة أن تعمل كمزوّد. أجب بنعم."
+      }
     },
     "CHUB": {
       "META": {

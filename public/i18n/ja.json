@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "SillyTavernを起動",
       "TERMUX_STEP_5_DESC": "スマホのブラウザで http://127.0.0.1:8000 を開き、上の設定手順に進みます。チャット中はTermuxをバックグラウンドで動かしたままにしてください。後でもう一度起動するときは、この2つのコマンドを実行します。",
       "TERMUX_STEP_6_TITLE": "SillyTavernを更新",
-      "TERMUX_STEP_6_DESC": "最新版にしたいときに実行します。キャラクターとチャットはそのまま残ります。"
+      "TERMUX_STEP_6_DESC": "最新版にしたいときに実行します。キャラクターとチャットはそのまま残ります。",
+      "EXTENSION": {
+        "TITLE": "{appName} 拡張機能でワンクリック設定",
+        "DESC": "SillyTavern 1.20.0 以降、または staging ブランチでは、<repo>SillyTavern 用の {appName} 拡張機能</repo>が {appName} を名前で追加するため、URL とモデル一覧は最初から設定済みです。バージョン 1.19 以前では読み込めないので、その場合は下の手動設定を使ってください。",
+        "STEP_1_TITLE": "拡張機能をインストール",
+        "STEP_1_DESC": "SillyTavern で Extensions を開き、Install extension をクリックして、この URL を貼り付けて確定します。",
+        "STEP_2_TITLE": "ソースに {appName} を選ぶ",
+        "STEP_2_DESC": "API Connections を開き、API を Chat Completion に設定します。Chat Completion Source のドロップダウンで、Custom Providers グループ内の {appName} を選択します。",
+        "STEP_3_TITLE": "キーを貼り付けて接続",
+        "STEP_3_DESC": "sk- で始まる API キーを貼り付け、Connect をクリックしてモデルを選びます。free-auto があらかじめ選択されており、各メッセージを空きのある無料モデルに送ります。"
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "何かを貼り付ける前に Autofill Request URL のチェックを外してください。オンの間、RisuAI はURLを独自の既定値に書き換え、接続を静かに壊します。",
       "GOTCHA_2": "Autofill Request URL は Advanced Settings 内のグローバルな切り替えなので、すべてのカスタムモデル枠に適用されます。動いていた設定が応答しなくなった場合は、そこを確認してください。",
       "GOTCHA_3": "キーは Key/Password に入力します。代わりに追加のヘッダーを送りたい場合は、Additional Parameters で header::Authorization の書式を使ってください。",
-      "GOTCHA_4": "Custom Models にはモデルのドロップダウンがありません。手入力せず、{appName} のモデルページから正確なモデル名をコピー＆ペーストしてください。"
+      "GOTCHA_4": "Custom Models にはモデルのドロップダウンがありません。手入力せず、{appName} のモデルページから正確なモデル名をコピー＆ペーストしてください。",
+      "PLUGIN": {
+        "TITLE": "{appName} プラグインでセットアップ",
+        "DESC": "<repo>RisuAI 用 {appName} プラグイン</repo>は {appName} のモデルをプロバイダーとして追加し、free-auto とすべての無料モデルが最初から一覧に入ります。RisuAI はリポジトリでプラグインの新しいバージョンを確認します。下の手動の OpenAI 互換セットアップは、プラグインがなくてもそのまま使えます。",
+        "STEP_1_TITLE": "プラグインをダウンロード",
+        "STEP_1_DESC": "このリンクからプラグインのリポジトリにある unorouter.js をダウンロードします。",
+        "STEP_2_TITLE": "RisuAI にインポート",
+        "STEP_2_DESC": "Settings を開き、続いて Plugins を開いて unorouter.js をインポートし、確認ダイアログを承認します。sk- で始まるAPIキーをプラグインの api_key 欄に貼り付けます。",
+        "STEP_3_TITLE": "モデルを選ぶ",
+        "STEP_3_DESC": "Settings を開き、続いて Chat Bot を開いて、Plugins グループからモデルを選びます。たとえば {appName} free-auto の項目です。",
+        "STEP_4_TITLE": "一度だけ許可する",
+        "STEP_4_DESC": "メッセージを送信します。RisuAI がプラグインをプロバイダーとして動作させてよいか一度だけ尋ねるので、許可してください。"
+      }
     },
     "CHUB": {
       "META": {

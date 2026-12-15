@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "SillyTavern starten",
       "TERMUX_STEP_5_DESC": "Öffnen Sie http://127.0.0.1:8000 im Browser Ihres Handys und folgen Sie den Einrichtungsschritten oben. Lassen Sie Termux im Hintergrund laufen, während Sie chatten. Für einen späteren Start führen Sie diese zwei Befehle erneut aus.",
       "TERMUX_STEP_6_TITLE": "SillyTavern aktualisieren",
-      "TERMUX_STEP_6_DESC": "Führen Sie das aus, wenn Sie die neueste Version möchten. Ihre Charaktere und Chats bleiben erhalten."
+      "TERMUX_STEP_6_DESC": "Führen Sie das aus, wenn Sie die neueste Version möchten. Ihre Charaktere und Chats bleiben erhalten.",
+      "EXTENSION": {
+        "TITLE": "Einrichtung mit einem Klick über die {appName}-Erweiterung",
+        "DESC": "Ab SillyTavern 1.20.0 oder auf dem staging Branch fügt die <repo>{appName}-Erweiterung für SillyTavern</repo> {appName} direkt mit Namen hinzu, sodass URL und Modellliste bereits eingerichtet sind. Version 1.19 und älter kann sie nicht laden. Nutzen Sie dort die manuelle Einrichtung weiter unten.",
+        "STEP_1_TITLE": "Erweiterung installieren",
+        "STEP_1_DESC": "Öffnen Sie in SillyTavern Extensions, klicken Sie auf Install extension, fügen Sie diese URL ein und bestätigen Sie.",
+        "STEP_2_TITLE": "{appName} als Quelle wählen",
+        "STEP_2_DESC": "Öffnen Sie API Connections und setzen Sie API auf Chat Completion. Wählen Sie im Dropdown Chat Completion Source den Eintrag {appName} in der Gruppe Custom Providers.",
+        "STEP_3_TITLE": "API Key einfügen und verbinden",
+        "STEP_3_DESC": "Fügen Sie Ihren API key ein, der mit sk- beginnt, klicken Sie auf Connect und wählen Sie ein Modell. free-auto ist vorausgewählt und schickt jede Nachricht an das kostenlose Modell, das gerade Kapazität frei hat."
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "Autofill Request URL abwählen, bevor irgendetwas eingefügt wird. Solange es an ist, schreibt RisuAI die URL auf den eigenen Standard um und bricht die Verbindung stillschweigend.",
       "GOTCHA_2": "Autofill Request URL ist ein globaler Schalter in den Advanced Settings und gilt daher für jeden eigenen Modellplatz. Wenn eine funktionierende Konfiguration plötzlich nicht mehr antwortet, prüfen Sie ihn dort.",
       "GOTCHA_3": "Der Schlüssel gehört in Key/Password. Um stattdessen einen zusätzlichen Header zu senden, verwenden Sie Additional Parameters mit der Syntax header::Authorization.",
-      "GOTCHA_4": "Custom Models hat keine Modellliste. Den exakten Modellnamen von der Modellseite von {appName} kopieren und einfügen, statt ihn abzutippen."
+      "GOTCHA_4": "Custom Models hat keine Modellliste. Den exakten Modellnamen von der Modellseite von {appName} kopieren und einfügen, statt ihn abzutippen.",
+      "PLUGIN": {
+        "TITLE": "Einrichtung mit dem {appName} Plugin",
+        "DESC": "Das <repo>{appName} Plugin für RisuAI</repo> fügt die Modelle von {appName} als Anbieter hinzu, standardmäßig mit free-auto und allen kostenlosen Modellen. RisuAI prüft das Repository auf neue Versionen des Plugins. Die manuelle OpenAI-kompatible Einrichtung weiter unten funktioniert auch ohne das Plugin.",
+        "STEP_1_TITLE": "Plugin herunterladen",
+        "STEP_1_DESC": "Laden Sie unorouter.js über diesen Link aus dem Plugin-Repository herunter.",
+        "STEP_2_TITLE": "In RisuAI importieren",
+        "STEP_2_DESC": "Öffnen Sie Settings, dann Plugins, importieren Sie unorouter.js und bestätigen Sie die Abfrage. Fügen Sie Ihren API-Schlüssel, der mit sk- beginnt, in das Feld api_key des Plugins ein.",
+        "STEP_3_TITLE": "Modell auswählen",
+        "STEP_3_DESC": "Öffnen Sie Settings, dann Chat Bot, und wählen Sie ein Modell aus der Gruppe Plugins, zum Beispiel den Eintrag {appName} free-auto.",
+        "STEP_4_TITLE": "Einmalig erlauben",
+        "STEP_4_DESC": "Senden Sie eine Nachricht. RisuAI fragt einmalig, ob das Plugin als Anbieter auftreten darf. Bestätigen Sie mit Ja."
+      }
     },
     "CHUB": {
       "META": {

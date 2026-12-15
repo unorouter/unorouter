@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "SillyTavern''ı başlatın",
       "TERMUX_STEP_5_DESC": "Telefonunuzun tarayıcısında http://127.0.0.1:8000 adresini açın ve yukarıdaki kurulum adımlarını izleyin. Sohbet ederken Termux''u arka planda açık bırakın. Daha sonra yeniden başlatmak için bu iki komutu çalıştırın.",
       "TERMUX_STEP_6_TITLE": "SillyTavern''ı güncelleyin",
-      "TERMUX_STEP_6_DESC": "En yeni sürümü istediğinizde bunu çalıştırın. Karakterleriniz ve sohbetleriniz korunur."
+      "TERMUX_STEP_6_DESC": "En yeni sürümü istediğinizde bunu çalıştırın. Karakterleriniz ve sohbetleriniz korunur.",
+      "EXTENSION": {
+        "TITLE": "{appName} eklentisiyle tek tıkla kurulum",
+        "DESC": "SillyTavern 1.20.0 veya daha yenisinde ya da staging dalında <repo>SillyTavern için {appName} eklentisi</repo> {appName} sağlayıcısını adıyla ekler, böylece URL ve model listesi hazır gelir. Sürüm 1.19 ve öncesi eklentiyi yükleyemez, bu sürümlerde aşağıdaki manuel kurulumu kullanın.",
+        "STEP_1_TITLE": "Eklentiyi yükleyin",
+        "STEP_1_DESC": "SillyTavern içinde Extensions bölümünü açın, Install extension düğmesine tıklayın, bu URL adresini yapıştırın ve onaylayın.",
+        "STEP_2_TITLE": "Kaynak olarak {appName} seçin",
+        "STEP_2_DESC": "API Connections panelini açın ve API ayarını Chat Completion yapın. Chat Completion Source açılır listesinde Custom Providers grubundaki {appName} seçeneğini seçin.",
+        "STEP_3_TITLE": "Anahtarınızı yapıştırıp bağlanın",
+        "STEP_3_DESC": "sk- ile başlayan API anahtarınızı yapıştırın, Connect düğmesine tıklayın ve bir model seçin. free-auto önceden seçilidir ve her mesajı o anda yeri olan ücretsiz modele gönderir."
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "Bir şey yapıştırmadan önce Autofill Request URL işaretini kaldırın. Açıkken RisuAI URL'nizi kendi varsayılanına çevirir ve bağlantıyı sessizce bozar.",
       "GOTCHA_2": "Autofill Request URL, Advanced Settings içinde genel bir anahtardır, bu yüzden her özel model yuvası için geçerlidir. Çalışan bir kurulum yanıt vermeyi bırakırsa oradan denetleyin.",
       "GOTCHA_3": "Anahtar Key/Password alanına girilir. Bunun yerine ek bir başlık göndermek isterseniz Additional Parameters bölümünde header::Authorization söz dizimini kullanın.",
-      "GOTCHA_4": "Custom Models bölümünde model açılır listesi yoktur. Model adını yeniden yazmak yerine {appName}''in modeller sayfasından birebir kopyalayıp yapıştırın."
+      "GOTCHA_4": "Custom Models bölümünde model açılır listesi yoktur. Model adını yeniden yazmak yerine {appName}''in modeller sayfasından birebir kopyalayıp yapıştırın.",
+      "PLUGIN": {
+        "TITLE": "{appName} eklentisiyle kurulum",
+        "DESC": "<repo>RisuAI için {appName} eklentisi</repo>, {appName} modellerini sağlayıcı olarak ekler ve varsayılan olarak free-auto ile tüm ücretsiz modelleri listeler. RisuAI, eklentinin yeni sürümleri için depoyu kontrol eder. Aşağıdaki manuel OpenAI uyumlu kurulum eklenti olmadan da çalışmaya devam eder.",
+        "STEP_1_TITLE": "Eklentiyi indirin",
+        "STEP_1_DESC": "Bu bağlantıyla unorouter.js dosyasını eklenti deposundan indirin.",
+        "STEP_2_TITLE": "RisuAI içine aktarın",
+        "STEP_2_DESC": "Settings, ardından Plugins bölümünü açın, unorouter.js dosyasını içe aktarın ve onay istemini kabul edin. sk- ile başlayan API anahtarınızı eklentinin api_key alanına yapıştırın.",
+        "STEP_3_TITLE": "Bir model seçin",
+        "STEP_3_DESC": "Settings, ardından Chat Bot bölümünü açın ve Plugins grubundan bir model seçin, örneğin {appName} free-auto girdisini.",
+        "STEP_4_TITLE": "Bir kez izin verin",
+        "STEP_4_DESC": "Bir mesaj gönderin. RisuAI, eklentinin sağlayıcı olarak çalışıp çalışamayacağını bir kez sorar. Evet yanıtını verin."
+      }
     },
     "CHUB": {
       "META": {

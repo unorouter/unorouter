@@ -29,7 +29,7 @@ import {
   translated,
 } from "@/components/pages/blog/posts";
 import { docKey } from "./doc-template";
-import type { SetupCompatibility, SetupGuide } from "./setup-guides";
+import type { SetupCompatibility, SetupGuide, SetupStep } from "./setup-guides";
 
 type CompatRow = { key: keyof SetupCompatibility; labelKey: TranslationKey };
 
@@ -85,6 +85,9 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
     h2(t("DOCS.SETUP_GUIDE.TOC_QUICK_CONFIG"), "#quick-config"),
     ...(hasCompat
       ? [h2(t("DOCS.SETUP_GUIDE.TOC_COMPATIBILITY"), "#compatibility")]
+      : []),
+    ...(guide.extension
+      ? [h2(t(guide.extension.titleKey, APP_VALUES), "#extension")]
       : []),
     ...(hasSteps
       ? [
@@ -151,10 +154,41 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
     ),
   );
 
-  const installCodeHtml = await Promise.all(
-    (guide.install?.steps ?? []).map((step) =>
-      step.code ? highlightCode(step.code.value, step.code.lang) : null,
-    ),
+  const plainCodeHtml = (steps: SetupStep[]) =>
+    Promise.all(
+      steps.map((step) =>
+        step.code ? highlightCode(step.code.value, step.code.lang) : null,
+      ),
+    );
+  const installCodeHtml = await plainCodeHtml(guide.install?.steps ?? []);
+  const extensionCodeHtml = await plainCodeHtml(guide.extension?.steps ?? []);
+
+  const stepList = (steps: SetupStep[], codeHtml: (string | null)[]) => (
+    <ol className="text-muted-foreground space-y-6 text-sm">
+      {steps.map((step, idx) => (
+        <li key={step.titleKey} className="flex gap-3">
+          <span className="bg-muted text-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs">
+            {idx + 1}
+          </span>
+          <div className="min-w-0 flex-1">
+            <strong className="text-foreground">
+              {t(step.titleKey, APP_VALUES)}
+            </strong>
+            <p className="mt-1">{t(step.bodyKey, APP_VALUES)}</p>
+            {step.code && codeHtml[idx] ? (
+              <div className="mt-3">
+                <ApiKeyCodeBlock
+                  html={codeHtml[idx]}
+                  code={step.code.value}
+                  language={step.code.lang}
+                  placeholder={docs.placeholder}
+                />
+              </div>
+            ) : null}
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 
   const osInput = (c: { lang: string; value: string }) => ({
@@ -270,6 +304,30 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
           </section>
         ) : null}
 
+        {guide.extension ? (
+          <section className="mt-12">
+            <h2 className="mb-4 text-2xl font-semibold" id="extension">
+              {t(guide.extension.titleKey, APP_VALUES)}
+            </h2>
+            <p className="text-muted-foreground mb-6 text-sm">
+              {t.rich(guide.extension.descKey, {
+                ...APP_VALUES,
+                repo: (chunks) => (
+                  <a
+                    href={guide.extension?.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+            {stepList(guide.extension.steps, extensionCodeHtml)}
+          </section>
+        ) : null}
+
         {hasSteps ? (
           <section className="mt-12">
             <h2 className="mb-4 text-2xl font-semibold" id="steps">
@@ -378,31 +436,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <p className="text-muted-foreground mb-6 text-sm">
               {t(guide.install.descKey, APP_VALUES)}
             </p>
-            <ol className="text-muted-foreground space-y-6 text-sm">
-              {guide.install.steps.map((step, idx) => (
-                <li key={step.titleKey} className="flex gap-3">
-                  <span className="bg-muted text-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs">
-                    {idx + 1}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <strong className="text-foreground">
-                      {t(step.titleKey, APP_VALUES)}
-                    </strong>
-                    <p className="mt-1">{t(step.bodyKey, APP_VALUES)}</p>
-                    {step.code && installCodeHtml[idx] ? (
-                      <div className="mt-3">
-                        <ApiKeyCodeBlock
-                          html={installCodeHtml[idx]}
-                          code={step.code.value}
-                          language={step.code.lang}
-                          placeholder={docs.placeholder}
-                        />
-                      </div>
-                    ) : null}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            {stepList(guide.install.steps, installCodeHtml)}
           </section>
         ) : null}
 

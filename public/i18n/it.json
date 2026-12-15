@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "Avvia SillyTavern",
       "TERMUX_STEP_5_DESC": "Apri http://127.0.0.1:8000 nel browser del telefono e segui i passaggi di configurazione sopra. Lascia Termux attivo in background mentre chatti. Per riavviarlo più tardi, esegui questi due comandi.",
       "TERMUX_STEP_6_TITLE": "Aggiorna SillyTavern",
-      "TERMUX_STEP_6_DESC": "Eseguilo quando vuoi la versione più recente. I tuoi personaggi e le chat restano."
+      "TERMUX_STEP_6_DESC": "Eseguilo quando vuoi la versione più recente. I tuoi personaggi e le chat restano.",
+      "EXTENSION": {
+        "TITLE": "Configurazione con un clic tramite l'estensione {appName}",
+        "DESC": "Su SillyTavern 1.20.0 o successivo, oppure sul suo branch staging, l''<repo>estensione {appName} per SillyTavern</repo> aggiunge {appName} per nome, quindi l'URL e l'elenco dei modelli sono già configurati. La versione 1.19 e precedenti non possono caricarla, quindi lì usa la configurazione manuale qui sotto.",
+        "STEP_1_TITLE": "Installa l'estensione",
+        "STEP_1_DESC": "In SillyTavern apri Extensions, clicca Install extension, incolla questo URL e conferma.",
+        "STEP_2_TITLE": "Scegli {appName} come sorgente",
+        "STEP_2_DESC": "Apri API Connections e imposta API su Chat Completion. Nel menu Chat Completion Source scegli {appName} nel gruppo Custom Providers.",
+        "STEP_3_TITLE": "Incolla la chiave e connettiti",
+        "STEP_3_DESC": "Incolla la tua chiave API, che inizia con sk-, clicca Connect e scegli un modello. free-auto è preselezionato e invia ogni messaggio al modello gratuito che ha posto in quel momento."
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "Disattiva Autofill Request URL prima di incollare qualsiasi cosa. Quando è attivo, RisuAI riscrive il tuo URL nel proprio valore predefinito e rompe la connessione senza avvisare.",
       "GOTCHA_2": "Autofill Request URL è un interruttore globale delle Advanced Settings, quindi vale per ogni slot di modello personalizzato. Se una configurazione funzionante smette di rispondere, controllalo lì.",
       "GOTCHA_3": "La chiave va in Key/Password. Per inviare invece un'intestazione aggiuntiva, usa Additional Parameters con la sintassi header::Authorization.",
-      "GOTCHA_4": "Custom Models non ha un menu dei modelli. Copia e incolla il nome esatto del modello dalla pagina dei modelli di {appName} invece di riscriverlo."
+      "GOTCHA_4": "Custom Models non ha un menu dei modelli. Copia e incolla il nome esatto del modello dalla pagina dei modelli di {appName} invece di riscriverlo.",
+      "PLUGIN": {
+        "TITLE": "Configurazione con il plugin di {appName}",
+        "DESC": "Il <repo>plugin di {appName} per RisuAI</repo> aggiunge i modelli di {appName} come provider, con free-auto e tutti i modelli gratuiti elencati di default. RisuAI controlla il repository per trovare nuove versioni del plugin. La configurazione manuale compatibile con OpenAI qui sotto continua a funzionare anche senza.",
+        "STEP_1_TITLE": "Scarica il plugin",
+        "STEP_1_DESC": "Scarica unorouter.js dal repository del plugin con questo link.",
+        "STEP_2_TITLE": "Importalo in RisuAI",
+        "STEP_2_DESC": "Apri Settings, poi Plugins, importa unorouter.js e conferma la richiesta. Incolla la tua chiave API, che inizia con sk-, nel campo api_key del plugin.",
+        "STEP_3_TITLE": "Scegli un modello",
+        "STEP_3_DESC": "Apri Settings, poi Chat Bot, e scegli un modello dal gruppo Plugins, per esempio la voce {appName} free-auto.",
+        "STEP_4_TITLE": "Consentilo una volta",
+        "STEP_4_DESC": "Invia un messaggio. RisuAI chiede una sola volta se il plugin può fare da provider. Rispondi di sì."
+      }
     },
     "CHUB": {
       "META": {

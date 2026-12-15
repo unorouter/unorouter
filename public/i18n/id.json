@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "Jalankan SillyTavern",
       "TERMUX_STEP_5_DESC": "Buka http://127.0.0.1:8000 di browser ponsel dan ikuti langkah pengaturan di atas. Biarkan Termux tetap berjalan di latar belakang selama mengobrol. Untuk menjalankannya lagi nanti, jalankan dua perintah ini.",
       "TERMUX_STEP_6_TITLE": "Perbarui SillyTavern",
-      "TERMUX_STEP_6_DESC": "Jalankan ini kapan pun kamu ingin versi terbaru. Karakter dan obrolanmu tetap aman."
+      "TERMUX_STEP_6_DESC": "Jalankan ini kapan pun kamu ingin versi terbaru. Karakter dan obrolanmu tetap aman.",
+      "EXTENSION": {
+        "TITLE": "Setup sekali klik dengan ekstensi {appName}",
+        "DESC": "Di SillyTavern 1.20.0 atau lebih baru, atau di branch staging, <repo>ekstensi {appName} untuk SillyTavern</repo> menambahkan {appName} berdasarkan namanya, jadi URL dan daftar model sudah langsung terisi. Versi 1.19 dan yang lebih lama tidak bisa memuatnya, jadi gunakan setup manual di bawah untuk versi tersebut.",
+        "STEP_1_TITLE": "Instal ekstensi",
+        "STEP_1_DESC": "Di SillyTavern, buka Extensions, klik Install extension, tempel URL ini lalu konfirmasi.",
+        "STEP_2_TITLE": "Pilih {appName} sebagai sumber",
+        "STEP_2_DESC": "Buka API Connections dan atur API ke Chat Completion. Di dropdown Chat Completion Source, pilih {appName} di grup Custom Providers.",
+        "STEP_3_TITLE": "Tempel kunci Anda dan hubungkan",
+        "STEP_3_DESC": "Tempel kunci API Anda yang diawali sk-, klik Connect lalu pilih model. free-auto sudah terpilih secara default dan mengirim setiap pesan ke model gratis mana pun yang sedang punya kapasitas."
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "Matikan Autofill Request URL sebelum menempel apa pun. Selagi aktif, RisuAI menulis ulang URL Anda ke nilai bawaannya dan merusak koneksi tanpa pemberitahuan.",
       "GOTCHA_2": "Autofill Request URL adalah sakelar global di Advanced Settings, jadi berlaku untuk setiap slot model kustom. Jika konfigurasi yang tadinya jalan berhenti merespons, periksa sakelar itu di sana.",
       "GOTCHA_3": "Kuncinya diisikan di Key/Password. Untuk mengirim header tambahan, pakai Additional Parameters dengan sintaks header::Authorization.",
-      "GOTCHA_4": "Custom Models tidak punya dropdown model. Salin-tempel nama model persis dari halaman model {appName} alih-alih mengetiknya ulang."
+      "GOTCHA_4": "Custom Models tidak punya dropdown model. Salin-tempel nama model persis dari halaman model {appName} alih-alih mengetiknya ulang.",
+      "PLUGIN": {
+        "TITLE": "Penyiapan dengan plugin {appName}",
+        "DESC": "<repo>Plugin {appName} untuk RisuAI</repo> menambahkan model {appName} sebagai penyedia, dengan free-auto dan semua model gratis tercantum secara default. RisuAI memeriksa repositori untuk versi baru plugin. Penyiapan manual yang kompatibel dengan OpenAI di bawah tetap berfungsi tanpa plugin ini.",
+        "STEP_1_TITLE": "Unduh plugin",
+        "STEP_1_DESC": "Unduh unorouter.js dari repositori plugin melalui tautan ini.",
+        "STEP_2_TITLE": "Impor ke RisuAI",
+        "STEP_2_DESC": "Buka Settings, lalu Plugins, impor unorouter.js, dan konfirmasi permintaannya. Tempelkan kunci API Anda, yang diawali sk-, ke kolom api_key milik plugin.",
+        "STEP_3_TITLE": "Pilih model",
+        "STEP_3_DESC": "Buka Settings, lalu Chat Bot, dan pilih model dari grup Plugins, misalnya entri {appName} free-auto.",
+        "STEP_4_TITLE": "Izinkan sekali",
+        "STEP_4_DESC": "Kirim pesan. RisuAI akan bertanya sekali apakah plugin boleh bertindak sebagai penyedia. Jawab ya."
+      }
     },
     "CHUB": {
       "META": {

@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "Khởi động SillyTavern",
       "TERMUX_STEP_5_DESC": "Mở http://127.0.0.1:8000 trong trình duyệt điện thoại và làm theo các bước thiết lập ở trên. Để Termux chạy nền trong lúc trò chuyện. Để khởi động lại sau này, hãy chạy hai lệnh này.",
       "TERMUX_STEP_6_TITLE": "Cập nhật SillyTavern",
-      "TERMUX_STEP_6_DESC": "Chạy lệnh này mỗi khi bạn muốn bản mới nhất. Nhân vật và cuộc trò chuyện của bạn vẫn được giữ."
+      "TERMUX_STEP_6_DESC": "Chạy lệnh này mỗi khi bạn muốn bản mới nhất. Nhân vật và cuộc trò chuyện của bạn vẫn được giữ.",
+      "EXTENSION": {
+        "TITLE": "Thiết lập một cú nhấp với tiện ích mở rộng {appName}",
+        "DESC": "Trên SillyTavern 1.20.0 trở lên, hoặc trên nhánh staging, <repo>tiện ích mở rộng {appName} cho SillyTavern</repo> thêm {appName} theo tên, nên URL và danh sách mô hình đã được thiết lập sẵn. Phiên bản 1.19 trở về trước không tải được tiện ích này, vì vậy hãy dùng cách thiết lập thủ công bên dưới.",
+        "STEP_1_TITLE": "Cài đặt tiện ích mở rộng",
+        "STEP_1_DESC": "Trong SillyTavern, mở Extensions, nhấp Install extension, dán URL này rồi xác nhận.",
+        "STEP_2_TITLE": "Chọn {appName} làm nguồn",
+        "STEP_2_DESC": "Mở API Connections và đặt API thành Chat Completion. Trong danh sách thả xuống Chat Completion Source, chọn {appName} trong nhóm Custom Providers.",
+        "STEP_3_TITLE": "Dán khóa và kết nối",
+        "STEP_3_DESC": "Dán khóa API của bạn, bắt đầu bằng sk-, nhấp Connect rồi chọn một mô hình. free-auto được chọn sẵn và gửi mỗi tin nhắn tới mô hình miễn phí nào đang còn chỗ."
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "Bỏ chọn Autofill Request URL trước khi dán bất cứ thứ gì. Khi còn bật, RisuAI viết lại URL của bạn về giá trị mặc định của nó và âm thầm làm hỏng kết nối.",
       "GOTCHA_2": "Autofill Request URL là một công tắc chung trong Advanced Settings, nên nó áp dụng cho mọi ô model tuỳ chỉnh. Nếu một cấu hình đang chạy tốt bỗng ngừng phản hồi, hãy kiểm tra nó ở đó.",
       "GOTCHA_3": "Khoá được nhập vào Key/Password. Nếu muốn gửi thêm một header, hãy dùng Additional Parameters với cú pháp header::Authorization.",
-      "GOTCHA_4": "Custom Models không có danh sách mô hình thả xuống. Hãy sao chép và dán đúng tên mô hình từ trang mô hình của {appName} thay vì gõ lại."
+      "GOTCHA_4": "Custom Models không có danh sách mô hình thả xuống. Hãy sao chép và dán đúng tên mô hình từ trang mô hình của {appName} thay vì gõ lại.",
+      "PLUGIN": {
+        "TITLE": "Thiết lập bằng plugin {appName}",
+        "DESC": "<repo>Plugin {appName} cho RisuAI</repo> thêm các mô hình {appName} làm nhà cung cấp, với free-auto và mọi mô hình miễn phí được liệt kê sẵn. RisuAI kiểm tra kho mã để tìm phiên bản mới của plugin. Cách thiết lập thủ công tương thích OpenAI bên dưới vẫn hoạt động khi không có plugin.",
+        "STEP_1_TITLE": "Tải plugin",
+        "STEP_1_DESC": "Tải unorouter.js từ kho mã của plugin qua liên kết này.",
+        "STEP_2_TITLE": "Nhập vào RisuAI",
+        "STEP_2_DESC": "Mở Settings, rồi Plugins, nhập unorouter.js và xác nhận hộp thoại. Dán khóa API của bạn, bắt đầu bằng sk-, vào trường api_key của plugin.",
+        "STEP_3_TITLE": "Chọn mô hình",
+        "STEP_3_DESC": "Mở Settings, rồi Chat Bot, và chọn một mô hình trong nhóm Plugins, ví dụ mục {appName} free-auto.",
+        "STEP_4_TITLE": "Cho phép một lần",
+        "STEP_4_DESC": "Gửi một tin nhắn. RisuAI sẽ hỏi một lần xem plugin có được hoạt động như nhà cung cấp không. Hãy chọn đồng ý."
+      }
     },
     "CHUB": {
       "META": {

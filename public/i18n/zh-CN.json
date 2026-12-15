@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "启动 SillyTavern",
       "TERMUX_STEP_5_DESC": "在手机浏览器中打开 http://127.0.0.1:8000，然后按上面的设置步骤操作。聊天时请让 Termux 在后台保持运行。以后要再次启动，运行这两条命令即可。",
       "TERMUX_STEP_6_TITLE": "更新 SillyTavern",
-      "TERMUX_STEP_6_DESC": "想要最新版本时运行此命令。你的角色和聊天记录都会保留。"
+      "TERMUX_STEP_6_DESC": "想要最新版本时运行此命令。你的角色和聊天记录都会保留。",
+      "EXTENSION": {
+        "TITLE": "使用 {appName} 扩展一键配置",
+        "DESC": "在 SillyTavern 1.20.0 或更新版本，或其 staging 分支上，<repo>SillyTavern 的 {appName} 扩展</repo>会按名称添加 {appName}，URL 和模型列表都已预先配置好。1.19 及更早版本无法加载该扩展，请改用下方的手动配置。",
+        "STEP_1_TITLE": "安装扩展",
+        "STEP_1_DESC": "在 SillyTavern 中打开 Extensions，点击 Install extension，粘贴此 URL 并确认。",
+        "STEP_2_TITLE": "选择 {appName} 作为来源",
+        "STEP_2_DESC": "打开 API Connections，将 API 设置为 Chat Completion。在 Chat Completion Source 下拉菜单中，选择 Custom Providers 分组下的 {appName}。",
+        "STEP_3_TITLE": "粘贴密钥并连接",
+        "STEP_3_DESC": "粘贴以 sk- 开头的 API 密钥，点击 Connect 并选择模型。free-auto 已预先选中，会把每条消息发送到当前有空余容量的免费模型。"
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "在粘贴任何内容之前，先取消勾选 Autofill Request URL。它开着时，RisuAI 会把你的 URL 改写成自己的默认值，并悄无声息地破坏连接。",
       "GOTCHA_2": "Autofill Request URL 是 Advanced Settings 中的全局开关，因此对每一个自定义模型槽位都生效。如果原本正常的配置突然没有响应，请到那里检查这个开关。",
       "GOTCHA_3": "密钥要填在 Key/Password 中。如果想改为发送一个额外的请求头，请在 Additional Parameters 中使用 header::Authorization 语法。",
-      "GOTCHA_4": "Custom Models 没有模型下拉框。请从 {appName} 的模型页面复制粘贴精确的模型名称，不要手动重打。"
+      "GOTCHA_4": "Custom Models 没有模型下拉框。请从 {appName} 的模型页面复制粘贴精确的模型名称，不要手动重打。",
+      "PLUGIN": {
+        "TITLE": "使用 {appName} 插件配置",
+        "DESC": "<repo>RisuAI 的 {appName} 插件</repo>会把 {appName} 模型添加为提供方，并默认列出 free-auto 和所有免费模型。RisuAI 会在仓库中检查插件的新版本。即使不用插件，下面的手动 OpenAI 兼容配置也照样可用。",
+        "STEP_1_TITLE": "下载插件",
+        "STEP_1_DESC": "通过这个链接从插件仓库下载 unorouter.js。",
+        "STEP_2_TITLE": "导入到 RisuAI",
+        "STEP_2_DESC": "打开 Settings，然后进入 Plugins，导入 unorouter.js 并确认提示。把以 sk- 开头的 API 密钥粘贴到插件的 api_key 字段中。",
+        "STEP_3_TITLE": "选择模型",
+        "STEP_3_DESC": "打开 Settings，然后进入 Chat Bot，从 Plugins 分组中选择一个模型，例如 {appName} free-auto 条目。",
+        "STEP_4_TITLE": "授权一次",
+        "STEP_4_DESC": "发送一条消息。RisuAI 会询问一次是否允许该插件作为提供方运行。选择是即可。"
+      }
     },
     "CHUB": {
       "META": {

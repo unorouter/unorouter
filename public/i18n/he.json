@@ -1971,7 +1971,17 @@
       "TERMUX_STEP_5_TITLE": "הפעלת SillyTavern",
       "TERMUX_STEP_5_DESC": "פתחו את http://127.0.0.1:8000 בדפדפן של הטלפון והמשיכו בשלבי ההגדרה למעלה. השאירו את Termux פועל ברקע בזמן הצ׳אט. כדי להפעיל אותו שוב מאוחר יותר, הריצו את שתי הפקודות האלה.",
       "TERMUX_STEP_6_TITLE": "עדכון SillyTavern",
-      "TERMUX_STEP_6_DESC": "הריצו את זה כשתרצו את הגרסה החדשה ביותר. הדמויות והצ׳אטים שלכם נשמרים."
+      "TERMUX_STEP_6_DESC": "הריצו את זה כשתרצו את הגרסה החדשה ביותר. הדמויות והצ׳אטים שלכם נשמרים.",
+      "EXTENSION": {
+        "TITLE": "הגדרה בלחיצה אחת עם התוסף של {appName}",
+        "DESC": "ב-SillyTavern 1.20.0 ומעלה, או בענף staging, <repo>התוסף של {appName} ל-SillyTavern</repo> מוסיף את {appName} בשמו, כך שכתובת ה-URL ורשימת המודלים כבר מוגדרות. גרסה 1.19 ומטה לא יכולה לטעון אותו, ולכן שם השתמשו בהגדרה הידנית שלמטה.",
+        "STEP_1_TITLE": "התקינו את התוסף",
+        "STEP_1_DESC": "ב-SillyTavern פתחו את Extensions, לחצו על Install extension, הדביקו את כתובת ה-URL הזו ואשרו.",
+        "STEP_2_TITLE": "בחרו את {appName} כמקור",
+        "STEP_2_DESC": "פתחו את API Connections והגדירו את API ל-Chat Completion. בתפריט הנפתח Chat Completion Source בחרו את {appName} בקבוצה Custom Providers.",
+        "STEP_3_TITLE": "הדביקו את המפתח והתחברו",
+        "STEP_3_DESC": "הדביקו את מפתח ה-API שלכם, שמתחיל ב-sk-, לחצו על Connect ובחרו מודל. free-auto נבחר מראש ושולח כל הודעה למודל חינמי כלשהו שיש בו מקום פנוי."
+      }
     },
     "JANITOR_AI": {
       "META": {
@@ -2103,7 +2113,19 @@
       "GOTCHA_1": "בטלו את הסימון של Autofill Request URL לפני שתדביקו משהו. כשהוא פעיל, RisuAI כותב את הכתובת שלכם מחדש לברירת המחדל שלו ושובר את החיבור בשקט.",
       "GOTCHA_2": "‏Autofill Request URL הוא מתג גלובלי ב-Advanced Settings, ולכן הוא חל על כל משבצת של דגם מותאם אישית. אם הגדרה שעבדה מפסיקה להגיב, בדקו אותו שם.",
       "GOTCHA_3": "המפתח מוזן בשדה Key/Password. כדי לשלוח במקום זאת כותרת נוספת, השתמשו ב-Additional Parameters עם התחביר header::Authorization.",
-      "GOTCHA_4": "ל-Custom Models אין תפריט מודלים נפתח. העתיקו והדביקו את שם המודל המדויק מדף המודלים של {appName} במקום להקליד אותו מחדש."
+      "GOTCHA_4": "ל-Custom Models אין תפריט מודלים נפתח. העתיקו והדביקו את שם המודל המדויק מדף המודלים של {appName} במקום להקליד אותו מחדש.",
+      "PLUGIN": {
+        "TITLE": "הגדרה עם התוסף של {appName}",
+        "DESC": "<repo>התוסף של {appName} ל-RisuAI</repo> מוסיף את המודלים של {appName} כספקים, כאשר free-auto וכל המודלים החינמיים מופיעים כברירת מחדל. RisuAI בודק במאגר אם יש גרסאות חדשות של התוסף. ההגדרה הידנית התואמת OpenAI שלמטה ממשיכה לעבוד גם בלעדיו.",
+        "STEP_1_TITLE": "הורידו את התוסף",
+        "STEP_1_DESC": "הורידו את unorouter.js ממאגר התוסף דרך הקישור הזה.",
+        "STEP_2_TITLE": "ייבאו אותו ב-RisuAI",
+        "STEP_2_DESC": "פתחו Settings, ואז Plugins, ייבאו את unorouter.js ואשרו את ההודעה. הדביקו את מפתח ה-API שלכם, שמתחיל ב-sk-, בשדה api_key של התוסף.",
+        "STEP_3_TITLE": "בחרו מודל",
+        "STEP_3_DESC": "פתחו Settings, ואז Chat Bot, ובחרו מודל מהקבוצה Plugins, למשל הרשומה {appName} free-auto.",
+        "STEP_4_TITLE": "אשרו פעם אחת",
+        "STEP_4_DESC": "שלחו הודעה. RisuAI ישאל פעם אחת אם התוסף רשאי לפעול כספק. ענו כן."
+      }
     },
     "CHUB": {
       "META": {
