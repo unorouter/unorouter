@@ -5141,7 +5141,8 @@
     "LOREBOOK_ENTRIES_SET_ROLE": "設定全部角色",
     "PRESET_KEEP_SYSTEM_ROLES": "按原樣保留系統角色",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "在預設放置的位置，把每則系統訊息作為真正的系統訊息傳送，包括末尾注入。會覆蓋通常把系統文字併入使用者輪次的模型（GLM、Kimi、DeepSeek、Gemini）。有些提供商會拒絕第一輪之後的系統訊息。",
-    "DELETE_WITH_RELATED": "連同卡片和世界書一起刪除"
+    "DELETE_WITH_RELATED": "連同卡片和世界書一起刪除",
+    "LOREBOOK_ENTRIES_SHOW_MORE": "顯示更多（還剩 {count} 條）"
   },
   "ERRORS": {
     "MISSING_ENV": "缺少必要的環境變數：{var}",

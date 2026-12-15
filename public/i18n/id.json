@@ -5141,7 +5141,8 @@
     "LOREBOOK_ENTRIES_SET_ROLE": "Atur semua peran",
     "PRESET_KEEP_SYSTEM_ROLES": "Pertahankan peran sistem apa adanya",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Mengirim setiap pesan sistem sebagai pesan sistem sungguhan di tempat preset menaruhnya, termasuk injeksi akhir. Mengesampingkan model yang biasanya melipat teks sistem ke giliran pengguna (GLM, Kimi, DeepSeek, Gemini). Beberapa penyedia menolak pesan sistem setelah giliran pertama.",
-    "DELETE_WITH_RELATED": "Hapus beserta kartu dan lorebook"
+    "DELETE_WITH_RELATED": "Hapus beserta kartu dan lorebook",
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Tampilkan lebih banyak ({count} lagi)"
   },
   "ERRORS": {
     "MISSING_ENV": "Env yang diperlukan hilang: {var}",

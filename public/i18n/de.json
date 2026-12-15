@@ -5141,7 +5141,8 @@
     "LOREBOOK_ENTRIES_SET_ROLE": "Alle Rollen setzen",
     "PRESET_KEEP_SYSTEM_ROLES": "System-Rollen wie geschrieben senden",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Sendet jede Systemnachricht als echte Systemnachricht an der Stelle, an die das Preset sie setzt, auch Ende-Injektionen. Überschreibt Modelle, bei denen Systemtext sonst in Nutzer-Nachrichten gefaltet wird (GLM, Kimi, DeepSeek, Gemini). Manche Anbieter lehnen eine Systemnachricht nach dem ersten Zug ab.",
-    "DELETE_WITH_RELATED": "Mit Karten und Lorebooks löschen"
+    "DELETE_WITH_RELATED": "Mit Karten und Lorebooks löschen",
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Mehr anzeigen (noch {count})"
   },
   "ERRORS": {
     "MISSING_ENV": "Erforderliche Umgebungsvariable fehlt: {var}",

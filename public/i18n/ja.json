@@ -5141,7 +5141,8 @@
     "LOREBOOK_ENTRIES_SET_ROLE": "すべてのロールを設定",
     "PRESET_KEEP_SYSTEM_ROLES": "システムロールをそのまま送る",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "すべてのシステムメッセージを、プリセットが置いた位置で本物のシステムメッセージとして送ります。末尾のインジェクションも含みます。通常はシステム文がユーザーターンにまとめられるモデル（GLM、Kimi、DeepSeek、Gemini）でも上書きします。最初のターン以降のシステムメッセージを拒否するプロバイダーもあります。",
-    "DELETE_WITH_RELATED": "カードとロアブックも削除"
+    "DELETE_WITH_RELATED": "カードとロアブックも削除",
+    "LOREBOOK_ENTRIES_SHOW_MORE": "さらに表示（残り {count} 件）"
   },
   "ERRORS": {
     "MISSING_ENV": "必要な環境変数が不足しています: {var}",

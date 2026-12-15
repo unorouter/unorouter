@@ -26,6 +26,8 @@ import {
 } from "./lorebook-entry-form";
 import { confirmRpDelete, RpRowButton } from "../shared/rp-list-parts";
 
+const ENTRY_PAGE = 100;
+
 export function LorebookEntries(props: { lorebookId: string }) {
   const t = useTranslations();
   const lbQuery = useLorebookQuery(props.lorebookId);
@@ -34,6 +36,12 @@ export function LorebookEntries(props: { lorebookId: string }) {
   const setRoleMut = useSetLorebookEntriesRoleMutation(props.lorebookId);
 
   const [editingId, setEditingId] = useState<EntityEditId>(null);
+  const [shown, setShown] = useState(ENTRY_PAGE);
+  // Thousands of draggable rows froze the tab, so only a page is drawn.
+  const sorted = [...(lbQuery.data?.entries ?? [])].sort(
+    (a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0),
+  );
+  const hidden = sorted.slice(shown);
 
   const editingEntry =
     editingId && editingId !== "new"
@@ -102,10 +110,10 @@ export function LorebookEntries(props: { lorebookId: string }) {
 
       {!editingId && lbQuery.data?.entries && (
         <SortableList
-          items={[...lbQuery.data.entries].sort(
-            (a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0),
-          )}
-          onReorder={(orderedIds) => reorderMut.mutate(orderedIds)}
+          items={sorted.slice(0, shown)}
+          onReorder={(orderedIds) =>
+            reorderMut.mutate([...orderedIds, ...hidden.map((e) => e.id)])
+          }
           renderItem={(e, handle) => (
             <Card
               className="hover:bg-accent flex cursor-pointer flex-row items-start gap-2 p-3 transition-colors"
@@ -141,6 +149,15 @@ export function LorebookEntries(props: { lorebookId: string }) {
             </Card>
           )}
         />
+      )}
+      {!editingId && hidden.length > 0 && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setShown(shown + ENTRY_PAGE)}
+        >
+          {t("RP.LOREBOOK_ENTRIES_SHOW_MORE", { count: hidden.length })}
+        </Button>
       )}
     </Card>
   );

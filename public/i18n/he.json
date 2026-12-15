@@ -5141,7 +5141,8 @@
     "LOREBOOK_ENTRIES_SET_ROLE": "הגדר את כל התפקידים",
     "PRESET_KEEP_SYSTEM_ROLES": "לשמור על תפקידי מערכת כפי שנכתבו",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "שולח כל הודעת מערכת כהודעת מערכת אמיתית במקום שהפריסט שם אותה, כולל הזרקות בסוף. עוקף מודלים שבהם טקסט המערכת בדרך כלל מקופל לתורות משתמש (GLM, Kimi, DeepSeek, Gemini). יש ספקים שדוחים הודעת מערכת אחרי התור הראשון.",
-    "DELETE_WITH_RELATED": "מחק יחד עם הכרטיסים וספרי הידע"
+    "DELETE_WITH_RELATED": "מחק יחד עם הכרטיסים וספרי הידע",
+    "LOREBOOK_ENTRIES_SHOW_MORE": "הצג עוד (נותרו {count})"
   },
   "ERRORS": {
     "MISSING_ENV": "חסר משתנה סביבה נדרש: {var}",

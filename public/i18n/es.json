@@ -5141,7 +5141,8 @@
     "LOREBOOK_ENTRIES_SET_ROLE": "Definir todos los roles",
     "PRESET_KEEP_SYSTEM_ROLES": "Mantener los roles de sistema tal cual",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Envía cada mensaje de sistema como un mensaje de sistema real donde el preset lo coloca, incluidas las inyecciones finales. Anula los modelos que normalmente pliegan el texto de sistema en turnos de usuario (GLM, Kimi, DeepSeek, Gemini). Algunos proveedores rechazan un mensaje de sistema después del primer turno.",
-    "DELETE_WITH_RELATED": "Eliminar con tarjetas y lorebooks"
+    "DELETE_WITH_RELATED": "Eliminar con tarjetas y lorebooks",
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Mostrar más (quedan {count})"
   },
   "ERRORS": {
     "MISSING_ENV": "Variable de entorno requerida faltante: {var}",
