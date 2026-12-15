@@ -3522,7 +3522,11 @@
       "PRICE_LIMIT_DESC": "Les requêtes vers des fournisseurs plus chers sont bloquées avant tout débit, ainsi une hausse de prix ou un repli vers un fournisseur coûteux ne peut pas vider vos crédits. Laissez vide pour aucune limite.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Activé",
-      "PROMPT_CACHE_OFF": "Désactivé"
+      "PROMPT_CACHE_OFF": "Désactivé",
+      "GROUP_BLOCK": "Bloquer pour ce modèle",
+      "GROUP_UNBLOCK": "Débloquer",
+      "GROUP_BLOCKED_COUNT": "Bloqués {count}",
+      "GROUP_BLOCKED_HINT": "Utilisez le bouton moins pour bloquer un fournisseur. Il n’est jamais utilisé pour ce modèle, même en automatique."
     },
     "ENUM": {
       "ENABLED": "Activée",
@@ -6665,7 +6669,10 @@
       "P_ORDER_2": "Passez à Mon ordre pour faire glisser les voies choisies dans n'importe quel ordre. Les requêtes essaient d'abord la voie du haut et ne descendent que si elle échoue, ce qui permet de préférer un fournisseur de confiance à un fournisseur moins cher. Trier par prix remet la liste dans l'ordre du moins cher. Une voie indisponible garde sa place et est ignorée jusqu'à son retour.",
       "P_ORDER_3": "Si une fourchette de prix est définie, les voies ajoutées par la fourchette que vous n'avez pas choisies viennent après votre liste, la moins chère d'abord. Un fournisseur qui entre plus tard dans la fourchette se place aussi à cet endroit.",
       "ALT_ORDER_CUSTOM": "Ordre de repli sur Mon ordre, avec les voies choisies dans une liste numérotée et des poignées de glissement",
-      "ALT_ORDER_PRICE": "Ordre de repli sur Le moins cher d'abord, avec les voies choisies triées par tarif"
+      "ALT_ORDER_PRICE": "Ordre de repli sur Le moins cher d'abord, avec les voies choisies triées par tarif",
+      "H_BLOCKING": "Bloquer un fournisseur",
+      "P_BLOCKING_1": "Chaque ligne de fournisseur porte un bouton moins à droite. Appuyez dessus pour bloquer ce fournisseur pour le modèle. Le bouton devient rouge, la ligne reste barrée dans la liste et l’en-tête compte et affiche tous les fournisseurs bloqués. Vous voyez ainsi d’un coup d’œil ce que vous avez exclu et le débloquez d’un clic.",
+      "P_BLOCKING_2": "Un fournisseur bloqué n’est jamais utilisé pour ce modèle avec cette clé. Cela vaut pour les fournisseurs épinglés, pour une plage de prix, en mode Automatique et dans la chaîne du moins cher d’abord, ainsi que lors d’un basculement vers un autre fournisseur. Épingler et bloquer s’excluent, cocher un fournisseur bloqué le débloque donc. Servez-vous en pour les fournisseurs qui refusent le contenu que vous envoyez, afin de ne pas les réactiver par erreur."
     },
     "PLATFORM_API": {
       "META": {

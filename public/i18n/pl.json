@@ -3522,7 +3522,11 @@
       "PRICE_LIMIT_DESC": "Żądania do dostawców, którzy kosztują więcej, są blokowane, zanim cokolwiek zostanie naliczone, więc podwyżka ceny ani przełączenie na drogiego dostawcę nie wyczerpie Twoich środków. Zostaw puste, aby nie ustawiać limitu.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Włączone",
-      "PROMPT_CACHE_OFF": "Wyłączone"
+      "PROMPT_CACHE_OFF": "Wyłączone",
+      "GROUP_BLOCK": "Zablokuj dla tego modelu",
+      "GROUP_UNBLOCK": "Odblokuj",
+      "GROUP_BLOCKED_COUNT": "Zablokowane {count}",
+      "GROUP_BLOCKED_HINT": "Przycisk minus blokuje dostawcę. Nie jest on nigdy używany dla tego modelu, nawet w trybie automatycznym."
     },
     "ENUM": {
       "ENABLED": "Włączony",
@@ -6665,7 +6669,10 @@
       "P_ORDER_2": "Przełącz na Moja kolejność, aby przeciągnąć wybrane ścieżki w dowolnej kolejności. Żądania najpierw próbują górnej ścieżki i schodzą niżej tylko wtedy, gdy zawiedzie, więc możesz przedkładać zaufanego dostawcę nad tańszego. Sortuj według ceny przywraca kolejność od najtańszej. Niedostępna ścieżka zachowuje swoje miejsce i jest pomijana do czasu powrotu.",
       "P_ORDER_3": "Gdy ustawiony jest zakres cen, ścieżki dodane przez zakres, których nie wybrałeś, idą po Twojej liście, najtańsza najpierw. Dostawca, który później wejdzie w zakres, też tam trafia.",
       "ALT_ORDER_CUSTOM": "Kolejność awaryjna ustawiona na Moja kolejność, z wybranymi ścieżkami na numerowanej liście i uchwytami do przeciągania",
-      "ALT_ORDER_PRICE": "Kolejność awaryjna na Najtańsze najpierw, z wybranymi ścieżkami posortowanymi według stawki"
+      "ALT_ORDER_PRICE": "Kolejność awaryjna na Najtańsze najpierw, z wybranymi ścieżkami posortowanymi według stawki",
+      "H_BLOCKING": "Blokowanie dostawcy",
+      "P_BLOCKING_1": "Każdy wiersz dostawcy ma po prawej przycisk minus. Naciśnij go, aby zablokować tego dostawcę dla modelu. Przycisk zmienia kolor na czerwony, wiersz zostaje na liście przekreślony, a nagłówek liczy i pokazuje wszystkich zablokowanych dostawców. Od razu widzisz, co wykluczyłeś, i odblokowujesz to jednym kliknięciem.",
+      "P_BLOCKING_2": "Zablokowany dostawca nigdy nie jest używany dla tego modelu na tym kluczu. Dotyczy to przypiętych dostawców, zakresu cen, trybu Automatycznie i kolejki od najtańszego, a także przełączenia żądania na innego dostawcę. Przypięcie i blokada wykluczają się, więc zaznaczenie zablokowanego dostawcy go odblokowuje. Przydaje się przy dostawcach, którzy odrzucają wysyłane przez ciebie treści, żeby przez pomyłkę ich nie włączyć."
     },
     "PLATFORM_API": {
       "META": {

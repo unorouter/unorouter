@@ -3522,7 +3522,11 @@
       "PRICE_LIMIT_DESC": "Anfragen an Anbieter, die mehr kosten, werden blockiert, bevor etwas abgerechnet wird. So können eine Preiserhöhung oder ein Ausweichen auf einen teuren Anbieter dein Guthaben nicht aufbrauchen. Leer lassen für kein Limit.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Ein",
-      "PROMPT_CACHE_OFF": "Aus"
+      "PROMPT_CACHE_OFF": "Aus",
+      "GROUP_BLOCK": "Für dieses Modell sperren",
+      "GROUP_UNBLOCK": "Entsperren",
+      "GROUP_BLOCKED_COUNT": "Gesperrt {count}",
+      "GROUP_BLOCKED_HINT": "Mit dem Minus-Knopf sperrst du einen Anbieter. Er wird für dieses Modell nie genutzt, auch nicht bei Automatisch."
     },
     "ENUM": {
       "ENABLED": "Aktiviert",
@@ -6665,7 +6669,10 @@
       "P_ORDER_2": "Wechsle zu Meine Reihenfolge, um die gewählten Lanes in eine beliebige Abfolge zu ziehen. Anfragen versuchen zuerst die oberste Lane und gehen nur weiter nach unten, wenn sie fehlschlägt, so kannst du einen Anbieter, dem du vertraust, einem günstigeren vorziehen. Nach Preis sortieren setzt die Liste auf günstigste zuerst zurück. Eine ausgefallene Lane behält ihren Platz und wird übersprungen, bis sie wieder läuft.",
       "P_ORDER_3": "Ist ein Preisbereich gesetzt, folgen Lanes, die der Bereich hinzufügt, die du aber nicht gewählt hast, nach deiner Liste, die günstigste zuerst. Ein Anbieter, der später in den Bereich fällt, landet ebenfalls dort.",
       "ALT_ORDER_CUSTOM": "Ausweichreihenfolge auf Meine Reihenfolge, mit den gewählten Lanes in einer nummerierten Liste und Ziehgriffen",
-      "ALT_ORDER_PRICE": "Ausweichreihenfolge auf Günstigste zuerst, mit den gewählten Lanes nach Preis sortiert"
+      "ALT_ORDER_PRICE": "Ausweichreihenfolge auf Günstigste zuerst, mit den gewählten Lanes nach Preis sortiert",
+      "H_BLOCKING": "Einen Anbieter sperren",
+      "P_BLOCKING_1": "Jede Anbieterzeile hat rechts einen Minus-Knopf. Drück ihn, um den Anbieter für dieses Modell zu sperren. Der Knopf wird rot, die Zeile bleibt durchgestrichen in der Liste, und die Kopfzeile zählt und zeigt alle gesperrten Anbieter. So siehst du sofort, was du ausgeschlossen hast, und entsperrst es mit einem Klick.",
+      "P_BLOCKING_2": "Ein gesperrter Anbieter wird für dieses Modell auf diesem Schlüssel nie genutzt. Das gilt für festgelegte Anbieter, für einen Preisbereich, bei Automatisch und in der Kette vom günstigsten an sowie beim Ausweichen auf einen anderen Anbieter. Festlegen und Sperren schließen sich aus, ein Häkchen bei einem gesperrten Anbieter hebt die Sperre auf. Nutze es für Anbieter, die deine Inhalte ablehnen, damit du sie nicht versehentlich wieder einschaltest."
     },
     "PLATFORM_API": {
       "META": {

@@ -3522,7 +3522,11 @@
       "PRICE_LIMIT_DESC": "Permintaan ke penyedia yang lebih mahal diblokir sebelum ada biaya, jadi kenaikan harga atau peralihan ke penyedia mahal tidak bisa menghabiskan kreditmu. Biarkan kosong jika tanpa batas.",
       "PROMPT_CACHE_AUTO": "Otomatis",
       "PROMPT_CACHE_ON": "Aktif",
-      "PROMPT_CACHE_OFF": "Nonaktif"
+      "PROMPT_CACHE_OFF": "Nonaktif",
+      "GROUP_BLOCK": "Blokir untuk model ini",
+      "GROUP_UNBLOCK": "Buka blokir",
+      "GROUP_BLOCKED_COUNT": "Diblokir {count}",
+      "GROUP_BLOCKED_HINT": "Gunakan tombol minus untuk memblokir penyedia. Penyedia itu tidak pernah dipakai untuk model ini, bahkan pada mode otomatis."
     },
     "ENUM": {
       "ENABLED": "Aktif",
@@ -6665,7 +6669,10 @@
       "P_ORDER_2": "Beralih ke Urutan saya untuk menyeret jalur yang dipilih ke urutan apa pun. Permintaan mencoba jalur teratas lebih dulu dan baru turun jika jalur itu gagal, jadi Anda bisa memilih penyedia yang Anda percaya daripada yang lebih murah. Urutkan menurut harga mengembalikan daftar ke termurah dulu. Jalur yang tidak aktif tetap di tempatnya dan dilewati sampai kembali.",
       "P_ORDER_3": "Jika rentang harga diatur, jalur yang ditambahkan rentang tetapi tidak Anda pilih menyusul setelah daftar Anda, yang termurah dulu. Penyedia yang masuk ke rentang belakangan juga ditempatkan di sana.",
       "ALT_ORDER_CUSTOM": "Urutan cadangan diatur ke Urutan saya, dengan jalur yang dipilih dalam daftar bernomor dan pegangan seret",
-      "ALT_ORDER_PRICE": "Urutan cadangan pada Termurah dulu, dengan jalur yang dipilih diurutkan menurut tarif"
+      "ALT_ORDER_PRICE": "Urutan cadangan pada Termurah dulu, dengan jalur yang dipilih diurutkan menurut tarif",
+      "H_BLOCKING": "Memblokir penyedia",
+      "P_BLOCKING_1": "Setiap baris penyedia punya tombol minus di sebelah kanan. Tekan untuk memblokir penyedia itu pada model. Tombolnya berubah merah, barisnya tetap ada di daftar dengan coretan, dan bagian atas menghitung serta menampilkan semua penyedia yang diblokir. Jadi Anda langsung melihat apa yang dikecualikan dan bisa membuka blokirnya dengan satu klik.",
+      "P_BLOCKING_2": "Penyedia yang diblokir tidak pernah dipakai untuk model itu pada kunci itu. Ini berlaku untuk penyedia yang disematkan, untuk rentang harga, pada mode Otomatis dan rantai termurah lebih dulu, juga saat permintaan dialihkan ke penyedia lain. Menyematkan dan memblokir saling meniadakan, jadi mencentang penyedia yang diblokir akan membuka blokirnya. Gunakan untuk penyedia yang menolak jenis konten yang Anda kirim, agar tidak menyalakannya lagi tanpa sengaja."
     },
     "PLATFORM_API": {
       "META": {

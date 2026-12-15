@@ -3522,7 +3522,11 @@
       "PRICE_LIMIT_DESC": "Le richieste a provider che costano di più vengono bloccate prima di addebitare qualcosa, così un aumento di prezzo o il passaggio a un provider costoso non può esaurire i tuoi crediti. Lascia vuoto per nessun limite.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Attivo",
-      "PROMPT_CACHE_OFF": "Disattivo"
+      "PROMPT_CACHE_OFF": "Disattivo",
+      "GROUP_BLOCK": "Blocca per questo modello",
+      "GROUP_UNBLOCK": "Sblocca",
+      "GROUP_BLOCKED_COUNT": "Bloccati {count}",
+      "GROUP_BLOCKED_HINT": "Usa il pulsante meno per bloccare un provider. Non viene mai usato per questo modello, nemmeno in automatico."
     },
     "ENUM": {
       "ENABLED": "Abilitata",
@@ -6665,7 +6669,10 @@
       "P_ORDER_2": "Passa a Il mio ordine per trascinare le corsie scelte in qualsiasi sequenza. Le richieste provano prima la corsia in alto e scendono solo se fallisce, così puoi preferire un fornitore di cui ti fidi a uno più economico. Ordina per prezzo riporta l'elenco all'ordine dal più economico. Una corsia non disponibile mantiene il suo posto e viene saltata finché non torna.",
       "P_ORDER_3": "Con una fascia di prezzo impostata, le corsie aggiunte dalla fascia che non hai scelto seguono il tuo elenco, prima la più economica. Anche un fornitore che entra nella fascia più tardi finisce lì.",
       "ALT_ORDER_CUSTOM": "Ordine di riserva su Il mio ordine, con le corsie scelte in un elenco numerato e maniglie di trascinamento",
-      "ALT_ORDER_PRICE": "Ordine di riserva su Prima il più economico, con le corsie scelte ordinate per tariffa"
+      "ALT_ORDER_PRICE": "Ordine di riserva su Prima il più economico, con le corsie scelte ordinate per tariffa",
+      "H_BLOCKING": "Bloccare un provider",
+      "P_BLOCKING_1": "Ogni riga di provider ha un pulsante meno a destra. Premilo per bloccare quel provider per il modello. Il pulsante diventa rosso, la riga resta nell’elenco barrata e l’intestazione conta e mostra tutti i provider bloccati, così vedi subito cosa hai escluso e lo sblocchi con un clic.",
+      "P_BLOCKING_2": "Un provider bloccato non viene mai usato per quel modello con quella chiave. Vale per i provider fissati, per una fascia di prezzo, in Automatico e nella catena dal più economico, e anche quando una richiesta passa a un altro provider. Fissare e bloccare si escludono, quindi spuntare un provider bloccato lo sblocca. Usalo per i provider che rifiutano il tipo di contenuto che invii, così non li riattivi per sbaglio."
     },
     "PLATFORM_API": {
       "META": {

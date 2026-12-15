@@ -3522,7 +3522,11 @@
       "PRICE_LIMIT_DESC": "Yêu cầu tới các nhà cung cấp đắt hơn sẽ bị chặn trước khi tính phí, nên việc tăng giá hay chuyển sang nhà cung cấp đắt tiền không thể làm cạn tín dụng của bạn. Để trống nếu không giới hạn.",
       "PROMPT_CACHE_AUTO": "Tự động",
       "PROMPT_CACHE_ON": "Bật",
-      "PROMPT_CACHE_OFF": "Tắt"
+      "PROMPT_CACHE_OFF": "Tắt",
+      "GROUP_BLOCK": "Chặn cho mô hình này",
+      "GROUP_UNBLOCK": "Bỏ chặn",
+      "GROUP_BLOCKED_COUNT": "Đã chặn {count}",
+      "GROUP_BLOCKED_HINT": "Dùng nút trừ để chặn một nhà cung cấp. Nhà cung cấp đó không bao giờ được dùng cho mô hình này, kể cả ở chế độ tự động."
     },
     "ENUM": {
       "ENABLED": "Đã bật",
@@ -6665,7 +6669,10 @@
       "P_ORDER_2": "Chuyển sang Thứ tự của tôi để kéo các tuyến đã chọn theo bất kỳ trình tự nào. Yêu cầu thử tuyến trên cùng trước và chỉ đi xuống khi tuyến đó lỗi, nên bạn có thể ưu tiên nhà cung cấp mình tin tưởng hơn một nhà cung cấp rẻ hơn. Sắp xếp theo giá đưa danh sách về thứ tự rẻ nhất trước. Một tuyến đang ngừng giữ nguyên vị trí và bị bỏ qua cho đến khi trở lại.",
       "P_ORDER_3": "Khi đã đặt khoảng giá, các tuyến mà khoảng giá thêm vào nhưng bạn không chọn sẽ đứng sau danh sách của bạn, rẻ nhất trước. Nhà cung cấp gia nhập khoảng giá sau này cũng được xếp vào đó.",
       "ALT_ORDER_CUSTOM": "Thứ tự dự phòng đặt ở Thứ tự của tôi, với các tuyến đã chọn trong danh sách đánh số và tay kéo",
-      "ALT_ORDER_PRICE": "Thứ tự dự phòng ở Rẻ nhất trước, với các tuyến đã chọn được sắp xếp theo giá"
+      "ALT_ORDER_PRICE": "Thứ tự dự phòng ở Rẻ nhất trước, với các tuyến đã chọn được sắp xếp theo giá",
+      "H_BLOCKING": "Chặn một nhà cung cấp",
+      "P_BLOCKING_1": "Mỗi dòng nhà cung cấp có một nút trừ ở bên phải. Nhấn vào đó để chặn nhà cung cấp cho mô hình. Nút chuyển sang màu đỏ, dòng vẫn nằm trong danh sách và bị gạch ngang, còn phần đầu đếm và liệt kê mọi nhà cung cấp bị chặn. Bạn nhìn là biết mình đã loại trừ gì và bỏ chặn chỉ bằng một cú nhấp.",
+      "P_BLOCKING_2": "Nhà cung cấp bị chặn không bao giờ được dùng cho mô hình đó trên khóa đó. Điều này áp dụng cho nhà cung cấp đã ghim, cho khoảng giá, ở chế độ Tự động và chuỗi rẻ nhất trước, cũng như khi một yêu cầu chuyển sang nhà cung cấp khác. Ghim và chặn loại trừ nhau, nên đánh dấu một nhà cung cấp đang bị chặn sẽ bỏ chặn nó. Hãy dùng cho những nhà cung cấp từ chối loại nội dung bạn gửi, để không vô tình bật lại chúng."
     },
     "PLATFORM_API": {
       "META": {

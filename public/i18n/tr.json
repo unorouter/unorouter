@@ -3522,7 +3522,11 @@
       "PRICE_LIMIT_DESC": "Daha pahalı sağlayıcılara giden istekler hiçbir ücret alınmadan engellenir, böylece bir fiyat artışı ya da pahalı bir sağlayıcıya geçiş kredilerini tüketemez. Sınır istemiyorsan boş bırak.",
       "PROMPT_CACHE_AUTO": "Otomatik",
       "PROMPT_CACHE_ON": "Açık",
-      "PROMPT_CACHE_OFF": "Kapalı"
+      "PROMPT_CACHE_OFF": "Kapalı",
+      "GROUP_BLOCK": "Bu model için engelle",
+      "GROUP_UNBLOCK": "Engeli kaldır",
+      "GROUP_BLOCKED_COUNT": "Engellenen {count}",
+      "GROUP_BLOCKED_HINT": "Bir sağlayıcıyı engellemek için eksi düğmesini kullanın. Bu model için otomatik modda bile asla kullanılmaz."
     },
     "ENUM": {
       "ENABLED": "Etkin",
@@ -6665,7 +6669,10 @@
       "P_ORDER_2": "Seçilen hatları istediğiniz sıraya sürüklemek için Benim sıram'a geçin. İstekler önce en üstteki hattı dener ve yalnızca o başarısız olursa aşağı iner, böylece güvendiğiniz bir sağlayıcıyı daha ucuz olana tercih edebilirsiniz. Fiyata göre sırala listeyi önce en ucuz sırasına döndürür. Çalışmayan bir hat yerini korur ve geri gelene kadar atlanır.",
       "P_ORDER_3": "Bir fiyat aralığı ayarlıysa, aralığın eklediği ama sizin seçmediğiniz hatlar listenizden sonra gelir, önce en ucuz. Aralığa sonradan giren bir sağlayıcı da oraya düşer.",
       "ALT_ORDER_CUSTOM": "Benim sıram'a ayarlı Yedek sırası, seçilen hatlar numaralı bir listede ve sürükleme tutamaklarıyla",
-      "ALT_ORDER_PRICE": "Önce en ucuz'da Yedek sırası, seçilen hatlar fiyata göre sıralı"
+      "ALT_ORDER_PRICE": "Önce en ucuz'da Yedek sırası, seçilen hatlar fiyata göre sıralı",
+      "H_BLOCKING": "Bir sağlayıcıyı engelleme",
+      "P_BLOCKING_1": "Her sağlayıcı satırının sağında bir eksi düğmesi vardır. Sağlayıcıyı bu model için engellemek üzere ona basın. Düğme kırmızı olur, satır üstü çizili olarak listede kalır ve başlık engellenen tüm sağlayıcıları sayar ve gösterir. Böylece neyi hariç tuttuğunuzu bir bakışta görür, tek tıkla engeli kaldırırsınız.",
+      "P_BLOCKING_2": "Engellenen bir sağlayıcı bu anahtarda o model için asla kullanılmaz. Bu, sabitlenen sağlayıcılar, fiyat aralığı, Otomatik mod ve en ucuzdan başlayan zincir için de, bir isteğin başka bir sağlayıcıya geçtiği durumda da geçerlidir. Sabitleme ve engelleme birbirini dışlar, bu yüzden engellenen bir sağlayıcıyı işaretlemek engeli kaldırır. Gönderdiğiniz içeriği reddeden sağlayıcılar için kullanın, böylece onları yanlışlıkla yeniden açmazsınız."
     },
     "PLATFORM_API": {
       "META": {

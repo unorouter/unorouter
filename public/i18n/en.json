@@ -3574,7 +3574,11 @@
       "PRICE_LIMIT_DESC": "Requests to providers that cost more than this are blocked before anything is charged, so a price rise or a fallback to an expensive provider cannot drain your credits. Leave empty for no limit.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "On",
-      "PROMPT_CACHE_OFF": "Off"
+      "PROMPT_CACHE_OFF": "Off",
+      "GROUP_BLOCK": "Block for this model",
+      "GROUP_UNBLOCK": "Unblock",
+      "GROUP_BLOCKED_COUNT": "Blocked {count}",
+      "GROUP_BLOCKED_HINT": "Use the minus button to block a provider. It is never used for this model, not even on auto."
     },
     "ENUM": {
       "ENABLED": "Enabled",
@@ -6717,7 +6721,10 @@
       "P_ORDER_2": "Switch to My order to drag the picked lanes into any sequence. Requests try the top lane first and move down only when it fails, so you can prefer a provider you trust over a cheaper one. Sort by price resets the list to cheapest first. A lane that is down keeps its place and is skipped until it comes back.",
       "P_ORDER_3": "With a price range set, lanes the range adds but you did not pick follow after your list, cheapest first. A provider that joins the range later lands there too.",
       "ALT_ORDER_CUSTOM": "Fallback order set to My order, with picked lanes in a numbered list and drag handles",
-      "ALT_ORDER_PRICE": "Fallback order on Cheapest first, showing the picked lanes sorted by rate"
+      "ALT_ORDER_PRICE": "Fallback order on Cheapest first, showing the picked lanes sorted by rate",
+      "H_BLOCKING": "Blocking a provider",
+      "P_BLOCKING_1": "Each provider row has a minus button on the right. Press it to block that provider for the model. The button turns red, the row stays in the list struck through, and the header counts and lists every blocked provider, so you see at a glance what you excluded and can unblock it with one click.",
+      "P_BLOCKING_2": "A blocked provider is never used for that model on that key. This holds for pinned providers, for a price range, on Automatic and on the cheapest first chain, and when a request fails over to another provider. Pinning and blocking exclude each other, so ticking a blocked provider unblocks it. Use it for providers that refuse the kind of content you send, so you never switch them back on by accident."
     },
     "PLATFORM_API": {
       "META": {

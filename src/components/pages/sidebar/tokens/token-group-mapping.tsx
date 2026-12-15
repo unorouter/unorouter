@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 import type { PricingVendorModel } from "@/openapi";
 import type { GroupDataPolicy, UserGroup } from "@/lib/validation/data-policy";
 import { GroupDataPolicyBadges } from "@/components/elements/model/group-data-policy";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, MinusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Control } from "react-hook-form";
@@ -72,14 +72,17 @@ function roundBand(ratio: number): number {
 /** Groups the band currently catches, cheapest first. */
 function groupsInBand(
   options: GroupOption[],
-  min: number | undefined,
-  max: number | undefined,
+  entry: TokenPinEntry,
 ): GroupOption[] {
+  const min = entry.min;
+  const max = entry.max;
   if (min === undefined && max === undefined) return [];
+  const blocked = entry.exclude ?? [];
   return options.filter(
     (o) =>
       o.ratio != null &&
       o.online &&
+      !blocked.includes(o.group) &&
       (min === undefined || o.ratio >= min) &&
       (max === undefined || o.ratio <= max),
   );
@@ -106,12 +109,16 @@ export function normalizeGroupMapping(raw: unknown): GroupMapping {
     const groups = Array.isArray(entry.groups)
       ? entry.groups.filter((g): g is string => typeof g === "string")
       : [];
+    const exclude = Array.isArray(entry.exclude)
+      ? entry.exclude.filter((g): g is string => typeof g === "string")
+      : [];
     out[model] = {
       groups,
       min: typeof entry.min === "number" ? entry.min : undefined,
       max: typeof entry.max === "number" ? entry.max : undefined,
       auto: entry.auto === true ? true : undefined,
       order: entry.order === "custom" ? "custom" : undefined,
+      exclude: exclude.length > 0 ? exclude : undefined,
     };
   }
   return out;
@@ -126,8 +133,19 @@ function entryIsEmpty(entry: TokenPinEntry): boolean {
     entry.groups.length === 0 &&
     entry.min === undefined &&
     entry.max === undefined &&
-    !entry.auto
+    !entry.auto &&
+    blockedOf(entry).length === 0
   );
+}
+
+function blockedOf(entry: TokenPinEntry): string[] {
+  return entry.exclude ?? [];
+}
+
+// undefined rather than [] so an entry that blocks nothing serializes without the key.
+function withoutGroup(groups: string[], group: string): string[] | undefined {
+  const next = groups.filter((g) => g !== group);
+  return next.length > 0 ? next : undefined;
 }
 
 function entryOverrides(entry: TokenPinEntry): boolean {
@@ -214,7 +232,7 @@ function buildModelGroupOptions(
   for (const [model, entry] of Object.entries(mapping)) {
     const list = byModel.get(modelKey(model));
     const known = new Set((list ?? []).map((o) => o.group));
-    const ghosts = entry.groups
+    const ghosts = [...entry.groups, ...(entry.exclude ?? [])]
       .filter((group) => !known.has(group))
       .map((group) => ({
         group,
@@ -378,6 +396,7 @@ function ModelGroupPanel(props: {
       )
     : props.options;
   const selected = props.entry.groups;
+  const blocked = blockedOf(props.entry);
   // Purely the stored flag. Deriving it from "nothing is configured" made the
   // toggle impossible to switch off: turning it off cleared the flag, the
   // derivation saw an empty entry and turned it straight back on.
@@ -386,14 +405,31 @@ function ModelGroupPanel(props: {
     props.entry.min !== undefined || props.entry.max !== undefined;
   const bandLow = props.entry.min ?? 0;
   const bandHigh = props.entry.max ?? BAND_MAX;
+  const pinnable = options.filter((o) => !blocked.includes(o.group));
   const allShownSelected =
-    options.length > 0 && options.every((o) => selected.includes(o.group));
+    pinnable.length > 0 && pinnable.every((o) => selected.includes(o.group));
 
+  // Pinning and blocking exclude each other, so each action clears the other.
   function toggleGroup(group: string) {
     const next = selected.includes(group)
       ? selected.filter((g) => g !== group)
       : [...selected, group];
-    props.onChange({ ...props.entry, groups: next, auto: undefined });
+    props.onChange({
+      ...props.entry,
+      groups: next,
+      exclude: withoutGroup(blocked, group),
+      auto: undefined,
+    });
+  }
+
+  function toggleBlocked(group: string) {
+    props.onChange({
+      ...props.entry,
+      groups: selected.filter((g) => g !== group),
+      exclude: blocked.includes(group)
+        ? withoutGroup(blocked, group)
+        : [...blocked, group],
+    });
   }
 
   function setBand(low: number, high: number) {
@@ -521,7 +557,7 @@ function ModelGroupPanel(props: {
                   : "TOKEN.FORM.GROUP_SELECT_ALL",
               )}
               onClick={() => {
-                const shown = options.map((o) => o.group);
+                const shown = pinnable.map((o) => o.group);
                 const next = allShownSelected
                   ? selected.filter((g) => !shown.includes(g))
                   : [...new Set([...selected, ...shown])];
@@ -544,7 +580,33 @@ function ModelGroupPanel(props: {
             />
           </div>
         )}
-        <CommandList className={cn("max-h-60", isAuto && "opacity-50")}>
+        <div className="flex flex-wrap items-center gap-1 border-b px-3 py-1.5 text-[11px]">
+          {blocked.length > 0 ? (
+            <span className="text-destructive font-medium">
+              {t("TOKEN.FORM.GROUP_BLOCKED_COUNT", { count: blocked.length })}
+            </span>
+          ) : (
+            <span className="text-muted-foreground text-[10px]">
+              {t("TOKEN.FORM.GROUP_BLOCKED_HINT")}
+            </span>
+          )}
+          {blocked.map((group) => (
+            <button
+              key={group}
+              type="button"
+              title={t("TOKEN.FORM.GROUP_UNBLOCK")}
+              aria-label={`${t("TOKEN.FORM.GROUP_UNBLOCK")} ${group}`}
+              onClick={() => toggleBlocked(group)}
+              className="border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20 flex max-w-full items-center gap-1 rounded-sm border px-1.5 py-0.5 font-mono text-[10px]"
+            >
+              <span className="truncate">
+                {groupDisplayLabel(group, props.model.replace(/:/g, "-"))}
+              </span>
+              <Icon name="x" className="size-2.5 shrink-0" />
+            </button>
+          ))}
+        </div>
+        <CommandList className="max-h-60">
           <CommandEmpty>{t("TOKEN.FORM.GROUP_EMPTY")}</CommandEmpty>
           {selected.length < 2 && options.length > 1 && (
             <p className="text-muted-foreground px-3 pt-2 text-[10px]">
@@ -553,6 +615,7 @@ function ModelGroupPanel(props: {
           )}
           <CommandGroup>
             {options.map((option) => {
+              const isBlocked = blocked.includes(option.group);
               const offline = option.online
                 ? null
                 : t(
@@ -572,45 +635,89 @@ function ModelGroupPanel(props: {
                   onSelect={() => toggleGroup(option.group)}
                   className={cn(
                     "[&>svg]:hidden",
-                    !option.online && "opacity-50",
+                    isBlocked && "bg-destructive/5",
                   )}
                 >
-                  <CheckBox checked={selected.includes(option.group)} />
-                  {/* Same taxonomy as the chat model drawer's UptimeDot:
-                      destructive = nothing behind it is serving right now. */}
                   <span
                     className={cn(
-                      "mr-1.5 h-2 w-2 shrink-0 rounded-full",
-                      option.online ? "bg-success" : "bg-destructive",
+                      "flex min-w-0 flex-1 items-center",
+                      !option.online && "opacity-50",
+                      (isAuto || isBlocked) && "opacity-50",
                     )}
-                    title={offline ?? undefined}
-                  />
-                  {/* Badges sit under the name: beside it they ate the width
-                      on phones and cut every name to its first two letters. */}
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  >
+                    <CheckBox checked={selected.includes(option.group)} />
+                    {/* Same taxonomy as the chat model drawer's UptimeDot:
+                      destructive = nothing behind it is serving right now. */}
                     <span
-                      className="font-mono text-xs break-all"
-                      title={
-                        offline ? `${option.group} - ${offline}` : option.group
-                      }
-                    >
-                      {groupDisplayLabel(
-                        option.group,
-                        props.model.replace(/:/g, "-"),
+                      className={cn(
+                        "mr-1.5 h-2 w-2 shrink-0 rounded-full",
+                        option.online ? "bg-success" : "bg-destructive",
+                      )}
+                      title={offline ?? undefined}
+                    />
+                    {/* Badges sit under the name: beside it they ate the width
+                      on phones and cut every name to its first two letters. */}
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span
+                        className={cn(
+                          "font-mono text-xs break-all",
+                          isBlocked && "line-through",
+                        )}
+                        title={
+                          offline
+                            ? `${option.group} - ${offline}`
+                            : option.group
+                        }
+                      >
+                        {groupDisplayLabel(
+                          option.group,
+                          props.model.replace(/:/g, "-"),
+                        )}
+                      </span>
+                      {!option.missing && (
+                        <GroupDataPolicyBadges policy={option.policy} />
                       )}
                     </span>
-                    {!option.missing && (
-                      <GroupDataPolicyBadges policy={option.policy} />
-                    )}
-                  </span>
-                  <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight">
-                    <span className="block">
-                      {option.missing
-                        ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
-                        : ratioLabel(option.ratio)}
+                    <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight">
+                      <span className="block">
+                        {option.missing
+                          ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
+                          : ratioLabel(option.ratio)}
+                      </span>
+                      {price && (
+                        <span className="block opacity-70">{price}</span>
+                      )}
                     </span>
-                    {price && <span className="block opacity-70">{price}</span>}
                   </span>
+                  {/* Blocks apply on auto too, so this stays undimmed. */}
+                  <button
+                    type="button"
+                    aria-pressed={isBlocked}
+                    aria-label={t(
+                      isBlocked
+                        ? "TOKEN.FORM.GROUP_UNBLOCK"
+                        : "TOKEN.FORM.GROUP_BLOCK",
+                    )}
+                    title={t(
+                      isBlocked
+                        ? "TOKEN.FORM.GROUP_UNBLOCK"
+                        : "TOKEN.FORM.GROUP_BLOCK",
+                    )}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleBlocked(option.group);
+                    }}
+                    className={cn(
+                      "ml-1 flex size-5 shrink-0 items-center justify-center rounded-full border",
+                      isBlocked
+                        ? "border-destructive bg-destructive text-white"
+                        : "text-muted-foreground hover:border-destructive hover:text-destructive",
+                    )}
+                  >
+                    <MinusIcon
+                      className={cn("size-3!", isBlocked && "text-white!")}
+                    />
+                  </button>
                 </CommandItem>
               );
             })}
@@ -865,7 +972,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
   const query = search.trim().toLowerCase();
 
   const overriddenModels = Object.entries(props.mapping)
-    .filter(([, entry]) => entryOverrides(entry))
+    .filter(([, entry]) => entryOverrides(entry) || blockedOf(entry).length > 0)
     .map(([model]) => model);
 
   const overridableModels = props.models.filter((m) =>
@@ -1038,7 +1145,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                             entry.groups.includes(o.group),
                           );
                           const bandCount = bandOn
-                            ? groupsInBand(options, entry.min, entry.max).length
+                            ? groupsInBand(options, entry).length
                             : 0;
                           return (
                             <CommandItem
@@ -1057,6 +1164,17 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                               {model.is_free && (
                                 <span className="shrink-0 rounded bg-emerald-500/15 px-1 py-0.5 text-[10px] leading-none font-medium text-emerald-700 dark:text-emerald-300">
                                   {t("CHAT.MODEL.FREE_BADGE")}
+                                </span>
+                              )}
+                              {blockedOf(entry).length > 0 && (
+                                <span
+                                  className="border-destructive/40 bg-destructive/10 text-destructive ml-2 flex shrink-0 items-center gap-0.5 rounded-sm border px-1 py-0.5 font-mono text-[10px] leading-none"
+                                  title={t("TOKEN.FORM.GROUP_BLOCKED_COUNT", {
+                                    count: blockedOf(entry).length,
+                                  })}
+                                >
+                                  <MinusIcon className="size-2.5!" />
+                                  {blockedOf(entry).length}
                                 </span>
                               )}
                               {overridden ? (

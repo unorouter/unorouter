@@ -3522,7 +3522,11 @@
       "PRICE_LIMIT_DESC": "Las solicitudes a proveedores que cuesten más se bloquean antes de cobrar nada, así una subida de precio o un cambio a un proveedor caro no puede agotar tus créditos. Déjalo vacío para no poner límite.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Activado",
-      "PROMPT_CACHE_OFF": "Desactivado"
+      "PROMPT_CACHE_OFF": "Desactivado",
+      "GROUP_BLOCK": "Bloquear para este modelo",
+      "GROUP_UNBLOCK": "Desbloquear",
+      "GROUP_BLOCKED_COUNT": "Bloqueados {count}",
+      "GROUP_BLOCKED_HINT": "Usa el botón de menos para bloquear un proveedor. Nunca se usa para este modelo, ni siquiera en automático."
     },
     "ENUM": {
       "ENABLED": "Activada",
@@ -6665,7 +6669,10 @@
       "P_ORDER_2": "Cambia a Mi orden para arrastrar las rutas elegidas en cualquier secuencia. Las solicitudes prueban primero la ruta de arriba y solo bajan cuando falla, así puedes preferir un proveedor de confianza frente a uno más barato. Ordenar por precio devuelve la lista al orden más barato primero. Una ruta caída conserva su lugar y se omite hasta que vuelve.",
       "P_ORDER_3": "Con un rango de precios definido, las rutas que añade el rango y que no elegiste van después de tu lista, la más barata primero. Un proveedor que entre en el rango más tarde también va ahí.",
       "ALT_ORDER_CUSTOM": "Orden de respaldo en Mi orden, con las rutas elegidas en una lista numerada y asas para arrastrar",
-      "ALT_ORDER_PRICE": "Orden de respaldo en Más barato primero, con las rutas elegidas ordenadas por tarifa"
+      "ALT_ORDER_PRICE": "Orden de respaldo en Más barato primero, con las rutas elegidas ordenadas por tarifa",
+      "H_BLOCKING": "Bloquear un proveedor",
+      "P_BLOCKING_1": "Cada fila de proveedor tiene un botón de menos a la derecha. Púlsalo para bloquear ese proveedor en el modelo. El botón se vuelve rojo, la fila sigue en la lista tachada y la cabecera cuenta y muestra todos los proveedores bloqueados, así ves de un vistazo qué excluiste y lo desbloqueas con un clic.",
+      "P_BLOCKING_2": "Un proveedor bloqueado nunca se usa para ese modelo con esa clave. Vale para proveedores fijados, para un rango de precios, en Automático y en la cadena del más barato primero, y también cuando una solicitud pasa a otro proveedor. Fijar y bloquear se excluyen, así que marcar un proveedor bloqueado lo desbloquea. Úsalo con proveedores que rechazan el contenido que envías, para no volver a activarlos por error."
     },
     "PLATFORM_API": {
       "META": {

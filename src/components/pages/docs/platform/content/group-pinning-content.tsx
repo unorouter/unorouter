@@ -99,6 +99,10 @@ export async function GroupPinningContent() {
         />
         <p>{k("P_ORDER_3")}</p>
       </DocSection>
+      <DocSection id="blocking" title={k("H_BLOCKING")}>
+        <p>{k("P_BLOCKING_1")}</p>
+        <p>{k("P_BLOCKING_2")}</p>
+      </DocSection>
       <DocSection id="routing" title={k("H_ROUTING")}>
         <p>{k("P_ROUTING_1")}</p>
         <p>

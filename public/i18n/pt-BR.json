@@ -3574,7 +3574,11 @@
       "PRICE_LIMIT_DESC": "Solicitações a provedores que custam mais são bloqueadas antes de qualquer cobrança, assim um aumento de preço ou a troca para um provedor caro não consegue esgotar seus créditos. Deixe vazio para não ter limite.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Ativado",
-      "PROMPT_CACHE_OFF": "Desativado"
+      "PROMPT_CACHE_OFF": "Desativado",
+      "GROUP_BLOCK": "Bloquear para este modelo",
+      "GROUP_UNBLOCK": "Desbloquear",
+      "GROUP_BLOCKED_COUNT": "Bloqueados {count}",
+      "GROUP_BLOCKED_HINT": "Use o botão de menos para bloquear um provedor. Ele nunca é usado para este modelo, nem no automático."
     },
     "ENUM": {
       "ENABLED": "Ativada",
@@ -6717,7 +6721,10 @@
       "P_ORDER_2": "Mude para Minha ordem para arrastar as rotas escolhidas em qualquer sequência. As solicitações tentam primeiro a rota do topo e só descem quando ela falha, então você pode preferir um provedor de confiança a um mais barato. Ordenar por preço volta a lista para o mais barato primeiro. Uma rota fora do ar mantém seu lugar e é ignorada até voltar.",
       "P_ORDER_3": "Com uma faixa de preço definida, as rotas que a faixa adiciona e que você não escolheu vêm depois da sua lista, a mais barata primeiro. Um provedor que entrar na faixa depois também vai para lá.",
       "ALT_ORDER_CUSTOM": "Ordem de reserva em Minha ordem, com as rotas escolhidas numa lista numerada e alças para arrastar",
-      "ALT_ORDER_PRICE": "Ordem de reserva em Mais barato primeiro, com as rotas escolhidas ordenadas por tarifa"
+      "ALT_ORDER_PRICE": "Ordem de reserva em Mais barato primeiro, com as rotas escolhidas ordenadas por tarifa",
+      "H_BLOCKING": "Bloquear um provedor",
+      "P_BLOCKING_1": "Cada linha de provedor tem um botão de menos à direita. Clique nele para bloquear esse provedor no modelo. O botão fica vermelho, a linha continua na lista riscada e o cabeçalho conta e mostra todos os provedores bloqueados, assim você vê na hora o que excluiu e desbloqueia com um clique.",
+      "P_BLOCKING_2": "Um provedor bloqueado nunca é usado para esse modelo nessa chave. Isso vale para provedores fixados, para uma faixa de preço, no Automático e na cadeia do mais barato primeiro, e também quando uma requisição passa para outro provedor. Fixar e bloquear se excluem, então marcar um provedor bloqueado o desbloqueia. Use para provedores que recusam o tipo de conteúdo que você envia, para não reativá-los por engano."
     },
     "PLATFORM_API": {
       "META": {
