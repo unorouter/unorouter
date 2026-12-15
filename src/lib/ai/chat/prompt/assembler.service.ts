@@ -60,6 +60,7 @@ export type AssembledSystem = {
   providerRouting?: ProviderRouting;
   prefill?: string;
   reasoningPrefill?: string;
+  presetId?: string;
   promptParts: PromptPart[];
   promptTokens: number;
   vars: MacroScope;
@@ -486,6 +487,7 @@ export async function assembleForStream(
     providerRouting: parseProviderRouting(preset?.providers),
     prefill: prefillText || undefined,
     reasoningPrefill: reasoningPrefillText || undefined,
+    presetId: preset?.id ?? undefined,
     promptParts,
     promptTokens: estimatePromptTokens(promptParts, authorNote),
     vars: macroScope,

@@ -130,6 +130,18 @@ export async function transformRoles(
     historyIn: historyMessages.length,
     systemHoisted: effectiveSystem != null,
     prefill: !!assembled.prefill,
+    presetId: assembled.presetId ?? null,
+    prefillChars: assembled.prefill?.length ?? 0,
+    reasoningPrefillChars: reasoningPrefill?.length ?? 0,
+    lastFrom:
+      processedMessages.at(-1)?.role !== "assistant"
+        ? null
+        : reasoningPrefill
+          ? "reasoningPrefill"
+          : prefillText
+            ? "prefill"
+            : "history",
+    extraBodyKeys: Object.keys(assembled.extraBody ?? {}).join(","),
     rolesOut: processedMessages.map((m) => m.role).join(","),
   });
 
