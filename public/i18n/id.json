@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "Sedang tidak aktif, dilewati sampai kembali",
       "GROUP_SELECT_ALL": "Pilih semua",
       "GROUP_SELECT_NONE": "Batalkan semua",
+      "GROUP_PICK_HINT": "Centang penyedia sebanyak yang Anda mau. Jika satu mati, yang berikutnya mengambil alih.",
       "REASONING": "Penalaran bawaan",
       "REASONING_DESC": "Dipakai saat permintaan tidak menetapkan tingkat penalarannya sendiri. Tingkat lebih tinggi berpikir lebih lama dan memakai lebih banyak token.",
       "REASONING_OFF": "Mati (bawaan model)",

@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "Indisponible pour le moment, ignorée jusqu'à son retour",
       "GROUP_SELECT_ALL": "Tout sélectionner",
       "GROUP_SELECT_NONE": "Tout désélectionner",
+      "GROUP_PICK_HINT": "Cochez autant de fournisseurs que vous voulez. Si l'un tombe en panne, le suivant prend le relais.",
       "REASONING": "Raisonnement par défaut",
       "REASONING_DESC": "Utilisé quand une requête ne fixe pas elle-même de niveau de raisonnement. Les niveaux élevés réfléchissent plus longtemps et consomment plus de jetons.",
       "REASONING_OFF": "Désactivé (valeur du modèle)",

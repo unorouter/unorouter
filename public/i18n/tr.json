@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "Şu an çalışmıyor, geri gelene kadar atlanıyor",
       "GROUP_SELECT_ALL": "Tümünü seç",
       "GROUP_SELECT_NONE": "Seçimi kaldır",
+      "GROUP_PICK_HINT": "İstediğiniz kadar sağlayıcı işaretleyin. Biri çökerse sıradaki devralır.",
       "REASONING": "Varsayılan akıl yürütme",
       "REASONING_DESC": "Bir istek kendi akıl yürütme düzeyini belirtmediğinde kullanılır. Yüksek düzeyler daha uzun düşünür ve daha fazla token kullanır.",
       "REASONING_OFF": "Kapalı (model varsayılanı)",

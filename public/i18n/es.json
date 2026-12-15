@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "Caída ahora mismo, se omite hasta que vuelva",
       "GROUP_SELECT_ALL": "Seleccionar todo",
       "GROUP_SELECT_NONE": "No seleccionar ninguno",
+      "GROUP_PICK_HINT": "Marca todos los proveedores que quieras. Si uno se cae, el siguiente toma el relevo.",
       "REASONING": "Razonamiento predeterminado",
       "REASONING_DESC": "Se usa cuando una solicitud no fija su propio nivel de razonamiento. Los niveles altos piensan más y consumen más tokens.",
       "REASONING_OFF": "Desactivado (predeterminado del modelo)",

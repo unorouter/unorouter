@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "Non disponibile al momento, saltata finché non torna",
       "GROUP_SELECT_ALL": "Seleziona tutto",
       "GROUP_SELECT_NONE": "Deseleziona tutto",
+      "GROUP_PICK_HINT": "Seleziona tutti i fornitori che vuoi. Se uno non è disponibile, subentra il successivo.",
       "REASONING": "Ragionamento predefinito",
       "REASONING_DESC": "Usato quando una richiesta non imposta da sola un livello di ragionamento. I livelli più alti ragionano più a lungo e usano più token.",
       "REASONING_OFF": "Disattivato (predefinito del modello)",

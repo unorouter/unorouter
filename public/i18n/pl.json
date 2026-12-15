@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "Teraz niedostępna, pomijana do czasu powrotu",
       "GROUP_SELECT_ALL": "Zaznacz wszystko",
       "GROUP_SELECT_NONE": "Odznacz wszystko",
+      "GROUP_PICK_HINT": "Zaznacz dowolnie wielu dostawców. Gdy jeden przestanie działać, przejmie go następny.",
       "REASONING": "Domyślne rozumowanie",
       "REASONING_DESC": "Używane, gdy zapytanie samo nie ustawia poziomu rozumowania. Wyższe poziomy myślą dłużej i zużywają więcej tokenów.",
       "REASONING_OFF": "Wyłączone (domyślne modelu)",

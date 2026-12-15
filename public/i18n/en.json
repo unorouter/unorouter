@@ -3557,6 +3557,7 @@
       "ORDER_SKIPPED": "Down right now, skipped until it is back",
       "GROUP_SELECT_ALL": "Select all",
       "GROUP_SELECT_NONE": "Select none",
+      "GROUP_PICK_HINT": "Tick as many providers as you like. If one goes down, the next one takes over.",
       "REASONING": "Default reasoning",
       "REASONING_DESC": "Used when a request does not set a reasoning level itself. Higher levels think longer and use more tokens.",
       "REASONING_OFF": "Off (model default)",

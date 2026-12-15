@@ -3557,6 +3557,7 @@
       "ORDER_SKIPPED": "Fora do ar agora, ignorada até voltar",
       "GROUP_SELECT_ALL": "Selecionar tudo",
       "GROUP_SELECT_NONE": "Desmarcar tudo",
+      "GROUP_PICK_HINT": "Marque quantos provedores quiser. Se um cair, o próximo assume.",
       "REASONING": "Raciocínio padrão",
       "REASONING_DESC": "Usado quando uma requisição não define o próprio nível de raciocínio. Níveis mais altos pensam por mais tempo e usam mais tokens.",
       "REASONING_OFF": "Desligado (padrão do modelo)",

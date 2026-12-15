@@ -546,6 +546,11 @@ function ModelGroupPanel(props: {
         )}
         <CommandList className={cn("max-h-60", isAuto && "opacity-50")}>
           <CommandEmpty>{t("TOKEN.FORM.GROUP_EMPTY")}</CommandEmpty>
+          {selected.length < 2 && options.length > 1 && (
+            <p className="text-muted-foreground px-3 pt-2 text-[10px]">
+              {t("TOKEN.FORM.GROUP_PICK_HINT")}
+            </p>
+          )}
           <CommandGroup>
             {options.map((option) => {
               const offline = option.online
@@ -780,7 +785,7 @@ function FailoverOrder(props: {
 
 // Measures a hidden copy: once collapsed to the count, no chips are left to measure.
 function OverridePreview(props: {
-  models: { name: string; vendor?: string }[];
+  models: { name: string; vendor?: string; pinned: number }[];
 }) {
   const t = useTranslations();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -809,6 +814,9 @@ function OverridePreview(props: {
     <Badge key={model.name} variant="secondary" className={cn("gap-1", badge)}>
       {model.vendor && <VendorIcon vendor={model.vendor} size={12} />}
       {model.name}
+      {model.pinned > 1 && (
+        <span className="opacity-60">({model.pinned})</span>
+      )}
     </Badge>
   ));
 
@@ -933,6 +941,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                           vendor: props.models.find(
                             (m) => m.model_name === name,
                           )?.vendor,
+                          pinned: entryOf(props.mapping, name).groups.length,
                         }))}
                       />
                       <Icon

@@ -35,9 +35,22 @@ export function MobileNav() {
   }
 
   const hydrated = useHydrated();
-  const navItems = navigation(hydrated && !!authQuery.data).filter(
-    (item) => !item.hidden,
-  );
+  // The header's account icon is easy to miss on a phone.
+  const navItems = navigation(hydrated && !!authQuery.data)
+    .flatMap((item): NavigationItem[] =>
+      item.name === "NAV.DASHBOARD"
+        ? [
+            item,
+            {
+              name: "SIDEBAR.TOKENS",
+              href: "/token",
+              iconName: "key",
+              hidden: item.hidden,
+            },
+          ]
+        : [item],
+    )
+    .filter((item) => !item.hidden);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>

@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "当前不可用，恢复前会被跳过",
       "GROUP_SELECT_ALL": "全选",
       "GROUP_SELECT_NONE": "取消全选",
+      "GROUP_PICK_HINT": "可以勾选任意多个提供商。其中一个下线时，下一个会自动接替。",
       "REASONING": "默认推理强度",
       "REASONING_DESC": "请求本身未设置推理强度时使用。强度越高，思考越久，消耗的 token 越多。",
       "REASONING_OFF": "关闭（模型默认）",

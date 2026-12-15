@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "Hiện không hoạt động, bị bỏ qua cho đến khi trở lại",
       "GROUP_SELECT_ALL": "Chọn tất cả",
       "GROUP_SELECT_NONE": "Bỏ chọn tất cả",
+      "GROUP_PICK_HINT": "Chọn bao nhiêu nhà cung cấp tùy ý. Nếu một nhà cung cấp ngừng hoạt động, nhà tiếp theo sẽ thay thế.",
       "REASONING": "Mức suy luận mặc định",
       "REASONING_DESC": "Áp dụng khi yêu cầu không tự đặt mức suy luận. Mức cao hơn suy nghĩ lâu hơn và dùng nhiều token hơn.",
       "REASONING_OFF": "Tắt (mặc định của mô hình)",

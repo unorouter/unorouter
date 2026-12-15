@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "目前無法使用，恢復前會被略過",
       "GROUP_SELECT_ALL": "全選",
       "GROUP_SELECT_NONE": "取消全選",
+      "GROUP_PICK_HINT": "可以勾選任意多個供應商。其中一個離線時，下一個會自動接手。",
       "REASONING": "預設推理強度",
       "REASONING_DESC": "請求本身未設定推理強度時使用。強度越高，思考越久，消耗的 token 越多。",
       "REASONING_OFF": "關閉（模型預設）",

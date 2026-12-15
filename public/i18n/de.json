@@ -3505,6 +3505,7 @@
       "ORDER_SKIPPED": "Gerade nicht erreichbar, wird übersprungen, bis sie wieder läuft",
       "GROUP_SELECT_ALL": "Alle auswählen",
       "GROUP_SELECT_NONE": "Keine auswählen",
+      "GROUP_PICK_HINT": "Beliebig viele Anbieter anhaken. Fällt einer aus, übernimmt der nächste.",
       "REASONING": "Standard-Reasoning",
       "REASONING_DESC": "Gilt, wenn eine Anfrage selbst keine Reasoning-Stufe setzt. Höhere Stufen denken länger und verbrauchen mehr Tokens.",
       "REASONING_OFF": "Aus (Modellstandard)",
