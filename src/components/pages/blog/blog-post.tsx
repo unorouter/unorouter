@@ -28,6 +28,10 @@ import { RelatedPosts } from "./related-posts";
 import { TrendingModels } from "./trending-models";
 import { upper } from "@/lib/utils/base";
 
+const CODE_CHUNK = {
+  c: (chunks: React.ReactNode) => <code>{chunks}</code>,
+};
+
 interface BlogPostProps {
   slug: string;
 }
@@ -157,7 +161,7 @@ export async function BlogPost(props: BlogPostProps) {
           <div className="prose prose-neutral dark:prose-invert border-border mt-4 max-w-none min-w-0 border-t pt-12 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:scroll-mt-24 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:my-1 [&_p]:my-4 [&_p]:leading-relaxed [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-info [&_a]:font-medium [&_a]:underline [&_a]:decoration-info/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-info">
             {tldrKey && (
               <p className="border-primary/40 bg-muted/40 rounded-r-md border-l-2 px-4 py-3 text-[15px]">
-                {t(`${tldrKey}.TLDR`, APP_VALUES)}
+                {t.rich(`${tldrKey}.TLDR`, { ...APP_VALUES, ...CODE_CHUNK })}
               </p>
             )}
             <post.Component />
@@ -169,7 +173,12 @@ export async function BlogPost(props: BlogPostProps) {
                     <h3 className="mt-6 mb-2 text-lg font-semibold">
                       {t(`${faqKey}.FAQ_${n}_Q`, APP_VALUES)}
                     </h3>
-                    <p>{t(`${faqKey}.FAQ_${n}_A`, APP_VALUES)}</p>
+                    <p>
+                      {t.rich(`${faqKey}.FAQ_${n}_A`, {
+                        ...APP_VALUES,
+                        ...CODE_CHUNK,
+                      })}
+                    </p>
                   </div>
                 ))}
               </section>

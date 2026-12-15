@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 
 export async function FreeModelsAggregatedContent() {
   const t = await getTranslations();
+  const code = { c: (chunks: React.ReactNode) => <code>{chunks}</code> };
 
   return (
     <>
@@ -15,63 +16,23 @@ export async function FreeModelsAggregatedContent() {
         })}
       </p>
 
-      <h2 id="what">{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.H_WHAT")}</h2>
-      <p>
-        {t.rich("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_WHAT", {
-          ...APP_VALUES,
-          ...LINK_CHUNKS,
-        })}
-      </p>
-
-      <h2 id="caveat">{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.H_CAVEAT")}</h2>
-      <p>
-        {t.rich("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_CAVEAT", {
-          ...APP_VALUES,
-          c: (chunks) => <code>{chunks}</code>,
-          s: (chunks) => <strong>{chunks}</strong>,
-        })}
-      </p>
+      <h2 id="sources">{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.H_SOURCES")}</h2>
+      <p>{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_SOURCES")}</p>
 
       <h2 id="limit">{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.H_LIMIT")}</h2>
-      <p>
-        {t.rich("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_LIMIT", {
-          ...APP_VALUES,
-          c: (chunks) => <code>{chunks}</code>,
-          s: (chunks) => <strong>{chunks}</strong>,
-        })}
-      </p>
-
-      <h2 id="aggregate">
-        {t("BLOG.POSTS.FREE_MODELS_AGGREGATED.H_AGGREGATE")}
-      </h2>
-      <p>
-        {t.rich("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_AGGREGATE", {
-          ...APP_VALUES,
-          ...LINK_CHUNKS,
-        })}
-      </p>
+      <p>{t.rich("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_LIMIT", code)}</p>
 
       <h2 id="failover">{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.H_FAILOVER")}</h2>
-      <p>
-        {t.rich("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_FAILOVER", {
-          ...APP_VALUES,
-          c: (chunks) => <code>{chunks}</code>,
-        })}
-      </p>
+      <p>{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_FAILOVER")}</p>
 
-      <h2 id="honest">{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.H_HONEST")}</h2>
-      <p>
-        {t.rich("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_HONEST", {
-          ...APP_VALUES,
-          ...LINK_CHUNKS,
-        })}
-      </p>
+      <h2 id="caveat">{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.H_CAVEAT")}</h2>
+      <p>{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.P_CAVEAT")}</p>
 
       <h2 id="try">{t("BLOG.POSTS.FREE_MODELS_AGGREGATED.H_TRY")}</h2>
       <p>
         {t.rich("BLOG.POSTS.FREE_MODELS_AGGREGATED.CTA", {
           ...APP_VALUES,
-          c: (chunks) => <code>{chunks}</code>,
+          ...code,
           register: (chunks) => <Link href="/register">{chunks}</Link>,
           models: (chunks) => <Link href="/models">{chunks}</Link>,
         })}

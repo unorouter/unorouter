@@ -1,4 +1,5 @@
 import { standardPost } from "@/components/pages/blog/post-sections";
+import { LaunchContent } from "@/components/pages/blog/posts/2026-04-17-launch-content";
 import { AgentReadyContent } from "@/components/pages/blog/posts/2026-04-25-agent-ready-content";
 import { ClaudeAuthenticityContent } from "@/components/pages/blog/posts/2026-04-26-claude-authenticity-content";
 import { SixInputImageModelsContent } from "@/components/pages/blog/posts/2026-05-18-six-input-image-models-content";
@@ -36,6 +37,7 @@ import type { Locale, useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 
 const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
+  launch: LaunchContent,
   "agent-ready": AgentReadyContent,
   "claude-authenticity": ClaudeAuthenticityContent,
   "six-input-image-models": SixInputImageModelsContent,

@@ -98,7 +98,10 @@ export default async function BlogPostPage(props: PageProps) {
           data={buildFAQPageSchema(
             ([1, 2, 3] as const).map((n) => ({
               question: t(`${faqKey}.FAQ_${n}_Q`, APP_VALUES),
-              answer: t(`${faqKey}.FAQ_${n}_A`, APP_VALUES),
+              answer: t.markup(`${faqKey}.FAQ_${n}_A`, {
+                ...APP_VALUES,
+                c: (chunks) => chunks,
+              }),
             })),
           )}
         />

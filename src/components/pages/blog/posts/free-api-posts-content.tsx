@@ -48,7 +48,7 @@ export function UnorouterVsOpenrouterContent() {
   return (
     <PostSections
       slug="unorouter-vs-openrouter"
-      after={{ free: <FreeModelsLive />, migrate: <FreeApiExample /> }}
+      after={{ free: <FreeModelsLive /> }}
     />
   );
 }

@@ -51,6 +51,7 @@ const POST_CHUNKS: Chunks = Object.fromEntries(
 const BODY_CHUNKS: Chunks = {
   c: (chunks) => <code>{chunks}</code>,
   s: (chunks) => <strong>{chunks}</strong>,
+  em: (chunks) => <em>{chunks}</em>,
   ...PAGE_CHUNKS,
   ...POST_CHUNKS,
 };
