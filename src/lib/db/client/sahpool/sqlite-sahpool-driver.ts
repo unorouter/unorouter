@@ -142,8 +142,16 @@ export class SQLiteSahPoolDriver
     // A journal listed here is played back on the first read, onto whatever
     // file carries the name, so it is the one witness of how a db emptied.
     this.filesAtOpen = this.poolUtil.getFileNames();
-    this.db = new this.poolUtil.OpfsSAHPoolDb(absName(databasePath));
     this.config = config;
+    this.openDb(databasePath);
+  }
+
+  // SQLite turns foreign keys off on every new connection. A resume that
+  // skipped this left deletes without cascades, and orphaned rows piled up.
+  private openDb(databasePath: string): void {
+    if (!this.poolUtil) return;
+    this.db = new this.poolUtil.OpfsSAHPoolDb(absName(databasePath));
+    this.db.exec("PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;");
     this.initWriteHook();
   }
 
@@ -278,12 +286,7 @@ export class SQLiteSahPoolDriver
     if (this.poolUtil.isPaused()) {
       await this.unpause(this.config.databasePath);
     }
-    if (!this.db) {
-      this.db = new this.poolUtil.OpfsSAHPoolDb(
-        absName(this.config.databasePath),
-      );
-      this.initWriteHook();
-    }
+    if (!this.db) this.openDb(this.config.databasePath);
   }
 
   override async destroy(): Promise<void> {

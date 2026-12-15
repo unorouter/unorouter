@@ -1,5 +1,5 @@
 "use client";
-import { sleep } from "@/lib/utils/base";
+import { errMessage, sleep } from "@/lib/utils/base";
 
 import { env } from "@/lib/config/env";
 import * as client from "@/lib/db/schema/client";
@@ -27,7 +27,10 @@ import {
   releaseLock,
   stealLock,
 } from "@/lib/db/client/outbox/resource-lock";
-import { runMigrations } from "@/lib/db/client/schema-migrate/migrations";
+import {
+  runMigrations,
+  sweepOrphans,
+} from "@/lib/db/client/schema-migrate/migrations";
 import {
   adoptSingleDatabase,
   singleDbPath,
@@ -319,6 +322,9 @@ async function openMigratedSql(dbPath: string): Promise<SQLocalDrizzle> {
       }
       await runMigrations(sql);
       await assertNotSilentlyEmptied(sql, dbPath);
+      await sweepOrphans(sql).catch((err) =>
+        logChatDebug("db.orphans_sweep_failed", { error: errMessage(err) }),
+      );
       logChatDebug("db.open.done", {
         storageType: "opfs",
         ms: Date.now() - t0,

@@ -2,7 +2,7 @@
 
 import { LOCAL_MIGRATION_KEYS } from "@/lib/db/schema/client";
 import type { MigrationManifest } from "@/lib/types";
-import { errMessage } from "@/lib/utils/base";
+import { errMessage, webStorage } from "@/lib/utils/base";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { logger } from "@/lib/utils/logger";
 import type { SQLocalDrizzle } from "sqlocal/drizzle";
@@ -455,4 +455,47 @@ function isIdempotentMigrationError(err: unknown): boolean {
     /index .* already exists/i.test(msg) ||
     /no such (index|column|table)/i.test(msg)
   );
+}
+
+const ORPHAN_SWEEP_KEY = "db-orphan-sweep-v1";
+
+// Connections reopened after a tab handover ran without foreign keys until
+// 2026-12-15, so deletes skipped their cascades. Rows SQLite itself reports
+// as pointing at a missing parent get the action their key declares.
+export async function sweepOrphans(sql: SQLocalDrizzle): Promise<void> {
+  const store = webStorage("localStorage");
+  if (store?.getItem(ORPHAN_SWEEP_KEY)) return;
+  const removed: Record<string, number> = {};
+  for (let pass = 0; pass < 5; pass++) {
+    const broken = await sql.sql<{ table: string; parent: string }>(
+      "PRAGMA foreign_key_check",
+    );
+    if (broken.length === 0) break;
+    for (const table of new Set(broken.map((r) => r.table))) {
+      const keys = await sql.sql<{
+        table: string;
+        from: string;
+        to: string | null;
+        on_delete: string;
+      }>(`PRAGMA foreign_key_list(\`${table}\`)`);
+      for (const k of keys) {
+        const missing = `\`${k.from}\` IS NOT NULL AND \`${k.from}\` NOT IN (SELECT \`${k.to ?? "rowid"}\` FROM \`${k.table}\`)`;
+        const [{ n }] = await sql.sql<{ n: number }>(
+          `SELECT count(*) AS n FROM \`${table}\` WHERE ${missing}`,
+        );
+        if (n === 0) continue;
+        if (k.on_delete === "CASCADE")
+          await sql.sql(`DELETE FROM \`${table}\` WHERE ${missing}`);
+        else if (k.on_delete === "SET NULL")
+          await sql.sql(
+            `UPDATE \`${table}\` SET \`${k.from}\` = NULL WHERE ${missing}`,
+          );
+        else continue;
+        removed[`${table}.${k.from}`] =
+          (removed[`${table}.${k.from}`] ?? 0) + n;
+      }
+    }
+  }
+  logChatDebug("db.orphans_swept", removed);
+  store?.setItem(ORPHAN_SWEEP_KEY, "1");
 }

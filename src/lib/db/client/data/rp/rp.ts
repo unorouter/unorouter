@@ -219,6 +219,18 @@ export async function insertLorebook(book: {
   return id;
 }
 
+// An identical lorebook already saved is linked instead of copied again.
+export async function reuseOrInsertLorebook(
+  book: Parameters<typeof insertLorebook>[0] & {
+    entries: Parameters<typeof findLocalLorebookCopy>[1];
+  },
+) {
+  const copy = await findLocalLorebookCopy(book.name, book.entries);
+  return copy
+    ? { id: copy, reused: true }
+    : { id: await insertLorebook(book), reused: false };
+}
+
 export async function upsertLocalCardBundle(bundle: {
   card: AnyRow;
   cardCharacters: Array<{

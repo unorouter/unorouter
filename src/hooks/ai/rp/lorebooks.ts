@@ -7,7 +7,7 @@ import { jsPluginStore } from "@/lib/db/client/data/rp/js-plugins";
 import {
   lorebookStore,
   lorebookEntryStore,
-  insertLorebook,
+  reuseOrInsertLorebook,
   readLocalLorebook,
   upsertLocalLorebookBundle,
   upsertLocalLorebookEntry,
@@ -106,7 +106,7 @@ export function useImportLorebookMutation() {
               : "ERRORS.LOREBOOK_FILE_INVALID",
           ),
         );
-      return { id: await insertLorebook(parsed) };
+      return { id: (await reuseOrInsertLorebook(parsed)).id };
     },
     invalidates: [queryKeys.lorebooks()],
   });
@@ -265,7 +265,7 @@ export function useImportLorebookFromUrlMutation() {
               : msg("ERRORS.CARD_IMPORT_FETCH_FAILED"),
           );
         }
-        for (const book of books) await insertLorebook(book);
+        for (const book of books) await reuseOrInsertLorebook(book);
         return {
           importedAsPlugin: null,
           importedAsPreset: preset?.name ?? null,

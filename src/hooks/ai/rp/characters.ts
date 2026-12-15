@@ -5,8 +5,7 @@ import { jsPluginStore } from "@/lib/db/client/data/rp/js-plugins";
 import {
   characterStore,
   dropCharactersWithRelated,
-  findLocalLorebookCopy,
-  insertLorebook,
+  reuseOrInsertLorebook,
   upsertLocalCardBundle,
   updateLocalCharacter,
 } from "@/lib/db/client/data/rp/rp";
@@ -67,18 +66,6 @@ async function saveMedia(
   const id = uid();
   await upsertLocalMedia({ id, convId: null, mimeType, sizeBytes, dataBase64 });
   return id;
-}
-
-// An identical lorebook already saved is linked instead of copied again.
-async function reuseOrInsertLorebook(
-  book: Parameters<typeof insertLorebook>[0] & {
-    entries: Parameters<typeof findLocalLorebookCopy>[1];
-  },
-) {
-  const copy = await findLocalLorebookCopy(book.name, book.entries);
-  return copy
-    ? { id: copy, reused: true }
-    : { id: await insertLorebook(book), reused: false };
 }
 
 async function persistCharacterSetupFromFile(
