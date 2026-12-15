@@ -70,46 +70,48 @@ export function BestDealDialog(props: {
               {t("CHAT.BEST_DEAL.POOL_EMPTY")}
             </p>
           )}
-          {pool.map((m) => {
-            const discount = bestDiscountPercent(m);
-            return (
-              <div
-                key={m.model_name}
-                className="flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs"
-              >
-                <VendorIcon vendor={m.vendor} size={14} />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-mono">
-                    {m.model_name}
-                  </span>
-                  <span className="text-muted-foreground block">
-                    {m.is_free
-                      ? t("CHAT.MODEL.FREE_BADGE")
-                      : t("CHAT.BEST_DEAL.PRICE", {
-                          input: formatPriceCompact(m.input_price),
-                          output: formatPriceCompact(m.output_price),
-                        })}
-                    {discount > 0 && ` (-${discount}%)`}
-                  </span>
-                </span>
-                {pick?.model_name === m.model_name && (
-                  <span className="shrink-0 rounded bg-amber-500/15 px-1 py-0.5 text-[10px] leading-none font-medium text-amber-700 dark:text-amber-300">
-                    {t("CHAT.BEST_DEAL.NEXT")}
-                  </span>
-                )}
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={t("CHAT.BEST_DEAL.REMOVE")}
-                  onClick={() =>
-                    setPool(bestDeal.pool.filter((id) => id !== m.model_name))
-                  }
+          <div className="-mr-2 flex max-h-[45vh] flex-col gap-2 overflow-y-auto pr-2">
+            {pool.map((m) => {
+              const discount = bestDiscountPercent(m);
+              return (
+                <div
+                  key={m.model_name}
+                  className="flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs"
                 >
-                  <Icon name="trash-2" className="size-3.5" />
-                </Button>
-              </div>
-            );
-          })}
+                  <VendorIcon vendor={m.vendor} size={14} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-mono">
+                      {m.model_name}
+                    </span>
+                    <span className="text-muted-foreground block">
+                      {m.is_free
+                        ? t("CHAT.MODEL.FREE_BADGE")
+                        : t("CHAT.BEST_DEAL.PRICE", {
+                            input: formatPriceCompact(m.input_price),
+                            output: formatPriceCompact(m.output_price),
+                          })}
+                      {discount > 0 && ` (-${discount}%)`}
+                    </span>
+                  </span>
+                  {pick?.model_name === m.model_name && (
+                    <span className="shrink-0 rounded bg-amber-500/15 px-1 py-0.5 text-[10px] leading-none font-medium text-amber-700 dark:text-amber-300">
+                      {t("CHAT.BEST_DEAL.NEXT")}
+                    </span>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={t("CHAT.BEST_DEAL.REMOVE")}
+                    onClick={() =>
+                      setPool(bestDeal.pool.filter((id) => id !== m.model_name))
+                    }
+                  >
+                    <Icon name="trash-2" className="size-3.5" />
+                  </Button>
+                </div>
+              );
+            })}
+          </div>
           <ModelPicker
             models={models}
             selected={bestDeal.pool}
