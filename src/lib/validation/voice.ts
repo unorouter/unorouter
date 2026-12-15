@@ -108,3 +108,7 @@ export type FishVoice = {
   languages: string[];
   tags: string[];
 };
+
+// Fish model ids are public, a prefix is enough to tell two voices apart.
+export const shortVoiceId = (id: string | null | undefined) =>
+  id ? id.slice(0, 8) : null;

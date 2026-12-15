@@ -5,6 +5,7 @@ import type { VoiceSettingsRow } from "@/lib/db/schema/rows";
 import {
   FISH_MODELS,
   MAX_TTS_TEXT,
+  shortVoiceId,
   type FishTtsBody,
   type VoiceSpeakersBody,
 } from "@/lib/validation/voice";
@@ -596,6 +597,9 @@ export async function speak(
     mode: settings.readMode,
     asterisks: settings.asteriskAsDialogue,
     model: bodies[0]!.model,
+    voice: shortVoiceId(characterVoiceId || settings.voiceId),
+    narrator: shortVoiceId(settings.narratorVoiceId),
+    cardVoice: !!characterVoiceId && characterVoiceId !== settings.voiceId,
     // Voice and length per request only: the export carries no chat text.
     parts: bodies
       .slice(0, 60)

@@ -12,10 +12,11 @@ import { queryKeys } from "@/lib/react-query/keys";
 import { useApiMutation } from "@/lib/react-query/hooks";
 import { rec, recArr, stringItems } from "@/lib/utils/base";
 import { dayjs } from "@/lib/utils/format/date";
-import type {
-  FishVoice,
-  FishVoiceLanguage,
-  VoiceSettingsForm,
+import {
+  shortVoiceId,
+  type FishVoice,
+  type FishVoiceLanguage,
+  type VoiceSettingsForm,
 } from "@/lib/validation/voice";
 import { useQuery } from "@tanstack/react-query";
 
@@ -34,6 +35,11 @@ export function useSaveVoiceSettingsMutation() {
         speakers: form.speakers.length,
         storedSpeakers: before?.speakers?.length ?? null,
         defaultName: !!form.voiceName.trim(),
+        voice: shortVoiceId(form.voiceId),
+        storedVoice: shortVoiceId(before?.voiceId),
+        narrator: shortVoiceId(form.narratorVoiceId),
+        storedNarrator: shortVoiceId(before?.narratorVoiceId),
+        model: form.model,
       });
       const now = dayjs().toDate();
       await upsertLocalVoiceSettings({
