@@ -95,9 +95,11 @@ export function useImportLorebookMutation() {
   return useApiMutation({
     mutationFn: async (file: File) => {
       const raw = await readJsonFile(file, msg("ERRORS.LOREBOOK_FILE_INVALID"));
-      const parsed = (
-        await import("@/lib/ai/rp/lorebook-import")
-      ).parseLorebookJson(raw, file.name.replace(/\.[^.]+$/, ""));
+      const lbImport = await import("@/lib/ai/rp/lorebook-import");
+      const parsed = lbImport.parseLorebookJson(
+        raw,
+        file.name.replace(/\.[^.]+$/, ""),
+      );
       if (!parsed)
         throw new Error(
           msg(
@@ -106,7 +108,10 @@ export function useImportLorebookMutation() {
               : "ERRORS.LOREBOOK_FILE_INVALID",
           ),
         );
-      return { id: (await reuseOrInsertLorebook(parsed)).id };
+      const ids: string[] = [];
+      for (const part of lbImport.splitMergedLorebook(parsed))
+        ids.push((await reuseOrInsertLorebook(part)).id);
+      return { id: ids[0]! };
     },
     invalidates: [queryKeys.lorebooks()],
   });

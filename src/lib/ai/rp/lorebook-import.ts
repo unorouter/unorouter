@@ -6,7 +6,7 @@ import {
   type LorebookFormat,
 } from "@character-foundry/character-foundry/lorebook";
 
-type ParsedLorebook = {
+export type ParsedLorebook = {
   name: string;
   description?: string;
   scanDepth?: number;
@@ -94,6 +94,35 @@ export function parseLorebookJson(
     recursiveScanning: parsed.book.recursive_scanning,
     entries,
   };
+}
+
+const BOOK_PREFIX = /^\[([^\]\n]{1,120})\]\s*/;
+
+// Lumiverse exports several books as one, tagging each entry "[Book] title".
+export function splitMergedLorebook(book: ParsedLorebook): ParsedLorebook[] {
+  const merged =
+    /^Merged Lorebook\b/i.test(book.name) ||
+    /^Merged from:/i.test(book.description ?? "");
+  if (!merged) return [book];
+  const tagged = book.entries.filter((e) => BOOK_PREFIX.test(e.comment ?? ""));
+  if (tagged.length < book.entries.length * 0.9) return [book];
+  const books = new Map<string, ParsedLorebook["entries"]>();
+  for (const e of book.entries) {
+    const m = BOOK_PREFIX.exec(e.comment ?? "");
+    const name = m?.[1]?.trim() || book.name;
+    const rest = m ? (e.comment ?? "").slice(m[0].length).trim() : e.comment;
+    books.set(name, [
+      ...(books.get(name) ?? []),
+      { ...e, comment: rest || undefined },
+    ]);
+  }
+  if (books.size < 2) return [book];
+  return [...books].map(([name, entries]) => ({
+    ...book,
+    name,
+    description: undefined,
+    entries,
+  }));
 }
 
 export function serializeLorebookForExport(

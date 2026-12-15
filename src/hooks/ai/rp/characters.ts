@@ -126,22 +126,26 @@ async function persistCharacterSetupFromFile(
     updatedAt: now,
   });
 
-  let lorebookId: string | null = null;
+  const cardBookIds: string[] = [];
   let reusedLorebooks = 0;
   try {
     const characterBook = rec(card.raw.data)?.character_book;
     if (characterBook) {
-      const parsed = await import("@/lib/ai/rp/lorebook-import").then((m) =>
-        m.parseLorebookJson(characterBook, `${card.name} lorebook`),
+      const lbImport = await import("@/lib/ai/rp/lorebook-import");
+      const parsed = lbImport.parseLorebookJson(
+        characterBook,
+        `${card.name} lorebook`,
       );
       if (parsed && parsed.entries.length > 0) {
-        const book = await reuseOrInsertLorebook(parsed);
-        lorebookId = book.id;
-        if (book.reused) reusedLorebooks++;
+        for (const part of lbImport.splitMergedLorebook(parsed)) {
+          const book = await reuseOrInsertLorebook(part);
+          cardBookIds.push(book.id);
+          if (book.reused) reusedLorebooks++;
+        }
       }
     }
   } catch {
-    lorebookId = null;
+    cardBookIds.length = 0;
   }
 
   const cardId = uid();
@@ -155,12 +159,14 @@ async function persistCharacterSetupFromFile(
       updatedAt: now,
     },
     cardCharacters: [{ cardId, characterId, orderIndex: 0 }],
-    cardLorebooks: [...(lorebookId ? [lorebookId] : []), ...lorebookIds].map(
-      (id, orderIndex) => ({ cardId, lorebookId: id, orderIndex }),
-    ),
+    cardLorebooks: [...cardBookIds, ...lorebookIds].map((id, orderIndex) => ({
+      cardId,
+      lorebookId: id,
+      orderIndex,
+    })),
   });
 
-  return { characterId, lorebookId, cardId, reusedLorebooks, tavernHelper };
+  return { characterId, cardId, reusedLorebooks, tavernHelper };
 }
 
 const IMPORT_INVALIDATES = [
