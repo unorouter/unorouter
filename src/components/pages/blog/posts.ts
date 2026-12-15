@@ -92,6 +92,7 @@ const GEO_SLUGS = [
   "free-ai-api",
   "free-claude-api",
   "chutes-ficou-pago-deepseek-gratis",
+  "como-pagar-com-pix",
 ] as const;
 const GEO_POSTS: ReadonlySet<string> = new Set(GEO_SLUGS);
 
@@ -159,6 +160,10 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
     "free-deepseek-api-key",
     "free-ai-api",
   ],
+  "como-pagar-com-pix": [
+    "chutes-ficou-pago-deepseek-gratis",
+    "best-janitor-ai-proxy",
+  ],
   "unorouter-vs-litellm": [
     "open-source-openrouter-alternative",
     "what-is-an-llm-gateway",
@@ -189,6 +194,7 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
 const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
   "janitor-ai": [
     "chutes-ficou-pago-deepseek-gratis",
+    "como-pagar-com-pix",
     "best-janitor-ai-proxy",
     "free-deepseek-api-key",
   ],

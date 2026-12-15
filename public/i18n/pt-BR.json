@@ -656,6 +656,32 @@
       "guide": "guia"
     },
     "POSTS": {
+      "COMO_PAGAR_COM_PIX": {
+        "TITLE": "Como pagar com Pix na {appName}",
+        "META_TITLE": "Como pagar API de IA com Pix, passo a passo",
+        "DESCRIPTION": "Passo a passo para comprar créditos de IA com Pix na {appName}, do login até o saldo na conta. Veja quanto custa, o valor mínimo, quanto tempo demora e como usar os créditos no Janitor AI.",
+        "META_DESCRIPTION": "Compre créditos de IA com Pix na {appName}. Passo a passo, valor mínimo, custos e como usar o saldo como proxy no Janitor AI.",
+        "AUTHOR": "Equipe {appName}",
+        "INTRO": "Quem está no Brasil pode pagar a API de IA da {appName} com Pix, sem cartão de crédito. Você recarrega o saldo uma vez e usa esse saldo nos modelos pagos, no chat do site ou como proxy no Janitor AI e em outros apps. Aqui está o caminho completo, do login até os créditos aparecerem na conta.",
+        "H_WHAT": "Para que serve o Pix aqui",
+        "P_WHAT": "O Pix serve para recarregar o saldo da sua conta. O saldo paga os modelos pagos pelo preço de cada um, e o que sobrar fica na conta, porque a recarga é um pagamento único e não tem validade. Os modelos com <c>:free</c> no id continuam grátis e não usam saldo. O pagamento passa pela Stripe, que nessa opção é a vendedora oficial da compra (merchant of record). A Stripe mostra o Pix para compradores no Brasil, e na mesma tela também dá para pagar com cartão.",
+        "H_STEPS": "Passo a passo",
+        "P_STEPS": "Entre na sua conta ou <register>crie uma grátis</register>. Abra <billing>Faturamento</billing> no menu lateral. Em Recarga de saldo, escolha a aba Pix, UPI ou cartão (via Stripe). Se o site está em português, ela já vem selecionada. Clique em um dos valores e você vai para o checkout da Stripe. Escolha Pix, e a Stripe mostra um QR code e um código Pix copia e cola. Abra o app do seu banco, leia o QR code ou cole o código e confirme. Quando a Stripe confirma o pagamento, o saldo entra na conta sozinho, sem precisar mandar comprovante. A recarga aparece em Histórico de recargas, na mesma página, com o link da fatura.",
+        "H_COST": "Quanto custa",
+        "P_COST": "A recarga custa o valor do botão, em dólar, e cada dólar pago vira um dólar de saldo. A {appName} não soma nenhuma taxa nessa aba. No Pix o pagamento é feito em reais, e o checkout da Stripe mostra o valor convertido e o total final antes de você confirmar. Como a Stripe é a vendedora oficial, é ela que cuida dos impostos da venda. Depois o saldo é gasto pelo preço de cada modelo, que você confere na <models>página de modelos</models>.",
+        "H_JANITOR": "Usar o saldo no Janitor AI",
+        "P_JANITOR": "O saldo fica na sua conta e é usado pela sua chave de API, então funciona no Janitor AI sem nenhum passo a mais. No Janitor, coloque <c>https://api.unorouter.com/v1/chat/completions</c> em Proxy URL, a sua chave em API Key e o id de um modelo pago em Model Name. Cada mensagem desconta do saldo pelo preço do modelo. O <janitor>guia do Janitor AI</janitor> mostra cada campo e como resolver os erros mais comuns.",
+        "H_REFUND": "E se eu precisar de reembolso?",
+        "P_REFUND": "Vale a mesma <refund>política de reembolso</refund> dos outros pagamentos. O pedido precisa ser feito em até 7 dias depois do pagamento, e você não pode ter usado mais de 20% dos créditos comprados. Mande um e-mail para {supportEmail} com o seu usuário ou o e-mail da conta, o comprovante e o motivo. O reembolso aprovado volta para o meio de pagamento original, e o saldo daquela recarga sai da conta.",
+        "CTA": "Abra o <billing>Faturamento</billing>, escolha a aba Pix, UPI ou cartão e faça a sua primeira recarga. Para usar o saldo no Janitor, siga o <janitor>guia do Janitor AI</janitor>.",
+        "TLDR": "Para pagar a {appName} com Pix, entre na conta, abra Faturamento, escolha a aba Pix, UPI ou cartão (via Stripe), clique em um valor e pague com o QR code ou o código copia e cola no app do banco. O saldo entra sozinho quando a Stripe confirma o pagamento. A recarga mínima é de US$ 1, a {appName} não cobra taxa extra e o saldo não tem validade.",
+        "FAQ_1_Q": "Quanto tempo demora para o saldo entrar?",
+        "FAQ_1_A": "O saldo entra automaticamente assim que a Stripe confirma o pagamento para a gente, sem comprovante e sem aprovação manual. Se você fechar o checkout sem pagar, nada é cobrado e o pedido fica pendente até expirar.",
+        "FAQ_2_Q": "Qual é o valor mínimo para pagar com Pix?",
+        "FAQ_2_A": "US$ 1, o menor valor da aba Pix, UPI ou cartão. Nas primeiras 24 horas de uma conta nova existe um teto para o total recarregado por cartão e pela Stripe, então um valor maior pode precisar esperar um dia.",
+        "FAQ_3_Q": "Posso usar os créditos do Pix no Janitor AI?",
+        "FAQ_3_A": "Pode. O saldo é usado pela sua chave de API, então basta colocar a chave no Janitor com a Proxy URL https://api.unorouter.com/v1/chat/completions e escolher um modelo pago. Os modelos terminados em :free continuam grátis."
+      },
       "HOW_WE_CATCH_FAKE_CLAUDE": {
         "TITLE": "Como pegamos um provedor que vende Claude falso para você",
         "META_TITLE": "Como pegamos um provedor que vende Claude falso para você",

@@ -656,6 +656,32 @@
       "guide": "guide"
     },
     "POSTS": {
+      "COMO_PAGAR_COM_PIX": {
+        "TITLE": "How to pay with Pix on {appName}",
+        "META_TITLE": "How to pay for an AI API with Pix, step by step",
+        "DESCRIPTION": "Step by step guide to buying AI credits with Pix on {appName}, from logging in to the balance on your account. See what it costs, the minimum amount, how long it takes and how to use the credits in Janitor AI.",
+        "META_DESCRIPTION": "Buy AI credits with Pix on {appName}. Step by step, minimum amount, costs and how to use the balance as a proxy in Janitor AI.",
+        "AUTHOR": "{appName} Team",
+        "INTRO": "If you are in Brazil you can pay for the {appName} AI API with Pix, no credit card needed. You top up your balance once and spend it on paid models, in the site chat or as a proxy in Janitor AI and other apps. Here is the full path, from logging in to the credits showing up on your account.",
+        "H_WHAT": "What Pix is for here",
+        "P_WHAT": "Pix tops up your account balance. The balance pays for paid models at each model's price, and whatever is left stays on the account, because a top up is a one time payment with no expiry. Models with <c>:free</c> in their id stay free and use no balance. The payment runs through Stripe, which is the merchant of record for this option. Stripe shows Pix to buyers in Brazil, and the same screen also takes cards.",
+        "H_STEPS": "Step by step",
+        "P_STEPS": "Log in or <register>create a free account</register>. Open <billing>Billing</billing> in the sidebar. Under Quota top-up, pick the Pix, UPI or card via Stripe tab. If the site is in Portuguese it is already selected. Click one of the amounts and you land on the Stripe checkout. Choose Pix, and Stripe shows a QR code and a Pix copy and paste code. Open your bank app, scan the QR code or paste the code and confirm. Once Stripe confirms the payment, the balance is added to your account on its own, no receipt needed. The top up shows in Top-up history on the same page, with a link to the invoice.",
+        "H_COST": "What it costs",
+        "P_COST": "A top up costs the amount on the button, in dollars, and each dollar paid becomes one dollar of balance. {appName} adds no fee on this tab. With Pix the payment is made in reais, and the Stripe checkout shows the converted amount and the final total before you confirm. Since Stripe is the merchant of record, it handles the sales taxes. The balance is then spent at each model's price, which you can check on the <models>models page</models>.",
+        "H_JANITOR": "Using the balance in Janitor AI",
+        "P_JANITOR": "The balance sits on your account and is used by your API key, so it works in Janitor AI with no extra step. In Janitor, put <c>https://api.unorouter.com/v1/chat/completions</c> into Proxy URL, your key into API Key and the id of a paid model into Model Name. Each message is charged to the balance at the model's price. The <janitor>Janitor AI guide</janitor> shows every field and how to fix the common errors.",
+        "H_REFUND": "What if I need a refund?",
+        "P_REFUND": "The same <refund>refund policy</refund> as for other payments applies. The request has to be made within 7 days of the payment, and you cannot have used more than 20% of the credits bought. Email {supportEmail} with your username or account email, the receipt and the reason. An approved refund goes back to the original payment method, and the balance from that top up is removed from the account.",
+        "CTA": "Open <billing>Billing</billing>, pick the Pix, UPI or card tab and make your first top up. To use the balance in Janitor, follow the <janitor>Janitor AI guide</janitor>.",
+        "TLDR": "To pay {appName} with Pix, log in, open Billing, pick the Pix, UPI or card via Stripe tab, click an amount and pay with the QR code or the copy and paste code in your bank app. The balance is added on its own once Stripe confirms the payment. The minimum top up is US$ 1, {appName} charges no extra fee and the balance does not expire.",
+        "FAQ_1_Q": "How long until the balance shows up?",
+        "FAQ_1_A": "The balance is added automatically as soon as Stripe confirms the payment to us, with no receipt and no manual approval. If you close the checkout without paying, nothing is charged and the order stays pending until it expires.",
+        "FAQ_2_Q": "What is the minimum amount to pay with Pix?",
+        "FAQ_2_A": "US$ 1, the smallest amount on the Pix, UPI or card tab. During a new account's first 24 hours there is a cap on the total topped up by card and through Stripe, so a larger amount may have to wait a day.",
+        "FAQ_3_Q": "Can I use Pix credits in Janitor AI?",
+        "FAQ_3_A": "Yes. The balance is used by your API key, so just put the key into Janitor with the Proxy URL https://api.unorouter.com/v1/chat/completions and pick a paid model. Models ending in :free stay free."
+      },
       "HOW_WE_CATCH_FAKE_CLAUDE": {
         "TITLE": "How we catch a provider that sells you fake Claude",
         "META_TITLE": "How we catch a provider that sells you fake Claude",

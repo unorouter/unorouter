@@ -158,6 +158,24 @@ export const LEGAL_REGISTRY = [
 
 export const BLOG_REGISTRY = [
   {
+    slug: "como-pagar-com-pix",
+    date: "2026-12-15",
+    tags: ["guide", "product"],
+    i18nKey: "BLOG.POSTS.COMO_PAGAR_COM_PIX",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    category: "product",
+    wordCount: 710,
+    headings: [
+      { id: "para-que-serve", i18nLeaf: "H_WHAT", level: 2 },
+      { id: "passo-a-passo", i18nLeaf: "H_STEPS", level: 2 },
+      { id: "quanto-custa", i18nLeaf: "H_COST", level: 2 },
+      { id: "janitor-ai", i18nLeaf: "H_JANITOR", level: 2 },
+      { id: "reembolso", i18nLeaf: "H_REFUND", level: 2 },
+    ],
+    locales: ["pt-BR"],
+  },
+  {
     slug: "how-we-catch-fake-claude",
     date: "2026-12-15",
     tags: ["engineering", "announcement"],
