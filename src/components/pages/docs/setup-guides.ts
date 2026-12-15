@@ -1266,6 +1266,370 @@ Request Format: OpenAI Compat (Chat)`,
     gotchaKeys: ["DOCS.AGNAI.GOTCHA_1", "DOCS.AGNAI.GOTCHA_2"],
   },
   {
+    slug: "tavo",
+    href: { pathname: "/docs/integrations/[slug]", params: { slug: "tavo" } },
+    i18nPrefix: "DOCS.TAVO",
+    kind: "rp",
+    category: "roleplay",
+    titleKey: "DOCS.TAVO.TITLE",
+    subtitleKey: "DOCS.TAVO.SUBTITLE",
+    badgeKey: "DOCS.TAVO.BADGE",
+    iconKey: "tavo",
+    logoSrc: "/images/icons/tavo.png",
+    color: guideColor("purple"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: { chatCompletions: true, streaming: true },
+    recommendedModels: [],
+    steps: [
+      { titleKey: "DOCS.TAVO.STEP_1_TITLE", bodyKey: "DOCS.TAVO.STEP_1_DESC" },
+      { titleKey: "DOCS.TAVO.STEP_2_TITLE", bodyKey: "DOCS.TAVO.STEP_2_DESC" },
+      { titleKey: "DOCS.TAVO.STEP_3_TITLE", bodyKey: "DOCS.TAVO.STEP_3_DESC" },
+      {
+        titleKey: "DOCS.TAVO.STEP_4_TITLE",
+        bodyKey: "DOCS.TAVO.STEP_4_DESC",
+        code: { lang: "text", value: `API Base URL: ${env.apiUrl}/v1` },
+      },
+      { titleKey: "DOCS.TAVO.STEP_5_TITLE", bodyKey: "DOCS.TAVO.STEP_5_DESC" },
+    ],
+    errors: {
+      titleKey: "DOCS.TAVO.ERRORS.TITLE",
+      descKey: "DOCS.TAVO.ERRORS.DESC",
+      hintKey: "DOCS.TAVO.ERRORS.HINT",
+      items: [
+        {
+          id: "no-connection",
+          titleKey: "DOCS.TAVO.ERRORS.NO_CONNECTION_TITLE",
+          bodyKey: "DOCS.TAVO.ERRORS.NO_CONNECTION_DESC",
+        },
+        {
+          id: "401",
+          titleKey: "DOCS.TAVO.ERRORS.E401_TITLE",
+          bodyKey: "DOCS.TAVO.ERRORS.E401_DESC",
+        },
+        {
+          id: "403",
+          titleKey: "DOCS.TAVO.ERRORS.E403_TITLE",
+          bodyKey: "DOCS.TAVO.ERRORS.E403_DESC",
+        },
+        {
+          id: "model-not-found",
+          titleKey: "DOCS.TAVO.ERRORS.MODEL_TITLE",
+          bodyKey: "DOCS.TAVO.ERRORS.MODEL_DESC",
+        },
+        {
+          id: "429",
+          titleKey: "DOCS.TAVO.ERRORS.E429_TITLE",
+          bodyKey: "DOCS.TAVO.ERRORS.E429_DESC",
+        },
+        {
+          id: "503",
+          titleKey: "DOCS.TAVO.ERRORS.E503_TITLE",
+          bodyKey: "DOCS.TAVO.ERRORS.E503_DESC",
+        },
+        {
+          id: "empty-replies",
+          titleKey: "DOCS.TAVO.ERRORS.EMPTY_TITLE",
+          bodyKey: "DOCS.TAVO.ERRORS.EMPTY_DESC",
+        },
+        {
+          id: "context-too-long",
+          titleKey: "DOCS.TAVO.ERRORS.CONTEXT_TITLE",
+          bodyKey: "DOCS.TAVO.ERRORS.CONTEXT_DESC",
+        },
+      ],
+    },
+    gotchaKeys: [
+      "DOCS.TAVO.GOTCHA_1",
+      "DOCS.TAVO.GOTCHA_2",
+      "DOCS.TAVO.GOTCHA_3",
+      "DOCS.TAVO.GOTCHA_4",
+    ],
+  },
+  {
+    slug: "chatterui",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "chatterui" },
+    },
+    i18nPrefix: "DOCS.CHATTERUI",
+    kind: "rp",
+    category: "roleplay",
+    titleKey: "DOCS.CHATTERUI.TITLE",
+    subtitleKey: "DOCS.CHATTERUI.SUBTITLE",
+    badgeKey: "DOCS.CHATTERUI.BADGE",
+    iconKey: "chatterui",
+    logoSrc: "/images/icons/chatterui.png",
+    logoMono: true,
+    color: guideColor("slate"),
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
+    compatibility: { chatCompletions: true, streaming: true },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.CHATTERUI.STEP_1_TITLE",
+        bodyKey: "DOCS.CHATTERUI.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.CHATTERUI.STEP_2_TITLE",
+        bodyKey: "DOCS.CHATTERUI.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.CHATTERUI.STEP_3_TITLE",
+        bodyKey: "DOCS.CHATTERUI.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.CHATTERUI.STEP_4_TITLE",
+        bodyKey: "DOCS.CHATTERUI.STEP_4_DESC",
+        code: {
+          lang: "text",
+          value: `Completion URL: ${env.apiUrl}/v1/chat/completions
+Model URL: ${env.apiUrl}/v1/models`,
+        },
+      },
+      {
+        titleKey: "DOCS.CHATTERUI.STEP_5_TITLE",
+        bodyKey: "DOCS.CHATTERUI.STEP_5_DESC",
+      },
+      {
+        titleKey: "DOCS.CHATTERUI.STEP_6_TITLE",
+        bodyKey: "DOCS.CHATTERUI.STEP_6_DESC",
+      },
+    ],
+    errors: {
+      titleKey: "DOCS.CHATTERUI.ERRORS.TITLE",
+      descKey: "DOCS.CHATTERUI.ERRORS.DESC",
+      hintKey: "DOCS.CHATTERUI.ERRORS.HINT",
+      items: [
+        {
+          id: "could-not-retrieve-models",
+          titleKey: "DOCS.CHATTERUI.ERRORS.MODELS_TITLE",
+          bodyKey: "DOCS.CHATTERUI.ERRORS.MODELS_DESC",
+        },
+        {
+          id: "401",
+          titleKey: "DOCS.CHATTERUI.ERRORS.E401_TITLE",
+          bodyKey: "DOCS.CHATTERUI.ERRORS.E401_DESC",
+        },
+        {
+          id: "403",
+          titleKey: "DOCS.CHATTERUI.ERRORS.E403_TITLE",
+          bodyKey: "DOCS.CHATTERUI.ERRORS.E403_DESC",
+        },
+        {
+          id: "404",
+          titleKey: "DOCS.CHATTERUI.ERRORS.E404_TITLE",
+          bodyKey: "DOCS.CHATTERUI.ERRORS.E404_DESC",
+        },
+        {
+          id: "429",
+          titleKey: "DOCS.CHATTERUI.ERRORS.E429_TITLE",
+          bodyKey: "DOCS.CHATTERUI.ERRORS.E429_DESC",
+        },
+        {
+          id: "503",
+          titleKey: "DOCS.CHATTERUI.ERRORS.E503_TITLE",
+          bodyKey: "DOCS.CHATTERUI.ERRORS.E503_DESC",
+        },
+        {
+          id: "empty-replies",
+          titleKey: "DOCS.CHATTERUI.ERRORS.EMPTY_TITLE",
+          bodyKey: "DOCS.CHATTERUI.ERRORS.EMPTY_DESC",
+        },
+      ],
+    },
+    gotchaKeys: [
+      "DOCS.CHATTERUI.GOTCHA_1",
+      "DOCS.CHATTERUI.GOTCHA_2",
+      "DOCS.CHATTERUI.GOTCHA_3",
+      "DOCS.CHATTERUI.GOTCHA_4",
+    ],
+  },
+  {
+    slug: "marinara-engine",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "marinara-engine" },
+    },
+    i18nPrefix: "DOCS.MARINARA_ENGINE",
+    kind: "rp",
+    category: "roleplay",
+    titleKey: "DOCS.MARINARA_ENGINE.TITLE",
+    subtitleKey: "DOCS.MARINARA_ENGINE.SUBTITLE",
+    badgeKey: "DOCS.MARINARA_ENGINE.BADGE",
+    iconKey: "marinara-engine",
+    logoSrc: "/images/icons/marinara-engine.png",
+    color: guideColor("orange"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: { chatCompletions: true, streaming: true },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.MARINARA_ENGINE.STEP_1_TITLE",
+        bodyKey: "DOCS.MARINARA_ENGINE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.MARINARA_ENGINE.STEP_2_TITLE",
+        bodyKey: "DOCS.MARINARA_ENGINE.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.MARINARA_ENGINE.STEP_3_TITLE",
+        bodyKey: "DOCS.MARINARA_ENGINE.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.MARINARA_ENGINE.STEP_4_TITLE",
+        bodyKey: "DOCS.MARINARA_ENGINE.STEP_4_DESC",
+        code: { lang: "text", value: `Server address: ${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.MARINARA_ENGINE.STEP_5_TITLE",
+        bodyKey: "DOCS.MARINARA_ENGINE.STEP_5_DESC",
+      },
+      {
+        titleKey: "DOCS.MARINARA_ENGINE.STEP_6_TITLE",
+        bodyKey: "DOCS.MARINARA_ENGINE.STEP_6_DESC",
+      },
+    ],
+    errors: {
+      titleKey: "DOCS.MARINARA_ENGINE.ERRORS.TITLE",
+      descKey: "DOCS.MARINARA_ENGINE.ERRORS.DESC",
+      hintKey: "DOCS.MARINARA_ENGINE.ERRORS.HINT",
+      items: [
+        {
+          id: "could-not-reach",
+          titleKey: "DOCS.MARINARA_ENGINE.ERRORS.UNREACHABLE_TITLE",
+          bodyKey: "DOCS.MARINARA_ENGINE.ERRORS.UNREACHABLE_DESC",
+        },
+        {
+          id: "401",
+          titleKey: "DOCS.MARINARA_ENGINE.ERRORS.E401_TITLE",
+          bodyKey: "DOCS.MARINARA_ENGINE.ERRORS.E401_DESC",
+        },
+        {
+          id: "403",
+          titleKey: "DOCS.MARINARA_ENGINE.ERRORS.E403_TITLE",
+          bodyKey: "DOCS.MARINARA_ENGINE.ERRORS.E403_DESC",
+        },
+        {
+          id: "model-not-found",
+          titleKey: "DOCS.MARINARA_ENGINE.ERRORS.MODEL_TITLE",
+          bodyKey: "DOCS.MARINARA_ENGINE.ERRORS.MODEL_DESC",
+        },
+        {
+          id: "429",
+          titleKey: "DOCS.MARINARA_ENGINE.ERRORS.E429_TITLE",
+          bodyKey: "DOCS.MARINARA_ENGINE.ERRORS.E429_DESC",
+        },
+        {
+          id: "503",
+          titleKey: "DOCS.MARINARA_ENGINE.ERRORS.E503_TITLE",
+          bodyKey: "DOCS.MARINARA_ENGINE.ERRORS.E503_DESC",
+        },
+        {
+          id: "empty-replies",
+          titleKey: "DOCS.MARINARA_ENGINE.ERRORS.EMPTY_TITLE",
+          bodyKey: "DOCS.MARINARA_ENGINE.ERRORS.EMPTY_DESC",
+        },
+      ],
+    },
+    gotchaKeys: [
+      "DOCS.MARINARA_ENGINE.GOTCHA_1",
+      "DOCS.MARINARA_ENGINE.GOTCHA_2",
+      "DOCS.MARINARA_ENGINE.GOTCHA_3",
+      "DOCS.MARINARA_ENGINE.GOTCHA_4",
+    ],
+  },
+  {
+    slug: "koboldai-lite",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "koboldai-lite" },
+    },
+    i18nPrefix: "DOCS.KOBOLDAI_LITE",
+    kind: "rp",
+    category: "roleplay",
+    titleKey: "DOCS.KOBOLDAI_LITE.TITLE",
+    subtitleKey: "DOCS.KOBOLDAI_LITE.SUBTITLE",
+    badgeKey: "DOCS.KOBOLDAI_LITE.BADGE",
+    iconKey: "koboldai-lite",
+    logoSrc: "/images/icons/koboldai-lite.png",
+    color: guideColor("red"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: { chatCompletions: true, streaming: true },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.KOBOLDAI_LITE.STEP_1_TITLE",
+        bodyKey: "DOCS.KOBOLDAI_LITE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.KOBOLDAI_LITE.STEP_2_TITLE",
+        bodyKey: "DOCS.KOBOLDAI_LITE.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.KOBOLDAI_LITE.STEP_3_TITLE",
+        bodyKey: "DOCS.KOBOLDAI_LITE.STEP_3_DESC",
+        code: { lang: "text", value: `OpenAI API URL: ${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.KOBOLDAI_LITE.STEP_4_TITLE",
+        bodyKey: "DOCS.KOBOLDAI_LITE.STEP_4_DESC",
+      },
+      {
+        titleKey: "DOCS.KOBOLDAI_LITE.STEP_5_TITLE",
+        bodyKey: "DOCS.KOBOLDAI_LITE.STEP_5_DESC",
+      },
+    ],
+    errors: {
+      titleKey: "DOCS.KOBOLDAI_LITE.ERRORS.TITLE",
+      descKey: "DOCS.KOBOLDAI_LITE.ERRORS.DESC",
+      hintKey: "DOCS.KOBOLDAI_LITE.ERRORS.HINT",
+      items: [
+        {
+          id: "failed-to-fetch",
+          titleKey: "DOCS.KOBOLDAI_LITE.ERRORS.FETCH_TITLE",
+          bodyKey: "DOCS.KOBOLDAI_LITE.ERRORS.FETCH_DESC",
+        },
+        {
+          id: "401",
+          titleKey: "DOCS.KOBOLDAI_LITE.ERRORS.E401_TITLE",
+          bodyKey: "DOCS.KOBOLDAI_LITE.ERRORS.E401_DESC",
+        },
+        {
+          id: "403",
+          titleKey: "DOCS.KOBOLDAI_LITE.ERRORS.E403_TITLE",
+          bodyKey: "DOCS.KOBOLDAI_LITE.ERRORS.E403_DESC",
+        },
+        {
+          id: "404",
+          titleKey: "DOCS.KOBOLDAI_LITE.ERRORS.E404_TITLE",
+          bodyKey: "DOCS.KOBOLDAI_LITE.ERRORS.E404_DESC",
+        },
+        {
+          id: "429",
+          titleKey: "DOCS.KOBOLDAI_LITE.ERRORS.E429_TITLE",
+          bodyKey: "DOCS.KOBOLDAI_LITE.ERRORS.E429_DESC",
+        },
+        {
+          id: "503",
+          titleKey: "DOCS.KOBOLDAI_LITE.ERRORS.E503_TITLE",
+          bodyKey: "DOCS.KOBOLDAI_LITE.ERRORS.E503_DESC",
+        },
+        {
+          id: "empty-replies",
+          titleKey: "DOCS.KOBOLDAI_LITE.ERRORS.EMPTY_TITLE",
+          bodyKey: "DOCS.KOBOLDAI_LITE.ERRORS.EMPTY_DESC",
+        },
+      ],
+    },
+    gotchaKeys: [
+      "DOCS.KOBOLDAI_LITE.GOTCHA_1",
+      "DOCS.KOBOLDAI_LITE.GOTCHA_2",
+      "DOCS.KOBOLDAI_LITE.GOTCHA_3",
+      "DOCS.KOBOLDAI_LITE.GOTCHA_4",
+    ],
+  },
+  {
     slug: "opencode",
     href: {
       pathname: "/docs/integrations/[slug]",

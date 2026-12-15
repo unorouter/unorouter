@@ -35,7 +35,11 @@ export type IntegrationIconKey =
   | "jan"
   | "msty"
   | "obsidian-copilot"
-  | "agnai";
+  | "agnai"
+  | "tavo"
+  | "chatterui"
+  | "marinara-engine"
+  | "koboldai-lite";
 
 export type IntegrationColor = {
   accent: string;

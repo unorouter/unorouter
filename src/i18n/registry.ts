@@ -48,6 +48,10 @@ const GUIDE_DATES: Record<string, string> = {
   msty: "2026-11-13",
   "obsidian-copilot": "2026-11-13",
   agnai: "2026-11-13",
+  tavo: "2026-12-15",
+  chatterui: "2026-12-15",
+  "marinara-engine": "2026-12-15",
+  "koboldai-lite": "2026-12-15",
 };
 
 function guideDate(slug: string): string {
