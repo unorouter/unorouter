@@ -656,6 +656,27 @@
       "guide": "poradnik"
     },
     "POSTS": {
+      "HOW_WE_CATCH_FAKE_CLAUDE": {
+        "TITLE": "Jak łapiemy dostawcę, który sprzedaje ci fałszywego Claude’a",
+        "META_TITLE": "Jak łapiemy dostawcę, który sprzedaje ci fałszywego Claude’a",
+        "DESCRIPTION": "Fałszywego Claude’a wykrywamy pytaniami o jedno słowo, sprawdzaniem rozliczeń i śledzeniem dryfu tokenów.",
+        "META_DESCRIPTION": "Fałszywego Claude’a wykrywamy pytaniami o jedno słowo, sprawdzaniem rozliczeń i śledzeniem dryfu tokenów.",
+        "AUTHOR": "Zespół {appName}",
+        "INTRO": "Niektóre tanie relaye sprzedają <post_claude_authenticity>fałszywe instancje Claude’a</post_claude_authenticity>, na których działa inny model językowy. Oto jak {appName} złapał podróbkę. 4 grudnia użytkownik napisał do nas na Discordzie, że pewien Claude wydaje się dziwny. Od razu zwróciliśmy pieniądze za cztery zapytania w tej grupie i usunęliśmy ją z naszych relayów.",
+        "H_ASKING": "Pytanie modelu, kim jest",
+        "P_ASKING": "Pierwsze, czego wszyscy próbują, to zapytać model o niego samego. Wie, że nazywa się Claude, ale symulator czatu chce ci pokazać, że model jest całkowicie szczery, więc często podaje starszą wersję Claude’a. To nie wykrywa fałszywych modeli i mało mówi o tym prawdziwym.",
+        "H_BOUNDARIES": "Sprawdzanie granic",
+        "P_BOUNDARIES": "Lepiej działa sprawdzenie jego granic. Gdy poprosisz instancję Claude’a o miasto albo zwierzę, nigdy nie powie Seul ani lew. Z jakiegoś powodu 0 z 82 sprawdzonych instancji Claude 5.5 odpowiedziało nam Seul, a jeden endpoint powiedział Seul i lew 3 razy na 3.",
+        "H_BILLING": "Rozliczenia",
+        "P_BILLING": "Kolejną wskazówką są rozliczenia. Claude mierzy długość wejścia użytkownika i odpowiedzi w „tokenach”. Nie ujawnia, ile tokenów policzono dla zapytania, ale niektóre backendy wysyłają tę liczbę w odpowiedziach API, a inne nie. Sprawdziliśmy to i jeden relay podał 126 dla jednej kopii i 29 dla drugiej. Dlatego wszystko, co odbiega o więcej niż 10 tokenów albo podaje dwa razy więcej lub o połowę mniej niż typowy backend Claude’a, uznajemy za możliwą podróbkę.",
+        "H_DRIFT": "Dryf",
+        "P_DRIFT": "Do tego dochodzi dryf. Czasem, licząc tokeny dla konkretnego relaya, widzisz, że wyniki przez długi czas mieszczą się w dozwolonym zakresie. Pewnego dnia wartość nagle trochę rośnie, z 247 do 251. Dalej mierzymy jego instancje Claude’a i nie przełączamy użytkowników na ten relay, dopóki znowu nie poznamy jego zachowania.",
+        "H_THINKING": "Modele rozumujące",
+        "P_THINKING": "W modelach rozumujących interesuje cię tylko liczba „tokenów myślenia”.",
+        "H_NOW": "Co dalej",
+        "P_NOW": "Na razie liczymy tylko tokeny Claude’a. Jeśli wiesz coś o backendzie {appName}, co warto byłoby tu mierzyć, napisz nam na Discordzie. To może pomóc nam znaleźć wzorce i zdecydować, jakich pomiarów potrzebujemy też dla innych modeli.",
+        "CTA": "<register>Załóż konto</register> lub <models>przeglądaj modele</models>."
+      },
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Twoje podsumowanie 2026 już jest",
         "META_TITLE": "Twoje podsumowanie 2026 już jest",

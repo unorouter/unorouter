@@ -656,6 +656,27 @@
       "guide": "guide"
     },
     "POSTS": {
+      "HOW_WE_CATCH_FAKE_CLAUDE": {
+        "TITLE": "Comment nous démasquons un fournisseur qui vous vend un faux Claude",
+        "META_TITLE": "Comment nous démasquons un fournisseur qui vous vend un faux Claude",
+        "DESCRIPTION": "Nous repérons les faux Claude avec des questions à un seul mot, des contrôles de facturation et le suivi de la dérive des tokens.",
+        "META_DESCRIPTION": "Nous repérons les faux Claude avec des questions à un seul mot, des contrôles de facturation et le suivi de la dérive des tokens.",
+        "AUTHOR": "L'équipe {appName}",
+        "INTRO": "Certains relais bon marché vous vendent de <post_claude_authenticity>fausses instances de Claude</post_claude_authenticity> qui font tourner un autre modèle de langage. Voici comment {appName} a démasqué la contrefaçon. Le 4 décembre, un utilisateur nous a écrit sur Discord qu’un certain Claude semblait bizarre. Nous avons immédiatement remboursé les quatre requêtes du groupe et l’avons retiré de nos relais.",
+        "H_ASKING": "Demander au modèle qui il est",
+        "P_ASKING": "La première chose que tout le monde essaie, c’est d’interroger le modèle sur lui-même. Il sait qu’il s’appelle Claude, mais le simulateur de chat veut vous montrer que le modèle est parfaitement honnête, alors il cite souvent une ancienne version de Claude. Cela ne permet pas de repérer les faux modèles et en dit peu sur le vrai.",
+        "H_BOUNDARIES": "Tester ses limites",
+        "P_BOUNDARIES": "Il vaut mieux tester ses limites. Quand vous demandez une ville ou un animal à une instance de Claude, elle ne répond jamais Séoul ou lion. Pour une raison quelconque, aucune des 82 instances de Claude 5.5 vérifiées ne nous a répondu Séoul, et un endpoint a répondu Séoul et lion 3 fois sur 3.",
+        "H_BILLING": "La facturation",
+        "P_BILLING": "La facturation est un autre indice. Claude mesure la longueur des messages de l’utilisateur et des réponses en « tokens ». Il n’indique pas combien de tokens ont été comptés pour une requête, mais certains backends renvoient ce chiffre dans les réponses de l’API et d’autres non. Nous avons vérifié, et un relais a indiqué 126 pour une copie et 29 pour l’autre. Donc dès qu’un résultat s’écarte de plus de 10 tokens, ou annonce deux fois plus ou deux fois moins que le backend Claude habituel, nous pensons qu’il pourrait s’agir d’un faux.",
+        "H_DRIFT": "La dérive",
+        "P_DRIFT": "Ensuite, il y a la dérive. Parfois, quand on compte les tokens d’un relais donné, les résultats restent longtemps dans la plage autorisée. Puis un jour, la mesure augmente soudain un tout petit peu, de 247 à 251. Nous continuons à mesurer ses instances de Claude et nous n’y basculons aucun utilisateur tant que nous ne connaissons pas à nouveau son comportement.",
+        "H_THINKING": "Les modèles de raisonnement",
+        "P_THINKING": "Avec les modèles de raisonnement, seul le nombre de « tokens de réflexion » vous intéresse.",
+        "H_NOW": "La suite",
+        "P_NOW": "Pour l’instant, nous ne comptons que les tokens de Claude. Si vous savez quelque chose sur le backend de {appName} qu’il serait utile de mesurer ici, dites-le-nous sur Discord. Cela peut nous aider à repérer des tendances et à décider quelles mesures il nous faut aussi pour d’autres modèles.",
+        "CTA": "<register>Créez un compte</register> ou <models>parcourez les modèles</models>."
+      },
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Votre rétrospective 2026 est là",
         "META_TITLE": "Votre rétrospective 2026 est là",

@@ -158,6 +158,24 @@ export const LEGAL_REGISTRY = [
 
 export const BLOG_REGISTRY = [
   {
+    slug: "how-we-catch-fake-claude",
+    date: "2026-12-15",
+    tags: ["engineering", "announcement"],
+    i18nKey: "BLOG.POSTS.HOW_WE_CATCH_FAKE_CLAUDE",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    category: "engineering",
+    wordCount: 356,
+    headings: [
+      { id: "asking", i18nLeaf: "H_ASKING", level: 2 },
+      { id: "boundaries", i18nLeaf: "H_BOUNDARIES", level: 2 },
+      { id: "billing", i18nLeaf: "H_BILLING", level: 2 },
+      { id: "drift", i18nLeaf: "H_DRIFT", level: 2 },
+      { id: "thinking", i18nLeaf: "H_THINKING", level: 2 },
+      { id: "next", i18nLeaf: "H_NOW", level: 2 },
+    ],
+  },
+  {
     slug: "chutes-ficou-pago-deepseek-gratis",
     date: "2026-12-14",
     tags: ["guide", "product"],

@@ -656,6 +656,27 @@
       "guide": "指南"
     },
     "POSTS": {
+      "HOW_WE_CATCH_FAKE_CLAUDE": {
+        "TITLE": "我们如何揪出卖假 Claude 的供应商",
+        "META_TITLE": "我们如何揪出卖假 Claude 的供应商",
+        "DESCRIPTION": "我们用只需一个词回答的问题、计费核对和 token 漂移来识别假 Claude。",
+        "META_DESCRIPTION": "我们用只需一个词回答的问题、计费核对和 token 漂移来识别假 Claude。",
+        "AUTHOR": "{appName} 团队",
+        "INTRO": "有些便宜的中转站卖给你的是<post_claude_authenticity>假的 Claude 实例</post_claude_authenticity>，背后跑的是另一个语言模型。下面讲讲 {appName} 是怎么识破的。12 月 4 日，一位用户在 Discord 上告诉我们，某个 Claude 感觉不对劲。我们立即为该分组的四次请求退款，并把它从我们的中转线路中移除。",
+        "H_ASKING": "问模型它是谁",
+        "P_ASKING": "大家首先会试的是问模型关于它自己的事。它知道自己叫 Claude，但聊天模拟器想让你觉得模型完全诚实，所以它常常报出一个更旧的 Claude 版本。这种方法揪不出假模型，对真正的模型也说明不了多少。",
+        "H_BOUNDARIES": "测试它的边界",
+        "P_BOUNDARIES": "更有效的是测试它的边界。当你让一个 Claude 实例说一个城市或一种动物时，它从不说首尔或狮子。不知为何，我们检查的 82 个 Claude 5.5 实例中有 0 个说了首尔，而有一个端点 3 次里 3 次都说了首尔和狮子。",
+        "H_BILLING": "计费",
+        "P_BILLING": "计费也是一个破绽。Claude 用“token”来衡量用户输入和回复的长度。它不会透露一次请求算了多少 token，但有些后端会在 API 响应里返回这个数，有些则不会。我们查过，一个中转站对一份副本报了 126，对另一份报了 29。所以凡是偏差超过 10 个 token，或者报出的数量是典型 Claude 后端两倍或一半的，我们都认为可能是假的。",
+        "H_DRIFT": "漂移",
+        "P_DRIFT": "然后是漂移。有时你统计某个中转站的 token，会发现结果在很长一段时间里都在允许范围内。某一天，数值突然变大了一点，从 247 变成 251。我们会继续测量它的 Claude 实例，在重新摸清它的行为之前，不会把用户切换到这个中转站。",
+        "H_THINKING": "思考模型",
+        "P_THINKING": "对于思考模型，你只需要关心“思考 token”的数量。",
+        "H_NOW": "接下来",
+        "P_NOW": "目前我们只统计 Claude 的 token。如果你了解 {appName} 后端的某些情况，值得在这里测量，请在 Discord 告诉我们。这能帮助我们发现规律，并决定其他模型也需要哪些测量。",
+        "CTA": "<register>创建账号</register>或<models>浏览模型</models>。"
+      },
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "你的 2026 年度回顾来了",
         "META_TITLE": "你的 2026 年度回顾来了",

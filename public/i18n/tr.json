@@ -656,6 +656,27 @@
       "guide": "rehber"
     },
     "POSTS": {
+      "HOW_WE_CATCH_FAKE_CLAUDE": {
+        "TITLE": "Size sahte Claude satan bir sağlayıcıyı nasıl yakalıyoruz",
+        "META_TITLE": "Size sahte Claude satan bir sağlayıcıyı nasıl yakalıyoruz",
+        "DESCRIPTION": "Sahte Claude’u tek kelimelik sorular, faturalandırma kontrolleri ve token sapmasıyla yakalıyoruz.",
+        "META_DESCRIPTION": "Sahte Claude’u tek kelimelik sorular, faturalandırma kontrolleri ve token sapmasıyla yakalıyoruz.",
+        "AUTHOR": "{appName} ekibi",
+        "INTRO": "Bazı ucuz relay’ler size başka bir dil modeli çalıştıran <post_claude_authenticity>sahte Claude örnekleri</post_claude_authenticity> satıyor. {appName} sahteyi şöyle yakaladı. 4 Aralık’ta bir kullanıcı Discord’da bize belirli bir Claude’un tuhaf geldiğini yazdı. O grup için dört isteğin ücretini hemen iade ettik ve onu relay’lerimizden kaldırdık.",
+        "H_ASKING": "Modele kim olduğunu sormak",
+        "P_ASKING": "Herkesin ilk denediği şey, modele kendisini sormaktır. Adının Claude olduğunu bilir, ama sohbet simülatörü size modelin tamamen dürüst olduğunu göstermek ister, bu yüzden çoğu zaman Claude’un eski bir sürümünü söyler. Bu yöntem sahte modelleri yakalamaz ve gerçek model hakkında da pek bir şey söylemez.",
+        "H_BOUNDARIES": "Sınırlarını test etmek",
+        "P_BOUNDARIES": "Daha iyi işe yarayan şey sınırlarını test etmektir. Bir Claude örneğinden bir şehir ya da hayvan istediğinizde asla Seul ya da aslan demez. Nedense kontrol ettiğimiz 82 Claude 5.5 örneğinden hiçbiri bize Seul demedi, bir endpoint ise 3 denemenin 3’ünde de Seul ve aslan dedi.",
+        "H_BILLING": "Faturalandırma",
+        "P_BILLING": "Faturalandırma da bir ipucu. Claude kullanıcı girdisinin ve yanıtların uzunluğunu \"token\" cinsinden ölçer. Bir istek için kaç token sayıldığını açıklamaz, ama bazı backend’ler bunu API yanıtlarında gönderir, bazıları göndermez. Kontrol ettik ve bir relay bir kopya için 126, diğeri için 29 bildirdi. Bu yüzden 10 token’dan fazla sapan ya da tipik Claude backend’inin iki katını veya yarısını bildiren her şeyin sahte olabileceğini düşünüyoruz.",
+        "H_DRIFT": "Sapma",
+        "P_DRIFT": "Bir de sapma var. Bazen belirli bir relay için token saydığınızda, sonuçların uzun süre izin verilen aralıkta kaldığını görürsünüz. Bir gün ölçüm birden biraz büyür, 247’den 251’e. O relay’in Claude örneklerini ölçmeye devam ederiz ve davranışını yeniden öğrenene kadar kullanıcıları oraya geçirmeyiz.",
+        "H_THINKING": "Düşünen modeller",
+        "P_THINKING": "Düşünen modellerde yalnızca \"düşünme token’larının\" sayısıyla ilgilenirsiniz.",
+        "H_NOW": "Sırada ne var",
+        "P_NOW": "Şu an yalnızca Claude token’larını sayıyoruz. {appName} backend’i hakkında burada ölçmeye değer bir şey biliyorsanız lütfen Discord’da bize söyleyin. Bu, kalıpları ortaya çıkarmamıza ve diğer modeller için de hangi ölçümlere ihtiyacımız olduğuna karar vermemize yardımcı olabilir.",
+        "CTA": "<register>Hesap oluşturun</register> ya da <models>modellere göz atın</models>."
+      },
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "2026 yıllık özetin hazır",
         "META_TITLE": "2026 yıllık özetin hazır",

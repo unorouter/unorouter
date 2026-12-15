@@ -656,6 +656,27 @@
       "guide": "guia"
     },
     "POSTS": {
+      "HOW_WE_CATCH_FAKE_CLAUDE": {
+        "TITLE": "Como pegamos um provedor que vende Claude falso para você",
+        "META_TITLE": "Como pegamos um provedor que vende Claude falso para você",
+        "DESCRIPTION": "Identificamos Claude falso com perguntas de uma palavra, checagem da cobrança e acompanhamento da variação de tokens.",
+        "META_DESCRIPTION": "Identificamos Claude falso com perguntas de uma palavra, checagem da cobrança e acompanhamento da variação de tokens.",
+        "AUTHOR": "Equipe {appName}",
+        "INTRO": "Alguns relays baratos vendem <post_claude_authenticity>instâncias falsas do Claude</post_claude_authenticity> que rodam outro modelo de linguagem. Veja como o {appName} pegou a falsificação. Em 4 de dezembro, um usuário nos mandou uma mensagem no Discord dizendo que um certo Claude parecia estranho. Reembolsamos na hora as quatro requisições do grupo e o removemos dos nossos relays.",
+        "H_ASKING": "Perguntar ao modelo quem ele é",
+        "P_ASKING": "A primeira coisa que todo mundo tenta é perguntar ao modelo sobre ele mesmo. Ele sabe que se chama Claude, mas o simulador de chat quer mostrar que o modelo é totalmente honesto, então muitas vezes cita uma versão mais antiga do Claude. Isso não pega modelos falsos e diz pouco sobre o modelo real.",
+        "H_BOUNDARIES": "Testar os limites",
+        "P_BOUNDARIES": "Funciona melhor testar os limites dele. Quando você pede uma cidade ou um animal para uma instância do Claude, ela nunca diz Seul ou leão. Por algum motivo, 0 de 82 instâncias do Claude 5.5 verificadas nos disseram Seul, e um endpoint disse Seul e leão 3 de 3 vezes.",
+        "H_BILLING": "A cobrança",
+        "P_BILLING": "A cobrança é outro sinal. O Claude mede o tamanho da entrada do usuário e das respostas em \"tokens\". Ele não revela quantos tokens foram contados numa requisição, mas alguns backends mandam esse número nas respostas da API e outros não. Nós checamos, e um relay informou 126 para uma cópia e 29 para a outra. Então qualquer coisa que se desvie em mais de 10 tokens, ou informe o dobro ou a metade do backend típico do Claude, achamos que pode ser falsa.",
+        "H_DRIFT": "A variação",
+        "P_DRIFT": "Depois tem a variação. Às vezes, ao contar tokens de um relay específico, você vê que os resultados ficam dentro da faixa permitida por muito tempo. Um dia, de repente, a medida cresce um pouquinho, de 247 para 251. Continuamos medindo as instâncias do Claude desse relay e não passamos usuários para ele até conhecer de novo o seu comportamento.",
+        "H_THINKING": "Modelos de raciocínio",
+        "P_THINKING": "Com modelos de raciocínio, só interessa o número de \"tokens de raciocínio\".",
+        "H_NOW": "O que vem agora",
+        "P_NOW": "Por enquanto, contamos apenas tokens do Claude. Se você sabe algo sobre o backend do {appName} que seria útil medir aqui, conte para a gente no Discord. Isso pode nos ajudar a descobrir padrões e decidir quais medições precisamos também para outros modelos.",
+        "CTA": "<register>Crie uma conta</register> ou <models>veja os modelos</models>."
+      },
       "CHUTES_FICOU_PAGO": {
         "TITLE": "Chutes ficou pago? Alternativas grátis para DeepSeek no Janitor AI",
         "META_TITLE": "Chutes ficou pago? DeepSeek grátis no Janitor AI",

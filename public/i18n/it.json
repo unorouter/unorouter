@@ -656,6 +656,27 @@
       "guide": "guida"
     },
     "POSTS": {
+      "HOW_WE_CATCH_FAKE_CLAUDE": {
+        "TITLE": "Come scopriamo un fornitore che ti vende un Claude falso",
+        "META_TITLE": "Come scopriamo un fornitore che ti vende un Claude falso",
+        "DESCRIPTION": "Scopriamo i Claude falsi con domande a una sola parola, controlli sulla fatturazione e il monitoraggio della deriva dei token.",
+        "META_DESCRIPTION": "Scopriamo i Claude falsi con domande a una sola parola, controlli sulla fatturazione e il monitoraggio della deriva dei token.",
+        "AUTHOR": "Il team di {appName}",
+        "INTRO": "Alcuni relay economici ti vendono <post_claude_authenticity>istanze false di Claude</post_claude_authenticity> che eseguono un altro modello linguistico. Ecco come {appName} ha scoperto il falso. Il 4 dicembre un utente ci ha scritto su Discord che un certo Claude sembrava strano. Abbiamo subito rimborsato le quattro richieste del gruppo e l’abbiamo rimosso dai nostri relay.",
+        "H_ASKING": "Chiedere al modello chi è",
+        "P_ASKING": "La prima cosa che tutti provano è chiedere al modello di sé stesso. Sa di chiamarsi Claude, ma il simulatore di chat vuole mostrarti che il modello è perfettamente onesto, quindi spesso nomina una versione più vecchia di Claude. Così non si scoprono i modelli falsi e si impara poco su quello vero.",
+        "H_BOUNDARIES": "Verificare i suoi limiti",
+        "P_BOUNDARIES": "Funziona meglio verificare i suoi limiti. Quando chiedi a un’istanza di Claude una città o un animale, non dice mai Seul o leone. Per qualche motivo, 0 su 82 istanze di Claude 5.5 controllate ci hanno detto Seul, e un endpoint ha detto Seul e leone 3 volte su 3.",
+        "H_BILLING": "La fatturazione",
+        "P_BILLING": "Anche la fatturazione è un indizio. Claude misura la lunghezza dell’input dell’utente e delle risposte in «token». Non rivela quanti token sono stati contati per una richiesta, ma alcuni backend inviano questo dato nelle risposte API e altri no. Abbiamo controllato, e un relay ha riportato 126 per una copia e 29 per l’altra. Quindi tutto ciò che si discosta di più di 10 token, o riporta il doppio o la metà rispetto al tipico backend di Claude, secondo noi potrebbe essere falso.",
+        "H_DRIFT": "La deriva",
+        "P_DRIFT": "Poi c’è la deriva. A volte, contando i token di un certo relay, scopri che i risultati restano a lungo nell’intervallo consentito. Un giorno, all’improvviso, la misura cresce un pochino, da 247 a 251. Continuiamo a misurare le sue istanze di Claude e non spostiamo utenti su quel relay finché non conosciamo di nuovo il suo comportamento.",
+        "H_THINKING": "I modelli di ragionamento",
+        "P_THINKING": "Con i modelli di ragionamento ti interessa solo il numero di «token di ragionamento».",
+        "H_NOW": "Cosa viene dopo",
+        "P_NOW": "Per ora contiamo solo i token di Claude. Se sai qualcosa sul backend di {appName} che sarebbe utile misurare qui, diccelo su Discord. Può aiutarci a scoprire degli schemi e a decidere quali misurazioni servono anche per altri modelli.",
+        "CTA": "<register>Crea un account</register> o <models>esplora i modelli</models>."
+      },
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Il tuo 2026 in sintesi è arrivato",
         "META_TITLE": "Il tuo 2026 in sintesi è arrivato",

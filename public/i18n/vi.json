@@ -656,6 +656,27 @@
       "guide": "hướng dẫn"
     },
     "POSTS": {
+      "HOW_WE_CATCH_FAKE_CLAUDE": {
+        "TITLE": "Cách chúng tôi bắt quả tang nhà cung cấp bán Claude giả cho bạn",
+        "META_TITLE": "Cách chúng tôi bắt quả tang nhà cung cấp bán Claude giả cho bạn",
+        "DESCRIPTION": "Chúng tôi phát hiện Claude giả bằng câu hỏi một từ, kiểm tra cách tính phí và theo dõi độ lệch số token.",
+        "META_DESCRIPTION": "Chúng tôi phát hiện Claude giả bằng câu hỏi một từ, kiểm tra cách tính phí và theo dõi độ lệch số token.",
+        "AUTHOR": "Đội ngũ {appName}",
+        "INTRO": "Một số relay giá rẻ bán cho bạn <post_claude_authenticity>các phiên bản Claude giả</post_claude_authenticity> chạy một mô hình ngôn ngữ khác. Đây là cách {appName} bắt được hàng giả. Ngày 4 tháng 12, một người dùng nhắn cho chúng tôi trên Discord rằng một Claude nào đó có vẻ lạ. Chúng tôi lập tức hoàn tiền bốn yêu cầu của nhóm đó và gỡ nó khỏi các relay của mình.",
+        "H_ASKING": "Hỏi mô hình xem nó là ai",
+        "P_ASKING": "Điều đầu tiên ai cũng thử là hỏi mô hình về chính nó. Nó biết tên mình là Claude, nhưng trình mô phỏng chat muốn cho bạn thấy mô hình hoàn toàn trung thực, nên nó thường nêu một phiên bản Claude cũ hơn. Cách này không bắt được mô hình giả và cũng chẳng cho biết bao nhiêu về mô hình thật.",
+        "H_BOUNDARIES": "Kiểm tra giới hạn của nó",
+        "P_BOUNDARIES": "Cách hiệu quả hơn là kiểm tra giới hạn của nó. Khi bạn hỏi một phiên bản Claude về một thành phố hay một con vật, nó không bao giờ nói Seoul hay sư tử. Vì lý do nào đó, 0 trên 82 phiên bản Claude 5.5 đã kiểm tra nói với chúng tôi là Seoul, còn một endpoint nói Seoul và sư tử cả 3 trên 3 lần.",
+        "H_BILLING": "Cách tính phí",
+        "P_BILLING": "Việc tính phí cũng là một dấu hiệu. Claude đo độ dài đầu vào của người dùng và câu trả lời bằng \"token\". Nó không cho biết bao nhiêu token được tính cho một yêu cầu, nhưng một số backend gửi con số này trong phản hồi API, một số thì không. Chúng tôi đã kiểm tra, và một relay báo 126 cho bản này và 29 cho bản kia. Vì vậy bất cứ thứ gì lệch hơn 10 token, hoặc báo gấp đôi hay chỉ một nửa so với backend Claude thông thường, chúng tôi cho là có thể là giả.",
+        "H_DRIFT": "Độ lệch",
+        "P_DRIFT": "Rồi còn độ lệch. Đôi khi khi đếm token cho một relay cụ thể, bạn thấy kết quả nằm trong khoảng cho phép suốt một thời gian dài. Rồi một ngày, con số bỗng tăng lên một chút, từ 247 lên 251. Chúng tôi tiếp tục đo các phiên bản Claude của relay đó và không chuyển người dùng sang đó cho đến khi hiểu lại hành vi của nó.",
+        "H_THINKING": "Mô hình suy luận",
+        "P_THINKING": "Với mô hình suy luận, bạn chỉ quan tâm đến số \"token suy luận\".",
+        "H_NOW": "Tiếp theo",
+        "P_NOW": "Hiện tại chúng tôi chỉ đếm token của Claude. Nếu bạn biết điều gì về backend của {appName} đáng để đo ở đây, hãy cho chúng tôi biết trên Discord. Điều đó có thể giúp chúng tôi tìm ra quy luật và quyết định cần đo những gì cho các mô hình khác nữa.",
+        "CTA": "<register>Tạo tài khoản</register> hoặc <models>xem các mô hình</models>."
+      },
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Bản tổng kết năm 2026 của bạn đã sẵn sàng",
         "META_TITLE": "Bản tổng kết năm 2026 của bạn đã sẵn sàng",

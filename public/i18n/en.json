@@ -656,6 +656,27 @@
       "guide": "guide"
     },
     "POSTS": {
+      "HOW_WE_CATCH_FAKE_CLAUDE": {
+        "TITLE": "How we catch a provider that sells you fake Claude",
+        "META_TITLE": "How we catch a provider that sells you fake Claude",
+        "DESCRIPTION": "We spot fake Claude relays with one word questions, billing checks and token drift.",
+        "META_DESCRIPTION": "We spot fake Claude relays with one word questions, billing checks and token drift.",
+        "AUTHOR": "{appName} team",
+        "INTRO": "Some cheap relays sell you <post_claude_authenticity>fake Claude instances</post_claude_authenticity> that run a different language model. Here's how {appName} caught the fake: On December 4, we had a discord message from a user that a particular Claude felt off. We immediately refunded the four requests for the group and removed it from our relays.",
+        "H_ASKING": "Asking the model who it is",
+        "P_ASKING": "The first thing everyone tries is to ask the model about itself. It knows its name is Claude, but the chat simulator wants to tell you that the model is perfectly honest, so it often names an older version of Claude. This fails to catch fake models and tells you little about the actual one.",
+        "H_BOUNDARIES": "Checking its boundaries",
+        "P_BOUNDARIES": "What works better is to check its boundaries: When you ask a Claude instance for a city or an animal, it never says Seoul or Lion. For some reason, 0 out of 82 checked Claude 5.5 instances told us Seoul, and one endpoint said Seoul and Lion 3 out of 3 times.",
+        "H_BILLING": "Billing",
+        "P_BILLING": "Billing is another tell. Claude measures the length of user input and replies in \"tokens\". It does not reveal how many tokens were counted for a request, but some backends send this in API responses and some don't. We checked, and one relay reported 126 for one copy and 29 for the other. So anything that's off by more than 10 tokens or reports twice as many or half as many as the typical Claude backend we think might be fake.",
+        "H_DRIFT": "Drift",
+        "P_DRIFT": "Then there is drift. Sometimes when you count tokens for a particular relay, you find that the results are within the allowed range for a long time. One day, suddenly, the measure grows a little bit bigger, from 247 to 251. We keep measuring its Claude instances, and don't switch users over to that relay until we know its behavior again.",
+        "H_THINKING": "Thinking models",
+        "P_THINKING": "With thinking models, you're interested in the number of \"thinking tokens\" only.",
+        "H_NOW": "What comes next",
+        "P_NOW": "Right now, we're counting Claude tokens only, If you know something about {appName}'s backend that would be useful to measure here, please tell us in the discord. This may help us uncover patterns and decide which measurements we need for other models, too.",
+        "CTA": "<register>Create an account</register> or <models>browse the models</models>."
+      },
       "CHUTES_FICOU_PAGO": {
         "TITLE": "Chutes went paid? Free DeepSeek alternatives for Janitor AI",
         "META_TITLE": "Chutes went paid? Free DeepSeek for Janitor AI",

@@ -656,6 +656,27 @@
       "guide": "panduan"
     },
     "POSTS": {
+      "HOW_WE_CATCH_FAKE_CLAUDE": {
+        "TITLE": "Cara kami menangkap provider yang menjual Claude palsu kepadamu",
+        "META_TITLE": "Cara kami menangkap provider yang menjual Claude palsu kepadamu",
+        "DESCRIPTION": "Kami mendeteksi Claude palsu dengan pertanyaan satu kata, pengecekan penagihan, dan pemantauan pergeseran jumlah token.",
+        "META_DESCRIPTION": "Kami mendeteksi Claude palsu dengan pertanyaan satu kata, pengecekan penagihan, dan pemantauan pergeseran jumlah token.",
+        "AUTHOR": "Tim {appName}",
+        "INTRO": "Beberapa relay murah menjual <post_claude_authenticity>instans Claude palsu</post_claude_authenticity> yang menjalankan model bahasa lain. Begini cara {appName} menangkap yang palsu. Pada 4 Desember, seorang pengguna mengirim pesan di Discord bahwa salah satu Claude terasa aneh. Kami langsung mengembalikan dana empat permintaan untuk grup itu dan menghapusnya dari relay kami.",
+        "H_ASKING": "Bertanya pada model siapa dirinya",
+        "P_ASKING": "Hal pertama yang dicoba semua orang adalah bertanya pada model tentang dirinya. Model tahu namanya Claude, tetapi simulator chat ingin menunjukkan bahwa model itu sepenuhnya jujur, jadi sering menyebut versi Claude yang lebih lama. Cara ini tidak bisa menangkap model palsu dan tidak banyak memberi tahu tentang model yang sebenarnya.",
+        "H_BOUNDARIES": "Menguji batasannya",
+        "P_BOUNDARIES": "Yang lebih ampuh adalah menguji batasannya. Saat kamu meminta sebuah instans Claude menyebut kota atau hewan, ia tidak pernah menjawab Seoul atau singa. Entah kenapa, 0 dari 82 instans Claude 5.5 yang kami cek menjawab Seoul, dan satu endpoint menjawab Seoul dan singa 3 dari 3 kali.",
+        "H_BILLING": "Penagihan",
+        "P_BILLING": "Penagihan juga jadi petunjuk. Claude mengukur panjang input pengguna dan balasan dalam \"token\". Ia tidak memberi tahu berapa token yang dihitung untuk satu permintaan, tetapi sebagian backend mengirim angka ini di respons API dan sebagian tidak. Kami mengeceknya, dan satu relay melaporkan 126 untuk satu salinan dan 29 untuk salinan lainnya. Jadi apa pun yang meleset lebih dari 10 token, atau melaporkan dua kali lipat atau setengah dari backend Claude biasa, menurut kami mungkin palsu.",
+        "H_DRIFT": "Pergeseran",
+        "P_DRIFT": "Lalu ada pergeseran. Kadang saat menghitung token untuk relay tertentu, hasilnya tetap dalam rentang yang diizinkan untuk waktu lama. Suatu hari, tiba-tiba angkanya naik sedikit, dari 247 ke 251. Kami terus mengukur instans Claude di relay itu dan tidak memindahkan pengguna ke sana sampai kami kembali memahami perilakunya.",
+        "H_THINKING": "Model penalaran",
+        "P_THINKING": "Pada model penalaran, yang penting hanya jumlah \"token penalaran\".",
+        "H_NOW": "Selanjutnya",
+        "P_NOW": "Saat ini kami hanya menghitung token Claude. Kalau kamu tahu sesuatu tentang backend {appName} yang berguna untuk diukur di sini, beri tahu kami di Discord. Ini bisa membantu kami menemukan pola dan menentukan pengukuran apa yang juga kami butuhkan untuk model lain.",
+        "CTA": "<register>Buat akun</register> atau <models>lihat model</models>."
+      },
       "UNOROUTER_WRAPPED_2026": {
         "TITLE": "Kilas balik 2026 kamu sudah hadir",
         "META_TITLE": "Kilas balik 2026 kamu sudah hadir",
