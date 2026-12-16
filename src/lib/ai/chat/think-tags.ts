@@ -12,8 +12,12 @@ export function unwrapThinkTags(text: string): string {
   return text.replace(REQUEST_TAG_RE, "");
 }
 
+// Reasoning still streaming opens the reply. A tag further in is text the model
+// quoted, and cutting there hid the rest of a rewritten prompt.
 export function stripThinkForDisplay(text: string): string {
   const stripped = text.replace(DISPLAY_BLOCK_RE, "");
   const openIdx = stripped.search(DISPLAY_OPEN_RE);
-  return openIdx === -1 ? stripped : stripped.slice(0, openIdx);
+  if (openIdx === -1 || stripped.slice(0, openIdx).trim() !== "")
+    return stripped;
+  return "";
 }
