@@ -34,51 +34,73 @@ export async function FaqSection() {
     links: e.links,
   }));
 
+  const guides = [
+    {
+      key: "janitor",
+      href: {
+        pathname: "/docs/integrations/[slug]" as const,
+        params: { slug: "janitor-ai" },
+      },
+      label: t("DOCS.JANITOR_AI.TITLE"),
+    },
+    {
+      key: "docs",
+      href: "/docs/platform" as const,
+      label: t("DOCS_PLATFORM.INDEX.META.TITLE", APP_VALUES),
+    },
+    ...FREE_API_POSTS.map((post) => ({
+      key: post.slug,
+      href: { pathname: "/blog/[slug]" as const, params: { slug: post.slug } },
+      label: t(post.title, APP_VALUES),
+    })),
+  ];
+
   return (
     <section className="relative z-10 mx-auto max-w-3xl px-6 py-16">
       <JsonLd id="home-faq" data={buildFAQPageSchema(entries)} />
       <h2 className="mb-8 text-2xl font-bold tracking-tight">
         {t("HOME.FAQ.TITLE", APP_VALUES)}
       </h2>
-      <dl className="space-y-6">
-        {entries.map((e) => (
-          <div key={e.question}>
-            <dt className="font-semibold">{e.question}</dt>
-            <dd className="text-muted-foreground mt-1 text-sm leading-relaxed">
+      <div className="border-border divide-border bg-background/60 divide-y border">
+        {entries.map((e, i) => (
+          // native details keeps every answer in the HTML for the FAQPage markup
+          <details key={e.question} open={i === 0} className="group">
+            <summary className="hover:bg-secondary/50 flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium transition-colors [&::-webkit-details-marker]:hidden">
+              {e.question}
+              <span className="text-muted-foreground font-mono text-lg leading-none transition-transform group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <div className="text-muted-foreground px-5 pb-5 text-sm leading-relaxed">
               {e.answer}
-              {e.links.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="text-foreground ml-2 underline underline-offset-4"
-                >
-                  {t(l.label)}
-                </Link>
-              ))}
-            </dd>
-          </div>
+              {e.links.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-4">
+                  {e.links.map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      className="text-foreground font-mono text-xs tracking-wide uppercase underline-offset-4 hover:underline"
+                    >
+                      {t(l.label)}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </details>
         ))}
-      </dl>
-      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
-        <Link
-          href={{
-            pathname: "/docs/integrations/[slug]",
-            params: { slug: "janitor-ai" },
-          }}
-          className="underline underline-offset-4"
-        >
-          {t("DOCS.JANITOR_AI.TITLE")}
-        </Link>
-        <Link href="/docs/platform" className="underline underline-offset-4">
-          {t("DOCS_PLATFORM.INDEX.META.TITLE", APP_VALUES)}
-        </Link>
-        {FREE_API_POSTS.map((post) => (
+      </div>
+      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        {guides.map((g) => (
           <Link
-            key={post.slug}
-            href={{ pathname: "/blog/[slug]", params: { slug: post.slug } }}
-            className="underline underline-offset-4"
+            key={g.key}
+            href={g.href}
+            className="border-border hover:border-foreground/40 hover:bg-secondary/50 flex items-center justify-between gap-3 border px-4 py-3 font-mono text-xs transition-colors"
           >
-            {t(post.title, APP_VALUES)}
+            <span>{g.label}</span>
+            <span aria-hidden className="text-muted-foreground">
+              &gt;
+            </span>
           </Link>
         ))}
       </div>

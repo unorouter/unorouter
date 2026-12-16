@@ -16,6 +16,7 @@ type Props = {
 
 // Entries repeated after the track so the loop has no gap on the widest screen.
 const TAIL = 16;
+const SECONDS_PER_ENTRY = 4;
 
 export function ModelTicker(props: Props) {
   const t = useTranslations();
@@ -80,7 +81,11 @@ function TickerTrack() {
   );
 
   return (
-    <div className="animate-marquee relative flex h-4 w-max items-center gap-6 pr-6 font-mono text-xs whitespace-nowrap">
+    <div
+      className="animate-marquee relative flex h-4 w-max items-center gap-6 pr-6 font-mono text-xs whitespace-nowrap"
+      // the loop crosses the whole list, so a fixed duration sped up as models were added
+      style={{ animationDuration: `${Math.max(models.length, 12) * SECONDS_PER_ENTRY}s` }}
+    >
       {models.map((m) => entry(m, false))}
       <div
         className="absolute inset-y-0 left-full flex items-center gap-6"
