@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "保存文件，然后在终端运行 opencode models。你列出的每个 id 都应显示出来，并带上你的 provider 键作为前缀。",
       "STEP_4_TITLE": "选择模型",
       "STEP_4_DESC": "打开模型选择器并切换到新模型。适配器会处理流式输出和工具调用。",
-      "GOTCHA_1": "OpenCode 对 OpenAI 兼容的 provider 没有实时模型发现功能。你想使用的每个模型，都必须以准确的 id 写进 \"models\" 配置块。",
+      "STEP_5_TITLE": "可选：自动加载模型列表",
+      "STEP_5_DESC": "OpenCode 2.5.1 及以上版本（来自 GitHub Releases，npm 上仍是 1.x）可以自行加载完整的 {appName} 模型列表，包括上下文长度、工具支持和价格，并保持更新。启动 OpenCode 时设置 OPENCODE_FLAGS=litellm，并将 LITELLM_API_KEY 设为你的 {appName} 密钥，然后在 opencode.json 中用此提供商代替上面的配置块。基础 URL 必须以 /v1 结尾。",
+      "GOTCHA_1": "OpenAI 兼容提供商不支持实时模型发现。所需的每个模型都必须以准确的 ID 列在 \"models\" 块中。如需自动列表，请使用最后一步的 LiteLLM 提供商。",
       "GOTCHA_2": "不要把 provider 键直接命名为 \"unorouter\"。该 id 已存在于 models.dev 注册表中，OpenCode 会改用注册表的列表而不是你的列表，导致较新的模型缺失。上面的 \"-live\" 后缀可以避开冲突。",
       "GOTCHA_3": "请使用 {appName} 目录中准确的模型 id。删除复制粘贴时带上的 provider 前缀，若 id 带有 :free 后缀则保留。",
       "GOTCHA_4": "自定义 provider 键若缺少 \"models\" 配置块，就会加载到零个模型，该 provider 会从选择器中彻底消失。"

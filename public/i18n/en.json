@@ -2442,7 +2442,9 @@
       "STEP_3_DESC": "Save the file and run opencode models in a terminal. Every id you listed should appear, prefixed with your provider key.",
       "STEP_4_TITLE": "Pick a model",
       "STEP_4_DESC": "Open the model picker and switch to your new model. The adapter handles streaming and tool calling.",
-      "GOTCHA_1": "OpenCode has no live model discovery for OpenAI-compatible providers. Every model you want must be listed in the \"models\" block by exact id.",
+      "STEP_5_TITLE": "Optional: load the model list automatically",
+      "STEP_5_DESC": "OpenCode 2.5.1 or newer (from the GitHub releases, npm still ships 1.x) can load the whole {appName} model list itself, with context, tools and prices, and keep it current. Start OpenCode with OPENCODE_FLAGS=litellm and LITELLM_API_KEY set to your {appName} key, and put this provider in opencode.json instead of the block above. The base URL has to end in /v1.",
+      "GOTCHA_1": "The OpenAI-compatible provider has no live model discovery. Every model you want must be listed in the \"models\" block by exact id. For an automatic list, use the LiteLLM provider from the last step.",
       "GOTCHA_2": "Do not name the provider key \"unorouter\" on its own. That id already exists in the models.dev registry, and OpenCode uses the registry list instead of yours, so newer models will be missing. The \"-live\" suffix above avoids the clash.",
       "GOTCHA_3": "Use exact model ids from the {appName} catalog. Strip any leading provider prefix a copy-paste added, and keep the :free suffix where the id has one.",
       "GOTCHA_4": "A custom provider key with no \"models\" block loads zero models, so the provider disappears from the picker entirely."

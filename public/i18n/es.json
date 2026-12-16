@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "Guarda el archivo y ejecuta opencode models en una terminal. Cada id que hayas indicado debe aparecer con tu clave de proveedor como prefijo.",
       "STEP_4_TITLE": "Elegir un modelo",
       "STEP_4_DESC": "Abre el selector de modelos y cambia a tu nuevo modelo. El adaptador se encarga del streaming y de las llamadas a herramientas.",
-      "GOTCHA_1": "OpenCode no tiene descubrimiento dinámico de modelos para proveedores compatibles con OpenAI. Todo modelo que quieras usar debe estar en el bloque \"models\" con su id exacto.",
+      "STEP_5_TITLE": "Opcional: cargar la lista de modelos automáticamente",
+      "STEP_5_DESC": "OpenCode 2.5.1 o posterior (desde las releases de GitHub, npm todavía distribuye la 1.x) carga por sí mismo toda la lista de modelos de {appName}, con contexto, herramientas y precios, y la mantiene al día. Inicia OpenCode con OPENCODE_FLAGS=litellm y LITELLM_API_KEY con tu clave de {appName}, y pon este proveedor en opencode.json en lugar del bloque anterior. La URL base debe terminar en /v1.",
+      "GOTCHA_1": "El proveedor compatible con OpenAI no detecta modelos en vivo. Cada modelo que quieras debe figurar en el bloque \"models\" con su id exacto. Para una lista automática, usa el proveedor LiteLLM del último paso.",
       "GOTCHA_2": "No llames \"unorouter\" a secas a la clave del proveedor. Ese id ya existe en el registro de models.dev y OpenCode usará su lista en lugar de la tuya, por lo que faltarán los modelos más nuevos. El sufijo \"-live\" de arriba evita el conflicto.",
       "GOTCHA_3": "Usa los ids exactos del catálogo de {appName}. Quita cualquier prefijo de proveedor que haya añadido un copiar y pegar, y conserva el sufijo :free cuando el id lo tenga.",
       "GOTCHA_4": "Una clave de proveedor personalizada sin bloque \"models\" carga cero modelos, así que el proveedor desaparece por completo del selector."

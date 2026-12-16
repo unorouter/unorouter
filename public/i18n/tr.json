@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "Dosyayı kaydet ve terminalde opencode models komutunu çalıştır. Listelediğin her kimlik, sağlayıcı anahtarın ön ekiyle görünmelidir.",
       "STEP_4_TITLE": "Bir model seçin",
       "STEP_4_DESC": "Model seçiciyi açın ve yeni modelinize geçin. Adaptör akış ve araç çağırma işlerini üstlenir.",
-      "GOTCHA_1": "OpenCode, OpenAI uyumlu sağlayıcılar için canlı model keşfi sunmaz. İstediğin her model, tam kimliğiyle \"models\" bloğunda yer almalıdır.",
+      "STEP_5_TITLE": "İsteğe bağlı: model listesini otomatik yükleme",
+      "STEP_5_DESC": "OpenCode 2.5.1 veya daha yenisi (GitHub sürümlerinden, npm hâlâ 1.x dağıtıyor) {appName} model listesinin tamamını bağlam, araç ve fiyatlarıyla kendisi yükler ve güncel tutar. OpenCode’u OPENCODE_FLAGS=litellm ve {appName} anahtarınızı içeren LITELLM_API_KEY ile başlatın ve yukarıdaki blok yerine bu sağlayıcıyı opencode.json dosyasına ekleyin. Temel URL /v1 ile bitmelidir.",
+      "GOTCHA_1": "OpenAI uyumlu sağlayıcıda canlı model keşfi yoktur. İstediğiniz her model \"models\" bloğunda tam kimliğiyle listelenmelidir. Otomatik liste için son adımdaki LiteLLM sağlayıcısını kullanın.",
       "GOTCHA_2": "Sağlayıcı anahtarına yalnızca \"unorouter\" adını verme. Bu kimlik models.dev kaydında zaten var ve OpenCode seninki yerine oradaki listeyi kullanır, böylece yeni modeller eksik kalır. Yukarıdaki \"-live\" soneki çakışmayı önler.",
       "GOTCHA_3": "{appName} kataloğundaki tam model kimliklerini kullan. Kopyala yapıştır sırasında eklenen sağlayıcı ön ekini kaldır ve kimlikte varsa :free sonekini koru.",
       "GOTCHA_4": "\"models\" bloğu olmayan özel bir sağlayıcı anahtarı sıfır model yükler, bu yüzden sağlayıcı seçiciden tamamen kaybolur."

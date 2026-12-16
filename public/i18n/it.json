@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "Salva il file ed esegui opencode models in un terminale. Ogni id elencato deve comparire, preceduto dalla tua chiave provider.",
       "STEP_4_TITLE": "Scegliere un modello",
       "STEP_4_DESC": "Apri il selettore dei modelli e passa al nuovo modello. L'adattatore gestisce lo streaming e le chiamate agli strumenti.",
-      "GOTCHA_1": "OpenCode non dispone di rilevamento dinamico dei modelli per i provider compatibili con OpenAI. Ogni modello desiderato va indicato nel blocco \"models\" con l'id esatto.",
+      "STEP_5_TITLE": "Facoltativo: caricare l’elenco dei modelli automaticamente",
+      "STEP_5_DESC": "OpenCode 2.5.1 o successivo (dalle release GitHub, npm distribuisce ancora la 1.x) carica da solo l’intero elenco dei modelli {appName}, con contesto, strumenti e prezzi, e lo tiene aggiornato. Avvia OpenCode con OPENCODE_FLAGS=litellm e LITELLM_API_KEY impostata sulla tua chiave {appName}, e inserisci questo provider in opencode.json al posto del blocco sopra. L’URL di base deve terminare con /v1.",
+      "GOTCHA_1": "Il provider compatibile con OpenAI non rileva i modelli in tempo reale. Ogni modello desiderato va elencato nel blocco \"models\" con l’id esatto. Per un elenco automatico usa il provider LiteLLM dell’ultimo passaggio.",
       "GOTCHA_2": "Non chiamare la chiave del provider semplicemente \"unorouter\". Quell'id esiste già nel registro models.dev e OpenCode userà quell'elenco invece del tuo, facendo mancare i modelli più recenti. Il suffisso \"-live\" sopra evita il conflitto.",
       "GOTCHA_3": "Usa gli id esatti del catalogo {appName}. Rimuovi eventuali prefissi provider aggiunti da un copia e incolla e mantieni il suffisso :free dove l'id lo prevede.",
       "GOTCHA_4": "Una chiave provider personalizzata senza blocco \"models\" carica zero modelli, quindi il provider sparisce del tutto dal selettore."

@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "儲存檔案後，在終端機執行 opencode models。你列出的每個 id 都應該出現，並以你的 provider 鍵作為前綴。",
       "STEP_4_TITLE": "選擇模型",
       "STEP_4_DESC": "開啟模型選擇器並切換到新模型。轉接器會處理串流與工具呼叫。",
-      "GOTCHA_1": "OpenCode 對相容 OpenAI 的 provider 並沒有即時模型探索功能。你想使用的每個模型，都必須以正確的 id 寫入 \"models\" 區塊。",
+      "STEP_5_TITLE": "選用：自動載入模型清單",
+      "STEP_5_DESC": "OpenCode 2.5.1 以上版本（來自 GitHub Releases，npm 上仍是 1.x）可以自行載入完整的 {appName} 模型清單，包括上下文長度、工具支援和價格，並保持更新。啟動 OpenCode 時設定 OPENCODE_FLAGS=litellm，並將 LITELLM_API_KEY 設為你的 {appName} 金鑰，然後在 opencode.json 中以此提供者取代上面的設定區塊。基礎 URL 必須以 /v1 結尾。",
+      "GOTCHA_1": "OpenAI 相容提供者不支援即時模型偵測。所需的每個模型都必須以準確的 ID 列在 \"models\" 區塊中。如需自動清單，請使用最後一步的 LiteLLM 提供者。",
       "GOTCHA_2": "不要把 provider 鍵直接命名為 \"unorouter\"。該 id 已存在於 models.dev 註冊表，OpenCode 會改用註冊表的清單而非你的清單，導致較新的模型不見。上面的 \"-live\" 後綴可以避開衝突。",
       "GOTCHA_3": "請使用 {appName} 目錄中正確的模型 id。移除複製貼上時附帶的 provider 前綴，若 id 帶有 :free 後綴則保留。",
       "GOTCHA_4": "自訂 provider 鍵若缺少 \"models\" 區塊，載入的模型數會是零，該 provider 會完全從選擇器中消失。"

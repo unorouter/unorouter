@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "Simpan berkas lalu jalankan opencode models di terminal. Setiap id yang Anda daftarkan harus muncul dengan awalan kunci penyedia Anda.",
       "STEP_4_TITLE": "Pilih model",
       "STEP_4_DESC": "Buka pemilih model lalu beralih ke model baru Anda. Adapter menangani streaming dan pemanggilan alat.",
-      "GOTCHA_1": "OpenCode tidak memiliki penemuan model langsung untuk penyedia yang kompatibel dengan OpenAI. Setiap model yang Anda inginkan harus dicantumkan di blok \"models\" dengan id persis.",
+      "STEP_5_TITLE": "Opsional: muat daftar model secara otomatis",
+      "STEP_5_DESC": "OpenCode 2.5.1 atau lebih baru (dari rilis GitHub, npm masih membagikan 1.x) memuat sendiri seluruh daftar model {appName}, lengkap dengan konteks, tools, dan harga, serta selalu memperbaruinya. Jalankan OpenCode dengan OPENCODE_FLAGS=litellm dan LITELLM_API_KEY berisi kunci {appName} kamu, lalu masukkan provider ini ke opencode.json sebagai ganti blok di atas. Base URL harus diakhiri /v1.",
+      "GOTCHA_1": "Provider yang kompatibel dengan OpenAI tidak punya deteksi model langsung. Setiap model yang kamu inginkan harus dicantumkan di blok \"models\" dengan id yang persis. Untuk daftar otomatis, pakai provider LiteLLM dari langkah terakhir.",
       "GOTCHA_2": "Jangan menamai kunci penyedia hanya \"unorouter\". Id itu sudah ada di registri models.dev, dan OpenCode akan memakai daftar mereka alih-alih daftar Anda sehingga model terbaru hilang. Akhiran \"-live\" di atas menghindari benturan itu.",
       "GOTCHA_3": "Gunakan id model yang persis dari katalog {appName}. Hapus awalan penyedia yang ikut tersalin, dan pertahankan akhiran :free bila id memilikinya.",
       "GOTCHA_4": "Kunci penyedia khusus tanpa blok \"models\" memuat nol model, sehingga penyedia hilang sepenuhnya dari pemilih."

@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "Enregistrez le fichier et lancez opencode models dans un terminal. Chaque identifiant listé doit apparaître, préfixé par votre clé de fournisseur.",
       "STEP_4_TITLE": "Choisir un modèle",
       "STEP_4_DESC": "Ouvrez le sélecteur de modèles et basculez sur votre nouveau modèle. L'adaptateur gère le streaming et l'appel d'outils.",
-      "GOTCHA_1": "OpenCode ne propose aucune découverte dynamique de modèles pour les fournisseurs compatibles OpenAI. Chaque modèle souhaité doit figurer dans le bloc \"models\" avec son identifiant exact.",
+      "STEP_5_TITLE": "Facultatif : charger la liste des modèles automatiquement",
+      "STEP_5_DESC": "OpenCode 2.5.1 ou plus récent (depuis les releases GitHub, npm distribue encore la 1.x) charge lui-même toute la liste des modèles {appName}, avec contexte, outils et prix, et la tient à jour. Lancez OpenCode avec OPENCODE_FLAGS=litellm et LITELLM_API_KEY contenant votre clé {appName}, puis mettez ce fournisseur dans opencode.json à la place du bloc ci-dessus. L’URL de base doit se terminer par /v1.",
+      "GOTCHA_1": "Le fournisseur compatible OpenAI ne détecte pas les modèles en direct. Chaque modèle voulu doit figurer dans le bloc \"models\" avec son id exact. Pour une liste automatique, utilisez le fournisseur LiteLLM de la dernière étape.",
       "GOTCHA_2": "Ne nommez pas la clé du fournisseur simplement \"unorouter\". Cet identifiant existe déjà dans le registre models.dev, et OpenCode utilise alors sa liste plutôt que la vôtre, ce qui fait disparaître les modèles récents. Le suffixe \"-live\" ci-dessus évite le conflit.",
       "GOTCHA_3": "Utilisez les identifiants exacts du catalogue {appName}. Supprimez tout préfixe de fournisseur ajouté par un copier-coller et conservez le suffixe :free lorsque l'identifiant en comporte un.",
       "GOTCHA_4": "Une clé de fournisseur personnalisée sans bloc \"models\" ne charge aucun modèle, et le fournisseur disparaît totalement du sélecteur."

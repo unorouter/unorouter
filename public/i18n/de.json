@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "Speichere die Datei und führe im Terminal opencode models aus. Jede aufgeführte ID sollte erscheinen, mit deinem Provider-Schlüssel als Präfix.",
       "STEP_4_TITLE": "Ein Modell wählen",
       "STEP_4_DESC": "Die Modellauswahl öffnen und auf das neue Modell wechseln. Der Adapter übernimmt Streaming und Werkzeugaufrufe.",
-      "GOTCHA_1": "OpenCode besitzt keine Live-Modellerkennung für OpenAI-kompatible Provider. Jedes gewünschte Modell muss mit exakter ID im \"models\"-Block stehen.",
+      "STEP_5_TITLE": "Optional: Modellliste automatisch laden",
+      "STEP_5_DESC": "OpenCode 2.5.1 oder neuer (aus den GitHub-Releases, npm liefert noch 1.x) lädt die komplette {appName}-Modellliste selbst, mit Kontext, Tools und Preisen, und hält sie aktuell. Starte OpenCode mit OPENCODE_FLAGS=litellm und LITELLM_API_KEY mit deinem {appName}-Schlüssel und trage statt des Blocks oben diesen Provider in opencode.json ein. Die Basis-URL muss auf /v1 enden.",
+      "GOTCHA_1": "Der OpenAI-kompatible Provider besitzt keine Live-Modellerkennung. Jedes gewünschte Modell muss mit exakter ID im \"models\"-Block stehen. Für eine automatische Liste nutze den LiteLLM-Provider aus dem letzten Schritt.",
       "GOTCHA_2": "Benenne den Provider-Schlüssel nicht einfach \"unorouter\". Diese ID existiert bereits in der models.dev-Registry, und OpenCode verwendet dann deren Liste statt deiner, wodurch neuere Modelle fehlen. Das Suffix \"-live\" oben vermeidet die Kollision.",
       "GOTCHA_3": "Verwende exakte Modell-IDs aus dem {appName}-Katalog. Entferne ein beim Kopieren entstandenes Provider-Präfix und behalte das Suffix :free, wo die ID es hat.",
       "GOTCHA_4": "Ein eigener Provider-Schlüssel ohne \"models\"-Block lädt null Modelle, wodurch der Provider vollständig aus der Auswahl verschwindet."

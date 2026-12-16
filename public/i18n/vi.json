@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "Lưu tệp rồi chạy opencode models trong terminal. Mọi id bạn đã liệt kê đều phải xuất hiện, kèm tiền tố là khóa nhà cung cấp của bạn.",
       "STEP_4_TITLE": "Chọn một mô hình",
       "STEP_4_DESC": "Mở bộ chọn mô hình và chuyển sang mô hình mới của bạn. Bộ chuyển đổi lo phần luồng và gọi công cụ.",
-      "GOTCHA_1": "OpenCode không có cơ chế tự phát hiện mô hình cho các nhà cung cấp tương thích OpenAI. Mọi mô hình bạn muốn dùng đều phải được liệt kê trong khối \"models\" với id chính xác.",
+      "STEP_5_TITLE": "Tùy chọn: tự động tải danh sách mô hình",
+      "STEP_5_DESC": "OpenCode 2.5.1 trở lên (từ bản phát hành trên GitHub, npm vẫn đang phát hành 1.x) tự tải toàn bộ danh sách mô hình của {appName}, kèm ngữ cảnh, công cụ và giá, và luôn cập nhật. Khởi động OpenCode với OPENCODE_FLAGS=litellm và LITELLM_API_KEY là khóa {appName} của bạn, rồi đặt nhà cung cấp này vào opencode.json thay cho khối ở trên. URL gốc phải kết thúc bằng /v1.",
+      "GOTCHA_1": "Nhà cung cấp tương thích OpenAI không tự phát hiện mô hình. Mỗi mô hình bạn muốn dùng phải được liệt kê trong khối \"models\" bằng id chính xác. Để có danh sách tự động, hãy dùng nhà cung cấp LiteLLM ở bước cuối.",
       "GOTCHA_2": "Đừng đặt khóa nhà cung cấp chỉ là \"unorouter\". Id đó đã có trong sổ đăng ký models.dev, nên OpenCode sẽ dùng danh sách của họ thay vì của bạn và thiếu các mô hình mới. Hậu tố \"-live\" ở trên giúp tránh xung đột.",
       "GOTCHA_3": "Dùng đúng id mô hình trong danh mục {appName}. Bỏ tiền tố nhà cung cấp do sao chép thêm vào, và giữ hậu tố :free ở những id có nó.",
       "GOTCHA_4": "Khóa nhà cung cấp tùy chỉnh mà không có khối \"models\" sẽ nạp không mô hình nào, nên nhà cung cấp biến mất hoàn toàn khỏi bộ chọn."

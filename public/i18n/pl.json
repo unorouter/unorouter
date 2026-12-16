@@ -2390,7 +2390,9 @@
       "STEP_3_DESC": "Zapisz plik i uruchom opencode models w terminalu. Każdy wypisany identyfikator powinien się pojawić z przedrostkiem twojego klucza dostawcy.",
       "STEP_4_TITLE": "Wybierz model",
       "STEP_4_DESC": "Otwórz listę modeli i przełącz się na nowy model. Adapter obsługuje strumieniowanie i wywoływanie narzędzi.",
-      "GOTCHA_1": "OpenCode nie ma dynamicznego wykrywania modeli dla dostawców zgodnych z OpenAI. Każdy potrzebny model musi znaleźć się w bloku \"models\" z dokładnym identyfikatorem.",
+      "STEP_5_TITLE": "Opcjonalnie: automatyczne ładowanie listy modeli",
+      "STEP_5_DESC": "OpenCode 2.5.1 lub nowszy (z wydań na GitHubie, npm nadal udostępnia 1.x) sam wczytuje całą listę modeli {appName}, z kontekstem, narzędziami i cenami, i na bieżąco ją aktualizuje. Uruchom OpenCode z OPENCODE_FLAGS=litellm oraz LITELLM_API_KEY ustawionym na Twój klucz {appName} i wpisz ten dostawcę do opencode.json zamiast bloku powyżej. Bazowy URL musi kończyć się na /v1.",
+      "GOTCHA_1": "Dostawca zgodny z OpenAI nie wykrywa modeli na żywo. Każdy potrzebny model musi być wpisany w bloku \"models\" z dokładnym id. Aby mieć listę automatyczną, użyj dostawcy LiteLLM z ostatniego kroku.",
       "GOTCHA_2": "Nie nazywaj klucza dostawcy po prostu \"unorouter\". Ten identyfikator już istnieje w rejestrze models.dev, więc OpenCode użyje jego listy zamiast twojej i zabraknie nowszych modeli. Przyrostek \"-live\" powyżej pozwala uniknąć kolizji.",
       "GOTCHA_3": "Używaj dokładnych identyfikatorów z katalogu {appName}. Usuń przedrostek dostawcy dodany przez kopiowanie i zachowaj końcówkę :free tam, gdzie identyfikator ją ma.",
       "GOTCHA_4": "Własny klucz dostawcy bez bloku \"models\" wczytuje zero modeli, więc dostawca znika z listy wyboru całkowicie."
