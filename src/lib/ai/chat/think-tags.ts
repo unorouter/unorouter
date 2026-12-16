@@ -12,12 +12,19 @@ export function unwrapThinkTags(text: string): string {
   return text.replace(REQUEST_TAG_RE, "");
 }
 
-// Reasoning still streaming opens the reply. A tag further in is text the model
-// quoted, and cutting there hid the rest of a rewritten prompt.
+// A tag inside a code fence is text the model quoted, and cutting there hid the
+// rest of a rewritten prompt.
+function openOutsideFence(text: string): number {
+  const re = new RegExp(DISPLAY_OPEN_RE.source, "gi");
+  for (const m of text.matchAll(re)) {
+    const fences = text.slice(0, m.index).match(/^\s*(```|~~~)/gm)?.length ?? 0;
+    if (fences % 2 === 0) return m.index;
+  }
+  return -1;
+}
+
 export function stripThinkForDisplay(text: string): string {
   const stripped = text.replace(DISPLAY_BLOCK_RE, "");
-  const openIdx = stripped.search(DISPLAY_OPEN_RE);
-  if (openIdx === -1 || stripped.slice(0, openIdx).trim() !== "")
-    return stripped;
-  return "";
+  const openIdx = openOutsideFence(stripped);
+  return openIdx === -1 ? stripped : stripped.slice(0, openIdx);
 }
