@@ -8,8 +8,7 @@ export default async function ModelTesterLayout(props: {
 }) {
   return (
     <LanguageProvider scope="(navbar)/ai-api-model-tester">
-      return <TesterShell>{props.children}</TesterShell>
-      return{" "}
+      <TesterShell>{props.children}</TesterShell>
     </LanguageProvider>
   );
 }
