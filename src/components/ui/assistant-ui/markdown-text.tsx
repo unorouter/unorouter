@@ -71,8 +71,10 @@ import {
   type FC,
   type SyntheticEvent,
   useEffect,
+  useRef,
   useState,
 } from "react";
+import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkBreaks from "remark-breaks";
@@ -163,6 +165,69 @@ const HiddenBlocks: FC<{ blocks: string[] }> = (props) => {
   );
 };
 
+// Letters and digits only, so markdown syntax and typography never count as a cut.
+const WORD_CHAR = /[\p{L}\p{N}]/u;
+const reportedCuts = new Set<string>();
+
+// The shape of the text around a cut, without its words: letters become a,
+// digits 0, and every other character stays as itself or its code point.
+function cutShape(text: string, at: number): string {
+  return [...text.slice(Math.max(0, at - 24), at + 24)]
+    .map((c) =>
+      /\p{L}/u.test(c)
+        ? "a"
+        : /\p{N}/u.test(c)
+          ? "0"
+          : c === "\n"
+            ? "\\n"
+            : /[\x20-\x7e]/.test(c)
+              ? c
+              : `U+${c.codePointAt(0)!.toString(16).toUpperCase()}`,
+    )
+    .join("");
+}
+
+// A long message whose screen text falls short of its source is logged with the
+// offset and shape of the cut, so a debug export names the cause with no text.
+function useDisplayCutReport(source: string, strippedChars: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const messageId = useAuiState((s) => s.message.id);
+  const role = useAuiState((s) => s.message.role);
+  const running = useAuiState((s) => s.message.status?.type === "running");
+  useEffect(() => {
+    if (running || source.length < 2000 || reportedCuts.has(messageId)) return;
+    const timer = setTimeout(() => {
+      const shown =
+        (ref.current?.innerText ?? "").match(/[\p{L}\p{N}]/gu) ?? [];
+      // Screen-only text (a code block's language label) is skipped over.
+      let matched = 0;
+      let at = 0;
+      for (; at < source.length; at++) {
+        const c = source[at]!;
+        if (!WORD_CHAR.test(c)) continue;
+        let k = matched;
+        while (k < shown.length && k < matched + 40 && shown[k] !== c) k++;
+        if (k >= shown.length || shown[k] !== c) break;
+        matched = k + 1;
+      }
+      const total = (source.match(/[\p{L}\p{N}]/gu) ?? []).length;
+      if (total === 0 || shown.length / total >= 0.85) return;
+      reportedCuts.add(messageId);
+      logChatDebug("display.cut", {
+        role,
+        sourceChars: source.length,
+        strippedChars,
+        sourceWordChars: total,
+        shownWordChars: shown.length,
+        cutAt: at,
+        shape: cutShape(source, at),
+      });
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [source, strippedChars, running, messageId, role]);
+  return ref;
+}
+
 export const MarkdownText = () => {
   const hasMath = useAuiState((s) =>
     s.message.content.some(
@@ -181,6 +246,7 @@ export const MarkdownText = () => {
   const hidden = fromUser
     ? { text: messageText, blocks: [] }
     : splitHiddenBlocks(stripThinkForDisplay(messageText));
+  const cutRef = useDisplayCutReport(messageText, hidden.text.length);
   const html = hasAllowedHtml(hidden.text);
   // The media counters are global and bump per resolved image; subscribing
   // every message re-parsed N messages x M images of base64 URIs and froze
@@ -203,7 +269,7 @@ export const MarkdownText = () => {
   const hideStars =
     useAtomValue(userThemeAtom).scopes.chat?.all?.["md-asterisks"] === "hide";
   return (
-    <>
+    <div ref={cutRef} className="contents">
       <MarkdownTextPrimitive
         remarkPlugins={[
           [remarkGfm, { singleTilde: false }],
@@ -249,7 +315,7 @@ export const MarkdownText = () => {
       {hidden.blocks.length > 0 ? (
         <HiddenBlocks blocks={hidden.blocks} />
       ) : null}
-    </>
+    </div>
   );
 };
 
