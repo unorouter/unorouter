@@ -658,6 +658,10 @@ export function createChatHistoryAdapter(
           role: content.role,
           parentId: item.parentId ?? null,
           existing: !!existingRow,
+          textChars: content.parts.reduce(
+            (n, p) => n + (p.type === "text" ? p.text.length : 0),
+            0,
+          ),
         });
         // The runtime stores the prompt as the run starts, before the transport
         // has attached the link reads, so only that second save may add them.
