@@ -1,6 +1,7 @@
 "use client";
 
 import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { LoginLink } from "@/components/elements/brand/login-link";
 import { Icon } from "@/components/ui/icon";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
@@ -35,8 +36,9 @@ export function MobileNav() {
   }
 
   const hydrated = useHydrated();
+  const signedIn = hydrated && !!authQuery.data;
   // The header's account icon is easy to miss on a phone.
-  const navItems = navigation(hydrated && !!authQuery.data)
+  const navItems = navigation(signedIn)
     .flatMap((item): NavigationItem[] =>
       item.name === "NAV.DASHBOARD"
         ? [
@@ -107,6 +109,16 @@ export function MobileNav() {
               );
             })}
           </nav>
+
+          {hydrated && !signedIn && (
+            <LoginLink
+              onClick={handleNavigate}
+              className="bg-primary text-primary-foreground hover:bg-primary/90 mt-2 flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium tracking-wider uppercase transition-colors"
+            >
+              <Icon name="log-in" className="h-4 w-4" />
+              {t("NAV.LOG_IN")}
+            </LoginLink>
+          )}
 
           {env.discordUrl && (
             <a
