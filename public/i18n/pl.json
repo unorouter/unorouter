@@ -6446,7 +6446,11 @@
       "X_SYM_CODE": "Kod transferu zostaje odrzucony",
       "X_FIX_CODE": "Sprawdź, czy nie brakuje znaku; kod rozróżnia wielkość liter. Jeśli został już raz odebrany albo kopia wygasła, wyślij bazę danych ponownie po świeży kod.",
       "X_SYM_BIG": "Wysyłanie mówi, że eksport jest za duży",
-      "X_FIX_BIG": "Wyłącz „Dołącz media” w menu Baza danych i wyślij ponownie, a obrazy przenieś pobranym plikiem, jeśli są potrzebne."
+      "X_FIX_BIG": "Wyłącz „Dołącz media” w menu Baza danych i wyślij ponownie, a obrazy przenieś pobranym plikiem, jeśli są potrzebne.",
+      "H_DEBUG_LOG": "Wyślij log debugowania",
+      "P_DEBUG_LOG_1": "Gdy odpowiedź znika, zostaje naliczona dwa razy albo czat zachowuje się dziwnie, log debugowania pokazuje wsparciu dokładnie, co Twoja przeglądarka wysłała i odebrała. Otwórz menu w prawym górnym rogu czatu, potem Narzędzia, potem Import / Eksport / Debugowanie, i wybierz Eksportuj dziennik debugowania.",
+      "IMG_DEBUG_LOG_ALT": "Menu czatu otwarte na Narzędzia, potem Import / Eksport / Debugowanie, z podświetlonym Eksportuj dziennik debugowania",
+      "P_DEBUG_LOG_2": "Pobiera to plik o nazwie unorouter-diagnostics z datą. Dołącz go do zgłoszenia na Discordzie albo wyślij e-mailem. Nie zawiera klucza API ani hasła. Wyczyść dziennik debugowania opróżnia go ponownie."
     },
     "THEME": {
       "META": {

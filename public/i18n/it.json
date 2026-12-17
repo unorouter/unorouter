@@ -6446,7 +6446,11 @@
       "X_SYM_CODE": "Il codice di trasferimento viene rifiutato",
       "X_FIX_CODE": "Controlla se manca un carattere; il codice distingue maiuscole e minuscole. Se è già stato ricevuto una volta, o la copia è scaduta, invia di nuovo il database per ottenere un codice nuovo.",
       "X_SYM_BIG": "L'invio dice che l'esportazione è troppo grande",
-      "X_FIX_BIG": "Disattiva «Includi media» nel menu Database e invia di nuovo, poi sposta le immagini con un file scaricato se ti servono."
+      "X_FIX_BIG": "Disattiva «Includi media» nel menu Database e invia di nuovo, poi sposta le immagini con un file scaricato se ti servono.",
+      "H_DEBUG_LOG": "Inviare un log di debug",
+      "P_DEBUG_LOG_1": "Quando una risposta sparisce, viene addebitata due volte o la chat si comporta in modo strano, un log di debug mostra al supporto esattamente cosa ha inviato e ricevuto il tuo browser. Apri il menu in alto a destra della chat, poi Strumenti, poi Importa / Esporta / Debug, e scegli Esporta registro di debug.",
+      "IMG_DEBUG_LOG_ALT": "Menu della chat aperto su Strumenti, poi Importa / Esporta / Debug, con Esporta registro di debug evidenziato",
+      "P_DEBUG_LOG_2": "Viene scaricato un file chiamato unorouter-diagnostics con la data. Allegalo al tuo ticket di supporto su Discord o invialo via e-mail. Non contiene chiavi API né password. Cancella registro di debug lo svuota di nuovo."
     },
     "THEME": {
       "META": {

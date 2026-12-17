@@ -6446,7 +6446,11 @@
       "X_SYM_CODE": "Rechaza el código de transferencia",
       "X_FIX_CODE": "Comprueba si falta algún carácter; el código distingue mayúsculas y minúsculas. Si ya se recibió una vez, o la copia caducó, vuelve a enviar la base de datos para obtener un código nuevo.",
       "X_SYM_BIG": "«Enviar» dice que la exportación es demasiado grande",
-      "X_FIX_BIG": "Desactiva «Incluir medios» en el menú Base de datos y envía de nuevo; después mueve las imágenes con un archivo descargado si las necesitas."
+      "X_FIX_BIG": "Desactiva «Incluir medios» en el menú Base de datos y envía de nuevo; después mueve las imágenes con un archivo descargado si las necesitas.",
+      "H_DEBUG_LOG": "Enviar un registro de depuración",
+      "P_DEBUG_LOG_1": "Si una respuesta desaparece, se cobra dos veces o el chat se comporta de forma rara, un registro de depuración muestra al soporte exactamente lo que tu navegador envió y recibió. Abre el menú arriba a la derecha del chat, luego Herramientas, luego Importar / Exportar / Depurar, y elige Exportar registro de depuración.",
+      "IMG_DEBUG_LOG_ALT": "Menú del chat abierto en Herramientas, luego Importar / Exportar / Depurar, con Exportar registro de depuración resaltado",
+      "P_DEBUG_LOG_2": "Se descarga un archivo llamado unorouter-diagnostics con la fecha. Adjúntalo a tu ticket de soporte en Discord o envíalo por correo. No contiene ninguna clave de API ni contraseña. Borrar registro de depuración lo vacía de nuevo."
     },
     "THEME": {
       "META": {

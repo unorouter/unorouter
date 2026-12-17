@@ -6446,7 +6446,11 @@
       "X_SYM_CODE": "Kode transfer ditolak",
       "X_FIX_CODE": "Periksa apakah ada karakter yang hilang; kode membedakan huruf besar dan kecil. Jika sudah pernah diterima, atau salinannya kedaluwarsa, kirim ulang basis data untuk mendapat kode baru.",
       "X_SYM_BIG": "Kirim menyatakan hasil ekspor terlalu besar",
-      "X_FIX_BIG": "Matikan \"Sertakan media\" di menu Basis data lalu kirim lagi, kemudian pindahkan gambarnya lewat berkas unduhan jika memang dibutuhkan."
+      "X_FIX_BIG": "Matikan \"Sertakan media\" di menu Basis data lalu kirim lagi, kemudian pindahkan gambarnya lewat berkas unduhan jika memang dibutuhkan.",
+      "H_DEBUG_LOG": "Kirim log debug",
+      "P_DEBUG_LOG_1": "Kalau balasan hilang, ditagih dua kali, atau chat bertingkah aneh, log debug menunjukkan ke tim support apa persisnya yang dikirim dan diterima browser kamu. Buka menu di kanan atas chat, lalu Alat, lalu Impor / Ekspor / Debug, dan pilih Ekspor log debug.",
+      "IMG_DEBUG_LOG_ALT": "Menu chat terbuka di Alat, lalu Impor / Ekspor / Debug, dengan Ekspor log debug disorot",
+      "P_DEBUG_LOG_2": "Ini mengunduh file bernama unorouter-diagnostics dengan tanggal. Lampirkan ke tiket support kamu di Discord atau kirim lewat email. File ini tidak berisi API key atau password. Hapus log debug mengosongkannya lagi."
     },
     "THEME": {
       "META": {

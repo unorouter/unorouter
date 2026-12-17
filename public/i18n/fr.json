@@ -6446,7 +6446,11 @@
       "X_SYM_CODE": "Le code de transfert est refusé",
       "X_FIX_CODE": "Vérifiez qu'il ne manque pas un caractère ; le code respecte la casse. S'il a déjà été reçu une fois, ou si la copie a expiré, renvoyez la base de données pour obtenir un nouveau code.",
       "X_SYM_BIG": "L'envoi indique que l'export est trop volumineux",
-      "X_FIX_BIG": "Désactivez « Inclure les médias » dans le menu Base de données et renvoyez, puis déplacez les images avec un fichier téléchargé si vous en avez besoin."
+      "X_FIX_BIG": "Désactivez « Inclure les médias » dans le menu Base de données et renvoyez, puis déplacez les images avec un fichier téléchargé si vous en avez besoin.",
+      "H_DEBUG_LOG": "Envoyer un journal de débogage",
+      "P_DEBUG_LOG_1": "Quand une réponse disparaît, est facturée deux fois ou que le chat se comporte bizarrement, un journal de débogage montre au support exactement ce que votre navigateur a envoyé et reçu. Ouvrez le menu en haut à droite du chat, puis Outils, puis Importer / Exporter / Déboguer, et choisissez Exporter le journal de débogage.",
+      "IMG_DEBUG_LOG_ALT": "Menu du chat ouvert sur Outils, puis Importer / Exporter / Déboguer, avec Exporter le journal de débogage en surbrillance",
+      "P_DEBUG_LOG_2": "Un fichier nommé unorouter-diagnostics avec la date est téléchargé. Joignez-le à votre ticket de support sur Discord ou envoyez-le par e-mail. Il ne contient ni clé d’API ni mot de passe. Effacer le journal de débogage le vide à nouveau."
     },
     "THEME": {
       "META": {

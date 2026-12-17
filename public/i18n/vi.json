@@ -6446,7 +6446,11 @@
       "X_SYM_CODE": "Mã chuyển bị từ chối",
       "X_FIX_CODE": "Kiểm tra xem có thiếu ký tự nào không; mã phân biệt chữ hoa chữ thường. Nếu mã đã được nhận một lần, hoặc bản sao đã hết hạn, hãy gửi lại cơ sở dữ liệu để lấy mã mới.",
       "X_SYM_BIG": "Gửi báo bản xuất quá lớn",
-      "X_FIX_BIG": "Tắt \"Bao gồm phương tiện\" trong menu Cơ sở dữ liệu rồi gửi lại, sau đó chuyển ảnh bằng tệp tải xuống nếu bạn cần."
+      "X_FIX_BIG": "Tắt \"Bao gồm phương tiện\" trong menu Cơ sở dữ liệu rồi gửi lại, sau đó chuyển ảnh bằng tệp tải xuống nếu bạn cần.",
+      "H_DEBUG_LOG": "Gửi nhật ký gỡ lỗi",
+      "P_DEBUG_LOG_1": "Khi một câu trả lời bị mất, bị tính phí hai lần hoặc khung chat hoạt động lạ, nhật ký gỡ lỗi cho bộ phận hỗ trợ thấy chính xác trình duyệt của bạn đã gửi và nhận gì. Mở menu ở góc trên bên phải khung chat, chọn Công cụ, rồi Nhập / Xuất / Gỡ lỗi, và chọn Xuất nhật ký gỡ lỗi.",
+      "IMG_DEBUG_LOG_ALT": "Menu chat mở ở Công cụ, rồi Nhập / Xuất / Gỡ lỗi, với Xuất nhật ký gỡ lỗi được tô sáng",
+      "P_DEBUG_LOG_2": "Thao tác này tải về một tệp tên unorouter-diagnostics kèm ngày. Đính kèm tệp vào phiếu hỗ trợ trên Discord hoặc gửi qua email. Tệp không chứa khóa API hay mật khẩu. Xóa nhật ký gỡ lỗi sẽ làm trống tệp lại."
     },
     "THEME": {
       "META": {

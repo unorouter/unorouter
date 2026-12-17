@@ -277,6 +277,7 @@ export const CHAT_DOCS: ChatDoc[] = makeDocs(
         ["transfer", "H_TRANSFER"],
         ["size", "H_SIZE"],
         ["troubleshoot", "H_TROUBLESHOOT"],
+        ["debug-log", "H_DEBUG_LOG"],
       ],
     },
   ],

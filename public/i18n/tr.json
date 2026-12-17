@@ -6446,7 +6446,11 @@
       "X_SYM_CODE": "Aktarım kodu reddediliyor",
       "X_FIX_CODE": "Eksik karakter olup olmadığını kontrol et; kod büyük küçük harfe duyarlıdır. Daha önce bir kez alındıysa ya da kopyanın süresi dolduysa yeni bir kod için veritabanını yeniden gönder.",
       "X_SYM_BIG": "Gönderme, dışa aktarmanın çok büyük olduğunu söylüyor",
-      "X_FIX_BIG": "Veritabanı menüsünde \"Medyayı dahil et\" seçeneğini kapatıp yeniden gönder, görsellere ihtiyacın varsa onları indirilen bir dosyayla taşı."
+      "X_FIX_BIG": "Veritabanı menüsünde \"Medyayı dahil et\" seçeneğini kapatıp yeniden gönder, görsellere ihtiyacın varsa onları indirilen bir dosyayla taşı.",
+      "H_DEBUG_LOG": "Hata ayıklama günlüğü gönder",
+      "P_DEBUG_LOG_1": "Bir yanıt kaybolduğunda, iki kez ücretlendirildiğinde ya da sohbet tuhaf davrandığında, hata ayıklama günlüğü desteğe tarayıcınızın tam olarak ne gönderip aldığını gösterir. Sohbetin sağ üstündeki menüyü açın, ardından Araçlar, ardından İçe / Dışa Aktar / Hata Ayıklama, ve Hata ayıklama günlüğünü dışa aktar’ı seçin.",
+      "IMG_DEBUG_LOG_ALT": "Sohbet menüsü Araçlar’da açık, ardından İçe / Dışa Aktar / Hata Ayıklama, Hata ayıklama günlüğünü dışa aktar vurgulanmış",
+      "P_DEBUG_LOG_2": "Bu, tarihli unorouter-diagnostics adlı bir dosya indirir. Discord’daki destek talebinize ekleyin ya da e-postayla gönderin. İçinde API anahtarı veya parola yoktur. Hata ayıklama günlüğünü temizle onu yeniden boşaltır."
     },
     "THEME": {
       "META": {

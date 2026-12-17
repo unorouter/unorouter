@@ -93,6 +93,18 @@ export async function BackupsContent() {
           ]}
         />
       </DocSection>
+
+      <DocSection id="debug-log" title={k("H_DEBUG_LOG")}>
+        <p>{k("P_DEBUG_LOG_1")}</p>
+        <DocImage
+          src="/images/docs/debug-log-menu.webp"
+          alt={k("IMG_DEBUG_LOG_ALT")}
+          width={471}
+          height={602}
+          natural
+        />
+        <p>{k("P_DEBUG_LOG_2")}</p>
+      </DocSection>
     </>
   );
 }

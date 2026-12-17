@@ -6498,7 +6498,11 @@
       "X_SYM_CODE": "The transfer code is rejected",
       "X_FIX_CODE": "Check for a missing character; the code is case sensitive. If it was already received once, or the copy expired, send the database again for a fresh code.",
       "X_SYM_BIG": "Send says the export is too large",
-      "X_FIX_BIG": "Turn off Include media in the Database menu and send again, then move the images with a downloaded file if you need them."
+      "X_FIX_BIG": "Turn off Include media in the Database menu and send again, then move the images with a downloaded file if you need them.",
+      "H_DEBUG_LOG": "Send a debug log",
+      "P_DEBUG_LOG_1": "When a reply goes missing, gets billed twice or the chat behaves oddly, a debug log shows support exactly what your browser sent and received. Open the menu at the top right of the chat, then Tools, then Import / Export / Debug, and choose Export debug log.",
+      "IMG_DEBUG_LOG_ALT": "Chat menu open on Tools, then Import / Export / Debug, with Export debug log highlighted",
+      "P_DEBUG_LOG_2": "This downloads a file named unorouter-diagnostics with the date. Attach it to your support ticket on Discord or send it by email. It holds no API key or password. Clear debug log empties it again."
     },
     "THEME": {
       "META": {
