@@ -54,6 +54,7 @@ import {
   lastStreamErrorAtom,
   reloadLiveThreadFromDb,
   replaceMessageParts,
+  sendLiveFollowUp,
   speakingCharacterIdAtom,
 } from "@/store/chat-store";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
@@ -724,9 +725,10 @@ export function createChatHistoryAdapter(
         const turnVars = isAssistant
           ? (varsWriteback ?? placement.parentBranchVars)
           : placement.parentBranchVars;
-        const branchVars = isAssistant
-          ? ((await runOutputTriggers(id, parts, turnVars)) ?? turnVars)
-          : turnVars;
+        const output = isAssistant
+          ? await runOutputTriggers(id, parts, turnVars)
+          : null;
+        const branchVars = output?.vars ?? turnVars;
         const existingConv = await conversationStore.get(id);
         const newMessage = {
           ...(existingRow ?? {}),
@@ -812,6 +814,10 @@ export function createChatHistoryAdapter(
           queryKeys.conversations(),
         ]);
 
+        // A new turn after the saved reply, as RisuAI resends. startRun from the
+        // tip would regenerate it and silently drop a reply already billed.
+        if (output?.sendAIprompt) sendLiveFollowUp(id);
+
         if (isAssistant && !existingRow && originalAssistantText.trim()) {
           void autoplayReply(
             id,
@@ -858,13 +864,13 @@ export function createChatHistoryAdapter(
   };
 }
 
-// Starts from the reply's own branch vars and returns the changed set, which
-// becomes the reply's branchVars; null when nothing changed.
+// Starts from the reply's own branch vars. `vars` is the changed set, which
+// becomes the reply's branchVars, null when nothing changed.
 async function runOutputTriggers(
   convId: string,
   parts: MessagePart[],
   turnVars: string | null,
-): Promise<string | null> {
+): Promise<{ vars: string | null; sendAIprompt: boolean } | null> {
   const triggers = await readConvTriggers(convId);
   if (triggers.length === 0) return null;
   const settings = await readLocalConversationSettings(convId);
@@ -883,18 +889,14 @@ async function runOutputTriggers(
     ops: makeClientTriggerOps(),
   });
   await runTriggers(triggers, "output", ctx);
-  if (ctx.sendAIprompt) {
-    const thread = getThreadRuntime();
-    const tip = thread?.getState().messages.at(-1);
-    if (thread && tip) thread.startRun({ parentId: tip.id });
-  }
+  const sendAIprompt = ctx.sendAIprompt === true;
 
   const globalsAfter = JSON.stringify(globalVars);
   if (globalsAfter !== globalsBefore) {
     chatStore.set(globalVarsAtom, globalsAfter);
   }
   const after = JSON.stringify(vars);
-  if (after === before) return null;
+  if (after === before) return { vars: null, sendAIprompt };
   await updateLocalConversationSettings({ convId, vars: after });
-  return after;
+  return { vars: after, sendAIprompt };
 }

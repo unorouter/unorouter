@@ -74,17 +74,21 @@ function useHistoryAdapter(getConvId: () => string | null) {
 function useLiveOpsBridge(
   chat: ReturnType<typeof useChat<ChatUIMessage>>,
   convId: string | null,
+  sendFollowUp: () => Promise<void>,
 ) {
   const clearErrorRef = useRef(chat.clearError);
   clearErrorRef.current = chat.clearError;
   const setMessagesRef = useRef(chat.setMessages);
   setMessagesRef.current = chat.setMessages;
+  const sendFollowUpRef = useRef(sendFollowUp);
+  sendFollowUpRef.current = sendFollowUp;
   useEffect(() => {
     if (!convId) return;
     const ops = {
       setMessages: (updater: (msgs: ChatUIMessage[]) => ChatUIMessage[]) =>
         setMessagesRef.current(updater),
       clearError: () => clearErrorRef.current(),
+      sendFollowUp: () => void sendFollowUpRef.current(),
     };
     return registerLiveThread(convId, ops);
   }, [convId]);
@@ -335,7 +339,7 @@ function ChatRuntimeHook() {
     },
   };
 
-  useLiveOpsBridge(chat, remoteId ?? null);
+  useLiveOpsBridge(chat, remoteId ?? null, () => wrappedChat.sendMessage());
   useRoomBroadcast(
     chat.messages,
     chat.status === "submitted" || chat.status === "streaming",

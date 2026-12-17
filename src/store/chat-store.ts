@@ -220,6 +220,7 @@ type MessagesUpdater = (msgs: ChatUIMessage[]) => ChatUIMessage[];
 type LiveThreadOps = {
   setMessages: (updater: MessagesUpdater) => void;
   clearError: () => void;
+  sendFollowUp: () => void;
 };
 
 // Threads overlap on a switch: the outgoing one unmounts AFTER the incoming one mounts.
@@ -263,6 +264,10 @@ export function replaceMessageParts(
 
 export function clearLiveError(): void {
   activeOps()?.clearError();
+}
+
+export function sendLiveFollowUp(convId: string): void {
+  liveThreads.get(convId)?.sendFollowUp();
 }
 
 export async function reloadLiveThreadFromDb(convId: string): Promise<void> {
