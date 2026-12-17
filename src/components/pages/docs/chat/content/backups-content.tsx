@@ -30,10 +30,10 @@ export async function BackupsContent() {
         <DocWarning>{k("P_WHY")}</DocWarning>
         <p>{k("P_BACKUP_1")}</p>
         <DocImage
-          src="/images/docs/backups-tools-menu.webp"
+          src="/images/docs/backups-menu.webp"
           alt={k("IMG_TOOLS_ALT")}
-          width={259}
-          height={261}
+          width={513}
+          height={820}
           natural
           priority
         />
@@ -41,13 +41,6 @@ export async function BackupsContent() {
       </DocSection>
 
       <DocSection id="restore" title={k("H_RESTORE")}>
-        <DocImage
-          src="/images/docs/backups-database-menu.webp"
-          alt={k("IMG_DATABASE_ALT")}
-          width={360}
-          height={273}
-          natural
-        />
         <p>{k("P_RESTORE_1")}</p>
         <p>{k("P_RESTORE_2")}</p>
       </DocSection>
