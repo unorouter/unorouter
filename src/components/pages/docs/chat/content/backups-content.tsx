@@ -99,8 +99,8 @@ export async function BackupsContent() {
         <DocImage
           src="/images/docs/debug-log-menu.webp"
           alt={k("IMG_DEBUG_LOG_ALT")}
-          width={471}
-          height={602}
+          width={513}
+          height={640}
           natural
         />
         <p>{k("P_DEBUG_LOG_2")}</p>
