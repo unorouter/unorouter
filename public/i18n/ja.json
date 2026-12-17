@@ -4589,7 +4589,6 @@
       "CODE_LABEL": "転送コード",
       "COPY_CODE": "コードをコピー",
       "SENT_VIA": "{host} 経由で送信（{size}）。",
-      "EXPIRES_HOUR": "コピーは約1時間後、または受信した時点で削除されます。",
       "EXPIRES_3DAYS": "コピーは72時間後に削除されます。",
       "EXPIRES_UNTIL_RECEIVED": "コピーは受信した時点で削除されます。",
       "ENTER_CODE": "転送コードを貼り付け",

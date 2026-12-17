@@ -4589,7 +4589,6 @@
       "CODE_LABEL": "קוד העברה",
       "COPY_CODE": "העתקת הקוד",
       "SENT_VIA": "נשלח דרך {host} ({size}).",
-      "EXPIRES_HOUR": "העותק נמחק אחרי כשעה, או מיד עם קבלתו.",
       "EXPIRES_3DAYS": "העותק נמחק אחרי 72 שעות.",
       "EXPIRES_UNTIL_RECEIVED": "העותק נמחק מיד עם קבלתו.",
       "ENTER_CODE": "הדביקו את קוד ההעברה",

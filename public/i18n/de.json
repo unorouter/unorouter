@@ -4589,7 +4589,6 @@
       "CODE_LABEL": "Übertragungscode",
       "COPY_CODE": "Code kopieren",
       "SENT_VIA": "Gesendet über {host} ({size}).",
-      "EXPIRES_HOUR": "Die Kopie wird nach etwa einer Stunde gelöscht, oder sobald sie empfangen wurde.",
       "EXPIRES_3DAYS": "Die Kopie wird nach 72 Stunden gelöscht.",
       "EXPIRES_UNTIL_RECEIVED": "Die Kopie wird gelöscht, sobald sie empfangen wurde.",
       "ENTER_CODE": "Übertragungscode einfügen",

@@ -4641,7 +4641,6 @@
       "CODE_LABEL": "Transfer code",
       "COPY_CODE": "Copy code",
       "SENT_VIA": "Sent via {host} ({size}).",
-      "EXPIRES_HOUR": "The copy is deleted after about an hour, or as soon as it is received.",
       "EXPIRES_3DAYS": "The copy is deleted after 72 hours.",
       "EXPIRES_UNTIL_RECEIVED": "The copy is deleted as soon as it is received.",
       "ENTER_CODE": "Paste the transfer code",

@@ -4589,7 +4589,6 @@
       "CODE_LABEL": "传输代码",
       "COPY_CODE": "复制代码",
       "SENT_VIA": "已通过 {host} 发送（{size}）。",
-      "EXPIRES_HOUR": "副本约一小时后删除，或在接收后立即删除。",
       "EXPIRES_3DAYS": "副本 72 小时后删除。",
       "EXPIRES_UNTIL_RECEIVED": "副本在接收后立即删除。",
       "ENTER_CODE": "粘贴传输代码",

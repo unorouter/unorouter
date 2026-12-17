@@ -2,9 +2,9 @@ import { msg } from "@/lib/config/constants";
 import { rec } from "@/lib/utils/base";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 
-export type TransferHostLetter = "K" | "T" | "S";
+export type TransferHostLetter = "K" | "S";
 
-export type TransferExpiry = "hour" | "days3" | "untilReceived";
+export type TransferExpiry = "days3" | "untilReceived";
 
 export type TransferHost = {
   letter: TransferHostLetter;
@@ -56,33 +56,6 @@ const kappa: TransferHost = {
   },
 };
 
-const tempfile: TransferHost = {
-  letter: "T",
-  name: "tempfile.org",
-  capBytes: 100 * 1000 * 1000,
-  expiry: "hour",
-  async upload(blob) {
-    const form = new FormData();
-    form.append("files", blob, UPLOAD_NAME);
-    form.append("expiryHours", "1");
-    const json = await readJson(
-      await fetch("https://tempfile.org/api/upload/local", {
-        method: "POST",
-        body: form,
-      }),
-    );
-    const first = (Array.isArray(json.files) && rec(json.files[0])) || {};
-    if (typeof first.id !== "string" || !first.id) throw new Error("no id");
-    return { id: first.id };
-  },
-  downloadUrl: (id) => `https://tempfile.org/${id}/download`,
-  async remove(id) {
-    await fetch(`https://tempfile.org/api/file/${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
-  },
-};
-
 const stoCare: TransferHost = {
   letter: "S",
   name: "sto.care",
@@ -104,11 +77,11 @@ const stoCare: TransferHost = {
   downloadUrl: (id) => `https://dl.sto.care/${id}`,
 };
 
-// Rotation order: kappa deletes on demand, tempfile expires in an hour,
-// sto.care caps at 10 uploads per IP per day so it goes last.
+// Rotation order: kappa deletes on demand, sto.care caps at 10 uploads per IP
+// per day so it goes last. tempfile.org is out, its downloads sit behind a
+// Turnstile page.
 export const TRANSFER_HOSTS: readonly TransferHost[] = [
   kappa,
-  tempfile,
   stoCare,
 ];
 

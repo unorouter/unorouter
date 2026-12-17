@@ -42,7 +42,6 @@ const STAGE_KEY: Record<TransferStage, TranslationKey> = {
 };
 
 const EXPIRY_KEY: Record<SentTransfer["expiry"], TranslationKey> = {
-  hour: "CHAT.DB_TRANSFER.EXPIRES_HOUR",
   days3: "CHAT.DB_TRANSFER.EXPIRES_3DAYS",
   untilReceived: "CHAT.DB_TRANSFER.EXPIRES_UNTIL_RECEIVED",
 };

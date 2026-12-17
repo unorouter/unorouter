@@ -4589,7 +4589,6 @@
       "CODE_LABEL": "Código de transferencia",
       "COPY_CODE": "Copiar código",
       "SENT_VIA": "Enviado mediante {host} ({size}).",
-      "EXPIRES_HOUR": "La copia se elimina después de una hora aproximadamente, o en cuanto se recibe.",
       "EXPIRES_3DAYS": "La copia se elimina después de 72 horas.",
       "EXPIRES_UNTIL_RECEIVED": "La copia se elimina en cuanto se recibe.",
       "ENTER_CODE": "Pega el código de transferencia",

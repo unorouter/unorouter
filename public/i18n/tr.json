@@ -4589,7 +4589,6 @@
       "CODE_LABEL": "Aktarım kodu",
       "COPY_CODE": "Kodu kopyala",
       "SENT_VIA": "{host} üzerinden gönderildi ({size}).",
-      "EXPIRES_HOUR": "Kopya yaklaşık bir saat sonra ya da alınır alınmaz silinir.",
       "EXPIRES_3DAYS": "Kopya 72 saat sonra silinir.",
       "EXPIRES_UNTIL_RECEIVED": "Kopya alınır alınmaz silinir.",
       "ENTER_CODE": "Aktarım kodunu yapıştır",

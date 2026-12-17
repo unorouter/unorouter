@@ -4641,7 +4641,6 @@
       "CODE_LABEL": "Código de transferência",
       "COPY_CODE": "Copiar código",
       "SENT_VIA": "Enviado via {host} ({size}).",
-      "EXPIRES_HOUR": "A cópia é apagada após cerca de uma hora, ou assim que for recebida.",
       "EXPIRES_3DAYS": "A cópia é apagada após 72 horas.",
       "EXPIRES_UNTIL_RECEIVED": "A cópia é apagada assim que for recebida.",
       "ENTER_CODE": "Cole o código de transferência",

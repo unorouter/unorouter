@@ -4589,7 +4589,6 @@
       "CODE_LABEL": "Mã chuyển",
       "COPY_CODE": "Sao chép mã",
       "SENT_VIA": "Đã gửi qua {host} ({size}).",
-      "EXPIRES_HOUR": "Bản sao bị xóa sau khoảng một giờ, hoặc ngay khi được nhận.",
       "EXPIRES_3DAYS": "Bản sao bị xóa sau 72 giờ.",
       "EXPIRES_UNTIL_RECEIVED": "Bản sao bị xóa ngay khi được nhận.",
       "ENTER_CODE": "Dán mã chuyển",

@@ -4589,7 +4589,6 @@
       "CODE_LABEL": "Kode transfer",
       "COPY_CODE": "Salin kode",
       "SENT_VIA": "Dikirim lewat {host} ({size}).",
-      "EXPIRES_HOUR": "Salinan dihapus setelah sekitar satu jam, atau segera setelah diterima.",
       "EXPIRES_3DAYS": "Salinan dihapus setelah 72 jam.",
       "EXPIRES_UNTIL_RECEIVED": "Salinan dihapus segera setelah diterima.",
       "ENTER_CODE": "Tempel kode transfer",
