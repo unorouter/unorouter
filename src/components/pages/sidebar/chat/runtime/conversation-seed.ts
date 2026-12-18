@@ -33,6 +33,7 @@ import {
   bestDealAtom,
   chatModelAtom,
   chatStore,
+  chatWebSearchAtom,
   setLiveMessages,
   greetingIndexAtom,
   INITIAL_CHAT_STATE,
@@ -112,7 +113,9 @@ async function seed(args: SeedArgs): Promise<void> {
     authorNoteDepth: DEFAULT_AUTHOR_NOTE_DEPTH,
     chatMemory: seedField("chatMemory"),
     reasoningEffort: defaults.reasoningEffort ?? null,
-    webSearchEnabled: defaults.webSearchEnabled ?? false,
+    // The composer globe is what the user sees on a new chat; seeding from the
+    // defaults instead switched it off again on the first send.
+    webSearchEnabled: chatStore.get(chatWebSearchAtom),
     webSearchEngine: defaults.webSearchEngine ?? "auto",
     webSearchContextSize: defaults.webSearchContextSize ?? "medium",
     temperature: seedField("temperature"),
