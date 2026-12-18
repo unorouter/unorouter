@@ -13,7 +13,9 @@ import {
 } from "@/store/client-store";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useLocale } from "next-intl";
-import { useEffect } from "react";
+import { PARTNER_CODE_KEY } from "@/lib/config/constants";
+import { getCookie } from "cookies-next/client";
+import { useEffect, useState } from "react";
 
 type SubscribeOptions = { onUnauthorized?: () => void };
 
@@ -82,8 +84,16 @@ export function useBillingActions() {
   if (enableCrypto) availableMethods.push("crypto");
   if (enableDigistore) availableMethods.push("digistore");
 
-  // Pix and UPI buyers would not look for them under "card".
+  // Read after mount: the cookie is client only and the first render must match the server.
+  const [fromPartner, setFromPartner] = useState(false);
+  useEffect(() => {
+    setFromPartner(Boolean(getCookie(PARTNER_CODE_KEY)));
+  }, []);
+
+  // Pix and UPI buyers would not look for them under "card". A partner only
+  // earns on the Creem card rail, so a visitor from a partner link starts there.
   const preferStripe =
+    !fromPartner &&
     (locale === "pt-BR" || locale === "hi") &&
     availableMethods.includes("stripe");
   // Undefined until the offered methods are known, so the tab never flips under a click.
@@ -252,6 +262,7 @@ export function useBillingActions() {
   }
 
   return {
+    fromPartner,
     topUpInfo,
     enableStripe,
     enableCreem,

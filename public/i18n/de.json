@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "über Stripe",
       "CRYPTO": "Krypto",
       "PAYPAL": "PayPal / andere Karten",
-      "DIGISTORE": "Digistore24 (Karte, PayPal und mehr)"
+      "DIGISTORE": "Digistore24 (Karte, PayPal und mehr)",
+      "PARTNER_NOTE": "Zahle per Karte, um den Partner zu unterstützen, der dich hergeschickt hat. Andere Zahlungsarten zählen für ihn nicht."
     },
     "TRANSACTIONS": {
       "DATE": "Datum",

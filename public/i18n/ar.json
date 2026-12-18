@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "عبر Stripe",
       "CRYPTO": "عملات مشفّرة",
       "PAYPAL": "PayPal / بطاقات أخرى",
-      "DIGISTORE": "Digistore24 (بطاقة وPayPal والمزيد)"
+      "DIGISTORE": "Digistore24 (بطاقة وPayPal والمزيد)",
+      "PARTNER_NOTE": "ادفع بالبطاقة لدعم الشريك الذي أرسلك إلى هنا. طرق الدفع الأخرى لا تُحتسب له."
     },
     "TRANSACTIONS": {
       "DATE": "التاريخ",

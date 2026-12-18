@@ -66,6 +66,11 @@ export function PaymentMethodToggle(props: {
           )}
         </TabsList>
       </Tabs>
+      {billing.fromPartner && billing.availableMethods.includes("card") && (
+        <p className="text-primary text-xs">
+          {t("BILLING.PAYMENT_METHOD.PARTNER_NOTE")}
+        </p>
+      )}
     </div>
   );
 }

@@ -4096,7 +4096,8 @@
       "STRIPE_HINT": "via Stripe",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / other cards",
-      "DIGISTORE": "Digistore24 (card, PayPal and more)"
+      "DIGISTORE": "Digistore24 (card, PayPal and more)",
+      "PARTNER_NOTE": "Pay by card to support the partner who sent you here. Other payment methods do not count for them."
     },
     "SUPPORT_TITLE": "Need help?",
     "SUPPORT_TEXT": "Questions about billing or your account? Email us at {supportEmail} and we will respond within one business day.",

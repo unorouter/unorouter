@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "Stripe 経由",
       "CRYPTO": "暗号通貨",
       "PAYPAL": "PayPal / その他のカード",
-      "DIGISTORE": "Digistore24（カード、PayPal など）"
+      "DIGISTORE": "Digistore24（カード、PayPal など）",
+      "PARTNER_NOTE": "紹介してくれたパートナーを応援するには、カードで支払ってください。ほかの支払い方法はパートナーの実績になりません。"
     },
     "TRANSACTIONS": {
       "DATE": "日付",

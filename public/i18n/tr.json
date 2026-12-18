@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "Stripe ile",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / diğer kartlar",
-      "DIGISTORE": "Digistore24 (kart, PayPal ve daha fazlası)"
+      "DIGISTORE": "Digistore24 (kart, PayPal ve daha fazlası)",
+      "PARTNER_NOTE": "Seni buraya yönlendiren partneri desteklemek için kartla öde. Diğer ödeme yöntemleri onun için sayılmaz."
     },
     "TRANSACTIONS": {
       "DATE": "Tarih",

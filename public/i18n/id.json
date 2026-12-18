@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "melalui Stripe",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / kartu lain",
-      "DIGISTORE": "Digistore24 (kartu, PayPal, dan lainnya)"
+      "DIGISTORE": "Digistore24 (kartu, PayPal, dan lainnya)",
+      "PARTNER_NOTE": "Bayar dengan kartu untuk mendukung partner yang mengajakmu ke sini. Metode pembayaran lain tidak dihitung untuknya."
     },
     "TRANSACTIONS": {
       "DATE": "Tanggal",

@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "דרך Stripe",
       "CRYPTO": "קריפטו",
       "PAYPAL": "PayPal / כרטיסים אחרים",
-      "DIGISTORE": "Digistore24 (כרטיס, PayPal ועוד)"
+      "DIGISTORE": "Digistore24 (כרטיס, PayPal ועוד)",
+      "PARTNER_NOTE": "שלם בכרטיס כדי לתמוך בשותף ששלח אותך לכאן. אמצעי תשלום אחרים לא נספרים עבורו."
     },
     "TRANSACTIONS": {
       "DATE": "תאריך",

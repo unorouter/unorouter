@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "Stripe के ज़रिए",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / अन्य कार्ड",
-      "DIGISTORE": "Digistore24 (कार्ड, PayPal और अन्य)"
+      "DIGISTORE": "Digistore24 (कार्ड, PayPal और अन्य)",
+      "PARTNER_NOTE": "जिस पार्टनर ने आपको यहाँ भेजा है, उसका साथ देने के लिए कार्ड से भुगतान करें। दूसरे भुगतान तरीके उसके लिए नहीं गिने जाते।"
     },
     "TRANSACTIONS": {
       "DATE": "तारीख",

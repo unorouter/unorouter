@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "qua Stripe",
       "CRYPTO": "Tiền mã hoá",
       "PAYPAL": "PayPal / thẻ khác",
-      "DIGISTORE": "Digistore24 (thẻ, PayPal và các phương thức khác)"
+      "DIGISTORE": "Digistore24 (thẻ, PayPal và các phương thức khác)",
+      "PARTNER_NOTE": "Hãy thanh toán bằng thẻ để ủng hộ đối tác đã giới thiệu bạn đến đây. Các phương thức thanh toán khác không được tính cho họ."
     },
     "TRANSACTIONS": {
       "DATE": "Ngày",

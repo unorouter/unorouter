@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "透過 Stripe",
       "CRYPTO": "加密貨幣",
       "PAYPAL": "PayPal / 其他信用卡",
-      "DIGISTORE": "Digistore24（信用卡、PayPal 等）"
+      "DIGISTORE": "Digistore24（信用卡、PayPal 等）",
+      "PARTNER_NOTE": "用信用卡付款即可支持把你介紹過來的合作夥伴。其他付款方式不會計入他們的佣金。"
     },
     "TRANSACTIONS": {
       "DATE": "日期",

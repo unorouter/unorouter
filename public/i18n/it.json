@@ -4046,7 +4046,8 @@
       "STRIPE_HINT": "tramite Stripe",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / altre carte",
-      "DIGISTORE": "Digistore24 (carta, PayPal e altro)"
+      "DIGISTORE": "Digistore24 (carta, PayPal e altro)",
+      "PARTNER_NOTE": "Paga con carta per sostenere il partner che ti ha mandato qui. Gli altri metodi di pagamento non contano per lui."
     },
     "TRANSACTIONS": {
       "DATE": "Data",
