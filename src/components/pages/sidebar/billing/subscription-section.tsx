@@ -217,11 +217,11 @@ export function SubscriptionSection() {
       )}
 
       {plans.length > 0 && (
-        <div className="space-y-3">
+        <div className="@container space-y-3">
           <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
             {t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")}
           </span>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @4xl:grid-cols-4">
             {plans.map((plan, i) => {
               const recommended = i === Math.floor((plans.length - 1) / 2);
               const multiplier =
@@ -238,22 +238,21 @@ export function SubscriptionSection() {
               return (
                 <div
                   key={plan.plan.id}
-                  className={`border-border hover:border-primary/50 relative flex flex-col border p-6 transition-colors ${
+                  className={`border-border hover:border-primary/50 flex min-w-0 flex-col border p-5 transition-colors ${
                     recommended ? "border-primary/50 bg-primary/2" : ""
                   }`}
                 >
-                  {recommended && (
-                    <div className="absolute top-3 right-3">
-                      <Badge className="bg-primary/10 text-primary gap-1">
+                  <div className="flex min-w-0 items-center justify-between gap-2">
+                    <h3 className="text-foreground truncate text-sm font-bold">
+                      {plan.plan.title}
+                    </h3>
+                    {recommended && (
+                      <Badge className="bg-primary/10 text-primary shrink-0 gap-1">
                         <Icon name="sparkles" className="h-3 w-3" />
                         {t("BILLING.SUBSCRIPTION.RECOMMENDED")}
                       </Badge>
-                    </div>
-                  )}
-
-                  <h3 className="text-foreground text-sm font-bold">
-                    {plan.plan.title}
-                  </h3>
+                    )}
+                  </div>
 
                   <div className="mt-3 flex items-baseline gap-1">
                     <span className="text-muted-foreground text-sm">$</span>
