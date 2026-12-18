@@ -276,7 +276,7 @@ export function Pricing() {
           </p>
         )}
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan, i) => {
             const tierKey = TIER_KEYS[i];
             const name = tierKey ? t(tierKey) : plan.plan.title;
