@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "发言人物"
+    },
+    "ASSISTANT": {
+      "MENU": "助手",
+      "TITLE": "设置助手",
+      "INTRO": "让我帮你修改预设、角色、世界书、正则脚本或触发器脚本。每项更改在保存前都会先展示给你。",
+      "MODEL_HINT": "使用你的聊天模型 {model}。每条消息按普通请求计费。",
+      "NO_MODEL": "请先选择一个聊天模型。",
+      "PLACEHOLDER": "例如：复制我的预设并针对 glm-5.3 进行调整",
+      "SEND": "发送",
+      "STOP": "停止",
+      "NEW": "新对话",
+      "APPLY": "应用",
+      "REJECT": "拒绝",
+      "APPLIED": "已应用",
+      "REJECTED": "已拒绝",
+      "ERROR": "助手出错：{error}",
+      "CHANGE_CHARACTER": "修改角色 {target}",
+      "CHANGE_PRESET": "修改预设 {target}",
+      "CREATE_PRESET": "新预设 {target}",
+      "ADD_ENTRY": "在 {target} 中新增条目",
+      "CHANGE_ENTRY": "修改 {target} 中的条目",
+      "DELETE_ENTRY": "从 {target} 删除条目",
+      "WAITING": "已达到免费模型限制，{seconds} 秒后重试"
     }
   },
   "ROOM": {

@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Sprechen als"
+    },
+    "ASSISTANT": {
+      "MENU": "Assistent",
+      "TITLE": "Einrichtungsassistent",
+      "INTRO": "Bitte mich, deine Presets, Charaktere, Lorebooks, Regex-Skripte oder Trigger-Skripte zu ändern. Jede Änderung wird dir vor dem Speichern gezeigt.",
+      "MODEL_HINT": "Nutzt dein Chatmodell {model}. Jede Nachricht wird wie eine normale Anfrage abgerechnet.",
+      "NO_MODEL": "Wähle zuerst ein Chatmodell.",
+      "PLACEHOLDER": "Zum Beispiel: Kopiere mein Preset und optimiere es für glm-5.3",
+      "SEND": "Senden",
+      "STOP": "Stopp",
+      "NEW": "Neues Gespräch",
+      "APPLY": "Übernehmen",
+      "REJECT": "Ablehnen",
+      "APPLIED": "Übernommen",
+      "REJECTED": "Abgelehnt",
+      "ERROR": "Der Assistent ist fehlgeschlagen: {error}",
+      "CHANGE_CHARACTER": "Charakter {target} ändern",
+      "CHANGE_PRESET": "Preset {target} ändern",
+      "CREATE_PRESET": "Neues Preset {target}",
+      "ADD_ENTRY": "Neuer Eintrag in {target}",
+      "CHANGE_ENTRY": "Eintrag in {target} ändern",
+      "DELETE_ENTRY": "Eintrag aus {target} löschen",
+      "WAITING": "Limit des Gratismodells erreicht, neuer Versuch in {seconds} s"
     }
   },
   "ROOM": {

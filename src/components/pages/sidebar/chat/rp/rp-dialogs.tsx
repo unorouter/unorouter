@@ -30,14 +30,23 @@ const JsPluginList = dynamic(() =>
   ),
 );
 
+const AssistantPanel = dynamic(() =>
+  import("@/components/pages/sidebar/chat/rp/assistant/assistant-panel").then(
+    (m) => m.AssistantPanel,
+  ),
+);
+
 export const openRpTabAtom = atom<RpTab | null>(null);
 export const roomPanelOpenAtom = atom(false);
+export const assistantOpenAtom = atom(false);
 
 export function RpDialogs() {
   const [openTab, setOpenTab] = useAtom(openRpTabAtom);
   const [roomOpen, setRoomOpen] = useAtom(roomPanelOpenAtom);
+  const [assistantOpen, setAssistantOpen] = useAtom(assistantOpenAtom);
   return (
     <>
+      {assistantOpen && <AssistantPanel open onOpenChange={setAssistantOpen} />}
       {roomOpen && <RoomHostPanel open onOpenChange={setRoomOpen} />}
       {openTab === "characters" && (
         <CharacterList

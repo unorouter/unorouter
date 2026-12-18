@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "לדבר בתור"
+    },
+    "ASSISTANT": {
+      "MENU": "עוזר",
+      "TITLE": "עוזר הגדרות",
+      "INTRO": "בקשו ממני לשנות את הפריסטים, הדמויות, ספרי הידע, סקריפטי regex או סקריפטי טריגרים שלכם. כל שינוי מוצג לכם לפני שהוא נשמר.",
+      "MODEL_HINT": "משתמש במודל הצ'אט שלכם {model}. כל הודעה מחויבת כבקשה רגילה.",
+      "NO_MODEL": "בחרו קודם מודל צ'אט.",
+      "PLACEHOLDER": "לדוגמה: צור עותק של הפריסט שלי מכוונן ל־glm-5.3",
+      "SEND": "שליחה",
+      "STOP": "עצירה",
+      "NEW": "שיחה חדשה",
+      "APPLY": "החל",
+      "REJECT": "דחה",
+      "APPLIED": "הוחל",
+      "REJECTED": "נדחה",
+      "ERROR": "העוזר נכשל: {error}",
+      "CHANGE_CHARACTER": "שינוי הדמות {target}",
+      "CHANGE_PRESET": "שינוי הפריסט {target}",
+      "CREATE_PRESET": "פריסט חדש {target}",
+      "ADD_ENTRY": "רשומה חדשה ב־{target}",
+      "CHANGE_ENTRY": "שינוי רשומה ב־{target}",
+      "DELETE_ENTRY": "מחיקת רשומה מ־{target}",
+      "WAITING": "הגעתם למגבלת המודל החינמי, ניסיון חוזר בעוד {seconds} שניות"
     }
   },
   "ROOM": {

@@ -1,4 +1,5 @@
 import {
+  assistantOpenAtom,
   openRpTabAtom,
   roomPanelOpenAtom,
 } from "@/components/pages/sidebar/chat/rp/rp-dialogs";
@@ -17,9 +18,14 @@ export function RpNavItems() {
   const t = useTranslations();
   const setOpenRpTab = useSetAtom(openRpTabAtom);
   const setRoomOpen = useSetAtom(roomPanelOpenAtom);
+  const setAssistantOpen = useSetAtom(assistantOpenAtom);
 
   return (
     <>
+      <DropdownMenuItem onClick={() => setAssistantOpen(true)}>
+        <Icon name="sparkles" className="size-4" />
+        {t("CHAT.ASSISTANT.MENU")}
+      </DropdownMenuItem>
       <DropdownMenuItem onClick={() => setOpenRpTab("characters")}>
         <Icon name="users" className="size-4" />
         {t("RP.SIDEBAR_TAB_CHARACTERS")}

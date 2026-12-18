@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parler en tant que"
+    },
+    "ASSISTANT": {
+      "MENU": "Assistant",
+      "TITLE": "Assistant de configuration",
+      "INTRO": "Demande-moi de modifier tes presets, personnages, lorebooks, scripts regex ou scripts de déclencheurs. Chaque modification t'est montrée avant d'être enregistrée.",
+      "MODEL_HINT": "Utilise ton modèle de chat {model}. Chaque message est facturé comme une requête normale.",
+      "NO_MODEL": "Choisis d'abord un modèle de chat.",
+      "PLACEHOLDER": "Par exemple : fais une copie de mon preset optimisée pour glm-5.3",
+      "SEND": "Envoyer",
+      "STOP": "Arrêter",
+      "NEW": "Nouvelle conversation",
+      "APPLY": "Appliquer",
+      "REJECT": "Refuser",
+      "APPLIED": "Appliqué",
+      "REJECTED": "Refusé",
+      "ERROR": "L'assistant a échoué : {error}",
+      "CHANGE_CHARACTER": "Modifier le personnage {target}",
+      "CHANGE_PRESET": "Modifier le preset {target}",
+      "CREATE_PRESET": "Nouveau preset {target}",
+      "ADD_ENTRY": "Nouvelle entrée dans {target}",
+      "CHANGE_ENTRY": "Modifier une entrée de {target}",
+      "DELETE_ENTRY": "Supprimer une entrée de {target}",
+      "WAITING": "Limite du modèle gratuit atteinte, nouvel essai dans {seconds} s"
     }
   },
   "ROOM": {

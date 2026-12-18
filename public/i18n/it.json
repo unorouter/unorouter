@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parla come"
+    },
+    "ASSISTANT": {
+      "MENU": "Assistente",
+      "TITLE": "Assistente di configurazione",
+      "INTRO": "Chiedimi di modificare i tuoi preset, personaggi, lorebook, script regex o script trigger. Ogni modifica ti viene mostrata prima di essere salvata.",
+      "MODEL_HINT": "Usa il tuo modello di chat {model}. Ogni messaggio viene addebitato come una richiesta normale.",
+      "NO_MODEL": "Scegli prima un modello di chat.",
+      "PLACEHOLDER": "Ad esempio: crea una copia del mio preset ottimizzata per glm-5.3",
+      "SEND": "Invia",
+      "STOP": "Ferma",
+      "NEW": "Nuova conversazione",
+      "APPLY": "Applica",
+      "REJECT": "Rifiuta",
+      "APPLIED": "Applicato",
+      "REJECTED": "Rifiutato",
+      "ERROR": "L'assistente non è riuscito: {error}",
+      "CHANGE_CHARACTER": "Modifica il personaggio {target}",
+      "CHANGE_PRESET": "Modifica il preset {target}",
+      "CREATE_PRESET": "Nuovo preset {target}",
+      "ADD_ENTRY": "Nuova voce in {target}",
+      "CHANGE_ENTRY": "Modifica una voce di {target}",
+      "DELETE_ENTRY": "Elimina una voce da {target}",
+      "WAITING": "Limite del modello gratuito raggiunto, nuovo tentativo tra {seconds} s"
     }
   },
   "ROOM": {

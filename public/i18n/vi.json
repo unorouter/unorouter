@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Nói với tư cách"
+    },
+    "ASSISTANT": {
+      "MENU": "Trợ lý",
+      "TITLE": "Trợ lý thiết lập",
+      "INTRO": "Hãy nhờ tôi thay đổi preset, nhân vật, lorebook, script regex hoặc script trigger của bạn. Mọi thay đổi đều được hiển thị cho bạn trước khi lưu.",
+      "MODEL_HINT": "Dùng mô hình chat {model} của bạn. Mỗi tin nhắn được tính phí như một yêu cầu bình thường.",
+      "NO_MODEL": "Hãy chọn một mô hình chat trước.",
+      "PLACEHOLDER": "Ví dụ: tạo bản sao preset của tôi được tối ưu cho glm-5.3",
+      "SEND": "Gửi",
+      "STOP": "Dừng",
+      "NEW": "Cuộc trò chuyện mới",
+      "APPLY": "Áp dụng",
+      "REJECT": "Từ chối",
+      "APPLIED": "Đã áp dụng",
+      "REJECTED": "Đã từ chối",
+      "ERROR": "Trợ lý gặp lỗi: {error}",
+      "CHANGE_CHARACTER": "Thay đổi nhân vật {target}",
+      "CHANGE_PRESET": "Thay đổi preset {target}",
+      "CREATE_PRESET": "Preset mới {target}",
+      "ADD_ENTRY": "Mục mới trong {target}",
+      "CHANGE_ENTRY": "Thay đổi một mục trong {target}",
+      "DELETE_ENTRY": "Xóa một mục khỏi {target}",
+      "WAITING": "Đã chạm giới hạn mô hình miễn phí, thử lại sau {seconds} giây"
     }
   },
   "ROOM": {

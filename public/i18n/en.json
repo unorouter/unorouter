@@ -4877,6 +4877,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Speak as"
+    },
+    "ASSISTANT": {
+      "MENU": "Assistant",
+      "TITLE": "Setup assistant",
+      "INTRO": "Ask me to change your presets, characters, lorebooks, regex scripts or trigger scripts. Every change is shown to you before it is saved.",
+      "MODEL_HINT": "Uses your chat model {model}. Each message is billed like a normal request.",
+      "NO_MODEL": "Pick a chat model first.",
+      "PLACEHOLDER": "For example: make a copy of my preset tuned for glm-5.3",
+      "SEND": "Send",
+      "STOP": "Stop",
+      "NEW": "New conversation",
+      "APPLY": "Apply",
+      "REJECT": "Reject",
+      "APPLIED": "Applied",
+      "REJECTED": "Rejected",
+      "ERROR": "The assistant failed: {error}",
+      "CHANGE_CHARACTER": "Change character {target}",
+      "CHANGE_PRESET": "Change preset {target}",
+      "CREATE_PRESET": "New preset {target}",
+      "ADD_ENTRY": "New entry in {target}",
+      "CHANGE_ENTRY": "Change entry in {target}",
+      "DELETE_ENTRY": "Delete entry from {target}",
+      "WAITING": "Free model limit reached, retrying in {seconds}s"
     }
   },
   "ROOM": {

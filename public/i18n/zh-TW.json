@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "發言人物"
+    },
+    "ASSISTANT": {
+      "MENU": "助理",
+      "TITLE": "設定助理",
+      "INTRO": "讓我幫你修改預設、角色、世界書、正規表示式腳本或觸發器腳本。每項變更在儲存前都會先顯示給你。",
+      "MODEL_HINT": "使用你的聊天模型 {model}。每則訊息按一般請求計費。",
+      "NO_MODEL": "請先選擇一個聊天模型。",
+      "PLACEHOLDER": "例如：複製我的預設並針對 glm-5.3 調整",
+      "SEND": "傳送",
+      "STOP": "停止",
+      "NEW": "新對話",
+      "APPLY": "套用",
+      "REJECT": "拒絕",
+      "APPLIED": "已套用",
+      "REJECTED": "已拒絕",
+      "ERROR": "助理發生錯誤：{error}",
+      "CHANGE_CHARACTER": "修改角色 {target}",
+      "CHANGE_PRESET": "修改預設 {target}",
+      "CREATE_PRESET": "新預設 {target}",
+      "ADD_ENTRY": "在 {target} 中新增條目",
+      "CHANGE_ENTRY": "修改 {target} 中的條目",
+      "DELETE_ENTRY": "從 {target} 刪除條目",
+      "WAITING": "已達免費模型限制，{seconds} 秒後重試"
     }
   },
   "ROOM": {

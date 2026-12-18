@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Şu olarak konuş"
+    },
+    "ASSISTANT": {
+      "MENU": "Asistan",
+      "TITLE": "Kurulum asistanı",
+      "INTRO": "Preset, karakter, lorebook, regex betiği veya tetikleyici betiklerini değiştirmemi iste. Her değişiklik kaydedilmeden önce sana gösterilir.",
+      "MODEL_HINT": "Sohbet modelin {model} kullanılır. Her mesaj normal bir istek gibi ücretlendirilir.",
+      "NO_MODEL": "Önce bir sohbet modeli seç.",
+      "PLACEHOLDER": "Örneğin: preset'imin glm-5.3 için ayarlanmış bir kopyasını oluştur",
+      "SEND": "Gönder",
+      "STOP": "Durdur",
+      "NEW": "Yeni sohbet",
+      "APPLY": "Uygula",
+      "REJECT": "Reddet",
+      "APPLIED": "Uygulandı",
+      "REJECTED": "Reddedildi",
+      "ERROR": "Asistan başarısız oldu: {error}",
+      "CHANGE_CHARACTER": "{target} karakterini değiştir",
+      "CHANGE_PRESET": "{target} preset'ini değiştir",
+      "CREATE_PRESET": "Yeni preset {target}",
+      "ADD_ENTRY": "{target} içinde yeni giriş",
+      "CHANGE_ENTRY": "{target} içindeki bir girişi değiştir",
+      "DELETE_ENTRY": "{target} içinden bir girişi sil",
+      "WAITING": "Ücretsiz model sınırına ulaşıldı, {seconds} sn sonra yeniden denenecek"
     }
   },
   "ROOM": {

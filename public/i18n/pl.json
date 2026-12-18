@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Mów jako"
+    },
+    "ASSISTANT": {
+      "MENU": "Asystent",
+      "TITLE": "Asystent konfiguracji",
+      "INTRO": "Poproś mnie o zmianę presetów, postaci, lorebooków, skryptów regex lub skryptów wyzwalaczy. Każdą zmianę zobaczysz przed zapisaniem.",
+      "MODEL_HINT": "Używa twojego modelu czatu {model}. Każda wiadomość jest rozliczana jak zwykłe zapytanie.",
+      "NO_MODEL": "Najpierw wybierz model czatu.",
+      "PLACEHOLDER": "Na przykład: zrób kopię mojego presetu dostrojoną do glm-5.3",
+      "SEND": "Wyślij",
+      "STOP": "Zatrzymaj",
+      "NEW": "Nowa rozmowa",
+      "APPLY": "Zastosuj",
+      "REJECT": "Odrzuć",
+      "APPLIED": "Zastosowano",
+      "REJECTED": "Odrzucono",
+      "ERROR": "Asystent zawiódł: {error}",
+      "CHANGE_CHARACTER": "Zmień postać {target}",
+      "CHANGE_PRESET": "Zmień preset {target}",
+      "CREATE_PRESET": "Nowy preset {target}",
+      "ADD_ENTRY": "Nowy wpis w {target}",
+      "CHANGE_ENTRY": "Zmień wpis w {target}",
+      "DELETE_ENTRY": "Usuń wpis z {target}",
+      "WAITING": "Osiągnięto limit darmowego modelu, ponowna próba za {seconds} s"
     }
   },
   "ROOM": {

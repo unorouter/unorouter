@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Bicara sebagai"
+    },
+    "ASSISTANT": {
+      "MENU": "Asisten",
+      "TITLE": "Asisten pengaturan",
+      "INTRO": "Minta saya mengubah preset, karakter, lorebook, skrip regex, atau skrip trigger kamu. Setiap perubahan ditampilkan kepadamu sebelum disimpan.",
+      "MODEL_HINT": "Memakai model chat kamu {model}. Setiap pesan ditagih seperti permintaan biasa.",
+      "NO_MODEL": "Pilih model chat terlebih dahulu.",
+      "PLACEHOLDER": "Contoh: buat salinan preset saya yang disesuaikan untuk glm-5.3",
+      "SEND": "Kirim",
+      "STOP": "Berhenti",
+      "NEW": "Percakapan baru",
+      "APPLY": "Terapkan",
+      "REJECT": "Tolak",
+      "APPLIED": "Diterapkan",
+      "REJECTED": "Ditolak",
+      "ERROR": "Asisten gagal: {error}",
+      "CHANGE_CHARACTER": "Ubah karakter {target}",
+      "CHANGE_PRESET": "Ubah preset {target}",
+      "CREATE_PRESET": "Preset baru {target}",
+      "ADD_ENTRY": "Entri baru di {target}",
+      "CHANGE_ENTRY": "Ubah entri di {target}",
+      "DELETE_ENTRY": "Hapus entri dari {target}",
+      "WAITING": "Batas model gratis tercapai, mencoba lagi dalam {seconds} detik"
     }
   },
   "ROOM": {

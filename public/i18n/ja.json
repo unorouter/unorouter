@@ -4825,6 +4825,29 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "発言するペルソナ"
+    },
+    "ASSISTANT": {
+      "MENU": "アシスタント",
+      "TITLE": "セットアップアシスタント",
+      "INTRO": "プリセット、キャラクター、ロアブック、正規表現スクリプト、トリガースクリプトの変更を頼んでください。変更はすべて保存前に表示されます。",
+      "MODEL_HINT": "チャットモデル {model} を使用します。各メッセージは通常のリクエストと同じく課金されます。",
+      "NO_MODEL": "先にチャットモデルを選んでください。",
+      "PLACEHOLDER": "例：glm-5.3 向けに調整したプリセットのコピーを作って",
+      "SEND": "送信",
+      "STOP": "停止",
+      "NEW": "新しい会話",
+      "APPLY": "適用",
+      "REJECT": "却下",
+      "APPLIED": "適用済み",
+      "REJECTED": "却下済み",
+      "ERROR": "アシスタントが失敗しました：{error}",
+      "CHANGE_CHARACTER": "キャラクター {target} を変更",
+      "CHANGE_PRESET": "プリセット {target} を変更",
+      "CREATE_PRESET": "新しいプリセット {target}",
+      "ADD_ENTRY": "{target} に新しいエントリー",
+      "CHANGE_ENTRY": "{target} のエントリーを変更",
+      "DELETE_ENTRY": "{target} からエントリーを削除",
+      "WAITING": "無料モデルの上限に達しました。{seconds} 秒後に再試行します"
     }
   },
   "ROOM": {
