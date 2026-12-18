@@ -45,7 +45,15 @@ export function prefetchElysia<T extends ElysiaResult>(
 // 419 leaves no entry and reads as a guest who was never fetched.
 export const prefetchAuth = cache(async (qc: QueryClient) => {
   const res = await rpc.api.auth.account.self.get(await serverRequestHeaders());
-  qc.setQueryData(queryKeys.auth(), res.status === 200 ? res.data : null);
+  const user = res.status === 200 ? res.data : null;
+  // A token renewed during a server render never reaches the browser's
+  // cookies, so the client fetches /self itself, and the new token stays out of
+  // the dehydrated HTML. Skipping this logs everyone out 30 days in.
+  qc.setQueryData(queryKeys.sessionRenew(), Boolean(user?.access_token));
+  qc.setQueryData(
+    queryKeys.auth(),
+    user && { ...user, access_token: undefined, access_expires_at: undefined },
+  );
   const expired = res.status === 419;
   qc.setQueryData(queryKeys.sessionExpired(), expired);
   return expired;

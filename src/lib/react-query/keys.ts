@@ -5,6 +5,7 @@ import type { SecurityScope } from "@/lib/api/typebox/settings";
 export const queryKeys = {
   auth: () => ["auth"] as const,
   sessionExpired: () => ["session-expired"] as const,
+  sessionRenew: () => ["session-renew"] as const,
   status: () => ["status"] as const,
   twoFAStatus: () => ["2fa-status"] as const,
   passkeyStatus: () => ["passkey-status"] as const,

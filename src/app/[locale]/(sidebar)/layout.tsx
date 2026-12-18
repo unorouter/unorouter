@@ -1,6 +1,6 @@
 import { LanguageProvider } from "@/components/provider/app/language-provider";
 import { SidebarLayout } from "@/components/layout/sidebar/sidebar-layout";
-import { AuthRedirectCleanup } from "@/components/provider/app/auth-redirect-cleanup";
+import { AuthSessionSync } from "@/components/provider/app/auth-session-sync";
 import { APP_VALUES } from "@/lib/config/constants";
 import { rpc } from "@/lib/rpc";
 import { getPageMetadata } from "@/lib/seo/metadata";
@@ -43,7 +43,7 @@ export default async function DashboardLayout(props: DashboardLayoutProps) {
   return (
     <LanguageProvider scope="all">
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <SidebarLayout before={<AuthRedirectCleanup />}>
+        <SidebarLayout before={<AuthSessionSync />}>
           {props.children}
         </SidebarLayout>
       </HydrationBoundary>

@@ -1,5 +1,5 @@
 import { LanguageProvider } from "@/components/provider/app/language-provider";
-import { AuthRedirectCleanup } from "@/components/provider/app/auth-redirect-cleanup";
+import { AuthSessionSync } from "@/components/provider/app/auth-session-sync";
 import { PullToRefresh } from "@/components/pages/sidebar/chat/layout/pull-to-refresh";
 import { BackupReminder } from "@/components/pages/sidebar/chat/layout/backup-reminder";
 import { PriceWatch } from "@/components/pages/sidebar/chat/layout/price-watch";
@@ -48,7 +48,7 @@ export default async function ChatLayout(props: Props) {
             <PriceWatch />
             <PullToRefresh />
             <SidebarLayout
-              before={<AuthRedirectCleanup />}
+              before={<AuthSessionSync />}
               navConfig="chat"
               chatContent={<ConversationList />}
             >
