@@ -204,9 +204,9 @@ The title MUST be in the same language as the user's message.
 Return only the title text, no quotes or formatting.`;
 
 export const UTILITY_RACE_MODELS = [
-  "gpt-oss-120b:free",
   "gpt-oss-20b:free",
-  "llama-3.3-70b:free",
+  "gpt-oss-120b:free",
+  "mercury-3:free",
 ] as const;
 
 export const TITLE_FALLBACK_MAX_CHARS = 60;

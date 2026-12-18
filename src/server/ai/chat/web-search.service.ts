@@ -9,6 +9,10 @@ import { serverFreeModelRaceDeps } from "@/server/ai/chat/free-model-race.servic
 import { serverEnv } from "@/server/env";
 
 const MAX_RESULTS = 5;
+// The free classifiers reason before answering and take 2 to 4 s.
+const CLASSIFY_TIMEOUT_MS = 8_000;
+// Tavily rejects long queries, and a whole roleplay turn makes a poor one.
+const MAX_QUERY_CHARS = 400;
 
 type TavilyResult = {
   title: string;
@@ -31,15 +35,17 @@ async function needsWebSearch(
       systemPrompt: WEB_SEARCH_CLASSIFIER_SYSTEM_PROMPT,
       prompt: userText,
       maxOutputTokens: 3,
-      abortSignal: AbortSignal.timeout(TAVILY_TIMEOUT_MS),
+      abortSignal: AbortSignal.timeout(CLASSIFY_TIMEOUT_MS),
     });
     return result.text.trim().toLowerCase().startsWith("yes");
   } catch (err) {
-    logger.warn("Web search classification failed, skipping search", {
+    // The user switched search on, so a classifier outage must not silently
+    // turn it off.
+    logger.warn("Web search classification failed, searching anyway", {
       context: "tavily.classify",
       error: String(err),
     });
-    return false;
+    return true;
   }
 }
 
@@ -101,7 +107,7 @@ export async function resolveWebSearch(
   // search it gates cannot run.
   if (!text || !serverEnv.tavilyApiKey) return null;
   if (!(await needsWebSearch(apiKey, text))) return null;
-  const result = await searchTavily(text);
+  const result = await searchTavily(text.trim().slice(0, MAX_QUERY_CHARS));
   if (!result || result.results.length === 0) return null;
   return formatSearchContext(result);
 }
