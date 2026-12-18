@@ -152,6 +152,20 @@ export const PLATFORM_DOCS: PlatformDoc[] = makeDocs(
         ["rules", "H_RULES"],
       ],
     },
+    {
+      slug: "partner-program",
+      name: "PARTNER_PROGRAM",
+      section: "FAQ",
+      iconName: "wallet",
+      headings: [
+        ["how-to-join", "H_HOW_TO_JOIN"],
+        ["what-counts", "H_WHAT_COUNTS"],
+        ["when-commission-starts", "H_WHEN_COMMISSION_STARTS"],
+        ["payouts", "H_PAYOUTS"],
+        ["rules", "H_RULES"],
+        ["partner-or-invite", "H_PARTNER_OR_INVITE"],
+      ],
+    },
   ],
 );
 

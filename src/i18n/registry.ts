@@ -100,6 +100,7 @@ const PLATFORM_DOC_DATES: Record<string, string> = {
   "group-pinning": "2026-07-19",
   "platform-api": "2026-09-15",
   consents: "2026-10-20",
+  "partner-program": "2026-12-18",
 };
 
 const PLATFORM_DOC_UPDATED: Record<string, string> = {

@@ -5,6 +5,7 @@ import { ErrorsAndRateLimitsContent } from "@/components/pages/docs/platform/con
 import { GroupPinningContent } from "@/components/pages/docs/platform/content/group-pinning-content";
 import { ModelsAndPricingContent } from "@/components/pages/docs/platform/content/models-and-pricing-content";
 import { NotificationsContent } from "@/components/pages/docs/platform/content/notifications-content";
+import { PartnerProgramContent } from "@/components/pages/docs/platform/content/partner-program-content";
 import { PlatformApiContent } from "@/components/pages/docs/platform/content/platform-api-content";
 import { QuickstartContent } from "@/components/pages/docs/platform/content/quickstart-content";
 import { PLATFORM_DOCS } from "@/components/pages/docs/platform/platform-docs";
@@ -24,6 +25,7 @@ const route = docSlugRoute({
     "errors-and-rate-limits": ErrorsAndRateLimitsContent,
     "account-and-billing": AccountAndBillingContent,
     "discord-rewards": DiscordRewardsContent,
+    "partner-program": PartnerProgramContent,
   },
 });
 
