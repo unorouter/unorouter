@@ -148,7 +148,7 @@ export function FlowSection() {
               node={<FlowNode />}
             >
               <Tooltip
-                formatter={(value: number) => formatValue(value)}
+                formatter={(value) => formatValue(Number(value))}
                 contentStyle={{
                   background: "var(--card)",
                   border: "1px solid var(--border)",

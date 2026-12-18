@@ -489,7 +489,7 @@ function CallsPieChart(props: {
           cx="50%"
           cy="50%"
           outerRadius={100}
-          label={({ name, percent }) =>
+          label={({ name = "", percent = 0 }) =>
             `${name.length > 15 ? name.slice(0, 15) + "..." : name} ${(percent * 100).toFixed(0)}%`
           }
           fontSize={10}

@@ -91,8 +91,8 @@ export function LatencyChart(props: {
           cursor={{ stroke: "var(--border)" }}
           contentStyle={CHART_TOOLTIP_STYLE}
           labelStyle={CHART_TOOLTIP_LABEL_STYLE}
-          formatter={(value: number) => [
-            formatLatency(value),
+          formatter={(value) => [
+            formatLatency(Number(value)),
             props.seriesLabel,
           ]}
         />
@@ -140,8 +140,8 @@ export function UsageChart(props: {
           cursor={{ fill: "var(--muted)" }}
           contentStyle={CHART_TOOLTIP_STYLE}
           labelStyle={CHART_TOOLTIP_LABEL_STYLE}
-          formatter={(value: number) => [
-            formatTokenCount(value, props.locale),
+          formatter={(value) => [
+            formatTokenCount(Number(value), props.locale),
             props.seriesLabel,
           ]}
         />
