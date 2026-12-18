@@ -3785,7 +3785,31 @@
       "BADGE_ALT": "Huy hiệu {appName}",
       "LOCALE": "Ngôn ngữ"
     },
-    "SELF_INVITE_NOTICE": "Hãy mời những người thật. Việc tạo thêm tài khoản để tự giới thiệu chính mình không phải là mục đích của chương trình này, và giới thiệu chính mình sẽ không nhận được hoa hồng."
+    "SELF_INVITE_NOTICE": "Hãy mời những người thật. Việc tạo thêm tài khoản để tự giới thiệu chính mình không phải là mục đích của chương trình này, và giới thiệu chính mình sẽ không nhận được hoa hồng.",
+    "PARTNER": {
+      "TITLE": "Chương trình đối tác",
+      "LEAD": "Nhận 20% tiền mặt trên mỗi lần nạp tiền của những người bạn giới thiệu đến UnoRouter, miễn là họ còn ở lại. Creem trả tiền vào tài khoản ngân hàng của bạn hoặc bằng USDC.",
+      "STEP_APPLY": "Đăng ký trên Creem",
+      "STEP_CODE": "Sau khi được duyệt, hãy sao chép mã giới thiệu từ cổng đối tác Creem.",
+      "STEP_LINK": "Dán mã vào đây để nhận liên kết UnoRouter của bạn.",
+      "CODE_PLACEHOLDER": "Mã giới thiệu Creem của bạn",
+      "LINK_COPIED": "Đã sao chép liên kết đối tác",
+      "HOW_TITLE": "Cách hoạt động",
+      "HOW": {
+        "ELIGIBILITY": "Hoa hồng bắt đầu khi tài khoản được giới thiệu đủ 14 ngày tuổi và đã liên kết Discord, GitHub hoặc Google.",
+        "PAYOUT": "Creem giữ mỗi khoản hoa hồng từ 7 đến 12 ngày và thanh toán vào ngày 1 và ngày 15 hằng tháng, khi bạn có ít nhất 50 $ và đã hoàn tất xác minh danh tính của họ.",
+        "INVITE_PRIORITY": "Tài khoản đã tham gia qua liên kết mời nhận tín dụng sẽ vẫn thuộc về lời mời đó."
+      },
+      "RULES_TITLE": "Quy tắc",
+      "RULES": {
+        "SELF": "Không tự giới thiệu chính mình hoặc các tài khoản bạn sở hữu hay kiểm soát. Mỗi người một tài khoản đối tác.",
+        "BRAND_ADS": "Không chạy quảng cáo trên tên UnoRouter hoặc các cách viết sai của nó.",
+        "SPAM": "Không spam, không nhắn tin hàng loạt, không đăng bài ở nơi cấm quảng bá.",
+        "CLAIMS": "Không đưa ra cam kết mà trang web không có, như mô hình không giới hạn hoặc không kiểm duyệt.",
+        "REVERSAL": "Hoa hồng từ khoản nạp bị hoàn tiền hoặc bồi hoàn sẽ bị thu hồi, kể cả sau khi đã thanh toán.",
+        "FORFEIT": "Vi phạm các quy tắc này sẽ chấm dứt quan hệ đối tác và mất hoa hồng chưa thanh toán."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Sáng",

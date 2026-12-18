@@ -3837,7 +3837,31 @@
       "BADGE_ALT": "Badge {appName}",
       "LOCALE": "Idioma"
     },
-    "SELF_INVITE_NOTICE": "Convide pessoas reais. Criar contas adicionais para indicar a si mesmo não é o objetivo deste programa, e autoindicações não geram comissão."
+    "SELF_INVITE_NOTICE": "Convide pessoas reais. Criar contas adicionais para indicar a si mesmo não é o objetivo deste programa, e autoindicações não geram comissão.",
+    "PARTNER": {
+      "TITLE": "Programa de parceiros",
+      "LEAD": "Ganhe 20% em dinheiro em cada recarga das pessoas que você traz para o UnoRouter, enquanto elas ficarem. A Creem paga na sua conta bancária ou em USDC.",
+      "STEP_APPLY": "Inscreva-se na Creem",
+      "STEP_CODE": "Depois de aprovado, copie seu código de indicação no portal de parceiros da Creem.",
+      "STEP_LINK": "Cole o código aqui para receber seu link do UnoRouter.",
+      "CODE_PLACEHOLDER": "Seu código de indicação da Creem",
+      "LINK_COPIED": "Link de parceiro copiado para a área de transferência",
+      "HOW_TITLE": "Como funciona",
+      "HOW": {
+        "ELIGIBILITY": "A comissão começa quando uma conta indicada tem 14 dias e uma conta Discord, GitHub ou Google vinculada.",
+        "PAYOUT": "A Creem retém cada comissão por 7 a 12 dias e paga nos dias 1 e 15 do mês, quando você tem pelo menos US$ 50 e concluiu a verificação de identidade.",
+        "INVITE_PRIORITY": "Uma conta que já entrou por um link de convite de crédito continua vinculada a esse convite."
+      },
+      "RULES_TITLE": "Regras",
+      "RULES": {
+        "SELF": "Não indique a si mesmo nem contas que você possui ou controla. Uma conta de parceiro por pessoa.",
+        "BRAND_ADS": "Nada de anúncios com o nome UnoRouter ou com erros de grafia dele.",
+        "SPAM": "Nada de spam, mensagens diretas em massa ou posts onde divulgação não é permitida.",
+        "CLAIMS": "Nada de promessas que o site não faz, como modelos ilimitados ou sem censura.",
+        "REVERSAL": "A comissão de uma recarga reembolsada ou contestada é estornada, mesmo depois do pagamento.",
+        "FORFEIT": "Quebrar estas regras encerra a parceria e anula a comissão não paga."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Claro",

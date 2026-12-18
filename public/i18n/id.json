@@ -3785,7 +3785,31 @@
       "BADGE_ALT": "Badge {appName}",
       "LOCALE": "Bahasa"
     },
-    "SELF_INVITE_NOTICE": "Undang orang yang nyata. Membuat akun tambahan untuk mereferensikan diri sendiri bukan tujuan program ini, dan referensi diri sendiri tidak menghasilkan komisi."
+    "SELF_INVITE_NOTICE": "Undang orang yang nyata. Membuat akun tambahan untuk mereferensikan diri sendiri bukan tujuan program ini, dan referensi diri sendiri tidak menghasilkan komisi.",
+    "PARTNER": {
+      "TITLE": "Program mitra",
+      "LEAD": "Dapatkan 20% tunai dari setiap isi ulang orang yang kamu ajak ke UnoRouter, selama mereka tetap di sini. Creem membayarmu ke rekening bank atau dalam USDC.",
+      "STEP_APPLY": "Daftar di Creem",
+      "STEP_CODE": "Setelah disetujui, salin kode referalmu dari portal mitra Creem.",
+      "STEP_LINK": "Tempel kode di sini untuk mendapatkan tautan UnoRouter milikmu.",
+      "CODE_PLACEHOLDER": "Kode referal Creem kamu",
+      "LINK_COPIED": "Tautan mitra disalin ke papan klip",
+      "HOW_TITLE": "Cara kerjanya",
+      "HOW": {
+        "ELIGIBILITY": "Komisi dimulai saat akun yang dirujuk berumur 14 hari dan sudah menautkan akun Discord, GitHub, atau Google.",
+        "PAYOUT": "Creem menahan setiap komisi selama 7 sampai 12 hari dan membayar setiap tanggal 1 dan 15, saat saldomu minimal $50 dan verifikasi identitas mereka sudah selesai.",
+        "INVITE_PRIORITY": "Akun yang sudah bergabung lewat tautan undangan kredit tetap terikat pada undangan itu."
+      },
+      "RULES_TITLE": "Aturan",
+      "RULES": {
+        "SELF": "Dilarang merujuk diri sendiri atau akun yang kamu miliki atau kendalikan. Satu akun mitra per orang.",
+        "BRAND_ADS": "Dilarang memasang iklan dengan nama UnoRouter atau salah ejaannya.",
+        "SPAM": "Dilarang spam, DM massal, atau posting di tempat yang melarang promosi.",
+        "CLAIMS": "Dilarang membuat klaim yang tidak dibuat situs, seperti model tanpa batas atau tanpa sensor.",
+        "REVERSAL": "Komisi dari isi ulang yang dikembalikan atau di-chargeback akan dibatalkan, juga setelah pembayaran.",
+        "FORFEIT": "Melanggar aturan ini mengakhiri kemitraan dan menghanguskan komisi yang belum dibayar."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Terang",

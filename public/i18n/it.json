@@ -3785,7 +3785,31 @@
       "BADGE_ALT": "Badge {appName}",
       "LOCALE": "Lingua"
     },
-    "SELF_INVITE_NOTICE": "Invita persone reali. Creare account aggiuntivi per segnalare se stessi non è lo scopo di questo programma e gli auto-inviti non generano commissioni."
+    "SELF_INVITE_NOTICE": "Invita persone reali. Creare account aggiuntivi per segnalare se stessi non è lo scopo di questo programma e gli auto-inviti non generano commissioni.",
+    "PARTNER": {
+      "TITLE": "Programma partner",
+      "LEAD": "Guadagna il 20 % in contanti su ogni ricarica delle persone che porti su UnoRouter, finché restano. Creem ti paga sul conto bancario o in USDC.",
+      "STEP_APPLY": "Candidati su Creem",
+      "STEP_CODE": "Una volta approvato, copia il tuo codice referral dal portale partner di Creem.",
+      "STEP_LINK": "Incolla qui il codice per ottenere il tuo link UnoRouter.",
+      "CODE_PLACEHOLDER": "Il tuo codice referral Creem",
+      "LINK_COPIED": "Link partner copiato negli appunti",
+      "HOW_TITLE": "Come funziona",
+      "HOW": {
+        "ELIGIBILITY": "La commissione parte quando un account invitato ha 14 giorni e un account Discord, GitHub o Google collegato.",
+        "PAYOUT": "Creem trattiene ogni commissione per 7 a 12 giorni e paga il 1° e il 15 del mese, quando hai almeno 50 $ e hai completato la loro verifica dell'identità.",
+        "INVITE_PRIORITY": "Un account già iscritto tramite un link di invito a credito resta legato a quell'invito."
+      },
+      "RULES_TITLE": "Regole",
+      "RULES": {
+        "SELF": "Non puoi invitare te stesso né account che possiedi o controlli. Un account partner per persona.",
+        "BRAND_ADS": "Niente annunci sul nome UnoRouter o sue varianti scritte male.",
+        "SPAM": "Niente spam, messaggi diretti di massa o post dove la promozione non è consentita.",
+        "CLAIMS": "Niente promesse che il sito non fa, come modelli illimitati o senza censura.",
+        "REVERSAL": "La commissione su una ricarica rimborsata o stornata viene annullata, anche dopo il pagamento.",
+        "FORFEIT": "Violare queste regole chiude la partnership e fa perdere le commissioni non pagate."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Chiaro",

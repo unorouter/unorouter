@@ -3785,7 +3785,31 @@
       "BADGE_ALT": "Badge {appName}",
       "LOCALE": "Langue"
     },
-    "SELF_INVITE_NOTICE": "Invitez de vraies personnes. Créer des comptes supplémentaires pour se parrainer soi-même n'est pas l'objectif de ce programme, et les auto-parrainages ne rapportent aucune commission."
+    "SELF_INVITE_NOTICE": "Invitez de vraies personnes. Créer des comptes supplémentaires pour se parrainer soi-même n'est pas l'objectif de ce programme, et les auto-parrainages ne rapportent aucune commission.",
+    "PARTNER": {
+      "TITLE": "Programme partenaire",
+      "LEAD": "Gagnez 20 % en espèces sur chaque recharge des personnes que vous amenez sur UnoRouter, tant qu'elles restent. Creem vous paie sur votre compte bancaire ou en USDC.",
+      "STEP_APPLY": "Postuler sur Creem",
+      "STEP_CODE": "Une fois approuvé, copiez votre code de parrainage depuis le portail partenaire Creem.",
+      "STEP_LINK": "Collez le code ici pour obtenir votre lien UnoRouter.",
+      "CODE_PLACEHOLDER": "Votre code de parrainage Creem",
+      "LINK_COPIED": "Lien partenaire copié dans le presse-papiers",
+      "HOW_TITLE": "Comment ça marche",
+      "HOW": {
+        "ELIGIBILITY": "La commission commence quand un compte parrainé a 14 jours et un compte Discord, GitHub ou Google associé.",
+        "PAYOUT": "Creem conserve chaque commission 7 à 12 jours et paie le 1er et le 15 du mois, dès que vous avez au moins 50 $ et avez terminé leur vérification d'identité.",
+        "INVITE_PRIORITY": "Un compte déjà inscrit via un lien d'invitation à crédit reste rattaché à cette invitation."
+      },
+      "RULES_TITLE": "Règles",
+      "RULES": {
+        "SELF": "Pas de parrainage de vous-même ni de comptes que vous possédez ou contrôlez. Un compte partenaire par personne.",
+        "BRAND_ADS": "Pas de publicités sur le nom UnoRouter ni sur ses fautes d'orthographe.",
+        "SPAM": "Pas de spam, pas de messages privés en masse, pas de publications là où la promotion est interdite.",
+        "CLAIMS": "Pas de promesses que le site ne fait pas, comme des modèles illimités ou non censurés.",
+        "REVERSAL": "La commission sur une recharge remboursée ou contestée est annulée, même après le paiement.",
+        "FORFEIT": "Enfreindre ces règles met fin au partenariat et fait perdre la commission non versée."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Clair",

@@ -3785,7 +3785,31 @@
       "BADGE_ALT": "Insignia de {appName}",
       "LOCALE": "Idioma"
     },
-    "SELF_INVITE_NOTICE": "Invita a personas reales. Crear cuentas adicionales para recomendarte a ti mismo no es el propósito de este programa, y las autorreferencias no generan comisión."
+    "SELF_INVITE_NOTICE": "Invita a personas reales. Crear cuentas adicionales para recomendarte a ti mismo no es el propósito de este programa, y las autorreferencias no generan comisión.",
+    "PARTNER": {
+      "TITLE": "Programa de socios",
+      "LEAD": "Gana un 20 % en efectivo de cada recarga de las personas que traigas a UnoRouter, mientras sigan aquí. Creem te paga en tu cuenta bancaria o en USDC.",
+      "STEP_APPLY": "Solicitar en Creem",
+      "STEP_CODE": "Cuando te aprueben, copia tu código de referido desde el portal de socios de Creem.",
+      "STEP_LINK": "Pega el código aquí para obtener tu enlace de UnoRouter.",
+      "CODE_PLACEHOLDER": "Tu código de referido de Creem",
+      "LINK_COPIED": "Enlace de socio copiado al portapapeles",
+      "HOW_TITLE": "Cómo funciona",
+      "HOW": {
+        "ELIGIBILITY": "La comisión empieza cuando una cuenta referida tiene 14 días y una cuenta de Discord, GitHub o Google vinculada.",
+        "PAYOUT": "Creem retiene cada comisión de 7 a 12 días y paga los días 1 y 15 de cada mes, cuando tienes al menos 50 $ y completaste su verificación de identidad.",
+        "INVITE_PRIORITY": "Una cuenta que ya se unió con un enlace de invitación de crédito se queda con esa invitación."
+      },
+      "RULES_TITLE": "Reglas",
+      "RULES": {
+        "SELF": "No puedes referirte a ti mismo ni a cuentas que posees o controlas. Una cuenta de socio por persona.",
+        "BRAND_ADS": "No pongas anuncios sobre el nombre UnoRouter ni sobre variantes mal escritas.",
+        "SPAM": "Nada de spam, mensajes directos masivos ni publicaciones donde no se permite promoción.",
+        "CLAIMS": "No prometas lo que el sitio no ofrece, como modelos ilimitados o sin censura.",
+        "REVERSAL": "La comisión de una recarga reembolsada o con contracargo se revierte, también después del pago.",
+        "FORFEIT": "Romper estas reglas termina la asociación y anula la comisión no pagada."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Claro",

@@ -3785,7 +3785,31 @@
       "BADGE_ALT": "{appName} 徽章",
       "LOCALE": "語言"
     },
-    "SELF_INVITE_NOTICE": "請邀請真實使用者。為了推薦自己而建立額外帳號並非本計畫的用途，自我推薦不會獲得佣金。"
+    "SELF_INVITE_NOTICE": "請邀請真實使用者。為了推薦自己而建立額外帳號並非本計畫的用途，自我推薦不會獲得佣金。",
+    "PARTNER": {
+      "TITLE": "合作夥伴計畫",
+      "LEAD": "你帶到 UnoRouter 的使用者每次儲值，你都能獲得 20% 現金，只要他們持續使用。Creem 會匯款到你的銀行帳戶或以 USDC 支付。",
+      "STEP_APPLY": "在 Creem 申請",
+      "STEP_CODE": "通過審核後，從 Creem 合作夥伴入口網站複製你的推薦碼。",
+      "STEP_LINK": "將推薦碼貼到這裡，取得你的 UnoRouter 連結。",
+      "CODE_PLACEHOLDER": "你的 Creem 推薦碼",
+      "LINK_COPIED": "合作夥伴連結已複製到剪貼簿",
+      "HOW_TITLE": "運作方式",
+      "HOW": {
+        "ELIGIBILITY": "被推薦帳戶註冊滿 14 天並綁定 Discord、GitHub 或 Google 帳戶後，開始計算佣金。",
+        "PAYOUT": "Creem 會將每筆佣金保留 7 至 12 天，並在每月 1 日和 15 日付款，前提是你的餘額至少 50 美元且已完成其身分驗證。",
+        "INVITE_PRIORITY": "已透過額度邀請連結加入的帳戶，仍歸屬於該邀請。"
+      },
+      "RULES_TITLE": "規則",
+      "RULES": {
+        "SELF": "不得推薦自己或你擁有、控制的帳戶。每人限一個合作夥伴帳戶。",
+        "BRAND_ADS": "不得針對 UnoRouter 名稱或其錯誤拼寫投放廣告。",
+        "SPAM": "不得發送垃圾訊息、群發私訊，或在禁止推廣的地方發文。",
+        "CLAIMS": "不得做出網站未提出的承諾，例如無限制或無審查的模型。",
+        "REVERSAL": "已退款或遭拒付的儲值，其佣金將被撤銷，付款後同樣適用。",
+        "FORFEIT": "違反這些規則將終止合作，未支付的佣金一律作廢。"
+      }
+    }
   },
   "THEME": {
     "LIGHT": "淺色",

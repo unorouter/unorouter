@@ -227,6 +227,7 @@ export interface CreemPayData {
  */
 export interface CreemPayRequest {
   affiliate_code: string;
+  affiliate_paid_click: boolean;
   amount: number;
   payment_method: string;
   product_id: string;

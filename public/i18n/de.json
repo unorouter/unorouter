@@ -3785,7 +3785,31 @@
       "BADGE_ALT": "{appName}-Badge",
       "LOCALE": "Sprache"
     },
-    "SELF_INVITE_NOTICE": "Lade echte Personen ein. Zusätzliche Konten anzulegen, um sich selbst zu werben, ist nicht Sinn dieses Programms; Eigenempfehlungen erhalten keine Provision."
+    "SELF_INVITE_NOTICE": "Lade echte Personen ein. Zusätzliche Konten anzulegen, um sich selbst zu werben, ist nicht Sinn dieses Programms; Eigenempfehlungen erhalten keine Provision.",
+    "PARTNER": {
+      "TITLE": "Partnerprogramm",
+      "LEAD": "Verdiene 20 % in bar an jeder Aufladung der Leute, die du zu UnoRouter bringst, so lange sie bleiben. Creem zahlt dich auf dein Bankkonto oder in USDC aus.",
+      "STEP_APPLY": "Bei Creem bewerben",
+      "STEP_CODE": "Sobald du freigeschaltet bist, kopiere deinen Empfehlungscode aus dem Creem Partnerportal.",
+      "STEP_LINK": "Füge den Code hier ein, um deinen UnoRouter Link zu erhalten.",
+      "CODE_PLACEHOLDER": "Dein Creem Empfehlungscode",
+      "LINK_COPIED": "Partnerlink in die Zwischenablage kopiert",
+      "HOW_TITLE": "So funktioniert es",
+      "HOW": {
+        "ELIGIBILITY": "Die Provision beginnt, sobald ein geworbenes Konto 14 Tage alt ist und ein verknüpftes Discord, GitHub oder Google Konto hat.",
+        "PAYOUT": "Creem hält jede Provision 7 bis 12 Tage zurück und zahlt am 1. und 15. des Monats aus, sobald du mindestens 50 $ hast und die Identitätsprüfung abgeschlossen ist.",
+        "INVITE_PRIORITY": "Ein Konto, das bereits über einen Guthaben Einladungslink beigetreten ist, bleibt bei dieser Einladung."
+      },
+      "RULES_TITLE": "Regeln",
+      "RULES": {
+        "SELF": "Keine Empfehlung von dir selbst oder von Konten, die dir gehören oder die du kontrollierst. Ein Partnerkonto pro Person.",
+        "BRAND_ADS": "Keine Werbeanzeigen auf den Namen UnoRouter oder Schreibvarianten davon.",
+        "SPAM": "Kein Spam, keine Massen DMs und keine Beiträge dort, wo Werbung nicht erlaubt ist.",
+        "CLAIMS": "Keine Versprechen, die die Seite nicht macht, etwa unbegrenzte oder unzensierte Modelle.",
+        "REVERSAL": "Provision auf eine erstattete oder zurückgebuchte Aufladung wird storniert, auch nach der Auszahlung.",
+        "FORFEIT": "Wer gegen diese Regeln verstößt, verliert die Partnerschaft und alle noch nicht ausgezahlten Provisionen."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Hell",

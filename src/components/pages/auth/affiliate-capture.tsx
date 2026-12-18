@@ -3,8 +3,10 @@
 import {
   AFF_CODE_KEY,
   COOKIE_MAX_AGE,
+  PAID_CLICK_PARAMS,
   PARTNER_CODE_KEY,
   PARTNER_COOKIE_MAX_AGE,
+  PARTNER_PAID_CLICK_KEY,
 } from "@/lib/config/constants";
 import { setCookie } from "cookies-next/client";
 import { useQueryState } from "nuqs";
@@ -25,6 +27,11 @@ export function AffiliateCapture() {
     setCookie(PARTNER_CODE_KEY, partnerCode, {
       maxAge: PARTNER_COOKIE_MAX_AGE,
     });
+    const params = new URLSearchParams(window.location.search);
+    if (PAID_CLICK_PARAMS.some((name) => params.has(name)))
+      setCookie(PARTNER_PAID_CLICK_KEY, "1", {
+        maxAge: PARTNER_COOKIE_MAX_AGE,
+      });
     void setPartnerCode(null);
   }, [partnerCode, setPartnerCode]);
 

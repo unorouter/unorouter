@@ -75,6 +75,19 @@ export const AFF_CODE_KEY = "aff" as const;
 // Creem affiliate partners. Matches the 180 day attribution window of the Creem program.
 export const PARTNER_CODE_KEY = "partner" as const;
 export const PARTNER_COOKIE_MAX_AGE = 60 * 60 * 24 * 180;
+export const CREEM_PARTNER_JOIN_URL =
+  "https://affiliates.creem.io/join/unorouter" as const;
+// Set when the partner link arrived from a paid ad click, the shape of brand bidding.
+export const PARTNER_PAID_CLICK_KEY = "partner_paid" as const;
+export const PAID_CLICK_PARAMS = [
+  "gclid",
+  "gbraid",
+  "wbraid",
+  "gad_source",
+  "fbclid",
+  "msclkid",
+  "ttclid",
+] as const;
 export function affLink(code?: string) {
   return code ? `${env.appUrl}/?${AFF_CODE_KEY}=${code}` : env.appUrl;
 }

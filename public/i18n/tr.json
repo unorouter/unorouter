@@ -3785,7 +3785,31 @@
       "BADGE_ALT": "{appName} badge",
       "LOCALE": "Dil"
     },
-    "SELF_INVITE_NOTICE": "Gerçek kişileri davet edin. Kendinizi davet etmek için ek hesap açmak bu programın amacı değildir ve kendi kendine yapılan davetler komisyon kazandırmaz."
+    "SELF_INVITE_NOTICE": "Gerçek kişileri davet edin. Kendinizi davet etmek için ek hesap açmak bu programın amacı değildir ve kendi kendine yapılan davetler komisyon kazandırmaz.",
+    "PARTNER": {
+      "TITLE": "Ortaklık programı",
+      "LEAD": "UnoRouter'a getirdiğin kişilerin her yüklemesinden, onlar kaldığı sürece %20 nakit kazan. Creem ödemeni banka hesabına veya USDC olarak yapar.",
+      "STEP_APPLY": "Creem'de başvur",
+      "STEP_CODE": "Onaylandıktan sonra referans kodunu Creem ortak portalından kopyala.",
+      "STEP_LINK": "UnoRouter bağlantını almak için kodu buraya yapıştır.",
+      "CODE_PLACEHOLDER": "Creem referans kodun",
+      "LINK_COPIED": "Ortak bağlantısı panoya kopyalandı",
+      "HOW_TITLE": "Nasıl çalışır",
+      "HOW": {
+        "ELIGIBILITY": "Komisyon, yönlendirilen hesap 14 günlük olduğunda ve bağlı bir Discord, GitHub veya Google hesabı olduğunda başlar.",
+        "PAYOUT": "Creem her komisyonu 7 ila 12 gün bekletir ve ayın 1'inde ve 15'inde öder. Bunun için en az 50 $ bakiyen olmalı ve kimlik doğrulamasını tamamlamış olmalısın.",
+        "INVITE_PRIORITY": "Daha önce bir kredi davet bağlantısıyla katılan hesap o davete bağlı kalır."
+      },
+      "RULES_TITLE": "Kurallar",
+      "RULES": {
+        "SELF": "Kendini veya sahip olduğun ya da kontrol ettiğin hesapları yönlendirmek yasaktır. Kişi başına bir ortak hesabı.",
+        "BRAND_ADS": "UnoRouter adına veya yanlış yazımlarına reklam verilmez.",
+        "SPAM": "Spam, toplu özel mesaj veya tanıtımın yasak olduğu yerlerde paylaşım yapılmaz.",
+        "CLAIMS": "Sitenin vermediği vaatler verilmez, örneğin sınırsız veya sansürsüz modeller.",
+        "REVERSAL": "İade edilen veya ters ibraz edilen bir yüklemenin komisyonu ödemeden sonra da geri alınır.",
+        "FORFEIT": "Bu kuralları çiğnemek ortaklığı sona erdirir ve ödenmemiş komisyonu geçersiz kılar."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Açık",

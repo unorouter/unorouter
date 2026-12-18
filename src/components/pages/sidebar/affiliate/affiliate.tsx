@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CommissionsTab } from "./commissions-tab";
 import { InviteesTab } from "./invitees-tab";
+import { PartnerProgram } from "./partner-program";
 import { TransferDialog } from "./transfer-dialog";
 
 export function Affiliate() {
@@ -241,6 +242,8 @@ export function Affiliate() {
           <CommissionsTab />
         </TabsContent>
       </Tabs>
+
+      <PartnerProgram />
 
       <TransferDialog
         open={transferOpen}

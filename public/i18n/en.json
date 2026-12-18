@@ -3837,7 +3837,31 @@
       "BADGE_ALT": "{appName} badge",
       "LOCALE": "Language"
     },
-    "SELF_INVITE_NOTICE": "Invite real people. Creating extra accounts to refer yourself is not what this program is for, and self-referrals do not earn commission."
+    "SELF_INVITE_NOTICE": "Invite real people. Creating extra accounts to refer yourself is not what this program is for, and self-referrals do not earn commission.",
+    "PARTNER": {
+      "TITLE": "Partner program",
+      "LEAD": "Earn 20% in cash on every top-up from people you bring to UnoRouter, for as long as they stay. Creem pays you out to your bank or in USDC.",
+      "STEP_APPLY": "Apply on Creem",
+      "STEP_CODE": "Once you are approved, copy your referral code from the Creem partner portal.",
+      "STEP_LINK": "Paste the code here to get your UnoRouter link.",
+      "CODE_PLACEHOLDER": "Your Creem referral code",
+      "LINK_COPIED": "Partner link copied to clipboard",
+      "HOW_TITLE": "How it works",
+      "HOW": {
+        "ELIGIBILITY": "Commission starts once a referred account is 14 days old and has a linked Discord, GitHub or Google account.",
+        "PAYOUT": "Creem holds each commission for 7 to 12 days and pays out on the 1st and 15th of the month, once you have at least $50 and finished their ID check.",
+        "INVITE_PRIORITY": "An account that already joined through a credit invite link stays with that invite."
+      },
+      "RULES_TITLE": "Rules",
+      "RULES": {
+        "SELF": "No referring yourself or accounts you own or control. One partner account per person.",
+        "BRAND_ADS": "No ads on the UnoRouter name or misspellings of it.",
+        "SPAM": "No spam, mass DMs, or posting where promotion is not allowed.",
+        "CLAIMS": "No claims the site does not make, such as unlimited or uncensored models.",
+        "REVERSAL": "Commission on a refunded or charged back top-up is reversed, also after payout.",
+        "FORFEIT": "Breaking these rules ends the partnership and forfeits unpaid commission."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Light",

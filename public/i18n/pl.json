@@ -3785,7 +3785,31 @@
       "BADGE_ALT": "Odznaka {appName}",
       "LOCALE": "Język"
     },
-    "SELF_INVITE_NOTICE": "Zapraszaj prawdziwe osoby. Zakładanie dodatkowych kont, aby polecić samego siebie, nie jest celem tego programu, a autopolecenia nie generują prowizji."
+    "SELF_INVITE_NOTICE": "Zapraszaj prawdziwe osoby. Zakładanie dodatkowych kont, aby polecić samego siebie, nie jest celem tego programu, a autopolecenia nie generują prowizji.",
+    "PARTNER": {
+      "TITLE": "Program partnerski",
+      "LEAD": "Zarabiaj 20% w gotówce od każdego doładowania osób, które przyprowadzisz do UnoRouter, tak długo, jak zostaną. Creem wypłaca na Twoje konto bankowe lub w USDC.",
+      "STEP_APPLY": "Zgłoś się w Creem",
+      "STEP_CODE": "Po zatwierdzeniu skopiuj swój kod polecający z portalu partnerskiego Creem.",
+      "STEP_LINK": "Wklej tutaj kod, aby otrzymać swój link UnoRouter.",
+      "CODE_PLACEHOLDER": "Twój kod polecający Creem",
+      "LINK_COPIED": "Link partnerski skopiowany do schowka",
+      "HOW_TITLE": "Jak to działa",
+      "HOW": {
+        "ELIGIBILITY": "Prowizja zaczyna się, gdy polecone konto ma 14 dni i połączone konto Discord, GitHub lub Google.",
+        "PAYOUT": "Creem wstrzymuje każdą prowizję na 7 do 12 dni i wypłaca 1. i 15. dnia miesiąca, gdy masz co najmniej 50 $ i ukończysz ich weryfikację tożsamości.",
+        "INVITE_PRIORITY": "Konto, które dołączyło już przez link zaproszenia za kredyty, pozostaje przy tym zaproszeniu."
+      },
+      "RULES_TITLE": "Zasady",
+      "RULES": {
+        "SELF": "Nie polecaj siebie ani kont, które posiadasz lub kontrolujesz. Jedno konto partnerskie na osobę.",
+        "BRAND_ADS": "Żadnych reklam na nazwę UnoRouter ani jej błędne zapisy.",
+        "SPAM": "Żadnego spamu, masowych wiadomości prywatnych ani postów tam, gdzie promocja jest zabroniona.",
+        "CLAIMS": "Żadnych obietnic, których strona nie składa, na przykład nielimitowanych lub nieocenzurowanych modeli.",
+        "REVERSAL": "Prowizja od zwróconego lub obciążonego zwrotnie doładowania jest cofana, także po wypłacie.",
+        "FORFEIT": "Złamanie tych zasad kończy współpracę i oznacza utratę niewypłaconej prowizji."
+      }
+    }
   },
   "THEME": {
     "LIGHT": "Jasny",
