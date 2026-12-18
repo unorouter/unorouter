@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useBurnRate } from "@/hooks/billing/use-burn-rate";
 import { useDashboardData } from "@/hooks/ui/use-dashboard-data";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { renderQuota } from "@/lib/utils/format/number";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";

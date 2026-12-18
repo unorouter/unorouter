@@ -1,7 +1,7 @@
 "use client";
 
 import { APP_VALUES } from "@/lib/config/constants";
-import { WEBMCP_TOOLS } from "@/lib/config/webmcp-tools";
+import { WEBMCP_TOOLS } from "@/lib/config/discovery/webmcp-tools";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";

@@ -17,7 +17,7 @@ import { isOneOf } from "@/lib/utils/base";
 import type { TranslationKey } from "@/lib/config/constants";
 import { createTableAtoms } from "@/store/data-table-store";
 import type { ColumnDef } from "@tanstack/react-table";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { useAtomValue } from "jotai";
 import { useTranslations } from "next-intl";
 

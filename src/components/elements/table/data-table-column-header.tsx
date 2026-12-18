@@ -12,7 +12,7 @@ import { Icon } from "@/components/ui/icon";
 import type { TranslationKey } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
 import type { Column, RowData } from "@tanstack/react-table";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { useTranslations } from "next-intl";
 
 interface DataTableColumnHeaderProps<

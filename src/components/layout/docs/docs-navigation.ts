@@ -17,7 +17,7 @@ import {
 import type { IntegrationIconKey } from "@/components/pages/docs/integration-types";
 import type { LinkHref } from "@/i18n/routing";
 import type { TranslationKey } from "@/lib/config/constants";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { docSections, type Doc } from "@/components/pages/docs/doc-registry";
 
 function docNavGroups(

@@ -5,7 +5,7 @@ import type { TableState } from "@tanstack/react-table";
 import type { TableFeats } from "./table-features";
 import { deleteCookie, getCookie, setCookie } from "cookies-next/client";
 import type { ReadonlyRequestCookies } from "next/dist/server/web/spec-extension/adapters/request-cookies";
-import { COOKIE_MAX_AGE } from "./constants";
+import { COOKIE_MAX_AGE } from "../constants";
 import { atom, type PrimitiveAtom } from "jotai";
 
 export function storeFieldAtom<S extends object, K extends keyof S>(

@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { TranslationKey } from "@/lib/config/constants";
 import type { Row, RowData } from "@tanstack/react-table";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";

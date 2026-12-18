@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/icon";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useApiKey } from "@/hooks/ui/use-api-key";
 import { Link } from "@/i18n/navigation";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { AUTH_REDIRECT_QUERY, msg } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";

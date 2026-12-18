@@ -7,7 +7,7 @@ import { Link, localeUrl } from "@/i18n/navigation";
 import { APP_VALUES } from "@/lib/config/constants";
 import type { TranslationKey } from "@/lib/config/constants";
 import type { LinkHref, Pathname } from "@/i18n/routing";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { DocPageSchema, JsonLd } from "@/lib/seo/json-ld";
 import { getPageMetadata, notFoundMetadata } from "@/lib/seo/metadata";
 import type { DocSlug } from "@/lib/types";

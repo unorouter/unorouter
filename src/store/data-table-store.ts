@@ -1,7 +1,7 @@
 import {
   initialTableStore,
   jotaiCookieStorage,
-} from "@/lib/config/table-storage";
+} from "@/lib/config/table/table-storage";
 import { DataTableId, StoreId } from "@/lib/types/enums";
 import type {
   ColumnFiltersState,

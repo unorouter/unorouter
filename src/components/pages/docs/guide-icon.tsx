@@ -1,5 +1,5 @@
 import { Icon } from "@/components/ui/icon";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import Image from "next/image";
 import CherryStudio from "@lobehub/icons/es/CherryStudio";
 import ClaudeCode from "@lobehub/icons/es/ClaudeCode";

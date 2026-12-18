@@ -5,7 +5,7 @@ import { useTaskLogsQuery } from "@/hooks/ops/logs-hook";
 import { DataTableId } from "@/lib/types/enums";
 import { useLogFilters } from "../common/use-log-filters";
 import type { ColumnDef } from "@tanstack/react-table";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { FailReasonDialog } from "../common/fail-reason-dialog";

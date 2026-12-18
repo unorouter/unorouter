@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { type TableFeats, tableFeatures } from "@/lib/config/table-features";
+import { type TableFeats, tableFeatures } from "@/lib/config/table/table-features";
 import { DataTableId } from "@/lib/types/enums";
 import { cn } from "@/lib/utils";
 import { createTableAtoms } from "@/store/data-table-store";

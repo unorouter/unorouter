@@ -10,7 +10,7 @@ import { renderQuota } from "@/lib/config/constants";
 import { DataTableId } from "@/lib/types/enums";
 import { useLogFilters } from "./use-log-filters";
 import type { ColumnDef } from "@tanstack/react-table";
-import { type TableFeats, titledColumn } from "@/lib/config/table-features";
+import { type TableFeats, titledColumn } from "@/lib/config/table/table-features";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {

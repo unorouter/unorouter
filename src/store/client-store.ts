@@ -1,4 +1,4 @@
-import { jotaiCookieStorage, storeFieldAtom } from "@/lib/config/table-storage";
+import { jotaiCookieStorage, storeFieldAtom } from "@/lib/config/table/table-storage";
 import { OS } from "@/lib/types/enums";
 import { dayjs } from "@/lib/utils/format/date";
 import { atom } from "jotai";

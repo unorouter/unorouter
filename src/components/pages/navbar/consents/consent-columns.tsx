@@ -4,7 +4,7 @@ import { CountryFlags } from "@/components/elements/model/group-data-policy";
 import { DataTableColumnHeader } from "@/components/elements/table/data-table-column-header";
 import { ModelNameCell } from "@/components/pages/navbar/models/browse/model-columns";
 import { Badge } from "@/components/ui/badge";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import type { ColumnDef } from "@tanstack/react-table";
 import { ConsentActionButton, ConsentStatusText } from "./consent-action";
 import type { ConsentRow } from "./consent-rows";

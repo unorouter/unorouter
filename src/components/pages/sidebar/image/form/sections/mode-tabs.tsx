@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { TranslationKey } from "@/lib/types";
 import { cn } from "@/lib/utils";

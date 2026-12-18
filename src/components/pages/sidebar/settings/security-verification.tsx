@@ -17,7 +17,7 @@ import {
   OAUTH_VERIFY_CHANNEL,
   OAUTH_VERIFY_QUERY,
 } from "@/lib/config/constants";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { isRecord } from "@/lib/utils/base";
 import { handleError } from "@/lib/utils/client";
 import { formDefaults } from "@/lib/validation/helpers";

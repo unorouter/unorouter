@@ -3,7 +3,7 @@
 import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDashboardData } from "@/hooks/ui/use-dashboard-data";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { formatTokens, renderQuota } from "@/lib/utils/format/number";
 import { useTranslations } from "next-intl";
 import { processQuotaData } from "./stats";

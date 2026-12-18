@@ -3,7 +3,7 @@ import { env } from "@/lib/config/env";
 import {
   OAUTH_SCOPES,
   OAUTH_SCOPE_TRANSLATION_KEYS,
-} from "@/lib/config/oauth-scopes";
+} from "@/lib/config/discovery/oauth-scopes";
 import { serverLocale } from "@/lib/utils/server";
 import { getTranslations } from "next-intl/server";
 

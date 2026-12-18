@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { PAGE_SIZE_OPTIONS } from "@/lib/config/constants";
 import type { ReactTable, RowData } from "@tanstack/react-table";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { useTranslations } from "next-intl";
 
 interface DataTablePaginationProps<TData extends RowData> {

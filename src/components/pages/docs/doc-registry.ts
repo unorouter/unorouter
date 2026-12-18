@@ -1,6 +1,6 @@
 import type { Pathname } from "@/i18n/routing";
 import type { TranslationKey } from "@/lib/config/constants";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import type { DocI18nPrefix } from "@/lib/types";
 
 export type DocHeading = { id: string; i18nLeaf: string; level: 2 | 3 };

@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/tooltip";
 import { usePricingVendorsQuery } from "@/hooks/models/pricing-hook";
 import { renderQuota } from "@/lib/config/constants";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { modelColorStyle } from "@/lib/utils/format/color";
 import type { CellContext } from "@tanstack/react-table";
 import { formatTimestamp } from "@/lib/utils/format/date";

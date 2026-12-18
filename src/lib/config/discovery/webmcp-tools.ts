@@ -1,4 +1,4 @@
-import type { TranslationKey } from "./constants";
+import type { TranslationKey } from "../constants";
 
 type WebMcpToolResult = {
   path: string;

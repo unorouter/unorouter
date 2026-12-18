@@ -30,7 +30,7 @@ import {
   formatTokens,
 } from "@/lib/utils/format/number";
 import type { ColumnDef } from "@tanstack/react-table";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { ModelPageLink } from "./model-page-link";
 
 function PriceCell(props: {

@@ -12,7 +12,7 @@ import { msg } from "@/lib/config/constants";
 import { DataTableId } from "@/lib/types/enums";
 import { createTableAtoms } from "@/store/data-table-store";
 import type { ColumnDef } from "@tanstack/react-table";
-import { type TableFeats, titledColumn } from "@/lib/config/table-features";
+import { type TableFeats, titledColumn } from "@/lib/config/table/table-features";
 import { atom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useState } from "react";

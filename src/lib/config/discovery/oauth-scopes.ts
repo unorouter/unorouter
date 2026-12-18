@@ -1,5 +1,5 @@
 import type { TranslationKey } from "@/lib/config/constants";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 
 export const OAUTH_SCOPES = [
   "models:read",

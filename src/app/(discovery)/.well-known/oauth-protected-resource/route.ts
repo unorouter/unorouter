@@ -1,5 +1,5 @@
 import { env } from "@/lib/config/env";
-import { OAUTH_SCOPES } from "@/lib/config/oauth-scopes";
+import { OAUTH_SCOPES } from "@/lib/config/discovery/oauth-scopes";
 
 export function GET() {
   const body = {

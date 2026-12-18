@@ -9,7 +9,7 @@ import {
   useToggleBlogReaction,
 } from "@/hooks/blog/blog-hook";
 import { REACTION_KINDS, type ReactionKind } from "@/lib/api/typebox/blog";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";

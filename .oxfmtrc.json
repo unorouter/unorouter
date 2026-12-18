@@ -14,7 +14,7 @@
     "package-lock.json",
     "pnpm-lock.yaml",
     "drizzle",
-    "src/lib/config/icon-sets",
+    "src/lib/config/icons/icon-sets",
     "src/openapi.ts"
   ]
 }

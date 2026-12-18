@@ -10,7 +10,7 @@ import {
   getScopeMeta,
   getScopeTranslationKey,
   type ScopeKind,
-} from "@/lib/config/oauth-scopes";
+} from "@/lib/config/discovery/oauth-scopes";
 import { useTranslations } from "next-intl";
 
 type ConsentFormProps = {

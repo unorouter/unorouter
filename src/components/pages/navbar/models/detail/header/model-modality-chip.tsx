@@ -6,7 +6,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import type { TranslationKey } from "@/lib/types";
 import type { ModelMetadata } from "@/openapi";
 import { useTranslations } from "next-intl";

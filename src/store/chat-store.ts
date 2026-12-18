@@ -1,4 +1,4 @@
-import { splitCookieStorage, storeFieldAtom } from "@/lib/config/table-storage";
+import { splitCookieStorage, storeFieldAtom } from "@/lib/config/table/table-storage";
 import type { StreamOverrides } from "@/lib/validation/chat";
 import type { DbExportOptions } from "@/lib/db/client/data/diagnostics/db-export";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";

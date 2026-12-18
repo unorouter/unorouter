@@ -1,6 +1,6 @@
 import { safeJsonParse } from "@/lib/utils/base";
 import { msg, type TranslationKey } from "@/lib/config/constants";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { dayjs } from "@/lib/utils/format/date";
 import { QUOTA_TO_USD } from "@/lib/utils/format/number";
 import type { GetLogsStatParams, GetUserLogsParams, Log } from "@/openapi";

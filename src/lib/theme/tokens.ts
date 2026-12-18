@@ -1,4 +1,4 @@
-import type { IconLibraryName } from "@/lib/config/icon-map";
+import type { IconLibraryName } from "@/lib/config/icons/icon-map";
 import type { useTranslations } from "next-intl";
 
 // A key the typed translator accepts, so a typo in a registry fails tsc.

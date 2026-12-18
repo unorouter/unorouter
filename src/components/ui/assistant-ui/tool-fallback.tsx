@@ -12,7 +12,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Icon } from "@/components/ui/icon";
-import { type IconName } from "@/lib/config/icon-map";
+import { type IconName } from "@/lib/config/icons/icon-map";
 import { isTranslationKey } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";

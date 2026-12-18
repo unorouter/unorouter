@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { serverLocale } from "@/lib/utils/server";
-import { APP_VALUES, type TranslationKey } from "./constants";
-import { env } from "./env";
+import { APP_VALUES, type TranslationKey } from "../constants";
+import { env } from "../env";
 import { WEBMCP_TOOLS } from "./webmcp-tools";
 
 type Translator = (

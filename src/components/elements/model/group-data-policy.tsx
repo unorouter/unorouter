@@ -7,7 +7,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { FLAG_LOADERS } from "@/lib/config/flag-loaders";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { cn } from "@/lib/utils";
 import type { OwnPurposeSummary } from "@/openapi";
 import type {

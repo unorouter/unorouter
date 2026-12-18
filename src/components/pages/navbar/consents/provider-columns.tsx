@@ -4,7 +4,7 @@ import type { ProviderRow } from "./provider-rows";
 
 import { providerName } from "@/lib/api/provider-consent";
 import { DataTableColumnHeader } from "@/components/elements/table/data-table-column-header";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
   ProviderAction,

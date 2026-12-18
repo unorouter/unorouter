@@ -4,8 +4,8 @@ import type {
   IconComponent,
   IconLibraryName,
   IconName,
-} from "@/lib/config/icon-map";
-import { LUCIDE_STATIC } from "@/lib/config/lucide-static";
+} from "@/lib/config/icons/icon-map";
+import { LUCIDE_STATIC } from "@/lib/config/icons/lucide-static";
 import { userThemeAtom } from "@/lib/theme/theme-store";
 import { ICON_LIBRARY_OPTIONS } from "@/lib/theme/tokens";
 import { useAtomValue } from "jotai";
@@ -20,11 +20,11 @@ import { useEffect, useState } from "react";
 type IconSet = Record<string, IconComponent>;
 type LibraryName = Exclude<IconLibraryName, "lucide">;
 const SETS: Record<LibraryName, () => Promise<{ ICONS: IconSet }>> = {
-  tabler: () => import("@/lib/config/icon-sets/tabler"),
-  phosphor: () => import("@/lib/config/icon-sets/phosphor"),
-  heroicons: () => import("@/lib/config/icon-sets/heroicons"),
-  remix: () => import("@/lib/config/icon-sets/remix"),
-  iconoir: () => import("@/lib/config/icon-sets/iconoir"),
+  tabler: () => import("@/lib/config/icons/icon-sets/tabler"),
+  phosphor: () => import("@/lib/config/icons/icon-sets/phosphor"),
+  heroicons: () => import("@/lib/config/icons/icon-sets/heroicons"),
+  remix: () => import("@/lib/config/icons/icon-sets/remix"),
+  iconoir: () => import("@/lib/config/icons/icon-sets/iconoir"),
 };
 const loaded = new Map<LibraryName, IconSet>();
 const pending = new Map<LibraryName, Promise<void>>();

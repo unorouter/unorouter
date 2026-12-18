@@ -11,7 +11,7 @@ import {
   useVoidGiftCardMutation,
 } from "@/hooks/billing/partner-hook";
 import { renderQuota } from "@/lib/config/constants";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { DataTableId } from "@/lib/types/enums";
 import { formatMsDate } from "@/lib/utils/format/date";
 import type { Redemption } from "@/openapi";

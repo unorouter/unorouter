@@ -1,4 +1,4 @@
-import { mcpServerCardResponse } from "@/lib/config/mcp-server-card";
+import { mcpServerCardResponse } from "@/lib/config/discovery/mcp-server-card";
 
 export function GET() {
   return mcpServerCardResponse();

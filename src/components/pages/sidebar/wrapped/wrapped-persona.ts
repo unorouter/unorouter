@@ -1,4 +1,4 @@
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { quotaToDollars } from "@/lib/utils/format/number";
 
 export type WrappedStats = {

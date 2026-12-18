@@ -1,4 +1,4 @@
-import type { IconComponent } from "@/lib/config/icon-map";
+import type { IconComponent } from "@/lib/config/icons/icon-map";
 import {
   AppleIcon,
   BroomIcon,

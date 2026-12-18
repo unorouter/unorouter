@@ -1,5 +1,5 @@
 import { Icon } from "@/components/ui/icon";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { cn } from "@/lib/utils";
 import type { ComponentType, CSSProperties } from "react";
 

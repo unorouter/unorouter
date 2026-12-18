@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/ui/icon";
 import type { ModelMetadata } from "@/openapi";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import type { TranslationKey } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { formatTokenCount } from "@/lib/utils/format/number";

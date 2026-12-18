@@ -1,6 +1,6 @@
 "use client";
 
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import type { ReactTable, RowData } from "@tanstack/react-table";
 
 const CONTENT_SIZED = new Set(["expand", "actions", "select"]);

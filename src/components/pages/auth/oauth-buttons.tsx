@@ -6,7 +6,7 @@ import {
 } from "@/components/pages/auth/terms-notice";
 import { Icon } from "@/components/ui/icon";
 import { AFF_CODE_KEY, type TranslationKey } from "@/lib/config/constants";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import { env } from "@/lib/config/env";
 import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";

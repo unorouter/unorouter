@@ -3,7 +3,7 @@ import { DataTableProvider } from "@/components/provider/state/data-table-provid
 import {
   initialTableStore,
   loadDataFromCookie,
-} from "@/lib/config/table-storage";
+} from "@/lib/config/table/table-storage";
 import getQueryClient from "@/lib/react-query/client";
 import { queryKeys } from "@/lib/react-query/keys";
 import { prefetchAuth, prefetchElysia } from "@/lib/react-query/prefetch";

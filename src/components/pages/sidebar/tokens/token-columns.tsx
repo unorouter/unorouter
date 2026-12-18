@@ -23,7 +23,7 @@ import { renderQuota } from "@/lib/config/constants";
 import { safeJsonParse } from "@/lib/utils/base";
 import type { TokenResponse } from "@/openapi";
 import type { CellContext } from "@tanstack/react-table";
-import type { TableFeats } from "@/lib/config/table-features";
+import type { TableFeats } from "@/lib/config/table/table-features";
 import { formatLongDate } from "@/lib/utils/format/date";
 import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";

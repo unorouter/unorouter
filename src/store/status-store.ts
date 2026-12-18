@@ -1,5 +1,5 @@
 import type { StatusBucket } from "@/lib/types";
-import { jotaiCookieStorage } from "@/lib/config/table-storage";
+import { jotaiCookieStorage } from "@/lib/config/table/table-storage";
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 

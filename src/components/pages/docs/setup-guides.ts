@@ -1,7 +1,7 @@
 import type { Pathname } from "@/i18n/routing";
 import type { TranslationKey } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 import type { DocI18nPrefix } from "@/lib/types";
 import type { OS } from "@/lib/types/enums";
 import type { IntegrationColor, IntegrationIconKey } from "./integration-types";

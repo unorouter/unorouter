@@ -1,6 +1,6 @@
 import type { ModelMetadata } from "@/openapi";
 import type { TranslationKey } from "@/lib/config/constants";
-import type { IconName } from "@/lib/config/icon-map";
+import type { IconName } from "@/lib/config/icons/icon-map";
 
 const CAPABILITY_ORDER: [keyof ModelMetadata, TranslationKey, IconName][] = [
   ["isReasoning", "MODELS.CAPABILITY.REASONING", "brain"],

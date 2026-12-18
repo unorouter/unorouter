@@ -1,4 +1,4 @@
-import { jotaiCookieStorage } from "@/lib/config/table-storage";
+import { jotaiCookieStorage } from "@/lib/config/table/table-storage";
 import { migrateTheme } from "@/lib/theme/migrate";
 import {
   INITIAL_USER_THEME,

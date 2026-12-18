@@ -1,4 +1,4 @@
-import { jotaiCookieStorage, storeFieldAtom } from "@/lib/config/table-storage";
+import { jotaiCookieStorage, storeFieldAtom } from "@/lib/config/table/table-storage";
 import type { OutputModality } from "@/lib/api/model-modality";
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
