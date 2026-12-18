@@ -38,9 +38,15 @@ export const linkReadData = t.Object({
 });
 export type LinkReadData = Static<typeof linkReadData>;
 
+// Shown under a reply when web search was on: found results, or found none.
+export const webSearchData = t.Object({
+  status: t.Union([t.Literal("used"), t.Literal("empty")]),
+});
+
 export type PersistMessageItem =
   | { type: "text" | "reasoning"; data: { text: string } }
   | { type: "link"; data: LinkReadData }
+  | { type: "search"; data: Static<typeof webSearchData> }
   | { type: "tool_call"; data: ToolCallItemData }
   | {
       type: "file" | "image";
@@ -80,6 +86,7 @@ const MESSAGE_ITEM_TYPES = [
   "task",
   "error",
   "link",
+  "search",
 ] as const;
 export type MessageItemType = (typeof MESSAGE_ITEM_TYPES)[number];
 export const isMessageItemType = isOneOf(MESSAGE_ITEM_TYPES);

@@ -4398,7 +4398,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Đã bật tìm kiếm web",
-      "OFF": "Đã tắt tìm kiếm web"
+      "OFF": "Đã tắt tìm kiếm web",
+      "USED": "Đã tìm trên web",
+      "EMPTY": "Tìm kiếm web không có kết quả"
     },
     "REQUEST_LOG": {
       "VIEW": "Xem nhật ký yêu cầu",

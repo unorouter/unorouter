@@ -3,6 +3,7 @@ import type { ChatUIMessage } from "@/lib/types";
 import { rec } from "@/lib/utils/base";
 import {
   linkReadData,
+  webSearchData,
   type PersistMessageItem,
   type ToolCallItemData,
 } from "@/lib/validation/chat";
@@ -185,6 +186,11 @@ export function partsToItems(parts: MessagePart[]): PersistMessageItem[] {
       Value.Check(linkReadData, part.data)
     ) {
       out.push({ type: "link", data: part.data });
+    } else if (
+      part.type === "data-search" &&
+      Value.Check(webSearchData, part.data)
+    ) {
+      out.push({ type: "search", data: part.data });
     }
   }
   return out;
@@ -250,6 +256,10 @@ export function itemsToParts(items: ApiMessage["items"]): MessagePart[] {
       case "link":
         if (Value.Check(linkReadData, data))
           parts.push({ type: "data-link", data });
+        break;
+      case "search":
+        if (Value.Check(webSearchData, data))
+          parts.push({ type: "data-search", data });
         break;
       case "task":
         parts.push({

@@ -4469,7 +4469,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Web search enabled",
-      "OFF": "Web search disabled"
+      "OFF": "Web search disabled",
+      "USED": "Searched the web",
+      "EMPTY": "Web search found nothing"
     },
     "REQUEST_LOG": {
       "VIEW": "View request log",

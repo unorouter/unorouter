@@ -4398,7 +4398,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Pencarian web diaktifkan",
-      "OFF": "Pencarian web dinonaktifkan"
+      "OFF": "Pencarian web dinonaktifkan",
+      "USED": "Mencari di web",
+      "EMPTY": "Pencarian web tidak menemukan apa pun"
     },
     "REQUEST_LOG": {
       "VIEW": "Lihat log permintaan",

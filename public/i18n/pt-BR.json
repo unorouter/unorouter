@@ -4450,7 +4450,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Busca web ativada",
-      "OFF": "Busca web desativada"
+      "OFF": "Busca web desativada",
+      "USED": "Pesquisou na web",
+      "EMPTY": "A pesquisa na web não encontrou nada"
     },
     "REQUEST_LOG": {
       "VIEW": "Ver log de solicitação",

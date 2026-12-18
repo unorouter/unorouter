@@ -6,6 +6,7 @@ import { extractLastUserText, type StreamMessages } from "../transforms";
 type ResolvedContext = {
   convCtx: LoadedConvContext | null;
   searchSystemMessage: string | undefined;
+  webSearchOn: boolean;
 };
 
 export async function resolveContext(
@@ -35,5 +36,5 @@ export async function resolveContext(
     });
   }
 
-  return { convCtx, searchSystemMessage };
+  return { convCtx, searchSystemMessage, webSearchOn: effectiveWebSearch };
 }

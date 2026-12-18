@@ -53,6 +53,7 @@ import {
 import { speakMessage } from "@/components/pages/sidebar/chat/rp/voice/voice-run";
 import { useForkConversationMutation } from "@/hooks/ai/rp/conversations";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { WebSearchChip } from "@/components/pages/sidebar/chat/runtime/tools/web-search-chip";
 import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { formatTokenCount } from "@/lib/utils/format/number";
 import {
@@ -1198,7 +1199,11 @@ const AssistantMessage: FC = () => {
                       ? ReasoningGroup
                       : HideReasoning,
                     data: {
-                      by_name: { task: () => null, error: PersistedErrorPart },
+                      by_name: {
+                        task: () => null,
+                        error: PersistedErrorPart,
+                        search: WebSearchChip,
+                      },
                     },
                     tools: { Fallback: ChatToolCard },
                   }}

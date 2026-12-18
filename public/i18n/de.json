@@ -4398,7 +4398,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Websuche aktiviert",
-      "OFF": "Websuche deaktiviert"
+      "OFF": "Websuche deaktiviert",
+      "USED": "Im Web gesucht",
+      "EMPTY": "Websuche hat nichts gefunden"
     },
     "REQUEST_LOG": {
       "VIEW": "Anfrageprotokoll anzeigen",

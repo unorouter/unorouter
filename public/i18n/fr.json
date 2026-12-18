@@ -4398,7 +4398,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Recherche web activée",
-      "OFF": "Recherche web désactivée"
+      "OFF": "Recherche web désactivée",
+      "USED": "Recherche web effectuée",
+      "EMPTY": "La recherche web n'a rien trouvé"
     },
     "REQUEST_LOG": {
       "VIEW": "Voir le journal de requête",

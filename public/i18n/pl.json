@@ -4398,7 +4398,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Wyszukiwanie web włączone",
-      "OFF": "Wyszukiwanie web wyłączone"
+      "OFF": "Wyszukiwanie web wyłączone",
+      "USED": "Przeszukano internet",
+      "EMPTY": "Wyszukiwanie w sieci nic nie znalazło"
     },
     "REQUEST_LOG": {
       "VIEW": "Zobacz log zapytania",

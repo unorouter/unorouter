@@ -4398,7 +4398,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Web arama etkin",
-      "OFF": "Web arama devre dışı"
+      "OFF": "Web arama devre dışı",
+      "USED": "Web'de arandı",
+      "EMPTY": "Web araması sonuç bulamadı"
     },
     "REQUEST_LOG": {
       "VIEW": "İstek logunu görüntüle",

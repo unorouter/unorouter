@@ -118,9 +118,9 @@ function formatSearchContext(search: TavilySearchResponse): string {
     .join("\n\n");
 
   return [
-    "The following web search results are provided as context for the user's query.",
-    "Use this information to provide an accurate, up-to-date response.",
-    "Cite sources by referencing the URL when relevant.",
+    "Web search is on for this chat. The results below were fetched live for the user's latest message, so you do have current web information.",
+    "Use them for an accurate, up-to-date answer and cite the URLs you rely on.",
+    "If the user asks whether you can search the web, say yes: their message is searched before you answer.",
     "",
     `Search query: "${search.query}"`,
     "",

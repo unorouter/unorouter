@@ -523,6 +523,11 @@ async function runClientStream(args: {
       for (const a of [...prepared.startAlerts, ...toolAlerts]) {
         writer.write({ type: "data-alert", data: a, transient: true });
       }
+      if (prepared.webSearch)
+        writer.write({
+          type: "data-search",
+          data: { status: prepared.webSearch },
+        });
       writer.merge(uiStream);
     },
   });

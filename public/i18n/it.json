@@ -4398,7 +4398,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Ricerca web abilitata",
-      "OFF": "Ricerca web disabilitata"
+      "OFF": "Ricerca web disabilitata",
+      "USED": "Cercato sul web",
+      "EMPTY": "La ricerca web non ha trovato nulla"
     },
     "REQUEST_LOG": {
       "VIEW": "Visualizza log richiesta",

@@ -158,6 +158,11 @@ export async function prepareChatRequest(
       moonshotPartial,
     ),
     startAlerts: prompt.startAlerts,
+    webSearch: context.webSearchOn
+      ? searchSystemMessage
+        ? ("used" as const)
+        : ("empty" as const)
+      : null,
     stopRequested: prompt.stopRequested,
   };
 }

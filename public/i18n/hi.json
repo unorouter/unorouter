@@ -4398,7 +4398,9 @@
     },
     "WEB_SEARCH": {
       "ON": "Web search सक्षम",
-      "OFF": "Web search अक्षम"
+      "OFF": "Web search अक्षम",
+      "USED": "वेब पर खोजा गया",
+      "EMPTY": "वेब खोज में कुछ नहीं मिला"
     },
     "REQUEST_LOG": {
       "VIEW": "Request log देखें",
