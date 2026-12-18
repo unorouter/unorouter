@@ -62,7 +62,7 @@ function useFail() {
 function Stage(props: { stage: TransferStage }) {
   const t = useTranslations();
   return (
-    <div className="text-muted-foreground flex items-center gap-2 text-sm">
+    <div className="flex items-center gap-2 text-sm text-muted-foreground">
       <Icon name="loader" className="size-4 animate-spin" />
       {t(STAGE_KEY[props.stage])}
     </div>
@@ -106,15 +106,15 @@ function SendBody(props: {
       <div className="flex justify-center rounded-md border bg-white p-4">
         <QRCodeSVG value={qrValue} size={192} level="M" />
       </div>
-      <p className="text-muted-foreground text-center text-xs">
+      <p className="text-center text-xs text-muted-foreground">
         {t("CHAT.DB_TRANSFER.SCAN_HINT")}
       </p>
       <div className="flex flex-col gap-1">
-        <span className="text-muted-foreground text-xs">
+        <span className="text-xs text-muted-foreground">
           {t("CHAT.DB_TRANSFER.CODE_LABEL")}
         </span>
         <div className="flex items-center gap-2">
-          <code className="bg-muted flex-1 rounded-md px-3 py-2 font-mono text-sm break-all select-all">
+          <code className="flex-1 rounded-md bg-muted px-3 py-2 font-mono text-sm break-all select-all">
             {sent.code}
           </code>
           <Button
@@ -129,7 +129,7 @@ function SendBody(props: {
           </Button>
         </div>
       </div>
-      <p className="text-muted-foreground text-xs">
+      <p className="text-xs text-muted-foreground">
         {t("CHAT.DB_TRANSFER.SENT_VIA", {
           host: sent.hostName,
           size: `${(sent.bytes / (1024 * 1024)).toFixed(1)} MB`,

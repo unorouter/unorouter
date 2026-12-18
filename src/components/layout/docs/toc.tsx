@@ -198,7 +198,7 @@ function TOCPanel(props: { toc: TOCState; className?: string }) {
     >
       <AnchorProvider toc={items}>
         <div className="no-scrollbar flex max-h-[calc(100svh-8rem)] flex-col overflow-y-auto">
-          <h3 className="text-muted-foreground mb-2 text-xs font-semibold">
+          <h3 className="mb-2 text-xs font-semibold text-muted-foreground">
             {title}
           </h3>
           <ScrollProvider containerRef={containerRef}>
@@ -217,7 +217,7 @@ function TOCPanel(props: { toc: TOCState; className?: string }) {
                 >
                   <TocThumb
                     containerRef={containerRef}
-                    className="bg-primary mt-(--fd-top) h-(--fd-height) transition-all"
+                    className="mt-(--fd-top) h-(--fd-height) bg-primary transition-all"
                   />
                 </div>
               ) : null}

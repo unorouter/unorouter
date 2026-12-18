@@ -88,17 +88,17 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
   ] as const;
 
   return (
-    <div className="border-border border p-5">
-      <span className="text-muted-foreground mb-1 block font-mono text-[10px] font-medium tracking-widest uppercase">
+    <div className="border border-border p-5">
+      <span className="mb-1 block font-mono text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
         {t("AFFILIATE.BADGE_GENERATOR.TITLE")}
       </span>
-      <p className="text-muted-foreground mb-4 text-xs">
+      <p className="mb-4 text-xs text-muted-foreground">
         {t("AFFILIATE.BADGE_GENERATOR.DESCRIPTION", APP_VALUES)}
       </p>
 
       <div className="mb-4 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {t("AFFILIATE.BADGE_GENERATOR.TYPE")}
           </span>
           <Select
@@ -122,7 +122,7 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {t("AFFILIATE.BADGE_GENERATOR.SIZE")}
           </span>
           <div data-slot="button-group" className="flex">
@@ -140,7 +140,7 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {t("AFFILIATE.BADGE_GENERATOR.THEME")}
           </span>
           <div data-slot="button-group" className="flex">
@@ -158,7 +158,7 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {t("AFFILIATE.BADGE_GENERATOR.LOCALE")}
           </span>
           <Select
@@ -182,7 +182,7 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {t("AFFILIATE.BADGE_GENERATOR.FORMAT")}
           </span>
           <div data-slot="button-group" className="flex">
@@ -201,10 +201,10 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
       </div>
 
       <div className="mb-4">
-        <span className="text-muted-foreground mb-2 block font-mono text-[10px] tracking-widest uppercase">
+        <span className="mb-2 block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
           {t("AFFILIATE.BADGE_GENERATOR.PREVIEW")}
         </span>
-        <div className="bg-muted/50 border-border relative flex min-h-30 items-center justify-center overflow-hidden rounded-sm border p-6">
+        <div className="relative flex min-h-30 items-center justify-center overflow-hidden rounded-sm border border-border bg-muted/50 p-6">
           {/* Plain img, not next/image: the badge is an already-optimized
               same-origin SVG with a live-changing query string. The optimizer
               adds nothing and 400s on the small (w=16) srcset candidate that
@@ -218,13 +218,13 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
           />
           <CopyButton
             text={badgeAbsoluteUrl}
-            className="text-muted-foreground hover:text-foreground absolute top-2 right-2 transition-colors"
+            className="absolute top-2 right-2 text-muted-foreground transition-colors hover:text-foreground"
           />
         </div>
       </div>
 
       <div>
-        <span className="text-muted-foreground mb-2 block font-mono text-[10px] tracking-widest uppercase">
+        <span className="mb-2 block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
           {t("AFFILIATE.BADGE_GENERATOR.EMBED_CODE")}
         </span>
         <Tabs defaultValue="html">
@@ -237,7 +237,7 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
           </TabsList>
           {EMBED_FORMATS.map((ef) => (
             <TabsContent key={ef.key} value={ef.key}>
-              <div className="bg-card border-border group relative overflow-hidden rounded-sm border">
+              <div className="group relative overflow-hidden rounded-sm border border-border bg-card">
                 <ShikiHighlighter
                   language={ef.lang}
                   theme={{ dark: "vitesse-dark", light: "vitesse-light" }}
@@ -251,7 +251,7 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
                 <CopyButton
                   text={ef.code}
                   toastMessage={t("AFFILIATE.BADGE_GENERATOR.COPIED")}
-                  className="text-muted-foreground hover:text-foreground absolute top-2 right-2 transition-colors"
+                  className="absolute top-2 right-2 text-muted-foreground transition-colors hover:text-foreground"
                 />
               </div>
             </TabsContent>

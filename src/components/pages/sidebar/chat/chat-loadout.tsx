@@ -27,7 +27,7 @@ function EntityPicker(props: {
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <span className="text-muted-foreground text-xs">{props.label}</span>
+      <span className="text-xs text-muted-foreground">{props.label}</span>
       <EntitySelect
         className="h-8"
         value={props.value}
@@ -49,7 +49,7 @@ function MultiPicker(props: {
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-muted-foreground text-xs">{props.label}</span>
+      <span className="text-xs text-muted-foreground">{props.label}</span>
       <EntityMultiSelect
         value={props.value}
         onChange={props.onChange}
@@ -82,7 +82,7 @@ function GalleryTile(props: {
         props.selected && "border-primary ring-primary ring-2",
       )}
     >
-      <div className="bg-muted relative aspect-[3/4] w-full">
+      <div className="relative aspect-[3/4] w-full bg-muted">
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element -- local blob URL, next/image cannot optimize it
           <img
@@ -92,12 +92,12 @@ function GalleryTile(props: {
             style={{ objectPosition }}
           />
         ) : (
-          <span className="text-muted-foreground absolute inset-0 flex items-center justify-center text-3xl font-medium">
+          <span className="absolute inset-0 flex items-center justify-center text-3xl font-medium text-muted-foreground">
             {props.character.name[0]?.toUpperCase() ?? "?"}
           </span>
         )}
         {props.selected && (
-          <span className="bg-primary text-primary-foreground absolute top-1 right-1 rounded-full p-0.5">
+          <span className="absolute top-1 right-1 rounded-full bg-primary p-0.5 text-primary-foreground">
             <Icon name="check" className="size-3" />
           </span>
         )}
@@ -107,7 +107,7 @@ function GalleryTile(props: {
           {props.character.name}
         </span>
         {props.character.description && (
-          <span className="text-muted-foreground line-clamp-2 text-[10px] leading-tight">
+          <span className="line-clamp-2 text-[10px] leading-tight text-muted-foreground">
             {props.character.description}
           </span>
         )}
@@ -186,8 +186,8 @@ export function ChatLoadout() {
   if (hasNothing) return null;
 
   return (
-    <div className="border-border/60 bg-card/40 mx-auto flex w-full max-w-md flex-col gap-3 rounded-lg border p-3">
-      <span className="text-foreground text-xs font-medium tracking-wide uppercase">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-3 rounded-lg border border-border/60 bg-card/40 p-3">
+      <span className="text-xs font-medium tracking-wide text-foreground uppercase">
         {t("CHAT.LOADOUT.TITLE")}
       </span>
       <div className="grid grid-cols-2 gap-3">
@@ -238,7 +238,7 @@ export function ChatLoadout() {
           onChange={(id) => applyCard(id).catch((e) => handleError(e, t))}
         />
       )}
-      <p className="text-muted-foreground text-xs">{t("CHAT.LOADOUT.HINT")}</p>
+      <p className="text-xs text-muted-foreground">{t("CHAT.LOADOUT.HINT")}</p>
     </div>
   );
 }

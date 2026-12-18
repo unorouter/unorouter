@@ -79,12 +79,12 @@ export function ChatGroupSection(props: Props) {
     />
   );
   const count = (
-    <span className="text-muted-foreground/60 shrink-0">{props.count}</span>
+    <span className="shrink-0 text-muted-foreground/60">{props.count}</span>
   );
 
   return (
     <div className="flex flex-col gap-0.5">
-      <div className="text-muted-foreground hover:bg-accent/50 group flex h-7 items-center gap-1 rounded-md px-1 text-xs font-medium">
+      <div className="group flex h-7 items-center gap-1 rounded-md px-1 text-xs font-medium text-muted-foreground hover:bg-accent/50">
         {renaming ? (
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {chevron}
@@ -100,7 +100,7 @@ export function ChatGroupSection(props: Props) {
                   setRenaming(false);
                 }
               }}
-              className="bg-background min-w-0 flex-1 rounded px-1 text-xs outline-none"
+              className="min-w-0 flex-1 rounded bg-background px-1 text-xs outline-none"
             />
             {count}
           </div>

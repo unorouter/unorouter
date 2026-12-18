@@ -72,7 +72,7 @@ export async function BlogPost(props: BlogPostProps) {
           <nav className="pt-15">
             <Link
               href="/blog"
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
+              className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <Icon name="arrow-left" className="h-4 w-4" />
               {t("BLOG.BACK_TO_BLOG")}
@@ -90,7 +90,7 @@ export async function BlogPost(props: BlogPostProps) {
                   className="object-cover"
                   priority
                 />
-                <div className="from-background via-background/60 to-background/10 absolute inset-0 bg-linear-to-t" />
+                <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-background/10" />
               </div>
             ) : (
               <TypographicSmokeLazy />
@@ -105,8 +105,8 @@ export async function BlogPost(props: BlogPostProps) {
                 )}
               >
                 <span className="relative flex size-1.5">
-                  <span className="bg-primary absolute inline-flex size-full animate-ping rounded-full opacity-75" />
-                  <span className="bg-primary relative inline-flex size-1.5 rounded-full" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
                 </span>
                 <span
                   className={cn(
@@ -127,14 +127,14 @@ export async function BlogPost(props: BlogPostProps) {
                 {categoryLabel}
               </div>
 
-              <h1 className="text-foreground mb-5 text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+              <h1 className="mb-5 text-4xl font-bold tracking-tighter text-foreground sm:text-5xl md:text-6xl">
                 {tr.title}
               </h1>
-              <p className="text-muted-foreground max-w-2xl text-[15px] leading-relaxed">
+              <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
                 {tr.description}
               </p>
 
-              <div className="text-muted-foreground mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-xs tracking-wider uppercase">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-xs tracking-wider text-muted-foreground uppercase">
                 <time dateTime={post.date}>{formattedDate}</time>
                 <span>·</span>
                 <span>{t("BLOG.READ_TIME", { minutes })}</span>
@@ -158,9 +158,9 @@ export async function BlogPost(props: BlogPostProps) {
             </div>
           </section>
 
-          <div className="prose prose-neutral dark:prose-invert border-border mt-4 max-w-none min-w-0 border-t pt-12 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:scroll-mt-24 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:my-1 [&_p]:my-4 [&_p]:leading-relaxed [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-info [&_a]:font-medium [&_a]:underline [&_a]:decoration-info/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-info">
+          <div className="prose prose-neutral dark:prose-invert mt-4 max-w-none min-w-0 border-t border-border pt-12 [&_a]:font-medium [&_a]:text-info [&_a]:underline [&_a]:decoration-info/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-info [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:scroll-mt-24 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:my-1 [&_p]:my-4 [&_p]:leading-relaxed [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6">
             {tldrKey && (
-              <p className="border-primary/40 bg-muted/40 rounded-r-md border-l-2 px-4 py-3 text-[15px]">
+              <p className="rounded-r-md border-l-2 border-primary/40 bg-muted/40 px-4 py-3 text-[15px]">
                 {t.rich(`${tldrKey}.TLDR`, { ...APP_VALUES, ...CODE_CHUNK })}
               </p>
             )}

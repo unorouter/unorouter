@@ -71,7 +71,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
             className="group flex items-center gap-2"
           >
             <LogoImage alt="" />
-            <CompanyName className="text-foreground group-hover:text-muted-foreground text-lg transition-colors" />
+            <CompanyName className="text-lg text-foreground transition-colors group-hover:text-muted-foreground" />
           </Link>
         </div>
 
@@ -97,7 +97,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <NavigationMenuItem className="flex items-center">
                   <NavigationMenuTrigger
                     nativeButton={false}
-                    className="text-muted-foreground hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-[11px] font-medium tracking-widest uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
+                    className="h-auto min-h-0 bg-transparent p-0 text-[11px] font-medium tracking-widest text-muted-foreground uppercase hover:bg-transparent hover:text-foreground focus:bg-transparent data-popup-open:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent"
                     render={<Link href={item.href}>{t(item.name)}</Link>}
                   />
                   <NavigationMenuContent>
@@ -108,15 +108,15 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                             render={
                               <PrefetchLink
                                 href={sub.href}
-                                className="hover:bg-muted/50 focus:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-md px-2.5 py-1.5 transition-colors"
+                                className="grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-md px-2.5 py-1.5 transition-colors hover:bg-muted/50 focus:bg-muted/50"
                               >
                                 {sub.iconName ? (
                                   <Icon
                                     name={sub.iconName}
-                                    className="text-muted-foreground size-4"
+                                    className="size-4 text-muted-foreground"
                                   />
                                 ) : null}
-                                <span className="text-foreground text-[13px] font-medium">
+                                <span className="text-[13px] font-medium text-foreground">
                                   {t(sub.name)}
                                 </span>
                               </PrefetchLink>
@@ -142,7 +142,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <NavigationMenuItem className="flex items-center">
                   <NavigationMenuTrigger
                     nativeButton={false}
-                    className="text-muted-foreground hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-[11px] font-medium tracking-widest uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
+                    className="h-auto min-h-0 bg-transparent p-0 text-[11px] font-medium tracking-widest text-muted-foreground uppercase hover:bg-transparent hover:text-foreground focus:bg-transparent data-popup-open:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent"
                     render={
                       <Link href={docsItem.href}>{t(docsItem.name)}</Link>
                     }
@@ -152,7 +152,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                       {docsSubmenuGroups.map((grp) => (
                         <Fragment key={grp.group}>
                           <span
-                            className="text-muted-foreground/60 col-span-full px-1 pt-2 pb-1 font-mono text-[10px] tracking-[0.15em] uppercase first:pt-0"
+                            className="col-span-full px-1 pt-2 pb-1 font-mono text-[10px] tracking-[0.15em] text-muted-foreground/60 uppercase first:pt-0"
                             aria-hidden="true"
                           >
                             {t(grp.group)}
@@ -163,7 +163,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                               render={
                                 <PrefetchLink
                                   href={link.href}
-                                  className="border-border/60 bg-card/40 hover:border-primary/40 hover:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 rounded-md border px-3 py-2 transition-colors"
+                                  className="grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 rounded-md border border-border/60 bg-card/40 px-3 py-2 transition-colors hover:border-primary/40 hover:bg-muted/50"
                                 >
                                   <span className="row-span-2 flex size-5 shrink-0 items-center justify-center self-center">
                                     {link.iconName && (
@@ -173,11 +173,11 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                                       />
                                     )}
                                   </span>
-                                  <span className="text-foreground truncate text-[13px] font-semibold">
+                                  <span className="truncate text-[13px] font-semibold text-foreground">
                                     {t(link.name, APP_VALUES)}
                                   </span>
                                   {link.subtitle && (
-                                    <span className="text-muted-foreground col-start-2 truncate text-[11px] leading-snug">
+                                    <span className="col-start-2 truncate text-[11px] leading-snug text-muted-foreground">
                                       {t(link.subtitle, APP_VALUES)}
                                     </span>
                                   )}
@@ -202,7 +202,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t("NAV.DISCORD")}
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-muted-foreground transition-colors hover:text-foreground"
             >
               <Icon name="brand-discord" className="h-5 w-5" />
             </a>
@@ -213,7 +213,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
           {props.authSlot ?? (
             <LoginLink
               aria-label={t("NAV.LOG_IN")}
-              className="text-muted-foreground hover:text-foreground text-[11px] font-bold tracking-wider uppercase transition-colors"
+              className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground"
             >
               <Icon name="log-in" className="h-5 w-5 sm:hidden" />
               <span className="hidden sm:inline">{t("NAV.LOG_IN")}</span>

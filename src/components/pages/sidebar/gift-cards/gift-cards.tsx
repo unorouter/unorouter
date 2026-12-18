@@ -58,7 +58,7 @@ export function GiftCards() {
       accessorKey: "name",
       header: t("GIFT_CARDS.NAME"),
       cell: ({ row }) => (
-        <span className="text-foreground text-sm font-medium">
+        <span className="text-sm font-medium text-foreground">
           {row.original?.name || "-"}
         </span>
       ),
@@ -72,7 +72,7 @@ export function GiftCards() {
           onClick={() => {
             void copyText(t, row.original.key, t("GIFT_CARDS.COPIED"));
           }}
-          className="text-muted-foreground hover:text-foreground font-mono text-xs"
+          className="font-mono text-xs text-muted-foreground hover:text-foreground"
           title={t("GIFT_CARDS.COPY")}
         >
           {row.original.key.slice(0, 12)}...
@@ -92,7 +92,7 @@ export function GiftCards() {
       accessorKey: "status",
       header: t("GIFT_CARDS.STATUS"),
       cell: ({ row }) => (
-        <span className="text-muted-foreground text-xs">
+        <span className="text-xs text-muted-foreground">
           {statusLabel(row.original.status)}
         </span>
       ),
@@ -101,7 +101,7 @@ export function GiftCards() {
       accessorKey: "created_time",
       header: t("GIFT_CARDS.CREATED"),
       cell: ({ row }) => (
-        <span className="text-muted-foreground text-xs">
+        <span className="text-xs text-muted-foreground">
           {formatMsDate(row.original.created_time * 1000)}
         </span>
       ),
@@ -132,10 +132,10 @@ export function GiftCards() {
 
   return (
     <PageContent>
-      <h1 className="text-foreground text-2xl font-semibold">
+      <h1 className="text-2xl font-semibold text-foreground">
         {t("GIFT_CARDS.TITLE")}
       </h1>
-      <p className="text-muted-foreground mt-1 text-sm">
+      <p className="mt-1 text-sm text-muted-foreground">
         {t("GIFT_CARDS.SUBTITLE")}
       </p>
 
@@ -168,8 +168,8 @@ export function GiftCards() {
           isLoading={cardsQuery.isLoading}
           emptyState={
             <div className="flex flex-col items-center gap-2">
-              <Icon name="ticket" className="text-muted-foreground h-6 w-6" />
-              <span className="text-muted-foreground text-sm">
+              <Icon name="ticket" className="h-6 w-6 text-muted-foreground" />
+              <span className="text-sm text-muted-foreground">
                 {t("GIFT_CARDS.EMPTY")}
               </span>
             </div>

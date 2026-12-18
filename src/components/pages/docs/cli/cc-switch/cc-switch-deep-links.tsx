@@ -55,8 +55,8 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
   return (
     <div className="space-y-6">
       {token.apiKey && (
-        <div className="border-border bg-card flex items-center gap-3 rounded-lg border px-4 py-3">
-          <Icon name="key" className="text-muted-foreground size-4 shrink-0" />
+        <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3">
+          <Icon name="key" className="size-4 shrink-0 text-muted-foreground" />
           <span className="min-w-0 flex-1 truncate font-mono text-sm">
             {displayKey}
           </span>
@@ -67,12 +67,12 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
       )}
 
       {!token.isLoggedIn && (
-        <div className="border-border bg-card flex items-center gap-2 rounded-lg border px-4 py-3">
+        <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-3">
           <Icon
             name="key"
-            className="text-muted-foreground size-3.5 shrink-0"
+            className="size-3.5 shrink-0 text-muted-foreground"
           />
-          <Link href="/login" className="text-primary text-sm underline">
+          <Link href="/login" className="text-sm text-primary underline">
             {t("DOCS.SETUP.LOGIN_REQUIRED")}
           </Link>
         </div>
@@ -109,13 +109,13 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
       {showInstall && (
         <div
           ref={installRef}
-          className="border-border bg-card animate-in fade-in slide-in-from-top-2 flex items-center gap-3 rounded-lg border px-4 py-3"
+          className="flex animate-in items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 fade-in slide-in-from-top-2"
         >
           <Icon
             name="circle-alert"
-            className="text-muted-foreground size-4 shrink-0"
+            className="size-4 shrink-0 text-muted-foreground"
           />
-          <span className="text-muted-foreground text-sm">
+          <span className="text-sm text-muted-foreground">
             {t("DOCS.SETUP.NO_APP")}
           </span>
           <Button
@@ -139,7 +139,7 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
       )}
 
       <div>
-        <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-sm font-medium">
+        <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
           <Icon name="terminal" className="size-3.5" />
           {t("DOCS.CC_SWITCH.CLI_ALTERNATIVE")}
         </p>

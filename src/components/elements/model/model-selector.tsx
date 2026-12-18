@@ -167,7 +167,7 @@ function CatalogModelItem(props: {
       {!model.is_free &&
         model.input_price !== undefined &&
         model.output_price !== undefined && (
-          <span className="text-muted-foreground shrink-0 tabular-nums">
+          <span className="shrink-0 text-muted-foreground tabular-nums">
             {formatPriceCompact(model.input_price)} /{" "}
             {formatPriceCompact(model.output_price)}
           </span>
@@ -180,7 +180,7 @@ function CatalogModelItem(props: {
           props.onToggleFavorite();
         }}
         onPointerDown={(e) => e.stopPropagation()}
-        className="text-muted-foreground hover:text-foreground shrink-0"
+        className="shrink-0 text-muted-foreground hover:text-foreground"
         aria-label={t(
           props.favorite
             ? "CHAT.MODEL.FAVORITE_REMOVE"
@@ -202,14 +202,14 @@ function CatalogModelItem(props: {
         rel="noreferrer"
         onClick={(e) => e.stopPropagation()}
         onPointerDown={(e) => e.stopPropagation()}
-        className="text-muted-foreground hover:text-foreground shrink-0"
+        className="shrink-0 text-muted-foreground hover:text-foreground"
         aria-label={t("CHAT.MODEL.OPEN_PAGE")}
       >
         <Icon name="external-link" className="h-3 w-3" />
       </Link>
       {props.disabled && (
         <span
-          className="text-muted-foreground shrink-0"
+          className="shrink-0 text-muted-foreground"
           title={t("CHAT.MODEL.LOGIN_REQUIRED")}
         >
           <Icon name="lock" className="h-3 w-3" />
@@ -272,7 +272,7 @@ function CustomProviderItems(props: {
         value="custom-providers-manage"
         keywords={[t("CHAT.CUSTOM_PROVIDER.MANAGE")]}
         onSelect={() => router.push("/chat/providers")}
-        className="text-muted-foreground text-xs"
+        className="text-xs text-muted-foreground"
       >
         <Icon name="settings-2" className="h-3.5 w-3.5 shrink-0" />
         <span>{t("CHAT.CUSTOM_PROVIDER.MANAGE")}</span>
@@ -300,7 +300,7 @@ function GroupSubmenu(props: {
       <PopoverTrigger
         data-testid="group-submenu-trigger"
         data-group={props.group || "auto"}
-        className="hover:bg-accent flex w-full items-center justify-between border-t px-3 py-2 text-xs"
+        className="flex w-full items-center justify-between border-t px-3 py-2 text-xs hover:bg-accent"
       >
         <span className="text-muted-foreground">{t("CHAT.GROUP.SELECT")}</span>
         <span className="flex items-center gap-1.5">
@@ -309,14 +309,14 @@ function GroupSubmenu(props: {
               ? groupDisplayLabel(props.group, props.value)
               : t("CHAT.GROUP.AUTO")}
             {selectedGroupEntry && (
-              <span className="text-muted-foreground ml-1">
+              <span className="ml-1 text-muted-foreground">
                 {selectedGroupEntry.ratio}x
               </span>
             )}
           </span>
           <Icon
             name="chevron-right"
-            className="text-muted-foreground h-3.5 w-3.5 shrink-0"
+            className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
           />
         </span>
       </PopoverTrigger>
@@ -335,7 +335,7 @@ function GroupSubmenu(props: {
             props.onGroupChange(null);
             setGroupOpen(false);
           }}
-          className="hover:bg-accent flex w-full items-center justify-between rounded px-2 py-1.5 text-xs"
+          className="flex w-full items-center justify-between rounded px-2 py-1.5 text-xs hover:bg-accent"
         >
           <span className="font-mono">{t("CHAT.GROUP.AUTO")}</span>
           {!props.group && <Icon name="check" className="h-3.5 w-3.5" />}
@@ -476,7 +476,7 @@ export function ModelSelector(props: ModelSelectorProps) {
       <PopoverTrigger
         data-testid="model-selector-trigger"
         data-model={props.value || undefined}
-        className="border-input bg-background ring-offset-background hover:bg-accent hover:text-accent-foreground flex h-8 w-full items-center justify-between rounded-md border px-3 text-xs"
+        className="flex h-8 w-full items-center justify-between rounded-md border border-input bg-background px-3 text-xs ring-offset-background hover:bg-accent hover:text-accent-foreground"
       >
         <div className="flex items-center gap-2 truncate">
           {selected && <VendorIcon vendor={selected.vendor} size={14} />}
@@ -486,7 +486,7 @@ export function ModelSelector(props: ModelSelectorProps) {
           {selectedUnavailable && (
             <Icon
               name="circle-help"
-              className="text-muted-foreground h-3.5 w-3.5 shrink-0"
+              className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
             />
           )}
           <span className="truncate font-mono">{triggerLabel}</span>
@@ -502,7 +502,7 @@ export function ModelSelector(props: ModelSelectorProps) {
         </div>
         <Icon
           name="chevrons-up-down"
-          className="text-muted-foreground ml-2 h-3.5 w-3.5 shrink-0"
+          className="ml-2 h-3.5 w-3.5 shrink-0 text-muted-foreground"
         />
       </PopoverTrigger>
       <PopoverContent
@@ -551,14 +551,14 @@ export function ModelSelector(props: ModelSelectorProps) {
                 setOpen(false);
                 props.bestDeal?.onOpen();
               }}
-              className="hover:bg-accent flex w-full items-center gap-2 border-t px-3 py-2 text-left text-xs"
+              className="flex w-full items-center gap-2 border-t px-3 py-2 text-left text-xs hover:bg-accent"
             >
               <Icon name="trending-down" className="size-3.5 shrink-0" />
               <span className="min-w-0 flex-1">
                 <span className="block font-medium">
                   {t("CHAT.BEST_DEAL.TITLE")}
                 </span>
-                <span className="text-muted-foreground block">
+                <span className="block text-muted-foreground">
                   {t("CHAT.BEST_DEAL.MENU_HINT")}
                 </span>
               </span>

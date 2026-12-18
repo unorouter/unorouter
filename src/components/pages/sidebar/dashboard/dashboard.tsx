@@ -65,7 +65,7 @@ export function Dashboard(props: DashboardProps) {
           eyebrow={t("SIDEBAR.DASHBOARD")}
           title={`${greeting}, ${displayName}`}
         />
-        <div className="text-muted-foreground hidden items-center gap-1.5 md:flex">
+        <div className="hidden items-center gap-1.5 text-muted-foreground md:flex">
           <Icon name="activity" className="h-3 w-3" />
           <span
             className="font-mono text-[10px] tracking-widest uppercase"

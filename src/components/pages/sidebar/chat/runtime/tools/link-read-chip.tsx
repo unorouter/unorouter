@@ -50,7 +50,7 @@ export function LinkReadChip(props: { data: unknown }) {
           href={d.url}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="text-foreground font-medium break-all underline"
+          className="font-medium break-all text-foreground underline"
         >
           {d.url}
         </a>

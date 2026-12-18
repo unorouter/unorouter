@@ -80,10 +80,7 @@ const stoCare: TransferHost = {
 // Rotation order: kappa deletes on demand, sto.care caps at 10 uploads per IP
 // per day so it goes last. tempfile.org is out, its downloads sit behind a
 // Turnstile page.
-export const TRANSFER_HOSTS: readonly TransferHost[] = [
-  kappa,
-  stoCare,
-];
+export const TRANSFER_HOSTS: readonly TransferHost[] = [kappa, stoCare];
 
 export function transferHostByLetter(letter: string): TransferHost | undefined {
   return TRANSFER_HOSTS.find((host) => host.letter === letter);

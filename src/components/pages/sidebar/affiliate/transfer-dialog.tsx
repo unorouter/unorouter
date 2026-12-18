@@ -77,10 +77,10 @@ export function TransferDialog(props: TransferDialogProps) {
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-4 py-2">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   {t("AFFILIATE.AVAILABLE")}
                 </span>
-                <span className="text-foreground font-mono text-sm font-bold tabular-nums">
+                <span className="font-mono text-sm font-bold text-foreground tabular-nums">
                   {renderQuota(props.pendingQuota)}
                 </span>
               </div>

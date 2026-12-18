@@ -32,14 +32,14 @@ export function ApiKeysPanel() {
       ) : tokens.length === 0 ? (
         <PanelEmpty icon="key" label={t("DASHBOARD.NO_DATA")} />
       ) : (
-        <div className="divide-border divide-y">
+        <div className="divide-y divide-border">
           {tokens.map((token) => (
             <div key={token.id} className="flex items-center gap-3 px-5 py-3">
               <div className="min-w-0 flex-1">
-                <span className="text-foreground block truncate font-mono text-xs">
+                <span className="block truncate font-mono text-xs text-foreground">
                   {token.name || t("DASHBOARD.PANEL.UNNAMED_KEY")}
                 </span>
-                <span className="text-muted-foreground font-mono text-[10px]">
+                <span className="font-mono text-[10px] text-muted-foreground">
                   {token.accessed_time
                     ? t("DASHBOARD.PANEL.LAST_USED", {
                         when: formatRelativeUnix(token.accessed_time, locale),
@@ -47,7 +47,7 @@ export function ApiKeysPanel() {
                     : t("DASHBOARD.PANEL.NEVER_USED")}
                 </span>
               </div>
-              <span className="text-foreground shrink-0 font-mono text-xs tabular-nums">
+              <span className="shrink-0 font-mono text-xs text-foreground tabular-nums">
                 {renderQuota(token.used_quota)}
               </span>
             </div>

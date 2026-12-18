@@ -117,7 +117,7 @@ export function SortMenu<K extends string>(props: {
         }
       />
       <DropdownMenuContent align="start" className="w-60">
-        <p className="text-muted-foreground px-2 py-1.5 text-xs">
+        <p className="px-2 py-1.5 text-xs text-muted-foreground">
           {t("MODELS.SORT.HINT")}
         </p>
         <DropdownMenuSeparator />
@@ -134,7 +134,7 @@ export function SortMenu<K extends string>(props: {
               {rank >= 0 && (
                 // The menu item forces text-accent-foreground onto every descendant while
                 // focused, erasing this number against its own background.
-                <span className="bg-primary text-primary-foreground! flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-[10px]">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary font-mono text-[10px] text-primary-foreground!">
                   {rank + 1}
                 </span>
               )}

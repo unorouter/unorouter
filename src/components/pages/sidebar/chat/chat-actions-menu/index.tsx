@@ -123,14 +123,14 @@ export function ChatActionsMenu() {
             <DialogDescription>
               <Link
                 href="/consents"
-                className="text-primary text-sm underline-offset-4 hover:underline"
+                className="text-sm text-primary underline-offset-4 hover:underline"
               >
                 {t("CONSENT.MANAGE")}
               </Link>
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2 border-t pt-4">
-            <h3 className="text-foreground text-sm font-medium">
+            <h3 className="text-sm font-medium text-foreground">
               {t("OWN_PURPOSE.TITLE")}
             </h3>
             <OwnPurposeObjectionToggle />

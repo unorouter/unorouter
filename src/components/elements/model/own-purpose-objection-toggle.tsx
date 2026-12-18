@@ -29,7 +29,7 @@ export function OwnPurposeObjectionToggle() {
 
   return (
     <div className="space-y-2">
-      <p className="text-muted-foreground text-sm">{t("OWN_PURPOSE.DESC")}</p>
+      <p className="text-sm text-muted-foreground">{t("OWN_PURPOSE.DESC")}</p>
       <div className="flex items-center justify-between gap-3">
         <Label htmlFor="own-purpose-objection" className="text-sm">
           {t("OWN_PURPOSE.LABEL")}

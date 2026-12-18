@@ -40,8 +40,8 @@ export function Picker(props: Props) {
         )}
       >
         <div className="flex flex-col justify-start">
-          <div className="text-muted-foreground text-xs">{props.label}</div>
-          <div className="text-foreground truncate text-sm font-medium">
+          <div className="text-xs text-muted-foreground">{props.label}</div>
+          <div className="truncate text-sm font-medium text-foreground">
             {props.valueLabel}
           </div>
         </div>
@@ -65,7 +65,7 @@ export function Picker(props: Props) {
             <DropdownMenuRadioItem key={opt.value} value={opt.value}>
               {opt.swatch && (
                 <span
-                  className="ring-foreground/10 size-3.5 shrink-0 rounded-full ring-1"
+                  className="size-3.5 shrink-0 rounded-full ring-1 ring-foreground/10"
                   style={{ backgroundColor: opt.swatch }}
                 />
               )}
@@ -113,7 +113,7 @@ function FontPreviewLabel(props: {
 export function ColorSwatch(props: { value: string }) {
   return (
     <span
-      className="ring-foreground/15 size-4 rounded-full ring-1"
+      className="size-4 rounded-full ring-1 ring-foreground/15"
       style={{ backgroundColor: props.value }}
     />
   );

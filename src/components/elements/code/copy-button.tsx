@@ -45,7 +45,7 @@ export function CopyButton(props: Props) {
       onClick={handleCopy}
       className={
         props.className ??
-        "text-muted-foreground hover:text-foreground flex size-6 items-center justify-center transition-colors"
+        "flex size-6 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
       }
       aria-label={t("COMMON.COPY_CODE")}
     >

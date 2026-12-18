@@ -20,7 +20,7 @@ export function ModelDescription(props: { text: string }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="text-muted-foreground hover:text-foreground mt-1 text-xs transition-colors"
+        className="mt-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
       >
         {open ? t("MODEL_PAGE.SHOW_LESS") : t("MODEL_PAGE.SHOW_MORE")}
       </button>

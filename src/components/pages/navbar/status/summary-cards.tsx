@@ -58,9 +58,9 @@ export function SummaryCards() {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {cards.map((c) => (
-        <div key={c.label} className="bg-card/50 rounded-lg border p-4">
+        <div key={c.label} className="rounded-lg border bg-card/50 p-4">
           <div className="flex items-center justify-between">
-            <p className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
+            <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
               {c.label}
             </p>
             <Icon name={c.icon} className={cn("h-4 w-4", c.accent)} />

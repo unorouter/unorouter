@@ -31,7 +31,7 @@ export function InviteesTab() {
       accessorKey: "username",
       header: t("AFFILIATE.TABLE.USER"),
       cell: ({ row }) => (
-        <span className="text-foreground text-sm font-medium">
+        <span className="text-sm font-medium text-foreground">
           {row.original?.display_name || row.original?.username || "-"}
         </span>
       ),
@@ -40,7 +40,7 @@ export function InviteesTab() {
       accessorKey: "commission_count",
       header: t("AFFILIATE.TABLE.COMMISSIONS"),
       cell: ({ row }) => (
-        <span className="text-muted-foreground font-mono text-xs tabular-nums">
+        <span className="font-mono text-xs text-muted-foreground tabular-nums">
           {row.original?.commission_count}
         </span>
       ),
@@ -87,8 +87,8 @@ export function InviteesTab() {
       isLoading={inviteesQuery.isLoading}
       emptyState={
         <div className="flex flex-col items-center gap-2">
-          <Icon name="users" className="text-muted-foreground h-6 w-6" />
-          <span className="text-muted-foreground text-sm">
+          <Icon name="users" className="h-6 w-6 text-muted-foreground" />
+          <span className="text-sm text-muted-foreground">
             {t("AFFILIATE.NO_INVITEES")}
           </span>
         </div>

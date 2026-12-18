@@ -89,7 +89,7 @@ function GuestSession(props: { roomId: string }) {
     return (
       <div className="mx-auto flex min-h-svh max-w-md flex-col justify-center gap-4 p-6">
         <h1 className="text-xl font-semibold">{t("ROOM.JOIN_TITLE")}</h1>
-        <p className="text-muted-foreground text-sm">{t("ROOM.JOIN_NOTE")}</p>
+        <p className="text-sm text-muted-foreground">{t("ROOM.JOIN_NOTE")}</p>
         <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -114,7 +114,7 @@ function GuestSession(props: { roomId: string }) {
       <div className="mx-auto flex min-h-svh max-w-md flex-col justify-center gap-3 p-6 text-center">
         <p className="text-lg font-medium">{t(STATUS_KEY[status])}</p>
         {error ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t(ERROR_KEY[error] ?? "ROOM.ERROR_UNKNOWN")}
           </p>
         ) : null}
@@ -130,11 +130,11 @@ function GuestSession(props: { roomId: string }) {
       <header className="flex shrink-0 items-center justify-between border-b px-4 py-3">
         <div className="min-w-0">
           <p className="truncate font-medium">{title || characterName}</p>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("ROOM.PARTICIPANT_COUNT", { count: participants.length })}
           </p>
         </div>
-        <span className="text-muted-foreground shrink-0 text-xs">
+        <span className="shrink-0 text-xs text-muted-foreground">
           {t("ROOM.EPHEMERAL_BADGE")}
         </span>
       </header>
@@ -151,7 +151,7 @@ function GuestSession(props: { roomId: string }) {
               msg.role === "user" && "items-end",
             )}
           >
-            <p className="text-muted-foreground px-1 text-xs font-medium">
+            <p className="px-1 text-xs font-medium text-muted-foreground">
               {msg.speaker}
             </p>
             <div
@@ -173,7 +173,7 @@ function GuestSession(props: { roomId: string }) {
 
       <footer className="shrink-0 space-y-2 border-t p-3">
         {turn.kind !== "idle" ? (
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {turn.kind === "generating"
               ? t("ROOM.TURN_GENERATING")
               : t("ROOM.TURN_WRITING", { name: turn.name })}
@@ -193,7 +193,7 @@ function GuestSession(props: { roomId: string }) {
           }}
         />
         <div className="flex items-center justify-between">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {remaining < 200 ? remaining : ""}
           </span>
           <Button

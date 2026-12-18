@@ -169,7 +169,7 @@ export function ProviderView(props: {
           )}
         </div>
         {chosen.length > 0 && (
-          <div className="bg-overlay sticky bottom-0 z-10 -mx-4 flex items-center justify-end gap-2 border-t px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:-mx-6 md:px-6">
+          <div className="sticky bottom-0 z-10 -mx-4 flex items-center justify-end gap-2 border-t bg-overlay px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:-mx-6 md:px-6">
             <Button
               variant="outline"
               size="sm"

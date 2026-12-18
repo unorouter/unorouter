@@ -241,7 +241,7 @@ export function ComparisonTable(props: {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-end gap-2">
-        <span className="text-muted-foreground font-mono text-xs">
+        <span className="font-mono text-xs text-muted-foreground">
           {t("MODELS.COMPARE.HIGHLIGHT_BEST")}
         </span>
         <Switch checked={highlight} onCheckedChange={setHighlight} />
@@ -250,7 +250,7 @@ export function ComparisonTable(props: {
       <div className="overflow-x-auto">
         <table className="w-full min-w-fit border-collapse text-left">
           <thead>
-            <tr className="border-border border-b">
+            <tr className="border-b border-border">
               <td className="w-36 pb-3" />
               {models.map((m) => (
                 <th
@@ -274,11 +274,11 @@ export function ComparisonTable(props: {
                     <Link
                       href={modelHref(m.model_name, m.vendor)}
                       prefetch={false}
-                      className="hover:decoration-foreground truncate text-sm font-medium underline decoration-transparent underline-offset-4"
+                      className="truncate text-sm font-medium underline decoration-transparent underline-offset-4 hover:decoration-foreground"
                     >
                       {compareName(m)}
                     </Link>
-                    <span className="text-muted-foreground truncate font-mono text-xs">
+                    <span className="truncate font-mono text-xs text-muted-foreground">
                       {m.model_name}
                     </span>
                   </div>
@@ -292,7 +292,7 @@ export function ComparisonTable(props: {
                 <th
                   scope="colgroup"
                   colSpan={models.length + 1}
-                  className="text-muted-foreground px-1 pt-5 pb-2 font-mono text-xs font-medium uppercase"
+                  className="px-1 pt-5 pb-2 font-mono text-xs font-medium text-muted-foreground uppercase"
                 >
                   {section.title}
                 </th>
@@ -300,10 +300,10 @@ export function ComparisonTable(props: {
               {section.rows.map((row) => {
                 const best = bestNameFor(row);
                 return (
-                  <tr key={row.label} className="border-border/40 border-b">
+                  <tr key={row.label} className="border-b border-border/40">
                     <th
                       scope="row"
-                      className="text-muted-foreground py-2.5 pr-3 font-mono text-xs font-normal"
+                      className="py-2.5 pr-3 font-mono text-xs font-normal text-muted-foreground"
                     >
                       {row.label}
                     </th>

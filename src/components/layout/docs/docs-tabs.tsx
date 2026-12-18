@@ -22,7 +22,7 @@ export function DocsTabs() {
 
   // Must stay opaque and above the sidebar's z-10, else its links ghost through.
   return (
-    <div className="border-border bg-background sticky top-12 z-20 border-b">
+    <div className="sticky top-12 z-20 border-b border-border bg-background">
       <nav className="flex gap-4 px-4 md:px-6">
         <PrefetchLink
           href="/docs/platform"

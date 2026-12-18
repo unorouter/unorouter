@@ -262,7 +262,7 @@ export function LorebookEntryForm(props: {
                     </SelectContent>
                   </Select>
                 </FormControl>
-                <p className="text-muted-foreground text-xs">
+                <p className="text-xs text-muted-foreground">
                   {t("RP.LOREBOOK_ENTRY_INJECTION_ROLE_HINT")}
                 </p>
               </FormItem>

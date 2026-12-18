@@ -65,7 +65,7 @@ function ModelIdPicker(props: {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         type="button"
-        className="border-input bg-background hover:bg-accent hover:text-accent-foreground flex h-8 w-full items-center justify-between rounded-md border px-3 text-xs"
+        className="flex h-8 w-full items-center justify-between rounded-md border border-input bg-background px-3 text-xs hover:bg-accent hover:text-accent-foreground"
       >
         <span
           className={cn(
@@ -79,7 +79,7 @@ function ModelIdPicker(props: {
         </span>
         <Icon
           name="chevrons-up-down"
-          className="text-muted-foreground ml-2 h-3.5 w-3.5 shrink-0"
+          className="ml-2 h-3.5 w-3.5 shrink-0 text-muted-foreground"
         />
       </PopoverTrigger>
       <PopoverContent
@@ -187,7 +187,7 @@ function GroupRow(props: {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         type="button"
-        className="hover:bg-accent flex w-full items-center justify-between rounded-md px-1 py-1 text-xs"
+        className="flex w-full items-center justify-between rounded-md px-1 py-1 text-xs hover:bg-accent"
       >
         <span className="text-muted-foreground">{t("CHAT.GROUP.SELECT")}</span>
         <span className="flex items-center gap-1.5">
@@ -196,14 +196,14 @@ function GroupRow(props: {
               ? groupDisplayLabel(pinned, props.model)
               : t("CHAT.GROUP.AUTO")}
             {selectedEntry && (
-              <span className="text-muted-foreground ml-1">
+              <span className="ml-1 text-muted-foreground">
                 {rowPrice(selectedEntry.ratio) ?? `${selectedEntry.ratio}x`}
               </span>
             )}
           </span>
           <Icon
             name="chevron-right"
-            className="text-muted-foreground h-3.5 w-3.5 shrink-0"
+            className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
           />
         </span>
       </PopoverTrigger>
@@ -217,7 +217,7 @@ function GroupRow(props: {
             props.onGroupChange(AUTO_GROUP);
             setOpen(false);
           }}
-          className="hover:bg-accent flex w-full items-center justify-between rounded px-2 py-1.5 text-xs"
+          className="flex w-full items-center justify-between rounded px-2 py-1.5 text-xs hover:bg-accent"
         >
           <span className="font-mono">{t("CHAT.GROUP.AUTO")}</span>
           {!pinned && <Icon name="check" className="h-3.5 w-3.5" />}
@@ -230,7 +230,7 @@ function GroupRow(props: {
               props.onGroupChange(entry.group);
               setOpen(false);
             }}
-            className="hover:bg-accent flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-xs"
+            className="flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-xs hover:bg-accent"
           >
             <span
               className="min-w-0 flex-1 truncate text-left font-mono"
@@ -336,7 +336,7 @@ export function ModelField<TForm extends FieldValues>(props: {
       name={props.name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel className="text-muted-foreground text-xs">
+          <FormLabel className="text-xs text-muted-foreground">
             {t(props.labelKey)}
           </FormLabel>
           <ModelIdPicker
@@ -357,7 +357,7 @@ export function ModelField<TForm extends FieldValues>(props: {
             />
           )}
           {props.hintKey && (
-            <p className="text-muted-foreground text-xs">{t(props.hintKey)}</p>
+            <p className="text-xs text-muted-foreground">{t(props.hintKey)}</p>
           )}
         </FormItem>
       )}

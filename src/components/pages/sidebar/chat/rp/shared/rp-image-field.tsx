@@ -102,17 +102,17 @@ export function RpImageField(props: {
       ? (props.draft?.focal ?? props.storedFocal)
       : undefined;
   return (
-    <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
-      <div className="text-foreground text-xs font-medium tracking-wide uppercase">
+    <div className="flex flex-col gap-3 rounded-lg border border-border/40 p-3">
+      <div className="text-xs font-medium tracking-wide text-foreground uppercase">
         {t(props.labelKey)}
       </div>
-      <p className="text-muted-foreground text-xs">{t(props.hintKey)}</p>
+      <p className="text-xs text-muted-foreground">{t(props.hintKey)}</p>
       {props.preview && (
         <button
           type="button"
           onClick={() => setZoomed(true)}
           aria-label={t("COMMON.PREVIEW")}
-          className={`border-border/40 relative cursor-zoom-in overflow-hidden border ${
+          className={`relative cursor-zoom-in overflow-hidden border border-border/40 ${
             props.shape === "circle"
               ? "size-24 rounded-full"
               : "h-28 w-full rounded-lg"

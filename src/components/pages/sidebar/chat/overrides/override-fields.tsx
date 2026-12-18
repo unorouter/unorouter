@@ -254,11 +254,11 @@ export function OverridesGenerationFields(props: {
         </div>
       )}
 
-      <span className="text-muted-foreground text-xs">
+      <span className="text-xs text-muted-foreground">
         {t("CHAT.OVERRIDES.STREAMING_ENABLED_HINT")}
       </span>
 
-      <span className="text-muted-foreground text-xs">
+      <span className="text-xs text-muted-foreground">
         {t("CHAT.OVERRIDES.AUTO_SCROLL_STREAM_HINT")}
       </span>
 
@@ -268,7 +268,7 @@ export function OverridesGenerationFields(props: {
           name="voiceEnabled"
           labelKey="CHAT.OVERRIDES.VOICE_ENABLED"
         />
-        <span className="text-muted-foreground text-xs">
+        <span className="text-xs text-muted-foreground">
           {t("CHAT.OVERRIDES.VOICE_ENABLED_HINT")}
         </span>
         <MyFormEntitySelect
@@ -316,7 +316,7 @@ export function OverridesGenerationFields(props: {
           name="titlePrompt"
           schema={conversationOverridesFormSchema}
           label={
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {t("CHAT.OVERRIDES.TITLE_PROMPT")}
             </span>
           }
@@ -418,7 +418,7 @@ function ImagePromptInstructionField(props: {
       render={({ field }) => (
         <FormItem>
           <div className="flex items-center justify-between">
-            <FormLabel className="text-muted-foreground text-xs">
+            <FormLabel className="text-xs text-muted-foreground">
               {t("CHAT.OVERRIDES.IMAGE_PROMPT_INSTRUCTION")}
             </FormLabel>
             <ImageStyleTemplatePicker
@@ -468,12 +468,12 @@ export function OverridesPromptFields(props: {
                   rows={4}
                   className={
                     invalid
-                      ? "border-destructive focus-visible:ring-destructive font-mono text-xs"
+                      ? "border-destructive font-mono text-xs focus-visible:ring-destructive"
                       : "font-mono text-xs"
                   }
                 />
               </FormControl>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {invalid
                   ? t("CHAT.OVERRIDES.EXTRA_BODY_INVALID")
                   : t("CHAT.OVERRIDES.EXTRA_BODY_HINT")}
@@ -524,7 +524,7 @@ export function OverridesPromptFields(props: {
           name="authorNoteDepth"
           render={({ field }) => (
             <FormItem className="flex-row items-center justify-between">
-              <Label className="text-muted-foreground text-xs">
+              <Label className="text-xs text-muted-foreground">
                 {t("CHAT.OVERRIDES.AUTHOR_NOTE_DEPTH")}
               </Label>
               <FormControl>

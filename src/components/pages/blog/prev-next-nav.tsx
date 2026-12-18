@@ -16,7 +16,7 @@ export async function PrevNextNav(props: PrevNextNavProps) {
   if (!props.prev && !props.next) return null;
 
   return (
-    <nav className="border-border mt-16 grid grid-cols-1 gap-3 border-t pt-10 sm:grid-cols-2">
+    <nav className="mt-16 grid grid-cols-1 gap-3 border-t border-border pt-10 sm:grid-cols-2">
       {props.prev ? (
         <PostLink
           post={props.prev}

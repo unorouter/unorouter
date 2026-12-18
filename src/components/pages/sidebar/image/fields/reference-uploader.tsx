@@ -69,7 +69,7 @@ export function ReferenceUploader(props: Props) {
     <div className="grid gap-2">
       <Label>
         {t(props.labelKey ?? "IMAGE.REFERENCES_TITLE")}
-        <span className="text-muted-foreground ml-2 text-xs font-normal">
+        <span className="ml-2 text-xs font-normal text-muted-foreground">
           {value.length}/{cap}
         </span>
       </Label>
@@ -79,7 +79,7 @@ export function ReferenceUploader(props: Props) {
           {value.map((ref, i) => (
             <div
               key={`${ref.url}-${i}`}
-              className="bg-muted relative aspect-square overflow-hidden rounded-md"
+              className="relative aspect-square overflow-hidden rounded-md bg-muted"
             >
               <SmartImage
                 src={ref.url}
@@ -91,7 +91,7 @@ export function ReferenceUploader(props: Props) {
               <button
                 type="button"
                 onClick={() => props.onChange(value.filter((_, j) => j !== i))}
-                className="bg-background/80 hover:bg-background absolute top-1 right-1 rounded-full p-1 transition-colors"
+                className="absolute top-1 right-1 rounded-full bg-background/80 p-1 transition-colors hover:bg-background"
                 title={t("IMAGE.DELETE")}
               >
                 <Icon name="x" className="h-3 w-3" />
@@ -120,7 +120,7 @@ export function ReferenceUploader(props: Props) {
           ) : (
             <Icon name="upload" className="h-5 w-5" />
           )}
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("IMAGE.REFERENCES_DROP_HINT")}
           </p>
           <Input

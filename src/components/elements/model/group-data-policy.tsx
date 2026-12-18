@@ -96,14 +96,14 @@ function CountryFlag(props: { code: string }) {
 
   if (!Object.hasOwn(FLAG_LOADERS, props.code))
     return (
-      <span className="text-muted-foreground font-mono text-[9px] leading-none">
+      <span className="font-mono text-[9px] leading-none text-muted-foreground">
         {props.code}
       </span>
     );
   return (
     <span
       aria-hidden
-      className="bg-muted inline-block h-2.5 w-[15px] shrink-0 rounded-[2px] bg-cover bg-center"
+      className="inline-block h-2.5 w-[15px] shrink-0 rounded-[2px] bg-muted bg-cover bg-center"
       style={
         flag?.code === props.code
           ? {

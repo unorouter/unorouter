@@ -47,11 +47,11 @@ export function ConnectNudge(props: ConnectNudgeProps) {
       <div className="flex min-w-0 flex-1 items-start gap-2.5">
         <Icon
           name="shield-check"
-          className="text-primary mt-0.5 size-4 shrink-0"
+          className="mt-0.5 size-4 shrink-0 text-primary"
         />
         <div className="min-w-0">
           <p className="text-sm font-medium">{t("CONNECT_NUDGE.TITLE")}</p>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("CONNECT_NUDGE.DESCRIPTION")}
           </p>
         </div>

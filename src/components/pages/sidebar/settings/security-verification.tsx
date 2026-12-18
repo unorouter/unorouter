@@ -202,7 +202,7 @@ export function SecurityVerification(props: {
     (statusQuery.isPending && offered.some((o) => o.method === "oauth"))
   ) {
     return (
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         {t("SETTINGS.SECURITY.VERIFY.LOADING")}
       </p>
     );
@@ -210,7 +210,7 @@ export function SecurityVerification(props: {
 
   if (methodsQuery.isError) {
     return (
-      <p className="text-destructive text-sm">{methodsQuery.error.message}</p>
+      <p className="text-sm text-destructive">{methodsQuery.error.message}</p>
     );
   }
 
@@ -220,7 +220,7 @@ export function SecurityVerification(props: {
       !o.available && o.reason ? [o.reason] : [],
     );
     return (
-      <div className="text-muted-foreground space-y-1 text-sm">
+      <div className="space-y-1 text-sm text-muted-foreground">
         <p>
           {oauthOnly
             ? t("SETTINGS.SECURITY.VERIFY.OAUTH_ONLY")
@@ -237,7 +237,7 @@ export function SecurityVerification(props: {
     <div className="space-y-4">
       <div className="space-y-1">
         <p className="font-medium">{t("SETTINGS.SECURITY.VERIFY.TITLE")}</p>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           {t("SETTINGS.SECURITY.VERIFY.DESC")}
         </p>
       </div>
@@ -260,7 +260,7 @@ export function SecurityVerification(props: {
 
       {method === "oauth" ? (
         <div className="space-y-3">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {oauthNonce
               ? t("SETTINGS.SECURITY.VERIFY.OAUTH_WAITING")
               : t("SETTINGS.SECURITY.VERIFY.OAUTH_HINT")}
@@ -286,7 +286,7 @@ export function SecurityVerification(props: {
         </div>
       ) : method === "passkey" ? (
         <div className="space-y-3">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("SETTINGS.SECURITY.VERIFY.PASSKEY_HINT")}
           </p>
           <Button type="button" onClick={verifyWithPasskey} disabled={busy}>

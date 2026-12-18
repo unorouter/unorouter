@@ -119,13 +119,13 @@ export function ActiveConfigBadge() {
   if (chips.length === 0) return null;
 
   return (
-    <div className="thin-scrollbar flex min-w-0 shrink-0 items-center gap-1 overflow-x-auto border-b px-2 py-1">
+    <div className="flex min-w-0 shrink-0 thin-scrollbar items-center gap-1 overflow-x-auto border-b px-2 py-1">
       {chips.map((chip) => (
         <button
           key={`${chip.icon}:${chip.label}`}
           type="button"
           onClick={() => openSettings(true)}
-          className="bg-accent/60 text-muted-foreground hover:text-foreground hover:bg-accent inline-flex max-w-40 shrink-0 items-center gap-1 truncate rounded-full px-1.5 py-0.5 text-[11px] transition"
+          className="inline-flex max-w-40 shrink-0 items-center gap-1 truncate rounded-full bg-accent/60 px-1.5 py-0.5 text-[11px] text-muted-foreground transition hover:bg-accent hover:text-foreground"
         >
           <Icon name={chip.icon} className="size-2.5 shrink-0" />
           <span className="truncate">{chip.label}</span>
@@ -149,12 +149,12 @@ export function ConversationStats(props: { convId?: string }) {
   const renderMessages = showMessages && messageCount > 0;
   if (!renderCost && !showTokens && !renderMessages) return null;
   return (
-    <div className="text-muted-foreground pointer-events-none flex items-center justify-start gap-2 px-1 pb-1 text-[11px] tabular-nums">
-      <span className="text-foreground/60 font-medium">
+    <div className="pointer-events-none flex items-center justify-start gap-2 px-1 pb-1 text-[11px] text-muted-foreground tabular-nums">
+      <span className="font-medium text-foreground/60">
         {t("CHAT.CHAT_TOTAL")}
       </span>
       {renderCost && (
-        <span className="text-foreground/70 font-medium">
+        <span className="font-medium text-foreground/70">
           {formatPrice(data.totalCost)}
         </span>
       )}
@@ -192,7 +192,7 @@ export function CharacterBackground(props: { convId?: string }) {
         className="absolute inset-0 -z-10 bg-cover"
         style={{ backgroundImage: `url(${src})`, backgroundPosition }}
       />
-      <div className="bg-background/55 absolute inset-0 -z-10" />
+      <div className="absolute inset-0 -z-10 bg-background/55" />
       <style>{".aui-thread-root{background-color:transparent}"}</style>
     </>
   );
@@ -204,14 +204,14 @@ export function NeedsTokenGate() {
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
-      <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-full">
-        <Icon name="key" className="text-muted-foreground h-8 w-8" />
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted">
+        <Icon name="key" className="h-8 w-8 text-muted-foreground" />
       </div>
       <div className="text-center">
-        <h2 className="text-foreground text-lg font-medium">
+        <h2 className="text-lg font-medium text-foreground">
           {t("CHAT.GATE.NEEDS_TOKEN_TITLE")}
         </h2>
-        <p className="text-muted-foreground mt-1 text-sm">
+        <p className="mt-1 text-sm text-muted-foreground">
           {t("CHAT.GATE.NEEDS_TOKEN_DESC")}
         </p>
       </div>

@@ -9,7 +9,7 @@ function barColor(pct: number, lowN: boolean): string {
 
 export function RankPill(props: { rank: number }) {
   return (
-    <span className="bg-foreground text-background flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold tabular-nums">
+    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground font-mono text-xs font-semibold text-background tabular-nums">
       {props.rank}
     </span>
   );
@@ -20,7 +20,7 @@ export function RankBar(props: { pct: number; lowN?: boolean }) {
   const color = barColor(props.pct, lowN);
   return (
     <div className="flex items-center gap-3">
-      <div className="bg-muted relative h-2 flex-1 overflow-hidden rounded-xs">
+      <div className="relative h-2 flex-1 overflow-hidden rounded-xs bg-muted">
         <div
           className="absolute inset-y-0 left-0 rounded-xs"
           style={{

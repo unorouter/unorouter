@@ -92,7 +92,7 @@ export function TokenModelSelect(props: TokenModelSelectProps) {
                                     e.stopPropagation();
                                     toggle(modelName);
                                   }}
-                                  className="hover:text-foreground text-muted-foreground ml-0.5 cursor-pointer"
+                                  className="ml-0.5 cursor-pointer text-muted-foreground hover:text-foreground"
                                 >
                                   <Icon name="x" className="h-3 w-3" />
                                 </span>
@@ -100,14 +100,14 @@ export function TokenModelSelect(props: TokenModelSelectProps) {
                             );
                           })
                         ) : (
-                          <span className="text-muted-foreground text-xs">
+                          <span className="text-xs text-muted-foreground">
                             {t("TOKEN.FORM.MODEL_LIMITS_PLACEHOLDER")}
                           </span>
                         )}
                       </div>
                       <Icon
                         name="chevrons-up-down"
-                        className="text-muted-foreground h-3.5 w-3.5 shrink-0"
+                        className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
                       />
                     </Button>
                   </FormControl>
@@ -129,7 +129,7 @@ export function TokenModelSelect(props: TokenModelSelectProps) {
                           <div className="flex items-center gap-1.5">
                             <VendorIcon vendor={group.vendor} size={14} />
                             <span>{group.vendor}</span>
-                            <span className="text-muted-foreground ml-auto font-mono text-[10px]">
+                            <span className="ml-auto font-mono text-[10px] text-muted-foreground">
                               {group.models.length}
                             </span>
                           </div>
@@ -156,7 +156,7 @@ export function TokenModelSelect(props: TokenModelSelectProps) {
                               >
                                 <Icon
                                   name="check"
-                                  className="text-primary-foreground! h-4 w-4"
+                                  className="h-4 w-4 text-primary-foreground!"
                                 />
                               </div>
                               <VendorIcon

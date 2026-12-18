@@ -61,17 +61,17 @@ export async function FaqSection() {
       <h2 className="mb-8 text-2xl font-bold tracking-tight">
         {t("HOME.FAQ.TITLE", APP_VALUES)}
       </h2>
-      <div className="border-border divide-border bg-background/60 divide-y border">
+      <div className="divide-y divide-border border border-border bg-background/60">
         {entries.map((e, i) => (
           // native details keeps every answer in the HTML for the FAQPage markup
           <details key={e.question} open={i === 0} className="group">
-            <summary className="hover:bg-secondary/50 flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium transition-colors [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium transition-colors hover:bg-secondary/50 [&::-webkit-details-marker]:hidden">
               {e.question}
-              <span className="text-muted-foreground font-mono text-lg leading-none transition-transform group-open:rotate-45">
+              <span className="font-mono text-lg leading-none text-muted-foreground transition-transform group-open:rotate-45">
                 +
               </span>
             </summary>
-            <div className="text-muted-foreground px-5 pb-5 text-sm leading-relaxed">
+            <div className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
               {e.answer}
               {e.links.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-4">
@@ -79,7 +79,7 @@ export async function FaqSection() {
                     <Link
                       key={l.href}
                       href={l.href}
-                      className="text-foreground font-mono text-xs tracking-wide uppercase underline-offset-4 hover:underline"
+                      className="font-mono text-xs tracking-wide text-foreground uppercase underline-offset-4 hover:underline"
                     >
                       {t(l.label)}
                     </Link>
@@ -95,7 +95,7 @@ export async function FaqSection() {
           <Link
             key={g.key}
             href={g.href}
-            className="border-border hover:border-foreground/40 hover:bg-secondary/50 flex items-center justify-between gap-3 border px-4 py-3 font-mono text-xs transition-colors"
+            className="flex items-center justify-between gap-3 border border-border px-4 py-3 font-mono text-xs transition-colors hover:border-foreground/40 hover:bg-secondary/50"
           >
             <span>{g.label}</span>
             <span aria-hidden className="text-muted-foreground">

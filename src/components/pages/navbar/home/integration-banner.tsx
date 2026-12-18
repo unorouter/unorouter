@@ -63,16 +63,16 @@ export async function IntegrationBanner() {
   const t = await getTranslations();
 
   return (
-    <section className="border-border/50 relative border-t border-b py-12">
+    <section className="relative border-t border-b border-border/50 py-12">
       <div className="mx-auto max-w-360 px-6">
         <div className="mb-8 text-center">
-          <span className="text-muted-foreground font-mono text-[10px] tracking-[0.3em] uppercase">
+          <span className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
             {t("DOCS_INDEX.PATHS_TITLE")}
           </span>
           <h2 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
             {t("HOME.INTEGRATION.PICK_TITLE", APP_VALUES)}
           </h2>
-          <p className="text-muted-foreground mx-auto mt-2 max-w-2xl text-sm">
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
             {t("HOME.INTEGRATION.PICK_DESC", APP_VALUES)}
           </p>
         </div>
@@ -104,11 +104,11 @@ export async function IntegrationBanner() {
                     {t(card.titleKey, APP_VALUES)}
                   </h3>
                 </div>
-                <p className="text-muted-foreground font-mono text-sm leading-relaxed">
+                <p className="font-mono text-sm leading-relaxed text-muted-foreground">
                   {t(card.descKey, APP_VALUES)}
                 </p>
                 <div className="mt-auto flex items-center gap-2 pt-2">
-                  <span className="text-foreground/70 group-hover:text-foreground font-mono text-sm transition-colors">
+                  <span className="font-mono text-sm text-foreground/70 transition-colors group-hover:text-foreground">
                     {t("HOME.INTEGRATION.VIEW_GUIDE")}
                   </span>
                   <div

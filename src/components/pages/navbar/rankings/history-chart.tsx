@@ -76,7 +76,7 @@ export function RankingHistoryChart(props: {
             </BarChart>
           </ChartContainer>
         ) : (
-          <div className="text-muted-foreground flex h-full items-center justify-center text-xs">
+          <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
             {t("RANKINGS.ERROR.NO_HISTORY")}
           </div>
         )}

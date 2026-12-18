@@ -19,7 +19,7 @@ export function TermsNotice(props: TermsNoticeProps) {
   const t = useTranslations();
 
   return (
-    <p className="text-muted-foreground text-center text-xs leading-relaxed">
+    <p className="text-center text-xs leading-relaxed text-muted-foreground">
       {t.rich(MESSAGE_KEYS[props.variant], {
         terms: (chunks) => (
           <Link href="/terms" className="text-foreground hover:underline">

@@ -14,20 +14,20 @@ export async function ModelBreadcrumb(props: ModelBreadcrumbProps) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="text-muted-foreground flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wide"
+      className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wide text-muted-foreground"
     >
-      <Link href="/models" className="hover:text-foreground transition-colors">
+      <Link href="/models" className="transition-colors hover:text-foreground">
         {t("NAV.MODELS")}
       </Link>
       <Icon name="chevron-right" className="h-3 w-3 shrink-0" />
       <a
         href={props.vendorHref}
-        className="hover:text-foreground transition-colors"
+        className="transition-colors hover:text-foreground"
       >
         {vendorDisplayName(props.vendorName)}
       </a>
       <Icon name="chevron-right" className="h-3 w-3 shrink-0" />
-      <span className="text-foreground max-w-[50vw] truncate">
+      <span className="max-w-[50vw] truncate text-foreground">
         {props.modelName}
       </span>
     </nav>

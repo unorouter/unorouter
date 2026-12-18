@@ -22,14 +22,14 @@ export function FailReasonDialog(props: {
         <DialogHeader>
           <DialogTitle>{t("LOGS.DRAWING.FAIL_REASON")}</DialogTitle>
         </DialogHeader>
-        <div className="border-border/40 flex flex-col gap-2 rounded-md border p-3">
+        <div className="flex flex-col gap-2 rounded-md border border-border/40 p-3">
           <div className="flex items-center justify-between">
-            <span className="text-muted-foreground text-xs tracking-wider uppercase">
+            <span className="text-xs tracking-wider text-muted-foreground uppercase">
               {t("LOGS.DRAWING.ERROR_DETAILS")}
             </span>
             <button
               type="button"
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs"
+              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
               onClick={() => {
                 void copyText(
                   t,
@@ -42,7 +42,7 @@ export function FailReasonDialog(props: {
               {t("LOGS.DRAWING.COPY")}
             </button>
           </div>
-          <p className="text-foreground text-sm wrap-break-word whitespace-pre-wrap">
+          <p className="text-sm wrap-break-word whitespace-pre-wrap text-foreground">
             {props.failReason}
           </p>
         </div>

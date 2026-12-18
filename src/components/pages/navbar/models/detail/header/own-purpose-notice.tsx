@@ -13,10 +13,10 @@ export async function OwnPurposeNotice(props: {
     (p) => p.prompts === "none",
   ).length;
   return (
-    <div className="border-warning/40 bg-warning/10 mt-4 flex max-w-3xl items-start gap-2.5 rounded-md border px-3 py-2 text-left text-xs leading-relaxed">
-      <Icon name="brain" className="text-warning mt-0.5 h-4 w-4 shrink-0" />
+    <div className="mt-4 flex max-w-3xl items-start gap-2.5 rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-left text-xs leading-relaxed">
+      <Icon name="brain" className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
       <p className="text-foreground/75">
-        <span className="text-foreground font-semibold">
+        <span className="font-semibold text-foreground">
           {t("MODEL_PAGE.OWN_PURPOSE_TITLE")}
         </span>{" "}
         {t("MODEL_PAGE.OWN_PURPOSE_BODY_SHORT")}{" "}
@@ -27,7 +27,7 @@ export async function OwnPurposeNotice(props: {
         </span>{" "}
         <Link
           href="/privacy"
-          className="text-foreground hover:text-warning font-medium underline underline-offset-2"
+          className="font-medium text-foreground underline underline-offset-2 hover:text-warning"
         >
           {t("CONSENT.PRIVACY_LINK")}
         </Link>

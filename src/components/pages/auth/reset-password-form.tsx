@@ -39,10 +39,10 @@ export function ResetPasswordForm(props: Props) {
         title={t("AUTH.RESET_PASSWORD.TITLE")}
         description={t("AUTH.RESET_PASSWORD.INVALID_LINK")}
       >
-        <p className="text-muted-foreground text-center text-sm">
+        <p className="text-center text-sm text-muted-foreground">
           <Link
             href="/forgot-password"
-            className="text-foreground font-medium hover:underline"
+            className="font-medium text-foreground hover:underline"
           >
             {t("AUTH.RESET_PASSWORD.REQUEST_NEW_LINK")}
           </Link>
@@ -59,10 +59,10 @@ export function ResetPasswordForm(props: Props) {
       <div className="space-y-6">
         {password ? (
           <div className="space-y-4">
-            <p className="text-muted-foreground text-center text-sm">
+            <p className="text-center text-sm text-muted-foreground">
               {t("AUTH.RESET_PASSWORD.SAVE_PASSWORD")}
             </p>
-            <div className="border-border/60 bg-background/60 flex items-center justify-between gap-2 rounded-2xl border px-4 py-3">
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-border/60 bg-background/60 px-4 py-3">
               <code className="font-mono text-sm break-all">{password}</code>
               <CopyButton text={password} />
             </div>
@@ -78,7 +78,7 @@ export function ResetPasswordForm(props: Props) {
           </div>
         ) : (
           <div className="space-y-4">
-            <p className="text-muted-foreground text-center text-sm">
+            <p className="text-center text-sm text-muted-foreground">
               {props.email}
             </p>
 

@@ -116,9 +116,9 @@ export function LogDetailsDialog(props: {
             />
           )}
 
-          <div className="border-border/40 flex flex-col gap-2 rounded-md border p-3">
+          <div className="flex flex-col gap-2 rounded-md border border-border/40 p-3">
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-xs tracking-wider uppercase">
+              <span className="text-xs tracking-wider text-muted-foreground uppercase">
                 {t("LOGS.DETAILS_DIALOG.PRICING")}
               </span>
               <Badge variant="secondary" className="font-mono text-[10px]">
@@ -156,14 +156,14 @@ export function LogDetailsDialog(props: {
                 )}
               </>
             ) : (
-              <span className="text-muted-foreground text-xs">
+              <span className="text-xs text-muted-foreground">
                 {t("LOGS.DETAILS_DIALOG.NO_PRICING")}
               </span>
             )}
           </div>
 
-          <div className="border-border/40 flex flex-col gap-2 rounded-md border p-3">
-            <span className="text-muted-foreground text-xs tracking-wider uppercase">
+          <div className="flex flex-col gap-2 rounded-md border border-border/40 p-3">
+            <span className="text-xs tracking-wider text-muted-foreground uppercase">
               {t("LOGS.DETAILS_DIALOG.USAGE")}
             </span>
             <PriceRow
@@ -194,11 +194,11 @@ export function LogDetailsDialog(props: {
           </div>
 
           {log.content && (
-            <div className="border-border/40 flex flex-col gap-1 rounded-md border p-3">
-              <span className="text-muted-foreground text-xs tracking-wider uppercase">
+            <div className="flex flex-col gap-1 rounded-md border border-border/40 p-3">
+              <span className="text-xs tracking-wider text-muted-foreground uppercase">
                 {t("LOGS.DETAIL.LOG_DETAILS")}
               </span>
-              <p className="text-foreground text-xs wrap-break-word whitespace-pre-wrap">
+              <p className="text-xs wrap-break-word whitespace-pre-wrap text-foreground">
                 {log.content}
               </p>
             </div>
@@ -217,15 +217,15 @@ function DetailRow(props: {
   const t = useTranslations();
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="text-muted-foreground text-xs">{props.label}</span>
+      <span className="text-xs text-muted-foreground">{props.label}</span>
       <div className="flex min-w-0 items-center gap-1.5">
-        <span className="text-foreground truncate font-mono text-xs">
+        <span className="truncate font-mono text-xs text-foreground">
           {props.value}
         </span>
         {props.copyable && (
           <button
             type="button"
-            className="text-muted-foreground hover:text-foreground shrink-0"
+            className="shrink-0 text-muted-foreground hover:text-foreground"
             onClick={() => {
               void copyText(t, props.value, t("COMMON.COPIED_CLIPBOARD"));
             }}
@@ -242,7 +242,7 @@ function PriceRow(props: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between text-xs">
       <span className="text-muted-foreground">{props.label}</span>
-      <span className="text-foreground font-mono tabular-nums">
+      <span className="font-mono text-foreground tabular-nums">
         {props.value}
       </span>
     </div>

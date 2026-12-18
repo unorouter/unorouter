@@ -79,7 +79,7 @@ export const ReasoningMarkdown = () => (
   <MarkdownTextPrimitive
     preprocess={unwrapFence}
     remarkPlugins={[[remarkGfm, { singleTilde: false }], remarkBreaks]}
-    className="aui-md text-muted-foreground text-xs"
+    className="aui-md text-xs text-muted-foreground"
     components={reasoningComponents}
   />
 );

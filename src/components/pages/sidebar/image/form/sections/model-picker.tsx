@@ -87,7 +87,7 @@ export function ModelPicker(props: Props) {
             {t("IMAGE.FREE_BADGE")}
           </span>
         ) : (
-          <span className="text-muted-foreground shrink-0 text-xs">
+          <span className="shrink-0 text-xs text-muted-foreground">
             {fixedPrice > 0
               ? renderQuota(dollarsToQuota(fixedPrice), 2)
               : t("IMAGE.PRICING_RATIO_BASED")}
@@ -96,7 +96,7 @@ export function ModelPicker(props: Props) {
         {disabled && (
           <Icon
             name="lock"
-            className="text-muted-foreground ml-1 h-3 w-3 shrink-0"
+            className="ml-1 h-3 w-3 shrink-0 text-muted-foreground"
           />
         )}
       </CommandItem>
@@ -122,7 +122,7 @@ export function ModelPicker(props: Props) {
     >
       <span className="min-w-0 flex-1 truncate">{c.name}</span>
       {c.architecture && (
-        <span className="text-muted-foreground shrink-0 text-[10px] uppercase">
+        <span className="shrink-0 text-[10px] text-muted-foreground uppercase">
           {c.architecture}
         </span>
       )}
@@ -148,7 +148,7 @@ export function ModelPicker(props: Props) {
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className="border-input bg-background ring-offset-background hover:bg-accent hover:text-accent-foreground flex h-9 w-full items-center justify-between rounded-md border px-3 text-sm">
+      <PopoverTrigger className="flex h-9 w-full items-center justify-between rounded-md border border-input bg-background px-3 text-sm ring-offset-background hover:bg-accent hover:text-accent-foreground">
         <span className="flex min-w-0 items-center gap-2">
           {props.selected.vendor && (
             <VendorIcon vendor={props.selected.vendor} size={16} />
@@ -159,7 +159,7 @@ export function ModelPicker(props: Props) {
         </span>
         <Icon
           name="chevrons-up-down"
-          className="text-muted-foreground ml-2 h-4 w-4 shrink-0"
+          className="ml-2 h-4 w-4 shrink-0 text-muted-foreground"
         />
       </PopoverTrigger>
       <PopoverContent className="w-(--anchor-width) p-0" align="start">

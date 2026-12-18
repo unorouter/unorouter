@@ -177,7 +177,7 @@ export function Setup2FADialog(props: {
 
         {step === "verify" && (
           <div className="space-y-4">
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               {t("SETTINGS.SECURITY.TWO_FACTOR_DESC")}
             </p>
             <SecurityVerification
@@ -203,7 +203,7 @@ export function Setup2FADialog(props: {
 
             <div className="space-y-2">
               <Label>{t("SETTINGS.SECURITY.MANUAL_ENTRY")}</Label>
-              <div className="bg-muted flex items-center justify-between rounded-md p-2">
+              <div className="flex items-center justify-between rounded-md bg-muted p-2">
                 <code className="text-xs break-all">{setupData.secret}</code>
                 <Button
                   variant="ghost"
@@ -231,10 +231,10 @@ export function Setup2FADialog(props: {
                   {t("SETTINGS.SECURITY.COPY_TOKEN")}
                 </Button>
               </div>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {t("SETTINGS.SECURITY.BACKUP_CODES_DESC")}
               </p>
-              <div className="bg-muted grid grid-cols-2 gap-1 rounded-md p-3">
+              <div className="grid grid-cols-2 gap-1 rounded-md bg-muted p-3">
                 {setupData.backup_codes.map((backupCode) => (
                   <code key={backupCode} className="text-xs">
                     {backupCode}

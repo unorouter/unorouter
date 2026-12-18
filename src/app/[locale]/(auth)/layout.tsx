@@ -29,27 +29,27 @@ export default async function AuthLayout(props: Props) {
   return (
     <LanguageProvider scope="(auth)">
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <main className="from-background via-muted to-background flex min-h-dvh flex-col items-center justify-center bg-linear-to-br px-4 py-12">
-          <div className="animate-slide-up mb-8 flex items-center gap-2">
+        <main className="flex min-h-dvh flex-col items-center justify-center bg-linear-to-br from-background via-muted to-background px-4 py-12">
+          <div className="mb-8 flex animate-slide-up items-center gap-2">
             <Link href="/" className="flex items-center gap-2">
               <LogoImage width={36} height={36} priority />
-              <CompanyName className="text-foreground font-mono text-xl" />
+              <CompanyName className="font-mono text-xl text-foreground" />
             </Link>
           </div>
 
           {props.children}
 
-          <p className="text-muted-foreground animate-fade-in mt-8 text-center text-xs">
+          <p className="mt-8 animate-fade-in text-center text-xs text-muted-foreground">
             <Link
               href="/terms"
-              className="hover:text-foreground transition-colors"
+              className="transition-colors hover:text-foreground"
             >
               {t("FOOTER.LEGAL_TERMS")}
             </Link>
             {" / "}
             <Link
               href="/privacy"
-              className="hover:text-foreground transition-colors"
+              className="transition-colors hover:text-foreground"
             >
               {t("FOOTER.LEGAL_PRIVACY")}
             </Link>

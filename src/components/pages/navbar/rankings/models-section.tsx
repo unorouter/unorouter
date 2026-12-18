@@ -31,22 +31,22 @@ export function ModelsSection(props: ModelsSectionProps) {
   const modelNames = orderedModels.map((m) => m.name);
 
   return (
-    <section className="bg-card overflow-hidden rounded-lg border">
+    <section className="overflow-hidden rounded-lg border bg-card">
       <header className="flex items-start justify-between gap-4 px-5 py-4">
         <div className="min-w-0 flex-1">
-          <h2 className="text-foreground inline-flex items-center gap-2 text-base font-semibold">
-            <Icon name="chart-column" className="text-primary size-4" />
+          <h2 className="inline-flex items-center gap-2 text-base font-semibold text-foreground">
+            <Icon name="chart-column" className="size-4 text-primary" />
             {t("RANKINGS.MODELS.TITLE")}
           </h2>
-          <p className="text-muted-foreground mt-1 text-sm">
+          <p className="mt-1 text-sm text-muted-foreground">
             {t(periodDescriptionKey("models", props.period))}
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <div className="text-foreground font-mono text-2xl font-semibold tabular-nums">
+          <div className="font-mono text-2xl font-semibold text-foreground tabular-nums">
             {fmtTokens(totalTokens)}
           </div>
-          <div className="text-muted-foreground text-[10px] font-medium tracking-widest uppercase">
+          <div className="text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
             {t("RANKINGS.MODELS.TOKENS_SUFFIX")}
           </div>
         </div>
@@ -84,16 +84,16 @@ export function ModelsSection(props: ModelsSectionProps) {
 
       <div className="border-t">
         <header className="px-5 pt-4 pb-2">
-          <h3 className="text-foreground inline-flex items-center gap-2 text-sm font-semibold">
+          <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
             <Icon name="trophy" className="size-3.5 text-amber-500" />
             {t("RANKINGS.MODELS.LEADERBOARD_TITLE")}
           </h3>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {t("RANKINGS.MODELS.LEADERBOARD_SUBTITLE")}
           </p>
         </header>
         {props.rows.length === 0 ? (
-          <div className="text-muted-foreground px-5 py-8 text-center text-sm">
+          <div className="px-5 py-8 text-center text-sm text-muted-foreground">
             {t("RANKINGS.MODELS.EMPTY")}
           </div>
         ) : (

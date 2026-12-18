@@ -28,7 +28,7 @@ function getIcon(vendor: string): IconComponent | null {
 
   const Icon: IconComponent = dynamic(LOADERS[key], {
     loading: () => (
-      <span className="bg-muted/50 inline-block size-full rounded-sm" />
+      <span className="inline-block size-full rounded-sm bg-muted/50" />
     ),
   });
   cache.set(vendor, Icon);
@@ -55,7 +55,7 @@ export function VendorIcon(props: VendorIconProps) {
   if (!Icon) {
     return (
       <span
-        className={`bg-muted text-muted-foreground inline-flex shrink-0 items-center justify-center rounded font-mono text-[10px] font-bold ${props.className ?? ""}`}
+        className={`inline-flex shrink-0 items-center justify-center rounded bg-muted font-mono text-[10px] font-bold text-muted-foreground ${props.className ?? ""}`}
         style={{ width: size, height: size }}
       >
         {props.vendor.charAt(0).toUpperCase()}

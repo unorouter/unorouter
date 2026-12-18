@@ -21,8 +21,8 @@ function Slider({
       {...props}
     >
       <SliderPrimitive.Control className="relative flex h-5 w-full items-center">
-        <SliderPrimitive.Track className="bg-muted relative h-1.5 w-full grow overflow-hidden rounded-full">
-          <SliderPrimitive.Indicator className="bg-primary absolute h-full" />
+        <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-muted">
+          <SliderPrimitive.Indicator className="absolute h-full bg-primary" />
         </SliderPrimitive.Track>
         {/* A range value renders one thumb per handle; a scalar keeps the single thumb. */}
         {thumbValues ? (
@@ -32,14 +32,14 @@ function Slider({
               index={index}
               aria-label={ariaLabel}
               data-slot="slider-thumb"
-              className="border-primary bg-background ring-ring/50 block size-4 shrink-0 rounded-full border-2 shadow-sm transition-shadow focus-visible:ring-4 focus-visible:outline-hidden disabled:opacity-50"
+              className="block size-4 shrink-0 rounded-full border-2 border-primary bg-background shadow-sm ring-ring/50 transition-shadow focus-visible:ring-4 focus-visible:outline-hidden disabled:opacity-50"
             />
           ))
         ) : (
           <SliderPrimitive.Thumb
             aria-label={ariaLabel}
             data-slot="slider-thumb"
-            className="border-primary bg-background ring-ring/50 block size-4 shrink-0 rounded-full border-2 shadow-sm transition-shadow focus-visible:ring-4 focus-visible:outline-hidden disabled:opacity-50"
+            className="block size-4 shrink-0 rounded-full border-2 border-primary bg-background shadow-sm ring-ring/50 transition-shadow focus-visible:ring-4 focus-visible:outline-hidden disabled:opacity-50"
           />
         )}
       </SliderPrimitive.Control>

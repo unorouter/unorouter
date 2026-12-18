@@ -17,7 +17,7 @@ export async function PartnerProgramContent() {
 
   return (
     <>
-      <p className="text-muted-foreground mt-12 text-sm">{k("P_INTRO")}</p>
+      <p className="mt-12 text-sm text-muted-foreground">{k("P_INTRO")}</p>
       <DocSection id="how-to-join" title={k("H_HOW_TO_JOIN")}>
         <ol className="list-decimal space-y-2 pl-5">
           <li>

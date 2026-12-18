@@ -21,12 +21,12 @@ function SectionFallback(props: FallbackProps) {
   const t = useTranslations();
 
   return (
-    <div className="chat-shell-reveal border-destructive/20 bg-destructive/5 flex items-center gap-3 rounded-lg border p-4">
+    <div className="chat-shell-reveal flex items-center gap-3 rounded-lg border border-destructive/20 bg-destructive/5 p-4">
       <Icon
         name="triangle-alert"
-        className="text-destructive h-4 w-4 shrink-0"
+        className="h-4 w-4 shrink-0 text-destructive"
       />
-      <span className="text-muted-foreground text-sm">
+      <span className="text-sm text-muted-foreground">
         {t("MAIN.ERROR.SECTION_LOAD_FAILED")}
       </span>
       <Button

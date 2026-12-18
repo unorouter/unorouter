@@ -13,7 +13,7 @@ export async function TrendingModels() {
 
   return (
     <section className="mt-16">
-      <h2 className="text-muted-foreground mb-4 font-mono text-[10px] tracking-widest uppercase">
+      <h2 className="mb-4 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
         {t("BLOG.TRENDING_MODELS")}
       </h2>
       <div className="flex flex-wrap gap-2">
@@ -22,7 +22,7 @@ export async function TrendingModels() {
             key={m.model_name}
             href={modelHref(m.model_name, m.vendor)}
             prefetch={false}
-            className="hover:bg-muted/50 inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs transition-colors"
+            className="inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs transition-colors hover:bg-muted/50"
           >
             <VendorIcon vendor={m.vendor_icon || m.vendor} size={16} />
             {m.model_name}

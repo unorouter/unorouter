@@ -32,19 +32,19 @@ export function SupportedParameters(props: Props) {
 
   return (
     <div className="overflow-x-auto">
-      <p className="text-muted-foreground mb-2 text-xs">
+      <p className="mb-2 text-xs text-muted-foreground">
         {t("MODELS.DETAIL.PARAMS_HINT")}
       </p>
       <Table className="text-sm">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            <TableHead className="text-muted-foreground h-9 text-[10px] tracking-wider uppercase">
+            <TableHead className="h-9 text-[10px] tracking-wider text-muted-foreground uppercase">
               {t("MODELS.DETAIL.PARAMETER")}
             </TableHead>
-            <TableHead className="text-muted-foreground h-9 w-40 text-[10px] tracking-wider uppercase">
+            <TableHead className="h-9 w-40 text-[10px] tracking-wider text-muted-foreground uppercase">
               {t("MODELS.DETAIL.SUPPORT_HEADER")}
             </TableHead>
-            <TableHead className="text-muted-foreground h-9 text-right text-[10px] tracking-wider uppercase">
+            <TableHead className="h-9 text-right text-[10px] tracking-wider text-muted-foreground uppercase">
               {t("MODELS.DETAIL.DEFAULT")}
             </TableHead>
           </TableRow>

@@ -73,7 +73,7 @@ export function BlogList(props: BlogListProps) {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 md:gap-4">
-        <p className="text-muted-foreground font-mono text-sm">
+        <p className="font-mono text-sm text-muted-foreground">
           {t("BLOG.POSTS_COUNT", { count: filter.filtered.length })}
         </p>
         {filter.hasActiveFilters && (
@@ -92,7 +92,7 @@ export function BlogList(props: BlogListProps) {
         <div className="relative flex-1">
           <Icon
             name="search"
-            className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+            className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             placeholder={t("BLOG.SEARCH_PLACEHOLDER")}
@@ -132,11 +132,11 @@ export function BlogList(props: BlogListProps) {
       </div>
 
       {filter.filtered.length === 0 ? (
-        <div className="text-muted-foreground py-24 text-center">
+        <div className="py-24 text-center text-muted-foreground">
           {t("BLOG.EMPTY_FILTERED")}
         </div>
       ) : (
-        <ul className="border-border divide-border divide-y border-y">
+        <ul className="divide-y divide-border border-y border-border">
           {ordered.map((post, index) => {
             const theme = getBlogTheme(post.category);
             const minutes = estimateReadingMinutes(post.wordCount);
@@ -153,7 +153,7 @@ export function BlogList(props: BlogListProps) {
                     pathname: "/blog/[slug]",
                     params: { slug: post.slug },
                   }}
-                  className="group hover:bg-muted/30 relative block px-1 py-8 transition-colors sm:px-4"
+                  className="group relative block px-1 py-8 transition-colors hover:bg-muted/30 sm:px-4"
                 >
                   <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                     <div
@@ -166,7 +166,7 @@ export function BlogList(props: BlogListProps) {
                     </div>
 
                     <div className="flex-1">
-                      <div className="text-muted-foreground mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs tracking-wider uppercase">
+                      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs tracking-wider text-muted-foreground uppercase">
                         <span
                           className={cn(
                             "inline-flex items-center gap-2 rounded-sm border px-2 py-0.5",
@@ -205,10 +205,10 @@ export function BlogList(props: BlogListProps) {
                         )}
                       </div>
 
-                      <h2 className="group-hover:text-primary mb-3 text-2xl font-semibold tracking-tight transition-colors md:text-3xl">
+                      <h2 className="mb-3 text-2xl font-semibold tracking-tight transition-colors group-hover:text-primary md:text-3xl">
                         {post.title}
                       </h2>
-                      <p className="text-muted-foreground max-w-2xl leading-relaxed">
+                      <p className="max-w-2xl leading-relaxed text-muted-foreground">
                         {post.description}
                       </p>
 

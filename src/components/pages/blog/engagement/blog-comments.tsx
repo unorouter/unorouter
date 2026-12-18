@@ -69,7 +69,7 @@ export function BlogEngagement(props: { slug: string }) {
       <BlogReactions slug={props.slug} signedIn={thread.signedIn} />
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-foreground text-xl font-semibold">
+        <h2 className="text-xl font-semibold text-foreground">
           {t("BLOG_ENGAGE.COMMENTS_TITLE", { count: visibleCount })}
         </h2>
         <div role="tablist" className="flex flex-wrap items-center gap-1">
@@ -99,11 +99,11 @@ export function BlogEngagement(props: { slug: string }) {
 
       <div className="mt-8 space-y-5">
         {query.isLoading ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("BLOG_ENGAGE.LOADING")}
           </p>
         ) : (thread.byParent.get(null) ?? []).length === 0 ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("BLOG_ENGAGE.EMPTY")}
           </p>
         ) : (
@@ -134,8 +134,8 @@ function Composer(props: {
 
   if (!props.signedIn) {
     return (
-      <div className="border-border flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed px-4 py-3">
-        <span className="text-muted-foreground text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-border px-4 py-3">
+        <span className="text-sm text-muted-foreground">
           {t("BLOG_ENGAGE.LOGIN_TO_COMMENT")}
         </span>
         <Button type="button" size="sm" onClick={() => loginRedirect()}>
@@ -238,7 +238,7 @@ function CommentNode(props: {
             className="h-3.5 w-3.5"
           />
         </button>
-        <span className="text-foreground font-medium">
+        <span className="font-medium text-foreground">
           {comment.removed ? t("BLOG_ENGAGE.REMOVED") : comment.authorName}
         </span>
         <span className="text-muted-foreground">
@@ -268,7 +268,7 @@ function CommentNode(props: {
           </p>
 
           {!comment.removed && (
-            <div className="text-muted-foreground mt-1.5 flex items-center gap-1 text-xs">
+            <div className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
               <button
                 type="button"
                 aria-label={t("BLOG_ENGAGE.UPVOTE")}
@@ -305,7 +305,7 @@ function CommentNode(props: {
                     ? setReplying(!replying)
                     : loginRedirect()
                 }
-                className="hover:text-foreground ml-2 inline-flex items-center gap-1 rounded px-1 py-0.5"
+                className="ml-2 inline-flex items-center gap-1 rounded px-1 py-0.5 hover:text-foreground"
               >
                 <Icon name="message-square" className="h-3.5 w-3.5" />
                 {t("BLOG_ENGAGE.REPLY")}
@@ -317,7 +317,7 @@ function CommentNode(props: {
                   onClick={() =>
                     hide.mutate({ id: comment.id, hidden: !comment.hidden })
                   }
-                  className="hover:text-foreground ml-2 inline-flex items-center gap-1 rounded px-1 py-0.5"
+                  className="ml-2 inline-flex items-center gap-1 rounded px-1 py-0.5 hover:text-foreground"
                 >
                   <Icon
                     name={comment.hidden ? "eye" : "eye-off"}

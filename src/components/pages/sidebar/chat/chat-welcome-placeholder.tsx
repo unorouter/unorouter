@@ -3,10 +3,10 @@ import { getTranslations } from "next-intl/server";
 export async function ChatWelcomePlaceholder() {
   const t = await getTranslations();
   return (
-    <div className="chat-welcome-placeholder bg-background pointer-events-none absolute inset-0 z-10 flex flex-col">
+    <div className="chat-welcome-placeholder pointer-events-none absolute inset-0 z-10 flex flex-col bg-background">
       <div className="flex flex-1 flex-col items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-full">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -23,10 +23,10 @@ export async function ChatWelcomePlaceholder() {
             </svg>
           </div>
           <div className="text-center">
-            <h1 className="text-foreground text-lg font-semibold">
+            <h1 className="text-lg font-semibold text-foreground">
               {t("CHAT.EMPTY_TITLE")}
             </h1>
-            <p className="text-muted-foreground mt-1 text-sm">
+            <p className="mt-1 text-sm text-muted-foreground">
               {t("CHAT.EMPTY_DESCRIPTION")}
             </p>
           </div>
@@ -34,8 +34,8 @@ export async function ChatWelcomePlaceholder() {
       </div>
       {/* Composer skeleton: same width/radius/padding as the real shell. */}
       <div className="mx-auto w-full max-w-176 px-4 pb-[max(--spacing(1),env(safe-area-inset-bottom))] md:pb-[max(--spacing(2.5),env(safe-area-inset-bottom))]">
-        <div className="bg-background flex w-full flex-col gap-2 rounded-3xl border p-2.5">
-          <p className="text-muted-foreground/80 px-1.75 py-1 text-sm">
+        <div className="flex w-full flex-col gap-2 rounded-3xl border bg-background p-2.5">
+          <p className="px-1.75 py-1 text-sm text-muted-foreground/80">
             {t("CHAT.INPUT_PLACEHOLDER")}
           </p>
           <div className="h-8" />

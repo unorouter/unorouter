@@ -104,7 +104,7 @@ export function ModelNameCell(props: {
         <Tooltip>
           <TooltipTrigger
             render={
-              <span className="text-muted-foreground/70 hover:text-muted-foreground flex shrink-0 items-center" />
+              <span className="flex shrink-0 items-center text-muted-foreground/70 hover:text-muted-foreground" />
             }
           >
             <Icon name="circle-help" className="h-3.5 w-3.5" />

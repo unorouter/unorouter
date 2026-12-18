@@ -9,7 +9,8 @@ import { useEffect, useState } from "react";
 // On an iPhone over LTE that was the difference between the page coming up
 // and the user giving up.
 let clipTokenizerPromise:
-  Promise<{ encode: (text: string) => unknown[] }> | undefined;
+  | Promise<{ encode: (text: string) => unknown[] }>
+  | undefined;
 const clipTokenizer = () =>
   (clipTokenizerPromise ??= import("@huggingface/transformers").then((m) =>
     m.CLIPTokenizer.from_pretrained("Xenova/clip-vit-base-patch32"),
@@ -32,7 +33,7 @@ export function TokenEstimate(props: { text: string }) {
   }, [props.text]);
   if (!props.text.trim() || count === 0) return null;
   return (
-    <p className="text-muted-foreground mt-1 text-xs">
+    <p className="mt-1 text-xs text-muted-foreground">
       {t("IMAGE.TOKEN_COUNT", { count })}
     </p>
   );

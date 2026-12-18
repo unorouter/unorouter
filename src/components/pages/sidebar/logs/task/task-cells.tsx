@@ -100,7 +100,7 @@ export function TaskProgressCell(props: CellContext<TableFeats, TaskRow>) {
   const log = props.row.original;
   if (!log.progress) return EMPTY;
   return (
-    <span className="border-border/40 bg-muted/30 inline-flex items-center rounded-md border px-1.5 py-0.5 font-mono text-[11px] tabular-nums">
+    <span className="inline-flex items-center rounded-md border border-border/40 bg-muted/30 px-1.5 py-0.5 font-mono text-[11px] tabular-nums">
       {log.progress}
     </span>
   );
@@ -117,7 +117,7 @@ export function TaskDetailsCell(props: CellContext<TableFeats, TaskRow>) {
       <button
         type="button"
         onClick={() => ctx?.openAudio(log)}
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs"
+        className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
       >
         <Icon name="music" className="size-3.5" />
         {t("LOGS.TASK.PLAY_AUDIO")}
@@ -135,7 +135,7 @@ export function TaskDetailsCell(props: CellContext<TableFeats, TaskRow>) {
         href={log.fail_reason}
         target="_blank"
         rel="noreferrer"
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs"
+        className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
       >
         <Icon name="external-link" className="size-3.5" />
         {t("LOGS.TASK.OPEN_VIDEO")}
@@ -175,12 +175,12 @@ export function TaskAudioPreviewDialog(props: {
           // eslint-disable-next-line jsx-a11y/media-has-caption
           <audio controls src={props.url} className="w-full" />
         ) : (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("LOGS.TASK.AUDIO_NOT_READY")}
           </p>
         )}
         {props.taskId && (
-          <p className="text-muted-foreground font-mono text-[11px]">
+          <p className="font-mono text-[11px] text-muted-foreground">
             {props.taskId}
           </p>
         )}

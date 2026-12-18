@@ -183,7 +183,7 @@ export function LoginForm() {
                       ? t("AUTH.FORM.USERNAME_OR_EMAIL_PLACEHOLDER")
                       : t("AUTH.FORM.USERNAME_PLACEHOLDER")
                   }
-                  className="border-border/60 bg-background/60 h-11 rounded-2xl px-4"
+                  className="h-11 rounded-2xl border-border/60 bg-background/60 px-4"
                 />
                 <MyFormInput
                   control={form.control}
@@ -193,12 +193,12 @@ export function LoginForm() {
                   type="password"
                   autoComplete="current-password"
                   placeholder={t("AUTH.FORM.PASSWORD_PLACEHOLDER")}
-                  className="border-border/60 bg-background/60 h-11 rounded-2xl px-4"
+                  className="h-11 rounded-2xl border-border/60 bg-background/60 px-4"
                 />
                 <div className="flex justify-end">
                   <Link
                     href="/forgot-password"
-                    className="text-muted-foreground hover:text-foreground text-xs hover:underline"
+                    className="text-xs text-muted-foreground hover:text-foreground hover:underline"
                   >
                     {t("AUTH.FORGOT_PASSWORD.LINK")}
                   </Link>
@@ -217,7 +217,7 @@ export function LoginForm() {
                 )}
 
               {formError && (
-                <p className="text-destructive text-center text-xs font-medium">
+                <p className="text-center text-xs font-medium text-destructive">
                   {formError}
                 </p>
               )}
@@ -264,11 +264,11 @@ export function LoginForm() {
           />
         )}
 
-        <p className="text-muted-foreground text-center text-sm">
+        <p className="text-center text-sm text-muted-foreground">
           {t("AUTH.DONT_HAVE_ACCOUNT")}{" "}
           <Link
             href="/register"
-            className="text-foreground font-medium hover:underline"
+            className="font-medium text-foreground hover:underline"
           >
             {t("AUTH.REGISTER.BUTTON")}
           </Link>

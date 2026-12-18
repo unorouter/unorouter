@@ -186,7 +186,7 @@ export function AdetailerSection(props: Props) {
               format={(x) => x.toFixed(2)}
             />
           </div>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("IMAGE.ADETAILER_HINT")}
           </p>
         </div>

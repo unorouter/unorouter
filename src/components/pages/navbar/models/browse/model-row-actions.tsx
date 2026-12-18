@@ -34,7 +34,7 @@ export function ModelRowActions(props: { model: PricingCatalogModel }) {
               variant="ghost"
               size="icon-sm"
               aria-label={t("MODELS.ACTIONS.OPEN_MENU")}
-              className="data-popup-open:bg-muted h-7 w-7"
+              className="h-7 w-7 data-popup-open:bg-muted"
               onClick={(e) => e.stopPropagation()}
             />
           }
@@ -48,7 +48,7 @@ export function ModelRowActions(props: { model: PricingCatalogModel }) {
           >
             <Icon
               name="external-link"
-              className="text-muted-foreground mr-2 h-3.5 w-3.5"
+              className="mr-2 h-3.5 w-3.5 text-muted-foreground"
             />
             {t("MODELS.VIEW_DETAILS")}
           </DropdownMenuItem>
@@ -62,7 +62,7 @@ export function ModelRowActions(props: { model: PricingCatalogModel }) {
             >
               <Icon
                 name="message-circle"
-                className="text-muted-foreground mr-2 h-3.5 w-3.5"
+                className="mr-2 h-3.5 w-3.5 text-muted-foreground"
               />
               {t("MODELS.OPEN_IN_CHAT")}
             </DropdownMenuItem>
@@ -91,7 +91,7 @@ export function ModelRowActions(props: { model: PricingCatalogModel }) {
           >
             <Icon
               name="clipboard-copy"
-              className="text-muted-foreground mr-2 h-3.5 w-3.5"
+              className="mr-2 h-3.5 w-3.5 text-muted-foreground"
             />
             {t("MODELS.ACTIONS.COPY_NAME")}
           </DropdownMenuItem>

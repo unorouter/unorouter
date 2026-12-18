@@ -65,7 +65,7 @@ export function UptimeSection(props: Props) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="text-muted-foreground flex flex-wrap items-baseline gap-x-4 gap-y-0.5 font-mono text-[11px]">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 font-mono text-[11px] text-muted-foreground">
         <span title={t("MODELS.DETAIL.STAT_UPTIME_HINT")}>
           {t("MODELS.DETAIL.STAT_UPTIME")}{" "}
           <span
@@ -81,12 +81,12 @@ export function UptimeSection(props: Props) {
           {t("MODELS.DETAIL.STAT_WINDOW")}{" "}
           <span className="text-foreground/80">{windowLabel}</span>
         </span>
-        <span className="text-muted-foreground/70 text-[10px]">
+        <span className="text-[10px] text-muted-foreground/70">
           {t("MODELS.DETAIL.STAT_UPTIME_HINT")}
         </span>
       </div>
 
-      <div className="border-border rounded-md border px-2 py-1.5 [&_[data-slot=status-bar]]:h-6">
+      <div className="rounded-md border border-border px-2 py-1.5 [&_[data-slot=status-bar]]:h-6">
         <StatusBlocksI18n>
           <StatusBar data={series} />
         </StatusBlocksI18n>

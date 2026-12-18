@@ -85,7 +85,7 @@ export function BackupCard() {
             <span className="font-medium">
               {t("SETTINGS.BACKUP.LAST_BACKUP")}
             </span>
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {state?.lastBackupAt
                 ? new Date(state.lastBackupAt).toLocaleString(locale)
                 : t("CHAT.BACKUP_NOTICE_NEVER")}
@@ -129,7 +129,7 @@ export function BackupCard() {
             <span className="font-medium">
               {t("SETTINGS.BACKUP.PERSISTENT")}
             </span>
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {persistedQuery.data
                 ? t("SETTINGS.BACKUP.PERSISTENT_YES")
                 : t("SETTINGS.BACKUP.PERSISTENT_NO")}

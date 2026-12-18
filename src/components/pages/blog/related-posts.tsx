@@ -20,7 +20,7 @@ export async function RelatedPosts(props: RelatedPostsProps) {
 
   return (
     <section className="mt-16">
-      <div className="text-muted-foreground mb-6 font-mono text-[10px] tracking-widest uppercase">
+      <div className="mb-6 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
         {t("BLOG.RELATED")}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -66,7 +66,7 @@ export async function RelatedPosts(props: RelatedPostsProps) {
                 )}
               </div>
               <div className="flex flex-col gap-3 p-5">
-                <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] tracking-widest uppercase">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
                   <span className={theme.text}>{categoryLabel}</span>
                   <span>·</span>
                   <time dateTime={post.date}>
@@ -80,10 +80,10 @@ export async function RelatedPosts(props: RelatedPostsProps) {
                   <span>·</span>
                   <span>{t("BLOG.READ_TIME", { minutes })}</span>
                 </div>
-                <div className="group-hover:text-primary line-clamp-2 font-semibold tracking-tight transition-colors">
+                <div className="line-clamp-2 font-semibold tracking-tight transition-colors group-hover:text-primary">
                   {tr.title}
                 </div>
-                <p className="text-muted-foreground line-clamp-2 text-sm">
+                <p className="line-clamp-2 text-sm text-muted-foreground">
                   {tr.description}
                 </p>
               </div>

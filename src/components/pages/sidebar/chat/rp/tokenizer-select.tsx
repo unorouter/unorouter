@@ -39,7 +39,7 @@ export function TokenizerSelect(props: {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <select
-        className="border-input bg-background h-8 rounded-md border px-2 text-xs"
+        className="h-8 rounded-md border border-input bg-background px-2 text-xs"
         value={isHf ? "hf-custom" : stored}
         onChange={(e) =>
           props.onChange(

@@ -44,12 +44,12 @@ export function ConsentForm(props: ConsentFormProps) {
     return (
       <GlassAuthCard title={t("AUTH.CONSENT.INVALID_TITLE")}>
         <div className="space-y-4">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("AUTH.CONSENT.INVALID")}
           </p>
           <Link
             href="/dashboard"
-            className="border-input bg-background hover:bg-accent hover:text-accent-foreground inline-flex h-11 w-full items-center justify-center rounded-2xl border text-sm font-medium transition-colors"
+            className="inline-flex h-11 w-full items-center justify-center rounded-2xl border border-input bg-background text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
           >
             {t("AUTH.CONSENT.RETURN_HOME")}
           </Link>
@@ -61,13 +61,13 @@ export function ConsentForm(props: ConsentFormProps) {
   return (
     <GlassAuthCard className="max-w-lg">
       <div className="mb-6 flex flex-col items-center gap-3 text-center">
-        <div className="bg-primary/10 ring-primary/20 text-primary flex size-12 items-center justify-center rounded-2xl ring-1">
+        <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/20">
           <Icon name="shield-check" className="size-6" />
         </div>
-        <h1 className="text-foreground text-2xl font-semibold sm:text-3xl">
+        <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">
           {t("AUTH.CONSENT.TITLE")}
         </h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           {t("AUTH.CONSENT.DESCRIPTION", {
             clientId: props.clientId,
             appName: APP_VALUES.appName,
@@ -75,22 +75,22 @@ export function ConsentForm(props: ConsentFormProps) {
         </p>
       </div>
 
-      <div className="bg-muted/40 ring-border/60 mb-6 flex items-center gap-3 rounded-2xl px-4 py-3 ring-1">
-        <div className="bg-background ring-border flex size-10 shrink-0 items-center justify-center rounded-xl ring-1">
-          <Icon name="pencil" className="text-muted-foreground size-4" />
+      <div className="mb-6 flex items-center gap-3 rounded-2xl bg-muted/40 px-4 py-3 ring-1 ring-border/60">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background ring-1 ring-border">
+          <Icon name="pencil" className="size-4 text-muted-foreground" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-muted-foreground text-xs tracking-wide uppercase">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">
             {t("AUTH.CONSENT.REQUESTING_APP")}
           </p>
-          <p className="text-foreground truncate font-mono text-sm">
+          <p className="truncate font-mono text-sm text-foreground">
             {props.clientId}
           </p>
         </div>
       </div>
 
       <div className="mb-6 space-y-3">
-        <p className="text-foreground text-sm font-medium">
+        <p className="text-sm font-medium text-foreground">
           {t("AUTH.CONSENT.SCOPES_LABEL")}
         </p>
         <ul className="space-y-2">
@@ -100,7 +100,7 @@ export function ConsentForm(props: ConsentFormProps) {
             return (
               <li
                 key={scope}
-                className="border-border/60 bg-card/50 flex items-start gap-3 rounded-xl border px-3 py-2.5"
+                className="flex items-start gap-3 rounded-xl border border-border/60 bg-card/50 px-3 py-2.5"
               >
                 <span
                   className={`flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 ${KIND_BADGE[meta.kind]}`}
@@ -108,14 +108,14 @@ export function ConsentForm(props: ConsentFormProps) {
                   <Icon name={meta.icon} className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="text-foreground text-sm leading-tight">
+                  <p className="text-sm leading-tight text-foreground">
                     {key
                       ? t(key, {
                           appName: APP_VALUES.appName,
                         })
                       : scope}
                   </p>
-                  <p className="text-muted-foreground font-mono text-[11px]">
+                  <p className="font-mono text-[11px] text-muted-foreground">
                     {scope}
                   </p>
                 </div>
@@ -125,14 +125,14 @@ export function ConsentForm(props: ConsentFormProps) {
         </ul>
       </div>
 
-      <div className="border-border/60 bg-muted/30 mb-6 space-y-2 rounded-2xl border px-4 py-3">
+      <div className="mb-6 space-y-2 rounded-2xl border border-border/60 bg-muted/30 px-4 py-3">
         <div className="flex items-center gap-2">
-          <Icon name="credit-card" className="text-muted-foreground size-4" />
-          <p className="text-foreground text-sm font-medium">
+          <Icon name="credit-card" className="size-4 text-muted-foreground" />
+          <p className="text-sm font-medium text-foreground">
             {t("AUTH.CONSENT.LIMITS_TITLE")}
           </p>
         </div>
-        <p className="text-muted-foreground text-xs leading-relaxed">
+        <p className="text-xs leading-relaxed text-muted-foreground">
           {t("AUTH.CONSENT.LIMITS_NOTE")}
         </p>
       </div>
@@ -161,7 +161,7 @@ export function ConsentForm(props: ConsentFormProps) {
         </Button>
       </form>
 
-      <p className="text-muted-foreground mt-6 text-center text-xs">
+      <p className="mt-6 text-center text-xs text-muted-foreground">
         {hasOfflineAccess
           ? t("AUTH.CONSENT.SECURITY_NOTE_PERSISTENT")
           : t("AUTH.CONSENT.SECURITY_NOTE")}

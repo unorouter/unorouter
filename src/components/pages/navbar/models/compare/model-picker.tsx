@@ -72,7 +72,7 @@ export function ModelPicker(props: {
           isSlot ? (
             <button
               type="button"
-              className="border-border text-muted-foreground hover:border-primary/50 hover:text-foreground flex w-full items-center justify-center gap-2 rounded-lg border border-dashed py-8 text-sm transition-colors"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-border py-8 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
             >
               <Icon name="plus-circle" className="h-5 w-5" />
               {t("MODELS.COMPARE.SELECT_MODEL")}

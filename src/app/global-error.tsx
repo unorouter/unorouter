@@ -45,24 +45,24 @@ export default function GlobalError(props: RouteErrorProps) {
 
   return (
     <html>
-      <body className="bg-background text-foreground flex min-h-screen items-center justify-center p-4 font-sans">
+      <body className="flex min-h-screen items-center justify-center bg-background p-4 font-sans text-foreground">
         <div className="w-full max-w-lg space-y-4 text-center">
           <h2 className="text-2xl font-bold">Something went wrong</h2>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             An unexpected error occurred. If retrying does not help, reset the
             app data below to clear corrupt local state.
           </p>
 
           <details className="text-left" open>
-            <summary className="text-muted-foreground hover:text-foreground cursor-pointer text-sm font-medium">
+            <summary className="cursor-pointer text-sm font-medium text-muted-foreground hover:text-foreground">
               Error details
             </summary>
-            <pre className="bg-muted mt-2 max-h-64 overflow-auto rounded-md p-3 text-left font-mono text-xs whitespace-pre-wrap">
+            <pre className="mt-2 max-h-64 overflow-auto rounded-md bg-muted p-3 text-left font-mono text-xs whitespace-pre-wrap">
               {details}
             </pre>
             <button
               onClick={copy}
-              className="border-border hover:bg-muted mt-2 rounded-md border px-3 py-1.5 text-xs transition-colors"
+              className="mt-2 rounded-md border border-border px-3 py-1.5 text-xs transition-colors hover:bg-muted"
             >
               {copied ? "Copied" : "Copy error"}
             </button>
@@ -71,20 +71,20 @@ export default function GlobalError(props: RouteErrorProps) {
           <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
             <button
               onClick={props.reset}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2 transition-colors"
+              className="rounded-md bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
               Try again
             </button>
             <button
               onClick={reset}
               disabled={clearing}
-              className="border-destructive/50 text-destructive hover:bg-destructive/10 rounded-md border px-4 py-2 transition-colors disabled:opacity-50"
+              className="rounded-md border border-destructive/50 px-4 py-2 text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50"
             >
               {clearing ? "Resetting..." : "Reset app data & reload"}
             </button>
             <button
               onClick={() => (window.location.href = "/")}
-              className="border-border hover:bg-muted rounded-md border px-4 py-2 transition-colors"
+              className="rounded-md border border-border px-4 py-2 transition-colors hover:bg-muted"
             >
               Go home
             </button>
@@ -93,7 +93,7 @@ export default function GlobalError(props: RouteErrorProps) {
                 href={env.discordUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-border hover:bg-muted rounded-md border px-4 py-2 text-center transition-colors"
+                className="rounded-md border border-border px-4 py-2 text-center transition-colors hover:bg-muted"
               >
                 Get help on Discord
               </a>

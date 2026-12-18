@@ -122,11 +122,11 @@ function RankingsLoading() {
 function RankingsError() {
   const t = useTranslations();
   return (
-    <div className="bg-card rounded-xl border border-dashed px-6 py-12 text-center">
-      <h2 className="text-foreground text-base font-semibold">
+    <div className="rounded-xl border border-dashed bg-card px-6 py-12 text-center">
+      <h2 className="text-base font-semibold text-foreground">
         {t("RANKINGS.ERROR.TITLE")}
       </h2>
-      <p className="text-muted-foreground mx-auto mt-2 max-w-md text-sm">
+      <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
         {t("RANKINGS.ERROR.GENERIC")}
       </p>
     </div>

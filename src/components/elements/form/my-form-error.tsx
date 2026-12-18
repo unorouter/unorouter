@@ -81,7 +81,7 @@ export function MyFormError(props: MyFormErrorProps) {
   if (!error) return null;
 
   return (
-    <p data-slot="form-message" className="text-destructive text-xs font-bold">
+    <p data-slot="form-message" className="text-xs font-bold text-destructive">
       {error}
     </p>
   );

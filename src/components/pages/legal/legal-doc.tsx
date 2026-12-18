@@ -34,17 +34,17 @@ export async function LegalDoc(props: {
     <main className="mx-auto max-w-3xl px-6 py-16">
       <Link
         href="/"
-        className="text-muted-foreground hover:text-foreground mb-8 inline-block text-sm"
+        className="mb-8 inline-block text-sm text-muted-foreground hover:text-foreground"
       >
         &larr; {t(key("TITLE"))}
       </Link>
 
       <h1 className="mb-2 text-3xl font-bold">{t(key("TITLE"))}</h1>
-      <p className="text-muted-foreground mb-10 text-sm">
+      <p className="mb-10 text-sm text-muted-foreground">
         {t(key("LAST_UPDATED"))}
       </p>
 
-      <p className="text-muted-foreground mb-10 leading-relaxed">
+      <p className="mb-10 leading-relaxed text-muted-foreground">
         {t(key("INTRO"), APP_VALUES)}
       </p>
 
@@ -54,13 +54,13 @@ export async function LegalDoc(props: {
           {s.subs?.map((sub) => (
             <Fragment key={sub.title}>
               <h3 className="mt-4 mb-2 font-medium">{t(key(sub.title))}</h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="leading-relaxed text-muted-foreground">
                 {t(key(sub.para))}
               </p>
             </Fragment>
           ))}
           {s.para && (
-            <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+            <p className="leading-relaxed whitespace-pre-line text-muted-foreground">
               {para(s.para)}
             </p>
           )}
@@ -72,19 +72,19 @@ export async function LegalDoc(props: {
             </p>
           )}
           {s.intro && (
-            <p className="text-muted-foreground mb-3 leading-relaxed">
+            <p className="mb-3 leading-relaxed text-muted-foreground">
               {para(s.intro)}
             </p>
           )}
           {s.items && (
-            <ul className="text-muted-foreground list-disc space-y-2 pl-6 leading-relaxed">
+            <ul className="list-disc space-y-2 pl-6 leading-relaxed text-muted-foreground">
               {s.items.map((item) => (
                 <li key={item}>{t(key(item))}</li>
               ))}
             </ul>
           )}
           {s.outro && (
-            <p className="text-muted-foreground mt-3 leading-relaxed">
+            <p className="mt-3 leading-relaxed text-muted-foreground">
               {para(s.outro)}
             </p>
           )}

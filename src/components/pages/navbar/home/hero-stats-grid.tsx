@@ -8,7 +8,7 @@ export function HeroStatsGrid() {
   const data = usePricingCountsQuery().data;
 
   return (
-    <div className="border-border grid w-full grid-cols-2 gap-0 border-t md:grid-cols-4">
+    <div className="grid w-full grid-cols-2 gap-0 border-t border-border md:grid-cols-4">
       <StatCard
         label={t("HOME.STATS.MODELS")}
         value={data ? String(data.models) : "-"}
@@ -35,8 +35,8 @@ export function HeroStatsGrid() {
 
 function StatCard(props: { label: string; value: string; indicator: string }) {
   return (
-    <div className="border-border hover:bg-accent flex cursor-default flex-col border p-5 transition-colors duration-300">
-      <span className="text-foreground/70 mb-3 font-mono text-[10px] tracking-widest uppercase">
+    <div className="flex cursor-default flex-col border border-border p-5 transition-colors duration-300 hover:bg-accent">
+      <span className="mb-3 font-mono text-[10px] tracking-widest text-foreground/70 uppercase">
         {props.label}
       </span>
       {/* Counts come from the 5min pricing snapshot, which can refresh between
@@ -45,13 +45,13 @@ function StatCard(props: { label: string; value: string; indicator: string }) {
           value wins. */}
       <span
         suppressHydrationWarning
-        className="text-foreground text-2xl font-bold tracking-tight"
+        className="text-2xl font-bold tracking-tight text-foreground"
       >
         {props.value}
       </span>
       <div className="mt-2 flex items-center gap-2">
         <div className="h-1 w-1 rounded-full bg-green-500" />
-        <span className="text-muted-foreground font-mono text-[10px]">
+        <span className="font-mono text-[10px] text-muted-foreground">
           {props.indicator}
         </span>
       </div>

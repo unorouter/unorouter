@@ -68,7 +68,8 @@ mkdirSync(cacheDir, { recursive: true });
 const queue = [...FONT_OPTIONS];
 await Promise.all(
   Array.from({ length: 8 }, async () => {
-    for (let opt = queue.shift(); opt; opt = queue.shift()) await buildFont(opt);
+    for (let opt = queue.shift(); opt; opt = queue.shift())
+      await buildFont(opt);
   }),
 );
 log(`build-theme-fonts: ${FONT_OPTIONS.length} fonts in ${outDir}`);

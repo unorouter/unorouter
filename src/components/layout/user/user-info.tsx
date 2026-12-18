@@ -23,7 +23,7 @@ export function UserInfo(props: { className?: string }) {
       <div className="flex items-center gap-2">
         <UserAvatar variant="initials" />
         <div className="grid flex-1 text-left text-sm leading-tight">
-          <span className="text-foreground truncate font-medium">
+          <span className="truncate font-medium text-foreground">
             {userDisplay.displayName}
           </span>
         </div>
@@ -32,7 +32,7 @@ export function UserInfo(props: { className?: string }) {
         <div className="flex items-center justify-between gap-2">
           {badge && <div className="flex flex-wrap gap-1">{badge}</div>}
           {userDisplay.balanceDisplay && (
-            <span className="text-muted-foreground ml-auto shrink-0 font-mono text-xs tabular-nums">
+            <span className="ml-auto shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
               {userDisplay.balanceDisplay}
             </span>
           )}

@@ -117,9 +117,9 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps) {
           onSelect={setRange}
           numberOfMonths={2}
         />
-        <div className="border-border flex items-center gap-3 border-t px-4 py-3">
+        <div className="flex items-center gap-3 border-t border-border px-4 py-3">
           <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {t("COMMON.DATE_RANGE.FROM")}
             </span>
             <Input
@@ -130,7 +130,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps) {
             />
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {t("COMMON.DATE_RANGE.TO")}
             </span>
             <Input

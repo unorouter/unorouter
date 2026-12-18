@@ -14,7 +14,7 @@ export function HistoryTable() {
 
   if (rows.length === 0)
     return (
-      <p className="text-muted-foreground py-8 text-center text-sm">
+      <p className="py-8 text-center text-sm text-muted-foreground">
         {t("MODEL_TESTER.HISTORY.EMPTY")}
       </p>
     );
@@ -44,7 +44,7 @@ export function HistoryTable() {
         />
       </div>
 
-      <div className="bg-card flex flex-col divide-y overflow-hidden rounded-lg border">
+      <div className="flex flex-col divide-y overflow-hidden rounded-lg border bg-card">
         {rows.map((row) => (
           <Link
             key={row.baseUrlHost}
@@ -52,7 +52,7 @@ export function HistoryTable() {
               pathname: "/ai-api-model-tester/history/provider/[host]",
               params: { host: encodeURIComponent(row.baseUrlHost) },
             }}
-            className="hover:bg-muted/30 flex items-center gap-3 px-4 py-3 transition-colors sm:gap-4 sm:px-5"
+            className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/30 sm:gap-4 sm:px-5"
           >
             <ProviderRowBody
               vendor={vendorForRow(row.provider)}
@@ -75,11 +75,11 @@ export function HistoryTable() {
 
 function HistoryStat(props: { label: string; value: string }) {
   return (
-    <div className="bg-card flex flex-col items-center gap-1 overflow-hidden rounded-lg border px-5 py-4 text-center">
+    <div className="flex flex-col items-center gap-1 overflow-hidden rounded-lg border bg-card px-5 py-4 text-center">
       <span className="font-mono text-2xl font-semibold tabular-nums">
         {props.value}
       </span>
-      <span className="text-muted-foreground/80 text-[10px] font-medium tracking-widest uppercase">
+      <span className="text-[10px] font-medium tracking-widest text-muted-foreground/80 uppercase">
         {props.label}
       </span>
     </div>

@@ -19,7 +19,7 @@ export function TokenEstimate<T extends FieldValues>(props: {
   const count = countTokens(text);
   if (!text.trim() || count === 0) return null;
   return (
-    <p className="text-muted-foreground text-xs">
+    <p className="text-xs text-muted-foreground">
       {t("RP.TOKEN_ESTIMATE", { count })}
     </p>
   );

@@ -44,12 +44,12 @@ export function ModelListCard(props: {
           props.onClick();
         }
       }}
-      className="border-border/60 hover:bg-muted/30 w-full cursor-pointer border-b px-2 py-5 text-left transition-colors"
+      className="w-full cursor-pointer border-b border-border/60 px-2 py-5 text-left transition-colors hover:bg-muted/30"
     >
       <div className="flex items-start justify-between gap-4">
         <ModelCardTitle model={model} interceptLink />
         {props.rank && (
-          <span className="text-muted-foreground shrink-0 font-mono text-sm">
+          <span className="shrink-0 font-mono text-sm text-muted-foreground">
             {formatTokens(props.rank.total_tokens, locale)}{" "}
             {t("MODELS.LIST.TOKENS")}
           </span>
@@ -57,19 +57,19 @@ export function ModelListCard(props: {
       </div>
 
       {category && (
-        <span className="text-muted-foreground mt-2 inline-flex items-center gap-1 font-mono text-xs">
+        <span className="mt-2 inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
           {category}
         </span>
       )}
 
       {model.description && (
-        <p className="text-muted-foreground mt-2 line-clamp-2 text-sm">
+        <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
           {model.description}
         </p>
       )}
 
-      <div className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
         <span>
           {t("MODELS.LIST.BY")} {model.vendor}
         </span>
@@ -121,7 +121,7 @@ export function ModelCardTitle(props: {
       <OwnPurposeBadge ownPurpose={model.own_purpose} />
       {isFlatVariant(model) && (
         <span
-          className="text-muted-foreground/70 flex shrink-0 items-center"
+          className="flex shrink-0 items-center text-muted-foreground/70"
           aria-label={t("MODELS.TABLE.FLAT_NO_PARAMS")}
           title={t("MODELS.TABLE.FLAT_NO_PARAMS")}
         >

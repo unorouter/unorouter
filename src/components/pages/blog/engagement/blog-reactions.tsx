@@ -46,7 +46,7 @@ export function BlogReactions(props: { slug: string; signedIn: boolean }) {
   const mine = new Set(data?.mine ?? []);
 
   return (
-    <div className="border-border flex flex-wrap items-center gap-2 border-t pt-6">
+    <div className="flex flex-wrap items-center gap-2 border-t border-border pt-6">
       {REACTION_KINDS.map((kind) => (
         <Button
           key={kind}
@@ -72,7 +72,7 @@ export function BlogReactions(props: { slug: string; signedIn: boolean }) {
           </span>
         </Button>
       ))}
-      <span className="text-muted-foreground ml-auto inline-flex items-center gap-1.5 font-mono text-xs">
+      <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
         <Icon name="eye" className="h-3.5 w-3.5" />
         {t("BLOG_ENGAGE.VIEWS", { count: data?.views ?? 0 })}
       </span>

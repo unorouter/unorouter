@@ -22,13 +22,13 @@ export function StatItem(props: StatItemProps) {
         {props.icon}
       </div>
       <div className="min-w-0 flex-1">
-        <span className="text-muted-foreground block font-mono text-[10px] tracking-widest break-words uppercase">
+        <span className="block font-mono text-[10px] tracking-widest break-words text-muted-foreground uppercase">
           {props.label}
         </span>
         {props.isLoading ? (
           <Skeleton className="mt-1 h-5 w-20" />
         ) : (
-          <span className="text-foreground block text-lg font-bold tracking-tight tabular-nums">
+          <span className="block text-lg font-bold tracking-tight text-foreground tabular-nums">
             {typeof props.value === "number"
               ? props.value.toLocaleString()
               : (props.value ?? "-")}

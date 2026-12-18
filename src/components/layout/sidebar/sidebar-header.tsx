@@ -26,7 +26,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
   const t = useTranslations();
   const userDisplay = useUserDisplay();
   return (
-    <header className="bg-header sticky top-0 z-20 flex h-12 shrink-0 items-center border-b transition-[width,height] ease-linear">
+    <header className="sticky top-0 z-20 flex h-12 shrink-0 items-center border-b bg-header transition-[width,height] ease-linear">
       <div className="flex h-full w-full items-center gap-1.5 px-2 sm:gap-2 sm:px-4">
         <SidebarTrigger className="-ml-1" />
         <Separator
@@ -51,7 +51,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
             <UserDropdown>
               <button
                 aria-label={t("COMMON.OPEN_MENU")}
-                className="hover:bg-accent cursor-pointer rounded-md p-1 transition-colors"
+                className="cursor-pointer rounded-md p-1 transition-colors hover:bg-accent"
               >
                 <UserAvatar />
               </button>
@@ -59,7 +59,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
           ) : (
             <LoginLink
               aria-label={t("NAV.LOG_IN")}
-              className="hover:bg-accent rounded-md p-1 transition-colors"
+              className="rounded-md p-1 transition-colors hover:bg-accent"
             >
               <Icon name="log-in" className="size-5" />
             </LoginLink>

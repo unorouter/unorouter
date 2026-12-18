@@ -67,14 +67,14 @@ export function ModelRankingSection(props: Props) {
       ) : series.length === 0 ? (
         <StatusBox>{t("MODEL_PAGE.USAGE_EMPTY")}</StatusBox>
       ) : (
-        <div className="border-border rounded-md border p-3">
+        <div className="rounded-md border border-border p-3">
           <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-1">
             <span className="font-mono text-sm">
               {data && data.rank > 0
                 ? t("MODEL_PAGE.USAGE_RANKED", { rank: data.rank })
                 : t("MODEL_PAGE.USAGE_UNRANKED")}
             </span>
-            <span className="text-muted-foreground font-mono text-xs">
+            <span className="font-mono text-xs text-muted-foreground">
               {formatTokenCount(data?.total_tokens ?? 0, locale)}{" "}
               {t("MODEL_PAGE.USAGE_TOKENS_LABEL")}
             </span>

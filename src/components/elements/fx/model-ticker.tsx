@@ -31,15 +31,15 @@ export function ModelTicker(props: Props) {
       )}
     >
       <div className="mx-auto flex w-full max-w-360 items-center gap-6 px-6">
-        <div className="text-foreground border-border bg-secondary flex shrink-0 items-center gap-3 border px-3 py-1 font-mono text-xs font-medium tracking-widest uppercase">
+        <div className="flex shrink-0 items-center gap-3 border border-border bg-secondary px-3 py-1 font-mono text-xs font-medium tracking-widest text-foreground uppercase">
           <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
           <span>{t("HOME.TICKER.LIVE_INFERENCE")}</span>
         </div>
 
         <div ref={ref} className="relative h-4 flex-1 overflow-hidden">
           {near && <TickerTrack />}
-          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r to-transparent" />
-          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r from-background to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-background to-transparent" />
         </div>
 
         {near && <TickerTps label={t("HOME.TICKER.TPS")} />}
@@ -52,9 +52,9 @@ export function ModelTicker(props: Props) {
 function TickerTps(props: { label: string }) {
   const tps = useLiveStats().tps;
   return (
-    <div className="text-foreground/70 shrink-0 font-mono text-xs font-medium">
+    <div className="shrink-0 font-mono text-xs font-medium text-foreground/70">
       <span>{props.label}</span>:{" "}
-      <span className="text-foreground font-bold">{tps}</span>
+      <span className="font-bold text-foreground">{tps}</span>
     </div>
   );
 }
@@ -74,7 +74,7 @@ function TickerTrack() {
       className="flex shrink-0 items-center gap-3 opacity-60 transition-opacity hover:opacity-100"
     >
       <VendorIcon vendor={model.vendor} size={16} className="shrink-0" />
-      <span className="text-foreground text-[11px] font-medium tracking-wide uppercase">
+      <span className="text-[11px] font-medium tracking-wide text-foreground uppercase">
         {model.model_name}
       </span>
     </Link>
@@ -82,9 +82,11 @@ function TickerTrack() {
 
   return (
     <div
-      className="animate-marquee relative flex h-4 w-max items-center gap-6 pr-6 font-mono text-xs whitespace-nowrap"
+      className="relative flex h-4 w-max animate-marquee items-center gap-6 pr-6 font-mono text-xs whitespace-nowrap"
       // the loop crosses the whole list, so a fixed duration sped up as models were added
-      style={{ animationDuration: `${Math.max(models.length, 12) * SECONDS_PER_ENTRY}s` }}
+      style={{
+        animationDuration: `${Math.max(models.length, 12) * SECONDS_PER_ENTRY}s`,
+      }}
     >
       {models.map((m) => entry(m, false))}
       <div

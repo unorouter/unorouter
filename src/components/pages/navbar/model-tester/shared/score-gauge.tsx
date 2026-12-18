@@ -65,7 +65,7 @@ export function ScoreGauge(props: {
           <span className="font-mono text-3xl font-bold tabular-nums">
             {props.running ? "..." : `${pct}%`}
           </span>
-          <span className="text-muted-foreground text-[11px] font-medium tracking-widest uppercase">
+          <span className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
             {props.running
               ? t("MODEL_TESTER.GAUGE.RUNNING")
               : props.total > 0
@@ -77,7 +77,7 @@ export function ScoreGauge(props: {
           </span>
         </div>
       </div>
-      <span className="text-muted-foreground max-w-[16rem] text-center text-sm">
+      <span className="max-w-[16rem] text-center text-sm text-muted-foreground">
         {props.label}
       </span>
     </div>

@@ -144,7 +144,7 @@ export async function ChatSection() {
   };
 
   return (
-    <section className="border-border/50 relative border-t py-16 lg:py-32">
+    <section className="relative border-t border-border/50 py-16 lg:py-32">
       <div className="mx-auto max-w-360 px-6">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           <div className="relative order-2 lg:order-1">
@@ -180,7 +180,7 @@ export async function ChatSection() {
                 {t("HOME.CHAT.TITLE_2")}
               </span>
             </h2>
-            <p className="text-muted-foreground max-w-lg font-mono text-sm leading-relaxed">
+            <p className="max-w-lg font-mono text-sm leading-relaxed text-muted-foreground">
               {t("HOME.CHAT.DESCRIPTION")}
             </p>
 
@@ -221,7 +221,7 @@ export async function ChatSection() {
               </Link>
               <Link
                 href="/docs/integrations/sillytavern"
-                className="border-border text-foreground hover:border-foreground flex h-11 items-center gap-2 border bg-transparent px-6 font-mono text-xs font-bold tracking-widest uppercase transition-all"
+                className="flex h-11 items-center gap-2 border border-border bg-transparent px-6 font-mono text-xs font-bold tracking-widest text-foreground uppercase transition-all hover:border-foreground"
               >
                 {t("HOME.CHAT.CTA_CONNECT")}
               </Link>
@@ -270,7 +270,7 @@ function FeatureCard(props: {
   const c = CARD_COLORS[props.color];
   return (
     <div
-      className={`border-border bg-accent/60 rounded-lg border p-4 backdrop-blur-sm transition-colors ${c.ring}`}
+      className={`rounded-lg border border-border bg-accent/60 p-4 backdrop-blur-sm transition-colors ${c.ring}`}
     >
       <div className="mb-3 flex items-center gap-3">
         <div
@@ -278,11 +278,11 @@ function FeatureCard(props: {
         >
           <Icon name={props.icon} className={`h-3.5 w-3.5 ${c.icon}`} />
         </div>
-        <span className="text-foreground font-mono text-xs tracking-wider uppercase">
+        <span className="font-mono text-xs tracking-wider text-foreground uppercase">
           {props.title}
         </span>
       </div>
-      <p className="text-muted-foreground font-mono text-[11px] leading-relaxed">
+      <p className="font-mono text-[11px] leading-relaxed text-muted-foreground">
         {props.description}
       </p>
     </div>

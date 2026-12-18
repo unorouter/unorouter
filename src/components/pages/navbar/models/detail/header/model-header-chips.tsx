@@ -92,7 +92,7 @@ export function ModelMetaStats(props: { metadata: ModelMetadata }) {
   if (shown.length === 0 && !meta.huggingFaceId) return null;
 
   return (
-    <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px]">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-muted-foreground">
       {shown.map((item) => (
         <span key={item[1]} className={metaItem}>
           <Icon name={item[0]} className="h-3 w-3" />

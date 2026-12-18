@@ -18,10 +18,10 @@ import {
 function DetailItem(props: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex gap-4 py-1.5">
-      <span className="text-muted-foreground w-44 shrink-0 text-right text-xs">
+      <span className="w-44 shrink-0 text-right text-xs text-muted-foreground">
         {props.label}
       </span>
-      <span className="text-foreground font-mono text-xs">{props.value}</span>
+      <span className="font-mono text-xs text-foreground">{props.value}</span>
     </div>
   );
 }
@@ -30,7 +30,7 @@ function CopyableCode(props: { value: string }) {
   const t = useTranslations();
   return (
     <span className="flex items-center gap-1.5">
-      <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-xs text-amber-700 dark:text-amber-400">
+      <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-amber-700 dark:text-amber-400">
         {props.value}
       </code>
       <CopyButton
@@ -122,7 +122,7 @@ export function LogExpandedRow(props: { row: Row<TableFeats, LogRow> }) {
             {client.label}
           </Badge>
           {clientSource && clientSource !== client.label && (
-            <span className="text-muted-foreground break-all">
+            <span className="break-all text-muted-foreground">
               {clientSource}
             </span>
           )}
@@ -133,7 +133,7 @@ export function LogExpandedRow(props: { row: Row<TableFeats, LogRow> }) {
       items.push({
         label: t("LOGS.DETAIL.USER_AGENT"),
         value: (
-          <span className="text-muted-foreground break-all">
+          <span className="break-all text-muted-foreground">
             {client.userAgent}
           </span>
         ),
@@ -312,7 +312,7 @@ export function LogExpandedRow(props: { row: Row<TableFeats, LogRow> }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="border-border/50 divide-border/50 bg-muted/10 flex flex-col divide-y px-6 py-4">
+    <div className="flex flex-col divide-y divide-border/50 border-border/50 bg-muted/10 px-6 py-4">
       {items.map((item) => (
         <DetailItem key={item.label} label={item.label} value={item.value} />
       ))}

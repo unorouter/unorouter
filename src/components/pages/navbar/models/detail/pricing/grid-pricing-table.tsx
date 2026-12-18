@@ -24,19 +24,19 @@ export function GridPricingTable(props: GridPricingTableProps) {
   if (columns.length === 0) return null;
 
   return (
-    <div className="border-border overflow-hidden rounded-lg border">
+    <div className="overflow-hidden rounded-lg border border-border">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/50 hover:bg-muted/50">
             {columns.map((col) => (
               <TableHead
                 key={col}
-                className="text-muted-foreground text-xs font-medium tracking-wide uppercase"
+                className="text-xs font-medium tracking-wide text-muted-foreground uppercase"
               >
                 {col}
               </TableHead>
             ))}
-            <TableHead className="text-muted-foreground text-right text-xs font-medium tracking-wide uppercase">
+            <TableHead className="text-right text-xs font-medium tracking-wide text-muted-foreground uppercase">
               {props.priceLabel}
             </TableHead>
           </TableRow>
@@ -52,7 +52,7 @@ export function GridPricingTable(props: GridPricingTableProps) {
                 {columns.map((col) => (
                   <TableCell
                     key={col}
-                    className="text-muted-foreground font-mono text-xs"
+                    className="font-mono text-xs text-muted-foreground"
                   >
                     {String(row[col] ?? "")}
                   </TableCell>
@@ -60,7 +60,7 @@ export function GridPricingTable(props: GridPricingTableProps) {
                 <TableCell className="text-right font-mono text-xs">
                   {formatPrice(price)}
                   {suffix && (
-                    <span className="text-muted-foreground ml-1">{suffix}</span>
+                    <span className="ml-1 text-muted-foreground">{suffix}</span>
                   )}
                 </TableCell>
               </TableRow>

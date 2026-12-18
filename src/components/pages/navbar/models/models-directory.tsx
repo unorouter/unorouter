@@ -35,12 +35,12 @@ export function ModelsDirectory(props: {
 }) {
   if (props.groups.length === 0) return null;
   return (
-    <section className="border-border/50 border-t px-4 py-8 md:px-6">
+    <section className="border-t border-border/50 px-4 py-8 md:px-6">
       <div className="mx-auto w-full max-w-360">
-        <h2 className="text-muted-foreground mb-4 text-sm font-bold tracking-wider uppercase">
+        <h2 className="mb-4 text-sm font-bold tracking-wider text-muted-foreground uppercase">
           {props.title}
         </h2>
-        <div className="text-muted-foreground [&_a:hover]:text-foreground [&_h3]:text-foreground columns-2 gap-6 text-xs md:columns-3 lg:columns-4 xl:columns-5 [&_h3]:mb-1 [&_h3]:font-semibold [&_h3_a:hover]:underline [&_li]:mb-0.5 [&_li]:truncate [&_ul]:mb-4">
+        <div className="columns-2 gap-6 text-xs text-muted-foreground md:columns-3 lg:columns-4 xl:columns-5 [&_a:hover]:text-foreground [&_h3]:mb-1 [&_h3]:font-semibold [&_h3]:text-foreground [&_h3_a:hover]:underline [&_li]:mb-0.5 [&_li]:truncate [&_ul]:mb-4">
           {props.groups.map((group) => (
             <div key={group.vendor} className="break-inside-avoid">
               <h3>

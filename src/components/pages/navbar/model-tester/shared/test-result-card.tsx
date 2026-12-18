@@ -186,7 +186,7 @@ function HighlightedResponse(props: {
           {kinds.map((kind) => (
             <span
               key={kind}
-              className="text-muted-foreground inline-flex items-center gap-1 text-[10px]"
+              className="inline-flex items-center gap-1 text-[10px] text-muted-foreground"
             >
               <span
                 className={cn("size-2 rounded-full", HIGHLIGHT_CLASS[kind])}
@@ -196,7 +196,7 @@ function HighlightedResponse(props: {
           ))}
         </div>
       ) : null}
-      <pre className="bg-muted/50 max-h-48 overflow-auto rounded-md p-2 font-mono text-[11px] whitespace-pre-wrap">
+      <pre className="max-h-48 overflow-auto rounded-md bg-muted/50 p-2 font-mono text-[11px] whitespace-pre-wrap">
         {segments.map((seg, i) =>
           seg.kind ? (
             <mark
@@ -231,11 +231,11 @@ function ProbeRow(props: { probe: TestResultProbe; provider: VendorId }) {
   const intentWhyKey = PROBE_INTENT_WHY[probe.label];
 
   return (
-    <div className="border-border/60 rounded-lg border">
+    <div className="rounded-lg border border-border/60">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="hover:bg-muted/40 flex w-full items-center justify-between gap-2 px-3 py-2 text-sm"
+        className="flex w-full items-center justify-between gap-2 px-3 py-2 text-sm hover:bg-muted/40"
       >
         <span className="flex items-center gap-2">
           <Icon
@@ -244,7 +244,7 @@ function ProbeRow(props: { probe: TestResultProbe; provider: VendorId }) {
           />
           {labelKey ? t(labelKey) : probe.label}
         </span>
-        <span className="text-muted-foreground flex items-center gap-3">
+        <span className="flex items-center gap-3 text-muted-foreground">
           {probe.signal ? <span>{probe.signal}</span> : null}
           <span>{probe.latencyMs}ms</span>
           <Icon
@@ -255,8 +255,8 @@ function ProbeRow(props: { probe: TestResultProbe; provider: VendorId }) {
       </button>
 
       {open ? (
-        <div className="border-border/60 flex flex-col gap-3 border-t px-3 py-3 text-xs">
-          <div className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
+        <div className="flex flex-col gap-3 border-t border-border/60 px-3 py-3 text-xs">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
             <span>
               {t("MODEL_TESTER.PROBE_DETAIL.STATUS")}: {probe.httpStatus ?? "-"}
             </span>
@@ -284,11 +284,11 @@ function ProbeRow(props: { probe: TestResultProbe; provider: VendorId }) {
           </div>
 
           {intentChecksKey && intentWhyKey ? (
-            <div className="border-border/60 bg-muted/30 flex flex-col gap-1 rounded-md border p-2">
-              <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
+            <div className="flex flex-col gap-1 rounded-md border border-border/60 bg-muted/30 p-2">
+              <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                 <Icon
                   name="circle-help"
-                  className="text-muted-foreground size-3.5"
+                  className="size-3.5 text-muted-foreground"
                 />
                 {t("MODEL_TESTER.PROBE_DETAIL.WHAT_WE_CHECK")}
               </span>
@@ -300,11 +300,11 @@ function ProbeRow(props: { probe: TestResultProbe; provider: VendorId }) {
           ) : null}
 
           {ruleTitleKey && ruleWhyKey ? (
-            <div className="border-destructive/40 bg-destructive/5 flex flex-col gap-1 rounded-md border p-2">
-              <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
+            <div className="flex flex-col gap-1 rounded-md border border-destructive/40 bg-destructive/5 p-2">
+              <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                 <Icon
                   name="triangle-alert"
-                  className="text-destructive size-3.5"
+                  className="size-3.5 text-destructive"
                 />
                 {t(ruleTitleKey)}
               </span>
@@ -313,15 +313,15 @@ function ProbeRow(props: { probe: TestResultProbe; provider: VendorId }) {
           ) : null}
 
           <div className="flex flex-col gap-1">
-            <span className="text-muted-foreground font-medium">
+            <span className="font-medium text-muted-foreground">
               {t("MODEL_TESTER.PROBE_DETAIL.PROMPT")}
             </span>
-            <pre className="bg-muted/50 max-h-40 overflow-auto rounded-md p-2 font-mono text-[11px] whitespace-pre-wrap">
+            <pre className="max-h-40 overflow-auto rounded-md bg-muted/50 p-2 font-mono text-[11px] whitespace-pre-wrap">
               {probe.prompt}
             </pre>
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-muted-foreground font-medium">
+            <span className="font-medium text-muted-foreground">
               {t("MODEL_TESTER.PROBE_DETAIL.RESPONSE")}
             </span>
             {probe.responseText ? (
@@ -331,17 +331,17 @@ function ProbeRow(props: { probe: TestResultProbe; provider: VendorId }) {
                 label={probe.label}
               />
             ) : (
-              <pre className="bg-muted/50 max-h-48 overflow-auto rounded-md p-2 font-mono text-[11px] whitespace-pre-wrap">
+              <pre className="max-h-48 overflow-auto rounded-md bg-muted/50 p-2 font-mono text-[11px] whitespace-pre-wrap">
                 {t("MODEL_TESTER.PROBE_DETAIL.NO_RESPONSE")}
               </pre>
             )}
           </div>
           {probe.errorBody ? (
             <div className="flex flex-col gap-1">
-              <span className="text-muted-foreground font-medium">
+              <span className="font-medium text-muted-foreground">
                 {t("MODEL_TESTER.PROBE_DETAIL.ERROR_BODY")}
               </span>
-              <pre className="bg-muted/50 max-h-40 overflow-auto rounded-md p-2 font-mono text-[11px] whitespace-pre-wrap">
+              <pre className="max-h-40 overflow-auto rounded-md bg-muted/50 p-2 font-mono text-[11px] whitespace-pre-wrap">
                 {probe.errorBody}
               </pre>
             </div>
@@ -372,14 +372,14 @@ const CACHE_STATE_KEY: Record<CacheProbeSample["state"], TranslationKey> = {
 function CacheProbeNote(props: { sample: CacheProbeSample }) {
   const t = useTranslations();
   return (
-    <div className="border-border/60 bg-muted/30 flex flex-col gap-1 rounded-md border px-3 py-2 text-xs">
-      <span className="text-muted-foreground font-medium tracking-wide uppercase">
+    <div className="flex flex-col gap-1 rounded-md border border-border/60 bg-muted/30 px-3 py-2 text-xs">
+      <span className="font-medium tracking-wide text-muted-foreground uppercase">
         {t("MODEL_TESTER.CACHE.TITLE")}
       </span>
       <span className="text-foreground">
         {t(CACHE_STATE_KEY[props.sample.state])}
       </span>
-      <span className="text-muted-foreground font-mono">
+      <span className="font-mono text-muted-foreground">
         {props.sample.attempts
           .map((a) => `${a.cached ?? "?"} / ${a.prompt ?? "?"}`)
           .join("  ")}
@@ -395,7 +395,7 @@ function FindingsList(props: { findings: StoredFinding[] }) {
   const t = useTranslations();
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+      <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
         {t("MODEL_TESTER.RESULT.FINDINGS")}
       </span>
       {props.findings.map((f, i) => {
@@ -406,7 +406,7 @@ function FindingsList(props: { findings: StoredFinding[] }) {
         return (
           <div
             key={`${f.rule}-${i}`}
-            className="border-border/60 flex flex-col gap-1 rounded-md border px-3 py-2 text-xs"
+            className="flex flex-col gap-1 rounded-md border border-border/60 px-3 py-2 text-xs"
           >
             <span className="flex flex-wrap items-center gap-2">
               <span
@@ -417,12 +417,12 @@ function FindingsList(props: { findings: StoredFinding[] }) {
               >
                 {severityKey ? t(severityKey) : f.severity}
               </span>
-              <span className="text-foreground font-medium">
+              <span className="font-medium text-foreground">
                 {titleKey ? t(titleKey) : f.rule}
               </span>
-              <span className="text-muted-foreground font-mono">{f.rule}</span>
+              <span className="font-mono text-muted-foreground">{f.rule}</span>
             </span>
-            <span className="text-muted-foreground font-mono break-words">
+            <span className="font-mono break-words text-muted-foreground">
               {f.reason}
             </span>
             {note ? (
@@ -439,10 +439,10 @@ function SurveyList(props: { survey: SurveyOutcome[] }) {
   const t = useTranslations();
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+      <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
         {t("MODEL_TESTER.RESULT.SURVEY")}
       </span>
-      <span className="text-muted-foreground text-xs">
+      <span className="text-xs text-muted-foreground">
         {t("MODEL_TESTER.RESULT.SURVEY_HINT")}
       </span>
       {props.survey.map((s) => {
@@ -450,12 +450,12 @@ function SurveyList(props: { survey: SurveyOutcome[] }) {
         return (
           <div
             key={s.label}
-            className="border-border/60 flex flex-col gap-1 rounded-md border px-3 py-2 text-xs"
+            className="flex flex-col gap-1 rounded-md border border-border/60 px-3 py-2 text-xs"
           >
-            <span className="text-foreground font-medium">
+            <span className="font-medium text-foreground">
               {labelKey ? t(labelKey) : s.label}
             </span>
-            <span className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
+            <span className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
               <span>
                 {t("MODEL_TESTER.PROBE_DETAIL.STATUS")}: {s.httpStatus ?? "-"}
               </span>
@@ -474,7 +474,7 @@ function SurveyList(props: { survey: SurveyOutcome[] }) {
               ) : null}
               <span>{s.latencyMs}ms</span>
             </span>
-            <pre className="bg-muted/50 max-h-40 overflow-auto rounded-md p-2 font-mono text-[11px] whitespace-pre-wrap">
+            <pre className="max-h-40 overflow-auto rounded-md bg-muted/50 p-2 font-mono text-[11px] whitespace-pre-wrap">
               {s.answer ??
                 s.errorBody ??
                 s.error ??
@@ -546,7 +546,7 @@ export function TestResultCard(props: {
   const evidence = result.reasons.filter(Boolean);
 
   return (
-    <section className="bg-card overflow-hidden rounded-lg border">
+    <section className="overflow-hidden rounded-lg border bg-card">
       <div className="flex flex-col gap-3 px-5 py-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -559,14 +559,14 @@ export function TestResultCard(props: {
               <span className="truncate text-base font-semibold">
                 {result.model}
               </span>
-              <span className="text-muted-foreground truncate text-sm">
+              <span className="truncate text-sm text-muted-foreground">
                 {result.baseUrlHost}
               </span>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2.5">
             {props.timestamp ? (
-              <span className="text-muted-foreground hidden text-xs sm:inline">
+              <span className="hidden text-xs text-muted-foreground sm:inline">
                 {props.timestamp}
               </span>
             ) : null}
@@ -574,7 +574,7 @@ export function TestResultCard(props: {
               <Icon name={tone.icon} className="size-3.5" />
               {t(tone.labelKey)}
             </Badge>
-            <span className="text-muted-foreground text-xs tabular-nums">
+            <span className="text-xs text-muted-foreground tabular-nums">
               {result.probesPassed}/{result.probesTotal}
             </span>
             {props.onDelete ? (
@@ -601,7 +601,7 @@ export function TestResultCard(props: {
         </div>
 
         {/* Scannable metadata, always visible. */}
-        <div className="text-muted-foreground flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
           <span>
             {t("MODEL_TESTER.RESULT.LATENCY", { ms: result.latencyMs })}
           </span>
@@ -624,7 +624,7 @@ export function TestResultCard(props: {
                     ? "font-mono text-emerald-600 dark:text-emerald-400"
                     : result.signature.state === "no-thinking"
                       ? "font-mono text-red-600 dark:text-red-400"
-                      : "text-foreground font-mono"
+                      : "font-mono text-foreground"
                 }
               >
                 {t(
@@ -680,7 +680,7 @@ export function TestResultCard(props: {
           {result.detectedModel ? (
             <span>
               {t("MODEL_TESTER.RESULT.DETECTED_MODEL")}:{" "}
-              <span className="text-foreground font-mono">
+              <span className="font-mono text-foreground">
                 {result.detectedModel}
               </span>
             </span>
@@ -688,8 +688,8 @@ export function TestResultCard(props: {
         </div>
 
         {evidence.length > 0 ? (
-          <div className="border-border/60 bg-muted/30 flex flex-col gap-1 rounded-md border px-3 py-2">
-            <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+          <div className="flex flex-col gap-1 rounded-md border border-border/60 bg-muted/30 px-3 py-2">
+            <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
               {t("MODEL_TESTER.RESULT.EVIDENCE")}
             </span>
             {evidence.map((line, i) => (
@@ -703,7 +703,7 @@ export function TestResultCard(props: {
         {props.cacheProbe ? <CacheProbeNote sample={props.cacheProbe} /> : null}
 
         {result.connectivityError ? (
-          <p className="text-destructive flex items-center gap-2 text-sm">
+          <p className="flex items-center gap-2 text-sm text-destructive">
             <Icon name="triangle-alert" className="size-4" />
             {t(
               CONN_KEY[result.connectivityError] ??
@@ -713,7 +713,7 @@ export function TestResultCard(props: {
         ) : null}
 
         {result.formatFellBack ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("MODEL_TESTER.RESULT.FORMAT_FELL_BACK", {
               format: result.resolvedFormat,
             })}
@@ -723,7 +723,7 @@ export function TestResultCard(props: {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="text-muted-foreground hover:text-foreground -mb-1 flex w-fit items-center gap-1 text-xs transition-colors"
+          className="-mb-1 flex w-fit items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
         >
           <Icon
             name={open ? "chevrons-up-down" : "chevron-down"}
@@ -738,7 +738,7 @@ export function TestResultCard(props: {
       {!open ? null : (
         <div className="flex flex-col gap-2 border-t px-5 py-4">
           {result.versionUnverifiable && result.verdict === "genuine" ? (
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               {t("MODEL_TESTER.VERDICT.VERSION_UNVERIFIABLE")}
             </p>
           ) : null}

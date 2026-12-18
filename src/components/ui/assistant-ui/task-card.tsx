@@ -52,7 +52,7 @@ function buildTaskPart(source: unknown): TaskPart | null {
 function ImagePlaceholder() {
   const t = useTranslations();
   return (
-    <div className="bg-muted/40 text-muted-foreground flex aspect-square w-full items-center justify-center gap-2 rounded-lg border text-sm">
+    <div className="flex aspect-square w-full items-center justify-center gap-2 rounded-lg border bg-muted/40 text-sm text-muted-foreground">
       <Icon name="loader" className="size-4 animate-spin" />
       <span>{t("CHAT.TASK.GENERATING_IMAGE")}</span>
     </div>
@@ -214,10 +214,10 @@ function TaskCard(props: Props) {
   const kind = taskMediaKind(props.part);
 
   return (
-    <div className="bg-muted/40 flex items-center gap-3 rounded-lg border px-4 py-3 text-sm">
+    <div className="flex items-center gap-3 rounded-lg border bg-muted/40 px-4 py-3 text-sm">
       <Icon
         name={KIND_ICON[kind]}
-        className="text-muted-foreground size-4 shrink-0"
+        className="size-4 shrink-0 text-muted-foreground"
       />
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -237,16 +237,16 @@ function TaskCard(props: Props) {
             </span>
           </Badge>
           {!isTerminal && (
-            <span className="text-muted-foreground text-xs tabular-nums">
+            <span className="text-xs text-muted-foreground tabular-nums">
               {effectiveProgress}
             </span>
           )}
         </div>
-        <span className="text-muted-foreground truncate text-xs">
+        <span className="truncate text-xs text-muted-foreground">
           {parseCustomModelId(props.part.model)?.modelKey ?? props.part.model}
         </span>
         {(effectiveStatus === "FAILURE" || custom) && failReason && (
-          <span className="text-destructive text-xs wrap-break-word">
+          <span className="text-xs wrap-break-word text-destructive">
             {failReason}
           </span>
         )}

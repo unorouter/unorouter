@@ -12,7 +12,7 @@ type CustomerTypeCheckboxProps = {
 
 export function CustomerTypeCheckbox(props: CustomerTypeCheckboxProps) {
   return (
-    <label className="text-foreground flex cursor-pointer items-start gap-2.5 text-sm">
+    <label className="flex cursor-pointer items-start gap-2.5 text-sm text-foreground">
       <Checkbox
         className="mt-0.5"
         checked={props.value === "business"}

@@ -75,7 +75,7 @@ export function PersonaEditor(props: Props) {
             schema={personaFormSchema}
             label={t("RP.PERSONA_TITLE")}
           />
-          <span className="text-muted-foreground -mt-2 text-xs">
+          <span className="-mt-2 text-xs text-muted-foreground">
             {t("RP.PERSONA_TITLE_HINT")}
           </span>
           <MyFormInput
@@ -84,7 +84,7 @@ export function PersonaEditor(props: Props) {
             schema={personaFormSchema}
             label={t("COMMON.NAME")}
           />
-          <span className="text-muted-foreground -mt-2 text-xs">
+          <span className="-mt-2 text-xs text-muted-foreground">
             {t("RP.PERSONA_NAME_HINT")}
           </span>
           <MyFormTextarea

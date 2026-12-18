@@ -15,7 +15,7 @@ export function ConsentsCard() {
       <CardContent>
         <Link
           href="/consents"
-          className="text-primary text-sm underline-offset-4 hover:underline"
+          className="text-sm text-primary underline-offset-4 hover:underline"
         >
           {t("CONSENT.MANAGE")}
         </Link>

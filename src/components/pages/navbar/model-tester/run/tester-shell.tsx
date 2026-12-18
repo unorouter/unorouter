@@ -60,20 +60,20 @@ export function TesterShell(props: { children: ReactNode }) {
       />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-8 px-3 pt-16 pb-10 sm:px-6 sm:pt-20 sm:pb-12 xl:px-8">
         <header className="space-y-2">
-          <p className="text-muted-foreground text-xs font-medium tracking-widest uppercase">
+          <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
             {t("MODEL_TESTER.HERO.EYEBROW")}
           </p>
           <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.15] font-bold tracking-tight">
             {t("MODEL_TESTER.HERO.TITLE")}
           </h1>
-          <p className="text-muted-foreground/80 max-w-2xl text-sm">
+          <p className="max-w-2xl text-sm text-muted-foreground/80">
             {t("MODEL_TESTER.HERO.SUBTITLE")}
           </p>
         </header>
 
         <nav
           role="tablist"
-          className="border-border/60 flex items-center gap-1 border-b"
+          className="flex items-center gap-1 border-b border-border/60"
         >
           {SUB_NAV.map((item) => {
             const href = item.href;
@@ -114,12 +114,12 @@ export function TesterShell(props: { children: ReactNode }) {
         <DetectionRules />
         <TesterFaq />
 
-        <div className="bg-card flex flex-col gap-3 overflow-hidden rounded-lg border px-5 py-4">
-          <p className="text-foreground inline-flex items-center gap-2 text-base font-semibold">
-            <Icon name="brand-github" className="text-primary size-4" />
+        <div className="flex flex-col gap-3 overflow-hidden rounded-lg border bg-card px-5 py-4">
+          <p className="inline-flex items-center gap-2 text-base font-semibold text-foreground">
+            <Icon name="brand-github" className="size-4 text-primary" />
             {t("MODEL_TESTER.TRUST.TITLE")}
           </p>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("MODEL_TESTER.TRUST.BODY")}
           </p>
           <div className="flex flex-wrap gap-3">
@@ -127,7 +127,7 @@ export function TesterShell(props: { children: ReactNode }) {
               href={TESTER_LINKS.source}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground hover:text-muted-foreground inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 hover:text-muted-foreground hover:underline"
             >
               <Icon name="brand-github" className="size-4" />
               {t("MODEL_TESTER.TRUST.GITHUB")}
@@ -136,7 +136,7 @@ export function TesterShell(props: { children: ReactNode }) {
               href={TESTER_LINKS.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground hover:text-muted-foreground inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 hover:text-muted-foreground hover:underline"
             >
               <Icon name="brand-discord" className="size-4" />
               {t("MODEL_TESTER.TRUST.DISCORD")}
@@ -179,13 +179,13 @@ function WhyUs(props: { className?: string }) {
         {WHY_CARDS.map((card) => (
           <div
             key={card.titleKey}
-            className="bg-card flex flex-col gap-2 overflow-hidden rounded-lg border px-5 py-4"
+            className="flex flex-col gap-2 overflow-hidden rounded-lg border bg-card px-5 py-4"
           >
-            <span className="text-foreground inline-flex items-center gap-2 text-sm font-semibold">
-              <Icon name={card.icon} className="text-primary size-4" />
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Icon name={card.icon} className="size-4 text-primary" />
               {t(card.titleKey)}
             </span>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {t(card.bodyKey)}
             </p>
           </div>

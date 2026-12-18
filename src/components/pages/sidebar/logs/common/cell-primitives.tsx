@@ -11,7 +11,7 @@ import { copyText } from "@/lib/utils/client";
 import { useTranslations } from "next-intl";
 
 export const EMPTY_CELL = (
-  <span className="text-muted-foreground text-xs">-</span>
+  <span className="text-xs text-muted-foreground">-</span>
 );
 
 export function StackedCell(props: {
@@ -22,7 +22,7 @@ export function StackedCell(props: {
     <div className="flex flex-col gap-0.5 leading-tight">
       {props.primary}
       {props.secondary != null && props.secondary !== "" && (
-        <span className="text-muted-foreground/70 truncate text-[10px]">
+        <span className="truncate text-[10px] text-muted-foreground/70">
           {props.secondary}
         </span>
       )}
@@ -39,14 +39,14 @@ export function CopyIdButton(props: { id: string; maxWidth?: string }) {
           render={
             <button
               type="button"
-              className={`border-border/60 bg-muted/30 inline-flex w-fit cursor-pointer items-center gap-1 rounded-md border px-1.5 py-0.5 ${props.maxWidth ?? "max-w-44"}`}
+              className={`inline-flex w-fit cursor-pointer items-center gap-1 rounded-md border border-border/60 bg-muted/30 px-1.5 py-0.5 ${props.maxWidth ?? "max-w-44"}`}
               onClick={() => {
                 void copyText(t, props.id, t("COMMON.COPIED_CLIPBOARD"));
               }}
             />
           }
         >
-          <span className="text-foreground truncate font-mono text-xs">
+          <span className="truncate font-mono text-xs text-foreground">
             {props.id}
           </span>
         </TooltipTrigger>

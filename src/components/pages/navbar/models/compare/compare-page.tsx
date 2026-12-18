@@ -42,7 +42,7 @@ export function CompareLanding(props: {
       <h1 className="mb-2 text-2xl font-semibold tracking-tight">
         {t("MODELS.COMPARE.TITLE")}
       </h1>
-      <p className="text-muted-foreground mb-8 text-sm">
+      <p className="mb-8 text-sm text-muted-foreground">
         {t("MODELS.COMPARE.SUBTITLE")}
       </p>
       <PresetCards presets={props.presets} onSelect={goTo} />
@@ -84,7 +84,7 @@ export function ComparePairControls(props: {
         <button
           type="button"
           onClick={() => goTo([])}
-          className="text-muted-foreground hover:text-foreground font-mono text-sm"
+          className="font-mono text-sm text-muted-foreground hover:text-foreground"
         >
           {t("MODELS.COMPARE.CLEAR")}
         </button>

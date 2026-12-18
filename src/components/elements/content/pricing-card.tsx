@@ -37,22 +37,22 @@ export function PricingCard(props: Props) {
       )}
     >
       {props.popular && (
-        <div className="bg-card absolute -top-4.5 left-1/2 z-10 -translate-x-1/2 rounded-sm border border-emerald-500/40 px-3 py-1 shadow-[0_4px_0_var(--color-card)]">
+        <div className="absolute -top-4.5 left-1/2 z-10 -translate-x-1/2 rounded-sm border border-emerald-500/40 bg-card px-3 py-1 shadow-[0_4px_0_var(--color-card)]">
           <span className="font-mono text-[10px] tracking-[0.2em] text-emerald-700 uppercase dark:text-emerald-400">
             {t("PRICING.CARD.POPULAR")}
           </span>
         </div>
       )}
 
-      <h2 className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+      <h2 className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
         {props.name}
       </h2>
 
       <div className="mt-3 flex items-baseline gap-1.5">
-        <span className="text-foreground text-4xl font-bold tracking-tight">
+        <span className="text-4xl font-bold tracking-tight text-foreground">
           ${props.price}
         </span>
-        <span className="text-muted-foreground font-mono text-xs">
+        <span className="font-mono text-xs text-muted-foreground">
           {t("PRICING.CARD.PER_MONTH")}
         </span>
       </div>
@@ -66,7 +66,7 @@ export function PricingCard(props: Props) {
         </span>
       </div>
 
-      <p className="text-muted-foreground mt-3 font-mono text-[11px] leading-relaxed">
+      <p className="mt-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
         {t("PRICING.CARD.VALUE_EXPLAIN", {
           paid: `$${props.price}`,
           credit: `$${props.value}`,
@@ -74,7 +74,7 @@ export function PricingCard(props: Props) {
       </p>
 
       {props.deliveryLabel && (
-        <p className="text-muted-foreground mt-1 font-mono text-[10px] tracking-wide">
+        <p className="mt-1 font-mono text-[10px] tracking-wide text-muted-foreground">
           {props.deliveryLabel}
         </p>
       )}
@@ -84,7 +84,7 @@ export function PricingCard(props: Props) {
         </p>
       )}
 
-      <div className="border-border mt-6 border-t pt-6">
+      <div className="mt-6 border-t border-border pt-6">
         <ul className="space-y-3">
           {props.features.map((feature) => (
             <li

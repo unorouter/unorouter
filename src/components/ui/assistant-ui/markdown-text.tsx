@@ -145,7 +145,7 @@ const HiddenBlocks: FC<{ blocks: string[] }> = (props) => {
   const t = useTranslations();
   return (
     <Collapsible className="aui-md-hidden group/hidden my-2">
-      <CollapsibleTrigger className="text-muted-foreground hover:text-foreground group/trigger flex items-center gap-1.5 text-xs">
+      <CollapsibleTrigger className="group/trigger flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
         <Icon name="eye-off" className="size-3.5 shrink-0" />
         <span>{t("CHAT.HIDDEN_BLOCK", { count: props.blocks.length })}</span>
         <Icon
@@ -157,7 +157,7 @@ const HiddenBlocks: FC<{ blocks: string[] }> = (props) => {
         />
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <pre className="text-muted-foreground border-border/60 mt-1.5 overflow-x-auto border-l-2 pl-2 text-xs whitespace-pre-wrap">
+        <pre className="mt-1.5 overflow-x-auto border-l-2 border-border/60 pl-2 text-xs whitespace-pre-wrap text-muted-foreground">
           {props.blocks.join("\n\n")}
         </pre>
       </CollapsibleContent>
@@ -358,8 +358,8 @@ const CodeHeader: FC<CodeHeaderProps> = (props) => {
   };
 
   return (
-    <div className="aui-code-header-root border-border/50 bg-muted/50 mt-2.5 flex items-center justify-between rounded-t-lg border border-b-0 px-3 py-1.5 text-xs">
-      <span className="aui-code-header-language text-muted-foreground font-medium lowercase">
+    <div className="aui-code-header-root mt-2.5 flex items-center justify-between rounded-t-lg border border-b-0 border-border/50 bg-muted/50 px-3 py-1.5 text-xs">
+      <span className="aui-code-header-language font-medium text-muted-foreground lowercase">
         {props.language}
       </span>
       <div className="flex items-center gap-1">
@@ -685,7 +685,7 @@ const defaultComponents = memoizeMarkdownComponents({
             <TooltipIconButton
               tooltip={t("CHAT.ACTION.DOWNLOAD")}
               variant="outline"
-              className="bg-background/80 size-7 backdrop-blur-sm"
+              className="size-7 bg-background/80 backdrop-blur-sm"
               onClick={handleDownload}
             >
               <Icon name="download" className="size-3.5" />
@@ -698,7 +698,7 @@ const defaultComponents = memoizeMarkdownComponents({
                     : t("CHAT.ACTION.COPY_LINK")
                 }
                 variant="outline"
-                className="bg-background/80 size-7 backdrop-blur-sm"
+                className="size-7 bg-background/80 backdrop-blur-sm"
                 onClick={handleCopyLink}
               >
                 {isCopied ? (
@@ -712,7 +712,7 @@ const defaultComponents = memoizeMarkdownComponents({
               <TooltipIconButton
                 tooltip={t("CHAT.IMAGE_PROMPT.VIEW")}
                 variant="outline"
-                className="bg-background/80 size-7 backdrop-blur-sm"
+                className="size-7 bg-background/80 backdrop-blur-sm"
                 onClick={() =>
                   void import("@/components/pages/sidebar/chat/illustrator/prompt-dialog-store").then(
                     (m) => m.openImagePromptDialog(inlayMediaId),

@@ -88,7 +88,7 @@ export function TimeoutCard() {
                 <FormItem className="flex items-center justify-between gap-4">
                   <div className="space-y-0.5">
                     <FormLabel>{t("SETTINGS.TIMEOUT.ENABLED")}</FormLabel>
-                    <FormDescription className="text-muted-foreground text-xs">
+                    <FormDescription className="text-xs text-muted-foreground">
                       {t("SETTINGS.TIMEOUT.ENABLED_DESC")}
                     </FormDescription>
                   </div>
@@ -115,7 +115,7 @@ export function TimeoutCard() {
                     max="600"
                     className="w-32"
                   />
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     {t("SETTINGS.TIMEOUT.PER_ATTEMPT_DESC")}
                   </p>
                 </div>
@@ -131,12 +131,12 @@ export function TimeoutCard() {
                     max="600"
                     className="w-32"
                   />
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     {t("SETTINGS.TIMEOUT.WHOLE_CHAIN_DESC")}
                   </p>
                 </div>
 
-                <p className="text-muted-foreground border-border/40 rounded-md border p-3 text-xs">
+                <p className="rounded-md border border-border/40 p-3 text-xs text-muted-foreground">
                   {t("SETTINGS.TIMEOUT.STREAMING_NOTE")}
                 </p>
               </>

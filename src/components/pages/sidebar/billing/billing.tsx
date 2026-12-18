@@ -85,12 +85,12 @@ export function Billing() {
 
       <div className="mb-6">
         <SectionTitle icon="mail" label={t("BILLING.SUPPORT_TITLE")} />
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           {t("BILLING.SUPPORT_TEXT", { supportEmail: env.supportEmail })}
         </p>
         <a
           href={`mailto:${env.supportEmail}`}
-          className="text-foreground hover:text-muted-foreground mt-1 inline-block text-sm font-medium underline underline-offset-4"
+          className="mt-1 inline-block text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
         >
           {env.supportEmail}
         </a>
@@ -106,13 +106,13 @@ function BuySection(props: {
   children: ReactNode;
 }) {
   return (
-    <section className="border-border border">
-      <header className="border-border flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+    <section className="border border-border">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div className="flex items-baseline gap-3">
-          <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+          <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {props.title}
           </span>
-          <span className="text-muted-foreground/70 text-xs">{props.hint}</span>
+          <span className="text-xs text-muted-foreground/70">{props.hint}</span>
         </div>
         {props.action}
       </header>

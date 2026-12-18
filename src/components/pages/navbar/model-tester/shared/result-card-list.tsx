@@ -21,7 +21,7 @@ export function ResultCardList<T>(props: {
 
   if (props.items.length === 0) {
     return (
-      <p className="text-muted-foreground py-8 text-center text-sm">
+      <p className="py-8 text-center text-sm text-muted-foreground">
         {props.emptyLabel}
       </p>
     );
@@ -55,7 +55,7 @@ export function ResultCardList<T>(props: {
             <Icon name="chevron-left" className="size-4" />
             {t("MODEL_TESTER.DETAIL.PREV")}
           </Button>
-          <span className="text-muted-foreground text-sm tabular-nums">
+          <span className="text-sm text-muted-foreground tabular-nums">
             {t("MODEL_TESTER.DETAIL.PAGE_OF", {
               page: current + 1,
               total: pageCount,

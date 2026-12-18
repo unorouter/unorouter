@@ -84,7 +84,7 @@ export function FontNameField(props: {
       />
       <span
         className={
-          invalid ? "text-destructive text-xs" : "text-muted-foreground text-xs"
+          invalid ? "text-xs text-destructive" : "text-xs text-muted-foreground"
         }
       >
         {invalid ? t("THEME.FONT_CUSTOM_INVALID") : t("THEME.FONT_CUSTOM_HINT")}

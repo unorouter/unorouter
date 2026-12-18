@@ -158,7 +158,7 @@ export function StreakCanvas() {
   }, []);
 
   return (
-    <div className="bg-background pointer-events-none fixed inset-0 z-0">
+    <div className="pointer-events-none fixed inset-0 z-0 bg-background">
       <canvas ref={canvasRef} className="h-full w-full opacity-60" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,var(--background)_100%)] opacity-80" />
     </div>

@@ -38,7 +38,7 @@ export function HistoryModelTests(props: { host: string; model: string }) {
           pathname: "/ai-api-model-tester/history/provider/[host]",
           params: { host: encodeURIComponent(props.host) },
         }}
-        className="text-muted-foreground hover:text-foreground flex w-fit items-center gap-1 text-sm transition-colors"
+        className="flex w-fit items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <Icon name="arrow-left" className="size-4" />
         {t("MODEL_TESTER.DETAIL.BACK_TO_PROVIDER")}
@@ -46,7 +46,7 @@ export function HistoryModelTests(props: { host: string; model: string }) {
 
       <div className="flex flex-col gap-0.5">
         <span className="text-base font-semibold">{props.model}</span>
-        <span className="text-muted-foreground text-xs">{props.host}</span>
+        <span className="text-xs text-muted-foreground">{props.host}</span>
       </div>
 
       <ResultCardList
@@ -63,7 +63,7 @@ export function HistoryModelTests(props: { host: string; model: string }) {
       />
 
       {rows.length > 0 ? (
-        <p className="text-muted-foreground text-xs">
+        <p className="text-xs text-muted-foreground">
           {t("MODEL_TESTER.DETAIL.LOCAL_ONLY")}
         </p>
       ) : null}

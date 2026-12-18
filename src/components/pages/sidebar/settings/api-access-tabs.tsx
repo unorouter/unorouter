@@ -18,7 +18,7 @@ const TOKEN_PLACEHOLDER = "YOUR_ACCESS_TOKEN";
 function CopyRow(props: { value: string; onCopy: () => void; label: string }) {
   return (
     <div className="flex items-center gap-2">
-      <code className="bg-background flex-1 truncate rounded-md p-2 text-xs">
+      <code className="flex-1 truncate rounded-md bg-background p-2 text-xs">
         {props.value}
       </code>
       <Button variant="outline" size="sm" onClick={props.onCopy}>
@@ -154,12 +154,12 @@ export function ApiAccessTabs() {
       <TabsContent value="credentials" className="space-y-4 pt-4">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Icon name="key" className="text-muted-foreground h-4 w-4" />
+            <Icon name="key" className="h-4 w-4 text-muted-foreground" />
             <span className="font-medium">
               {t("SETTINGS.SECURITY.ACCESS_TOKEN")}
             </span>
           </div>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("SETTINGS.SECURITY.ACCESS_TOKEN_DESC")}
           </p>
           {accessToken ? (
@@ -183,12 +183,12 @@ export function ApiAccessTabs() {
 
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Icon name="globe" className="text-muted-foreground h-4 w-4" />
+            <Icon name="globe" className="h-4 w-4 text-muted-foreground" />
             <span className="font-medium">
               {t("SETTINGS.SECURITY.API_BASE_URL")}
             </span>
           </div>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("SETTINGS.SECURITY.API_BASE_URL_DESC")}
           </p>
           <CopyRow
@@ -203,12 +203,12 @@ export function ApiAccessTabs() {
         {userId !== undefined && (
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <Icon name="user" className="text-muted-foreground h-4 w-4" />
+              <Icon name="user" className="h-4 w-4 text-muted-foreground" />
               <span className="font-medium">
                 {t("SETTINGS.SECURITY.USER_ID")}
               </span>
             </div>
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               {t("SETTINGS.SECURITY.USER_ID_DESC")}
             </p>
             <CopyRow
@@ -223,7 +223,7 @@ export function ApiAccessTabs() {
           href={`${env.apiUrl}/swagger`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary inline-flex items-center gap-1 text-xs hover:underline"
+          className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
         >
           <Icon name="book-open" className="h-3 w-3" />
           {t("SETTINGS.SECURITY.API_REFERENCE")}
@@ -233,7 +233,7 @@ export function ApiAccessTabs() {
 
       <TabsContent value="examples" className="space-y-4 pt-4">
         {!accessToken && (
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("SETTINGS.SECURITY.EXAMPLES_HINT")}
           </p>
         )}
@@ -252,7 +252,7 @@ export function ApiAccessTabs() {
                 {t("SETTINGS.SECURITY.COPY_TOKEN")}
               </Button>
             </div>
-            <pre className="bg-muted overflow-x-auto rounded-md p-3 text-xs">
+            <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs">
               <code>{example.command}</code>
             </pre>
           </div>

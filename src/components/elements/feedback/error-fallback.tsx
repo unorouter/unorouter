@@ -79,15 +79,15 @@ export function ErrorFallback(props: ErrorFallbackProps) {
     >
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="bg-destructive/10 mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full">
-            <Icon name="triangle-alert" className="text-destructive h-6 w-6" />
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10">
+            <Icon name="triangle-alert" className="h-6 w-6 text-destructive" />
           </div>
           <CardTitle className="text-xl font-semibold">
             {t("MAIN.ERROR.SOMETHING_WENT_WRONG")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-center">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {chunkError
               ? t("MAIN.ERROR.RESET_APP_CACHE_HINT")
               : t("MAIN.ERROR.UNEXPECTED_ERROR_OCCURRED")}
@@ -98,7 +98,7 @@ export function ErrorFallback(props: ErrorFallbackProps) {
               href={env.discordUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               <Icon name="brand-discord" className="h-3.5 w-3.5" />
               {t("MAIN.ERROR.DISCORD_HELP")}
@@ -106,10 +106,10 @@ export function ErrorFallback(props: ErrorFallbackProps) {
           )}
 
           <details className="text-left" open>
-            <summary className="text-muted-foreground hover:text-foreground cursor-pointer text-sm font-medium">
+            <summary className="cursor-pointer text-sm font-medium text-muted-foreground hover:text-foreground">
               {t("MAIN.ERROR.ERROR_DETAILS")}
             </summary>
-            <pre className="bg-muted mt-2 max-h-64 overflow-auto rounded-md p-3 font-mono text-xs whitespace-pre-wrap">
+            <pre className="mt-2 max-h-64 overflow-auto rounded-md bg-muted p-3 font-mono text-xs whitespace-pre-wrap">
               {details}
             </pre>
             <Button
@@ -161,7 +161,7 @@ export function ErrorFallback(props: ErrorFallbackProps) {
                 ? t("MAIN.ERROR.RESETTING")
                 : t("MAIN.ERROR.RESET_APP_CACHE")}
             </Button>
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               {t("MAIN.ERROR.RESET_APP_CACHE_HINT")}
             </p>
           </div>
@@ -173,13 +173,13 @@ export function ErrorFallback(props: ErrorFallbackProps) {
                 size="sm"
                 disabled={clearing}
                 onClick={resetData}
-                className="text-destructive hover:text-destructive hover:bg-destructive/10 w-full"
+                className="w-full text-destructive hover:bg-destructive/10 hover:text-destructive"
               >
                 {clearing
                   ? t("MAIN.ERROR.RESETTING")
                   : t("MAIN.ERROR.RESET_APP_DATA")}
               </Button>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {t("MAIN.ERROR.RESET_APP_DATA_HINT")}
               </p>
             </div>

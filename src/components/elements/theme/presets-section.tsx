@@ -117,7 +117,7 @@ export function ChartPresetSection(props: { editor: ThemeEditor }) {
   );
   return (
     <>
-      <p className="text-muted-foreground px-1 text-[11px]">
+      <p className="px-1 text-[11px] text-muted-foreground">
         {t("THEME.PRESET.CHART_HINT")}
       </p>
       <Picker

@@ -21,18 +21,18 @@ export function HistoryProviderDetail(props: { host: string }) {
     <div className="flex flex-col gap-4">
       <Link
         href="/ai-api-model-tester/history"
-        className="text-muted-foreground hover:text-foreground flex w-fit items-center gap-1 text-sm transition-colors"
+        className="flex w-fit items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <Icon name="arrow-left" className="size-4" />
         {t("MODEL_TESTER.DETAIL.BACK")}
       </Link>
 
       {models.length === 0 ? (
-        <p className="text-muted-foreground py-8 text-center text-sm">
+        <p className="py-8 text-center text-sm text-muted-foreground">
           {t("MODEL_TESTER.DETAIL.NOT_FOUND")}
         </p>
       ) : (
-        <section className="bg-card overflow-hidden rounded-lg border">
+        <section className="overflow-hidden rounded-lg border bg-card">
           <header className="flex items-center gap-2.5 border-b px-5 py-4">
             <VendorIcon
               vendor={vendorForRow(data?.provider ?? models[0].provider)}
@@ -41,7 +41,7 @@ export function HistoryProviderDetail(props: { host: string }) {
             />
             <div className="flex min-w-0 flex-col">
               <span className="text-base font-semibold">{props.host}</span>
-              <span className="text-muted-foreground text-xs">
+              <span className="text-xs text-muted-foreground">
                 {t("MODEL_TESTER.RANKINGS.PROVIDER_MODELS_TITLE")}
               </span>
             </div>
@@ -60,7 +60,7 @@ export function HistoryProviderDetail(props: { host: string }) {
               value={`${passPercent}%`}
             />
           </div>
-          <div className="divide-border divide-y border-t">
+          <div className="divide-y divide-border border-t">
             {models.map((model) => (
               <Link
                 key={model.requestedModel}
@@ -72,7 +72,7 @@ export function HistoryProviderDetail(props: { host: string }) {
                     model: encodeURIComponent(model.requestedModel),
                   },
                 }}
-                className="hover:bg-muted/30 flex items-center gap-3 px-4 py-3 transition-colors sm:gap-4 sm:px-5"
+                className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/30 sm:gap-4 sm:px-5"
               >
                 <ProviderRowBody
                   vendor={vendorForRow(model.provider, model.requestedModel)}

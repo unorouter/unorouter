@@ -357,7 +357,7 @@ export function TokenDialog(props: TokenDialogProps) {
                             <FormLabel>{t("TOKEN.FORM.QUOTA")}</FormLabel>
                             <FormControl>
                               <div className="relative">
-                                <span className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm">
+                                <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm text-muted-foreground">
                                   $
                                 </span>
                                 <Input
@@ -388,13 +388,13 @@ export function TokenDialog(props: TokenDialogProps) {
                                 />
                               </div>
                             </FormControl>
-                            <span className="text-muted-foreground font-mono text-[11px]">
+                            <span className="font-mono text-[11px] text-muted-foreground">
                               {t("TOKEN.FORM.QUOTA_EQUIVALENT", {
                                 quota: field.value.toLocaleString(),
                               })}
                             </span>
                             {field.value <= 0 && (
-                              <p className="text-muted-foreground text-[11px]">
+                              <p className="text-[11px] text-muted-foreground">
                                 {t("TOKEN.FORM.QUOTA_ZERO_HINT")}
                               </p>
                             )}
@@ -407,7 +407,7 @@ export function TokenDialog(props: TokenDialogProps) {
                         )}
                       />
                       <div className="flex flex-col gap-1.5">
-                        <span className="text-muted-foreground text-[11px]">
+                        <span className="text-[11px] text-muted-foreground">
                           {t("TOKEN.FORM.QUOTA_PRESETS")}
                         </span>
                         <div className="flex flex-wrap gap-1.5">
@@ -448,7 +448,7 @@ export function TokenDialog(props: TokenDialogProps) {
                     models={pricingQuery.data?.model_vendors ?? []}
                     prices={modelPrices}
                   />
-                  <p className="text-muted-foreground text-[11px]">
+                  <p className="text-[11px] text-muted-foreground">
                     {t("TOKEN.FORM.GROUP_MAPPING_HINT")}
                   </p>
                 </div>
@@ -468,7 +468,7 @@ export function TokenDialog(props: TokenDialogProps) {
                     fallback="off"
                     optionKeys={REASONING_OPTION_KEYS}
                   />
-                  <p className="text-muted-foreground text-[11px]">
+                  <p className="text-[11px] text-muted-foreground">
                     {t("TOKEN.FORM.REASONING_DESC")}
                   </p>
                 </div>
@@ -491,7 +491,7 @@ export function TokenDialog(props: TokenDialogProps) {
                     fallback="auto"
                     optionKeys={PROMPT_CACHE_OPTION_KEYS}
                   />
-                  <p className="text-muted-foreground text-[11px]">
+                  <p className="text-[11px] text-muted-foreground">
                     {t("TOKEN.FORM.PROMPT_CACHE_DESC")}
                   </p>
                 </div>
@@ -517,7 +517,7 @@ export function TokenDialog(props: TokenDialogProps) {
                           </FormLabel>
                           <FormControl>
                             <div className="relative">
-                              <span className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm">
+                              <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm text-muted-foreground">
                                 $
                               </span>
                               <Input
@@ -551,7 +551,7 @@ export function TokenDialog(props: TokenDialogProps) {
                           </FormLabel>
                           <FormControl>
                             <div className="relative">
-                              <span className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm">
+                              <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm text-muted-foreground">
                                 $
                               </span>
                               <Input
@@ -576,7 +576,7 @@ export function TokenDialog(props: TokenDialogProps) {
                       )}
                     />
                   </div>
-                  <p className="text-muted-foreground text-[11px]">
+                  <p className="text-[11px] text-muted-foreground">
                     {t("TOKEN.FORM.PRICE_LIMIT_DESC")}
                   </p>
                 </div>
@@ -630,7 +630,7 @@ export function TokenDialog(props: TokenDialogProps) {
                           className="font-mono text-xs"
                         />
                       </FormControl>
-                      <p className="text-muted-foreground text-[11px]">
+                      <p className="text-[11px] text-muted-foreground">
                         {t("TOKEN.FORM.IP_WHITELIST_DESC")}
                       </p>
                     </FormItem>

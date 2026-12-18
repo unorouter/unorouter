@@ -6,7 +6,7 @@ import { LanguageProvider } from "@/components/provider/app/language-provider";
 export default function RoomLayout(props: { children: React.ReactNode }) {
   return (
     <LanguageProvider scope="(room)">
-      <div className="bg-background text-foreground min-h-svh">
+      <div className="min-h-svh bg-background text-foreground">
         {props.children}
       </div>
     </LanguageProvider>

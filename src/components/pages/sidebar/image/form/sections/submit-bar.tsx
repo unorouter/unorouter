@@ -66,7 +66,7 @@ export function SubmitBar(props: Props) {
 
   if (business)
     return (
-      <p className="text-muted-foreground py-2 text-sm">
+      <p className="py-2 text-sm text-muted-foreground">
         {t("CONSENT.BUSINESS")}
       </p>
     );
@@ -74,7 +74,7 @@ export function SubmitBar(props: Props) {
     return <ProviderConsentPanel model={props.descriptor.model_name} />;
 
   return (
-    <div className="bg-background sticky bottom-0 z-10 flex flex-col gap-2 py-2">
+    <div className="sticky bottom-0 z-10 flex flex-col gap-2 bg-background py-2">
       <Button
         type="submit"
         disabled={props.isPending || !(prompt || inpaintPrompt)}
@@ -89,7 +89,7 @@ export function SubmitBar(props: Props) {
           : `${t("IMAGE.SUBMIT")} ${priceLabel}`}
       </Button>
       {!props.isPending && !prompt && (
-        <p className="text-muted-foreground text-xs">
+        <p className="text-xs text-muted-foreground">
           {t("IMAGE.SUBMIT_NEEDS_PROMPT")}
         </p>
       )}

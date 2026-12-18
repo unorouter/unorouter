@@ -109,9 +109,9 @@ export default async function Page(props: {
         groups={copy.directory.groups}
       />
 
-      <section className="border-border/50 border-t px-4 py-8 md:px-6">
+      <section className="border-t border-border/50 px-4 py-8 md:px-6">
         <div className="mx-auto w-full max-w-360">
-          <h2 className="text-muted-foreground mb-4 text-sm font-bold tracking-wider uppercase">
+          <h2 className="mb-4 text-sm font-bold tracking-wider text-muted-foreground uppercase">
             {t("MODELS.FREE_API_GUIDES")}
           </h2>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -134,9 +134,9 @@ export default async function Page(props: {
       </section>
 
       {data.vendorNames.length > 0 && (
-        <section className="border-border/50 border-t px-4 py-8 md:px-6">
+        <section className="border-t border-border/50 px-4 py-8 md:px-6">
           <div className="mx-auto w-full max-w-360">
-            <h2 className="text-muted-foreground mb-4 text-sm font-bold tracking-wider uppercase">
+            <h2 className="mb-4 text-sm font-bold tracking-wider text-muted-foreground uppercase">
               {t("MODELS.VENDOR.BROWSE_ALL")}
             </h2>
             <ul className="flex flex-wrap gap-2">
@@ -150,7 +150,7 @@ export default async function Page(props: {
                         params: { slug: [vendorSlug(vendor)] },
                       }}
                       prefetch={false}
-                      className="text-muted-foreground hover:text-foreground hover:border-foreground/30 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
                     >
                       <VendorIcon vendor={vendor} size={14} />
                       {vendor}

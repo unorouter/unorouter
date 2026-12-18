@@ -38,7 +38,7 @@ export function InitImageField(props: Props) {
     <div>
       <Label className="mb-2 block">{t("IMAGE.INIT_IMAGE")}</Label>
       {value ? (
-        <div className="bg-muted relative overflow-hidden rounded-md">
+        <div className="relative overflow-hidden rounded-md bg-muted">
           <SmartImage
             src={value}
             alt={t("IMAGE.INIT_IMAGE")}
@@ -79,7 +79,7 @@ export function InitImageField(props: Props) {
           type="button"
           onClick={() => fileRef.current?.click()}
           disabled={isReading}
-          className="border-border hover:bg-accent flex h-32 w-full items-center justify-center rounded-md border border-dashed text-sm"
+          className="flex h-32 w-full items-center justify-center rounded-md border border-dashed border-border text-sm hover:bg-accent"
         >
           <Icon name="upload" className="mr-2 h-4 w-4" />
           {isReading ? t("IMAGE.UPLOADING") : t("IMAGE.UPLOAD_IMAGE")}

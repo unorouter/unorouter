@@ -169,7 +169,7 @@ export function ProviderCountry(props: { provider: ProviderRow }) {
     <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap">
       <span>{countryName(p.country, locale)}</span>
       {risk && (
-        <span className="text-destructive truncate text-xs" title={risk}>
+        <span className="truncate text-xs text-destructive" title={risk}>
           {risk}
         </span>
       )}
@@ -183,7 +183,7 @@ export function ProviderCounts(props: { provider: ProviderRow }) {
   const p = props.provider;
   if (p.reason) return <span className="text-muted-foreground">-</span>;
   return (
-    <span className="text-muted-foreground text-xs whitespace-nowrap">
+    <span className="text-xs whitespace-nowrap text-muted-foreground">
       {t("PROVIDER_CONSENT.COUNTS_SHORT", {
         activeModels: p.active_model_count,
         models: p.model_count,
@@ -211,7 +211,7 @@ export function ProviderDetails(props: { provider: ProviderRow }) {
   );
   return (
     <div className="space-y-2 px-4 py-3">
-      <p className="text-muted-foreground text-xs">
+      <p className="text-xs text-muted-foreground">
         {[
           t("PROVIDER_CONSENT.MODELS_ACTIVE", {
             active: p.active_model_count,
@@ -239,7 +239,7 @@ export function ProviderDetails(props: { provider: ProviderRow }) {
             <ModelVendorIcon vendor={vendorOf.get(model.name)} />
             <span className="truncate">{model.name}</span>
             {model.channels > 0 && (
-              <span className="text-muted-foreground shrink-0 font-sans text-[10px]">
+              <span className="shrink-0 font-sans text-[10px] text-muted-foreground">
                 {model.active_channels}/{model.channels}
               </span>
             )}
@@ -261,10 +261,10 @@ export function ProviderStatusBadge(props: { provider: ProviderRow }) {
   if (p.reason)
     return (
       <span className="flex items-center gap-1.5 whitespace-nowrap">
-        <Badge variant="outline" className="text-muted-foreground text-[10px]">
+        <Badge variant="outline" className="text-[10px] text-muted-foreground">
           {t("CONSENT.NOT_NEEDED")}
         </Badge>
-        <span className="text-muted-foreground text-[10px]">
+        <span className="text-[10px] text-muted-foreground">
           {t(REASON_LABEL[p.reason] ?? "CONSENT.NOT_NEEDED")}
         </span>
       </span>

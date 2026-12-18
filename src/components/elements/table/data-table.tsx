@@ -286,7 +286,7 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
             className="h-40 text-center"
           >
             {props.emptyState ?? (
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 {t("SEARCH.NO_RESULTS")}
               </span>
             )}
@@ -332,10 +332,10 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
       )}
 
       {props.stickyHeaderTop ? (
-        <div ref={tableContainerRef} className="border-border border">
+        <div ref={tableContainerRef} className="border border-border">
           <div
             ref={headScrollRef}
-            className="scroll-surface border-border sticky z-10 overflow-hidden border-b"
+            className="scroll-surface sticky z-10 overflow-hidden border-b border-border"
             style={{ top: props.stickyHeaderTop }}
           >
             <table
@@ -366,7 +366,7 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
       ) : (
         <div
           ref={tableContainerRef}
-          className="border-border overflow-hidden border"
+          className="overflow-hidden border border-border"
         >
           <Table>
             <DataTableColgroup table={table} />

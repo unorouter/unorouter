@@ -190,14 +190,14 @@ export function CompareForm() {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="bg-card overflow-hidden rounded-lg border">
+      <section className="overflow-hidden rounded-lg border bg-card">
         <header className="flex items-center gap-2 px-4 py-3 sm:px-5">
-          <Icon name="columns-3" className="text-primary size-4 shrink-0" />
+          <Icon name="columns-3" className="size-4 shrink-0 text-primary" />
           <div className="flex min-w-0 flex-col">
-            <h2 className="text-foreground text-sm font-semibold">
+            <h2 className="text-sm font-semibold text-foreground">
               {t("MODEL_TESTER.COMPARE.TITLE")}
             </h2>
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               {t("MODEL_TESTER.COMPARE.DESC")}
             </p>
           </div>
@@ -323,7 +323,7 @@ export function CompareForm() {
                 placeholder={"https://api.example.com | sk-... | glm-5.3"}
                 className={INPUT_CLASS}
               />
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {t("MODEL_TESTER.COMPARE.PASTE_HINT")}
               </p>
               <Button
@@ -349,16 +349,16 @@ export function CompareForm() {
                 })
               : t("MODEL_TESTER.COMPARE.RUN_ALL", { count: rows.length })}
           </Button>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("MODEL_TESTER.COMPARE.KEYS_LOCAL")}
           </p>
         </div>
       </section>
 
       {hasRuns ? (
-        <section className="bg-card overflow-x-auto rounded-lg border">
+        <section className="overflow-x-auto rounded-lg border bg-card">
           <table className="w-full text-sm">
-            <thead className="text-muted-foreground text-left text-xs">
+            <thead className="text-left text-xs text-muted-foreground">
               <tr className="border-b">
                 <th className="px-4 py-2 font-medium">
                   {t("MODEL_TESTER.COMPARE.COL_ENDPOINT")}
@@ -390,7 +390,7 @@ export function CompareForm() {
                     <tr
                       className={
                         done
-                          ? "hover:bg-muted/40 cursor-pointer border-b"
+                          ? "cursor-pointer border-b hover:bg-muted/40"
                           : "border-b"
                       }
                       onClick={() => {
@@ -401,14 +401,14 @@ export function CompareForm() {
                         <div className="font-mono text-xs">
                           {row.model || "-"}
                         </div>
-                        <div className="text-muted-foreground truncate font-mono text-[11px]">
+                        <div className="truncate font-mono text-[11px] text-muted-foreground">
                           {row.baseUrl.replace(/^https?:\/\//, "") || "-"}
                         </div>
                       </td>
                       <td className="px-4 py-2">
                         {run.state === "done" ? (
                           connKey ? (
-                            <span className="text-destructive text-xs">
+                            <span className="text-xs text-destructive">
                               {t(connKey)}
                             </span>
                           ) : (
@@ -425,11 +425,11 @@ export function CompareForm() {
                             </Badge>
                           )
                         ) : run.state === "invalid" ? (
-                          <span className="text-muted-foreground text-xs">
+                          <span className="text-xs text-muted-foreground">
                             {t("MODEL_TESTER.COMPARE.STATUS_INVALID")}
                           </span>
                         ) : (
-                          <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
+                          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                             {run.state === "running" ? (
                               <Icon
                                 name="refresh-cw"

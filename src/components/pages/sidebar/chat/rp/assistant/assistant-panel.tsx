@@ -129,12 +129,12 @@ const MARKDOWN: Components = {
   ),
   li: (p: ComponentProps<"li">) => <li className="mb-0.5">{p.children}</li>,
   pre: (p: ComponentProps<"pre">) => (
-    <pre className="bg-muted my-2 overflow-x-auto rounded p-2 text-xs">
+    <pre className="my-2 overflow-x-auto rounded bg-muted p-2 text-xs">
       {p.children}
     </pre>
   ),
   code: (p: ComponentProps<"code">) => (
-    <code className="bg-muted rounded px-1 font-mono text-xs">
+    <code className="rounded bg-muted px-1 font-mono text-xs">
       {p.children}
     </code>
   ),
@@ -163,7 +163,7 @@ function ChangeCard(props: {
     ...new Set([...Object.keys(change.before), ...Object.keys(change.after)]),
   ];
   return (
-    <div className="border-border bg-muted/40 flex flex-col gap-2 rounded-lg border p-3 text-sm">
+    <div className="flex flex-col gap-2 rounded-lg border border-border bg-muted/40 p-3 text-sm">
       <div className="font-medium">
         {isChangeTool(change.tool)
           ? t(CHANGE_TITLES[change.tool], { target: change.target })
@@ -171,7 +171,7 @@ function ChangeCard(props: {
       </div>
       {keys.map((key) => (
         <div key={key} className="flex flex-col gap-1">
-          <div className="text-muted-foreground text-xs">{key}</div>
+          <div className="text-xs text-muted-foreground">{key}</div>
           {show(change.before[key]) !== "" && (
             <pre className="max-h-48 overflow-auto rounded bg-red-500/10 p-2 text-xs whitespace-pre-wrap">
               {show(change.before[key])}
@@ -198,7 +198,7 @@ function ChangeCard(props: {
           </Button>
         </div>
       ) : (
-        <div className="text-muted-foreground text-xs">
+        <div className="text-xs text-muted-foreground">
           {props.item.status === "applied"
             ? t("CHAT.ASSISTANT.APPLIED")
             : t("CHAT.ASSISTANT.REJECTED")}
@@ -489,7 +489,7 @@ export function AssistantPanel(props: {
                       className="flex flex-col items-start gap-0"
                     >
                       <span className="w-full truncate">{row.title}</span>
-                      <span className="text-muted-foreground text-xs">
+                      <span className="text-xs text-muted-foreground">
                         {dayjs(row.updatedAt).fromNow()}
                       </span>
                     </DropdownMenuItem>
@@ -516,7 +516,7 @@ export function AssistantPanel(props: {
           </div>
         </DialogHeader>
         {showSettings && (
-          <div className="border-border flex flex-col gap-3 rounded-lg border p-3 text-sm">
+          <div className="flex flex-col gap-3 rounded-lg border border-border p-3 text-sm">
             <label className="flex flex-col gap-1">
               <span className="font-medium">
                 {t("CHAT.ASSISTANT.INSTRUCTIONS")}
@@ -528,7 +528,7 @@ export function AssistantPanel(props: {
                 }
                 className="max-h-48 min-h-16"
               />
-              <span className="text-muted-foreground text-xs">
+              <span className="text-xs text-muted-foreground">
                 {t("CHAT.ASSISTANT.INSTRUCTIONS_HINT")}
               </span>
             </label>
@@ -541,7 +541,7 @@ export function AssistantPanel(props: {
                 }
                 className="max-h-32 min-h-10"
               />
-              <span className="text-muted-foreground text-xs">
+              <span className="text-xs text-muted-foreground">
                 {t("CHAT.ASSISTANT.PREFILL_HINT")}
               </span>
             </label>
@@ -556,7 +556,7 @@ export function AssistantPanel(props: {
                 <span className="font-medium">
                   {t("CHAT.ASSISTANT.HIDE_NAMES")}
                 </span>
-                <span className="text-muted-foreground text-xs">
+                <span className="text-xs text-muted-foreground">
                   {t("CHAT.ASSISTANT.HIDE_NAMES_HINT")}
                 </span>
               </span>
@@ -565,7 +565,7 @@ export function AssistantPanel(props: {
         )}
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
           {items.length === 0 && (
-            <div className="text-muted-foreground flex flex-col items-center gap-2 text-center text-sm">
+            <div className="flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
               <Image
                 src="/images/uno-chan/wave.webp"
                 alt=""
@@ -587,7 +587,7 @@ export function AssistantPanel(props: {
             ) : item.kind === "user" ? (
               <div
                 key={i}
-                className="bg-primary text-primary-foreground ml-auto max-w-[85%] rounded-lg px-3 py-2 text-sm whitespace-pre-wrap"
+                className="ml-auto max-w-[85%] rounded-lg bg-primary px-3 py-2 text-sm whitespace-pre-wrap text-primary-foreground"
               >
                 {item.text}
               </div>
@@ -611,16 +611,16 @@ export function AssistantPanel(props: {
           {busy && waiting === null && items.at(-1)?.kind !== "assistant" && (
             <Icon
               name="loader"
-              className="text-muted-foreground size-4 animate-spin"
+              className="size-4 animate-spin text-muted-foreground"
             />
           )}
           {waiting !== null && (
-            <div className="text-muted-foreground text-sm">
+            <div className="text-sm text-muted-foreground">
               {t("CHAT.ASSISTANT.WAITING", { seconds: waiting })}
             </div>
           )}
           {error && (
-            <div className="text-destructive text-sm">
+            <div className="text-sm text-destructive">
               {t("CHAT.ASSISTANT.ERROR", { error })}
             </div>
           )}

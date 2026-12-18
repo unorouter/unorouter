@@ -113,7 +113,7 @@ export function MobileNav() {
           {hydrated && !signedIn && (
             <LoginLink
               onClick={handleNavigate}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 mt-2 flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium tracking-wider uppercase transition-colors"
+              className="mt-2 flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium tracking-wider text-primary-foreground uppercase transition-colors hover:bg-primary/90"
             >
               <Icon name="log-in" className="h-4 w-4" />
               {t("NAV.LOG_IN")}
@@ -126,7 +126,7 @@ export function MobileNav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleNavigate}
-              className="border-primary/40 bg-primary/10 text-foreground hover:bg-primary/20 mt-2 flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium tracking-wider uppercase transition-colors"
+              className="mt-2 flex items-center gap-2 rounded-md border border-primary/40 bg-primary/10 px-3 py-2 text-sm font-medium tracking-wider text-foreground uppercase transition-colors hover:bg-primary/20"
             >
               <Icon name="brand-discord" className="h-4 w-4" />
               {t("NAV.DISCORD")}
@@ -176,7 +176,7 @@ function CollapsibleNavItem(props: {
         <button
           type="button"
           onClick={() => toggleNavigation(props.item.name)}
-          className="hover:bg-foreground/5 flex size-8 items-center justify-center rounded-md transition-colors"
+          className="flex size-8 items-center justify-center rounded-md transition-colors hover:bg-foreground/5"
         >
           <Icon
             name="chevron-right"

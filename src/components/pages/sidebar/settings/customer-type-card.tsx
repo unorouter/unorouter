@@ -62,7 +62,7 @@ export function CustomerTypeCard() {
           </Button>
         </div>
         {user.customer_type_at ? (
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("SETTINGS.CUSTOMER_TYPE.DECLARED_ON", {
               date: formatLongDate(user.customer_type_at),
             })}

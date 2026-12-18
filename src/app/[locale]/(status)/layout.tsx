@@ -9,7 +9,7 @@ type Props = {
 export default async function StatusLayout(props: Props) {
   return (
     <LanguageProvider scope="(status)">
-      <main className="bg-background flex-1">
+      <main className="flex-1 bg-background">
         <ContentBoundary>{props.children}</ContentBoundary>
       </main>
     </LanguageProvider>

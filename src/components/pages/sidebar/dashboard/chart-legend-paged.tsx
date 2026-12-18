@@ -27,7 +27,7 @@ export function PagedChartLegend(props: { names: string[] }) {
               style={{ backgroundColor: modelColor(name) }}
             />
             <span
-              className="text-muted-foreground max-w-48 truncate font-mono text-[10px]"
+              className="max-w-48 truncate font-mono text-[10px] text-muted-foreground"
               title={name}
             >
               {name}
@@ -45,7 +45,7 @@ export function PagedChartLegend(props: { names: string[] }) {
           >
             <Icon name="chevron-left" className="h-3.5 w-3.5" />
           </button>
-          <span className="text-muted-foreground font-mono text-[10px] tabular-nums">
+          <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
             {current + 1}/{pageCount}
           </span>
           <button

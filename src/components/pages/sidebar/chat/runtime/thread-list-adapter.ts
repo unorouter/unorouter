@@ -11,11 +11,7 @@ import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
 import { handleError } from "@/lib/utils/client";
 import { presetStore } from "@/lib/db/client/data/rp/rp";
-import {
-  chatModelAtom,
-  chatStore,
-  freshConvId,
-} from "@/store/chat-store";
+import { chatModelAtom, chatStore, freshConvId } from "@/store/chat-store";
 import { seedConversation } from "./conversation-seed";
 import type { RemoteThreadListAdapter } from "@assistant-ui/react";
 import type { QueryClient } from "@tanstack/react-query";

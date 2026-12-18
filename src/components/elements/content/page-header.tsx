@@ -41,7 +41,7 @@ export function PageHeader(props: PageHeaderProps) {
         </span>
       </div>
       <h1 className="text-4xl font-bold tracking-tighter">{props.title}</h1>
-      <p className="text-muted-foreground mt-3 font-mono text-sm leading-relaxed">
+      <p className="mt-3 font-mono text-sm leading-relaxed text-muted-foreground">
         {props.subtitle}
       </p>
     </div>

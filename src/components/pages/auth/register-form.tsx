@@ -168,7 +168,7 @@ export function RegisterForm() {
                     type="text"
                     autoComplete="username"
                     placeholder={t("AUTH.FORM.USERNAME_PLACEHOLDER")}
-                    className="border-border/60 bg-background/60 h-11 rounded-2xl px-4"
+                    className="h-11 rounded-2xl border-border/60 bg-background/60 px-4"
                   />
                 )}
 
@@ -182,10 +182,10 @@ export function RegisterForm() {
                       type="email"
                       autoComplete="email"
                       placeholder={t("AUTH.FORM.EMAIL_PLACEHOLDER")}
-                      className="border-border/60 bg-background/60 h-11 rounded-2xl px-4"
+                      className="h-11 rounded-2xl border-border/60 bg-background/60 px-4"
                     />
                     {verificationMutation.error && (
-                      <p className="text-destructive text-xs font-medium">
+                      <p className="text-xs font-medium text-destructive">
                         {t("AUTH.VERIFICATION.FAILED")}
                       </p>
                     )}
@@ -200,12 +200,12 @@ export function RegisterForm() {
                   type="password"
                   autoComplete="new-password"
                   placeholder={t("AUTH.FORM.PASSWORD_PLACEHOLDER")}
-                  className="border-border/60 bg-background/60 h-11 rounded-2xl px-4"
+                  className="h-11 rounded-2xl border-border/60 bg-background/60 px-4"
                 />
 
                 {status?.email_verification && (
                   <div className="space-y-1.5">
-                    <label className="text-foreground text-sm font-medium">
+                    <label className="text-sm font-medium text-foreground">
                       {t("AUTH.FORM.VERIFICATION_CODE")}
                     </label>
                     <div className="flex items-start gap-2">
@@ -219,7 +219,7 @@ export function RegisterForm() {
                           placeholder={t(
                             "AUTH.FORM.VERIFICATION_CODE_PLACEHOLDER",
                           )}
-                          className="border-border/60 bg-background/60 h-11 rounded-2xl px-4"
+                          className="h-11 rounded-2xl border-border/60 bg-background/60 px-4"
                         />
                       </div>
                       <Button
@@ -246,7 +246,7 @@ export function RegisterForm() {
                   type="text"
                   autoComplete="off"
                   placeholder={t("AUTH.FORM.AFF_CODE_PLACEHOLDER")}
-                  className="border-border/60 bg-background/60 h-11 rounded-2xl px-4"
+                  className="h-11 rounded-2xl border-border/60 bg-background/60 px-4"
                 />
               </div>
 
@@ -303,11 +303,11 @@ export function RegisterForm() {
           />
         )}
 
-        <p className="text-muted-foreground text-center text-sm">
+        <p className="text-center text-sm text-muted-foreground">
           {t("AUTH.ALREADY_HAVE_ACCOUNT")}{" "}
           <Link
             href="/login"
-            className="text-foreground font-medium hover:underline"
+            className="font-medium text-foreground hover:underline"
           >
             {t("AUTH.LOGIN.BUTTON")}
           </Link>

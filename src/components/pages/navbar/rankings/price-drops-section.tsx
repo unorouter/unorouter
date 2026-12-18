@@ -20,18 +20,18 @@ export function PriceDropsSection() {
   const shown = expanded ? drops : drops.slice(0, COLLAPSED_ROWS);
 
   return (
-    <section className="bg-card overflow-hidden rounded-lg border">
+    <section className="overflow-hidden rounded-lg border bg-card">
       <header className="border-b px-4 py-3">
-        <h3 className="text-foreground inline-flex items-center gap-2 text-sm font-semibold">
+        <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
           <Icon name="trending-down" className="size-4 text-emerald-500" />
           {t("RANKINGS.PRICE_DROPS.TITLE")}
         </h3>
-        <p className="text-muted-foreground mt-0.5 text-xs">
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {t("RANKINGS.PRICE_DROPS.SUBTITLE")}
         </p>
       </header>
       {drops.length === 0 ? (
-        <div className="text-muted-foreground px-4 py-6 text-center text-xs">
+        <div className="px-4 py-6 text-center text-xs text-muted-foreground">
           {query.isLoading
             ? t("RANKINGS.PRICE_DROPS.LOADING")
             : t("RANKINGS.PRICE_DROPS.EMPTY")}
@@ -49,11 +49,11 @@ export function PriceDropsSection() {
               <div className="min-w-0 flex-1">
                 <ModelLink
                   modelName={row.model_name}
-                  className="text-foreground block truncate font-mono text-xs font-medium"
+                  className="block truncate font-mono text-xs font-medium text-foreground"
                 >
                   {row.model_name}
                 </ModelLink>
-                <p className="text-muted-foreground truncate font-mono text-[11px]">
+                <p className="truncate font-mono text-[11px] text-muted-foreground">
                   {formatUtcDay(row.day)}
                   {" / "}
                   {row.group}
@@ -82,7 +82,7 @@ export function PriceDropsSection() {
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="text-muted-foreground hover:text-foreground w-full border-t px-4 py-2 font-mono text-[11px] tracking-wider uppercase transition-colors"
+          className="w-full border-t px-4 py-2 font-mono text-[11px] tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground"
         >
           {expanded
             ? t("RANKINGS.PRICE_DROPS.SHOW_LESS")

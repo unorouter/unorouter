@@ -12,7 +12,7 @@ export function CommunityLinks(props: { githubHref?: string }) {
         href={props.githubHref ?? TESTER_LINKS.issuesNew}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
+        className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
       >
         <Icon name="brand-github" className="size-3.5" />
         {t("MODEL_TESTER.RANKINGS.REPORT_GITHUB")}
@@ -21,7 +21,7 @@ export function CommunityLinks(props: { githubHref?: string }) {
         href={TESTER_LINKS.discord}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
+        className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
       >
         <Icon name="brand-discord" className="size-3.5" />
         {t("MODEL_TESTER.RANKINGS.REPORT_DISCORD")}

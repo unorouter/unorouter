@@ -42,7 +42,7 @@ function QuickButton(props: {
       onClick={props.onClick}
       title={props.label}
       aria-label={props.label}
-      className="hover:bg-accent flex size-8 cursor-pointer items-center justify-center rounded md:size-auto md:p-1"
+      className="flex size-8 cursor-pointer items-center justify-center rounded hover:bg-accent md:size-auto md:p-1"
     >
       <Icon name={props.icon} className="size-4 md:size-3.5" />
     </button>
@@ -110,7 +110,7 @@ function ImageTile(props: {
         type="button"
         onClick={() => downloadGenerationImage(props.src, props.filename)}
         title={t("IMAGE.DOWNLOAD_IMAGE")}
-        className="bg-background/80 text-foreground absolute top-2 right-2 cursor-pointer rounded-md p-1.5 opacity-0 backdrop-blur-sm transition-opacity group-hover/img:opacity-100 max-md:opacity-100"
+        className="absolute top-2 right-2 cursor-pointer rounded-md bg-background/80 p-1.5 text-foreground opacity-0 backdrop-blur-sm transition-opacity group-hover/img:opacity-100 max-md:opacity-100"
       >
         <Icon name="download" className="h-4 w-4" />
       </button>
@@ -120,13 +120,13 @@ function ImageTile(props: {
           onClick={() => props.onReuseSeed?.(seed)}
           disabled={!props.onReuseSeed}
           title={t("IMAGE.REUSE_SEED")}
-          className="bg-background/80 text-foreground absolute top-2 left-2 cursor-pointer rounded-md px-1.5 py-1 font-mono text-[10px] tabular-nums opacity-0 backdrop-blur-sm transition-opacity group-hover/img:opacity-100 disabled:cursor-default max-md:opacity-100"
+          className="absolute top-2 left-2 cursor-pointer rounded-md bg-background/80 px-1.5 py-1 font-mono text-[10px] text-foreground tabular-nums opacity-0 backdrop-blur-sm transition-opacity group-hover/img:opacity-100 disabled:cursor-default max-md:opacity-100"
         >
           {t("IMAGE.PARAM_SEED")} {props.seed}
         </button>
       )}
       {props.onQuickAction && (
-        <div className="bg-background/80 text-foreground absolute right-2 bottom-2 flex gap-1 rounded-md p-1 opacity-0 backdrop-blur-sm transition-opacity group-hover/img:opacity-100 max-md:opacity-100">
+        <div className="absolute right-2 bottom-2 flex gap-1 rounded-md bg-background/80 p-1 text-foreground opacity-0 backdrop-blur-sm transition-opacity group-hover/img:opacity-100 max-md:opacity-100">
           <QuickButton
             icon="sparkles"
             label={t("IMAGE.REMIX")}
@@ -262,7 +262,7 @@ export function ImageLightbox(props: {
                 size="icon"
                 onClick={onPrev}
                 aria-label={t("IMAGE.LIGHTBOX_PREV")}
-                className="bg-background/80 absolute top-1/2 left-2 -translate-y-1/2 backdrop-blur"
+                className="absolute top-1/2 left-2 -translate-y-1/2 bg-background/80 backdrop-blur"
               >
                 <Icon name="chevron-left" />
               </Button>
@@ -271,7 +271,7 @@ export function ImageLightbox(props: {
                 size="icon"
                 onClick={onNext}
                 aria-label={t("IMAGE.LIGHTBOX_NEXT")}
-                className="bg-background/80 absolute top-1/2 right-2 -translate-y-1/2 backdrop-blur"
+                className="absolute top-1/2 right-2 -translate-y-1/2 bg-background/80 backdrop-blur"
               >
                 <Icon name="chevron-right" />
               </Button>
@@ -282,13 +282,13 @@ export function ImageLightbox(props: {
             size="icon"
             onClick={() => props.onOpenChange(false)}
             aria-label={t("IMAGE.LIGHTBOX_CLOSE")}
-            className="bg-background/80 absolute top-2 right-2 backdrop-blur"
+            className="absolute top-2 right-2 bg-background/80 backdrop-blur"
           >
             <Icon name="x" />
           </Button>
         </div>
         <div className="flex items-center justify-between gap-2 px-2 pb-1">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {total > 1 ? `${index + 1} / ${total}` : ""}
           </span>
           <Button size="sm" variant="outline" onClick={onDownload}>
@@ -318,14 +318,14 @@ export function ImageSessionList() {
         <SidebarGroupContent>
           <Link
             href="/image"
-            className="border-input hover:bg-accent hover:text-accent-foreground inline-flex h-8 w-full items-center justify-start rounded-md border bg-transparent px-3 text-sm font-medium"
+            className="inline-flex h-8 w-full items-center justify-start rounded-md border border-input bg-transparent px-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
           >
             <Icon name="plus" className="mr-2 h-3.5 w-3.5" />
             {t("IMAGE.NEW_SESSION")}
           </Link>
         </SidebarGroupContent>
       </SidebarGroup>
-      <SidebarGroup className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
+      <SidebarGroup className="min-h-0 flex-1 thin-scrollbar overflow-y-auto">
         <SidebarGroupContent>
           {query.isLoading ? (
             <div className="grid grid-cols-3 gap-1.5">
@@ -334,7 +334,7 @@ export function ImageSessionList() {
               ))}
             </div>
           ) : items.length === 0 ? (
-            <p className="text-muted-foreground p-2 text-center text-xs">
+            <p className="p-2 text-center text-xs text-muted-foreground">
               {t("IMAGE.HISTORY_EMPTY")}
             </p>
           ) : (
@@ -364,7 +364,7 @@ export function ImageSessionList() {
                           return;
                         deleteSession.mutate({ sessionId: session.id });
                       }}
-                      className="bg-background/80 text-foreground absolute top-1 right-1 z-10 rounded p-1 opacity-0 transition-opacity group-hover/session:opacity-100 max-md:opacity-100"
+                      className="absolute top-1 right-1 z-10 rounded bg-background/80 p-1 text-foreground opacity-0 transition-opacity group-hover/session:opacity-100 max-md:opacity-100"
                     >
                       <Icon name="trash" className="size-3" />
                     </button>
@@ -389,14 +389,14 @@ export function ImageSessionList() {
                           className="object-cover"
                         />
                       ) : (
-                        <div className="text-muted-foreground absolute inset-0 flex items-center justify-center text-[10px]">
+                        <div className="absolute inset-0 flex items-center justify-center text-[10px] text-muted-foreground">
                           {latest?.status === "failure"
                             ? "!"
                             : (latest?.progress ?? "?")}
                         </div>
                       )}
                       {extra > 0 && (
-                        <span className="bg-background/80 text-foreground absolute right-1 bottom-1 rounded px-1 text-[10px] font-medium">
+                        <span className="absolute right-1 bottom-1 rounded bg-background/80 px-1 text-[10px] font-medium text-foreground">
                           +{extra}
                         </span>
                       )}

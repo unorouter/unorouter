@@ -29,7 +29,7 @@ export function AvatarSizeRow() {
   const current = String(readToken(theme, "chat", "dark", def) ?? "1");
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-muted-foreground text-xs">
+      <span className="text-xs text-muted-foreground">
         {t("THEME.AVATAR_SCALE")}
       </span>
       <div className="flex flex-wrap gap-2">
@@ -91,7 +91,7 @@ export function AvatarPositionDialog(props: {
         <DialogHeader>
           <DialogTitle>{t("RP.AVATAR_POSITION")}</DialogTitle>
         </DialogHeader>
-        <p className="text-muted-foreground text-xs">
+        <p className="text-xs text-muted-foreground">
           {t("RP.AVATAR_POSITION_HINT")}
         </p>
         <div className="flex justify-center">
@@ -99,7 +99,7 @@ export function AvatarPositionDialog(props: {
             ref={frameRef}
             // touch-none: without it the browser scrolls the dialog instead of
             // delivering pointermove, so the drag never starts on mobile.
-            className={`border-border/40 relative touch-none overflow-hidden border select-none ${
+            className={`relative touch-none overflow-hidden border border-border/40 select-none ${
               props.shape === "circle"
                 ? "size-56 rounded-full"
                 : "h-40 w-full rounded-lg"

@@ -129,7 +129,7 @@ export function ImageResult(props: Props) {
   return (
     <div ref={resultRef} className="flex max-w-2xl flex-col gap-4">
       {showChevrons && (
-        <div className="text-muted-foreground flex items-center justify-center gap-3 text-xs">
+        <div className="flex items-center justify-center gap-3 text-xs text-muted-foreground">
           <Button
             variant="outline"
             size="icon"
@@ -169,8 +169,8 @@ export function ImageResult(props: Props) {
           onReuseSeed={actions.onReuseSeed}
         />
       ) : isFailed ? (
-        <div className="bg-muted relative aspect-square w-full overflow-hidden rounded-lg">
-          <div className="text-destructive flex h-full flex-col items-center justify-center p-4 text-center text-sm">
+        <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted">
+          <div className="flex h-full flex-col items-center justify-center p-4 text-center text-sm text-destructive">
             <p className="font-medium">{t("IMAGE.STATUS_FAILURE")}</p>
             {data.errorMessage && (
               <p className="mt-2 text-xs opacity-70">{data.errorMessage}</p>
@@ -178,10 +178,10 @@ export function ImageResult(props: Props) {
           </div>
         </div>
       ) : (
-        <div className="bg-muted relative aspect-square w-full overflow-hidden rounded-lg">
+        <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted">
           <div className="flex h-full flex-col items-center justify-center gap-2">
             <Skeleton className="h-full w-full" />
-            <p className="text-muted-foreground absolute text-sm">
+            <p className="absolute text-sm text-muted-foreground">
               {requestedCount > 1
                 ? t("IMAGE.PROGRESS_OF_N", {
                     current: images.length,

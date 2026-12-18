@@ -100,7 +100,7 @@ export function PresetsPage() {
                 <>
                   {p.name}
                   {p.isDefault && (
-                    <span className="text-muted-foreground ml-2 text-xs">
+                    <span className="ml-2 text-xs text-muted-foreground">
                       ({t("RP.PRESET_DEFAULT").toLowerCase()})
                     </span>
                   )}

@@ -64,7 +64,7 @@ export function PaymentMethodToggle(props: {
       }
     >
       {!props.compact && (
-        <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
           {t("BILLING.PAYMENT_METHOD.LABEL")}
         </p>
       )}
@@ -93,12 +93,12 @@ export function PaymentMethodToggle(props: {
                 />
                 {tab.provider}
                 {billing.fromPartner && tab.method === "card" && (
-                  <span className="bg-primary text-primary-foreground px-1 py-px text-[9px] font-medium tracking-wide uppercase">
+                  <span className="bg-primary px-1 py-px text-[9px] font-medium tracking-wide text-primary-foreground uppercase">
                     {t("BILLING.PAYMENT_METHOD.RECOMMENDED")}
                   </span>
                 )}
               </span>
-              <span className="text-muted-foreground text-[10px] font-normal">
+              <span className="text-[10px] font-normal text-muted-foreground">
                 {t(tab.labelKey)}
               </span>
             </TabsTrigger>
@@ -106,7 +106,7 @@ export function PaymentMethodToggle(props: {
         </TabsList>
       </Tabs>
       {billing.fromPartner && billing.availableMethods.includes("card") && (
-        <p className="text-primary text-xs">
+        <p className="text-xs text-primary">
           {t("BILLING.PAYMENT_METHOD.PARTNER_NOTE")}
         </p>
       )}

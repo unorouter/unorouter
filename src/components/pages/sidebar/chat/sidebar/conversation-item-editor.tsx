@@ -24,18 +24,18 @@ export function ConversationItemEditor(props: {
           if (e.key === "Enter") props.onSave(editValue.trim());
           if (e.key === "Escape") props.onCancel();
         }}
-        className="bg-background border-border ring-ring min-w-0 flex-1 rounded border px-1.5 py-0.5 text-sm outline-none focus:ring-1"
+        className="min-w-0 flex-1 rounded border border-border bg-background px-1.5 py-0.5 text-sm ring-ring outline-none focus:ring-1"
       />
       <button
         type="button"
-        className="text-muted-foreground hover:text-foreground flex size-6 items-center justify-center rounded-md"
+        className="flex size-6 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
         onClick={() => props.onSave(editValue.trim())}
       >
         <Icon name="check" className="size-3.5" />
       </button>
       <button
         type="button"
-        className="text-muted-foreground hover:text-foreground flex size-6 items-center justify-center rounded-md"
+        className="flex size-6 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
         onClick={props.onCancel}
       >
         <Icon name="x" className="size-3.5" />

@@ -48,7 +48,7 @@ export function AnalyticsToolbar(props: AnalyticsToolbarProps) {
           </span>
         </PopoverTrigger>
         <PopoverContent align="end" className="w-56 p-3">
-          <span className="text-muted-foreground mb-2 block font-mono text-[10px] tracking-widest uppercase">
+          <span className="mb-2 block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {t("DASHBOARD.TOOLBAR.CHART_TYPE")}
           </span>
           <div className="grid grid-cols-2 gap-1">
@@ -83,7 +83,7 @@ export function AnalyticsToolbar(props: AnalyticsToolbarProps) {
             {t("DASHBOARD.TOOLBAR.FILTER")}
           </span>
           {props.hasFilters && (
-            <span className="bg-foreground h-1.5 w-1.5 rounded-full" />
+            <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
           )}
         </PopoverTrigger>
         <PopoverContent align="end" className="w-72 p-3">
@@ -128,7 +128,7 @@ function FilterSelect(props: {
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+      <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
         {props.label}
       </span>
       <Select

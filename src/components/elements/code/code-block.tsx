@@ -27,13 +27,13 @@ export async function CodeBlock(props: Props) {
       )}
     >
       {props.language && (
-        <div className="bg-muted border-border/50 flex items-center justify-between border-b px-4 py-3">
+        <div className="flex items-center justify-between border-b border-border/50 bg-muted px-4 py-3">
           <div className="flex gap-1.5">
-            <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
-            <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
-            <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
+            <div className="h-2 w-2 rounded-full bg-muted-foreground/20" />
+            <div className="h-2 w-2 rounded-full bg-muted-foreground/20" />
+            <div className="h-2 w-2 rounded-full bg-muted-foreground/20" />
           </div>
-          <span className="text-foreground/70 text-[10px] tracking-wider uppercase">
+          <span className="text-[10px] tracking-wider text-foreground/70 uppercase">
             {props.language}
           </span>
         </div>
@@ -44,7 +44,7 @@ export async function CodeBlock(props: Props) {
       />
       <CopyButton
         text={props.code}
-        className="text-muted-foreground hover:text-foreground hover:bg-muted absolute top-16 right-6 rounded-sm p-2 transition-colors"
+        className="absolute top-16 right-6 rounded-sm p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       />
     </div>
   );

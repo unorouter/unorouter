@@ -96,7 +96,7 @@ export function LorebookEditor(props: Props) {
                   label={t("RP.LOREBOOK_SCAN_DEPTH")}
                   type="number"
                 />
-                <span className="text-muted-foreground text-xs">
+                <span className="text-xs text-muted-foreground">
                   {t("RP.LOREBOOK_SCAN_DEPTH_HINT")}
                 </span>
               </div>
@@ -109,7 +109,7 @@ export function LorebookEditor(props: Props) {
                   type="number"
                   step={100}
                 />
-                <span className="text-muted-foreground text-xs">
+                <span className="text-xs text-muted-foreground">
                   {t("RP.LOREBOOK_TOKEN_BUDGET_HINT")}
                 </span>
               </div>

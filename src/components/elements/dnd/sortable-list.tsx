@@ -102,7 +102,7 @@ function SortableRow(props: {
       {...sortable.listeners}
       // eslint-disable-next-line react-hooks/refs
       {...sortable.attributes}
-      className="text-muted-foreground hover:text-foreground flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded transition active:cursor-grabbing"
+      className="flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded text-muted-foreground transition hover:text-foreground active:cursor-grabbing"
       aria-label={t("COMMON.DRAG_TO_REORDER")}
     >
       <Icon name="grip-vertical" className="size-4" />

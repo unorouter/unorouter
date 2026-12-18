@@ -188,7 +188,7 @@ export function PresetForm(props: Props) {
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               {t("RP.STARTER_PRESET_HINT")}
             </p>
           </div>
@@ -215,7 +215,7 @@ export function PresetForm(props: Props) {
                     form.setValue("tokenizer", next, { shouldDirty: true })
                   }
                 />
-                <p className="text-muted-foreground text-xs">
+                <p className="text-xs text-muted-foreground">
                   {t("RP.PRESET_TOKENIZER_HINT")}
                 </p>
               </div>
@@ -243,7 +243,7 @@ export function PresetForm(props: Props) {
                     </FormItem>
                   )}
                 />
-                <p className="text-muted-foreground text-xs">
+                <p className="text-xs text-muted-foreground">
                   {t("CHAT.OVERRIDES.CONTEXT_TOKENS_HINT")}
                 </p>
               </div>
@@ -274,7 +274,7 @@ export function PresetForm(props: Props) {
                   optionKeys={REASONING_EFFORT_KEY}
                   leadingOptions={REASONING_LEADING_OPTIONS}
                 />
-                <p className="text-muted-foreground text-xs">
+                <p className="text-xs text-muted-foreground">
                   {t("RP.PRESET_REASONING_EFFORT_HINT")}
                 </p>
               </div>
@@ -372,8 +372,8 @@ export function PresetForm(props: Props) {
           </TabsContent>
 
           <TabsContent value="advanced" className="mt-4 flex flex-col gap-4">
-            <div className="border-warning/40 bg-warning/5 rounded-lg border p-3">
-              <p className="text-muted-foreground text-xs">
+            <div className="rounded-lg border border-warning/40 bg-warning/5 p-3">
+              <p className="text-xs text-muted-foreground">
                 {t("RP.PRESET_ADVANCED_WARNING")}
               </p>
             </div>
@@ -427,8 +427,8 @@ export function PresetForm(props: Props) {
               />
               <TokenEstimate control={form.control} name="postHistory" />
             </div>
-            <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
-              <div className="text-foreground text-xs font-medium tracking-wide uppercase">
+            <div className="flex flex-col gap-3 rounded-lg border border-border/40 p-3">
+              <div className="text-xs font-medium tracking-wide text-foreground uppercase">
                 {t("RP.PRESET_PROVIDERS_TITLE")}
               </div>
               <MyFormInput
@@ -447,7 +447,7 @@ export function PresetForm(props: Props) {
               />
             </div>
 
-            <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
+            <div className="flex flex-col gap-3 rounded-lg border border-border/40 p-3">
               <PromptTemplateEditor
                 value={form.watch("promptTemplate") ?? ""}
                 onChange={(json) =>
@@ -456,11 +456,11 @@ export function PresetForm(props: Props) {
               />
             </div>
 
-            <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
-              <div className="text-foreground text-xs font-medium tracking-wide uppercase">
+            <div className="flex flex-col gap-3 rounded-lg border border-border/40 p-3">
+              <div className="text-xs font-medium tracking-wide text-foreground uppercase">
                 {t("RP.PRESET_FLAGS_TITLE")}
               </div>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {t("RP.PRESET_FLAGS_HINT")}
               </p>
               <MyFormSwitch

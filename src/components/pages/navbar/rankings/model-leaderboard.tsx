@@ -32,7 +32,7 @@ function ModelList(props: { rows: RankedModel[] }) {
     <ul>
       {props.rows.map((row) => (
         <li key={row.model_name} className="flex items-center gap-3 py-2.5">
-          <span className="text-muted-foreground w-6 shrink-0 text-right font-mono text-xs tabular-nums">
+          <span className="w-6 shrink-0 text-right font-mono text-xs text-muted-foreground tabular-nums">
             {row.rank}.
           </span>
           <span className="shrink-0">
@@ -41,11 +41,11 @@ function ModelList(props: { rows: RankedModel[] }) {
           <div className="min-w-0 flex-1">
             <ModelLink
               modelName={row.model_name}
-              className="text-foreground block truncate font-mono text-sm font-medium"
+              className="block truncate font-mono text-sm font-medium text-foreground"
             >
               {row.model_name}
             </ModelLink>
-            <p className="text-muted-foreground truncate text-xs italic">
+            <p className="truncate text-xs text-muted-foreground italic">
               {t("RANKINGS.MODELS.BY_AUTHOR_LABEL")}{" "}
               <VendorLink vendor={row.vendor}>
                 {row.vendor.toLowerCase()}
@@ -53,9 +53,9 @@ function ModelList(props: { rows: RankedModel[] }) {
             </p>
           </div>
           <div className="shrink-0 text-right">
-            <div className="text-foreground font-mono text-sm font-semibold tabular-nums">
+            <div className="font-mono text-sm font-semibold text-foreground tabular-nums">
               {formatTokens(row.total_tokens, locale)}{" "}
-              <span className="text-muted-foreground font-normal">
+              <span className="font-normal text-muted-foreground">
                 {t("RANKINGS.MODELS.TOKENS_SUFFIX")}
               </span>
             </div>

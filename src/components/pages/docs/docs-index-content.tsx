@@ -92,10 +92,10 @@ export async function DocsIndexContent() {
         />
 
         <section id="popular-paths">
-          <h2 className="text-muted-foreground mb-1 font-mono text-xs tracking-widest uppercase">
+          <h2 className="mb-1 font-mono text-xs tracking-widest text-muted-foreground uppercase">
             {t("DOCS_INDEX.PATHS_TITLE")}
           </h2>
-          <p className="text-muted-foreground mb-4 text-sm">
+          <p className="mb-4 text-sm text-muted-foreground">
             {t("DOCS_INDEX.PATHS_DESC")}
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -103,16 +103,16 @@ export async function DocsIndexContent() {
               <a
                 key={path.href}
                 href={path.href}
-                className="border-border bg-card/40 hover:border-primary/40 group flex flex-col gap-2 rounded-lg border p-5 backdrop-blur-sm transition-colors"
+                className="group flex flex-col gap-2 rounded-lg border border-border bg-card/40 p-5 backdrop-blur-sm transition-colors hover:border-primary/40"
               >
-                <strong className="text-foreground flex items-center gap-2 font-semibold">
+                <strong className="flex items-center gap-2 font-semibold text-foreground">
                   {t(path.titleKey, APP_VALUES)}
                   <Icon
                     name="arrow-right"
-                    className="text-muted-foreground group-hover:text-primary h-4 w-4 transition-colors"
+                    className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary"
                   />
                 </strong>
-                <span className="text-muted-foreground text-sm leading-relaxed">
+                <span className="text-sm leading-relaxed text-muted-foreground">
                   {t(path.descKey, APP_VALUES)}
                 </span>
               </a>
@@ -128,14 +128,14 @@ export async function DocsIndexContent() {
           />
         ))}
 
-        <section id="fallback" className="border-border mt-20 border-t pt-12">
-          <h2 className="text-muted-foreground mb-1 font-mono text-xs tracking-widest uppercase">
+        <section id="fallback" className="mt-20 border-t border-border pt-12">
+          <h2 className="mb-1 font-mono text-xs tracking-widest text-muted-foreground uppercase">
             {t("DOCS_INDEX.FALLBACK_EYEBROW")}
           </h2>
           <p className="text-2xl font-semibold">
             {t("DOCS_INDEX.FALLBACK_TITLE")}
           </p>
-          <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             {t("DOCS_INDEX.FALLBACK_DESC", APP_VALUES)}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -164,11 +164,11 @@ export async function DocsIndexContent() {
           </div>
         </section>
 
-        <section className="border-border mt-20 border-t pt-12 text-center">
+        <section className="mt-20 border-t border-border pt-12 text-center">
           <h2 className="text-2xl font-semibold" id="get-started">
             {t("DOCS_INDEX.CTA_TITLE")}
           </h2>
-          <p className="text-muted-foreground mt-2">
+          <p className="mt-2 text-muted-foreground">
             {t("DOCS_INDEX.CTA_DESC", APP_VALUES)}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -200,7 +200,7 @@ async function CategorySection(props: {
   return (
     <section id={`category-${props.category}`} className="mt-16">
       <header className="mb-4">
-        <span className="text-muted-foreground font-mono text-xs tracking-widest uppercase">
+        <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
           {t(CATEGORY_LABELS[props.category], APP_VALUES)}
         </span>
         <h2 className="mt-1 text-2xl font-semibold">
@@ -208,7 +208,7 @@ async function CategorySection(props: {
             ? t("DOCS_INDEX.GUIDE_COUNT_ONE", { count })
             : t("DOCS_INDEX.GUIDE_COUNT_OTHER", { count })}
         </h2>
-        <p className="text-muted-foreground mt-1 text-sm">
+        <p className="mt-1 text-sm text-muted-foreground">
           {t(CATEGORY_DESCRIPTIONS[props.category])}
         </p>
       </header>
@@ -218,7 +218,7 @@ async function CategorySection(props: {
             key={guide.slug}
             id={guide.slug}
             href={guide.href}
-            className="border-border bg-card/40 hover:border-primary/40 group flex flex-col gap-2 rounded-lg border p-5 backdrop-blur-sm transition-colors"
+            className="group flex flex-col gap-2 rounded-lg border border-border bg-card/40 p-5 backdrop-blur-sm transition-colors hover:border-primary/40"
           >
             <div className="flex items-center justify-between gap-3">
               <h3 className={`font-semibold ${guide.color.accent}`}>
@@ -226,13 +226,13 @@ async function CategorySection(props: {
               </h3>
               <Icon
                 name="arrow-right"
-                className="text-muted-foreground group-hover:text-primary h-4 w-4 shrink-0 transition-colors"
+                className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
               />
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {t(guide.subtitleKey, APP_VALUES)}
             </p>
-            <span className="text-muted-foreground/70 mt-auto pt-2 font-mono text-[10px] tracking-wider uppercase">
+            <span className="mt-auto pt-2 font-mono text-[10px] tracking-wider text-muted-foreground/70 uppercase">
               {t("DOCS_INDEX.VIEW_GUIDE")}
             </span>
           </Link>

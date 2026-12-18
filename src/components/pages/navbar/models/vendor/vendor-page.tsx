@@ -50,11 +50,11 @@ export function VendorModelsPage(props: { vendor: string }) {
         <h1 className="text-xl font-semibold tracking-tight">
           {t("MODELS.VENDOR.META_TITLE", { ...APP_VALUES, vendor: display })}
         </h1>
-        <span className="text-muted-foreground text-sm">
+        <span className="text-sm text-muted-foreground">
           {t("MODELS.VENDOR.N_MODELS", { count: models.length })}
         </span>
       </div>
-      <p className="text-muted-foreground -mt-2 mb-6 text-sm">
+      <p className="-mt-2 mb-6 text-sm text-muted-foreground">
         {t("MODELS.VENDOR.META_DESC", { ...APP_VALUES, vendor: display })}
       </p>
 
@@ -64,12 +64,12 @@ export function VendorModelsPage(props: { vendor: string }) {
             {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
-                className="border-border/50 bg-muted/20 h-28 animate-pulse rounded-lg border"
+                className="h-28 animate-pulse rounded-lg border border-border/50 bg-muted/20"
               />
             ))}
           </div>
         ) : (
-          <p className="text-muted-foreground py-16 text-center text-sm">
+          <p className="py-16 text-center text-sm text-muted-foreground">
             {t("MODELS.VENDOR.EMPTY")}
           </p>
         )
@@ -85,10 +85,10 @@ export function VendorModelsPage(props: { vendor: string }) {
 
           {busy.length > 0 && (
             <section className={live.length > 0 ? "mt-10" : undefined}>
-              <h2 className="text-muted-foreground mb-1 text-sm font-bold tracking-wider uppercase">
+              <h2 className="mb-1 text-sm font-bold tracking-wider text-muted-foreground uppercase">
                 {t("MODELS.VENDOR.AT_CAPACITY_HEADING")}
               </h2>
-              <p className="text-muted-foreground mb-4 text-sm">
+              <p className="mb-4 text-sm text-muted-foreground">
                 {t("MODELS.VENDOR.AT_CAPACITY_NOTE")}
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -101,7 +101,7 @@ export function VendorModelsPage(props: { vendor: string }) {
 
           {pairs.length > 0 && (
             <section className="mt-10">
-              <h2 className="text-muted-foreground mb-3 text-sm font-bold tracking-wider uppercase">
+              <h2 className="mb-3 text-sm font-bold tracking-wider text-muted-foreground uppercase">
                 {t("MODELS.COMPARE.POPULAR")}
               </h2>
               <div className="flex flex-wrap gap-2">
@@ -110,7 +110,7 @@ export function VendorModelsPage(props: { vendor: string }) {
                     key={pair.join("|")}
                     href={compareHref(pair)}
                     prefetch={false}
-                    className="hover:bg-muted/50 rounded-md border px-3 py-1.5 font-mono text-xs transition-colors"
+                    className="rounded-md border px-3 py-1.5 font-mono text-xs transition-colors hover:bg-muted/50"
                   >
                     {pair[0]} vs {pair[1]}
                   </Link>

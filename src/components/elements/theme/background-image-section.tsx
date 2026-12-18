@@ -52,11 +52,11 @@ export function BackgroundImageSection(props: {
         editor,
       )}
       {shown ? (
-        <div className="ring-foreground/10 relative h-24 w-full overflow-hidden rounded-lg ring-1">
+        <div className="relative h-24 w-full overflow-hidden rounded-lg ring-1 ring-foreground/10">
           {/* eslint-disable-next-line @next/next/no-img-element -- local data-URL preview, next/image can't optimize it */}
           <img src={shown} alt="" className="h-full w-full object-cover" />
           {!image && (
-            <span className="bg-background/70 text-muted-foreground absolute right-1 bottom-1 rounded px-1.5 py-0.5 text-[10px]">
+            <span className="absolute right-1 bottom-1 rounded bg-background/70 px-1.5 py-0.5 text-[10px] text-muted-foreground">
               {t("THEME.INHERITED")}
             </span>
           )}

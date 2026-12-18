@@ -60,7 +60,7 @@ export function ModelConsentSection(props: {
       >
         {t("SIDEBAR.CONSENTS")}
       </SectionHeading>
-      <p className="text-muted-foreground mb-2 text-sm">
+      <p className="mb-2 text-sm text-muted-foreground">
         {providers.length === 0
           ? t("PROVIDER_CONSENT.FOCUS.NONE_NEEDED", { model: props.model })
           : missing.length > 0
@@ -80,7 +80,7 @@ export function ModelConsentSection(props: {
       <Link
         href={{ pathname: "/consents", query: { model: props.model } }}
         rel="nofollow"
-        className="text-primary mt-2 inline-block text-xs underline-offset-4 hover:underline"
+        className="mt-2 inline-block text-xs text-primary underline-offset-4 hover:underline"
       >
         {t("MODELS.VIEW_DETAILS")}
       </Link>

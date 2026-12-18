@@ -136,7 +136,7 @@ export function ConversationList() {
     <div className="relative">
       <Icon
         name="search"
-        className="text-muted-foreground absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2"
+        className="absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
       />
       <Input
         placeholder={t("CHAT.SEARCH_PLACEHOLDER")}
@@ -190,7 +190,7 @@ export function ConversationList() {
       >
         {node.children.map((child) => renderGroup(child, depth + 1))}
         {items.length === 0 && node.children.length === 0 ? (
-          <div className="text-muted-foreground px-2 py-1 text-xs">
+          <div className="px-2 py-1 text-xs text-muted-foreground">
             {t("CHAT.GROUPS.EMPTY")}
           </div>
         ) : (
@@ -207,7 +207,7 @@ export function ConversationList() {
           <Skeleton key={i} className="h-8 w-full" />
         ))
       ) : conversations.length === 0 ? (
-        <div className="text-muted-foreground p-4 text-center text-xs">
+        <div className="p-4 text-center text-xs text-muted-foreground">
           {search ? t("CHAT.NO_RESULTS") : t("CHAT.NO_CONVERSATIONS")}
         </div>
       ) : (
@@ -217,7 +217,7 @@ export function ConversationList() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-muted-foreground h-7 justify-start gap-1.5 px-2 text-xs"
+                className="h-7 justify-start gap-1.5 px-2 text-xs text-muted-foreground"
                 onClick={() =>
                   createGroup.mutate({ name: t("CHAT.GROUPS.GROUP_UNTITLED") })
                 }
@@ -231,7 +231,7 @@ export function ConversationList() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-muted-foreground h-7 gap-1.5 px-2 text-xs"
+              className="h-7 gap-1.5 px-2 text-xs text-muted-foreground"
               onClick={() => setSelectedIds(selectedIds ? null : new Set())}
             >
               {selectedIds ? t("COMMON.CANCEL") : t("CHAT.SELECT")}
@@ -243,7 +243,7 @@ export function ConversationList() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-muted-foreground h-7 px-1 text-xs"
+                className="h-7 px-1 text-xs text-muted-foreground"
                 onClick={() =>
                   setSelectedIds(
                     selectedIds.size === conversations.length
@@ -282,7 +282,7 @@ export function ConversationList() {
   const listContent = (
     <>
       {searchInput}
-      <div className="thin-scrollbar mt-2 min-h-0 flex-1 overflow-y-auto">
+      <div className="mt-2 min-h-0 flex-1 thin-scrollbar overflow-y-auto">
         <SectionBoundary source="chat.conversation_list">
           {conversationItems}
         </SectionBoundary>
@@ -324,7 +324,7 @@ export function ConversationList() {
       <SidebarGroup className="shrink-0">
         <SidebarGroupContent>{searchInput}</SidebarGroupContent>
       </SidebarGroup>
-      <SidebarGroup className="thin-scrollbar min-h-0 flex-1 overflow-y-auto max-md:min-h-56">
+      <SidebarGroup className="min-h-0 flex-1 thin-scrollbar overflow-y-auto max-md:min-h-56">
         <SidebarGroupContent>{conversationItems}</SidebarGroupContent>
       </SidebarGroup>
     </>

@@ -87,7 +87,7 @@ export async function ClaudeCodeContent() {
         <h4 className="mb-2 text-lg font-medium">
           {t("DOCS.CLAUDE_CODE.WIN_STEP1_TITLE")}
         </h4>
-        <p className="text-muted-foreground mb-3 text-sm">
+        <p className="mb-3 text-sm text-muted-foreground">
           {t.rich("DOCS.CLAUDE_CODE.WIN_STEP1_DESC", {
             link: (chunks) => (
               <a
@@ -105,7 +105,7 @@ export async function ClaudeCodeContent() {
         <h4 className="mb-2 text-lg font-medium">
           {t("DOCS.CLAUDE_CODE.WIN_STEP2_TITLE")}
         </h4>
-        <p className="text-muted-foreground mb-3 text-sm">
+        <p className="mb-3 text-sm text-muted-foreground">
           {t.rich("DOCS.CLAUDE_CODE.WIN_STEP2_DESC", {
             link: (chunks) => (
               <a
@@ -137,7 +137,7 @@ export async function ClaudeCodeContent() {
         <h4 className="mb-2 text-lg font-medium">
           {t("DOCS.CLAUDE_CODE.MAC_STEP1_TITLE")}
         </h4>
-        <p className="text-muted-foreground mb-3 text-sm">
+        <p className="mb-3 text-sm text-muted-foreground">
           {t.rich("DOCS.CLAUDE_CODE.MAC_STEP1_DESC", {
             link: (chunks) => (
               <a
@@ -166,7 +166,7 @@ npm install -g @anthropic-ai/claude-code`}
             code: "EACCES",
           })}
         </p>
-        <pre className="bg-muted mt-2 overflow-x-auto rounded p-2 text-xs">
+        <pre className="mt-2 overflow-x-auto rounded bg-muted p-2 text-xs">
           {`mkdir -p ~/.npm-global
 npm config set prefix '~/.npm-global'
 echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.zshrc
@@ -202,7 +202,7 @@ npm install -g @anthropic-ai/claude-code`}
         title={t("DOCS.CLAUDE_CODE.LINUX_ISSUE_BUILD_TITLE")}
       >
         <p>{t("DOCS.CLAUDE_CODE.LINUX_ISSUE_BUILD_DESC")}</p>
-        <pre className="bg-muted mt-2 overflow-x-auto rounded p-2 text-xs">
+        <pre className="mt-2 overflow-x-auto rounded bg-muted p-2 text-xs">
           sudo apt-get install -y build-essential
         </pre>
       </Callout>
@@ -293,22 +293,22 @@ npm install -g @anthropic-ai/claude-code`}
             {t("DOCS.CLAUDE_CODE.FEATURES_TITLE")}
           </h2>
           <div className="overflow-x-auto">
-            <table className="border-border w-full border-collapse text-sm">
+            <table className="w-full border-collapse border-border text-sm">
               <thead>
-                <tr className="border-border border-b">
-                  <th className="text-muted-foreground px-4 py-3 text-left font-semibold">
+                <tr className="border-b border-border">
+                  <th className="px-4 py-3 text-left font-semibold text-muted-foreground">
                     {t("DOCS.CLAUDE_CODE.FEATURES_COL_FEATURE")}
                   </th>
-                  <th className="text-muted-foreground px-4 py-3 text-left font-semibold">
+                  <th className="px-4 py-3 text-left font-semibold text-muted-foreground">
                     {t("DOCS.CLAUDE_CODE.FEATURES_COL_DESCRIPTION")}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-border divide-y">
+              <tbody className="divide-y divide-border">
                 {features.map((f) => (
                   <tr key={f.titleKey}>
                     <td className="px-4 py-3 font-medium">{t(f.titleKey)}</td>
-                    <td className="text-muted-foreground px-4 py-3">
+                    <td className="px-4 py-3 text-muted-foreground">
                       {t(f.descKey, APP_VALUES)}
                     </td>
                   </tr>
@@ -333,14 +333,14 @@ npm install -g @anthropic-ai/claude-code`}
           >
             {t("DOCS.CLAUDE_CODE.CONFIG_TITLE")}
           </h2>
-          <p className="text-muted-foreground mb-6 text-sm">
+          <p className="mb-6 text-sm text-muted-foreground">
             {t("DOCS.CLAUDE_CODE.CONFIG_DESC", APP_VALUES)}
           </p>
 
           <h3 className="mb-2 text-lg font-medium">
             {t("DOCS.CONFIG.FILE_LABEL")}
           </h3>
-          <p className="text-muted-foreground mb-3 text-sm">
+          <p className="mb-3 text-sm text-muted-foreground">
             {t("DOCS.CONFIG.FILE_DESC")}
           </p>
           <OSCodeBlock
@@ -351,7 +351,7 @@ npm install -g @anthropic-ai/claude-code`}
           <h3 className="mt-8 mb-2 text-lg font-medium">
             {t("DOCS.CONFIG.ENV_LABEL")}
           </h3>
-          <p className="text-muted-foreground mb-3 text-sm">
+          <p className="mb-3 text-sm text-muted-foreground">
             {t("DOCS.CONFIG.ENV_DESC")}
           </p>
           <OSCodeBlock variants={envVariants} placeholder={docs.placeholder} />
@@ -370,10 +370,10 @@ npm install -g @anthropic-ai/claude-code`}
           <h2 className="mb-4 text-2xl font-semibold" id="desktop-app">
             {t("DOCS.CLAUDE_CODE.DESKTOP_TITLE")}
           </h2>
-          <p className="text-muted-foreground mb-6 text-sm">
+          <p className="mb-6 text-sm text-muted-foreground">
             {t("DOCS.CLAUDE_CODE.DESKTOP_DESC")}
           </p>
-          <ol className="text-muted-foreground list-decimal space-y-3 pl-5 text-sm">
+          <ol className="list-decimal space-y-3 pl-5 text-sm text-muted-foreground">
             <li>{t("DOCS.CLAUDE_CODE.DESKTOP_STEP_1")}</li>
             <li>{t("DOCS.CLAUDE_CODE.DESKTOP_STEP_2")}</li>
             <li>
@@ -392,11 +392,11 @@ npm install -g @anthropic-ai/claude-code`}
           </Callout>
         </section>
 
-        <section className="border-border mt-16 border-t pt-12 text-center">
+        <section className="mt-16 border-t border-border pt-12 text-center">
           <h2 className="text-2xl font-semibold">
             {t("DOCS.CLAUDE_CODE.CTA_TITLE")}
           </h2>
-          <p className="text-muted-foreground mt-2">
+          <p className="mt-2 text-muted-foreground">
             {t("DOCS.CLAUDE_CODE.CTA_DESC", APP_VALUES)}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">

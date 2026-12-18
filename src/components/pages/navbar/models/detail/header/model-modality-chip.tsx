@@ -58,14 +58,14 @@ export function ModelModalityChip(props: { metadata: ModelMetadata }) {
   const outputLabel = t("MODELS.DETAIL.OUTPUT");
 
   return (
-    <span className="border-border/60 bg-muted/40 text-foreground inline-flex items-center gap-1.5 rounded-md border px-2 py-1">
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-muted/40 px-2 py-1 text-foreground">
       {inputs.map((mod) => (
         <ModalityIcon key={`in-${mod}`} modality={mod} sideLabel={inputLabel} />
       ))}
       {outputs.length > 0 && (
         <Icon
           name="arrow-right"
-          className="text-muted-foreground h-3 w-3 shrink-0"
+          className="h-3 w-3 shrink-0 text-muted-foreground"
         />
       )}
       {outputs.map((mod) => (

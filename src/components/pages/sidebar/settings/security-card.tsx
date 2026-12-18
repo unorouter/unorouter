@@ -54,7 +54,7 @@ export function SecurityCard() {
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Icon name="lock" className="text-muted-foreground h-4 w-4" />
+              <Icon name="lock" className="h-4 w-4 text-muted-foreground" />
               <span className="font-medium">
                 {t("SETTINGS.SECURITY.PASSWORD")}
               </span>
@@ -79,7 +79,7 @@ export function SecurityCard() {
                   <div className="flex items-center gap-2">
                     <Icon
                       name="fingerprint"
-                      className="text-muted-foreground h-4 w-4"
+                      className="h-4 w-4 text-muted-foreground"
                     />
                     <span className="font-medium">
                       {t("SETTINGS.SECURITY.PASSKEY")}
@@ -121,7 +121,7 @@ export function SecurityCard() {
                     )}
                   </div>
                 </div>
-                <p className="text-muted-foreground text-xs">
+                <p className="text-xs text-muted-foreground">
                   {t("SETTINGS.SECURITY.PASSKEY_DESC")}
                 </p>
               </div>
@@ -135,7 +135,7 @@ export function SecurityCard() {
               <div className="flex items-center gap-2">
                 <Icon
                   name="shield-check"
-                  className="text-muted-foreground h-4 w-4"
+                  className="h-4 w-4 text-muted-foreground"
                 />
                 <span className="font-medium">
                   {t("SETTINGS.SECURITY.TWO_FACTOR")}
@@ -163,7 +163,7 @@ export function SecurityCard() {
                   : t("SETTINGS.SECURITY.SETUP_2FA")}
               </Button>
             </div>
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               {t("SETTINGS.SECURITY.TWO_FACTOR_DESC")}
             </p>
           </div>
@@ -179,7 +179,7 @@ export function SecurityCard() {
                     {t("SETTINGS.SECURITY.DELETE_ACCOUNT")}
                   </span>
                 </div>
-                <p className="text-muted-foreground mt-1 text-xs">
+                <p className="mt-1 text-xs text-muted-foreground">
                   {t("SETTINGS.SECURITY.DELETE_ACCOUNT_DESC")}
                 </p>
               </div>

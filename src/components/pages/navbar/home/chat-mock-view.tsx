@@ -74,8 +74,8 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
     (state.rpDialog !== null && data.menu[state.rpDialog]?.icon) || "database";
 
   return (
-    <div className="bg-card border-border flex h-104 w-full overflow-hidden rounded-xl border font-sans shadow-2xl">
-      <div className="border-border/60 bg-muted/30 hidden w-40 shrink-0 flex-col border-r p-2.5 sm:flex">
+    <div className="flex h-104 w-full overflow-hidden rounded-xl border border-border bg-card font-sans shadow-2xl">
+      <div className="hidden w-40 shrink-0 flex-col border-r border-border/60 bg-muted/30 p-2.5 sm:flex">
         <div className="mb-3 flex items-center gap-1.5 px-1">
           <LogoImage width={16} height={16} className="h-4 w-4" />
           <CompanyName className="text-[10px]" />
@@ -84,7 +84,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
           data-demo="newChat"
           className={`mb-2 flex items-center gap-1.5 rounded border px-2 py-1.5 transition-colors ${
             state.isNewChat
-              ? "text-foreground border-cyan-500/50 bg-cyan-500/10"
+              ? "border-cyan-500/50 bg-cyan-500/10 text-foreground"
               : "border-border/50 bg-background/60 text-muted-foreground"
           }`}
         >
@@ -95,7 +95,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
         </div>
         <div className="space-y-0.5">
           {state.newConvTitle ? (
-            <div className="bg-accent text-foreground flex items-center gap-1.5 rounded px-2 py-1.5 transition-colors">
+            <div className="flex items-center gap-1.5 rounded bg-accent px-2 py-1.5 text-foreground transition-colors">
               <span className="flex size-3 shrink-0 items-center justify-center">
                 <VendorIcon vendor="openai" size={12} />
               </span>
@@ -126,15 +126,15 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
       </div>
 
       <div className="relative flex min-w-0 flex-1 flex-col">
-        <div className="border-border/60 flex items-center gap-2 border-b px-3 py-2.5">
+        <div className="flex items-center gap-2 border-b border-border/60 px-3 py-2.5">
           <div
             data-demo="modelPill"
-            className="border-border bg-background/60 flex items-center gap-1.5 rounded border px-2 py-1"
+            className="flex items-center gap-1.5 rounded border border-border bg-background/60 px-2 py-1"
           >
             <span className="flex size-3.5 shrink-0 items-center justify-center">
               <VendorIcon vendor={activeModel?.vendor ?? ""} size={14} />
             </span>
-            <span className="text-foreground/80 max-w-28 truncate font-mono text-[9px]">
+            <span className="max-w-28 truncate font-mono text-[9px] text-foreground/80">
               {activeModel?.name}
             </span>
             <span className="rounded bg-emerald-500/15 px-1 py-0.5 text-[8px] leading-none font-medium text-emerald-700 dark:text-emerald-300">
@@ -145,12 +145,12 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
           <span data-demo="rpToggle">
             <Icon
               name="ellipsis-vertical"
-              className="text-muted-foreground h-3.5 w-3.5"
+              className="h-3.5 w-3.5 text-muted-foreground"
             />
           </span>
 
           {state.modelOpen ? (
-            <div className="border-border bg-popover absolute top-9 left-3 z-20 w-44 overflow-hidden rounded-md border shadow-xl">
+            <div className="absolute top-9 left-3 z-20 w-44 overflow-hidden rounded-md border border-border bg-popover shadow-xl">
               {data.models.map((m, i) => (
                 <div
                   key={m.name}
@@ -162,7 +162,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
                   <span className="flex size-3.5 shrink-0 items-center justify-center">
                     <VendorIcon vendor={m.vendor} size={14} />
                   </span>
-                  <span className="text-foreground/90 truncate font-mono text-[10px]">
+                  <span className="truncate font-mono text-[10px] text-foreground/90">
                     {m.name}
                   </span>
                   <span className="ml-auto rounded bg-emerald-500/15 px-1 py-0.5 text-[8px] leading-none font-medium text-emerald-700 dark:text-emerald-300">
@@ -177,7 +177,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
         <div className="flex-1 space-y-2 overflow-hidden px-4 py-3">
           {state.isNewChat && !state.userMsg ? (
             <div className="flex h-full items-center justify-center">
-              <span className="text-muted-foreground font-mono text-[11px]">
+              <span className="font-mono text-[11px] text-muted-foreground">
                 {data.strings.newChatEmpty}
               </span>
             </div>
@@ -185,10 +185,10 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
             <>
               {!state.isNewChat && (
                 <>
-                  <div className="text-muted-foreground font-mono text-[9px] tracking-wider uppercase">
+                  <div className="font-mono text-[9px] tracking-wider text-muted-foreground uppercase">
                     {activeConvData?.label}
                   </div>
-                  <p className="text-foreground/90 line-clamp-3 text-[13px] leading-relaxed">
+                  <p className="line-clamp-3 text-[13px] leading-relaxed text-foreground/90">
                     {activeConvData?.message}
                   </p>
                 </>
@@ -196,19 +196,19 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
               {state.userMsg ? (
                 <div className="space-y-3 pt-1">
                   <div className="flex justify-end">
-                    <span className="bg-primary/15 text-foreground/90 max-w-[80%] rounded-lg px-3 py-1.5 text-[12px] leading-relaxed">
+                    <span className="max-w-[80%] rounded-lg bg-primary/15 px-3 py-1.5 text-[12px] leading-relaxed text-foreground/90">
                       {state.userMsg}
                     </span>
                   </div>
                   {state.aiTyping ? (
                     <div className="flex items-center gap-1 px-1">
-                      <span className="bg-muted-foreground/50 size-1.5 animate-bounce rounded-full [animation-delay:-0.2s]" />
-                      <span className="bg-muted-foreground/50 size-1.5 animate-bounce rounded-full [animation-delay:-0.1s]" />
-                      <span className="bg-muted-foreground/50 size-1.5 animate-bounce rounded-full" />
+                      <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground/50 [animation-delay:-0.2s]" />
+                      <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground/50 [animation-delay:-0.1s]" />
+                      <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground/50" />
                     </div>
                   ) : state.aiMsg ? (
                     <p
-                      className={`text-foreground/90 text-[13px] leading-relaxed ${
+                      className={`text-[13px] leading-relaxed text-foreground/90 ${
                         state.isNewChat ? "" : "line-clamp-3"
                       }`}
                     >
@@ -218,7 +218,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
                 </div>
               ) : null}
               {(!state.isNewChat || state.aiMsg) && (
-                <div className="text-muted-foreground/60 flex items-center gap-2 pt-1 font-mono text-[9px]">
+                <div className="flex items-center gap-2 pt-1 font-mono text-[9px] text-muted-foreground/60">
                   <Icon name="copy" className="h-3 w-3" />
                   <Icon name="refresh-cw" className="h-3 w-3" />
                   <Icon name="pencil" className="h-3 w-3" />
@@ -233,15 +233,15 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
           )}
         </div>
 
-        <div className="border-border/60 border-t px-3 py-2.5">
+        <div className="border-t border-border/60 px-3 py-2.5">
           <div
             data-demo="input"
-            className="border-border bg-background/60 rounded border px-3 py-2 font-mono text-[10px]"
+            className="rounded border border-border bg-background/60 px-3 py-2 font-mono text-[10px]"
           >
             {state.typedText ? (
               <span className="text-foreground/90">
                 {state.typedText}
-                <span className="bg-foreground/70 ml-px inline-block h-3 w-px animate-pulse align-middle" />
+                <span className="ml-px inline-block h-3 w-px animate-pulse bg-foreground/70 align-middle" />
               </span>
             ) : (
               <span className="text-muted-foreground">
@@ -252,8 +252,8 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
         </div>
 
         {state.rpOpen ? (
-          <div className="border-border bg-popover absolute top-9 right-2 z-20 w-44 overflow-hidden rounded-md border shadow-xl">
-            <div className="border-border/50 text-muted-foreground border-b px-3 py-1.5 font-mono text-[8px] tracking-[0.2em] uppercase">
+          <div className="absolute top-9 right-2 z-20 w-44 overflow-hidden rounded-md border border-border bg-popover shadow-xl">
+            <div className="border-b border-border/50 px-3 py-1.5 font-mono text-[8px] tracking-[0.2em] text-muted-foreground uppercase">
               {data.strings.menuLabel}
             </div>
             {data.menu.map((m, i) => (
@@ -266,9 +266,9 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
               >
                 <Icon
                   name={m.icon}
-                  className="text-muted-foreground h-3 w-3 shrink-0"
+                  className="h-3 w-3 shrink-0 text-muted-foreground"
                 />
-                <span className="text-foreground/90 font-sans text-[11px]">
+                <span className="font-sans text-[11px] text-foreground/90">
                   {m.label}
                 </span>
               </div>
@@ -277,40 +277,40 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
         ) : null}
 
         {dialog ? (
-          <div className="bg-background/70 absolute inset-0 z-30 flex items-center justify-center p-4 backdrop-blur-sm">
-            <div className="border-border bg-card animate-in fade-in zoom-in-95 flex max-h-full w-full max-w-72 flex-col overflow-hidden rounded-lg border shadow-2xl duration-150">
-              <div className="border-border/60 flex items-center justify-between border-b px-3 py-2">
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/70 p-4 backdrop-blur-sm">
+            <div className="flex max-h-full w-full max-w-72 animate-in flex-col overflow-hidden rounded-lg border border-border bg-card shadow-2xl duration-150 zoom-in-95 fade-in">
+              <div className="flex items-center justify-between border-b border-border/60 px-3 py-2">
                 <div className="flex items-center gap-2">
                   <Icon
                     name={dialogIcon}
-                    className="text-muted-foreground h-3 w-3"
+                    className="h-3 w-3 text-muted-foreground"
                   />
-                  <span className="text-foreground text-[11px] font-medium">
+                  <span className="text-[11px] font-medium text-foreground">
                     {dialog.title}
                   </span>
                 </div>
                 <Icon
                   name="circle-x"
-                  className="text-muted-foreground h-3 w-3"
+                  className="h-3 w-3 text-muted-foreground"
                 />
               </div>
-              <div className="divide-border/40 min-h-0 flex-1 divide-y overflow-hidden">
+              <div className="min-h-0 flex-1 divide-y divide-border/40 overflow-hidden">
                 {dialog.rows.map((row) => (
                   <div
                     key={row.name}
                     className="flex items-center gap-2.5 px-3 py-2"
                   >
-                    <span className="bg-accent flex size-6 shrink-0 items-center justify-center rounded">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded bg-accent">
                       <Icon
                         name={dialogIcon}
-                        className="text-muted-foreground h-3 w-3"
+                        className="h-3 w-3 text-muted-foreground"
                       />
                     </span>
                     <span className="min-w-0">
-                      <span className="text-foreground/90 block truncate text-[11px]">
+                      <span className="block truncate text-[11px] text-foreground/90">
                         {row.name}
                       </span>
-                      <span className="text-muted-foreground block truncate text-[9px]">
+                      <span className="block truncate text-[9px] text-muted-foreground">
                         {row.sub}
                       </span>
                     </span>

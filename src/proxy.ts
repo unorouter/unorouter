@@ -79,7 +79,10 @@ const PAGE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 export default function proxy(request: NextRequest) {
   if (!PAGE_METHODS.has(request.method)) {
-    return new Response(null, { status: 405, headers: { Allow: "GET, HEAD, OPTIONS" } });
+    return new Response(null, {
+      status: 405,
+      headers: { Allow: "GET, HEAD, OPTIONS" },
+    });
   }
   request.headers.set(SERVER_URL_KEY, request.url);
   const response = intlMiddleware(request);

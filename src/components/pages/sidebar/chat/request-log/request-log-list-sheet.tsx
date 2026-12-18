@@ -74,7 +74,7 @@ export function RequestLogListSheet(props: {
             {/* Older rows are deleted outright, not trimmed, so a full-looking
                 list would misreport how many messages the chat really has. */}
             {rows.length >= MAX_REQUEST_LOGS && (
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {t("CHAT.REQUEST_LOG.LIST_CAPPED", {
                   max: MAX_REQUEST_LOGS,
                 })}
@@ -84,7 +84,7 @@ export function RequestLogListSheet(props: {
 
           <div className="min-h-0 flex-1 overflow-auto px-4 pb-4">
             {rows.length === 0 ? (
-              <p className="text-muted-foreground py-10 text-center text-sm">
+              <p className="py-10 text-center text-sm text-muted-foreground">
                 {t("CHAT.REQUEST_LOG.LIST_EMPTY")}
               </p>
             ) : (
@@ -114,7 +114,7 @@ export function RequestLogListSheet(props: {
                   {rows.map((row) => (
                     <TableRow
                       key={row.msgId}
-                      className="hover:bg-accent cursor-pointer"
+                      className="cursor-pointer hover:bg-accent"
                       onClick={() => setDetailMsgId(row.msgId)}
                     >
                       <TableCell className="whitespace-nowrap tabular-nums">

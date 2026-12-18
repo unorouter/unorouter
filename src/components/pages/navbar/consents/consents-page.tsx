@@ -53,16 +53,16 @@ export function ConsentsPage() {
         <h1 className="text-lg font-semibold tracking-tight">
           {t("CONSENT.PAGE_TITLE")}
         </h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           {t("CONSENT.PAGE_INTRO")}
         </p>
         {authQuery.data && (
-          <div className="border-primary/40 bg-primary/10 flex items-center gap-3 rounded-lg border p-4">
+          <div className="flex items-center gap-3 rounded-lg border border-primary/40 bg-primary/10 p-4">
             <Icon
               name="circle-check"
-              className="text-primary h-5 w-5 shrink-0"
+              className="h-5 w-5 shrink-0 text-primary"
             />
-            <p className="text-foreground min-w-0 flex-1 text-sm">
+            <p className="min-w-0 flex-1 text-sm text-foreground">
               {t("CONSENT.SIGNED_IN_NOTICE", {
                 name: authQuery.data.display_name || authQuery.data.username,
               })}
@@ -70,12 +70,12 @@ export function ConsentsPage() {
           </div>
         )}
         {!token.isLoggedIn && (
-          <div className="border-warning/40 bg-warning/10 flex flex-wrap items-center gap-3 rounded-lg border p-4">
+          <div className="flex flex-wrap items-center gap-3 rounded-lg border border-warning/40 bg-warning/10 p-4">
             <Icon
               name="triangle-alert"
-              className="text-warning h-5 w-5 shrink-0"
+              className="h-5 w-5 shrink-0 text-warning"
             />
-            <p className="text-foreground min-w-0 flex-1 text-sm">
+            <p className="min-w-0 flex-1 text-sm text-foreground">
               {t("CONSENT.GUEST_NOTICE")}
             </p>
             <Link
@@ -83,13 +83,13 @@ export function ConsentsPage() {
                 pathname: "/login",
                 query: { [AUTH_REDIRECT_QUERY]: "/consents" },
               }}
-              className="text-primary text-sm font-medium underline"
+              className="text-sm font-medium text-primary underline"
             >
               {t("CONSENT.GUEST_LOGIN")}
             </Link>
           </div>
         )}
-        <div className="border-border flex gap-1 border-b pb-px">
+        <div className="flex gap-1 border-b border-border pb-px">
           {TABS.map((tab) => {
             const active = params.tab === tab;
             return (
@@ -137,11 +137,11 @@ export function ConsentsPage() {
       )}
 
       <div className="mt-6 px-4 md:px-6">
-        <div className="bg-card space-y-2 rounded-lg border p-4">
-          <h2 className="text-foreground text-sm font-medium">
+        <div className="space-y-2 rounded-lg border bg-card p-4">
+          <h2 className="text-sm font-medium text-foreground">
             {t("OWN_PURPOSE.TITLE")}
           </h2>
-          <p className="text-warning flex items-start gap-1.5 text-sm">
+          <p className="flex items-start gap-1.5 text-sm text-warning">
             <Icon name="triangle-alert" className="mt-0.5 h-4 w-4 shrink-0" />
             {t("OWN_PURPOSE.NOT_CONSENT")}
           </p>

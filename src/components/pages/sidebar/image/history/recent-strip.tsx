@@ -34,10 +34,10 @@ export function RecentStrip() {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-muted-foreground text-xs">
+      <p className="text-xs text-muted-foreground">
         {t("IMAGE.SESSION_SNAPSHOTS")}
       </p>
-      <div className="thin-scrollbar flex max-h-96 flex-col gap-2 overflow-y-auto pr-1">
+      <div className="flex max-h-96 thin-scrollbar flex-col gap-2 overflow-y-auto pr-1">
         {snapshots.map((snap) => {
           const images = snap.images;
           const firstImage = images[0];
@@ -51,11 +51,11 @@ export function RecentStrip() {
               title={snap.prompt}
               onClick={() => nav.showSnapshot(snap.id)}
               className={
-                "bg-muted ring-offset-background flex w-full items-center gap-3 rounded-md p-2 text-left transition-colors " +
-                (isActive ? "ring-ring ring-2" : "hover:ring-ring hover:ring-1")
+                "flex w-full items-center gap-3 rounded-md bg-muted p-2 text-left ring-offset-background transition-colors " +
+                (isActive ? "ring-2 ring-ring" : "hover:ring-1 hover:ring-ring")
               }
             >
-              <div className="bg-background relative h-16 w-16 shrink-0 overflow-hidden rounded">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded bg-background">
                 {firstImage?.src ? (
                   <SmartImage
                     src={firstImage.src}
@@ -65,19 +65,19 @@ export function RecentStrip() {
                     className="object-cover"
                   />
                 ) : (
-                  <div className="text-muted-foreground absolute inset-0 flex items-center justify-center text-[10px]">
+                  <div className="absolute inset-0 flex items-center justify-center text-[10px] text-muted-foreground">
                     {snap.status === "failure" ? "!" : (snap.progress ?? "?")}
                   </div>
                 )}
                 {extra > 0 && (
-                  <span className="bg-background/80 text-foreground absolute right-1 bottom-1 rounded px-1 text-[10px] font-medium">
+                  <span className="absolute right-1 bottom-1 rounded bg-background/80 px-1 text-[10px] font-medium text-foreground">
                     +{extra}
                   </span>
                 )}
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="truncate text-sm">{snap.prompt}</span>
-                <span className="text-muted-foreground text-xs">
+                <span className="text-xs text-muted-foreground">
                   {snapshotModelLabel(snap.model, snap.extraParams)}
                   {PARAM_LABELS.map(([key, label]) =>
                     params?.[key] === undefined ? null : (

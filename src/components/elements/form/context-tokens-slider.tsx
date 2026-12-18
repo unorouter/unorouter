@@ -20,7 +20,7 @@ export function ContextTokensSlider(props: {
   const at = props.value == null ? STOPS.length : nearest(props.value);
   return (
     <div className="flex flex-col gap-2">
-      <div className="text-muted-foreground text-xs tabular-nums">
+      <div className="text-xs text-muted-foreground tabular-nums">
         {props.value == null
           ? t("CHAT.OVERRIDES.CONTEXT_TOKENS_MODEL_MAX")
           : t("CHAT.OVERRIDES.CONTEXT_TOKENS_VALUE", {

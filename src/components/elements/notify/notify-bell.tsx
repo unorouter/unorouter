@@ -141,25 +141,25 @@ export function NotifyBell() {
           <button
             type="button"
             aria-label={t("NOTIFY.BELL_LABEL")}
-            className="text-muted-foreground hover:text-foreground relative transition-colors"
+            className="relative text-muted-foreground transition-colors hover:text-foreground"
           />
         }
       >
         <Icon name="bell" className="h-5 w-5" />
         {unread > 0 && (
-          <span className="bg-primary text-primary-foreground absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold">
+          <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold text-primary-foreground">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 p-0">
         <Tabs defaultValue="inbox" className="gap-0">
-          <div className="border-border border-b p-2">
+          <div className="border-b border-border p-2">
             <TabsList className="w-full">
               <TabsTrigger value="inbox" className="text-xs">
                 {t("NOTIFY.TAB_INBOX")}
                 {unread > 0 && (
-                  <span className="bg-primary text-primary-foreground flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold">
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold text-primary-foreground">
                     {unread > 9 ? "9+" : unread}
                   </span>
                 )}
@@ -173,10 +173,10 @@ export function NotifyBell() {
 
           <TabsContent value="inbox">
             {notifications.length > 0 && (
-              <div className="border-border flex justify-end border-b px-3 py-1.5">
+              <div className="flex justify-end border-b border-border px-3 py-1.5">
                 <button
                   type="button"
-                  className="text-muted-foreground hover:text-foreground text-xs transition-colors"
+                  className="text-xs text-muted-foreground transition-colors hover:text-foreground"
                   onClick={() => setNotifications([])}
                 >
                   {t("NOTIFY.CLEAR")}
@@ -186,10 +186,10 @@ export function NotifyBell() {
             <div className="max-h-80 overflow-y-auto">
               {notifications.length === 0 ? (
                 <div className="px-3 py-8 text-center">
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-sm text-muted-foreground">
                     {t("NOTIFY.EMPTY")}
                   </p>
-                  <p className="text-muted-foreground/70 mt-1 text-xs">
+                  <p className="mt-1 text-xs text-muted-foreground/70">
                     {t("NOTIFY.EMPTY_HINT")}
                   </p>
                 </div>
@@ -218,21 +218,21 @@ export function NotifyBell() {
                         ) : (
                           <Icon
                             name="bell"
-                            className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
                           />
                         )}
                         <span className="min-w-0 flex-1">
-                          <span className="text-foreground line-clamp-2 text-[13px] font-medium break-all">
+                          <span className="line-clamp-2 text-[13px] font-medium break-all text-foreground">
                             {text.title}
                           </span>
-                          <span className="text-muted-foreground block truncate text-xs">
+                          <span className="block truncate text-xs text-muted-foreground">
                             {text.body}
                           </span>
                         </span>
                       </button>
                       <span className="mt-0.5 flex shrink-0 items-center gap-1.5">
                         <CopyButton text={n.data.model} />
-                        <span className="text-muted-foreground/70 text-[10px]">
+                        <span className="text-[10px] text-muted-foreground/70">
                           {dayjs.unix(n.ts).fromNow(true)}
                         </span>
                       </span>
@@ -254,13 +254,13 @@ export function NotifyBell() {
                     if (e.key === "Enter") addWatch();
                   }}
                   placeholder={t("NOTIFY.ADD_MODEL_PLACEHOLDER")}
-                  className="border-border/60 bg-muted/30 placeholder:text-muted-foreground/60 focus:border-primary/50 h-7 min-w-0 flex-1 rounded border px-2 font-mono text-xs outline-none"
+                  className="h-7 min-w-0 flex-1 rounded border border-border/60 bg-muted/30 px-2 font-mono text-xs outline-none placeholder:text-muted-foreground/60 focus:border-primary/50"
                 />
                 <button
                   type="button"
                   aria-label={t("NOTIFY.WATCH")}
                   disabled={!rawValid}
-                  className="border-border/60 text-muted-foreground hover:text-primary hover:border-primary/50 flex h-7 w-7 shrink-0 items-center justify-center rounded border transition-colors disabled:pointer-events-none disabled:opacity-40"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border/60 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:pointer-events-none disabled:opacity-40"
                   onClick={() => addWatch()}
                 >
                   <Icon name="plus" className="h-3.5 w-3.5" />
@@ -275,7 +275,7 @@ export function NotifyBell() {
                     return (
                       <div
                         key={model}
-                        className="hover:bg-muted/40 flex items-center gap-2 rounded py-1"
+                        className="flex items-center gap-2 rounded py-1 hover:bg-muted/40"
                       >
                         <button
                           type="button"
@@ -294,7 +294,7 @@ export function NotifyBell() {
                           ) : (
                             <Icon
                               name="bell"
-                              className="text-muted-foreground h-3.5 w-3.5 shrink-0"
+                              className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
                             />
                           )}
                           <span className="truncate font-mono text-xs">
@@ -311,7 +311,7 @@ export function NotifyBell() {
                         <button
                           type="button"
                           aria-label={t("NOTIFY.UNWATCH")}
-                          className="text-muted-foreground hover:text-destructive shrink-0 transition-colors"
+                          className="shrink-0 text-muted-foreground transition-colors hover:text-destructive"
                           onClick={() => unwatch(model)}
                         >
                           <Icon name="x" className="h-3.5 w-3.5" />
@@ -322,8 +322,8 @@ export function NotifyBell() {
                 </div>
               )}
             </div>
-            <div className="border-border flex items-center justify-between border-t px-3 py-2">
-              <span className="text-muted-foreground text-xs">
+            <div className="flex items-center justify-between border-t border-border px-3 py-2">
+              <span className="text-xs text-muted-foreground">
                 {t("NOTIFY.WATCH_FREE_MODELS")}
               </span>
               <Switch
@@ -331,8 +331,8 @@ export function NotifyBell() {
                 onCheckedChange={() => freeWatch.toggle()}
               />
             </div>
-            <div className="border-border flex items-center justify-between border-t px-3 py-2">
-              <span className="text-muted-foreground text-xs">
+            <div className="flex items-center justify-between border-t border-border px-3 py-2">
+              <span className="text-xs text-muted-foreground">
                 {t("NOTIFY.SOUND")}
               </span>
               <Switch
@@ -346,14 +346,14 @@ export function NotifyBell() {
           </TabsContent>
         </Tabs>
         {pushAvailableHere() && (
-          <div className="border-border flex items-center justify-between border-t px-3 py-2">
+          <div className="flex items-center justify-between border-t border-border px-3 py-2">
             {permission === "denied" ? (
-              <span className="text-muted-foreground/70 text-xs">
+              <span className="text-xs text-muted-foreground/70">
                 {t("NOTIFY.PUSH_BLOCKED")}
               </span>
             ) : (
               <>
-                <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
+                <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                   {t("NOTIFY.PUSH_LABEL")}
                   {pushBusy && (
                     <Icon name="loader" className="size-3 animate-spin" />

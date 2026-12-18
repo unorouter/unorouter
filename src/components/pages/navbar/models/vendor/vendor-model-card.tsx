@@ -67,7 +67,7 @@ export function VendorModelCard(props: { model: PricingCatalogModel }) {
             </span>
           )}
           {isDeprecated && (
-            <span className="text-muted-foreground rounded bg-zinc-500/15 px-1.5 py-0.5 font-mono text-[10px]">
+            <span className="rounded bg-zinc-500/15 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
               {t("MODELS.VENDOR.DEPRECATED")}
             </span>
           )}
@@ -77,7 +77,7 @@ export function VendorModelCard(props: { model: PricingCatalogModel }) {
       <div className="truncate text-base font-medium">{model.model_name}</div>
 
       {model.description && (
-        <p className="text-muted-foreground line-clamp-2 text-sm">
+        <p className="line-clamp-2 text-sm text-muted-foreground">
           {model.description}
         </p>
       )}

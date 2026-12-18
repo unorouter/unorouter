@@ -48,7 +48,7 @@ function QuotaDialog(
         </DialogHeader>
         <form onSubmit={props.onSubmit} className="space-y-4">
           {props.children}
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("GIFT_CARDS.BALANCE")}: {renderQuota(props.balance)}
           </p>
           <DialogFooter>

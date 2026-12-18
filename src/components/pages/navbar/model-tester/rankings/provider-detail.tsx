@@ -19,19 +19,19 @@ export function ProviderDetail(props: { host: string }) {
     <div className="flex flex-col gap-6">
       <Link
         href="/ai-api-model-tester/rankings"
-        className="text-muted-foreground hover:text-foreground flex w-fit items-center gap-1 text-sm transition-colors"
+        className="flex w-fit items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <Icon name="arrow-left" className="size-4" />
         {t("MODEL_TESTER.DETAIL.BACK")}
       </Link>
 
       {!provider ? (
-        <p className="text-muted-foreground py-8 text-center text-sm">
+        <p className="py-8 text-center text-sm text-muted-foreground">
           {t("MODEL_TESTER.DETAIL.NOT_FOUND")}
         </p>
       ) : (
         <>
-          <section className="bg-card overflow-hidden rounded-lg border">
+          <section className="overflow-hidden rounded-lg border bg-card">
             <header className="flex items-center gap-2.5 px-5 py-4">
               <VendorIcon
                 vendor={vendorForRow(provider.provider)}
@@ -64,13 +64,13 @@ export function ProviderDetail(props: { host: string }) {
             </div>
           </section>
 
-          <section className="bg-card overflow-hidden rounded-lg border">
+          <section className="overflow-hidden rounded-lg border bg-card">
             <header className="border-b px-5 py-4">
               <span className="text-base font-semibold">
                 {t("MODEL_TESTER.RANKINGS.PROVIDER_MODELS_TITLE")}
               </span>
             </header>
-            <div className="divide-border divide-y">
+            <div className="divide-y divide-border">
               {models.map((model) => {
                 const lowN = model.sampleCount < 5;
                 return (
@@ -83,7 +83,7 @@ export function ProviderDetail(props: { host: string }) {
                         model: encodeURIComponent(model.model),
                       },
                     }}
-                    className="hover:bg-muted/30 flex items-center gap-3 px-4 py-3 transition-colors sm:gap-4 sm:px-5"
+                    className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/30 sm:gap-4 sm:px-5"
                   >
                     <ProviderRowBody
                       vendor={vendorForRow(model.provider, model.model)}

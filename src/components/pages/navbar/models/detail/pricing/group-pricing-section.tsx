@@ -65,16 +65,16 @@ export function GroupPricingSection(props: {
           enableGroups={model.enable_groups}
           autoGroups={props.autoGroups}
           groupRatioMap={props.groupRatioMap}
-          className="border-border/60 border-b px-3 py-1"
+          className="border-b border-border/60 px-3 py-1"
         />
       )}
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="hover:bg-muted/30 flex w-full items-center gap-2 px-3 py-2 transition-colors"
+        className="flex w-full items-center gap-2 px-3 py-2 transition-colors hover:bg-muted/30"
       >
         <Icon name="layers" className={cn("h-3.5 w-3.5", props.theme.text)} />
-        <span className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+        <span className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
           {hasGrid
             ? t("MODELS.DETAIL.GRID_PRICING_GROUP")
             : t("MODELS.DETAIL.GROUP_PRICING")}
@@ -88,7 +88,7 @@ export function GroupPricingSection(props: {
         />
       </button>
       {open && (
-        <div className="border-border/60 space-y-3 border-t px-3 py-2">
+        <div className="space-y-3 border-t border-border/60 px-3 py-2">
           {hasGrid ? (
             <GroupGrid
               entries={entries}
@@ -120,7 +120,7 @@ export function GroupPricingSection(props: {
                   ? [
                       <>
                         {formatPrice(fixedPrice * ratio)}
-                        <span className="text-muted-foreground ml-1 text-[10px] font-normal">
+                        <span className="ml-1 text-[10px] font-normal text-muted-foreground">
                           <FixedPriceUnit model={model} />
                         </span>
                       </>,
@@ -174,16 +174,16 @@ function HealthCells(props: { health: GroupHealth | undefined }) {
   const h = props.health;
   return (
     <>
-      <td className="text-muted-foreground py-1 pl-4 text-right">
+      <td className="py-1 pl-4 text-right text-muted-foreground">
         {h && h.ttftMs > 0 ? formatLatency(h.ttftMs) : "-"}
       </td>
-      <td className="text-muted-foreground py-1 pl-4 text-right">
+      <td className="py-1 pl-4 text-right text-muted-foreground">
         {h ? formatPct(h.successRate) : "-"}
       </td>
-      <td className="text-muted-foreground py-1 pl-4 text-right">
+      <td className="py-1 pl-4 text-right text-muted-foreground">
         {h?.uptimePct != null ? formatPct(h.uptimePct) : "-"}
       </td>
-      <td className="text-muted-foreground py-1 pl-4 text-right">
+      <td className="py-1 pl-4 text-right text-muted-foreground">
         {h?.cacheHitPct != null ? formatPct(h.cacheHitPct) : "-"}
       </td>
     </>
@@ -196,7 +196,7 @@ function GroupHealthInline(props: { health: GroupHealth | undefined }) {
   const t = useTranslations();
   if (!props.health) return null;
   return (
-    <span className="text-muted-foreground font-mono text-[10px]">
+    <span className="font-mono text-[10px] text-muted-foreground">
       {props.health.ttftMs > 0 &&
         `${t("MODELS.DETAIL.PERF_TTFT")} ${formatLatency(props.health.ttftMs)}, `}
       {t("MODELS.DETAIL.PERF_SUCCESS")} {formatPct(props.health.successRate)}
@@ -269,7 +269,7 @@ function GroupTable(props: {
         <tbody>
           {props.entries.map((ge) => (
             <tr key={ge.group} className={MINI_TABLE_BODY_ROW}>
-              <td className="text-muted-foreground py-1">
+              <td className="py-1 text-muted-foreground">
                 <GroupNameCell group={ge.group} providers={props.providers} />
               </td>
               {props.prices(ge.ratio).map((price, i) => (
@@ -307,7 +307,7 @@ function GroupGrid(props: {
             </span>
             <GroupDataPolicyBadges policy={props.providers[ge.group]} />
             <CopyButton text={ge.group} iconSize="h-3 w-3" />
-            <span className="text-muted-foreground font-mono text-[10px]">
+            <span className="font-mono text-[10px] text-muted-foreground">
               {ge.ratio}x
             </span>
             <GroupHealthInline health={props.health.get(ge.group)} />

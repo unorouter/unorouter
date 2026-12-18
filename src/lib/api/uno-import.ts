@@ -54,7 +54,9 @@ export type PostApiJobs400AnyOfThree = {
 };
 
 export type PostApiJobs400 =
-  PostApiJobs400AnyOf | PostApiJobs400AnyOfTwo | PostApiJobs400AnyOfThree;
+  | PostApiJobs400AnyOf
+  | PostApiJobs400AnyOfTwo
+  | PostApiJobs400AnyOfThree;
 
 export type PostApiJobs422 = {
   type: "validation";
@@ -119,13 +121,16 @@ export type postApiJobsResponseSuccess = postApiJobsResponse200 & {
   headers: Headers;
 };
 export type postApiJobsResponseError = (
-  postApiJobsResponse400 | postApiJobsResponse422 | postApiJobsResponse429
+  | postApiJobsResponse400
+  | postApiJobsResponse422
+  | postApiJobsResponse429
 ) & {
   headers: Headers;
 };
 
 export type postApiJobsResponse =
-  postApiJobsResponseSuccess | postApiJobsResponseError;
+  | postApiJobsResponseSuccess
+  | postApiJobsResponseError;
 
 export const getPostApiJobsUrl = () => {
   return `/api/jobs`;
@@ -133,7 +138,9 @@ export const getPostApiJobsUrl = () => {
 
 export const postApiJobs = async (
   postApiJobsBody:
-    PostApiJobsBodyOne | PostApiJobsBodyTwo | PostApiJobsBodyThree,
+    | PostApiJobsBodyOne
+    | PostApiJobsBodyTwo
+    | PostApiJobsBodyThree,
   options?: Parameters<typeof unoImportFetch>[1],
 ): Promise<postApiJobsResponse> => {
   return unoImportFetch<postApiJobsResponse>(getPostApiJobsUrl(), {
@@ -162,13 +169,15 @@ export type getApiJobsByIdResponseSuccess = getApiJobsByIdResponse200 & {
   headers: Headers;
 };
 export type getApiJobsByIdResponseError = (
-  getApiJobsByIdResponse404 | getApiJobsByIdResponse422
+  | getApiJobsByIdResponse404
+  | getApiJobsByIdResponse422
 ) & {
   headers: Headers;
 };
 
 export type getApiJobsByIdResponse =
-  getApiJobsByIdResponseSuccess | getApiJobsByIdResponseError;
+  | getApiJobsByIdResponseSuccess
+  | getApiJobsByIdResponseError;
 
 export const getGetApiJobsByIdUrl = (id: string) => {
   return `/api/jobs/${id}`;

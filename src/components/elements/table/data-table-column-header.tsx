@@ -41,7 +41,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>(
             <Button
               variant="ghost"
               size="sm"
-              className="data-popup-open:bg-accent -ml-2 h-8 font-mono text-xs"
+              className="-ml-2 h-8 font-mono text-xs data-popup-open:bg-accent"
             />
           }
         >
@@ -61,14 +61,14 @@ export function DataTableColumnHeader<TData extends RowData, TValue>(
           <DropdownMenuItem onClick={() => props.column.toggleSorting(false)}>
             <Icon
               name="arrow-up"
-              className="text-muted-foreground mr-2 h-3.5 w-3.5"
+              className="mr-2 h-3.5 w-3.5 text-muted-foreground"
             />
             {t("MODELS.TABLE.SORT_ASC")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => props.column.toggleSorting(true)}>
             <Icon
               name="arrow-down"
-              className="text-muted-foreground mr-2 h-3.5 w-3.5"
+              className="mr-2 h-3.5 w-3.5 text-muted-foreground"
             />
             {t("MODELS.TABLE.SORT_DESC")}
           </DropdownMenuItem>
@@ -78,7 +78,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>(
               <DropdownMenuItem onClick={() => props.column.clearSorting()}>
                 <Icon
                   name="x-circle"
-                  className="text-muted-foreground mr-2 h-3.5 w-3.5"
+                  className="mr-2 h-3.5 w-3.5 text-muted-foreground"
                 />
                 {t("MODELS.TABLE.SORT_RESET")}
               </DropdownMenuItem>

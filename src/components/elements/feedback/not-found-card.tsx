@@ -19,10 +19,10 @@ export function NotFoundCard(props: { fullScreen?: boolean }) {
     >
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="bg-muted mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted">
             <Icon
               name="file-question"
-              className="text-muted-foreground h-6 w-6"
+              className="h-6 w-6 text-muted-foreground"
             />
           </div>
           <CardTitle className="text-xl font-semibold">
@@ -30,7 +30,7 @@ export function NotFoundCard(props: { fullScreen?: boolean }) {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-center">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("MAIN.NOT_FOUND.DESCRIPTION")}
           </p>
           <div className="flex items-center justify-center gap-2">
@@ -48,19 +48,19 @@ export function NotFoundCard(props: { fullScreen?: boolean }) {
                 pathname: "/docs/integrations/[slug]",
                 params: { slug: "janitor-ai" },
               }}
-              className="text-muted-foreground hover:text-foreground underline underline-offset-4"
+              className="text-muted-foreground underline underline-offset-4 hover:text-foreground"
             >
               {t("DOCS.JANITOR_AI.BADGE")}
             </Link>
             <Link
               href="/docs/platform"
-              className="text-muted-foreground hover:text-foreground underline underline-offset-4"
+              className="text-muted-foreground underline underline-offset-4 hover:text-foreground"
             >
               {t("NAV.DOCS")}
             </Link>
             <Link
               href="/pricing"
-              className="text-muted-foreground hover:text-foreground underline underline-offset-4"
+              className="text-muted-foreground underline underline-offset-4 hover:text-foreground"
             >
               {t("NAV.PRICING")}
             </Link>

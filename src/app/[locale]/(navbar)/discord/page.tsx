@@ -54,7 +54,7 @@ export default async function DiscordPage(props: PageProps) {
         <h1 className="mb-4 text-3xl font-bold sm:text-4xl">
           {t("DISCORD.TITLE", APP_VALUES)}
         </h1>
-        <p className="text-muted-foreground mb-8 max-w-2xl leading-relaxed">
+        <p className="mb-8 max-w-2xl leading-relaxed text-muted-foreground">
           {t("DISCORD.INTRO", APP_VALUES)}
         </p>
         {inviteUrl && (
@@ -78,11 +78,11 @@ export default async function DiscordPage(props: PageProps) {
       <ul className="mt-14 grid gap-4 sm:grid-cols-3">
         {SECTIONS.map((section) => (
           <li key={section.key} className="rounded-xl border p-5">
-            <Icon name={section.icon} className="text-primary mb-3 size-5" />
+            <Icon name={section.icon} className="mb-3 size-5 text-primary" />
             <h2 className="mb-2 font-semibold">
               {t(`DISCORD.${section.key}_TITLE`)}
             </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {t(`DISCORD.${section.key}_DESC`)}
             </p>
           </li>
@@ -91,10 +91,10 @@ export default async function DiscordPage(props: PageProps) {
 
       <section className="mt-4 rounded-xl border p-5">
         <div className="mb-2 flex items-center gap-2">
-          <Icon name="gift" className="text-primary size-5" />
+          <Icon name="gift" className="size-5 text-primary" />
           <h2 className="font-semibold">{t("DISCORD.REWARDS_TITLE")}</h2>
         </div>
-        <p className="text-muted-foreground mb-3 text-sm leading-relaxed">
+        <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
           {t("DISCORD.REWARDS_DESC")}
         </p>
         <Link
@@ -102,7 +102,7 @@ export default async function DiscordPage(props: PageProps) {
             pathname: "/blog/[slug]",
             params: { slug: "discord-community" },
           }}
-          className="text-primary text-sm font-medium hover:underline"
+          className="text-sm font-medium text-primary hover:underline"
         >
           {t("DISCORD.REWARDS_LINK")}
         </Link>

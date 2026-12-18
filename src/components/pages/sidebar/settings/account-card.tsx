@@ -160,14 +160,14 @@ export function AccountCard() {
           {icon}
           <div>
             <span className="text-sm font-medium">{label}</span>
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               {boundId ? (
                 <Tooltip>
                   <TooltipTrigger
                     onClick={() => {
                       void copyText(t, boundId, t("COMMON.COPIED_CLIPBOARD"));
                     }}
-                    className="hover:text-foreground flex items-center gap-1 transition-colors"
+                    className="flex items-center gap-1 transition-colors hover:text-foreground"
                   >
                     {boundId}
                     <Icon name="copy" className="h-3 w-3" />
@@ -213,7 +213,7 @@ export function AccountCard() {
       <CardContent className="space-y-6">
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <Icon name="mail" className="text-muted-foreground h-4 w-4" />
+            <Icon name="mail" className="h-4 w-4 text-muted-foreground" />
             <span className="font-medium">
               {t("SETTINGS.ACCOUNT.EMAIL_BINDING")}
             </span>
@@ -221,7 +221,7 @@ export function AccountCard() {
 
           {!showEmailForm ? (
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 {emailBound
                   ? user.email
                   : t("SETTINGS.ACCOUNT.EMAIL_NOT_BOUND")}
@@ -328,7 +328,7 @@ export function AccountCard() {
           <div className="space-y-1">
             <Label>{t("SETTINGS.ACCOUNT.OAUTH_BINDINGS")}</Label>
             {user.free_verified === false && (
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {t("SETTINGS.ACCOUNT.LINK_HINT")}
               </p>
             )}

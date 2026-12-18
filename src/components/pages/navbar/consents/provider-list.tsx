@@ -37,9 +37,9 @@ export function ProviderList(props: {
     return (
       <div>
         {props.selection && (
-          <label className="border-border/60 flex items-center gap-3 border-b px-2 py-2">
+          <label className="flex items-center gap-3 border-b border-border/60 px-2 py-2">
             <ProviderSelectAll selection={props.selection} />
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {t("PROVIDER_CONSENT.SELECT.ALL")}
             </span>
           </label>

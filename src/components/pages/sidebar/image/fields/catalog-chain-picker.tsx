@@ -67,7 +67,7 @@ export function CatalogChainPicker<
         {value.map((entry, i) => (
           <div
             key={`${entry.name}-${i}`}
-            className="bg-muted/50 flex items-center gap-3 rounded-md p-3"
+            className="flex items-center gap-3 rounded-md bg-muted/50 p-3"
           >
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-medium">{entry.name}</div>
@@ -107,7 +107,7 @@ export function CatalogChainPicker<
         ))}
 
         <Popover>
-          <PopoverTrigger className="bg-background hover:bg-accent inline-flex h-9 items-center justify-center rounded-md border px-3 text-sm font-medium">
+          <PopoverTrigger className="inline-flex h-9 items-center justify-center rounded-md border bg-background px-3 text-sm font-medium hover:bg-accent">
             <Icon name="plus" className="mr-2" />
             {t(props.titleKey)}
           </PopoverTrigger>
@@ -124,7 +124,7 @@ export function CatalogChainPicker<
                   {props.isFetching ? (
                     <Icon
                       name="loader"
-                      className="text-muted-foreground absolute top-1/2 right-2 size-4 -translate-y-1/2 animate-spin"
+                      className="absolute top-1/2 right-2 size-4 -translate-y-1/2 animate-spin text-muted-foreground"
                     />
                   ) : null}
                 </div>
@@ -132,19 +132,19 @@ export function CatalogChainPicker<
             )}
             <div className="h-[min(20rem,50dvh)] overflow-y-auto">
               {props.isLoading && (
-                <div className="text-muted-foreground p-4 text-sm">
+                <div className="p-4 text-sm text-muted-foreground">
                   {t("IMAGE.STATUS_PENDING")}
                 </div>
               )}
               {!props.isLoading && props.items.length === 0 && (
-                <div className="text-muted-foreground p-4 text-sm">
+                <div className="p-4 text-sm text-muted-foreground">
                   {t(props.emptyKey)}
                 </div>
               )}
               {!props.isLoading &&
                 props.items.length > 0 &&
                 available.length === 0 && (
-                  <div className="text-muted-foreground p-4 text-sm">
+                  <div className="p-4 text-sm text-muted-foreground">
                     {t("IMAGE.CATALOG_ALL_ADDED")}
                   </div>
                 )}
@@ -159,7 +159,7 @@ export function CatalogChainPicker<
                     <button
                       key={item.id}
                       type="button"
-                      className="hover:bg-muted flex w-full items-start gap-2 px-3 py-2 text-left"
+                      className="flex w-full items-start gap-2 px-3 py-2 text-left hover:bg-muted"
                       onClick={() =>
                         props.onChange([...value, props.onAddPayload(item)])
                       }
@@ -170,7 +170,7 @@ export function CatalogChainPicker<
                           src={item.heroImage}
                           alt=""
                           loading="lazy"
-                          className="bg-muted size-12 shrink-0 rounded object-cover"
+                          className="size-12 shrink-0 rounded bg-muted object-cover"
                         />
                       ) : null}
                       <div className="min-w-0 flex-1">
@@ -178,16 +178,16 @@ export function CatalogChainPicker<
                           {item.name}
                         </div>
                         {item.tags?.length ? (
-                          <div className="text-muted-foreground truncate text-[11px]">
+                          <div className="truncate text-[11px] text-muted-foreground">
                             {item.tags.join(", ")}
                           </div>
                         ) : null}
                         {item.triggerWords ? (
-                          <div className="text-primary truncate text-[11px]">
+                          <div className="truncate text-[11px] text-primary">
                             {t("IMAGE.TRIGGER_WORDS")}: {item.triggerWords}
                           </div>
                         ) : null}
-                        <div className="text-muted-foreground mt-0.5 flex flex-wrap gap-2 text-[10px] tracking-wide uppercase">
+                        <div className="mt-0.5 flex flex-wrap gap-2 text-[10px] tracking-wide text-muted-foreground uppercase">
                           <span>{item.architecture}</span>
                           {typeof item.downloadCount === "number" &&
                           item.downloadCount > 0 ? (

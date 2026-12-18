@@ -193,7 +193,7 @@ export function PngImport() {
         ) : (
           <Icon name="image-down" className="h-4 w-4" />
         )}
-        <span className="text-muted-foreground text-xs">
+        <span className="text-xs text-muted-foreground">
           {error ?? t("IMAGE.PNG_IMPORT_HINT")}
         </span>
       </div>

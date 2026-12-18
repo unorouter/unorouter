@@ -74,11 +74,11 @@ export function SubscriptionSection() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
-          <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
+          <span className="block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {t("BILLING.SUBSCRIPTION.CURRENT_PLAN")}
           </span>
           <div className="mt-1 flex flex-wrap items-center gap-2">
-            <span className="text-foreground text-lg font-bold tracking-tight">
+            <span className="text-lg font-bold tracking-tight text-foreground">
               {primarySubscription
                 ? getPlanTitle(primarySubscription.plan_id)
                 : t("BILLING.SUBSCRIPTION.NO_ACTIVE_PLAN")}
@@ -90,7 +90,7 @@ export function SubscriptionSection() {
             )}
           </div>
           {primarySubscription && (
-            <span className="text-muted-foreground mt-1 block font-mono text-xs">
+            <span className="mt-1 block font-mono text-xs text-muted-foreground">
               {t("BILLING.SUBSCRIPTION.RENEWS_ON", {
                 date: dayjs
                   .unix(primarySubscription.end_time)
@@ -153,7 +153,7 @@ export function SubscriptionSection() {
       </div>
 
       {allSubscriptions.length > 0 && (
-        <div className="border-border space-y-3 border p-4">
+        <div className="space-y-3 border border-border p-4">
           {allSubscriptions.map((item) => {
             const sub = item.subscription;
             if (!sub) return null;
@@ -179,7 +179,7 @@ export function SubscriptionSection() {
               <div key={sub.id} className="space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-foreground text-sm font-medium">
+                    <span className="text-sm font-medium text-foreground">
                       {getPlanTitle(sub.plan_id)}
                     </span>
                     <Badge
@@ -201,13 +201,13 @@ export function SubscriptionSection() {
                       </Badge>
                     )}
                   </div>
-                  <span className="text-muted-foreground font-mono text-xs">
+                  <span className="font-mono text-xs text-muted-foreground">
                     ${used.toFixed(2)} {t("BILLING.USED_OF")} $
                     {total.toFixed(2)}
                   </span>
                 </div>
                 <Progress value={percentage} className="h-2" />
-                <span className="text-muted-foreground block text-right font-mono text-[10px]">
+                <span className="block text-right font-mono text-[10px] text-muted-foreground">
                   {endDate}
                 </span>
               </div>
@@ -218,7 +218,7 @@ export function SubscriptionSection() {
 
       {plans.length > 0 && (
         <div className="@container space-y-3">
-          <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
+          <span className="block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")}
           </span>
           <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @4xl:grid-cols-4">
@@ -238,16 +238,16 @@ export function SubscriptionSection() {
               return (
                 <div
                   key={plan.plan.id}
-                  className={`border-border hover:border-primary/50 flex min-w-0 flex-col border p-5 transition-colors ${
+                  className={`flex min-w-0 flex-col border border-border p-5 transition-colors hover:border-primary/50 ${
                     recommended ? "border-primary/50 bg-primary/2" : ""
                   }`}
                 >
                   <div className="flex min-w-0 items-center justify-between gap-2">
-                    <h3 className="text-foreground truncate text-sm font-bold">
+                    <h3 className="truncate text-sm font-bold text-foreground">
                       {plan.plan.title}
                     </h3>
                     {recommended && (
-                      <Badge className="bg-primary/10 text-primary shrink-0 gap-1">
+                      <Badge className="shrink-0 gap-1 bg-primary/10 text-primary">
                         <Icon name="sparkles" className="h-3 w-3" />
                         {t("BILLING.SUBSCRIPTION.RECOMMENDED")}
                       </Badge>
@@ -255,15 +255,15 @@ export function SubscriptionSection() {
                   </div>
 
                   <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-muted-foreground text-sm">$</span>
-                    <span className="text-foreground text-3xl font-bold tabular-nums">
+                    <span className="text-sm text-muted-foreground">$</span>
+                    <span className="text-3xl font-bold text-foreground tabular-nums">
                       {plan.plan.price_amount}
                     </span>
                   </div>
 
-                  <div className="text-muted-foreground mt-4 space-y-2 text-xs">
+                  <div className="mt-4 space-y-2 text-xs text-muted-foreground">
                     <div className="flex items-center gap-2">
-                      <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
+                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-muted-foreground/20" />
                       {t("BILLING.SUBSCRIPTION.VALIDITY")}:{" "}
                       {plan.plan.duration_value}{" "}
                       {plan.plan.duration_value === 1
@@ -271,7 +271,7 @@ export function SubscriptionSection() {
                         : t("BILLING.SUBSCRIPTION.MONTHS")}
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
+                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-muted-foreground/20" />
                       {t("BILLING.SUBSCRIPTION.QUOTA_RESET")}:{" "}
                       {RESET_PERIOD_LABEL_KEYS[plan.plan.quota_reset_period]
                         ? t(
@@ -283,7 +283,7 @@ export function SubscriptionSection() {
                     </div>
                     {quotaUsd > 0 && (
                       <div className="flex items-center gap-2">
-                        <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
+                        <span className="inline-block h-1.5 w-1.5 rounded-full bg-muted-foreground/20" />
                         {t("BILLING.SUBSCRIPTION.TOTAL_QUOTA")}: $
                         {quotaUsd.toFixed(2)}
                         {t(periodSuffix)}
@@ -291,14 +291,14 @@ export function SubscriptionSection() {
                     )}
                     {multiplier > 0 && (
                       <div className="flex items-center gap-2">
-                        <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
+                        <span className="inline-block h-1.5 w-1.5 rounded-full bg-muted-foreground/20" />
                         {t("BILLING.SUBSCRIPTION.EST_TOTAL_QUOTA")}: ~$
                         {plan.estimated_total_usd.toFixed(2)}
                       </div>
                     )}
                     {plan.plan.free_rate_limit_window_pct > 0 && (
                       <div className="flex items-center gap-2">
-                        <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
+                        <span className="inline-block h-1.5 w-1.5 rounded-full bg-muted-foreground/20" />
                         {plan.plan.free_rate_limit_window_pct >= 100
                           ? t("PRICING.FEATURE.NO_FREE_WAIT")
                           : t("PRICING.FEATURE.FREE_WAIT", {

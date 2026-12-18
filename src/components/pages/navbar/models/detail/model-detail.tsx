@@ -228,11 +228,11 @@ print(res.choices[0].message.content)`;
                 {/* The searched name; the exact id is right below with a copy button. */}
                 {modelDisplayName(m)}
               </h1>
-              <div className="text-muted-foreground mt-1 flex items-center gap-1 font-mono text-xs">
+              <div className="mt-1 flex items-center gap-1 font-mono text-xs text-muted-foreground">
                 <span className="break-all">{m.model_name}</span>
                 <CopyButton
                   text={m.model_name}
-                  className="text-muted-foreground hover:text-foreground flex size-5 shrink-0 items-center justify-center transition-colors"
+                  className="flex size-5 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
                   iconSize="h-3 w-3"
                 />
               </div>
@@ -248,7 +248,7 @@ print(res.choices[0].message.content)`;
         </div>
 
         {releaseRow.length > 0 && (
-          <div className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs">
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-muted-foreground">
             {releaseRow.map((row) => (
               <span key={row.icon} className="inline-flex items-center gap-1.5">
                 <Icon name={row.icon} className="h-3 w-3" />
@@ -315,7 +315,7 @@ print(res.choices[0].message.content)`;
                   </>
                 )}
               </div>
-              <div className="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[11px]">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[11px] text-muted-foreground">
                 {contextTag && (
                   <span>
                     {t("MODEL_PAGE.CONTEXT_WINDOW")}{" "}
@@ -481,7 +481,7 @@ print(res.choices[0].message.content)`;
               <SectionHeading theme={theme} className="mb-1">
                 {t("MODEL_PAGE.CODE_TITLE", { name: m.model_name })}
               </SectionHeading>
-              <p className="text-muted-foreground mb-3 text-sm">
+              <p className="mb-3 text-sm text-muted-foreground">
                 {t("MODEL_PAGE.CODE_DESC", APP_VALUES)}
               </p>
               <CodeExamplesTabs
@@ -534,7 +534,7 @@ print(res.choices[0].message.content)`;
                   ))}
                 </div>
               ) : (
-                <span className="text-muted-foreground font-mono text-sm">
+                <span className="font-mono text-sm text-muted-foreground">
                   {endpointsDisplay}
                 </span>
               )}
@@ -577,8 +577,8 @@ function PriceCell(props: {
   const t = useTranslations();
   const pct = discountPercent(props.value, props.original);
   return (
-    <div className="border-border bg-muted/20 min-w-32 flex-1 rounded-md border px-3 py-1.5">
-      <div className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
+    <div className="min-w-32 flex-1 rounded-md border border-border bg-muted/20 px-3 py-1.5">
+      <div className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
         {props.label}
       </div>
       <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
@@ -587,7 +587,7 @@ function PriceCell(props: {
         >
           {formatPrice(props.value)}
         </span>
-        <span className="text-muted-foreground font-mono text-[11px]">
+        <span className="font-mono text-[11px] text-muted-foreground">
           {props.unit}
         </span>
         {pct > 0 && props.original !== null && (

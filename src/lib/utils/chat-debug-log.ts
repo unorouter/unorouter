@@ -72,8 +72,7 @@ function makeLog<T extends { tab?: string; ts: number }>(
   };
 
   const save = (): void => {
-    if (timer !== null || disabled || !webStorage("localStorage"))
-      return;
+    if (timer !== null || disabled || !webStorage("localStorage")) return;
     timer = setTimeout(() => {
       timer = null;
       write();

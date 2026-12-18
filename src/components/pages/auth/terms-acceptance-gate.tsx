@@ -60,7 +60,7 @@ export function TermsAcceptanceGate() {
               {paragraph}
             </AlertDialogDescription>
           ))}
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t.rich("AUTH.TERMS_UPDATE.LINKS", {
               terms: (chunks) => (
                 <Link

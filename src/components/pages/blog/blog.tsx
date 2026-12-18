@@ -37,29 +37,29 @@ export async function Blog() {
             )}
           >
             <span className="relative flex size-1.5">
-              <span className="bg-primary absolute inline-flex size-full animate-ping rounded-full opacity-75" />
-              <span className="bg-primary relative inline-flex size-1.5 rounded-full" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
             </span>
-            <span className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+            <span className="font-mono text-[10px] tracking-[0.2em] text-primary uppercase">
               {t("BLOG.LATEST_BADGE")}
             </span>
           </div>
 
-          <h1 className="text-foreground mb-4 text-5xl font-bold tracking-tighter sm:text-6xl md:text-7xl">
+          <h1 className="mb-4 text-5xl font-bold tracking-tighter text-foreground sm:text-6xl md:text-7xl">
             <ScrambleText text={t("BLOG.TITLE")} />
           </h1>
-          <p className="text-muted-foreground max-w-2xl text-[15px] leading-relaxed">
+          <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
             {t("BLOG.SUBTITLE")}
           </p>
 
-          <div className="text-muted-foreground mt-8 flex flex-wrap items-center justify-center gap-4 font-mono text-xs tracking-wider uppercase">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 font-mono text-xs tracking-wider text-muted-foreground uppercase">
             <span>{t("BLOG.POSTS_COUNT", { count: listPosts.length })}</span>
             <span>·</span>
             <span>{locale.toUpperCase()}</span>
             <span>·</span>
             <a
               href={`/${locale}/blog/feed.xml`}
-              className="hover:text-foreground inline-flex items-center gap-1 transition-colors"
+              className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
             >
               <Icon name="rss" className="h-3 w-3" />
               {t("BLOG.RSS_LINK")}
@@ -69,7 +69,7 @@ export async function Blog() {
       </section>
 
       {posts.length === 0 ? (
-        <p className="text-muted-foreground py-24 text-center">
+        <p className="py-24 text-center text-muted-foreground">
           {t("BLOG.EMPTY")}
         </p>
       ) : (

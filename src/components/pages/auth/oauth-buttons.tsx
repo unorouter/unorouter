@@ -150,11 +150,11 @@ export function OAuthButtons(props: OAuthButtonsProps) {
   return (
     <div className="space-y-4">
       <div className="relative flex items-center gap-4">
-        <div className="bg-border/60 h-px flex-1" />
-        <span className="text-muted-foreground text-xs tracking-wider uppercase">
+        <div className="h-px flex-1 bg-border/60" />
+        <span className="text-xs tracking-wider text-muted-foreground uppercase">
           {t("AUTH.OR_CONTINUE_WITH")}
         </span>
-        <div className="bg-border/60 h-px flex-1" />
+        <div className="h-px flex-1 bg-border/60" />
       </div>
 
       {props.notice}
@@ -165,10 +165,10 @@ export function OAuthButtons(props: OAuthButtonsProps) {
             key={provider.key}
             onClick={() => handleOAuth(provider)}
             disabled={loading !== null || awaitingTurnstile}
-            className="border-border/60 bg-background/60 hover:bg-accent text-foreground flex h-11 w-full items-center justify-center gap-2 rounded-2xl border text-sm font-medium transition-colors disabled:opacity-50"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-border/60 bg-background/60 text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:opacity-50"
           >
             {loading === provider.key ? (
-              <span className="text-muted-foreground text-xs">...</span>
+              <span className="text-xs text-muted-foreground">...</span>
             ) : (
               <>
                 <Icon name={provider.icon} className="h-4 w-4" />

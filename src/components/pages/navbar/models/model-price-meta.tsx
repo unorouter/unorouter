@@ -27,7 +27,7 @@ function PriceMeta(props: {
     <span className="flex items-center gap-1">
       {props.emphasis ? (
         <>
-          <span className="text-foreground font-medium">
+          <span className="font-medium text-foreground">
             {fmtUnit(props.value, props.unit, props.perCall)}
           </span>
           <span className="text-muted-foreground">{props.label}</span>

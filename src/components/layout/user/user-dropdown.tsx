@@ -64,7 +64,7 @@ export function UserDropdown(props: {
               <div className="flex items-center gap-2 text-xs">
                 <Icon
                   name="sparkles"
-                  className="text-muted-foreground h-3.5 w-3.5"
+                  className="h-3.5 w-3.5 text-muted-foreground"
                 />
                 <span className="text-muted-foreground">
                   {t("AUTH.SUBSCRIPTION")}
@@ -72,7 +72,7 @@ export function UserDropdown(props: {
                 <Badge variant="default" className="h-4 px-1.5 text-[10px]">
                   {t("AUTH.SUBSCRIPTION_ACTIVE")}
                 </Badge>
-                <span className="text-muted-foreground ml-auto font-mono tabular-nums">
+                <span className="ml-auto font-mono text-muted-foreground tabular-nums">
                   {activeSubs.length}
                 </span>
               </div>
@@ -86,9 +86,9 @@ export function UserDropdown(props: {
                 return (
                   <div key={sub.id} className="flex flex-col gap-1">
                     <div className="flex items-center gap-2 text-[11px]">
-                      <span className="text-foreground truncate">{title}</span>
+                      <span className="truncate text-foreground">{title}</span>
                       {total > 0 && (
-                        <span className="text-muted-foreground ml-auto font-mono tabular-nums">
+                        <span className="ml-auto font-mono text-muted-foreground tabular-nums">
                           ${used.toFixed(2)} / ${total.toFixed(2)}
                         </span>
                       )}

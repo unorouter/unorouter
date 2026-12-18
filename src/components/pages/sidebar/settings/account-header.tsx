@@ -62,7 +62,7 @@ export function AccountHeader() {
               </span>
               <Badge variant={roleBadge.variant}>{roleBadge.label}</Badge>
             </div>
-            <span className="text-muted-foreground text-sm">
+            <span className="text-sm text-muted-foreground">
               {t("SETTINGS.USER_ID")}: {user.id}
             </span>
             <span className="text-2xl font-bold">
@@ -72,7 +72,7 @@ export function AccountHeader() {
 
           <div className="flex items-center gap-4 text-sm sm:gap-6">
             <div className="flex flex-col items-center gap-1">
-              <span className="text-muted-foreground text-xs">
+              <span className="text-xs text-muted-foreground">
                 {t("SETTINGS.CONSUMPTION")}
               </span>
               <span className="font-medium">
@@ -81,7 +81,7 @@ export function AccountHeader() {
             </div>
             <Separator orientation="vertical" className="h-8" />
             <div className="flex flex-col items-center gap-1">
-              <span className="text-muted-foreground text-xs">
+              <span className="text-xs text-muted-foreground">
                 {t("SETTINGS.REQUEST_COUNT")}
               </span>
               <span className="font-medium">
@@ -90,7 +90,7 @@ export function AccountHeader() {
             </div>
             <Separator orientation="vertical" className="h-8" />
             <div className="flex flex-col items-center gap-1">
-              <span className="text-muted-foreground text-xs">
+              <span className="text-xs text-muted-foreground">
                 {t("SETTINGS.DEFAULT_GROUP")}
               </span>
               <span className="font-medium">{user.group || "default"}</span>

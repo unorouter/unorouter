@@ -125,10 +125,10 @@ function ChartToolbar(props: {
   const t = useTranslations();
   const dashboard = props.dashboard;
   return (
-    <div className="border-border flex flex-col gap-3 border-b p-5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-b border-border p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-2">
-        <Icon name="chart-bar" className="text-muted-foreground h-4 w-4" />
-        <span className="text-foreground font-mono text-sm font-medium">
+        <Icon name="chart-bar" className="h-4 w-4 text-muted-foreground" />
+        <span className="font-mono text-sm font-medium text-foreground">
           {t("DASHBOARD.CHART.MODEL_DATA_ANALYSIS")}
         </span>
       </div>
@@ -217,7 +217,7 @@ export function ConsumptionChart() {
   const hasFilters = modelFilter !== ALL_VALUE || groupFilter !== ALL_VALUE;
 
   return (
-    <div className="border-border bg-card flex min-w-0 flex-col border">
+    <div className="flex min-w-0 flex-col border border-border bg-card">
       <ChartToolbar
         dashboard={dashboard}
         toolbar={
@@ -247,9 +247,9 @@ export function ConsumptionChart() {
         <div className="flex h-80 flex-col items-center justify-center gap-3 p-5">
           <Icon
             name="triangle-alert"
-            className="text-destructive h-10 w-10 opacity-70"
+            className="h-10 w-10 text-destructive opacity-70"
           />
-          <span className="text-muted-foreground max-w-md text-center font-mono text-xs">
+          <span className="max-w-md text-center font-mono text-xs text-muted-foreground">
             {loadError}
           </span>
           <Button
@@ -264,15 +264,15 @@ export function ConsumptionChart() {
         <div className="flex h-80 flex-col items-center justify-center gap-2 p-5">
           <Icon
             name="chart-bar"
-            className="text-muted-foreground h-10 w-10 opacity-30"
+            className="h-10 w-10 text-muted-foreground opacity-30"
           />
-          <span className="text-muted-foreground font-mono text-xs">
+          <span className="font-mono text-xs text-muted-foreground">
             {t("DASHBOARD.NO_DATA")}
           </span>
         </div>
       ) : (
         <Tabs defaultValue="distribution" className="flex-1">
-          <div className="border-border no-scrollbar overflow-x-auto border-b px-5 pt-2">
+          <div className="no-scrollbar overflow-x-auto border-b border-border px-5 pt-2">
             <TabsList variant="line" className="h-8 w-max min-w-full">
               {(
                 [
@@ -294,7 +294,7 @@ export function ConsumptionChart() {
           </div>
 
           <div className="p-5">
-            <div className="text-muted-foreground mb-3 font-mono text-[10px] tracking-widest uppercase">
+            <div className="mb-3 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
               {t("DASHBOARD.TOTAL")}: ${totalQuota.toFixed(2)}
             </div>
 

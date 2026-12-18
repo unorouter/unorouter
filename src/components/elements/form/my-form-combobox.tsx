@@ -111,14 +111,14 @@ export function MyFormCombobox<T extends FieldValues>(props: {
             </FormControl>
             {orderedItems.length > 1 && (
               <div className="mt-2">
-                <p className="text-muted-foreground mb-1 text-xs">
+                <p className="mb-1 text-xs text-muted-foreground">
                   {props.reorderHint}
                 </p>
                 <SortableList
                   items={orderedItems}
                   onReorder={(orderedIds) => field.onChange(orderedIds)}
                   renderItem={(item, handle) => (
-                    <div className="border-border/40 bg-card flex items-center gap-2 rounded-md border px-2 py-1.5">
+                    <div className="flex items-center gap-2 rounded-md border border-border/40 bg-card px-2 py-1.5">
                       {handle}
                       <span className="truncate text-sm">{item.name}</span>
                     </div>

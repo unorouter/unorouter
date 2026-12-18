@@ -7,7 +7,8 @@ import { installShortReadGuard } from "./short-read-guard";
 type Sqlite3Logger = (...args: unknown[]) => void;
 declare global {
   var sqlite3ApiConfig:
-    { warn?: Sqlite3Logger; error?: Sqlite3Logger } | undefined;
+    | { warn?: Sqlite3Logger; error?: Sqlite3Logger }
+    | undefined;
 }
 
 // Read once when sqlite3 boots. The pool reports each slot it keeps, removes

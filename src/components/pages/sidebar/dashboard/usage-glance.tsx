@@ -51,8 +51,8 @@ function GlanceCard(props: {
   isLoading: boolean;
 }) {
   return (
-    <div className="border-border flex flex-col gap-2 border p-4">
-      <div className="text-muted-foreground flex items-center gap-1.5">
+    <div className="flex flex-col gap-2 border border-border p-4">
+      <div className="flex items-center gap-1.5 text-muted-foreground">
         <Icon name={props.icon} className="h-3.5 w-3.5" />
         <span className="font-mono text-[10px] tracking-widest uppercase">
           {props.label}
@@ -61,11 +61,11 @@ function GlanceCard(props: {
       {props.isLoading ? (
         <Skeleton className="h-8 w-28" />
       ) : (
-        <span className="text-foreground text-2xl font-bold tracking-tight tabular-nums">
+        <span className="text-2xl font-bold tracking-tight text-foreground tabular-nums">
           {props.value}
         </span>
       )}
-      <span className="text-muted-foreground text-[11px]">{props.caption}</span>
+      <span className="text-[11px] text-muted-foreground">{props.caption}</span>
       <Spark data={props.trend} color={props.color} />
     </div>
   );
@@ -84,12 +84,12 @@ export function UsageGlance() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-      <div className="border-border bg-card border">
-        <div className="border-border border-b p-5">
-          <span className="text-foreground block text-sm font-semibold">
+      <div className="border border-border bg-card">
+        <div className="border-b border-border p-5">
+          <span className="block text-sm font-semibold text-foreground">
             {t("DASHBOARD.PANEL.USAGE_GLANCE")}
           </span>
-          <span className="text-muted-foreground block text-xs">
+          <span className="block text-xs text-muted-foreground">
             {t("DASHBOARD.PANEL.USAGE_GLANCE_DESC")}
           </span>
         </div>
@@ -124,16 +124,16 @@ export function UsageGlance() {
         </div>
       </div>
 
-      <div className="border-border bg-card flex flex-col gap-4 border p-5">
+      <div className="flex flex-col gap-4 border border-border bg-card p-5">
         <div className="flex items-center justify-between">
-          <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+          <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {t("DASHBOARD.PANEL.CREDIT_REMAINING")}
           </span>
           <span className="flex items-center gap-1.5">
             <span
               className={`h-1.5 w-1.5 rounded-full ${healthy ? "bg-green-500" : "bg-amber-500"}`}
             />
-            <span className="text-muted-foreground font-mono text-[10px]">
+            <span className="font-mono text-[10px] text-muted-foreground">
               {healthy
                 ? t("DASHBOARD.PANEL.HEALTHY")
                 : t("DASHBOARD.PANEL.LOW")}
@@ -144,14 +144,14 @@ export function UsageGlance() {
         {isLoading ? (
           <Skeleton className="h-9 w-32" />
         ) : (
-          <span className="text-foreground text-3xl font-bold tracking-tight tabular-nums">
+          <span className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
             {renderQuota(user?.quota)}
           </span>
         )}
 
         <Link
           href="/billing"
-          className="border-border hover:bg-accent mt-auto flex items-center justify-between border px-3 py-2 transition-colors"
+          className="mt-auto flex items-center justify-between border border-border px-3 py-2 transition-colors hover:bg-accent"
         >
           <span className="font-mono text-xs">
             {t("DASHBOARD.PANEL.TOP_UP")}

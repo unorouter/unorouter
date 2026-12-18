@@ -49,13 +49,13 @@ export function NumberKnob(props: Props) {
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="text-foreground flex items-center gap-1.5 text-sm">
+        <span className="flex items-center gap-1.5 text-sm text-foreground">
           {props.label}
           {props.info}
         </span>
         <div className="flex items-center gap-2">
           {off ? (
-            <span className="bg-muted text-muted-foreground rounded-md px-2 py-0.5 font-mono text-xs">
+            <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
               off
             </span>
           ) : (
@@ -76,7 +76,7 @@ export function NumberKnob(props: Props) {
                   e.currentTarget.blur();
                 }
               }}
-              className="bg-muted text-foreground focus:ring-ring w-20 rounded-md px-2 py-0.5 text-right font-mono text-xs tabular-nums outline-none focus:ring-1"
+              className="w-20 rounded-md bg-muted px-2 py-0.5 text-right font-mono text-xs text-foreground tabular-nums outline-none focus:ring-1 focus:ring-ring"
             />
           )}
           {props.toggleable && !props.disabled && (

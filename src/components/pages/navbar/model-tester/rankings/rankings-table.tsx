@@ -40,12 +40,12 @@ function StatsHeader() {
       {cells.map((cell) => (
         <div
           key={cell.label}
-          className="bg-card flex flex-col items-center gap-1 overflow-hidden rounded-lg border px-5 py-4 text-center"
+          className="flex flex-col items-center gap-1 overflow-hidden rounded-lg border bg-card px-5 py-4 text-center"
         >
           <span className="font-mono text-2xl font-semibold tabular-nums">
             {cell.value}
           </span>
-          <span className="text-muted-foreground/80 text-[10px] font-medium tracking-widest uppercase">
+          <span className="text-[10px] font-medium tracking-widest text-muted-foreground/80 uppercase">
             {cell.label}
           </span>
         </div>
@@ -67,13 +67,13 @@ export function RankingsTable() {
     <div className="flex flex-col gap-6">
       <StatsHeader />
 
-      <div className="bg-card flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-lg border px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-lg border bg-card px-5 py-4">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-foreground inline-flex items-center gap-2 text-sm font-semibold">
-            <Icon name="shield-check" className="text-primary size-4" />
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+            <Icon name="shield-check" className="size-4 text-primary" />
             {t("MODEL_TESTER.RANKINGS.SELF_TITLE")}
           </span>
-          <span className="text-muted-foreground text-sm">
+          <span className="text-sm text-muted-foreground">
             {t("MODEL_TESTER.RANKINGS.SELF_BODY", {
               appName: APP_VALUES.appName,
             })}
@@ -83,25 +83,25 @@ export function RankingsTable() {
           href={TESTER_LINKS.source}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-foreground inline-flex shrink-0 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 hover:underline"
         >
           <Icon name="brand-github" className="size-4" />
           {t("MODEL_TESTER.RANKINGS.REPORT_GITHUB")}
         </a>
       </div>
 
-      <p className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-relaxed">
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-relaxed text-muted-foreground">
         <span>{t("MODEL_TESTER.RANKINGS.DISCLAIMER")}</span>
         <CommunityLinks />
       </p>
 
       {rows.length === 0 ? (
-        <p className="text-muted-foreground py-8 text-center text-sm">
+        <p className="py-8 text-center text-sm text-muted-foreground">
           {t("MODEL_TESTER.RANKINGS.EMPTY")}
         </p>
       ) : (
         <>
-          <div className="bg-card flex flex-col divide-y overflow-hidden rounded-lg border">
+          <div className="flex flex-col divide-y overflow-hidden rounded-lg border bg-card">
             {rows.map((row) => {
               const lowN = row.sampleCount < 5;
               return (
@@ -111,7 +111,7 @@ export function RankingsTable() {
                     pathname: "/ai-api-model-tester/rankings/[host]",
                     params: { host: encodeURIComponent(row.baseUrlHost) },
                   }}
-                  className="hover:bg-muted/30 flex items-center gap-3 px-4 py-3 transition-colors sm:gap-4 sm:px-5"
+                  className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/30 sm:gap-4 sm:px-5"
                 >
                   <ProviderRowBody
                     vendor={vendorForRow(row.provider)}
@@ -151,7 +151,7 @@ export function RankingsTable() {
               <Icon name="chevron-left" className="size-4" />
               {t("MODEL_TESTER.RANKINGS.PREV")}
             </Button>
-            <span className="text-muted-foreground text-sm">
+            <span className="text-sm text-muted-foreground">
               {page} / {pageCount}
             </span>
             <Button

@@ -14,19 +14,19 @@ type SectionCardProps = {
 
 export function SectionCard(props: SectionCardProps) {
   return (
-    <div className="border-border bg-card flex min-w-0 flex-col border">
-      <div className="border-border flex items-start gap-3 border-b p-5">
+    <div className="flex min-w-0 flex-col border border-border bg-card">
+      <div className="flex items-start gap-3 border-b border-border p-5">
         {props.icon && (
-          <div className="border-border text-muted-foreground flex h-7 w-7 shrink-0 items-center justify-center border">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center border border-border text-muted-foreground">
             <Icon name={props.icon} className="h-3.5 w-3.5" />
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <span className="text-foreground block text-sm font-semibold">
+          <span className="block text-sm font-semibold text-foreground">
             {props.title}
           </span>
           {props.subtitle && (
-            <span className="text-muted-foreground block text-xs">
+            <span className="block text-xs text-muted-foreground">
               {props.subtitle}
             </span>
           )}

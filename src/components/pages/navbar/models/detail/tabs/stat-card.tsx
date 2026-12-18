@@ -14,8 +14,8 @@ export function StatCard(props: {
   intent?: StatIntent;
 }) {
   return (
-    <div className="border-border bg-background flex flex-col gap-0.5 rounded-md border px-3 py-2">
-      <span className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
+    <div className="flex flex-col gap-0.5 rounded-md border border-border bg-background px-3 py-2">
+      <span className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
         {props.label}
       </span>
       <span
@@ -27,7 +27,7 @@ export function StatCard(props: {
         {props.value}
       </span>
       {props.hint && (
-        <span className="text-muted-foreground/70 text-[10px]">
+        <span className="text-[10px] text-muted-foreground/70">
           {props.hint}
         </span>
       )}

@@ -41,15 +41,15 @@ export function TokenEndpoint() {
   };
 
   return (
-    <div className="bg-muted/40 mb-6 rounded-lg border p-4">
+    <div className="mb-6 rounded-lg border bg-muted/40 p-4">
       <div className="mb-2 flex items-center gap-2">
-        <Icon name="link" className="text-muted-foreground h-4 w-4" />
-        <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+        <Icon name="link" className="h-4 w-4 text-muted-foreground" />
+        <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
           {t("TOKEN.ENDPOINT.LABEL")}
         </span>
       </div>
       <div className="flex min-w-0 items-center gap-1.5">
-        <code className="bg-background text-foreground block min-w-0 flex-1 truncate overflow-hidden rounded border px-2 py-1.5 font-mono text-xs">
+        <code className="block min-w-0 flex-1 truncate overflow-hidden rounded border bg-background px-2 py-1.5 font-mono text-xs text-foreground">
           {endpoint}
         </code>
         <TooltipProvider>
@@ -65,13 +65,13 @@ export function TokenEndpoint() {
           </Tooltip>
         </TooltipProvider>
       </div>
-      <p className="text-muted-foreground mt-2 text-xs">
+      <p className="mt-2 text-xs text-muted-foreground">
         {t("TOKEN.ENDPOINT.HINT")}
       </p>
 
       <div className="mt-4">
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+          <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {t("TOKEN.ENDPOINT.CURL_EXAMPLE")}
           </span>
           <Button
@@ -90,7 +90,7 @@ export function TokenEndpoint() {
           addDefaultStyles={false}
           showLanguage={false}
           defaultColor="light-dark()"
-          className="[&_pre]:border-border/50 [&_pre]:bg-background [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:border [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:whitespace-pre"
+          className="[&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:border [&_pre]:border-border/50 [&_pre]:bg-background [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:whitespace-pre"
         >
           {curlExample}
         </ShikiHighlighter>

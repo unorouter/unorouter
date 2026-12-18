@@ -164,10 +164,10 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
   const extensionCodeHtml = await plainCodeHtml(guide.extension?.steps ?? []);
 
   const stepList = (steps: SetupStep[], codeHtml: (string | null)[]) => (
-    <ol className="text-muted-foreground space-y-6 text-sm">
+    <ol className="space-y-6 text-sm text-muted-foreground">
       {steps.map((step, idx) => (
         <li key={step.titleKey} className="flex gap-3">
-          <span className="bg-muted text-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs">
+          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-xs text-foreground">
             {idx + 1}
           </span>
           <div className="min-w-0 flex-1">
@@ -212,11 +212,11 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
       <div className="mx-auto max-w-3xl px-6 py-16">
         <nav
           aria-label="Breadcrumb"
-          className="text-muted-foreground mb-8 flex items-center justify-center gap-1.5 font-mono text-[11px] tracking-wide"
+          className="mb-8 flex items-center justify-center gap-1.5 font-mono text-[11px] tracking-wide text-muted-foreground"
         >
           <Link
             href="/docs/integrations"
-            className="hover:text-foreground transition-colors"
+            className="transition-colors hover:text-foreground"
           >
             {t("DOCS_INDEX.TITLE")}
           </Link>
@@ -254,7 +254,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <h2 className="mb-4 text-2xl font-semibold" id="what-is-a-proxy">
               {t(definition.titleKey, APP_VALUES)}
             </h2>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               {t(definition.bodyKey, APP_VALUES)}
             </p>
           </section>
@@ -266,7 +266,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <h2 className="mb-4 text-2xl font-semibold" id="overview">
               {t("DOCS.SETUP_GUIDE.OVERVIEW")}
             </h2>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               {t(docKey(guide.i18nPrefix, "OVERVIEW_DESC"), APP_VALUES)}
             </p>
           </section>
@@ -276,7 +276,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
           <h2 className="mb-4 text-2xl font-semibold" id="quick-config">
             {t("DOCS.SETUP_GUIDE.QUICK_CONFIG")}
           </h2>
-          <p className="text-muted-foreground mb-4 text-sm">
+          <p className="mb-4 text-sm text-muted-foreground">
             {t("DOCS.SETUP_GUIDE.QUICK_CONFIG_DESC")}
           </p>
           <ApiKeyCodeBlock
@@ -309,7 +309,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <h2 className="mb-4 text-2xl font-semibold" id="extension">
               {t(guide.extension.titleKey, APP_VALUES)}
             </h2>
-            <p className="text-muted-foreground mb-6 text-sm">
+            <p className="mb-6 text-sm text-muted-foreground">
               {t.rich(guide.extension.descKey, {
                 ...APP_VALUES,
                 repo: (chunks) => (
@@ -333,14 +333,14 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <h2 className="mb-4 text-2xl font-semibold" id="steps">
               {t("DOCS.SETUP_GUIDE.STEPS")}
             </h2>
-            <ol className="text-muted-foreground space-y-6 text-sm">
+            <ol className="space-y-6 text-sm text-muted-foreground">
               {guide.steps.map((step, idx) => (
                 <li
                   key={step.titleKey}
                   id={`step-${idx + 1}`}
                   className="flex gap-3"
                 >
-                  <span className="bg-muted text-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs">
+                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-xs text-foreground">
                     {idx + 1}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -372,7 +372,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             </ol>
 
             {errors ? (
-              <p className="text-muted-foreground mt-6 text-sm">
+              <p className="mt-6 text-sm text-muted-foreground">
                 {t.rich(errors.hintKey, {
                   ...APP_VALUES,
                   errors: (chunks) => (
@@ -433,7 +433,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <h2 className="mb-4 text-2xl font-semibold" id="install">
               {t(guide.install.titleKey, APP_VALUES)}
             </h2>
-            <p className="text-muted-foreground mb-6 text-sm">
+            <p className="mb-6 text-sm text-muted-foreground">
               {t(guide.install.descKey, APP_VALUES)}
             </p>
             {stepList(guide.install.steps, installCodeHtml)}
@@ -447,7 +447,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
               app: t(guide.badgeKey),
             })}
           </h2>
-          <p className="text-muted-foreground mb-4 text-sm">
+          <p className="mb-4 text-sm text-muted-foreground">
             {t("DOCS.SETUP_GUIDE.RECOMMENDED_MODELS_DESC")}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -457,7 +457,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                 <Badge
                   key={model}
                   variant="outline"
-                  className="hover:bg-muted/50 font-mono"
+                  className="font-mono hover:bg-muted/50"
                   render={
                     <Link
                       href={modelHref(model, vendorOf.get(model))}
@@ -481,7 +481,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <h2 className="mb-4 text-2xl font-semibold" id="gotchas">
               {t("DOCS.SETUP_GUIDE.GOTCHAS")}
             </h2>
-            <ul className="text-muted-foreground space-y-3 text-sm">
+            <ul className="space-y-3 text-sm text-muted-foreground">
               {guide.gotchaKeys!.map((key) => (
                 <li key={key} className="flex gap-2">
                   <span className="text-foreground" aria-hidden>
@@ -499,7 +499,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <h2 className="mb-4 text-2xl font-semibold" id="errors">
               {t(errors.titleKey, APP_VALUES)}
             </h2>
-            <p className="text-muted-foreground mb-6 text-sm">
+            <p className="mb-6 text-sm text-muted-foreground">
               {t(errors.descKey, APP_VALUES)}
             </p>
             <div className="space-y-6">
@@ -511,7 +511,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                   >
                     {t(item.titleKey, APP_VALUES)}
                   </h3>
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-sm text-muted-foreground">
                     {t.rich(item.bodyKey, {
                       ...APP_VALUES,
                       discord: (chunks) => (
@@ -538,10 +538,10 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <dl className="space-y-5 text-sm">
               {faq.map((item) => (
                 <div key={item.questionKey}>
-                  <dt className="text-foreground font-medium">
+                  <dt className="font-medium text-foreground">
                     {t(item.questionKey, APP_VALUES)}
                   </dt>
-                  <dd className="text-muted-foreground mt-1">
+                  <dd className="mt-1 text-muted-foreground">
                     {t(item.answerKey, APP_VALUES)}
                   </dd>
                 </div>
@@ -571,7 +571,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
           </section>
         ) : null}
 
-        <section className="border-border mt-16 border-t pt-12 text-center">
+        <section className="mt-16 border-t border-border pt-12 text-center">
           <GetStartedButton
             translationKey="DOCS.GENERATE_API_KEY"
             authedTranslationKey="DOCS.GENERATE_API_KEY"

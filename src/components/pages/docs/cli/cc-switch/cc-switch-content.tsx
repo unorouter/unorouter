@@ -87,7 +87,7 @@ export async function CCSwitchContent() {
           <h3 className="mb-3 text-lg font-medium" id="provider-management">
             {t("DOCS.CC_SWITCH.PROVIDER_MANAGEMENT")}
           </h3>
-          <ul className="text-muted-foreground mb-6 space-y-2 text-sm">
+          <ul className="mb-6 space-y-2 text-sm text-muted-foreground">
             <li>{t("DOCS.CC_SWITCH.PROVIDER_ONE_CLICK")}</li>
             <li>{t("DOCS.CC_SWITCH.PROVIDER_MULTI_ENDPOINT")}</li>
             <li>{t("DOCS.CC_SWITCH.PROVIDER_MODEL_CONFIG")}</li>
@@ -96,7 +96,7 @@ export async function CCSwitchContent() {
           <h3 className="mb-3 text-lg font-medium" id="mcp-server-management">
             {t("DOCS.CC_SWITCH.MCP_MANAGEMENT")}
           </h3>
-          <ul className="text-muted-foreground mb-6 space-y-2 text-sm">
+          <ul className="mb-6 space-y-2 text-sm text-muted-foreground">
             <li>{t("DOCS.CC_SWITCH.MCP_UNIFIED")}</li>
             <li>{t("DOCS.CC_SWITCH.MCP_TRANSPORT_TYPES")}</li>
             <li>{t("DOCS.CC_SWITCH.MCP_IMPORT_EXPORT")}</li>
@@ -105,7 +105,7 @@ export async function CCSwitchContent() {
           <h3 className="mb-3 text-lg font-medium" id="prompts-management">
             {t("DOCS.CC_SWITCH.PROMPTS_MANAGEMENT")}
           </h3>
-          <ul className="text-muted-foreground mb-6 space-y-2 text-sm">
+          <ul className="mb-6 space-y-2 text-sm text-muted-foreground">
             <li>{t("DOCS.CC_SWITCH.PROMPTS_UNLIMITED")}</li>
             <li>{t("DOCS.CC_SWITCH.PROMPTS_CROSS_APP")}</li>
             <li>{t("DOCS.CC_SWITCH.PROMPTS_EDITOR")}</li>
@@ -114,7 +114,7 @@ export async function CCSwitchContent() {
           <h3 className="mb-3 text-lg font-medium" id="multi-platform-support">
             {t("DOCS.CC_SWITCH.MULTI_PLATFORM")}
           </h3>
-          <ul className="text-muted-foreground mb-6 space-y-2 text-sm">
+          <ul className="mb-6 space-y-2 text-sm text-muted-foreground">
             <li>{t("DOCS.CC_SWITCH.PLATFORM_DESKTOP")}</li>
             <li>{t("DOCS.CC_SWITCH.PLATFORM_WEB")}</li>
             <li>{t("DOCS.CC_SWITCH.PLATFORM_CLI")}</li>
@@ -129,7 +129,7 @@ export async function CCSwitchContent() {
           <OSTabs
             windowsContent={
               <div className="mt-6 space-y-4">
-                <p className="text-muted-foreground text-sm">
+                <p className="text-sm text-muted-foreground">
                   {t("DOCS.CC_SWITCH.INSTALL_DOWNLOAD_DESC")}
                 </p>
                 <CodeBlock
@@ -151,7 +151,7 @@ brew install --cask cc-switch`}
             }
             linuxContent={
               <div className="mt-6 space-y-4">
-                <p className="text-muted-foreground text-sm">
+                <p className="text-sm text-muted-foreground">
                   {t("DOCS.CC_SWITCH.INSTALL_DOWNLOAD_DESC")}
                 </p>
                 <CodeBlock
@@ -181,7 +181,7 @@ brew install --cask cc-switch`}
           <h2 className="mb-4 text-2xl font-semibold" id="integration">
             {t("DOCS.CC_SWITCH.INTEGRATION", APP_VALUES)}
           </h2>
-          <p className="text-muted-foreground mb-4 text-sm">
+          <p className="mb-4 text-sm text-muted-foreground">
             {t("DOCS.CC_SWITCH.INTEGRATION_DESC", APP_VALUES)}
           </p>
           <Callout type="info" title={t("DOCS.CC_SWITCH.DEEP_LINK_TITLE")}>
@@ -205,11 +205,11 @@ brew install --cask cc-switch`}
           </div>
         </section>
 
-        <section className="border-border mt-16 border-t pt-12 text-center">
+        <section className="mt-16 border-t border-border pt-12 text-center">
           <h2 className="text-2xl font-semibold">
             {t("DOCS.CC_SWITCH.CTA_TITLE")}
           </h2>
-          <p className="text-muted-foreground mt-2">
+          <p className="mt-2 text-muted-foreground">
             {t("DOCS.CC_SWITCH.CTA_DESC", APP_VALUES)}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">

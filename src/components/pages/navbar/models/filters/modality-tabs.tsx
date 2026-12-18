@@ -43,7 +43,7 @@ export function ModalityTabs(props: {
     modality === "all" ? props.models.length : counts[modality];
 
   return (
-    <div className="border-border flex gap-1 overflow-x-auto border-b pb-px">
+    <div className="flex gap-1 overflow-x-auto border-b border-border pb-px">
       {OUTPUT_MODALITIES.map((modality) => {
         const active = props.value === modality;
         return (
@@ -61,7 +61,7 @@ export function ModalityTabs(props: {
           >
             <Icon name={MODALITY_ICON[modality]} className="h-4 w-4" />
             <span>{t(MODALITY_LABEL_KEY[modality])}</span>
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {countFor(modality)}
             </span>
           </button>

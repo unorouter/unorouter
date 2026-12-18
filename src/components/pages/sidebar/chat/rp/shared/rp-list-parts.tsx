@@ -78,7 +78,7 @@ export async function confirmRpDelete(
 export function RpEmptyCard(props: { labelKey: TranslationKey }) {
   const t = useTranslations();
   return (
-    <Card className="text-muted-foreground py-10 text-center text-sm">
+    <Card className="py-10 text-center text-sm text-muted-foreground">
       {t(props.labelKey)}
     </Card>
   );
@@ -106,7 +106,7 @@ function RpEntityDates(props: {
   if (created === null && updated === null) return null;
   const edited = created !== null && updated !== null && updated - created > 60;
   return (
-    <span className="text-muted-foreground/70 truncate text-[11px]">
+    <span className="truncate text-[11px] text-muted-foreground/70">
       {created !== null &&
         t("RP.LIST_CREATED", { when: formatRelativeUnix(created, locale) })}
       {edited && updated !== null && (
@@ -161,7 +161,7 @@ export function RpEntityRow(props: {
       // shrink-0 because the list is a flex column: without it a long list
       // compresses every row to a fraction of its content height and the text
       // of one row renders over the next.
-      className="hover:bg-accent flex shrink-0 cursor-pointer flex-row items-center gap-3 p-3 transition-colors max-sm:flex-wrap"
+      className="flex shrink-0 cursor-pointer flex-row items-center gap-3 p-3 transition-colors hover:bg-accent max-sm:flex-wrap"
       onClick={selection ? selection.onToggle : props.onOpen}
     >
       {selection && (
@@ -177,7 +177,7 @@ export function RpEntityRow(props: {
       <div className="flex min-w-0 flex-1 flex-col max-sm:basis-[calc(100%-3.25rem)]">
         <span className="truncate text-sm font-medium">{props.name}</span>
         {props.description != null && props.description !== "" && (
-          <span className="text-muted-foreground truncate text-xs">
+          <span className="truncate text-xs text-muted-foreground">
             {props.description}
           </span>
         )}
@@ -294,7 +294,7 @@ export function RpImportControl(props: {
                 : t("RP.CHARACTERS_IMPORT_FROM_LINK")}
             </Button>
             {props.isPending && (
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {t("RP.IMPORT_FETCHING_HINT")}
               </p>
             )}

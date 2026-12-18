@@ -14,7 +14,7 @@
     "lint": "eslint",
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
     "test": "bun test --env-file=.env.public",
-    "prettier": "prettier --write .",
+    "prettier": "oxfmt",
     "openapi": "orval --config ./orval.config.ts",
     "db:generate": "drizzle-kit generate --config=drizzle.server.config.ts && drizzle-kit generate --config=drizzle.client.config.ts && bun scripts/bundle-migrations.ts"
   },
@@ -143,8 +143,7 @@
     "eslint-config-next": "16.4.6",
     "next-bun-compile": "2.4.1",
     "orval": "8.47.0",
-    "prettier": "3.10.0",
-    "prettier-plugin-tailwindcss": "0.8.1",
+    "oxfmt": "^0.83.0",
     "schema-dts": "2.1.0",
     "sharp": "0.35.5",
     "tailwindcss": "4.3.5",

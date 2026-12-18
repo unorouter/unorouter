@@ -67,7 +67,7 @@ export function ImageRefsField(props: { convId: string }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <Label className="text-muted-foreground text-xs">
+        <Label className="text-xs text-muted-foreground">
           {t("CHAT.OVERRIDES.IMAGE_REFS")}
         </Label>
         <Button
@@ -97,7 +97,7 @@ export function ImageRefsField(props: { convId: string }) {
           ))}
         </div>
       )}
-      <span className="text-muted-foreground text-xs">
+      <span className="text-xs text-muted-foreground">
         {t("CHAT.OVERRIDES.IMAGE_REFS_HINT")}
       </span>
     </div>

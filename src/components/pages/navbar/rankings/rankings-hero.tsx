@@ -18,13 +18,13 @@ export function RankingsHero(props: RankingsHeroProps) {
   return (
     <section className="space-y-5">
       <div className="space-y-2">
-        <p className="text-muted-foreground text-xs font-medium tracking-widest uppercase">
+        <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
           {t("RANKINGS.HERO.EYEBROW")}
         </p>
         <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.15] font-bold tracking-tight">
           {t("RANKINGS.HERO.TITLE")}
         </h1>
-        <p className="text-muted-foreground max-w-2xl text-sm">
+        <p className="max-w-2xl text-sm text-muted-foreground">
           {t("RANKINGS.HERO.SUBTITLE")}
         </p>
         {env.discordUrl && (
@@ -32,7 +32,7 @@ export function RankingsHero(props: RankingsHeroProps) {
             href={env.discordUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
             <Icon name="brand-discord" className="h-3.5 w-3.5" />
             {t("RANKINGS.DISCORD")}
@@ -43,7 +43,7 @@ export function RankingsHero(props: RankingsHeroProps) {
       <div
         role="tablist"
         aria-label={t("RANKINGS.HERO.EYEBROW")}
-        className="border-border/60 flex items-center border-b"
+        className="flex items-center border-b border-border/60"
       >
         {RANKING_PERIODS.map((p) => {
           const isActive = props.period === p.id;

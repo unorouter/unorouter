@@ -354,7 +354,7 @@ function BandNumber(props: {
         if (e.key === "Enter") e.currentTarget.blur();
         if (e.key === "Escape") setDraft(null);
       }}
-      className="focus-visible:ring-ring/50 h-6 w-14 rounded bg-transparent px-1 text-center font-mono text-[11px] outline-none focus-visible:ring-2"
+      className="h-6 w-14 rounded bg-transparent px-1 text-center font-mono text-[11px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
     />
   );
 }
@@ -369,7 +369,7 @@ function CheckBox(props: { checked: boolean }) {
           : "opacity-50 [&_svg]:invisible",
       )}
     >
-      <CheckIcon className="text-primary-foreground! h-4 w-4" />
+      <CheckIcon className="h-4 w-4 text-primary-foreground!" />
     </div>
   );
 }
@@ -453,7 +453,7 @@ function ModelGroupPanel(props: {
       <button
         type="button"
         onClick={props.onBack}
-        className="hover:bg-accent bg-popover sticky top-0 z-10 flex w-full items-center gap-2 border-b px-3 py-2 text-left"
+        className="sticky top-0 z-10 flex w-full items-center gap-2 border-b bg-popover px-3 py-2 text-left hover:bg-accent"
       >
         <Icon name="arrow-left" className="size-3.5 shrink-0" />
         <VendorIcon vendor={props.vendor ?? props.model} size={14} />
@@ -464,7 +464,7 @@ function ModelGroupPanel(props: {
       <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
         <div className="min-w-0">
           <div className="text-xs font-medium">{t("TOKEN.FORM.BAND_AUTO")}</div>
-          <div className="text-muted-foreground text-[10px]">
+          <div className="text-[10px] text-muted-foreground">
             {t("TOKEN.FORM.BAND_AUTO_HINT")}
           </div>
         </div>
@@ -482,7 +482,7 @@ function ModelGroupPanel(props: {
           <span className="text-xs font-medium">
             {t("TOKEN.FORM.BAND_LABEL")}
           </span>
-          <div className="border-input bg-background flex items-center rounded border">
+          <div className="flex items-center rounded border border-input bg-background">
             <BandNumber
               value={props.entry.min}
               placeholder="0"
@@ -491,7 +491,7 @@ function ModelGroupPanel(props: {
                 setBand(next ?? 0, props.entry.max ?? BAND_MAX)
               }
             />
-            <span className="text-muted-foreground px-0.5 text-[11px]">-</span>
+            <span className="px-0.5 text-[11px] text-muted-foreground">-</span>
             <BandNumber
               value={props.entry.max}
               placeholder={`${BAND_MAX}+`}
@@ -518,13 +518,13 @@ function ModelGroupPanel(props: {
           }}
         />
         <div className="mt-1.5 flex items-center justify-between gap-2">
-          <span className="text-muted-foreground text-[10px]">
+          <span className="text-[10px] text-muted-foreground">
             {hasBand ? "" : t("TOKEN.FORM.BAND_HINT")}
           </span>
           {hasBand && (
             <button
               type="button"
-              className="text-muted-foreground hover:text-foreground text-[10px] underline"
+              className="text-[10px] text-muted-foreground underline hover:text-foreground"
               onClick={() =>
                 props.onChange({
                   ...props.entry,
@@ -582,11 +582,11 @@ function ModelGroupPanel(props: {
         )}
         <div className="flex flex-wrap items-center gap-1 border-b px-3 py-1.5 text-[11px]">
           {blocked.length > 0 ? (
-            <span className="text-destructive font-medium">
+            <span className="font-medium text-destructive">
               {t("TOKEN.FORM.GROUP_BLOCKED_COUNT", { count: blocked.length })}
             </span>
           ) : (
-            <span className="text-muted-foreground text-[10px]">
+            <span className="text-[10px] text-muted-foreground">
               {t("TOKEN.FORM.GROUP_BLOCKED_HINT")}
             </span>
           )}
@@ -597,7 +597,7 @@ function ModelGroupPanel(props: {
               title={t("TOKEN.FORM.GROUP_UNBLOCK")}
               aria-label={`${t("TOKEN.FORM.GROUP_UNBLOCK")} ${group}`}
               onClick={() => toggleBlocked(group)}
-              className="border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20 flex max-w-full items-center gap-1 rounded-sm border px-1.5 py-0.5 font-mono text-[10px]"
+              className="flex max-w-full items-center gap-1 rounded-sm border border-destructive/40 bg-destructive/10 px-1.5 py-0.5 font-mono text-[10px] text-destructive hover:bg-destructive/20"
             >
               <span className="truncate">
                 {groupDisplayLabel(group, props.model.replace(/:/g, "-"))}
@@ -609,7 +609,7 @@ function ModelGroupPanel(props: {
         <CommandList className="max-h-60">
           <CommandEmpty>{t("TOKEN.FORM.GROUP_EMPTY")}</CommandEmpty>
           {selected.length < 2 && options.length > 1 && (
-            <p className="text-muted-foreground px-3 pt-2 text-[10px]">
+            <p className="px-3 pt-2 text-[10px] text-muted-foreground">
               {t("TOKEN.FORM.GROUP_PICK_HINT")}
             </p>
           )}
@@ -678,7 +678,7 @@ function ModelGroupPanel(props: {
                         <GroupDataPolicyBadges policy={option.policy} />
                       )}
                     </span>
-                    <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight">
+                    <span className="ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight text-muted-foreground">
                       <span className="block">
                         {option.missing
                           ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
@@ -786,7 +786,7 @@ function FailoverOrder(props: {
           offline && "opacity-50",
         )}
       >
-        <span className="text-muted-foreground w-4 shrink-0 text-right font-mono text-[11px]">
+        <span className="w-4 shrink-0 text-right font-mono text-[11px] text-muted-foreground">
           {index + 1}
         </span>
         {handle}
@@ -800,7 +800,7 @@ function FailoverOrder(props: {
         <span className="min-w-0 flex-1 truncate font-mono text-xs">
           {groupDisplayLabel(group, props.model.replace(/:/g, "-"))}
         </span>
-        <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
+        <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
           {option?.missing
             ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
             : ratioLabel(option?.ratio ?? null)}
@@ -809,7 +809,7 @@ function FailoverOrder(props: {
           type="button"
           aria-label={t("TOKEN.FORM.ORDER_REMOVE")}
           title={t("TOKEN.FORM.ORDER_REMOVE")}
-          className="text-muted-foreground hover:text-foreground flex size-5 shrink-0 items-center justify-center rounded"
+          className="flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground hover:text-foreground"
           onClick={() => remove(group)}
         >
           <Icon name="x" className="size-3" />
@@ -824,7 +824,7 @@ function FailoverOrder(props: {
         <span className="text-xs font-medium">
           {t("TOKEN.FORM.ORDER_LABEL")}
         </span>
-        <div className="border-input flex rounded border p-0.5 text-[11px]">
+        <div className="flex rounded border border-input p-0.5 text-[11px]">
           {[false, true].map((value) => (
             <button
               key={String(value)}
@@ -843,7 +843,7 @@ function FailoverOrder(props: {
           ))}
         </div>
       </div>
-      <p className="text-muted-foreground mb-1.5 text-[10px]">
+      <p className="mb-1.5 text-[10px] text-muted-foreground">
         {t(
           custom
             ? "TOKEN.FORM.ORDER_CUSTOM_HINT"
@@ -871,13 +871,13 @@ function FailoverOrder(props: {
           </ul>
         ))}
       <div className="mt-1.5 flex items-center justify-between gap-2">
-        <span className="text-muted-foreground text-[10px]">
+        <span className="text-[10px] text-muted-foreground">
           {hasBand ? t("TOKEN.FORM.ORDER_BAND_TAIL") : ""}
         </span>
         {custom && ordered.length > 1 && (
           <button
             type="button"
-            className="text-muted-foreground hover:text-foreground shrink-0 text-[10px] underline"
+            className="shrink-0 text-[10px] text-muted-foreground underline hover:text-foreground"
             onClick={() =>
               props.onChange({ ...props.entry, groups: byPrice(ordered) })
             }
@@ -921,9 +921,7 @@ function OverridePreview(props: {
     <Badge key={model.name} variant="secondary" className={cn("gap-1", badge)}>
       {model.vendor && <VendorIcon vendor={model.vendor} size={12} />}
       {model.name}
-      {model.pinned > 1 && (
-        <span className="opacity-60">({model.pinned})</span>
-      )}
+      {model.pinned > 1 && <span className="opacity-60">({model.pinned})</span>}
     </Badge>
   ));
 
@@ -1053,7 +1051,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                       />
                       <Icon
                         name="chevrons-up-down"
-                        className="text-muted-foreground h-3.5 w-3.5 shrink-0"
+                        className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
                       />
                     </Button>
                   </FormControl>
@@ -1103,7 +1101,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                       </div>
                     )}
                     {overriddenModels.length > 0 && (
-                      <div className="text-muted-foreground flex items-center justify-between border-b px-3 py-1.5 text-[11px]">
+                      <div className="flex items-center justify-between border-b px-3 py-1.5 text-[11px] text-muted-foreground">
                         <span>
                           {t("TOKEN.FORM.GROUP_OVERRIDES_COUNT", {
                             count: overriddenModels.length,
@@ -1111,7 +1109,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                         </span>
                         <button
                           type="button"
-                          className="hover:text-foreground underline"
+                          className="underline hover:text-foreground"
                           onClick={() => field.onChange({})}
                         >
                           {t("TOKEN.FORM.GROUP_CLEAR_ALL")}
@@ -1168,7 +1166,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                               )}
                               {blockedOf(entry).length > 0 && (
                                 <span
-                                  className="border-destructive/40 bg-destructive/10 text-destructive ml-2 flex shrink-0 items-center gap-0.5 rounded-sm border px-1 py-0.5 font-mono text-[10px] leading-none"
+                                  className="ml-2 flex shrink-0 items-center gap-0.5 rounded-sm border border-destructive/40 bg-destructive/10 px-1 py-0.5 font-mono text-[10px] leading-none text-destructive"
                                   title={t("TOKEN.FORM.GROUP_BLOCKED_COUNT", {
                                     count: blockedOf(entry).length,
                                   })}
@@ -1188,7 +1186,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                               ) : (
                                 <Badge
                                   variant="outline"
-                                  className="text-muted-foreground ml-2 shrink-0 rounded-sm px-1.5 py-0.5 font-mono text-[10px]"
+                                  className="ml-2 shrink-0 rounded-sm px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
                                 >
                                   auto
                                 </Badge>
@@ -1196,7 +1194,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                               <span className="ml-1 flex shrink-0">
                                 <Icon
                                   name="chevron-right"
-                                  className="text-muted-foreground h-3.5 w-3.5"
+                                  className="h-3.5 w-3.5 text-muted-foreground"
                                 />
                               </span>
                             </CommandItem>

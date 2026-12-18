@@ -32,7 +32,7 @@ export function CommissionsTab() {
       accessorKey: "created_at",
       header: t("AFFILIATE.TABLE.DATE"),
       cell: ({ row }) => (
-        <span className="text-muted-foreground font-mono text-xs">
+        <span className="font-mono text-xs text-muted-foreground">
           {formatLongDate(row.original?.created_at)}
         </span>
       ),
@@ -41,7 +41,7 @@ export function CommissionsTab() {
       accessorKey: "invitee_username",
       header: t("AFFILIATE.TABLE.USER"),
       cell: ({ row }) => (
-        <span className="text-foreground text-sm font-medium">
+        <span className="text-sm font-medium text-foreground">
           {row.original?.invitee_username || "-"}
         </span>
       ),
@@ -59,7 +59,7 @@ export function CommissionsTab() {
       accessorKey: "commission_rate",
       header: t("AFFILIATE.TABLE.RATE"),
       cell: ({ row }) => (
-        <span className="text-muted-foreground font-mono text-xs">
+        <span className="font-mono text-xs text-muted-foreground">
           {row.original?.commission_rate != null
             ? `${(row.original.commission_rate * 100).toFixed(0)}%`
             : "-"}
@@ -90,8 +90,8 @@ export function CommissionsTab() {
       isLoading={commissionsQuery.isLoading}
       emptyState={
         <div className="flex flex-col items-center gap-2">
-          <Icon name="gift" className="text-muted-foreground h-6 w-6" />
-          <span className="text-muted-foreground text-sm">
+          <Icon name="gift" className="h-6 w-6 text-muted-foreground" />
+          <span className="text-sm text-muted-foreground">
             {t("AFFILIATE.NO_COMMISSIONS")}
           </span>
         </div>

@@ -66,7 +66,7 @@ export function SavedThemesSection(props: { editor: ThemeEditor }) {
 
   return (
     <>
-      <p className="text-muted-foreground px-1 text-[11px]">
+      <p className="px-1 text-[11px] text-muted-foreground">
         {t("THEME.SAVED.HINT")}
       </p>
       <Button
@@ -79,20 +79,20 @@ export function SavedThemesSection(props: { editor: ThemeEditor }) {
         {t("THEME.SAVED.SAVE_AS")}
       </Button>
       {list.data?.length === 0 && (
-        <p className="text-muted-foreground px-1 text-[11px]">
+        <p className="px-1 text-[11px] text-muted-foreground">
           {t("THEME.SAVED.EMPTY")}
         </p>
       )}
       {list.data?.map((row) => (
         <div
           key={row.id}
-          className="ring-foreground/10 flex flex-col gap-2 rounded-lg px-3 py-2 ring-1"
+          className="flex flex-col gap-2 rounded-lg px-3 py-2 ring-1 ring-foreground/10"
         >
           <div className="min-w-0">
-            <div className="text-foreground truncate text-sm font-medium">
+            <div className="truncate text-sm font-medium text-foreground">
               {row.name}
             </div>
-            <div className="text-muted-foreground text-xs">
+            <div className="text-xs text-muted-foreground">
               {dayjs(row.updatedAt).fromNow()}
             </div>
           </div>

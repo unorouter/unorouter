@@ -120,7 +120,7 @@ export function NotificationCard() {
                     <FormLabel>
                       {t("SETTINGS.NOTIFICATIONS.QUOTA_WARNING_ENABLED")}
                     </FormLabel>
-                    <FormDescription className="text-muted-foreground text-xs">
+                    <FormDescription className="text-xs text-muted-foreground">
                       {t("SETTINGS.NOTIFICATIONS.QUOTA_WARNING_ENABLED_DESC")}
                     </FormDescription>
                   </div>
@@ -163,7 +163,7 @@ export function NotificationCard() {
                     symbol="$"
                     className="w-32"
                   />
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     {t("SETTINGS.NOTIFICATIONS.QUOTA_THRESHOLD_DESC")}
                   </p>
                 </div>

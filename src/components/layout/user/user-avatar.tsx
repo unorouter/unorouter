@@ -23,7 +23,7 @@ export function UserAvatar(props: UserAvatarProps) {
           props.className,
         )}
       >
-        <span className="text-foreground text-xs font-bold">
+        <span className="text-xs font-bold text-foreground">
           {userDisplay.initials}
         </span>
       </div>

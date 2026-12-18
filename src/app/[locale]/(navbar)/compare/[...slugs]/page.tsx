@@ -157,7 +157,7 @@ export default async function Page(props: {
       <div className="mx-auto max-w-6xl px-6 pt-24 pb-16">
         <CompareBreadcrumb combo={combo} />
         <h1 className="mb-2 text-2xl font-semibold tracking-tight">{combo}</h1>
-        <p className="text-muted-foreground mb-6 max-w-3xl text-sm">
+        <p className="mb-6 max-w-3xl text-sm text-muted-foreground">
           {pairDescription(t, locale, models)}
         </p>
         <h2 className="mb-3 text-lg font-semibold tracking-tight">

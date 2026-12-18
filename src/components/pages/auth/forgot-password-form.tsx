@@ -59,7 +59,7 @@ export function ForgotPasswordForm() {
         {sent ? (
           // Upstream answers identically for unregistered addresses; this copy
           // must not imply an account was found.
-          <p className="text-muted-foreground text-center text-sm">
+          <p className="text-center text-sm text-muted-foreground">
             {t("AUTH.FORGOT_PASSWORD.SENT")}
           </p>
         ) : (
@@ -78,7 +78,7 @@ export function ForgotPasswordForm() {
                 type="email"
                 autoComplete="email"
                 placeholder={t("AUTH.FORM.EMAIL_PLACEHOLDER")}
-                className="border-border/60 bg-background/60 h-11 rounded-2xl px-4"
+                className="h-11 rounded-2xl border-border/60 bg-background/60 px-4"
               />
 
               {statusQuery.data?.turnstile_check &&
@@ -109,10 +109,10 @@ export function ForgotPasswordForm() {
           </Form>
         )}
 
-        <p className="text-muted-foreground text-center text-sm">
+        <p className="text-center text-sm text-muted-foreground">
           <Link
             href="/login"
-            className="text-foreground font-medium hover:underline"
+            className="font-medium text-foreground hover:underline"
           >
             {t("AUTH.FORGOT_PASSWORD.BACK_TO_LOGIN")}
           </Link>

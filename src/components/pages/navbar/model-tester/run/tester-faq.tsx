@@ -16,7 +16,7 @@ function inlineLink(href: string) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="decoration-muted-foreground/40 hover:decoration-foreground underline underline-offset-4 transition-colors"
+      className="underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
     >
       {chunks}
     </a>
@@ -81,20 +81,20 @@ export function TesterFaq() {
   );
 
   return (
-    <section className="bg-card overflow-hidden rounded-lg border">
+    <section className="overflow-hidden rounded-lg border bg-card">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         suppressHydrationWarning
       />
       <header className="flex items-center gap-2 border-b px-5 py-4">
-        <Icon name="circle-help" className="text-primary size-4" />
+        <Icon name="circle-help" className="size-4 text-primary" />
         <span className="text-base font-semibold">
           {t("MODEL_TESTER.FAQ.TITLE")}
         </span>
       </header>
 
-      <div className="divide-border divide-y">
+      <div className="divide-y divide-border">
         {ITEMS.map((item, i) => {
           const isOpen = open.includes(i);
           return (
@@ -102,21 +102,21 @@ export function TesterFaq() {
               <button
                 type="button"
                 onClick={() => toggle(i)}
-                className="hover:bg-muted/40 flex w-full items-center gap-2 px-5 py-4 text-left transition-colors"
+                className="flex w-full items-center gap-2 px-5 py-4 text-left transition-colors hover:bg-muted/40"
               >
-                <span className="text-foreground flex-1 text-sm font-medium">
+                <span className="flex-1 text-sm font-medium text-foreground">
                   {t(item.q)}
                 </span>
                 <Icon
                   name="chevron-down"
-                  className="text-muted-foreground size-4 shrink-0 transition-transform duration-200"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200"
                   style={{
                     transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                   }}
                 />
               </button>
               {isOpen ? (
-                <p className="text-muted-foreground px-5 pt-0 pb-4 text-sm leading-relaxed">
+                <p className="px-5 pt-0 pb-4 text-sm leading-relaxed text-muted-foreground">
                   {t.rich(item.a, answerTags())}
                 </p>
               ) : null}

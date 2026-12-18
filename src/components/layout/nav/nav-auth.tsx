@@ -48,7 +48,7 @@ function NavLoginLink(props: { label: string }) {
   return (
     <LoginLink
       aria-label={props.label}
-      className="text-muted-foreground hover:text-foreground text-[11px] font-bold tracking-wider uppercase transition-colors"
+      className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground"
     >
       <Icon name="log-in" className="h-5 w-5 sm:hidden" />
       <span className="hidden sm:inline">{props.label}</span>

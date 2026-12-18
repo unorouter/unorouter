@@ -19,7 +19,7 @@ const STATUS_TEXT = {
 export function ConsentStatusText(props: { row: ConsentRow }) {
   const t = useTranslations();
   return (
-    <span className="text-muted-foreground text-xs">
+    <span className="text-xs text-muted-foreground">
       {t(STATUS_TEXT[props.row.status])}
     </span>
   );

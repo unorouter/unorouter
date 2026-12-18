@@ -99,11 +99,11 @@ function InfoPopover(props: {
           </button>
         }
       />
-      <PopoverContent className="text-muted-foreground max-w-xs text-xs">
+      <PopoverContent className="max-w-xs text-xs text-muted-foreground">
         {props.text}
         {props.details && (
           <details>
-            <summary className="text-foreground cursor-pointer select-none">
+            <summary className="cursor-pointer text-foreground select-none">
               {props.detailsLabel}
             </summary>
             <p className="mt-2 whitespace-pre-line">{props.details}</p>

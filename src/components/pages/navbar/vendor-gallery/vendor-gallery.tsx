@@ -36,14 +36,14 @@ export function VendorGallery() {
   return (
     <div className="mx-auto w-full max-w-[1800px] px-4 pt-20 pb-6">
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <h1 className="text-foreground mr-2 text-base font-semibold">
+        <h1 className="mr-2 text-base font-semibold text-foreground">
           Vendor icons
         </h1>
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter"
-          className="border-border/60 bg-background/60 h-7 w-36 rounded-lg border px-2 font-mono text-[11px] outline-none"
+          className="h-7 w-36 rounded-lg border border-border/60 bg-background/60 px-2 font-mono text-[11px] outline-none"
         />
         <div className="flex items-center gap-1">
           {SIZES.map((option) => (
@@ -61,7 +61,7 @@ export function VendorGallery() {
             </button>
           ))}
         </div>
-        <span className="text-muted-foreground font-mono text-[11px]">
+        <span className="font-mono text-[11px] text-muted-foreground">
           {vendors.length}/{all.length}
         </span>
       </div>

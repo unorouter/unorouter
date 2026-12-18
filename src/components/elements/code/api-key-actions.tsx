@@ -44,7 +44,7 @@ export function ApiKeyActions(props: {
       )}
       <CopyButton
         text={props.copyText}
-        className="text-muted-foreground hover:text-foreground hover:bg-muted rounded-sm p-1.5 transition-colors"
+        className="rounded-sm p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       />
     </>
   );
@@ -62,8 +62,8 @@ export function GenerateKeyBanner(props: {
         props.className,
       )}
     >
-      <Icon name="key" className="text-muted-foreground size-3.5 shrink-0" />
-      <span className="text-muted-foreground text-xs">
+      <Icon name="key" className="size-3.5 shrink-0 text-muted-foreground" />
+      <span className="text-xs text-muted-foreground">
         {t("DOCS.GENERATE_API_KEY_DESC")}
       </span>
       <Button

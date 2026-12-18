@@ -85,12 +85,12 @@ export function ColorField(props: {
     : { rgb: "#000000", alpha: 1 };
 
   return (
-    <div className="ring-foreground/10 hover:bg-muted relative flex w-full shrink-0 flex-col gap-1.5 rounded-lg px-3 py-2 ring-1 select-none">
+    <div className="relative flex w-full shrink-0 flex-col gap-1.5 rounded-lg px-3 py-2 ring-1 ring-foreground/10 select-none hover:bg-muted">
       <div className="flex items-center gap-2">
         {/* The native picker only opens on a real click, so the input sits
             over the swatch instead of being clicked for it. */}
         <span
-          className="ring-foreground/15 relative size-6 shrink-0 overflow-hidden rounded-full ring-1"
+          className="relative size-6 shrink-0 overflow-hidden rounded-full ring-1 ring-foreground/15"
           style={{
             backgroundColor: local || props.placeholder || "transparent",
           }}
@@ -108,7 +108,7 @@ export function ColorField(props: {
           />
         </span>
         <div className="flex min-w-0 flex-1 flex-col justify-start">
-          <div className="text-muted-foreground text-xs">{props.label}</div>
+          <div className="text-xs text-muted-foreground">{props.label}</div>
           <input
             type="text"
             value={local}
@@ -125,7 +125,7 @@ export function ColorField(props: {
               setLocal(hex ?? "");
               props.onChange(hex ?? undefined);
             }}
-            className="text-foreground bg-transparent text-sm font-medium outline-none"
+            className="bg-transparent text-sm font-medium text-foreground outline-none"
             spellCheck={false}
             aria-label={props.label}
           />
@@ -151,7 +151,7 @@ export function ColorField(props: {
               setLocal("");
               props.onChange(undefined);
             }}
-            className="text-muted-foreground hover:text-foreground text-xs"
+            className="text-xs text-muted-foreground hover:text-foreground"
             aria-label={t("THEME.RESET_FIELD")}
           >
             ×
@@ -160,7 +160,7 @@ export function ColorField(props: {
       </div>
       {valid && (
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground w-14 shrink-0 text-[11px]">
+          <span className="w-14 shrink-0 text-[11px] text-muted-foreground">
             {t("THEME.OPACITY")}
           </span>
           <Slider
@@ -175,7 +175,7 @@ export function ColorField(props: {
               debouncedChange(hex);
             }}
           />
-          <span className="text-muted-foreground w-9 shrink-0 text-right font-mono text-[11px] tabular-nums">
+          <span className="w-9 shrink-0 text-right font-mono text-[11px] text-muted-foreground tabular-nums">
             {Math.round(alpha * 100)}%
           </span>
         </div>

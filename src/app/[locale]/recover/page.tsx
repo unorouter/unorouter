@@ -28,15 +28,15 @@ export default async function RecoverPage(props: {
   const t = await getTranslations({ locale });
   const next = `/${locale}/chat`;
   return (
-    <div className="bg-background flex min-h-screen items-center justify-center p-4">
-      <div className="bg-card text-card-foreground w-full max-w-md rounded-xl border p-6 text-center shadow-sm">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+      <div className="w-full max-w-md rounded-xl border bg-card p-6 text-center text-card-foreground shadow-sm">
         <h1 className="text-xl font-semibold">{t("MAIN.RECOVER.TITLE")}</h1>
-        <p className="text-muted-foreground mt-3 text-sm">
+        <p className="mt-3 text-sm text-muted-foreground">
           {t("MAIN.RECOVER.DESCRIPTION")}
         </p>
         <a
           href={next}
-          className="text-primary mt-4 inline-block text-sm underline"
+          className="mt-4 inline-block text-sm text-primary underline"
         >
           {t("MAIN.ACTIONS.TRY_AGAIN")}
         </a>

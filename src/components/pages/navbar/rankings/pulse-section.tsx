@@ -60,13 +60,13 @@ function PulseCard(props: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-card overflow-hidden rounded-lg border">
+    <div className="overflow-hidden rounded-lg border bg-card">
       <header className="border-b px-4 py-3">
-        <h3 className="text-foreground inline-flex items-center gap-2 text-sm font-semibold">
+        <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
           {props.icon}
           {props.title}
         </h3>
-        <p className="text-muted-foreground mt-0.5 text-xs">
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {props.description}
         </p>
       </header>
@@ -77,7 +77,7 @@ function PulseCard(props: {
 
 function PulseEmpty(props: { label: string }) {
   return (
-    <div className="text-muted-foreground px-4 py-6 text-center text-xs">
+    <div className="px-4 py-6 text-center text-xs text-muted-foreground">
       {props.label}
     </div>
   );
@@ -92,11 +92,11 @@ function MoverRow(props: { row: RankingMover; intent: "up" | "down" }) {
       <div className="min-w-0 flex-1">
         <ModelLink
           modelName={props.row.model_name}
-          className="text-foreground block truncate font-mono text-xs font-medium"
+          className="block truncate font-mono text-xs font-medium text-foreground"
         >
           {props.row.model_name}
         </ModelLink>
-        <p className="text-muted-foreground truncate text-[11px]">
+        <p className="truncate text-[11px] text-muted-foreground">
           #{props.row.current_rank}
           {" / "}
           <VendorLink vendor={props.row.vendor}>

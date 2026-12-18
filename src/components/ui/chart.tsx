@@ -200,7 +200,7 @@ function ChartTooltipContent({
         {showTotal && (
           <div className="flex items-center justify-between gap-4 leading-none">
             <span className="text-muted-foreground">{totalLabel}</span>
-            <span className="text-foreground font-mono font-medium tabular-nums">
+            <span className="font-mono font-medium text-foreground tabular-nums">
               {valueFormatter ? valueFormatter(total) : total.toLocaleString()}
             </span>
           </div>
@@ -257,7 +257,7 @@ function ChartTooltipContent({
                       </span>
                     </div>
                     {item.value !== undefined && item.value !== null && (
-                      <span className="text-foreground font-mono font-medium tabular-nums">
+                      <span className="font-mono font-medium text-foreground tabular-nums">
                         {valueFormatter && typeof item.value === "number"
                           ? valueFormatter(
                               item.value,

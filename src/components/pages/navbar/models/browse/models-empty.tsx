@@ -12,7 +12,7 @@ export function ModelsEmpty(props: {
 }) {
   const t = useTranslations();
   return (
-    <div className="text-muted-foreground flex flex-col items-center gap-3 py-24 text-center">
+    <div className="flex flex-col items-center gap-3 py-24 text-center text-muted-foreground">
       {props.filtered ? (
         <>
           <span>{t("MODELS.EMPTY_FILTERED", { count: props.count })}</span>
@@ -29,7 +29,7 @@ export function ModelsEmpty(props: {
               href={env.discordUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground inline-flex items-center gap-1.5 text-xs transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs transition-colors hover:text-foreground"
             >
               <Icon name="brand-discord" className="h-3.5 w-3.5" />
               {t("MODELS.DISCORD")}

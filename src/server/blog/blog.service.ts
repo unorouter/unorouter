@@ -24,7 +24,10 @@ export type BlogViewer = {
 };
 
 export type BlogWriteError =
-  "login-required" | "not-found" | "forbidden" | "rate-limited";
+  | "login-required"
+  | "not-found"
+  | "forbidden"
+  | "rate-limited";
 
 const COMMENTS_PER_HOUR = 20;
 const ADMIN_ROLE = 10;

@@ -1,5 +1,10 @@
 export type IconLibraryName =
-  "lucide" | "tabler" | "phosphor" | "heroicons" | "remix" | "iconoir";
+  | "lucide"
+  | "tabler"
+  | "phosphor"
+  | "heroicons"
+  | "remix"
+  | "iconoir";
 
 export type IconComponent = React.ComponentType<{
   size?: number | string;

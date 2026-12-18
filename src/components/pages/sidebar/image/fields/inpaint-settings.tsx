@@ -59,7 +59,7 @@ export function InpaintSettings() {
             />
           )}
         />
-        <p className="text-muted-foreground mt-1 text-xs">
+        <p className="mt-1 text-xs text-muted-foreground">
           {t("IMAGE.INPAINT_MODEL_HINT")}
         </p>
       </div>
@@ -113,7 +113,7 @@ export function InpaintSettings() {
               onChange={field.onChange}
               format={(v) => v.toFixed(2)}
             />
-            <p className="text-muted-foreground mt-1 text-xs">
+            <p className="mt-1 text-xs text-muted-foreground">
               {t("IMAGE.INPAINT_STRENGTH_HINT")}
             </p>
           </div>

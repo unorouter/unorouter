@@ -19,12 +19,12 @@ export function GlassAuthCard(props: GlassAuthCardProps) {
       {(props.title || props.description) && (
         <div className="mb-8 space-y-2 text-center">
           {props.title && (
-            <h1 className="text-foreground text-2xl font-semibold sm:text-3xl">
+            <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">
               {props.title}
             </h1>
           )}
           {props.description && (
-            <p className="text-muted-foreground text-sm">{props.description}</p>
+            <p className="text-sm text-muted-foreground">{props.description}</p>
           )}
         </div>
       )}

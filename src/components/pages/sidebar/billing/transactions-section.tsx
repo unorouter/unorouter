@@ -61,7 +61,7 @@ function useTransactionColumns(): ColumnDef<TableFeats, TransactionRow>[] {
       accessorKey: "complete_time",
       header: t("BILLING.TRANSACTIONS.DATE"),
       cell: ({ row }) => (
-        <span className="text-muted-foreground font-mono text-xs whitespace-nowrap">
+        <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">
           {formatTimestamp(
             row.original.complete_time || row.original.create_time,
           )}
@@ -72,7 +72,7 @@ function useTransactionColumns(): ColumnDef<TableFeats, TransactionRow>[] {
       accessorKey: "description",
       header: t("BILLING.TRANSACTIONS.DESCRIPTION"),
       cell: ({ row }) => (
-        <span className="text-foreground text-sm">
+        <span className="text-sm text-foreground">
           {row.original.description}
         </span>
       ),
@@ -174,8 +174,8 @@ function EmptyState() {
   const t = useTranslations();
   return (
     <div className="flex flex-col items-center gap-2">
-      <Icon name="credit-card" className="text-muted-foreground h-6 w-6" />
-      <span className="text-muted-foreground text-sm">
+      <Icon name="credit-card" className="h-6 w-6 text-muted-foreground" />
+      <span className="text-sm text-muted-foreground">
         {t("BILLING.TRANSACTIONS.EMPTY")}
       </span>
     </div>

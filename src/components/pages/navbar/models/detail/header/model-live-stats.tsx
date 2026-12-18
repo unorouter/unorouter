@@ -38,7 +38,7 @@ export async function ModelLiveStats(props: {
       <SectionHeading theme={props.theme}>
         {t("MODEL_PAGE.LIVE_TITLE", APP_VALUES)}
       </SectionHeading>
-      <p className="text-muted-foreground mb-3 text-sm">
+      <p className="mb-3 text-sm text-muted-foreground">
         {showSuccess
           ? t("MODEL_PAGE.LIVE_SUMMARY", values)
           : t("MODEL_PAGE.LIVE_SUMMARY_NO_SUCCESS", values)}

@@ -26,7 +26,7 @@ export function CollapsibleSection(props: Props) {
         />
         {props.title}
         {!open && props.summary && (
-          <span className="text-muted-foreground ml-auto truncate text-xs tabular-nums">
+          <span className="ml-auto truncate text-xs text-muted-foreground tabular-nums">
             {props.summary}
           </span>
         )}

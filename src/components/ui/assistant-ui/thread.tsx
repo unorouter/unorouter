@@ -254,7 +254,7 @@ export const Thread: FC = () => {
   }, [autoScrollStream]);
   return (
     <ThreadPrimitive.Root
-      className="aui-root aui-thread-root bg-background @container flex min-h-0 flex-1 flex-col"
+      className="aui-root aui-thread-root @container flex min-h-0 flex-1 flex-col bg-background"
       style={THREAD_VARS}
     >
       {/* autoScroll alone only gates the content-resize branch; the run-start
@@ -283,7 +283,7 @@ export const Thread: FC = () => {
             Every glitch-free reference client keeps the composer inside the
             scroller's coordinate space; it is also what assistant-ui's docs
             recommend for ViewportFooter. */}
-        <ThreadPrimitive.ViewportFooter className="aui-thread-viewport-footer bg-background sticky bottom-0 z-10 mx-auto mt-auto flex w-full max-w-(--thread-max-width) flex-col gap-4 overflow-visible rounded-t-(--composer-radius) pb-[max(--spacing(1),env(safe-area-inset-bottom))] md:pb-[max(--spacing(2.5),env(safe-area-inset-bottom))]">
+        <ThreadPrimitive.ViewportFooter className="aui-thread-viewport-footer sticky bottom-0 z-10 mx-auto mt-auto flex w-full max-w-(--thread-max-width) flex-col gap-4 overflow-visible rounded-t-(--composer-radius) bg-background pb-[max(--spacing(1),env(safe-area-inset-bottom))] md:pb-[max(--spacing(2.5),env(safe-area-inset-bottom))]">
           <ThreadScrollToBottom viewportEl={viewportEl} />
           <Composer />
         </ThreadPrimitive.ViewportFooter>
@@ -448,7 +448,7 @@ const ThreadScrollToBottom: FC<{ viewportEl: HTMLDivElement | null }> = (
       tooltip={t("CHAT.ACTION.SCROLL_TO_BOTTOM")}
       variant="outline"
       onClick={jump}
-      className="aui-thread-scroll-to-bottom dark:border-border dark:bg-background dark:hover:bg-accent absolute -top-12 z-10 self-center rounded-full p-4"
+      className="aui-thread-scroll-to-bottom absolute -top-12 z-10 self-center rounded-full p-4 dark:border-border dark:bg-background dark:hover:bg-accent"
     >
       <Icon name="arrow-down" />
     </TooltipIconButton>
@@ -485,17 +485,17 @@ const ThreadWelcome: FC = () => {
     <div className="aui-thread-welcome-root mx-auto my-auto flex w-full max-w-(--thread-max-width) grow flex-col pt-6">
       <div className="aui-thread-welcome-center flex w-full grow flex-col items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-full">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted">
             <Icon
               name="message-circle"
-              className="text-muted-foreground h-8 w-8"
+              className="h-8 w-8 text-muted-foreground"
             />
           </div>
           <div className="text-center">
-            <h1 className="text-foreground text-lg font-semibold">
+            <h1 className="text-lg font-semibold text-foreground">
               {t("CHAT.EMPTY_TITLE")}
             </h1>
-            <p className="text-muted-foreground mt-1 text-sm">
+            <p className="mt-1 text-sm text-muted-foreground">
               {t("CHAT.EMPTY_DESCRIPTION")}
             </p>
           </div>
@@ -507,7 +507,7 @@ const ThreadWelcome: FC = () => {
               pathname: "/docs/chat/[slug]",
               params: { slug: "backups" },
             }}
-            className="border-border/60 bg-muted/40 text-muted-foreground hover:text-foreground hover:border-border flex max-w-md items-start gap-2 rounded-lg border px-3 py-2 text-xs transition-colors"
+            className="flex max-w-md items-start gap-2 rounded-lg border border-border/60 bg-muted/40 px-3 py-2 text-xs text-muted-foreground transition-colors hover:border-border hover:text-foreground"
           >
             <Icon name="shield-check" className="mt-0.5 size-3.5 shrink-0" />
             <span>{t("CHAT.LOCAL_ONLY_NOTICE")}</span>
@@ -521,7 +521,7 @@ const ThreadWelcome: FC = () => {
               href={env.discordUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               <Icon name="brand-discord" className="h-3.5 w-3.5" />
               {t("CHAT.DISCORD_CTA")}
@@ -546,11 +546,11 @@ const ThreadSuggestions: FC = () => {
 
 const ThreadSuggestionItem: FC = () => {
   return (
-    <div className="aui-thread-welcome-suggestion-display fade-in slide-in-from-bottom-2 animate-in fill-mode-both duration-200 nth-[n+3]:hidden @md:nth-[n+3]:block">
+    <div className="aui-thread-welcome-suggestion-display animate-in duration-200 fill-mode-both fade-in slide-in-from-bottom-2 nth-[n+3]:hidden @md:nth-[n+3]:block">
       <SuggestionPrimitive.Trigger send asChild>
         <Button
           variant="ghost"
-          className="aui-thread-welcome-suggestion bg-background hover:bg-muted h-auto w-full flex-wrap items-start justify-start gap-1 rounded-3xl border px-4 py-3 text-left text-sm transition-colors @md:flex-col"
+          className="aui-thread-welcome-suggestion h-auto w-full flex-wrap items-start justify-start gap-1 rounded-3xl border bg-background px-4 py-3 text-left text-sm transition-colors hover:bg-muted @md:flex-col"
         >
           <SuggestionPrimitive.Title className="aui-thread-welcome-suggestion-text-1 font-medium" />
           <SuggestionPrimitive.Description className="aui-thread-welcome-suggestion-text-2 text-muted-foreground empty:hidden" />
@@ -606,7 +606,7 @@ const Composer: FC = () => {
       <ComposerPrimitive.AttachmentDropzone asChild>
         <div
           data-slot="composer-shell"
-          className="bg-composer focus-within:border-ring/75 focus-within:ring-ring/20 data-[dragging=true]:border-ring data-[dragging=true]:bg-accent/50 flex w-full flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-shadow focus-within:ring-2 data-[dragging=true]:border-dashed"
+          className="flex w-full flex-col gap-2 rounded-(--composer-radius) border bg-composer p-(--composer-padding) transition-shadow focus-within:border-ring/75 focus-within:ring-2 focus-within:ring-ring/20 data-[dragging=true]:border-dashed data-[dragging=true]:border-ring data-[dragging=true]:bg-accent/50"
         >
           <ComposerAttachments />
           <ComposerPrimitive.Input
@@ -616,7 +616,7 @@ const Composer: FC = () => {
             // tall as the full content, which desynced iOS Safari caret
             // hit-testing (tap mid-text, caret shown there but typing inserted
             // at the end). overflow-y-auto scrolls within the bound.
-            className="aui-composer-input placeholder:text-muted-foreground/80 min-h-10 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none sm:text-sm"
+            className="aui-composer-input min-h-10 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none placeholder:text-muted-foreground/80 sm:text-sm"
             rows={1}
             maxRows={6}
             autoFocus
@@ -694,7 +694,7 @@ const ComposerToolsMenu: FC = () => {
           >
             <span className="flex flex-col">
               <span>{t(tool.titleKey)}</span>
-              <span className="text-muted-foreground text-xs">
+              <span className="text-xs text-muted-foreground">
                 {t(tool.hintKey)}
               </span>
             </span>
@@ -748,11 +748,11 @@ const StorageBlockedNotice: FC = () => {
     void qc.invalidateQueries();
   };
   return (
-    <div className="border-destructive/40 bg-destructive/10 text-foreground flex max-w-md flex-col gap-2 rounded-lg border px-3 py-2 text-xs">
+    <div className="flex max-w-md flex-col gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-foreground">
       <div className="flex items-start gap-2">
         <Icon
           name="triangle-alert"
-          className="text-destructive mt-0.5 size-3.5 shrink-0"
+          className="mt-0.5 size-3.5 shrink-0 text-destructive"
         />
         <span>
           {t(
@@ -848,7 +848,7 @@ const ComposerImpersonateButton: FC = () => {
         className={`size-4 ${busy ? "animate-spin" : ""}`}
       />
       {busy && (
-        <span className="text-muted-foreground ml-1.5 text-xs">
+        <span className="ml-1.5 text-xs text-muted-foreground">
           {t("CHAT.ACTION.IMPERSONATE_WORKING")}
         </span>
       )}
@@ -882,7 +882,7 @@ const ComposerAction: FC = () => {
   );
   return (
     <div className="aui-composer-action-wrapper relative flex items-center justify-between">
-      <div className="text-primary flex items-center">
+      <div className="flex items-center text-primary">
         <ComposerPersonaSwitcher />
         <ComposerAddAttachment />
         <ComposerWebSearchToggle />
@@ -995,7 +995,7 @@ const ErrorCard: FC<{
   return (
     <div
       role="alert"
-      className="aui-message-error-root border-destructive bg-destructive/10 text-destructive dark:bg-destructive/5 mt-2 max-w-full min-w-0 rounded-md border p-3 text-sm [overflow-wrap:anywhere] dark:text-red-200"
+      className="aui-message-error-root mt-2 max-w-full min-w-0 rounded-md border border-destructive bg-destructive/10 p-3 text-sm [overflow-wrap:anywhere] text-destructive dark:bg-destructive/5 dark:text-red-200"
     >
       <div className="flex items-start justify-between gap-2">
         <span className="aui-message-error-message min-w-0">
@@ -1139,9 +1139,9 @@ const StreamingIndicator: FC = () => {
   return (
     <div className="flex items-center gap-2.5 px-1 py-2">
       <div className="flex items-center gap-1.5">
-        <span className="bg-muted-foreground/60 h-1.5 w-1.5 animate-pulse rounded-full [animation-delay:0ms]" />
-        <span className="bg-muted-foreground/60 h-1.5 w-1.5 animate-pulse rounded-full [animation-delay:150ms]" />
-        <span className="bg-muted-foreground/60 h-1.5 w-1.5 animate-pulse rounded-full [animation-delay:300ms]" />
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground/60 [animation-delay:150ms]" />
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground/60 [animation-delay:300ms]" />
       </div>
       <span
         ref={timerRef}
@@ -1161,7 +1161,7 @@ const AssistantMessage: FC = () => {
   return (
     <AssistantEditContext.Provider value={() => setEditing(true)}>
       <MessagePrimitive.Root
-        className="aui-assistant-message-root fade-in slide-in-from-bottom-1 animate-in relative mx-auto w-full max-w-(--thread-max-width) py-3 duration-150"
+        className="aui-assistant-message-root relative mx-auto w-full max-w-(--thread-max-width) animate-in py-3 duration-150 fade-in slide-in-from-bottom-1"
         data-role="assistant"
       >
         {editing ? (
@@ -1172,7 +1172,7 @@ const AssistantMessage: FC = () => {
             {/* Same bubble as the user turn, so a reply reads as its own block
                 rather than as loose text under the previous one. Header and
                 footer stay outside it, matching the user side. */}
-            <div className="aui-assistant-message-content bg-bubble-assistant text-foreground mx-2 rounded-2xl px-4 py-2.5 leading-relaxed wrap-break-word empty:hidden">
+            <div className="aui-assistant-message-content mx-2 rounded-2xl bg-bubble-assistant px-4 py-2.5 leading-relaxed wrap-break-word text-foreground empty:hidden">
               <StreamingIndicator />
               {/* Per MESSAGE, not per thread: a reply whose markdown throws
                   used to unmount the whole thread through the outer boundary,
@@ -1332,7 +1332,7 @@ const AssistantMessageMeta: FC = () => {
   if (!hasTokens && !hasCost) return null;
 
   return (
-    <div className="text-muted-foreground ml-auto flex flex-wrap items-center gap-1.5 text-[11px] tabular-nums">
+    <div className="ml-auto flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground tabular-nums">
       {hasTokens && (
         <>
           <span>
@@ -1406,7 +1406,7 @@ const AssistantMessageHeader: FC = () => {
   if (!character && !meta?.model) return null;
 
   return (
-    <div className="text-muted-foreground mb-1 ml-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+    <div className="mb-1 ml-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
       {character ? (
         <span className="flex min-w-0 items-center gap-1.5">
           <RpAvatar
@@ -1414,7 +1414,7 @@ const AssistantMessageHeader: FC = () => {
             name={character.name}
             className="size-[calc(1.25rem*var(--chat-avatar,1))]"
           />
-          <span className="text-foreground truncate font-medium">
+          <span className="truncate font-medium text-foreground">
             {character.name}
           </span>
         </span>
@@ -1517,7 +1517,7 @@ const AssistantActionBar: FC = () => {
     <ActionBarPrimitive.Root
       hideWhenRunning
       autohide={isMobile ? undefined : "not-last"}
-      className="aui-assistant-action-bar-root text-muted-foreground col-start-3 row-start-2 -ml-1 flex gap-1"
+      className="aui-assistant-action-bar-root col-start-3 row-start-2 -ml-1 flex gap-1 text-muted-foreground"
     >
       {!isMediaOutput && (
         <ActionBarPrimitive.Copy asChild>
@@ -1629,13 +1629,13 @@ const UserPersonaAvatar: FC = () => {
   return (
     // Avatar first, like the assistant header: mirroring the order instead
     // reads as a different component rather than the same one on the other side.
-    <div className="text-muted-foreground col-span-full col-start-1 row-start-1 mr-4 mb-1 flex items-center justify-end gap-1.5 text-[11px]">
+    <div className="col-span-full col-start-1 row-start-1 mr-4 mb-1 flex items-center justify-end gap-1.5 text-[11px] text-muted-foreground">
       <RpAvatar
         mediaId={persona.avatarMediaId}
         name={name}
         className="size-[calc(1.25rem*var(--chat-avatar,1))]"
       />
-      <span className="text-foreground truncate font-medium">{name}</span>
+      <span className="truncate font-medium text-foreground">{name}</span>
     </div>
   );
 };
@@ -1645,7 +1645,7 @@ const UserMessage: FC = () => {
   return (
     <AssistantEditContext.Provider value={() => setEditing(true)}>
       <MessagePrimitive.Root
-        className="aui-user-message-root fade-in slide-in-from-bottom-1 animate-in mx-auto grid w-full max-w-(--thread-max-width) auto-rows-auto grid-cols-[minmax(72px,1fr)_minmax(0,auto)] content-start gap-y-2 px-2 py-3 duration-150 [&:where(>*)]:col-start-2"
+        className="aui-user-message-root mx-auto grid w-full max-w-(--thread-max-width) animate-in auto-rows-auto grid-cols-[minmax(72px,1fr)_minmax(0,auto)] content-start gap-y-2 px-2 py-3 duration-150 fade-in slide-in-from-bottom-1 [&:where(>*)]:col-start-2"
         data-role="user"
       >
         {editing ? (
@@ -1657,7 +1657,7 @@ const UserMessage: FC = () => {
             <UserPersonaAvatar />
             <UserMessageAttachments />
 
-            <div className="aui-user-message-content peer bg-bubble-user text-foreground col-start-2 row-start-3 max-w-full rounded-2xl px-4 py-2.5 wrap-break-word empty:hidden">
+            <div className="aui-user-message-content peer col-start-2 row-start-3 max-w-full rounded-2xl bg-bubble-user px-4 py-2.5 wrap-break-word text-foreground empty:hidden">
               <MessagePrimitive.Parts
                 components={{
                   Text: MarkdownText,
@@ -1684,7 +1684,7 @@ const UserActionBar: FC = () => {
     <ActionBarPrimitive.Root
       hideWhenRunning
       autohide={useIsMobile() ? undefined : "not-last"}
-      className="aui-user-action-bar-root text-muted-foreground flex gap-1"
+      className="aui-user-action-bar-root flex gap-1 text-muted-foreground"
     >
       <ActionBarPrimitive.Copy asChild>
         <TooltipIconButton tooltip={t("CHAT.ACTION.COPY")}>
@@ -1716,9 +1716,9 @@ const EditComposer: FC = () => {
   }, [setEditing]);
   return (
     <MessagePrimitive.Root className="aui-edit-composer-wrapper mx-auto flex w-full max-w-(--thread-max-width) flex-col px-2 py-3">
-      <ComposerPrimitive.Root className="aui-edit-composer-root bg-muted ml-auto flex w-full max-w-[85%] flex-col rounded-2xl">
+      <ComposerPrimitive.Root className="aui-edit-composer-root ml-auto flex w-full max-w-[85%] flex-col rounded-2xl bg-muted">
         <ComposerPrimitive.Input
-          className="aui-edit-composer-input text-foreground max-h-[40dvh] min-h-14 w-full resize-none overflow-y-auto bg-transparent p-4 text-base outline-none sm:text-sm"
+          className="aui-edit-composer-input max-h-[40dvh] min-h-14 w-full resize-none overflow-y-auto bg-transparent p-4 text-base text-foreground outline-none sm:text-sm"
           autoFocus
           submitMode={isMobile ? "none" : "enter"}
         />

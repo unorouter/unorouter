@@ -39,7 +39,7 @@ export function RpEntityPage(props: RpEntityPageProps) {
           variant="ghost"
           size="sm"
           nativeButton={false}
-          className="text-muted-foreground -ml-2 self-start"
+          className="-ml-2 self-start text-muted-foreground"
           render={
             <Link
               href={
@@ -55,10 +55,10 @@ export function RpEntityPage(props: RpEntityPageProps) {
         </Button>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-foreground text-2xl font-semibold">
+            <h1 className="text-2xl font-semibold text-foreground">
               {t(props.titleKey)}
             </h1>
-            <p className="text-muted-foreground mt-1 text-sm">
+            <p className="mt-1 text-sm text-muted-foreground">
               {t(props.subtitleKey)}
             </p>
           </div>

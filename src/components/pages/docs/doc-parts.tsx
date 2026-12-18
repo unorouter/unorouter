@@ -15,7 +15,7 @@ export function DocSection(props: {
       <h2 className="mb-4 scroll-mt-24 text-2xl font-semibold" id={props.id}>
         <HeadingAnchor id={props.id} title={props.title} />
       </h2>
-      <div className="text-muted-foreground space-y-4 text-sm">
+      <div className="space-y-4 text-sm text-muted-foreground">
         {props.children}
       </div>
     </section>
@@ -27,14 +27,14 @@ export function DocTable(props: {
   rows: React.ReactNode[][];
 }) {
   return (
-    <div className="border-border overflow-x-auto rounded-lg border">
+    <div className="overflow-x-auto rounded-lg border border-border">
       <table className="w-full text-left text-sm">
         <thead className="bg-muted/50">
           <tr>
             {props.headers.map((header) => (
               <th
                 key={header}
-                className="text-foreground px-4 py-2 font-medium"
+                className="px-4 py-2 font-medium text-foreground"
               >
                 {header}
               </th>
@@ -43,7 +43,7 @@ export function DocTable(props: {
         </thead>
         <tbody>
           {props.rows.map((row, idx) => (
-            <tr key={idx} className="border-border border-t">
+            <tr key={idx} className="border-t border-border">
               {row.map((cell, cellIdx) => (
                 <td key={cellIdx} className="px-4 py-2 align-top">
                   {cell}
@@ -120,7 +120,7 @@ export function DocCode(props: { code: string; lang?: string }) {
 
 export function DocKbd(props: { children: React.ReactNode }) {
   return (
-    <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-xs">
+    <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
       {props.children}
     </code>
   );

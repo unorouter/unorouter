@@ -79,7 +79,7 @@ export function TwoFAForm(props: TwoFAFormProps) {
   if (unavailable) {
     return (
       <GlassAuthCard title={t("AUTH.TWO_FA.TITLE")}>
-        <p className="text-destructive text-center text-xs font-medium">
+        <p className="text-center text-xs font-medium text-destructive">
           {twoFA?.reason ?? t("ERRORS.UNEXPECTED_ERROR")}
         </p>
       </GlassAuthCard>

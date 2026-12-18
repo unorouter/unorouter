@@ -42,10 +42,10 @@ export function BreakoutGame() {
   }, []);
 
   return (
-    <div className="text-foreground grid aspect-4/3 w-full place-items-center bg-black p-3 font-mono">
+    <div className="grid aspect-4/3 w-full place-items-center bg-black p-3 font-mono text-foreground">
       <canvas
         ref={canvasRef}
-        className="ring-foreground/10 block h-full max-h-full w-full max-w-full rounded-lg ring-1 [image-rendering:crisp-edges]"
+        className="block h-full max-h-full w-full max-w-full rounded-lg ring-1 ring-foreground/10 [image-rendering:crisp-edges]"
         aria-label="Token Breakout text-rendered block breaker game"
       />
     </div>

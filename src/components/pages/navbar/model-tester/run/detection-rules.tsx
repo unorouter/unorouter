@@ -17,15 +17,15 @@ export function DetectionRules() {
     );
 
   return (
-    <section className="bg-card overflow-hidden rounded-lg border">
+    <section className="overflow-hidden rounded-lg border bg-card">
       <header className="flex items-center gap-2 border-b px-5 py-4">
-        <Icon name="shield-check" className="text-primary size-4" />
+        <Icon name="shield-check" className="size-4 text-primary" />
         <span className="text-base font-semibold">
           {t("MODEL_TESTER.RULES.SECTION_TITLE")}
         </span>
       </header>
 
-      <div className="divide-border divide-y">
+      <div className="divide-y divide-border">
         {DETECTION_RULES.map((ruleId, i) => {
           const isOpen = open.includes(i);
           return (
@@ -33,24 +33,24 @@ export function DetectionRules() {
               <button
                 type="button"
                 onClick={() => toggle(i)}
-                className="hover:bg-muted/40 flex w-full items-center gap-2 px-5 py-4 text-left transition-colors"
+                className="flex w-full items-center gap-2 px-5 py-4 text-left transition-colors hover:bg-muted/40"
               >
-                <span className="text-foreground flex-1 text-sm font-medium">
+                <span className="flex-1 text-sm font-medium text-foreground">
                   {t(ruleKey(ruleId, "TITLE"))}
                 </span>
                 <Icon
                   name="chevron-down"
-                  className="text-muted-foreground size-4 shrink-0 transition-transform duration-200"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200"
                   style={{
                     transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                   }}
                 />
               </button>
               {isOpen ? (
-                <div className="text-muted-foreground flex flex-col gap-2 px-5 pt-0 pb-4 text-sm">
+                <div className="flex flex-col gap-2 px-5 pt-0 pb-4 text-sm text-muted-foreground">
                   <p>{t(ruleKey(ruleId, "MEANS"))}</p>
                   <p>
-                    <span className="text-foreground/80 font-medium">
+                    <span className="font-medium text-foreground/80">
                       {t("MODEL_TESTER.RULES.WHY_LABEL")}{" "}
                     </span>
                     {t(ruleKey(ruleId, "WHY"))}
@@ -69,7 +69,7 @@ export function DetectionRules() {
       </div>
 
       <div className="flex flex-col gap-3 border-t px-5 py-4">
-        <span className="text-foreground text-sm font-semibold">
+        <span className="text-sm font-semibold text-foreground">
           {t("MODEL_TESTER.RULES.NOT_FRAUD_TITLE")}
         </span>
         <ul className="flex flex-col gap-2">
@@ -80,7 +80,7 @@ export function DetectionRules() {
                 className="mt-0.5 size-4 shrink-0 text-emerald-500"
               />
               <span>
-                <span className="text-foreground font-medium">
+                <span className="font-medium text-foreground">
                   {t(exceptionKey(id, "TITLE"))}
                 </span>{" "}
                 <span className="text-muted-foreground">
@@ -92,14 +92,14 @@ export function DetectionRules() {
         </ul>
       </div>
 
-      <div className="text-muted-foreground flex flex-col gap-2 border-t px-5 py-4 text-sm">
+      <div className="flex flex-col gap-2 border-t px-5 py-4 text-sm text-muted-foreground">
         <p>
           {t("MODEL_TESTER.RULES.PROOF")}{" "}
           <a
             href={TESTER_LINKS.source}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
           >
             <Icon name="brand-github" className="size-3.5" />
             {t("MODEL_TESTER.RULES.SOURCE_LINK")}

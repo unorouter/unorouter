@@ -66,7 +66,7 @@ export function ModelFocus(props: {
       <div className="flex justify-center p-8">
         <Icon
           name="loader"
-          className="text-muted-foreground h-5 w-5 animate-spin"
+          className="h-5 w-5 animate-spin text-muted-foreground"
         />
       </div>
     );
@@ -93,7 +93,7 @@ export function ModelFocus(props: {
       )}
       {inactive.length > 0 && (
         <Collapsible>
-          <CollapsibleTrigger className="text-muted-foreground hover:text-foreground group/in flex items-center gap-1 text-sm">
+          <CollapsibleTrigger className="group/in flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
             {t("PROVIDER_CONSENT.FOCUS.INACTIVE_GROUP", {
               count: inactive.length,
             })}
@@ -119,8 +119,8 @@ export function ModelFocus(props: {
     return (
       <div className="space-y-4 px-4 md:px-6">
         <div className="flex flex-wrap items-center gap-2">{chip}</div>
-        <div className="bg-card flex flex-wrap items-center gap-3 rounded-lg border p-4">
-          <p className="text-muted-foreground flex-1 text-sm">
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-card p-4">
+          <p className="flex-1 text-sm text-muted-foreground">
             {t("PROVIDER_CONSENT.FOCUS.NONE_NEEDED", { model: props.model })}
           </p>
           {backLink}
@@ -132,7 +132,7 @@ export function ModelFocus(props: {
   return (
     <div className="space-y-4 px-4 md:px-6">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-foreground text-base font-medium">
+        <h2 className="text-base font-medium text-foreground">
           {missing.length > 0
             ? t("PROVIDER_CONSENT.FOCUS.TITLE", { model: props.model })
             : t("PROVIDER_CONSENT.FOCUS.COVERED", { model: props.model })}
@@ -150,9 +150,9 @@ export function ModelFocus(props: {
       </div>
 
       {missing.length === 0 && (
-        <div className="bg-card flex flex-wrap items-center gap-3 rounded-lg border p-4">
-          <Icon name="circle-check" className="text-success h-5 w-5" />
-          <p className="text-muted-foreground flex-1 text-sm">
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-card p-4">
+          <Icon name="circle-check" className="h-5 w-5 text-success" />
+          <p className="flex-1 text-sm text-muted-foreground">
             {token.isLoggedIn
               ? t("PROVIDER_CONSENT.FOCUS.COVERED_HINT")
               : t("PROVIDER_CONSENT.FOCUS.COVERED_HINT_GUEST")}

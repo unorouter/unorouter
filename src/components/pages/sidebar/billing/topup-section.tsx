@@ -33,8 +33,8 @@ function CustomAmountField(props: {
     parsed <= max;
 
   return (
-    <div className="border-border space-y-3 border p-4">
-      <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+    <div className="space-y-3 border border-border p-4">
+      <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
         {t("BILLING.TOPUP.CUSTOM_AMOUNT")}
       </span>
       <div className="flex min-w-0 flex-wrap items-center gap-3">
@@ -49,7 +49,7 @@ function CustomAmountField(props: {
           placeholder={Number.isInteger(min) ? String(min) : min.toFixed(2)}
           className="max-w-40"
         />
-        <span className="text-muted-foreground shrink-0 font-mono text-[10px]">
+        <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
           {t("BILLING.TOPUP.ACTUAL_PAYMENT")}{" "}
           <span className="text-foreground tabular-nums">
             $
@@ -83,12 +83,12 @@ function TopUpTile(props: {
     <button
       onClick={props.onPay}
       disabled={props.disabled}
-      className="border-border hover:border-primary/50 focus-visible:border-primary focus-visible:ring-ring/50 flex flex-col items-center gap-1 border p-4 transition-colors focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-50"
+      className="flex flex-col items-center gap-1 border border-border p-4 transition-colors hover:border-primary/50 focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50"
     >
-      <span className="text-foreground text-2xl font-bold tracking-tight tabular-nums">
+      <span className="text-2xl font-bold tracking-tight text-foreground tabular-nums">
         ${props.price}
       </span>
-      <span className="text-muted-foreground font-mono text-[10px]">
+      <span className="font-mono text-[10px] text-muted-foreground">
         {t("BILLING.TOPUP.ACTUAL_PAYMENT")} ${props.actual.toFixed(2)}
         {(props.save ?? 0) > 0 && (
           <>
@@ -221,7 +221,7 @@ export function TopUpSection() {
               />
             ))}
           </div>
-          <p className="text-muted-foreground font-mono text-[10px]">
+          <p className="font-mono text-[10px] text-muted-foreground">
             {t("BILLING.TOPUP.DIGISTORE_VAT")}
           </p>
         </div>

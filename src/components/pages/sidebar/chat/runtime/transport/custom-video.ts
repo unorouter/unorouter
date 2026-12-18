@@ -13,7 +13,11 @@ import {
 export type CustomVideoApi = "videos" | "generations";
 
 export type CustomVideoStatus =
-  "SUBMITTED" | "QUEUED" | "IN_PROGRESS" | "SUCCESS" | "FAILURE";
+  | "SUBMITTED"
+  | "QUEUED"
+  | "IN_PROGRESS"
+  | "SUCCESS"
+  | "FAILURE";
 
 export type CustomVideoPoll = {
   status: CustomVideoStatus;

@@ -22,7 +22,7 @@ export function ViewModeButtons(props: {
   const setViewMode = props.onChange;
 
   return (
-    <div className="border-border flex items-center gap-0.5 rounded-md border p-0.5 md:gap-1 md:p-1">
+    <div className="flex items-center gap-0.5 rounded-md border border-border p-0.5 md:gap-1 md:p-1">
       <Button
         variant={viewMode === "table" ? "secondary" : "ghost"}
         size="icon-sm"

@@ -59,13 +59,13 @@ export function MarketShareSection(props: MarketShareSectionProps) {
   const [left, right] = splitHalf(visible);
 
   return (
-    <section className="bg-card overflow-hidden rounded-lg border">
+    <section className="overflow-hidden rounded-lg border bg-card">
       <header className="px-5 py-4">
-        <h2 className="text-foreground inline-flex items-center gap-2 text-base font-semibold">
-          <Icon name="chart-pie" className="text-primary size-4" />
+        <h2 className="inline-flex items-center gap-2 text-base font-semibold text-foreground">
+          <Icon name="chart-pie" className="size-4 text-primary" />
           {t("RANKINGS.VENDORS.TITLE")}
         </h2>
-        <p className="text-muted-foreground mt-1 text-sm">
+        <p className="mt-1 text-sm text-muted-foreground">
           {t(periodDescriptionKey("vendors", props.period))}
         </p>
       </header>
@@ -86,15 +86,15 @@ export function MarketShareSection(props: MarketShareSectionProps) {
 
       <div className="border-t">
         <header className="px-5 pt-4 pb-2">
-          <h3 className="text-foreground text-sm font-semibold">
+          <h3 className="text-sm font-semibold text-foreground">
             {t("RANKINGS.VENDORS.LIST_TITLE")}
           </h3>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {t("RANKINGS.VENDORS.LIST_SUBTITLE")}
           </p>
         </header>
         {visible.length === 0 ? (
-          <div className="text-muted-foreground px-5 py-8 text-center text-sm">
+          <div className="px-5 py-8 text-center text-sm text-muted-foreground">
             {t("RANKINGS.VENDORS.EMPTY")}
           </div>
         ) : (
@@ -119,7 +119,7 @@ function VendorList(props: {
     <ul>
       {props.rows.map((vendor) => (
         <li key={vendor.vendor} className="flex items-center gap-3 py-2.5">
-          <span className="text-muted-foreground w-6 shrink-0 text-right font-mono text-xs tabular-nums">
+          <span className="w-6 shrink-0 text-right font-mono text-xs text-muted-foreground tabular-nums">
             {vendor.rank}.
           </span>
           <span
@@ -131,15 +131,15 @@ function VendorList(props: {
           />
           <VendorLink
             vendor={vendor.vendor}
-            className="text-foreground min-w-0 flex-1 truncate text-sm font-medium"
+            className="min-w-0 flex-1 truncate text-sm font-medium text-foreground"
           >
             {vendor.vendor}
           </VendorLink>
           <div className="shrink-0 text-right">
-            <div className="text-foreground font-mono text-sm font-semibold tabular-nums">
+            <div className="font-mono text-sm font-semibold text-foreground tabular-nums">
               {formatTokens(vendor.total_tokens, locale)}
             </div>
-            <div className="text-muted-foreground font-mono text-[11px] tabular-nums">
+            <div className="font-mono text-[11px] text-muted-foreground tabular-nums">
               {formatShare(vendor.share)}
             </div>
           </div>

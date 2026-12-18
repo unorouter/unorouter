@@ -65,7 +65,7 @@ export function UpscalerField(props: Props) {
         {t("IMAGE.UPSCALE_SECTION")}
         <span className="ml-auto flex items-center gap-2">
           {enabled && (
-            <span className="text-primary text-xs tabular-nums">
+            <span className="text-xs text-primary tabular-nums">
               {multiplier}x
             </span>
           )}

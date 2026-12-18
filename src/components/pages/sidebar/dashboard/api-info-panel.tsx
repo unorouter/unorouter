@@ -16,10 +16,10 @@ export function ApiInfoPanel() {
   const apiInfo = status?.api_info ?? [];
 
   return (
-    <div className="border-border bg-card flex flex-col border">
-      <div className="border-border flex items-center gap-2 border-b p-5">
-        <Icon name="code" className="text-muted-foreground h-4 w-4" />
-        <span className="text-foreground font-mono text-sm font-medium">
+    <div className="flex flex-col border border-border bg-card">
+      <div className="flex items-center gap-2 border-b border-border p-5">
+        <Icon name="code" className="h-4 w-4 text-muted-foreground" />
+        <span className="font-mono text-sm font-medium text-foreground">
           {t("DASHBOARD.PANEL.API_INFORMATION")}
         </span>
       </div>
@@ -28,7 +28,7 @@ export function ApiInfoPanel() {
         {apiInfo.length === 0 ? (
           <PanelEmpty icon="code" label={t("DASHBOARD.PANEL.NO_API_INFO")} />
         ) : (
-          <div className="divide-border divide-y">
+          <div className="divide-y divide-border">
             {apiInfo.map((entry, i) => (
               <div key={i} className="p-4">
                 {entry.route && (
@@ -41,17 +41,17 @@ export function ApiInfoPanel() {
                 )}
                 {entry.url && (
                   <div className="mt-2 flex items-center gap-2">
-                    <code className="bg-muted text-foreground flex-1 overflow-hidden px-2 py-1 font-mono text-[11px] text-ellipsis">
+                    <code className="flex-1 overflow-hidden bg-muted px-2 py-1 font-mono text-[11px] text-ellipsis text-foreground">
                       {entry.url}
                     </code>
                     <CopyButton
                       text={entry.url}
-                      className="text-muted-foreground hover:text-foreground shrink-0 p-1 transition-colors"
+                      className="shrink-0 p-1 text-muted-foreground transition-colors hover:text-foreground"
                     />
                   </div>
                 )}
                 {entry.description && (
-                  <p className="text-muted-foreground mt-1 font-mono text-[10px]">
+                  <p className="mt-1 font-mono text-[10px] text-muted-foreground">
                     {entry.description}
                   </p>
                 )}

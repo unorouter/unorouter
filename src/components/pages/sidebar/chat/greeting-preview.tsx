@@ -39,12 +39,12 @@ export function GreetingPreview() {
   const assets = source.characterId ? (char?.assets ?? []) : [];
 
   return (
-    <div className="bg-muted/40 w-full max-w-(--thread-max-width) rounded-2xl border px-4 py-3">
+    <div className="w-full max-w-(--thread-max-width) rounded-2xl border bg-muted/40 px-4 py-3">
       <p className="text-sm whitespace-pre-wrap">
         <GreetingBody text={text} assets={assets} />
       </p>
       {greetings.length > 1 && (
-        <div className="text-muted-foreground mt-2 flex items-center justify-end gap-1 text-xs">
+        <div className="mt-2 flex items-center justify-end gap-1 text-xs text-muted-foreground">
           <Button
             variant="ghost"
             size="icon-xs"

@@ -34,7 +34,7 @@ export const MyFormSwitch = <T extends FieldValues>(
               </FormLabel>
             )}
             {props.description && (
-              <span className="text-muted-foreground max-w-75 text-[11px]">
+              <span className="max-w-75 text-[11px] text-muted-foreground">
                 {props.description}
               </span>
             )}
@@ -54,7 +54,7 @@ export const MyFormSwitch = <T extends FieldValues>(
   return (
     <div className="flex flex-col gap-1">
       {field}
-      <p className="text-muted-foreground text-xs">{props.hint}</p>
+      <p className="text-xs text-muted-foreground">{props.hint}</p>
     </div>
   );
 };

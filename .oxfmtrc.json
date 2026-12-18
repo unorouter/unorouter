@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./src/app/globals.css"
+  },
+  "ignorePatterns": [
+    "dist",
+    "build",
+    ".next",
+    "out",
+    "bun.lock",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "drizzle",
+    "src/lib/config/icon-sets",
+    "src/openapi.ts"
+  ]
+}

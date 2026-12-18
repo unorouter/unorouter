@@ -40,7 +40,7 @@ import {
   type LogRow,
 } from "./log-helpers";
 
-const LOG_EMPTY = <span className="text-muted-foreground text-xs">{"-"}</span>;
+const LOG_EMPTY = <span className="text-xs text-muted-foreground">{"-"}</span>;
 
 export const LogDetailsContext = createContext<{
   open: (log: LogRow) => void;
@@ -101,7 +101,7 @@ export function LogUserCell(props: CellContext<TableFeats, LogRow>) {
           {initial || <Icon name="user" className="size-3" />}
         </AvatarFallback>
       </Avatar>
-      <span className="text-foreground truncate text-xs">{log.username}</span>
+      <span className="truncate text-xs text-foreground">{log.username}</span>
     </div>
   );
 }
@@ -131,7 +131,7 @@ export function LogModelCell(props: CellContext<TableFeats, LogRow>) {
           render={
             <button
               type="button"
-              className="border-border/60 bg-muted/30 inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-md border px-1.5 py-0.5"
+              className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-md border border-border/60 bg-muted/30 px-1.5 py-0.5"
               onClick={(e) => {
                 e.stopPropagation();
                 void copyText(t, log.model_name, t("COMMON.COPIED_CLIPBOARD"));
@@ -140,7 +140,7 @@ export function LogModelCell(props: CellContext<TableFeats, LogRow>) {
           }
         >
           <VendorIcon vendor={vendorName} size={14} />
-          <span className="text-foreground font-mono text-xs">
+          <span className="font-mono text-xs text-foreground">
             {log.model_name}
           </span>
         </TooltipTrigger>
@@ -202,9 +202,9 @@ export function LogTokenNameCell(props: CellContext<TableFeats, LogRow>) {
             />
           }
         >
-          <span className="border-border/60 bg-muted/30 inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5">
-            <Icon name="key-round" className="text-muted-foreground size-3" />
-            <span className="text-foreground font-mono text-xs">
+          <span className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-muted/30 px-1.5 py-0.5">
+            <Icon name="key-round" className="size-3 text-muted-foreground" />
+            <span className="font-mono text-xs text-foreground">
               {log.token_name}
             </span>
           </span>
@@ -304,7 +304,7 @@ export function LogTimingCell(props: CellContext<TableFeats, LogRow>) {
       <div className="flex min-w-0 flex-col justify-center gap-0.5 text-xs leading-tight">
         {showFirstToken && (
           <div className="flex items-baseline gap-1.5">
-            <span className="text-muted-foreground shrink-0">
+            <span className="shrink-0 text-muted-foreground">
               {t("LOGS.FIRST_TOKEN")}
             </span>
             <span className="tabular-nums">{firstTokenLabel}</span>
@@ -325,7 +325,7 @@ export function LogTimingCell(props: CellContext<TableFeats, LogRow>) {
           </div>
         )}
         <div className="flex items-baseline gap-1.5">
-          <span className="text-muted-foreground shrink-0">
+          <span className="shrink-0 text-muted-foreground">
             {t("LOGS.DURATION")}
           </span>
           <span className="tabular-nums">{log.use_time}s</span>
@@ -342,11 +342,11 @@ export function LogClientCell(props: CellContext<TableFeats, LogRow>) {
   const detail = client.origin ?? client.referer;
   return (
     <div className="flex flex-col justify-center gap-0.5 text-xs leading-tight">
-      <span className="text-foreground truncate font-medium">
+      <span className="truncate font-medium text-foreground">
         {client.label}
       </span>
       {detail && detail !== client.label && (
-        <span className="text-muted-foreground/60 truncate">{detail}</span>
+        <span className="truncate text-muted-foreground/60">{detail}</span>
       )}
     </div>
   );
@@ -366,7 +366,7 @@ export function LogStreamCell(props: CellContext<TableFeats, LogRow>) {
     <div className="flex flex-col justify-center gap-0.5 text-xs leading-tight">
       <span
         className={
-          log.is_stream ? "text-info font-medium" : "text-muted-foreground"
+          log.is_stream ? "font-medium text-info" : "text-muted-foreground"
         }
       >
         {log.is_stream ? t("LOGS.STREAM") : t("LOGS.NON_STREAM")}
@@ -395,7 +395,7 @@ export function LogSpendCell(props: CellContext<TableFeats, LogRow>) {
   const subId = other?.subscription_id;
   const planLabel = planTitle || (planId ? `#${planId}` : "");
   const amount = (
-    <span className="border-border/80 bg-muted/60 inline-flex h-6 w-fit items-center gap-1 rounded-md border px-2 font-mono text-xs leading-none font-semibold tabular-nums">
+    <span className="inline-flex h-6 w-fit items-center gap-1 rounded-md border border-border/80 bg-muted/60 px-2 font-mono text-xs leading-none font-semibold tabular-nums">
       <span className="text-muted-foreground">{"$"}</span>
       {formatLogSpend(log.quota)}
     </span>
@@ -456,14 +456,14 @@ export function LogPricingDetailsCell(props: CellContext<TableFeats, LogRow>) {
   const inner = (() => {
     if (log.type === LOG_TYPE_ERROR && log.content) {
       return (
-        <span className="text-muted-foreground block max-w-50 truncate text-xs">
+        <span className="block max-w-50 truncate text-xs text-muted-foreground">
           {log.content}
         </span>
       );
     }
     if (!isConsumeLike(log.type)) {
       return (
-        <span className="text-muted-foreground block max-w-50 truncate text-xs">
+        <span className="block max-w-50 truncate text-xs text-muted-foreground">
           {log.content || ""}
         </span>
       );
@@ -533,7 +533,7 @@ export function LogPricingDetailsCell(props: CellContext<TableFeats, LogRow>) {
         e.stopPropagation();
         trigger();
       }}
-      className="hover:text-foreground cursor-pointer text-left underline-offset-4 hover:underline"
+      className="cursor-pointer text-left underline-offset-4 hover:text-foreground hover:underline"
     >
       {inner}
     </button>
@@ -545,7 +545,7 @@ export function LogExpandToggleCell(props: CellContext<TableFeats, LogRow>) {
   return (
     <Icon
       name="chevron-right"
-      className={`text-muted-foreground h-4 w-4 transition-transform ${props.row.getIsExpanded() ? "rotate-90" : ""}`}
+      className={`h-4 w-4 text-muted-foreground transition-transform ${props.row.getIsExpanded() ? "rotate-90" : ""}`}
     />
   );
 }

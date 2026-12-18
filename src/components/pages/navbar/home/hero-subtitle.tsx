@@ -14,7 +14,7 @@ export function HeroSubtitle() {
     // Suppress the hydration text mismatch (React #418): the client value wins.
     <p
       suppressHydrationWarning
-      className="text-muted-foreground mx-auto max-w-lg font-mono text-base leading-relaxed font-light lg:mx-0"
+      className="mx-auto max-w-lg font-mono text-base leading-relaxed font-light text-muted-foreground lg:mx-0"
     >
       {t("HOME.HERO.SUBTITLE", {
         modelCount: String(modelCount),

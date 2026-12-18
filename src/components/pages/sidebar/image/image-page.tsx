@@ -39,8 +39,8 @@ export function ImagePage() {
   }, [nav.sessionId, sessionQuery.isError, router]);
 
   return (
-    <div className="thin-scrollbar flex min-h-0 min-w-0 flex-1 flex-col gap-6 overflow-y-auto p-4 md:p-6 lg:flex-row lg:overflow-hidden">
-      <div className="thin-scrollbar flex-1 lg:overflow-y-auto lg:pr-2">
+    <div className="flex min-h-0 min-w-0 flex-1 thin-scrollbar flex-col gap-6 overflow-y-auto p-4 md:p-6 lg:flex-row lg:overflow-hidden">
+      <div className="flex-1 thin-scrollbar lg:overflow-y-auto lg:pr-2">
         <div className="flex max-w-2xl flex-col gap-4">
           <ModeTabs />
           {nav.tab === "img2img" && <Img2ImgSubPills />}
@@ -48,11 +48,11 @@ export function ImagePage() {
         </div>
       </div>
 
-      <div className="thin-scrollbar flex flex-1 flex-col gap-6 lg:overflow-y-auto lg:pl-2">
+      <div className="flex flex-1 thin-scrollbar flex-col gap-6 lg:overflow-y-auto lg:pl-2">
         {nav.sessionId && nav.snapshotId ? (
           <ImageResult sessionId={nav.sessionId} snapshotId={nav.snapshotId} />
         ) : (
-          <div className="text-muted-foreground flex h-full min-h-40 items-center justify-center rounded-lg border border-dashed p-8 text-center text-sm">
+          <div className="flex h-full min-h-40 items-center justify-center rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
             {t("IMAGE.PICK_OR_GENERATE")}
           </div>
         )}

@@ -202,14 +202,14 @@ export function TesterForm() {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="bg-card overflow-hidden rounded-lg border">
+      <section className="overflow-hidden rounded-lg border bg-card">
         <header className="flex items-center gap-2 px-4 py-3 sm:px-5">
-          <Icon name="shield-check" className="text-primary size-4 shrink-0" />
+          <Icon name="shield-check" className="size-4 shrink-0 text-primary" />
           <div className="flex min-w-0 flex-col">
-            <h2 className="text-foreground text-sm font-semibold">
+            <h2 className="text-sm font-semibold text-foreground">
               {t("MODEL_TESTER.FORM.SECTION_TITLE")}
             </h2>
-            <p className="text-muted-foreground truncate text-xs">
+            <p className="truncate text-xs text-muted-foreground">
               {t("MODEL_TESTER.FORM.SECTION_DESC")}
             </p>
           </div>
@@ -284,7 +284,7 @@ export function TesterForm() {
                       ))}
                     </datalist>
                     {watchedModel ? (
-                      <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
+                      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         {makerId ? (
                           <VendorIcon
                             vendor={makerId}
@@ -330,10 +330,10 @@ export function TesterForm() {
                     <Icon name="triangle-alert" className="size-4" />
                     {t("MODEL_TESTER.PUBLISH.WARN_TITLE")}
                   </p>
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     {t("MODEL_TESTER.PUBLISH.WARN_BODY")}
                   </p>
-                  <p className="text-muted-foreground text-xs font-medium">
+                  <p className="text-xs font-medium text-muted-foreground">
                     {t("MODEL_TESTER.PUBLISH.WARN_THROWAWAY")}
                   </p>
                 </div>
@@ -376,18 +376,18 @@ export function TesterForm() {
       </section>
 
       {publishMsg ? (
-        <section className="bg-card overflow-hidden rounded-lg border px-5 py-4 text-sm">
+        <section className="overflow-hidden rounded-lg border bg-card px-5 py-4 text-sm">
           {publishMsg}
         </section>
       ) : null}
 
       {corsBlocked ? (
-        <section className="bg-card flex flex-col gap-2 overflow-hidden rounded-lg border border-amber-500/40 px-5 py-4">
+        <section className="flex flex-col gap-2 overflow-hidden rounded-lg border border-amber-500/40 bg-card px-5 py-4">
           <p className="flex items-center gap-2 text-sm font-medium">
             <Icon name="triangle-alert" className="size-4 text-amber-500" />
             {t("MODEL_TESTER.FORM.CORS_TITLE")}
           </p>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("MODEL_TESTER.FORM.CORS_WARNING")}
           </p>
           <Button
@@ -403,7 +403,7 @@ export function TesterForm() {
       ) : null}
 
       {(running || result) && !corsBlocked ? (
-        <section className="bg-card flex items-center justify-center overflow-hidden rounded-lg border px-5 py-8">
+        <section className="flex items-center justify-center overflow-hidden rounded-lg border bg-card px-5 py-8">
           <ScoreGauge
             arcs={gaugeArcs(result, running)}
             running={running}

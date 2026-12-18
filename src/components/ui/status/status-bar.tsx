@@ -294,7 +294,7 @@ export function StatusBar({
       </div>
       {first && last && (
         <div
-          className="text-muted-foreground flex w-full justify-between font-mono text-[10px] tabular-nums"
+          className="flex w-full justify-between font-mono text-[10px] text-muted-foreground tabular-nums"
           data-slot="status-bar-axis"
         >
           <span>{labels.formatDateTime(new Date(first.day))}</span>
@@ -313,7 +313,7 @@ export function StatusBar({
               className="isolate z-50"
             >
               <PreviewCardPrimitive.Popup
-                className="bg-popover text-popover-foreground ring-foreground/10 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 z-50 w-max max-w-sm origin-(--transform-origin) rounded-lg p-0 text-sm shadow-md ring-1 outline-hidden duration-100"
+                className="z-50 w-max max-w-sm origin-(--transform-origin) rounded-lg bg-popover p-0 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
                 onMouseEnter={handlers.onHoverCardEnter}
                 onMouseLeave={handlers.onHoverCardLeave}
               >
@@ -352,7 +352,7 @@ function StatusBarBar(props: StatusBarBarProps) {
       ref={(el) => props.setButtonRef(props.index, el)}
       data-slot="status-bar-item"
       data-bar-index={props.index}
-      className="group focus-visible:ring-ring/50 relative flex h-full min-w-0 flex-1 cursor-pointer flex-col rounded-full outline-none hover:opacity-80 focus-visible:opacity-80 focus-visible:ring-2 aria-pressed:opacity-80"
+      className="group relative flex h-full min-w-0 flex-1 cursor-pointer flex-col rounded-full outline-none hover:opacity-80 focus-visible:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/50 aria-pressed:opacity-80"
       role="button"
       aria-label={props.ariaLabel}
       aria-pressed={props.isPinned}
@@ -452,9 +452,9 @@ function StatusBarCard({
       {isPinned && !isTouch && (
         <>
           <Separator />
-          <div className="text-muted-foreground flex cursor-pointer items-center p-2 text-xs">
+          <div className="flex cursor-pointer items-center p-2 text-xs text-muted-foreground">
             <span>{labels.clickAgainToUnpin}</span>
-            <kbd className="border-input bg-background text-muted-foreground ml-auto inline-flex h-5 max-h-5 min-w-5 items-center justify-center rounded border px-1.5 font-mono text-[10px] font-medium">
+            <kbd className="ml-auto inline-flex h-5 max-h-5 min-w-5 items-center justify-center rounded border border-input bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
               Esc
             </kbd>
           </div>
@@ -497,7 +497,7 @@ function StatusBarContent({
         />
         <div className="text-sm">{labels.requestStatus[status]}</div>
       </div>
-      <div className="text-muted-foreground ml-auto font-mono text-xs tracking-tight whitespace-nowrap">
+      <div className="ml-auto font-mono text-xs tracking-tight whitespace-nowrap text-muted-foreground">
         {value}
       </div>
     </div>
@@ -526,7 +526,7 @@ export function StatusBarEvent({
 
   return (
     <div className="group text-sm" data-slot="status-bar-event">
-      <div className="text-muted-foreground hover:text-foreground flex items-start gap-2">
+      <div className="flex items-start gap-2 text-muted-foreground hover:text-foreground">
         <div
           className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-sm"
           style={{
@@ -535,9 +535,9 @@ export function StatusBarEvent({
         />
         <div>{name}</div>
       </div>
-      <div className="text-muted-foreground mt-1 pl-4.5 text-xs">
+      <div className="mt-1 pl-4.5 text-xs text-muted-foreground">
         {labels.formatDateRange(from, to ?? undefined)}{" "}
-        <span className="text-muted-foreground/70 ml-1.5 font-mono">
+        <span className="ml-1.5 font-mono text-muted-foreground/70">
           {formatDuration({ from, to, name, type, isAggregated, labels })}
         </span>
       </div>

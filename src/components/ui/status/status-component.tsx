@@ -151,7 +151,7 @@ export function StatusComponentDescription({
           className="rounded-full"
           {...props}
         >
-          <Icon name="info" className="text-muted-foreground size-4" />
+          <Icon name="info" className="size-4 text-muted-foreground" />
         </TooltipTrigger>
         <TooltipContent>
           <p>{children}</p>
@@ -183,7 +183,7 @@ export function StatusComponentFooter({
   return (
     <div
       data-slot="status-component-footer"
-      className="text-muted-foreground flex flex-row items-center justify-between font-mono text-xs leading-none"
+      className="flex flex-row items-center justify-between font-mono text-xs leading-none text-muted-foreground"
     >
       <div>
         {isLoading ? (

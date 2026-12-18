@@ -24,7 +24,7 @@ export async function AgentReadyContent() {
       <p>{t("BLOG.POSTS.AGENT_READY.P_SCORE", APP_VALUES)}</p>
 
       <figure className="not-prose my-8">
-        <div className="border-border relative mx-auto aspect-square w-full max-w-2xl overflow-hidden rounded-2xl border">
+        <div className="relative mx-auto aspect-square w-full max-w-2xl overflow-hidden rounded-2xl border border-border">
           <Image
             src="/images/agent-ready-score.png"
             alt={t("BLOG.POSTS.AGENT_READY.IMG_ALT", APP_VALUES)}
@@ -34,7 +34,7 @@ export async function AgentReadyContent() {
             className="object-contain"
           />
         </div>
-        <figcaption className="text-muted-foreground mt-3 text-center text-xs">
+        <figcaption className="mt-3 text-center text-xs text-muted-foreground">
           {t.rich("BLOG.POSTS.AGENT_READY.IMG_CAPTION", {
             ...APP_VALUES,
             scanner: (chunks) => (

@@ -136,7 +136,7 @@ export function AspectRatioSection() {
           ] as const
         ).map((dim) => (
           <div key={dim[0]}>
-            <div className="text-muted-foreground mb-1 flex items-center justify-between text-xs">
+            <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
               <span>{t(dim[1])}</span>
               <span className="tabular-nums">{size[dim[0]]}</span>
             </div>

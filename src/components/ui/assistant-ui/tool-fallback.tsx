@@ -134,7 +134,7 @@ function ToolFallbackTrigger({
           <span
             aria-hidden
             data-slot="tool-fallback-trigger-shimmer"
-            className="aui-tool-fallback-trigger-shimmer shimmer pointer-events-none absolute inset-0 motion-reduce:animate-none"
+            className="aui-tool-fallback-trigger-shimmer pointer-events-none absolute inset-0 shimmer motion-reduce:animate-none"
           >
             {label}: <b>{toolName}</b>
           </span>
@@ -263,7 +263,7 @@ function ToolFallbackError({
       className={cn("aui-tool-fallback-error px-4", className)}
       {...props}
     >
-      <p className="aui-tool-fallback-error-header text-muted-foreground font-semibold">
+      <p className="aui-tool-fallback-error-header font-semibold text-muted-foreground">
         {headerText}
       </p>
       <p className="aui-tool-fallback-error-reason text-muted-foreground">

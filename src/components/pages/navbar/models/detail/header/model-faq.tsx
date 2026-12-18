@@ -41,26 +41,26 @@ export function ModelFaq(props: {
           return (
             <div
               key={item.q}
-              className="border-border/60 overflow-hidden rounded-lg border"
+              className="overflow-hidden rounded-lg border border-border/60"
             >
               <button
                 type="button"
                 onClick={() => toggle(i)}
-                className="hover:bg-muted/30 flex w-full items-center gap-2 px-4 py-3 text-left transition-colors"
+                className="flex w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-muted/30"
               >
-                <span className="text-foreground flex-1 text-sm font-medium">
+                <span className="flex-1 text-sm font-medium text-foreground">
                   {item.q}
                 </span>
                 <Icon
                   name="chevron-down"
-                  className="text-muted-foreground size-4 shrink-0 transition-transform duration-200"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200"
                   style={{
                     transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                   }}
                 />
               </button>
               {isOpen ? (
-                <p className="text-muted-foreground px-4 pb-3 text-sm leading-relaxed">
+                <p className="px-4 pb-3 text-sm leading-relaxed text-muted-foreground">
                   {item.a}
                 </p>
               ) : null}

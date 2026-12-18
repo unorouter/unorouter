@@ -36,7 +36,7 @@ export function AutoGroupChain(props: Props) {
             {group}
           </span>
           {idx < chain.length - 1 && (
-            <span className="text-muted-foreground/40 font-mono text-[10px]">
+            <span className="font-mono text-[10px] text-muted-foreground/40">
               {">"}
             </span>
           )}

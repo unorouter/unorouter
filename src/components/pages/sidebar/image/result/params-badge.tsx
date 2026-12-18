@@ -13,7 +13,7 @@ export function ParamsBadge(props: {
   const t = useTranslations();
   const p = props.params;
   return (
-    <div className="text-muted-foreground flex flex-wrap gap-2 text-xs">
+    <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
       <span>{props.model}</span>
       {p?.steps !== undefined && (
         <span>

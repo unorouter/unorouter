@@ -64,10 +64,10 @@ export function ProviderCards(props: {
               <span className="truncate text-sm font-medium">
                 {t(card.labelKey)}
               </span>
-              <span className="text-muted-foreground line-clamp-2 text-[11px] leading-snug">
+              <span className="line-clamp-2 text-[11px] leading-snug text-muted-foreground">
                 {t(card.makersKey)}
               </span>
-              <span className="text-muted-foreground hidden truncate font-mono text-[10px] sm:block">
+              <span className="hidden truncate font-mono text-[10px] text-muted-foreground sm:block">
                 {card.endpoint}
               </span>
             </span>

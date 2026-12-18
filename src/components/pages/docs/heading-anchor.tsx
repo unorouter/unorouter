@@ -29,7 +29,7 @@ export function HeadingAnchor(props: { id: string; title: string }) {
       {props.title}
       <Icon
         name={copied ? "check" : "link"}
-        className="text-muted-foreground h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover/heading:opacity-100"
+        className="h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover/heading:opacity-100"
       />
     </button>
   );

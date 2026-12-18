@@ -69,7 +69,7 @@ export function TokenKeyCell(props: CellContext<TableFeats, TokenRow>) {
 
   return (
     <div className="flex items-center gap-1">
-      <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-xs">
+      <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
         {tokenKey.displayKey}
       </code>
       <TooltipProvider>
@@ -132,7 +132,7 @@ export function TokenGroupCell(props: CellContext<TableFeats, TokenRow>) {
 
   if (mappedModels.length === 0) {
     return (
-      <span className="text-muted-foreground font-mono text-xs">
+      <span className="font-mono text-xs text-muted-foreground">
         {token.group || "-"}
       </span>
     );
@@ -147,17 +147,17 @@ export function TokenGroupCell(props: CellContext<TableFeats, TokenRow>) {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger className="flex items-center gap-1">
-          <span className="text-muted-foreground font-mono text-xs">
+          <span className="font-mono text-xs text-muted-foreground">
             {token.group || "auto"}
           </span>
-          <span className="text-primary font-mono text-xs">
+          <span className="font-mono text-xs text-primary">
             +{mappedModels.length}
           </span>
           {[...vendors].slice(0, VENDOR_ICON_CAP).map((vendor) => (
             <VendorIcon key={vendor} vendor={vendor} size={16} />
           ))}
           {vendors.size > VENDOR_ICON_CAP && (
-            <span className="text-muted-foreground font-mono text-[11px]">
+            <span className="font-mono text-[11px] text-muted-foreground">
               {t("TOKEN.MODELS_MORE", {
                 count: vendors.size - VENDOR_ICON_CAP,
               })}
@@ -173,7 +173,7 @@ export function TokenGroupCell(props: CellContext<TableFeats, TokenRow>) {
             ))}
           </ul>
           {mappedModels.length > MODEL_PREVIEW_CAP && (
-            <p className="text-muted-foreground mt-1 text-xs">
+            <p className="mt-1 text-xs text-muted-foreground">
               {t("TOKEN.MODELS_MORE", {
                 count: mappedModels.length - MODEL_PREVIEW_CAP,
               })}
@@ -196,7 +196,7 @@ export function TokenModelsCell(props: CellContext<TableFeats, TokenRow>) {
     : [];
   if (modelNames.length === 0) {
     return (
-      <span className="text-muted-foreground text-xs">
+      <span className="text-xs text-muted-foreground">
         {t("TOKEN.ALL_MODELS")}
       </span>
     );
@@ -219,7 +219,7 @@ export function TokenModelsCell(props: CellContext<TableFeats, TokenRow>) {
             <VendorIcon key={vendor} vendor={vendor} size={16} />
           ))}
           {vendorModels.size > VENDOR_ICON_CAP && (
-            <span className="text-muted-foreground font-mono text-[11px]">
+            <span className="font-mono text-[11px] text-muted-foreground">
               {t("TOKEN.MODELS_MORE", {
                 count: vendorModels.size - VENDOR_ICON_CAP,
               })}
@@ -235,7 +235,7 @@ export function TokenModelsCell(props: CellContext<TableFeats, TokenRow>) {
             ))}
           </ul>
           {modelNames.length > MODEL_PREVIEW_CAP && (
-            <p className="text-muted-foreground mt-1 text-xs">
+            <p className="mt-1 text-xs text-muted-foreground">
               {t("TOKEN.MODELS_MORE", {
                 count: modelNames.length - MODEL_PREVIEW_CAP,
               })}
@@ -262,7 +262,7 @@ export function TokenActionCell(props: CellContext<TableFeats, TokenRow>) {
       icon: (
         <Icon
           name="pencil"
-          className="text-muted-foreground/70 mr-2 h-3.5 w-3.5"
+          className="mr-2 h-3.5 w-3.5 text-muted-foreground/70"
         />
       ),
       onClick: () => setEditingToken(token),
@@ -273,7 +273,7 @@ export function TokenActionCell(props: CellContext<TableFeats, TokenRow>) {
       icon: (
         <Icon
           name={isEnabled ? "power-off" : "power"}
-          className="text-muted-foreground/70 mr-2 h-3.5 w-3.5"
+          className="mr-2 h-3.5 w-3.5 text-muted-foreground/70"
         />
       ),
       disabled: toggleMutation.isPending,
@@ -310,7 +310,7 @@ export function TokenDateCell(props: CellContext<TableFeats, TokenRow>) {
   const value =
     props.row.original[props.column.id as "created_time" | "expired_time"];
   return (
-    <span className="text-muted-foreground font-mono text-xs">
+    <span className="font-mono text-xs text-muted-foreground">
       {value === -1 ? t("TOKEN.FORM.NEVER_EXPIRES") : formatLongDate(value)}
     </span>
   );
@@ -320,8 +320,8 @@ export function TokenEmptyState(props: { onCreate: () => void }) {
   const t = useTranslations();
   return (
     <div className="flex flex-col items-center gap-3">
-      <Icon name="key" className="text-muted-foreground h-8 w-8" />
-      <span className="text-muted-foreground text-sm">
+      <Icon name="key" className="h-8 w-8 text-muted-foreground" />
+      <span className="text-sm text-muted-foreground">
         {t("TOKEN.NO_TOKENS")}
       </span>
       <Button size="sm" onClick={props.onCreate}>

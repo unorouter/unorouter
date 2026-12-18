@@ -109,7 +109,7 @@ function VoicePresetBar(props: { form: UseFormReturn<VoiceSettingsForm> }) {
   };
 
   return (
-    <div className="border-border flex flex-col gap-2 rounded-lg border p-3">
+    <div className="flex flex-col gap-2 rounded-lg border border-border p-3">
       <span className="text-sm font-medium">{t("CHAT.VOICE.PRESETS")}</span>
       <div className="flex flex-wrap items-center gap-2">
         <Select value={selected ?? ""} onValueChange={(v) => v && load(v)}>
@@ -185,7 +185,7 @@ function VoicePresetBar(props: { form: UseFormReturn<VoiceSettingsForm> }) {
           {t("CHAT.VOICE.PRESET_SAVE_NEW")}
         </Button>
       </div>
-      <p className="text-muted-foreground text-xs">
+      <p className="text-xs text-muted-foreground">
         {t("CHAT.VOICE.PRESETS_HINT")}
       </p>
     </div>
@@ -239,7 +239,7 @@ export function VoiceSettingsPage() {
           variant="ghost"
           size="sm"
           nativeButton={false}
-          className="text-muted-foreground -ml-2 self-start"
+          className="-ml-2 self-start text-muted-foreground"
           render={
             <Link
               href={
@@ -254,10 +254,10 @@ export function VoiceSettingsPage() {
           {t("RP.BACK_TO_CHAT")}
         </Button>
         <div>
-          <h1 className="text-foreground text-2xl font-semibold">
+          <h1 className="text-2xl font-semibold text-foreground">
             {t("CHAT.VOICE.TITLE")}
           </h1>
-          <p className="text-muted-foreground mt-1 text-sm">
+          <p className="mt-1 text-sm text-muted-foreground">
             {t("CHAT.VOICE.INTRO")}
           </p>
         </div>
@@ -275,7 +275,7 @@ export function VoiceSettingsPage() {
               autoComplete="off"
               label={t("CHAT.VOICE.API_KEY")}
             />
-            <p className="text-muted-foreground -mt-2 text-[11px]">
+            <p className="-mt-2 text-[11px] text-muted-foreground">
               {t("CHAT.VOICE.API_KEY_HINT")}
             </p>
             <MyFormKeyedSelect
@@ -334,7 +334,7 @@ export function VoiceSettingsPage() {
               description={t("CHAT.VOICE.ASTERISK_DIALOGUE_HINT")}
             />
             {form.watch("readMode") === "split" && (
-              <div className="border-border/40 flex flex-col gap-4 rounded-md border p-3">
+              <div className="flex flex-col gap-4 rounded-md border border-border/40 p-3">
                 <VoiceField
                   control={form.control}
                   name="narratorVoiceId"
@@ -414,14 +414,14 @@ function SpeakersField(props: {
     <div className="flex flex-col gap-3">
       <div>
         <p className="text-sm font-medium">{t("CHAT.VOICE.SPEAKERS")}</p>
-        <p className="text-muted-foreground text-[11px]">
+        <p className="text-[11px] text-muted-foreground">
           {t("CHAT.VOICE.SPEAKERS_HINT")}
         </p>
       </div>
       {speakers.fields.map((field, i) => (
         <div
           key={field.id}
-          className="border-border/40 flex flex-col gap-4 rounded-md border p-3"
+          className="flex flex-col gap-4 rounded-md border border-border/40 p-3"
         >
           <div className="flex items-end gap-2">
             <MyFormInput
@@ -527,7 +527,7 @@ function SliderField(props: {
         <FormItem>
           <div className="flex items-center justify-between">
             <FormLabel>{props.label}</FormLabel>
-            <span className="text-muted-foreground text-xs tabular-nums">
+            <span className="text-xs text-muted-foreground tabular-nums">
               {props.format(r.field.value)}
             </span>
           </div>
@@ -563,7 +563,7 @@ function VoiceField(props: {
       render={(r) => (
         <FormItem>
           <FormLabel>{props.label}</FormLabel>
-          <p className="text-muted-foreground text-[11px]">{props.hint}</p>
+          <p className="text-[11px] text-muted-foreground">{props.hint}</p>
           <VoicePicker
             value={r.field.value}
             onChange={r.field.onChange}
@@ -621,9 +621,9 @@ export function VoicePicker(props: {
         </Select>
       </div>
       {props.apiKey.trim() && (
-        <div className="border-border/40 flex max-h-40 flex-col overflow-y-auto rounded-md border">
+        <div className="flex max-h-40 flex-col overflow-y-auto rounded-md border border-border/40">
           {voices.length === 0 && !voicesQuery.isFetching && (
-            <div className="text-muted-foreground p-2 text-xs">
+            <div className="p-2 text-xs text-muted-foreground">
               {t("CHAT.VOICE.NO_VOICES")}
             </div>
           )}
@@ -638,7 +638,7 @@ export function VoicePicker(props: {
               )}
             >
               <span className="text-sm">{v.title}</span>
-              <span className="text-muted-foreground line-clamp-1 text-[11px]">
+              <span className="line-clamp-1 text-[11px] text-muted-foreground">
                 {[...v.languages, ...v.tags.slice(0, 4)].join(", ")}
               </span>
             </button>

@@ -22,15 +22,15 @@ export function PopularPairs(props: {
           <Link
             key={`${pair[0].name}-${pair[1].name}`}
             href={compareHref([pair[0].name, pair[1].name])}
-            className="border-border hover:border-primary/50 flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors"
+            className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm transition-colors hover:border-primary/50"
           >
-            <span className="bg-muted flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted">
               <VendorIcon vendor={pair[0].vendor} size={14} />
             </span>
             <span className="truncate font-mono text-xs">{pair[0].name}</span>
-            <span className="text-muted-foreground shrink-0">vs</span>
+            <span className="shrink-0 text-muted-foreground">vs</span>
             <span className="truncate font-mono text-xs">{pair[1].name}</span>
-            <span className="bg-muted flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted">
               <VendorIcon vendor={pair[1].vendor} size={14} />
             </span>
           </Link>

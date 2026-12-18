@@ -26,12 +26,12 @@ export function DataTablePagination<TData extends RowData>(
 
   return (
     <div className="flex items-center justify-between px-2">
-      <div className="text-muted-foreground flex-1 font-mono text-xs">
+      <div className="flex-1 font-mono text-xs text-muted-foreground">
         {t("COMMON.TOTAL_COUNT", { count: props.total ?? 0 })}
       </div>
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {t("COMMON.ROWS")}
           </span>
           <Select
@@ -52,7 +52,7 @@ export function DataTablePagination<TData extends RowData>(
             </SelectContent>
           </Select>
         </div>
-        <span className="text-muted-foreground font-mono text-xs">
+        <span className="font-mono text-xs text-muted-foreground">
           {props.table.state.pagination.pageIndex + 1} /{" "}
           {props.table.getPageCount()}
         </span>

@@ -50,7 +50,7 @@ export function TokenList() {
       accessorKey: "name",
       enableHiding: false,
       cell: ({ row }) => (
-        <span className="text-foreground font-medium">{row.original.name}</span>
+        <span className="font-medium text-foreground">{row.original.name}</span>
       ),
     }),
     titledColumn(t, "TOKEN.TABLE.STATUS", {

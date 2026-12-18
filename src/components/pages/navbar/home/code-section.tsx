@@ -10,48 +10,48 @@ export async function CodeSection() {
   const docs = await getDocsApiKey();
 
   return (
-    <section className="border-border/50 bg-background relative z-10 border-t py-16 lg:py-32">
+    <section className="relative z-10 border-t border-border/50 bg-background py-16 lg:py-32">
       <div className="mx-auto flex max-w-360 flex-col gap-10 px-6 lg:flex-row lg:gap-20">
         <div className="flex-1 space-y-6 lg:space-y-10">
-          <h2 className="text-foreground text-3xl leading-[1.1] font-bold tracking-tight md:text-5xl">
+          <h2 className="text-3xl leading-[1.1] font-bold tracking-tight text-foreground md:text-5xl">
             {t("HOME.CODE.TITLE_1")}
             <br />
             <span className="text-muted-foreground">
               {t("HOME.CODE.TITLE_2")}
             </span>
           </h2>
-          <p className="text-muted-foreground max-w-md font-mono text-sm leading-relaxed">
+          <p className="max-w-md font-mono text-sm leading-relaxed text-muted-foreground">
             {t("HOME.CODE.DESCRIPTION")}
           </p>
 
           <div className="space-y-4 pt-4">
-            <div className="text-foreground group flex items-center gap-4 text-sm">
-              <div className="border-border group-hover:border-foreground/30 flex h-6 w-6 items-center justify-center rounded border transition-colors">
-                <Icon name="check" className="text-foreground h-3 w-3" />
+            <div className="group flex items-center gap-4 text-sm text-foreground">
+              <div className="flex h-6 w-6 items-center justify-center rounded border border-border transition-colors group-hover:border-foreground/30">
+                <Icon name="check" className="h-3 w-3 text-foreground" />
               </div>
               <span className="font-mono text-xs tracking-wide uppercase">
                 {t("HOME.CODE.FEATURE_1")}
               </span>
             </div>
-            <div className="text-foreground group flex items-center gap-4 text-sm">
-              <div className="border-border group-hover:border-foreground/30 flex h-6 w-6 items-center justify-center rounded border transition-colors">
-                <Icon name="check" className="text-foreground h-3 w-3" />
+            <div className="group flex items-center gap-4 text-sm text-foreground">
+              <div className="flex h-6 w-6 items-center justify-center rounded border border-border transition-colors group-hover:border-foreground/30">
+                <Icon name="check" className="h-3 w-3 text-foreground" />
               </div>
               <span className="font-mono text-xs tracking-wide uppercase">
                 {t("HOME.CODE.FEATURE_2")}
               </span>
             </div>
-            <div className="text-foreground group flex items-center gap-4 text-sm">
-              <div className="border-border group-hover:border-foreground/30 flex h-6 w-6 items-center justify-center rounded border transition-colors">
-                <Icon name="check" className="text-foreground h-3 w-3" />
+            <div className="group flex items-center gap-4 text-sm text-foreground">
+              <div className="flex h-6 w-6 items-center justify-center rounded border border-border transition-colors group-hover:border-foreground/30">
+                <Icon name="check" className="h-3 w-3 text-foreground" />
               </div>
               <span className="font-mono text-xs tracking-wide uppercase">
                 {t("HOME.CODE.FEATURE_3")}
               </span>
             </div>
-            <div className="text-foreground group flex items-center gap-4 text-sm">
-              <div className="border-border group-hover:border-foreground/30 flex h-6 w-6 items-center justify-center rounded border transition-colors">
-                <Icon name="check" className="text-foreground h-3 w-3" />
+            <div className="group flex items-center gap-4 text-sm text-foreground">
+              <div className="flex h-6 w-6 items-center justify-center rounded border border-border transition-colors group-hover:border-foreground/30">
+                <Icon name="check" className="h-3 w-3 text-foreground" />
               </div>
               <span className="font-mono text-xs tracking-wide uppercase">
                 {t("HOME.CODE.FEATURE_4")}
@@ -62,7 +62,7 @@ export async function CodeSection() {
           <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:gap-6">
             <Link
               href="/docs/integrations/claude-code"
-              className="text-foreground border-foreground hover:text-muted-foreground hover:border-muted-foreground flex w-fit items-center gap-2 border-b pb-1 font-mono text-xs font-bold tracking-widest uppercase transition-colors"
+              className="flex w-fit items-center gap-2 border-b border-foreground pb-1 font-mono text-xs font-bold tracking-widest text-foreground uppercase transition-colors hover:border-muted-foreground hover:text-muted-foreground"
             >
               {t("HOME.CODE.READ_DOCS")}
               <Icon name="arrow-right" className="h-3.5 w-3.5" />

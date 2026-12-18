@@ -62,11 +62,11 @@ export function BestDealDialog(props: {
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {t("CHAT.BEST_DEAL.POOL")}
           </span>
           {pool.length === 0 && (
-            <p className="text-muted-foreground rounded-md border border-dashed p-3 text-xs">
+            <p className="rounded-md border border-dashed p-3 text-xs text-muted-foreground">
               {t("CHAT.BEST_DEAL.POOL_EMPTY")}
             </p>
           )}
@@ -83,7 +83,7 @@ export function BestDealDialog(props: {
                     <span className="block truncate font-mono">
                       {m.model_name}
                     </span>
-                    <span className="text-muted-foreground block">
+                    <span className="block text-muted-foreground">
                       {m.is_free
                         ? t("CHAT.MODEL.FREE_BADGE")
                         : t("CHAT.BEST_DEAL.PRICE", {

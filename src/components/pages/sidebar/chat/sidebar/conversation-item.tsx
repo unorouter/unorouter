@@ -113,7 +113,7 @@ export function ConversationItem(props: ConversationItemProps) {
           {isCustom ? (
             <span
               title={customTooltip}
-              className="text-muted-foreground shrink-0"
+              className="shrink-0 text-muted-foreground"
             >
               <Icon name="server" className="pointer-events-none size-3.5" />
             </span>
@@ -122,7 +122,7 @@ export function ConversationItem(props: ConversationItemProps) {
               title={t("CHAT.MODEL.UNAVAILABLE_TOOLTIP", {
                 model: model ?? "",
               })}
-              className="text-muted-foreground shrink-0"
+              className="shrink-0 text-muted-foreground"
             >
               <Icon
                 name="circle-help"

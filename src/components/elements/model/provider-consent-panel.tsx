@@ -42,7 +42,7 @@ function PanelLoader() {
     <div className="flex flex-1 items-center justify-center p-8">
       <Icon
         name="loader"
-        className="text-muted-foreground h-5 w-5 animate-spin"
+        className="h-5 w-5 animate-spin text-muted-foreground"
       />
     </div>
   );
@@ -90,7 +90,7 @@ export function ProviderConsentPanel(props: {
     return (
       <div className={outerClass(props.inDialog)}>
         <div className={cardClass(props.inDialog)}>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("PROVIDER_CONSENT.NOTHING_MISSING")}
           </p>
           {props.onDone && (
@@ -199,27 +199,27 @@ export function ProviderConsentPanel(props: {
           {title}
         </h2>
         {objectionQuery.data?.objection && (
-          <div className="border-warning/40 bg-warning/10 space-y-2 rounded-md border p-3">
-            <p className="text-foreground text-sm">
+          <div className="space-y-2 rounded-md border border-warning/40 bg-warning/10 p-3">
+            <p className="text-sm text-foreground">
               {t("OWN_PURPOSE.ACTIVE_NOTE")}
             </p>
             <OwnPurposeObjectionWithdrawButton />
           </div>
         )}
         {paragraphs.map((paragraph) => (
-          <p key={paragraph} className="text-muted-foreground text-sm">
+          <p key={paragraph} className="text-sm text-muted-foreground">
             {paragraph}
           </p>
         ))}
         <Link
           href="/privacy"
           target="_blank"
-          className="text-primary inline-block text-sm underline-offset-4 hover:underline"
+          className="inline-block text-sm text-primary underline-offset-4 hover:underline"
         >
           {t("CONSENT.PRIVACY_LINK")}
         </Link>
         {declined && (
-          <p className="text-foreground text-sm font-medium">
+          <p className="text-sm font-medium text-foreground">
             {t("CONSENT.DECLINED")}
           </p>
         )}

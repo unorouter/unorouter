@@ -81,7 +81,7 @@ export const MyFormInput = <T extends FieldValues>({
               </FormControl>
             </div>
             {description && (
-              <p className="text-muted-foreground text-xs">{description}</p>
+              <p className="text-xs text-muted-foreground">{description}</p>
             )}
             <MyFormError name={name} schema={schema} error={error} />
           </FormItem>

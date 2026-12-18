@@ -20,23 +20,23 @@ export async function HeroSection() {
     <main className="relative z-10 mx-auto flex max-w-360 flex-col items-center gap-10 px-6 pt-24 pb-16 lg:flex-row lg:gap-20 lg:pt-48 lg:pb-32">
       <div className="w-full flex-1 space-y-6 text-center lg:space-y-10 lg:text-left">
         <div className="space-y-6">
-          <div className="border-border bg-secondary inline-flex items-center gap-3 rounded-sm border px-3 py-1.5 backdrop-blur-md">
+          <div className="inline-flex items-center gap-3 rounded-sm border border-border bg-secondary px-3 py-1.5 backdrop-blur-md">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-green-500" />
             </span>
-            <span className="text-foreground/70 font-mono text-[10px] tracking-[0.2em] uppercase">
+            <span className="font-mono text-[10px] tracking-[0.2em] text-foreground/70 uppercase">
               {t("HOME.HERO.BADGE")}
             </span>
           </div>
 
           {/* The stylised wordmark below says nothing a searcher typed; the
               page heading carries what people actually search for. */}
-          <h1 className="text-muted-foreground font-mono text-xs tracking-widest uppercase">
+          <h1 className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
             {t("HOME.HERO.SEO_HEADING")}
           </h1>
 
-          <p className="text-foreground text-[2.5rem] leading-[1.05] font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
+          <p className="text-[2.5rem] leading-[1.05] font-bold tracking-tighter text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
             {t("HOME.HERO.TITLE_LINE1")} <br />
             <span className="text-muted-foreground">
               <ScrambleRotate
@@ -55,12 +55,12 @@ export async function HeroSection() {
 
         <div className="flex flex-col items-center justify-center gap-4 font-mono text-xs sm:flex-row lg:justify-start">
           <GetStartedLink
-            className="bg-primary text-primary-foreground hover:bg-primary/80 flex h-11 w-full items-center justify-center gap-2 px-8 font-bold tracking-widest uppercase transition-colors sm:w-auto"
+            className="flex h-11 w-full items-center justify-center gap-2 bg-primary px-8 font-bold tracking-widest text-primary-foreground uppercase transition-colors hover:bg-primary/80 sm:w-auto"
             icon={<Icon name="zap" className="h-3.5 w-3.5" />}
           />
           <Link
             href="/models"
-            className="border-border text-foreground hover:border-foreground group flex h-11 w-full items-center justify-center gap-2 border bg-transparent px-8 font-bold tracking-widest uppercase transition-all sm:w-auto"
+            className="group flex h-11 w-full items-center justify-center gap-2 border border-border bg-transparent px-8 font-bold tracking-widest text-foreground uppercase transition-all hover:border-foreground sm:w-auto"
           >
             {t("HOME.HERO.CTA_SECONDARY")}
             <Icon
@@ -70,7 +70,7 @@ export async function HeroSection() {
           </Link>
           <Link
             href="/chat"
-            className="border-border text-foreground hover:border-foreground group flex h-11 w-full items-center justify-center gap-2 border bg-transparent px-8 font-bold tracking-widest uppercase transition-all sm:w-auto"
+            className="group flex h-11 w-full items-center justify-center gap-2 border border-border bg-transparent px-8 font-bold tracking-widest text-foreground uppercase transition-all hover:border-foreground sm:w-auto"
           >
             <Icon name="message-circle" className="h-3.5 w-3.5" />
             {t("HOME.CHAT.CTA_OPEN")}
@@ -82,7 +82,7 @@ export async function HeroSection() {
             pathname: "/docs/integrations/[slug]",
             params: { slug: "janitor-ai" },
           }}
-          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs underline underline-offset-4"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
         >
           {t("DOCS.JANITOR_AI.TITLE")}
           <Icon name="chevron-right" className="h-3 w-3" />

@@ -74,11 +74,11 @@ export default async function ConsentPage(props: ConsentPageProps) {
   const info = authRequestID ? await fetchAuthRequestInfo(authRequestID) : null;
 
   return (
-    <div className="from-background via-muted to-background flex min-h-dvh flex-col items-center justify-center bg-linear-to-br px-4 py-12">
-      <div className="animate-slide-up mb-8 flex items-center gap-2">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-linear-to-br from-background via-muted to-background px-4 py-12">
+      <div className="mb-8 flex animate-slide-up items-center gap-2">
         <Link href="/" className="flex items-center gap-2">
           <LogoImage width={36} height={36} />
-          <CompanyName className="text-foreground font-mono text-xl" />
+          <CompanyName className="font-mono text-xl text-foreground" />
         </Link>
       </div>
 
@@ -88,14 +88,14 @@ export default async function ConsentPage(props: ConsentPageProps) {
         scope={info?.scope ?? ""}
       />
 
-      <p className="text-muted-foreground animate-fade-in mt-8 text-center text-xs">
-        <Link href="/terms" className="hover:text-foreground transition-colors">
+      <p className="mt-8 animate-fade-in text-center text-xs text-muted-foreground">
+        <Link href="/terms" className="transition-colors hover:text-foreground">
           {t("FOOTER.LEGAL_TERMS")}
         </Link>
         {" · "}
         <Link
           href="/privacy"
-          className="hover:text-foreground transition-colors"
+          className="transition-colors hover:text-foreground"
         >
           {t("FOOTER.LEGAL_PRIVACY")}
         </Link>

@@ -35,7 +35,7 @@ function SearchFilterInput(props: {
     <div className="relative">
       <Icon
         name="search"
-        className="text-muted-foreground absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2"
+        className="absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
         aria-hidden="true"
       />
       <Input
@@ -153,7 +153,7 @@ export function LogFilters(props: {
           />
           {t("LOGS.RESET")}
           {hasActiveFilters && (
-            <span className="bg-background/20 ml-1.5 rounded px-1.5 text-xs font-semibold">
+            <span className="ml-1.5 rounded bg-background/20 px-1.5 text-xs font-semibold">
               {activeFilterCount}
             </span>
           )}
@@ -197,7 +197,7 @@ export function LogFilters(props: {
         </Button>
       </div>
       {hasActiveFilters && (
-        <p className="text-muted-foreground text-xs">
+        <p className="text-xs text-muted-foreground">
           {t("LOGS.FILTER.ACTIVE_NOTICE", { count: activeFilterCount })}
         </p>
       )}

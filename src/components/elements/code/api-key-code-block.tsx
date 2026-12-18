@@ -37,7 +37,7 @@ export function ApiKeyCodeBlock(props: Props) {
   return (
     <div>
       {props.label && (
-        <p className="text-muted-foreground mb-1 font-mono text-xs">
+        <p className="mb-1 font-mono text-xs text-muted-foreground">
           {props.label}
         </p>
       )}
@@ -47,13 +47,13 @@ export function ApiKeyCodeBlock(props: Props) {
           props.className,
         )}
       >
-        <div className="bg-muted border-border/50 flex items-center justify-between border-b px-4 py-3">
+        <div className="flex items-center justify-between border-b border-border/50 bg-muted px-4 py-3">
           <div className="flex gap-1.5">
-            <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
-            <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
-            <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
+            <div className="h-2 w-2 rounded-full bg-muted-foreground/20" />
+            <div className="h-2 w-2 rounded-full bg-muted-foreground/20" />
+            <div className="h-2 w-2 rounded-full bg-muted-foreground/20" />
           </div>
-          <span className="text-muted-foreground text-[10px] tracking-wider uppercase">
+          <span className="text-[10px] tracking-wider text-muted-foreground uppercase">
             {props.language}
           </span>
         </div>
@@ -71,7 +71,7 @@ export function ApiKeyCodeBlock(props: Props) {
       )}
 
       {!token.isLoggedIn && (
-        <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs">
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
           <Icon name="key" className="size-3" />
           <Link href="/login" className="text-primary underline">
             {t("DOCS.SETUP.LOGIN_REQUIRED")}

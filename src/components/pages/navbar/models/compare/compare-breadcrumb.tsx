@@ -8,9 +8,9 @@ export function CompareBreadcrumb(props: { combo?: string }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="text-muted-foreground mb-4 flex items-center gap-2 font-mono text-sm"
+      className="mb-4 flex items-center gap-2 font-mono text-sm text-muted-foreground"
     >
-      <Link href="/" className="hover:text-foreground transition-colors">
+      <Link href="/" className="transition-colors hover:text-foreground">
         {t("NAV.HOME")}
       </Link>
       <span>/</span>
@@ -18,12 +18,12 @@ export function CompareBreadcrumb(props: { combo?: string }) {
         <>
           <Link
             href="/compare"
-            className="hover:text-foreground transition-colors"
+            className="transition-colors hover:text-foreground"
           >
             {t("MODELS.COMPARE.TITLE")}
           </Link>
           <span>/</span>
-          <span className="text-foreground truncate">{props.combo}</span>
+          <span className="truncate text-foreground">{props.combo}</span>
         </>
       ) : (
         <span className="text-foreground">{t("MODELS.COMPARE.TITLE")}</span>

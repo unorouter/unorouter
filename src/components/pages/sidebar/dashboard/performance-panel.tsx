@@ -28,7 +28,7 @@ export function PerformanceStrip() {
 
   if (perfQuery.isLoading) {
     return (
-      <div className="border-border bg-card border p-4">
+      <div className="border border-border bg-card p-4">
         <Skeleton className="h-12 w-full" />
       </div>
     );
@@ -36,13 +36,13 @@ export function PerformanceStrip() {
   if (!summary || models.length === 0) return null;
 
   return (
-    <div className="border-border bg-card flex flex-wrap items-center gap-x-6 gap-y-3 border p-4">
-      <div className="text-foreground flex items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border border-border bg-card p-4">
+      <div className="flex items-center gap-1.5 text-foreground">
         <Icon name="heart-pulse" className="h-4 w-4 text-green-500" />
         <span className="text-sm font-semibold">
           {t("DASHBOARD.PANEL.PERFORMANCE")}
         </span>
-        <span className="text-muted-foreground text-[11px]">
+        <span className="text-[11px] text-muted-foreground">
           {t("DASHBOARD.PANEL.PERFORMANCE_SCOPE")}
         </span>
       </div>
@@ -68,10 +68,10 @@ export function PerformanceStrip() {
         {models.map((model) => (
           <span
             key={model.model_name}
-            className="border-border flex items-center gap-1.5 border px-2 py-1"
+            className="flex items-center gap-1.5 border border-border px-2 py-1"
           >
             <span
-              className="text-foreground max-w-40 truncate font-mono text-[11px]"
+              className="max-w-40 truncate font-mono text-[11px] text-foreground"
               title={model.model_name}
             >
               {model.model_name}
@@ -79,7 +79,7 @@ export function PerformanceStrip() {
             <span
               className={`h-1.5 w-1.5 shrink-0 rounded-full ${rateDot(model.success_rate)}`}
             />
-            <span className="text-muted-foreground font-mono text-[10px] tabular-nums">
+            <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
               {model.success_rate.toFixed(2)}%
             </span>
           </span>
@@ -97,8 +97,8 @@ function Metric(props: {
 }) {
   return (
     <div className="flex items-center gap-1.5">
-      <Icon name={props.icon} className="text-muted-foreground h-3.5 w-3.5" />
-      <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+      <Icon name={props.icon} className="h-3.5 w-3.5 text-muted-foreground" />
+      <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
         {props.label}
       </span>
       <span

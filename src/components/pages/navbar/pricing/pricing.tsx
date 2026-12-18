@@ -165,7 +165,7 @@ export function Pricing() {
   const topUpOptions = buildTopUpOptions();
 
   return (
-    <section className="border-border/50 relative z-10 border-t pt-24 pb-16">
+    <section className="relative z-10 border-t border-border/50 pt-24 pb-16">
       <div className="mx-auto max-w-360 px-6">
         <PageHeader
           badge={t("HOME.PRICING.LABEL")}
@@ -181,10 +181,10 @@ export function Pricing() {
               <p className="font-mono text-[10px] tracking-[0.2em] text-emerald-700 uppercase dark:text-emerald-400">
                 {t("PRICING.TOPUP.STEP")}
               </p>
-              <h2 className="text-foreground mt-2 font-mono text-sm font-bold tracking-widest uppercase">
+              <h2 className="mt-2 font-mono text-sm font-bold tracking-widest text-foreground uppercase">
                 {t("PRICING.TOPUP.LABEL")}
               </h2>
-              <p className="text-muted-foreground mt-2 font-mono text-xs">
+              <p className="mt-2 font-mono text-xs text-muted-foreground">
                 {t("PRICING.TOPUP.DESC")}
               </p>
             </div>
@@ -198,7 +198,7 @@ export function Pricing() {
                   type="button"
                   onClick={option.handler}
                   disabled={billing.isTopUpMutating}
-                  className="border-border hover:border-foreground/50 text-foreground flex min-w-20 cursor-pointer items-center justify-center border px-4 py-2.5 font-mono text-sm font-bold tabular-nums transition-colors disabled:opacity-50"
+                  className="flex min-w-20 cursor-pointer items-center justify-center border border-border px-4 py-2.5 font-mono text-sm font-bold text-foreground tabular-nums transition-colors hover:border-foreground/50 disabled:opacity-50"
                 >
                   ${option.amount}
                 </button>
@@ -206,14 +206,14 @@ export function Pricing() {
             </div>
             {billing.paymentMethod === "digistore" &&
               billing.enableDigistore && (
-                <p className="text-muted-foreground mt-3 text-center font-mono text-[10px]">
+                <p className="mt-3 text-center font-mono text-[10px] text-muted-foreground">
                   {t("BILLING.TOPUP.DIGISTORE_VAT")}
                 </p>
               )}
             {showCustomField && (
               <div className="mx-auto mt-2 flex max-w-xl items-center justify-center gap-2">
-                <div className="border-border focus-within:border-foreground/50 flex items-center border px-3 py-2 transition-colors">
-                  <span className="text-muted-foreground font-mono text-sm">
+                <div className="flex items-center border border-border px-3 py-2 transition-colors focus-within:border-foreground/50">
+                  <span className="font-mono text-sm text-muted-foreground">
                     $
                   </span>
                   <input
@@ -225,20 +225,20 @@ export function Pricing() {
                     value={customAmount}
                     onChange={(e) => setCustomAmount(e.target.value)}
                     placeholder={String(CUSTOM_MIN)}
-                    className="text-foreground w-24 bg-transparent pl-1 font-mono text-sm font-bold tabular-nums outline-none"
+                    className="w-24 bg-transparent pl-1 font-mono text-sm font-bold text-foreground tabular-nums outline-none"
                   />
                 </div>
                 <button
                   type="button"
                   disabled={!customValid || billing.isTopUpMutating}
                   onClick={payCustom}
-                  className="border-border hover:border-foreground/50 text-foreground flex cursor-pointer items-center justify-center border px-4 py-2.5 font-mono text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex cursor-pointer items-center justify-center border border-border px-4 py-2.5 font-mono text-sm font-bold text-foreground transition-colors hover:border-foreground/50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {t("BILLING.TOPUP.PAY")}
                 </button>
               </div>
             )}
-            <p className="text-muted-foreground mt-3 text-center font-mono text-[10px] tracking-wider uppercase">
+            <p className="mt-3 text-center font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
               {t("PRICING.TOPUP.FOOTNOTE")}
             </p>
             {env.discordUrl && (
@@ -246,7 +246,7 @@ export function Pricing() {
                 href={env.discordUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs transition-colors"
+                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 <Icon name="brand-discord" className="h-3.5 w-3.5" />
                 {t("PRICING.DISCORD")}
@@ -256,11 +256,11 @@ export function Pricing() {
         )}
 
         {topUpOptions.length > 0 && plans.length > 0 && (
-          <div className="border-border/50 mx-auto mb-12 max-w-2xl border-t pt-10 text-center">
-            <h2 className="text-foreground font-mono text-sm font-bold tracking-wide">
+          <div className="mx-auto mb-12 max-w-2xl border-t border-border/50 pt-10 text-center">
+            <h2 className="font-mono text-sm font-bold tracking-wide text-foreground">
               {t("PRICING.BRIDGE.TITLE")}
             </h2>
-            <p className="text-muted-foreground mx-auto mt-2 max-w-md font-mono text-xs leading-relaxed">
+            <p className="mx-auto mt-2 max-w-md font-mono text-xs leading-relaxed text-muted-foreground">
               {t("PRICING.BRIDGE.DESC")}
             </p>
             <Icon

@@ -123,7 +123,7 @@ export function ModelCatalog(props: Props) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="bg-muted flex rounded-md p-0.5 text-xs">
+        <div className="flex rounded-md bg-muted p-0.5 text-xs">
           {(["enabled", "all"] as const).map((key) => (
             <button
               key={key}
@@ -171,7 +171,7 @@ export function ModelCatalog(props: Props) {
       />
 
       {props.error && (
-        <div className="text-destructive text-xs">{props.error}</div>
+        <div className="text-xs text-destructive">{props.error}</div>
       )}
 
       <div className="flex flex-wrap gap-2">
@@ -213,7 +213,7 @@ export function ModelCatalog(props: Props) {
       </div>
 
       {shown.length === 0 ? (
-        <p className="text-muted-foreground rounded-md border px-3 py-6 text-center text-xs">
+        <p className="rounded-md border px-3 py-6 text-center text-xs text-muted-foreground">
           {rows.length === 0
             ? t("CHAT.CUSTOM_PROVIDER.MODELS_EMPTY")
             : showEnabled && models.length === 0
@@ -295,24 +295,24 @@ function ModelRow(props: {
       >
         <span className="truncate text-sm">{title}</span>
         {title !== props.row.id && (
-          <span className="text-muted-foreground truncate font-mono text-[11px]">
+          <span className="truncate font-mono text-[11px] text-muted-foreground">
             {props.row.id}
           </span>
         )}
       </button>
-      <span className="text-muted-foreground flex shrink-0 items-center gap-1 text-[10px]">
+      <span className="flex shrink-0 items-center gap-1 text-[10px] text-muted-foreground">
         {model?.free && (
           <span className="rounded bg-emerald-500/15 px-1 text-emerald-600 dark:text-emerald-400">
             {t("CHAT.MODEL.FREE_BADGE")}
           </span>
         )}
         {model?.vision && (
-          <span className="bg-muted rounded px-1">
+          <span className="rounded bg-muted px-1">
             {t("CHAT.CUSTOM_PROVIDER.BADGE_VISION")}
           </span>
         )}
         {model?.media && (
-          <span className="bg-muted rounded px-1">
+          <span className="rounded bg-muted px-1">
             {t(
               model.media === "video"
                 ? "CHAT.CUSTOM_PROVIDER.MODEL_TYPE_VIDEO"
@@ -350,7 +350,7 @@ function ModelSettings(props: {
   const base = `models.${props.index}` as const;
 
   return (
-    <div className="bg-muted/40 flex flex-col gap-2 border-b px-3 py-2">
+    <div className="flex flex-col gap-2 border-b bg-muted/40 px-3 py-2">
       <Input
         className="h-8 text-xs"
         placeholder={t("CHAT.CUSTOM_PROVIDER.MODEL_LABEL")}
@@ -358,11 +358,11 @@ function ModelSettings(props: {
         {...props.form.register(`${base}.label`)}
       />
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-muted-foreground shrink-0 text-[11px]">
+        <span className="shrink-0 text-[11px] text-muted-foreground">
           {t("CHAT.CUSTOM_PROVIDER.MODEL_TYPE")}
         </span>
         <select
-          className="border-input bg-background h-7 rounded-md border px-2 text-xs"
+          className="h-7 rounded-md border border-input bg-background px-2 text-xs"
           value={props.form.watch(`${base}.type`) ?? "text"}
           onChange={(e) =>
             props.form.setValue(
@@ -384,7 +384,7 @@ function ModelSettings(props: {
             {t("CHAT.CUSTOM_PROVIDER.MODEL_TYPE_VIDEO")}
           </option>
         </select>
-        <span className="text-muted-foreground shrink-0 text-[11px]">
+        <span className="shrink-0 text-[11px] text-muted-foreground">
           {t("CHAT.CUSTOM_PROVIDER.TOKENIZER")}
         </span>
         <TokenizerSelect

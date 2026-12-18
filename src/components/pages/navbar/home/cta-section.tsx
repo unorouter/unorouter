@@ -9,7 +9,7 @@ export async function CtaSection() {
   const t = await getTranslations();
 
   return (
-    <section className="border-border/50 relative border-t py-16 lg:py-32">
+    <section className="relative border-t border-border/50 py-16 lg:py-32">
       <div className="mx-auto max-w-360 px-6 text-center">
         <div className="space-y-8">
           <h2 className="text-4xl font-bold tracking-tighter md:text-5xl">
@@ -19,24 +19,24 @@ export async function CtaSection() {
             </span>
             {t("HOME.CTA.TITLE_END")}
           </h2>
-          <p className="text-muted-foreground mx-auto max-w-xl font-mono text-sm">
+          <p className="mx-auto max-w-xl font-mono text-sm text-muted-foreground">
             {t("HOME.CTA.SUBTITLE")}
           </p>
           <div className="flex flex-col items-center justify-center gap-4 pt-4 font-mono text-xs sm:flex-row">
             <GetStartedLink
-              className="bg-primary text-primary-foreground hover:bg-primary/80 flex h-12 w-full items-center justify-center gap-2 px-10 font-bold tracking-widest uppercase transition-colors sm:w-auto"
+              className="flex h-12 w-full items-center justify-center gap-2 bg-primary px-10 font-bold tracking-widest text-primary-foreground uppercase transition-colors hover:bg-primary/80 sm:w-auto"
               translationKey="HOME.CTA.PRIMARY"
             />
             <Link
               href="/chat"
-              className="border-border text-foreground hover:border-foreground flex h-12 w-full items-center justify-center gap-2 border bg-transparent px-10 font-bold tracking-widest uppercase transition-all sm:w-auto"
+              className="flex h-12 w-full items-center justify-center gap-2 border border-border bg-transparent px-10 font-bold tracking-widest text-foreground uppercase transition-all hover:border-foreground sm:w-auto"
             >
               <Icon name="message-circle" className="h-3.5 w-3.5" />
               {t("HOME.CTA.CHAT")}
             </Link>
             <Link
               href="/docs/integrations"
-              className="border-border text-foreground hover:border-foreground group flex h-12 w-full items-center justify-center gap-2 border bg-transparent px-10 font-bold tracking-widest uppercase transition-all sm:w-auto"
+              className="group flex h-12 w-full items-center justify-center gap-2 border border-border bg-transparent px-10 font-bold tracking-widest text-foreground uppercase transition-all hover:border-foreground sm:w-auto"
             >
               {t("HOME.CTA.SECONDARY")}
               <Icon
@@ -49,7 +49,7 @@ export async function CtaSection() {
                 href={env.discordUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-border text-foreground hover:border-foreground flex h-12 w-full items-center justify-center gap-2 border bg-transparent px-10 font-bold tracking-widest uppercase transition-all sm:w-auto"
+                className="flex h-12 w-full items-center justify-center gap-2 border border-border bg-transparent px-10 font-bold tracking-widest text-foreground uppercase transition-all hover:border-foreground sm:w-auto"
               >
                 <Icon name="brand-discord" className="h-3.5 w-3.5" />
                 {t("HOME.CTA.DISCORD")}

@@ -45,12 +45,12 @@ export function DocsSearch() {
       <Button
         variant="outline"
         size="sm"
-        className="text-muted-foreground relative w-full justify-start gap-2 pr-12 text-sm font-normal"
+        className="relative w-full justify-start gap-2 pr-12 text-sm font-normal text-muted-foreground"
         onClick={() => setOpen(true)}
       >
         <Icon name="search" className="size-4" />
         <span>{t("SEARCH.PLACEHOLDER")}</span>
-        <kbd className="bg-muted text-muted-foreground pointer-events-none absolute right-2 hidden h-5 items-center gap-1 rounded border px-1.5 font-mono text-xs font-medium opacity-100 select-none sm:flex">
+        <kbd className="pointer-events-none absolute right-2 hidden h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground opacity-100 select-none sm:flex">
           <span className="text-xs">⌘</span>K
         </kbd>
       </Button>
@@ -69,7 +69,7 @@ export function DocsSearch() {
           />
           <CommandList>
             {!searchResults.isIndexLoaded && (
-              <div className="text-muted-foreground p-4 text-center text-sm">
+              <div className="p-4 text-center text-sm text-muted-foreground">
                 {t("SEARCH.LOADING")}
               </div>
             )}
@@ -95,12 +95,12 @@ export function DocsSearch() {
                         <span className="truncate font-medium">
                           {result.title}
                         </span>
-                        <span className="text-muted-foreground shrink-0 text-xs">
+                        <span className="shrink-0 text-xs text-muted-foreground">
                           {result.category}
                         </span>
                       </div>
                       {result.description && (
-                        <span className="text-muted-foreground line-clamp-1 text-xs">
+                        <span className="line-clamp-1 text-xs text-muted-foreground">
                           {result.description}
                         </span>
                       )}

@@ -61,7 +61,7 @@ export function ContactForm() {
   return (
     <>
       {sent ? (
-        <p className="text-muted-foreground leading-relaxed">
+        <p className="leading-relaxed text-muted-foreground">
           {t("CONTACT.SENT")}
         </p>
       ) : (
@@ -113,7 +113,7 @@ export function ContactForm() {
               />
             )}
 
-            <p className="text-muted-foreground text-xs leading-relaxed">
+            <p className="text-xs leading-relaxed text-muted-foreground">
               {t.rich("CONTACT.PRIVACY_NOTE", {
                 privacy: (chunks) => (
                   <Link href="/privacy" className="underline">

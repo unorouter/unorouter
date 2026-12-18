@@ -85,7 +85,7 @@ export function PerformanceSection(props: Props) {
       <button
         type="button"
         onClick={() => setShowGroups((v) => !v)}
-        className="text-muted-foreground hover:text-foreground flex items-center gap-1 self-start font-mono text-[10px] tracking-wider uppercase transition-colors"
+        className="flex items-center gap-1 self-start font-mono text-[10px] tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground"
       >
         <Icon
           name={showGroups ? "chevron-down" : "chevron-right"}
@@ -148,8 +148,8 @@ export function PerformanceSection(props: Props) {
       )}
 
       {series.length > 1 && (
-        <div className="border-border rounded-md border p-3">
-          <div className="text-foreground mb-2 text-xs font-semibold">
+        <div className="rounded-md border border-border p-3">
+          <div className="mb-2 text-xs font-semibold text-foreground">
             {t("MODELS.DETAIL.PERF_LATENCY_TREND")}
           </div>
           <div className="h-40 w-full">

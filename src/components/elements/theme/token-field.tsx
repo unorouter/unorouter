@@ -47,8 +47,8 @@ function TokenSlider(props: {
   return (
     <div className="flex flex-col gap-1.5 px-1 pt-1">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-muted-foreground text-xs">{t(def.labelKey)}</span>
-        <span className="text-muted-foreground flex items-center gap-2 font-mono text-xs tabular-nums">
+        <span className="text-xs text-muted-foreground">{t(def.labelKey)}</span>
+        <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground tabular-nums">
           {!set && <span className="opacity-60">{t("THEME.INHERITED")}</span>}
           {formatNumber(def, shown)}
           {set && (

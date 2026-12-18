@@ -41,7 +41,7 @@ export function PriceHistory(props: {
           name="trending-down"
           className={cn("h-3.5 w-3.5", props.theme.text)}
         />
-        <span className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+        <span className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
           {t("MODEL_PAGE.PRICE_LOW_TITLE")}
         </span>
         <span className={cn("font-mono text-xs", props.theme.text)}>
@@ -63,7 +63,7 @@ export function PriceHistory(props: {
             : t("MODEL_PAGE.PRICE_LOW_OFFLINE")}
         </span>
       </div>
-      <div className="text-muted-foreground border-border/60 flex flex-wrap items-center gap-x-3 gap-y-1 border-t px-4 py-2 font-mono text-[11px]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/60 px-4 py-2 font-mono text-[11px] text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           {best.group}
           <CopyButton text={best.group} iconSize="h-3 w-3" />
@@ -75,7 +75,7 @@ export function PriceHistory(props: {
         </span>
       </div>
       {points.length > 1 && (
-        <div className="border-border/60 h-28 border-t px-2 pt-2">
+        <div className="h-28 border-t border-border/60 px-2 pt-2">
           <RenderNear className="h-full w-full">
             <PriceLowChart
               points={points}

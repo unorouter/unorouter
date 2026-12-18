@@ -21,14 +21,14 @@ export function ProviderRowBody(props: {
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex items-baseline justify-between gap-3">
           <span className="truncate text-sm font-medium">{props.name}</span>
-          <span className="text-foreground/70 shrink-0 text-xs">
+          <span className="shrink-0 text-xs text-foreground/70">
             {t("MODEL_TESTER.RANKINGS.LAST_TESTED", {
               when: dayjs(props.lastTestedAt).fromNow(),
             })}
           </span>
         </div>
         <RankBar pct={Math.round(props.passRate * 100)} lowN={props.lowN} />
-        <span className="text-muted-foreground truncate text-xs">
+        <span className="truncate text-xs text-muted-foreground">
           <span className="font-mono tabular-nums">
             {Math.round(props.latencyMs)}ms
           </span>
@@ -46,7 +46,7 @@ export function StatCell(props: { label: string; value: string }) {
       <span className="font-mono text-xl font-semibold tabular-nums">
         {props.value}
       </span>
-      <span className="text-muted-foreground/80 text-[10px] font-medium tracking-widest uppercase">
+      <span className="text-[10px] font-medium tracking-widest text-muted-foreground/80 uppercase">
         {props.label}
       </span>
     </div>

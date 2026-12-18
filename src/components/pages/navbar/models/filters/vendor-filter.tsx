@@ -121,7 +121,7 @@ export function VendorFilter(props: { vendorCounts?: VendorOption[] }) {
                         {option.name}
                       </span>
                     </div>
-                    <span className="text-muted-foreground font-mono text-xs">
+                    <span className="font-mono text-xs text-muted-foreground">
                       {option.count}
                     </span>
                   </CommandItem>

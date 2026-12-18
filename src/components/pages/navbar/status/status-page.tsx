@@ -65,7 +65,7 @@ export function StatusPage() {
         <div className="mb-12 text-center">
           <a
             href={env.appUrl}
-            className="group focus-visible:ring-ring/50 mb-6 inline-flex cursor-pointer items-center gap-2 rounded-sm border border-red-500/30 bg-red-500/10 px-3 py-1.5 transition-colors hover:border-red-500/60 hover:bg-red-500/20 focus-visible:ring-2 focus-visible:outline-none"
+            className="group mb-6 inline-flex cursor-pointer items-center gap-2 rounded-sm border border-red-500/30 bg-red-500/10 px-3 py-1.5 transition-colors hover:border-red-500/60 hover:bg-red-500/20 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             aria-label={env.appName}
           >
             <LogoImage
@@ -80,7 +80,7 @@ export function StatusPage() {
           <h1 className="text-4xl font-bold tracking-tighter">
             {t("STATUS.TITLE")}
           </h1>
-          <p className="text-muted-foreground mt-3 font-mono text-sm leading-relaxed">
+          <p className="mt-3 font-mono text-sm leading-relaxed text-muted-foreground">
             {t("STATUS.SUBTITLE")}
           </p>
           {env.discordUrl && (
@@ -88,7 +88,7 @@ export function StatusPage() {
               href={env.discordUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground mt-3 inline-flex items-center gap-1.5 text-xs transition-colors"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               <Icon name="brand-discord" className="h-3.5 w-3.5" />
               {t("STATUS.DISCORD")}
@@ -130,7 +130,7 @@ export function StatusPage() {
                   >
                     <span className="flex w-full items-center justify-between gap-3">
                       <span>{o.value}</span>
-                      <span className="text-muted-foreground text-[10px]">
+                      <span className="text-[10px] text-muted-foreground">
                         {formatHoursLabel(o.hours)}
                       </span>
                     </span>
@@ -178,7 +178,7 @@ export function StatusPage() {
           </div>
 
           {s.filtered.length === 0 ? (
-            <p className="text-muted-foreground py-24 text-center font-mono text-sm">
+            <p className="py-24 text-center font-mono text-sm text-muted-foreground">
               {t("STATUS.FILTER.EMPTY")}
             </p>
           ) : (
@@ -192,7 +192,7 @@ export function StatusPage() {
                     type="button"
                     key={`header-${item.vendor}`}
                     onClick={() => s.toggleVendorCollapsed(item.vendor)}
-                    className="hover:bg-accent/40 flex w-full items-center gap-2 rounded-md px-2 pt-6 pb-3 text-left first:pt-0"
+                    className="flex w-full items-center gap-2 rounded-md px-2 pt-6 pb-3 text-left first:pt-0 hover:bg-accent/40"
                   >
                     <Icon
                       name={
@@ -200,16 +200,16 @@ export function StatusPage() {
                           ? "chevron-right"
                           : "chevron-down"
                       }
-                      className="text-muted-foreground h-4 w-4 shrink-0"
+                      className="h-4 w-4 shrink-0 text-muted-foreground"
                     />
                     <VendorIcon vendor={item.vendor} size={16} />
                     <h2 className="min-w-0 truncate font-mono text-sm font-semibold tracking-wide">
                       {item.vendor}
                     </h2>
-                    <span className="text-muted-foreground shrink-0 font-mono text-xs">
+                    <span className="shrink-0 font-mono text-xs text-muted-foreground">
                       {item.count}
                     </span>
-                    <div className="text-muted-foreground ml-auto flex shrink-0 items-center gap-3 font-mono text-xs">
+                    <div className="ml-auto flex shrink-0 items-center gap-3 font-mono text-xs text-muted-foreground">
                       <StatusCount
                         icon="circle-check"
                         count={item.operational}
@@ -320,7 +320,7 @@ function PerfStats(props: { perf: ModelSummary | undefined }) {
   const t = useTranslations();
   if (!props.perf || props.perf.request_count <= 0) return null;
   return (
-    <div className="text-muted-foreground flex items-center gap-3 font-mono text-[10px] tabular-nums">
+    <div className="flex items-center gap-3 font-mono text-[10px] text-muted-foreground tabular-nums">
       <span title={t("STATUS.PERF.LATENCY_TOOLTIP")}>
         {formatLatency(props.perf.avg_latency_ms, 1)}
       </span>

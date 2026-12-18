@@ -31,11 +31,11 @@ export function PartnerProgram() {
   }
 
   return (
-    <section className="border-border mb-6 border p-5">
-      <span className="text-muted-foreground mb-3 block font-mono text-[10px] font-medium tracking-widest uppercase">
+    <section className="mb-6 border border-border p-5">
+      <span className="mb-3 block font-mono text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
         {t("AFFILIATE.PARTNER.TITLE")}
       </span>
-      <p className="text-foreground mb-5 text-sm">
+      <p className="mb-5 text-sm text-foreground">
         {t("AFFILIATE.PARTNER.LEAD")}
       </p>
 
@@ -70,7 +70,7 @@ export function PartnerProgram() {
             >
               02
             </div>
-            <span className="text-foreground text-sm">
+            <span className="text-sm text-foreground">
               {t("AFFILIATE.PARTNER.STEP_CODE")}
             </span>
           </li>
@@ -82,7 +82,7 @@ export function PartnerProgram() {
               03
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <Label htmlFor={inputId} className="text-foreground text-sm">
+              <Label htmlFor={inputId} className="text-sm text-foreground">
                 {t("AFFILIATE.PARTNER.STEP_LINK")}
               </Label>
               <Input
@@ -95,8 +95,8 @@ export function PartnerProgram() {
               />
               {partnerLink && (
                 <div className="flex items-center gap-2">
-                  <div className="bg-muted flex min-w-0 flex-1 items-center overflow-hidden px-3 py-2">
-                    <code className="text-foreground truncate font-mono text-xs">
+                  <div className="flex min-w-0 flex-1 items-center overflow-hidden bg-muted px-3 py-2">
+                    <code className="truncate font-mono text-xs text-foreground">
                       {partnerLink}
                     </code>
                   </div>
@@ -116,20 +116,20 @@ export function PartnerProgram() {
 
         <div className="flex flex-col gap-5">
           <div>
-            <span className="text-muted-foreground mb-2 block font-mono text-[10px] font-medium tracking-widest uppercase">
+            <span className="mb-2 block font-mono text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
               {t("AFFILIATE.PARTNER.HOW_TITLE")}
             </span>
-            <ul className="text-muted-foreground flex list-disc flex-col gap-1.5 pl-4 text-xs">
+            <ul className="flex list-disc flex-col gap-1.5 pl-4 text-xs text-muted-foreground">
               <li>{t("AFFILIATE.PARTNER.HOW.ELIGIBILITY")}</li>
               <li>{t("AFFILIATE.PARTNER.HOW.PAYOUT")}</li>
               <li>{t("AFFILIATE.PARTNER.HOW.INVITE_PRIORITY")}</li>
             </ul>
           </div>
           <div>
-            <span className="text-muted-foreground mb-2 block font-mono text-[10px] font-medium tracking-widest uppercase">
+            <span className="mb-2 block font-mono text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
               {t("AFFILIATE.PARTNER.RULES_TITLE")}
             </span>
-            <ul className="text-muted-foreground flex list-disc flex-col gap-1.5 pl-4 text-xs">
+            <ul className="flex list-disc flex-col gap-1.5 pl-4 text-xs text-muted-foreground">
               <li>{t("AFFILIATE.PARTNER.RULES.SELF")}</li>
               <li>{t("AFFILIATE.PARTNER.RULES.BRAND_ADS")}</li>
               <li>{t("AFFILIATE.PARTNER.RULES.SPAM")}</li>

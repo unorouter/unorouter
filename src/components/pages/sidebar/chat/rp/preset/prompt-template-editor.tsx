@@ -156,14 +156,14 @@ export function PromptTemplateEditor(props: Props) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-foreground text-xs font-medium tracking-wide uppercase">
+        <span className="text-xs font-medium tracking-wide text-foreground uppercase">
           {t("RP.PRESET_TEMPLATE_TITLE")}
         </span>
         <Button type="button" variant="ghost" size="sm" onClick={resetDefault}>
           {t("RP.PRESET_TEMPLATE_RESET")}
         </Button>
       </div>
-      <p className="text-muted-foreground text-xs">
+      <p className="text-xs text-muted-foreground">
         {t("RP.PRESET_TEMPLATE_HINT")}
       </p>
 
@@ -197,7 +197,7 @@ export function PromptTemplateEditor(props: Props) {
                           className="max-h-24 overflow-y-auto"
                           placeholder={t(PREFILL_TEXT[prefill].placeholder)}
                         />
-                        <p className="text-muted-foreground text-xs">
+                        <p className="text-xs text-muted-foreground">
                           {t(PREFILL_TEXT[prefill].hint)}
                         </p>
                       </>
@@ -209,7 +209,7 @@ export function PromptTemplateEditor(props: Props) {
                     <span className="text-sm font-medium">
                       {t("RP.PRESET_TEMPLATE_CHAT")}
                     </span>
-                    <p className="text-muted-foreground text-xs">
+                    <p className="text-xs text-muted-foreground">
                       {t("RP.PRESET_TEMPLATE_CHAT_HINT")}
                     </p>
                   </div>

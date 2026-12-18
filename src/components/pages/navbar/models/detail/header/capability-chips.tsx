@@ -32,7 +32,7 @@ export function CapabilityChips(props: {
         </Badge>
       ))}
       {overflow > 0 && (
-        <span className="text-muted-foreground font-mono text-[10px]">
+        <span className="font-mono text-[10px] text-muted-foreground">
           +{overflow}
         </span>
       )}

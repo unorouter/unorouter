@@ -59,7 +59,7 @@ export function Affiliate() {
 
       <PartnerProgram />
 
-      <div className="bg-border mb-6 grid grid-cols-2 gap-px md:grid-cols-5">
+      <div className="mb-6 grid grid-cols-2 gap-px bg-border md:grid-cols-5">
         {(
           [
             ["AFFILIATE.COMMISSION_RATE", `${commissionRate}%`, "percent", 4],
@@ -85,7 +85,7 @@ export function Affiliate() {
         ).map((stat) => (
           <div
             key={stat[0]}
-            className="border-border bg-background flex flex-col p-5"
+            className="flex flex-col border-border bg-background p-5"
           >
             <StatItem
               label={t(stat[0])}
@@ -96,14 +96,14 @@ export function Affiliate() {
             />
           </div>
         ))}
-        <div className="border-border bg-background col-span-2 flex flex-col p-5 md:col-span-1">
+        <div className="col-span-2 flex flex-col border-border bg-background p-5 md:col-span-1">
           <StatItem
             label={t("AFFILIATE.INVITE_COUNT")}
             value={inviteCount}
             icon={<Icon name="users" className="h-4 w-4" />}
             isLoading={isLoading || inviteesQuery.isLoading}
             trend={
-              <span className="text-muted-foreground font-mono text-xs tabular-nums">
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
                 {t("AFFILIATE.PAYING_COUNT", { count: payingCount })}
               </span>
             }
@@ -115,8 +115,8 @@ export function Affiliate() {
       {/* Left: How It Works + Invite/Transfer | Right: Badge Generator */}
       <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="flex flex-col gap-6">
-          <div className="border-border border p-5">
-            <span className="text-muted-foreground mb-3 block font-mono text-[10px] font-medium tracking-widest uppercase">
+          <div className="border border-border p-5">
+            <span className="mb-3 block font-mono text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
               {t("AFFILIATE.HOW_IT_WORKS")}
             </span>
             <div className="flex flex-col gap-3">
@@ -129,17 +129,17 @@ export function Affiliate() {
                     0{n}
                   </div>
                   <div>
-                    <span className="text-foreground block text-sm font-medium">
+                    <span className="block text-sm font-medium text-foreground">
                       {t(`AFFILIATE.STEPS.${n}.TITLE`)}
                     </span>
-                    <span className="text-muted-foreground block text-xs">
+                    <span className="block text-xs text-muted-foreground">
                       {t(`AFFILIATE.STEPS.${n}.DESC`)}
                     </span>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="border-border text-muted-foreground mt-4 flex gap-2 border-t pt-3 text-xs">
+            <div className="mt-4 flex gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
               <Icon
                 name="info"
                 className="mt-0.5 h-3.5 w-3.5 shrink-0"
@@ -149,14 +149,14 @@ export function Affiliate() {
             </div>
           </div>
 
-          <div className="border-border grid grid-cols-1 gap-px border">
+          <div className="grid grid-cols-1 gap-px border border-border">
             <div className="p-5">
-              <span className="text-muted-foreground mb-3 block font-mono text-[10px] font-medium tracking-widest uppercase">
+              <span className="mb-3 block font-mono text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
                 {t("AFFILIATE.INVITE_LINK")}
               </span>
               <div className="flex items-center gap-2">
-                <div className="bg-muted flex min-w-0 flex-1 items-center overflow-hidden px-3 py-2">
-                  <code className="text-foreground truncate font-mono text-xs">
+                <div className="flex min-w-0 flex-1 items-center overflow-hidden bg-muted px-3 py-2">
+                  <code className="truncate font-mono text-xs text-foreground">
                     {inviteLink || "-"}
                   </code>
                 </div>
@@ -175,10 +175,10 @@ export function Affiliate() {
                 </Button>
               </div>
               <div className="mt-3 flex items-center gap-2">
-                <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+                <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
                   {t("AFFILIATE.YOUR_CODE")}
                 </span>
-                <code className="bg-muted text-foreground px-2 py-0.5 font-mono text-xs">
+                <code className="bg-muted px-2 py-0.5 font-mono text-xs text-foreground">
                   {affCode || "-"}
                 </code>
                 <Button
@@ -191,18 +191,18 @@ export function Affiliate() {
                 </Button>
               </div>
             </div>
-            <div className="border-border border-t p-5">
-              <span className="text-muted-foreground mb-3 block font-mono text-[10px] font-medium tracking-widest uppercase">
+            <div className="border-t border-border p-5">
+              <span className="mb-3 block font-mono text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
                 {t("AFFILIATE.TRANSFER.SECTION")}
               </span>
-              <p className="text-muted-foreground mb-3 text-xs">
+              <p className="mb-3 text-xs text-muted-foreground">
                 {t("AFFILIATE.TRANSFER.DESC")}
               </p>
               <div className="flex items-center gap-2">
-                <span className="text-foreground font-mono text-sm font-bold tabular-nums">
+                <span className="font-mono text-sm font-bold text-foreground tabular-nums">
                   {renderQuota(pendingQuota)}
                 </span>
-                <span className="text-muted-foreground text-xs">
+                <span className="text-xs text-muted-foreground">
                   {t("AFFILIATE.AVAILABLE")}
                 </span>
               </div>
@@ -244,7 +244,6 @@ export function Affiliate() {
           <CommissionsTab />
         </TabsContent>
       </Tabs>
-
 
       <TransferDialog
         open={transferOpen}

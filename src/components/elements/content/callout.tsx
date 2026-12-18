@@ -59,7 +59,7 @@ export function Callout(props: CalloutProps) {
         />
         <span className="text-sm font-semibold">{props.title}</span>
       </div>
-      <div className="text-muted-foreground mt-2 text-sm [&_code]:text-xs [&_pre]:my-2">
+      <div className="mt-2 text-sm text-muted-foreground [&_code]:text-xs [&_pre]:my-2">
         {props.children}
       </div>
     </div>

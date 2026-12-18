@@ -112,12 +112,12 @@ export function PersonaList(props: Props) {
             <>
               {p.title || p.name}
               {p.title && (
-                <span className="text-muted-foreground ml-2 text-xs">
+                <span className="ml-2 text-xs text-muted-foreground">
                   {p.name}
                 </span>
               )}
               {p.isDefault && (
-                <span className="text-muted-foreground ml-2 text-xs">
+                <span className="ml-2 text-xs text-muted-foreground">
                   ({t("RP.PERSONA_DEFAULT").toLowerCase()})
                 </span>
               )}

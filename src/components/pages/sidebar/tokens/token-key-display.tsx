@@ -22,8 +22,8 @@ export function TokenKeyDisplay(props: TokenKeyDisplayProps) {
   return (
     <div>
       <div className="mb-3 flex items-center gap-2">
-        <Icon name="key" className="text-muted-foreground h-4 w-4" />
-        <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
+        <Icon name="key" className="h-4 w-4 text-muted-foreground" />
+        <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
           {t("TOKEN.TABLE.KEY")}
         </span>
         <Badge
@@ -35,7 +35,7 @@ export function TokenKeyDisplay(props: TokenKeyDisplayProps) {
       </div>
 
       <div className="flex min-w-0 items-center gap-1.5">
-        <code className="bg-muted text-foreground block min-w-0 flex-1 truncate overflow-hidden rounded px-2 py-1.5 font-mono text-xs">
+        <code className="block min-w-0 flex-1 truncate overflow-hidden rounded bg-muted px-2 py-1.5 font-mono text-xs text-foreground">
           {props.displayKey}
         </code>
         <TooltipProvider>

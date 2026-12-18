@@ -48,23 +48,23 @@ export function RankingDetail(props: { host: string; model: string }) {
           pathname: "/ai-api-model-tester/rankings/[host]",
           params: { host: encodeURIComponent(props.host) },
         }}
-        className="text-muted-foreground hover:text-foreground flex w-fit items-center gap-1 text-sm transition-colors"
+        className="flex w-fit items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <Icon name="arrow-left" className="size-4" />
         {t("MODEL_TESTER.DETAIL.BACK_TO_PROVIDER")}
       </Link>
 
       {!agg ? (
-        <p className="text-muted-foreground py-8 text-center text-sm">
+        <p className="py-8 text-center text-sm text-muted-foreground">
           {t("MODEL_TESTER.DETAIL.NOT_FOUND")}
         </p>
       ) : (
         <>
-          <section className="bg-card overflow-hidden rounded-lg border">
+          <section className="overflow-hidden rounded-lg border bg-card">
             <header className="flex flex-col gap-3 px-5 py-4">
               <div className="flex flex-col gap-1">
                 <span className="text-base font-semibold">{props.host}</span>
-                <span className="text-muted-foreground flex items-center gap-1.5 text-sm">
+                <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
                   <VendorIcon
                     vendor={vendorForRow(agg.provider, props.model)}
                     size={14}
@@ -79,7 +79,7 @@ export function RankingDetail(props: { host: string; model: string }) {
               />
             </header>
             <div className="flex flex-col gap-4 border-t px-5 py-5">
-              <div className="text-muted-foreground flex flex-wrap gap-x-6 gap-y-1 text-sm">
+              <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
                 <span>
                   {t("MODEL_TESTER.RANKINGS.SAMPLES", {
                     count: agg.sampleCount,
@@ -121,13 +121,13 @@ export function RankingDetail(props: { host: string; model: string }) {
                   {t("MODEL_TESTER.VERDICT.UNVERIFIED")}: {agg.unverifiedCount}
                 </span>
               </div>
-              <p className="text-muted-foreground border-t pt-3 text-xs leading-relaxed">
+              <p className="border-t pt-3 text-xs leading-relaxed text-muted-foreground">
                 {t("MODEL_TESTER.DETAIL.DISCLAIMER")}
               </p>
             </div>
           </section>
 
-          <section className="bg-card overflow-hidden rounded-lg border">
+          <section className="overflow-hidden rounded-lg border bg-card">
             <header className="border-b px-5 py-4">
               <span className="text-base font-semibold">
                 {t("MODEL_TESTER.DETAIL.SUBMISSIONS")}
@@ -154,13 +154,13 @@ export function RankingDetail(props: { host: string; model: string }) {
                 )}
               />
             </div>
-            <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-5 py-3 text-xs">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-5 py-3 text-xs text-muted-foreground">
               <span>{t("MODEL_TESTER.DETAIL.REPORT_HELP")}</span>
               <a
                 href={TESTER_LINKS.discord}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
               >
                 <Icon name="brand-discord" className="size-3.5" />
                 {t("MODEL_TESTER.RANKINGS.REPORT_DISCORD")}
@@ -169,7 +169,7 @@ export function RankingDetail(props: { host: string; model: string }) {
                 href={githubReportUrl(props.host, props.model)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
               >
                 <Icon name="brand-github" className="size-3.5" />
                 {t("MODEL_TESTER.RANKINGS.REPORT_GITHUB")}
@@ -199,7 +199,7 @@ function PublishedTestRow(props: {
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <RankPill rank={props.rank} />
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {t("MODEL_TESTER.DETAIL.SUBMITTED_BY", {
               who:
                 props.row.submitterUsername ??
@@ -212,7 +212,7 @@ function PublishedTestRow(props: {
             href={githubReportUrl(props.host, props.model)}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             <Icon name="brand-github" className="size-3.5" />
             {t("MODEL_TESTER.DETAIL.REPORT")}
@@ -226,7 +226,7 @@ function PublishedTestRow(props: {
           onDelete={props.mine ? props.onDelete : undefined}
         />
       ) : (
-        <p className="text-muted-foreground bg-card rounded-lg border px-5 py-4 text-sm">
+        <p className="rounded-lg border bg-card px-5 py-4 text-sm text-muted-foreground">
           {t("MODEL_TESTER.DETAIL.LOADING")}
         </p>
       )}

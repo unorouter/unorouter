@@ -150,7 +150,7 @@ export function Footer() {
             : "sponsored nofollow noopener noreferrer"
         }
         tabIndex={isDup ? -1 : undefined}
-        className="text-foreground/50 hover:text-foreground/70 shrink-0 text-xs whitespace-nowrap transition-colors"
+        className="shrink-0 text-xs whitespace-nowrap text-foreground/50 transition-colors hover:text-foreground/70"
       >
         {item.label}
       </NextLink>
@@ -204,10 +204,10 @@ export function Footer() {
   ] as const;
 
   return (
-    <footer className="bg-footer relative overflow-hidden rounded-t-3xl border-t md:rounded-t-[4rem]">
+    <footer className="relative overflow-hidden rounded-t-3xl border-t bg-footer md:rounded-t-[4rem]">
       <div className="absolute inset-0 -z-10">
-        <div className="bg-primary/30 dark:bg-primary/10 absolute bottom-0 left-0 h-64 w-64 rounded-full blur-3xl"></div>
-        <div className="bg-primary/30 dark:bg-primary/10 absolute top-1/4 right-0 h-72 w-72 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-primary/30 blur-3xl dark:bg-primary/10"></div>
+        <div className="absolute top-1/4 right-0 h-72 w-72 rounded-full bg-primary/30 blur-3xl dark:bg-primary/10"></div>
       </div>
       <div className="mx-auto max-w-6xl px-5 pt-16 pb-8">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-5">
@@ -216,7 +216,7 @@ export function Footer() {
               <LogoImage alt="" />
               <CompanyName className="text-2xl" />
             </div>
-            <p className="text-foreground/70 mx-auto mb-6 max-w-md md:mx-0">
+            <p className="mx-auto mb-6 max-w-md text-foreground/70 md:mx-0">
               {t("FOOTER.DESCRIPTION")}
             </p>
             <div className="flex justify-center space-x-3 md:justify-start">
@@ -228,7 +228,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-background hover:bg-muted rounded-full p-2 transition-colors"
+                      className="rounded-full bg-background p-2 transition-colors hover:bg-muted"
                       aria-label={social.label}
                     >
                       <Icon name={social.icon} className="h-5 w-5" />
@@ -250,7 +250,7 @@ export function Footer() {
                       pathname: "/docs/integrations/[slug]",
                       params: { slug: "janitor-ai" },
                     }}
-                    className="text-foreground/70 hover:text-foreground transition-colors"
+                    className="text-foreground/70 transition-colors hover:text-foreground"
                   >
                     {t("DOCS.JANITOR_AI.BADGE")}
                   </Link>
@@ -261,7 +261,7 @@ export function Footer() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-foreground/70 hover:text-foreground inline-flex items-center justify-center gap-2 transition-colors md:justify-start"
+                      className="inline-flex items-center justify-center gap-2 text-foreground/70 transition-colors hover:text-foreground md:justify-start"
                     >
                       <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
                       {t(item.key)}
@@ -281,7 +281,7 @@ export function Footer() {
 
           <div className="col-span-1 text-center md:text-left">
             <h2 className="mb-4 font-semibold">{t("FOOTER.CONTACT_TITLE")}</h2>
-            <div className="text-foreground/70 space-y-2 text-sm">
+            <div className="space-y-2 text-sm text-foreground/70">
               <p>{t("FOOTER.CONTACT_SUBTITLE")}</p>
               <NextLink
                 href={`mailto:${env.supportEmail}`}
@@ -299,7 +299,7 @@ export function Footer() {
             under Google's link spam policy; `follow` badges are the exceptions whose
             directory delists on a nofollow link. */}
         {isHome && (
-          <div className="border-muted/50 space-y-4 border-t pt-8 pb-4">
+          <div className="space-y-4 border-t border-muted/50 pt-8 pb-4">
             {badgeRows.map((row, rowIndex) => (
               <div
                 key={rowIndex}
@@ -329,16 +329,16 @@ export function Footer() {
                     </div>
                   )}
                 </div>
-                <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-24 bg-linear-to-r to-transparent" />
-                <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-24 bg-linear-to-l to-transparent" />
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-linear-to-r from-background to-transparent" />
+                <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-linear-to-l from-background to-transparent" />
               </div>
             ))}
           </div>
         )}
 
-        <div className="border-muted/50 relative border-t pt-8">
-          <div className="via-primary/70 absolute top-0 left-1/2 h-px w-1/2 -translate-x-1/2 bg-linear-to-r from-transparent to-transparent"></div>
-          <div className="text-foreground/70 relative flex items-center justify-center text-sm">
+        <div className="relative border-t border-muted/50 pt-8">
+          <div className="absolute top-0 left-1/2 h-px w-1/2 -translate-x-1/2 bg-linear-to-r from-transparent via-primary/70 to-transparent"></div>
+          <div className="relative flex items-center justify-center text-sm text-foreground/70">
             <p className="text-center" suppressHydrationWarning>
               {t("FOOTER.COPYRIGHT", {
                 year:
@@ -351,7 +351,7 @@ export function Footer() {
               type="button"
               onClick={() => setBreakoutOpen(true)}
               aria-label={t("FOOTER.EASTER_EGG_LABEL")}
-              className="text-foreground/60 hover:text-primary absolute right-0 font-mono text-xs leading-none transition-colors"
+              className="absolute right-0 font-mono text-xs leading-none text-foreground/60 transition-colors hover:text-primary"
             >
               ▞
             </button>

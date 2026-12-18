@@ -38,11 +38,11 @@ export function CCSwitchSetup(props: CCSwitchSetupProps) {
       <h2 className="mb-4 text-2xl font-semibold" id="cc-switch-setup">
         {t("DOCS.SETUP.TITLE")}
       </h2>
-      <p className="text-muted-foreground mb-6 text-sm">
+      <p className="mb-6 text-sm text-muted-foreground">
         {t("DOCS.SETUP.DESC")}
       </p>
 
-      <div className="border-border bg-card rounded-lg border p-6">
+      <div className="rounded-lg border border-border bg-card p-6">
         <a
           href={deepLink}
           className="block"
@@ -64,7 +64,7 @@ export function CCSwitchSetup(props: CCSwitchSetupProps) {
         </a>
 
         {!token.isLoggedIn && (
-          <p className="text-muted-foreground mt-3 flex items-center gap-1.5 text-xs">
+          <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
             <Icon name="key" className="size-3" />
             <Link href="/login" className="text-primary underline">
               {t("DOCS.SETUP.LOGIN_REQUIRED")}
@@ -76,9 +76,9 @@ export function CCSwitchSetup(props: CCSwitchSetupProps) {
           <div className="mt-3 flex items-center gap-2">
             <Icon
               name="key"
-              className="text-muted-foreground size-3.5 shrink-0"
+              className="size-3.5 shrink-0 text-muted-foreground"
             />
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {t("DOCS.GENERATE_API_KEY_DESC")}
             </span>
             <Button
@@ -101,13 +101,13 @@ export function CCSwitchSetup(props: CCSwitchSetupProps) {
         {showInstall && (
           <div
             ref={installRef}
-            className="animate-in fade-in slide-in-from-top-2 mt-3 flex items-center gap-2"
+            className="mt-3 flex animate-in items-center gap-2 fade-in slide-in-from-top-2"
           >
             <Icon
               name="circle-alert"
-              className="text-muted-foreground size-3.5 shrink-0"
+              className="size-3.5 shrink-0 text-muted-foreground"
             />
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {t("DOCS.SETUP.NO_APP")}
             </span>
             <Button
@@ -131,7 +131,7 @@ export function CCSwitchSetup(props: CCSwitchSetupProps) {
         )}
 
         <div className="mt-6">
-          <p className="text-muted-foreground mb-2 text-sm font-medium">
+          <p className="mb-2 text-sm font-medium text-muted-foreground">
             {t("DOCS.SETUP.CLI_ALT")}
           </p>
           {props.cliCodeBlock}

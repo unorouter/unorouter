@@ -25,7 +25,12 @@ import {
 } from "@/lib/db/client/client";
 
 export type TransferStage =
-  "export" | "encrypt" | "upload" | "download" | "decrypt" | "import";
+  | "export"
+  | "encrypt"
+  | "upload"
+  | "download"
+  | "decrypt"
+  | "import";
 
 export type SentTransfer = {
   code: string;

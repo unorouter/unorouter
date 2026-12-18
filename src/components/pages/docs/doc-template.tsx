@@ -89,17 +89,17 @@ export async function DocIndexTemplate(props: {
                   <Link
                     key={doc.slug}
                     href={doc.href}
-                    className="border-border hover:bg-muted/50 group rounded-lg border p-4 transition-colors"
+                    className="group rounded-lg border border-border p-4 transition-colors hover:bg-muted/50"
                   >
                     <div className="flex items-start gap-3">
-                      <div className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
+                      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <Icon name={doc.iconName} className="size-4" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-foreground font-medium">
+                        <div className="font-medium text-foreground">
                           {t(docKey(doc.i18nPrefix, "TITLE"), APP_VALUES)}
                         </div>
-                        <p className="text-muted-foreground mt-1 text-sm">
+                        <p className="mt-1 text-sm text-muted-foreground">
                           {t(docKey(doc.i18nPrefix, "SUBTITLE"), APP_VALUES)}
                         </p>
                       </div>
@@ -140,7 +140,7 @@ async function DocTemplate(props: {
     <TOCLayout toc={toc}>
       <div className="mx-auto max-w-3xl px-6 py-16">
         <div className="mb-6 flex justify-center">
-          <div className="bg-primary/10 text-primary flex size-16 items-center justify-center rounded-2xl">
+          <div className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <Icon name={doc.iconName} className="size-8" />
           </div>
         </div>
@@ -152,7 +152,7 @@ async function DocTemplate(props: {
 
         {props.children}
 
-        <nav className="border-border mt-16 flex justify-between gap-3 border-t pt-8">
+        <nav className="mt-16 flex justify-between gap-3 border-t border-border pt-8">
           {prev ? (
             <Button
               nativeButton={false}

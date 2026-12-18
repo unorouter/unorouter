@@ -32,7 +32,7 @@ export function GroupShell(props: {
   return (
     <SidebarGroup className="py-1">
       <Collapsible defaultOpen={props.defaultOpen ?? true}>
-        <CollapsibleTrigger className="text-foreground group/ct flex w-full items-center justify-between px-2 py-1.5 font-mono text-xs font-medium uppercase">
+        <CollapsibleTrigger className="group/ct flex w-full items-center justify-between px-2 py-1.5 font-mono text-xs font-medium text-foreground uppercase">
           <span>{props.label}</span>
           <Icon
             name="chevron-down"
@@ -170,7 +170,7 @@ export function ContextGroup(props: {
             props.onChange(CONTEXT_STEPS[Array.isArray(v) ? v[0] : v] ?? 0)
           }
         />
-        <div className="text-muted-foreground mt-2 flex justify-between font-mono text-[10px]">
+        <div className="mt-2 flex justify-between font-mono text-[10px] text-muted-foreground">
           <span>{t("MODELS.FILTER.MIN")}</span>
           <span>
             {props.value > 0
@@ -209,7 +209,7 @@ export function PriceGroup(props: {
           value={props.value}
           onValueChange={(v) => props.onChange(Array.isArray(v) ? v[0] : v)}
         />
-        <div className="text-muted-foreground mt-2 flex items-center justify-between font-mono text-[10px]">
+        <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-muted-foreground">
           <span>$0</span>
           <div className="flex items-center gap-1">
             <span>$</span>
@@ -222,7 +222,7 @@ export function PriceGroup(props: {
               value={props.value >= PRICE_MAX ? "" : props.value}
               placeholder={t("MODELS.FILTER.ANY")}
               onChange={(e) => commitMax(e.target.value)}
-              className="border-input focus-visible:ring-ring/50 w-16 [appearance:textfield] rounded-md border bg-transparent px-1.5 py-0.5 text-right font-mono text-[10px] tabular-nums outline-none focus-visible:ring-2 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="w-16 [appearance:textfield] rounded-md border border-input bg-transparent px-1.5 py-0.5 text-right font-mono text-[10px] tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
           </div>
         </div>
@@ -263,7 +263,7 @@ export function ModelAgeGroup(props: {
             props.onChange(AGE_STEPS_DAYS[Array.isArray(v) ? v[0] : v] ?? 0)
           }
         />
-        <div className="text-muted-foreground mt-2 flex justify-between font-mono text-[10px]">
+        <div className="mt-2 flex justify-between font-mono text-[10px] text-muted-foreground">
           <span>{t("MODELS.FILTER.ANY")}</span>
           <span>{ageLabel(props.value)}</span>
         </div>

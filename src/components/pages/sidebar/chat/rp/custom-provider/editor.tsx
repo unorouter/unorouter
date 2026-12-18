@@ -208,7 +208,7 @@ export function CustomProviderEditor(props: Props) {
           open={advancedOpen || form.watch("proxy")}
           onOpenChange={setAdvancedOpen}
         >
-          <CollapsibleTrigger className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-xs">
+          <CollapsibleTrigger className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
             <Icon
               name={
                 advancedOpen || form.watch("proxy")
@@ -233,7 +233,7 @@ export function CustomProviderEditor(props: Props) {
           <span className="text-sm font-medium">
             {t("CHAT.CUSTOM_PROVIDER.MODELS")}
           </span>
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {t("CHAT.CUSTOM_PROVIDER.MODELS_HINT")}
           </span>
         </div>

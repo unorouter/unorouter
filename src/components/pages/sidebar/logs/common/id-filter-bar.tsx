@@ -11,8 +11,8 @@ export function LogsEmptyState() {
   const t = useTranslations();
   return (
     <div className="flex flex-col items-center gap-3">
-      <Icon name="scroll-text" className="text-muted-foreground h-8 w-8" />
-      <span className="text-muted-foreground text-sm">{t("LOGS.NO_LOGS")}</span>
+      <Icon name="scroll-text" className="h-8 w-8 text-muted-foreground" />
+      <span className="text-sm text-muted-foreground">{t("LOGS.NO_LOGS")}</span>
     </div>
   );
 }
@@ -52,7 +52,7 @@ export function IdFilterBar(props: {
       <div className="relative">
         <Icon
           name="search"
-          className="text-muted-foreground absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2"
+          className="absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
         />
         <Input
           value={props.idValue}

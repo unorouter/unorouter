@@ -65,7 +65,7 @@ export function CivitaiResolverField(props: Props) {
       </div>
 
       {versions && versions.length > 0 && (
-        <div className="thin-scrollbar flex max-h-48 flex-col gap-1 overflow-y-auto">
+        <div className="flex max-h-48 thin-scrollbar flex-col gap-1 overflow-y-auto">
           {versions.map((v) => {
             const isActive = props.value?.air === v.air;
             return (
@@ -87,7 +87,7 @@ export function CivitaiResolverField(props: Props) {
                   </span>
                 )}
                 {v.architecture && (
-                  <span className="text-muted-foreground shrink-0 text-[10px] uppercase">
+                  <span className="shrink-0 text-[10px] text-muted-foreground uppercase">
                     {v.architecture}
                   </span>
                 )}
@@ -98,7 +98,7 @@ export function CivitaiResolverField(props: Props) {
       )}
 
       {!versions && props.value && (
-        <div className="border-primary bg-primary/10 text-primary flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs">
+        <div className="flex items-center gap-2 rounded-md border border-primary bg-primary/10 px-2 py-1.5 text-xs text-primary">
           <span className="min-w-0 flex-1 truncate">{props.value.name}</span>
           {props.value.isInpaint && (
             <span className="shrink-0 rounded bg-amber-500/15 px-1 text-[10px] text-amber-600 dark:text-amber-400">
@@ -114,11 +114,11 @@ export function CivitaiResolverField(props: Props) {
       )}
 
       {versions && versions.length === 0 ? (
-        <div className="text-destructive text-xs">
+        <div className="text-xs text-destructive">
           {t("IMAGE.CIVITAI_FAILED")}
         </div>
       ) : !versions && !props.value ? (
-        <div className="text-muted-foreground text-xs">
+        <div className="text-xs text-muted-foreground">
           {t("IMAGE.CIVITAI_HINT")}
         </div>
       ) : null}

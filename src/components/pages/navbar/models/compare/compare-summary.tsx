@@ -280,7 +280,7 @@ export async function CompareSummary(props: {
               b: compareName(models[1]),
             })}
           </h2>
-          <div className="text-muted-foreground flex max-w-3xl flex-col gap-3 text-sm leading-relaxed">
+          <div className="flex max-w-3xl flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
             {groups.map((group) => (
               <p key={group[0]}>{group.join(sentenceGap)}</p>
             ))}
@@ -298,7 +298,7 @@ export async function CompareSummary(props: {
               <Link
                 href={modelHref(m.model_name, m.vendor)}
                 prefetch={false}
-                className="hover:text-foreground text-primary underline-offset-4 hover:underline"
+                className="text-primary underline-offset-4 hover:text-foreground hover:underline"
               >
                 {t("MODELS.COMPARE.SUMMARY.DETAILS_LINK", {
                   name: compareName(m),
@@ -320,7 +320,7 @@ export async function CompareSummary(props: {
                 <Link
                   href={compareHref([pair.x.model_name, pair.y.model_name])}
                   prefetch={false}
-                  className="border-border hover:border-primary/50 block rounded-lg border px-3 py-2 transition-colors"
+                  className="block rounded-lg border border-border px-3 py-2 transition-colors hover:border-primary/50"
                 >
                   {`${compareName(pair.x)} vs ${compareName(pair.y)}`}
                 </Link>

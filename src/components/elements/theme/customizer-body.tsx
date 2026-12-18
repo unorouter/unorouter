@@ -106,11 +106,11 @@ function Section(props: {
   children: ReactNode;
 }) {
   return (
-    <div className="ring-foreground/10 rounded-lg ring-1">
+    <div className="rounded-lg ring-1 ring-foreground/10">
       <button
         type="button"
         onClick={props.onToggle}
-        className="text-foreground flex w-full items-center justify-between px-3 py-2 text-sm font-medium"
+        className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium text-foreground"
       >
         {props.label}
         <Icon
@@ -298,10 +298,10 @@ export function ThemeCustomizerBody() {
           (g) => (
             <div key={g.group} className="flex flex-col gap-2.5">
               <div className="px-1 pt-2">
-                <div className="text-foreground text-xs font-medium">
+                <div className="text-xs font-medium text-foreground">
                   {t(g.labelKey)}
                 </div>
-                <div className="text-muted-foreground text-[11px]">
+                <div className="text-[11px] text-muted-foreground">
                   {t(g.hintKey)}
                 </div>
               </div>
@@ -334,7 +334,7 @@ export function ThemeCustomizerBody() {
   return (
     <Card
       data-theme-editor
-      className="bg-overlay relative isolate flex h-full max-h-full min-h-0 flex-col gap-0 rounded-2xl shadow-xl backdrop-blur-xl"
+      className="relative isolate flex h-full max-h-full min-h-0 flex-col gap-0 rounded-2xl bg-overlay shadow-xl backdrop-blur-xl"
     >
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
         <CardTitle className="shrink-0 text-sm">{t("THEME.TITLE")}</CardTitle>
@@ -395,7 +395,7 @@ export function ThemeCustomizerBody() {
               ))}
             </TabsList>
           </Tabs>
-          <p className="text-muted-foreground px-1 text-[11px]">
+          <p className="px-1 text-[11px] text-muted-foreground">
             {t(
               editor.scope === "app"
                 ? "THEME.SCOPE_HINT_APP"

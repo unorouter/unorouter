@@ -16,7 +16,7 @@ export function Highlight(props: Props) {
       addDefaultStyles={false}
       showLanguage={false}
       defaultColor="light-dark()"
-      className="[&_pre]:border-border/50 [&_pre]:bg-muted/30 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:p-3 [&_pre]:text-xs [&_pre]:leading-relaxed"
+      className="[&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border/50 [&_pre]:bg-muted/30 [&_pre]:p-3 [&_pre]:text-xs [&_pre]:leading-relaxed"
     >
       {props.code}
     </ShikiHighlighter>

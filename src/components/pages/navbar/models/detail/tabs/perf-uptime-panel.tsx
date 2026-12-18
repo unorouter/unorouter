@@ -29,7 +29,7 @@ export function PerfUptimePanel(props: { modelName: string; theme: Theme }) {
   const win = WINDOWS[key];
 
   const toggle = (
-    <div className="border-border inline-flex overflow-hidden rounded-md border">
+    <div className="inline-flex overflow-hidden rounded-md border border-border">
       {WINDOW_KEYS.map((k) => (
         <button
           key={k}

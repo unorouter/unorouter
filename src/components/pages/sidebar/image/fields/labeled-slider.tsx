@@ -26,7 +26,7 @@ export function LabeledSlider(props: Props) {
   const shown = props.format ? props.format(props.value) : String(props.value);
   return (
     <div>
-      <div className="text-muted-foreground mb-1 flex items-center justify-between text-xs">
+      <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
         {props.labelSlot ?? <Label>{props.label}</Label>}
         <span className="tabular-nums">{shown}</span>
       </div>

@@ -61,7 +61,7 @@ export function LorebookEntries(props: { lorebookId: string }) {
   return (
     <Card className="flex flex-col gap-3 p-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-foreground text-lg font-medium">
+        <h2 className="text-lg font-medium text-foreground">
           {t("RP.LOREBOOK_ENTRIES_TITLE")}
         </h2>
         <div className="flex items-center gap-2">
@@ -116,7 +116,7 @@ export function LorebookEntries(props: { lorebookId: string }) {
           }
           renderItem={(e, handle) => (
             <Card
-              className="hover:bg-accent flex cursor-pointer flex-row items-start gap-2 p-3 transition-colors"
+              className="flex cursor-pointer flex-row items-start gap-2 p-3 transition-colors hover:bg-accent"
               onClick={() => {
                 setEditingId(e.id);
               }}
@@ -125,7 +125,7 @@ export function LorebookEntries(props: { lorebookId: string }) {
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-center gap-1.5">
                   {e.constant && (
-                    <span className="bg-primary/15 text-primary inline-flex shrink-0 items-center rounded-full px-1.5 py-0.5 text-[10px] font-medium">
+                    <span className="inline-flex shrink-0 items-center rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-medium text-primary">
                       {t("RP.LOREBOOK_ENTRY_CONSTANT")}
                     </span>
                   )}
@@ -137,7 +137,7 @@ export function LorebookEntries(props: { lorebookId: string }) {
                           t("RP.LOREBOOK_ENTRY_NO_KEYS"))}
                   </span>
                 </div>
-                <span className="text-muted-foreground line-clamp-2 text-xs">
+                <span className="line-clamp-2 text-xs text-muted-foreground">
                   {e.content}
                 </span>
               </div>

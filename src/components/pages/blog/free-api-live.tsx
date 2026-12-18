@@ -48,7 +48,7 @@ export async function FreeModelsLive(props: { match?: RegExp }) {
               <Link
                 href={modelHref(m.model_name, m.vendor)}
                 prefetch={false}
-                className="hover:bg-muted/50 inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs transition-colors hover:bg-muted/50"
               >
                 <VendorIcon vendor={m.icon || m.vendor} size={16} />
                 {m.model_name}
@@ -59,7 +59,7 @@ export async function FreeModelsLive(props: { match?: RegExp }) {
       ) : (
         <p className="text-sm">{t("BLOG.FREE_LIVE.NONE", APP_VALUES)}</p>
       )}
-      <p className="text-muted-foreground mt-3 text-xs">
+      <p className="mt-3 text-xs text-muted-foreground">
         {t.rich("BLOG.FREE_LIVE.NOTE", {
           ...APP_VALUES,
           models: (chunks) => (

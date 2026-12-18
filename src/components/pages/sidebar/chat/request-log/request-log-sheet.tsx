@@ -42,7 +42,7 @@ export function RequestLogSheet(props: {
   const trimmedNote = !!row &&
     (row.finalMessages == null ||
       (Array.isArray(row.finalMessages) && row.finalMessages.length === 0)) && (
-      <p className="text-muted-foreground mb-2 text-xs italic">
+      <p className="mb-2 text-xs text-muted-foreground italic">
         {t("CHAT.REQUEST_LOG.TRIMMED")}
       </p>
     );
@@ -136,7 +136,7 @@ export function RequestLogSheet(props: {
         </SheetHeader>
 
         {!row ? (
-          <div className="text-muted-foreground p-4 text-sm">
+          <div className="p-4 text-sm text-muted-foreground">
             {t("CHAT.REQUEST_LOG.NO_LOG")}
           </div>
         ) : (
@@ -165,21 +165,21 @@ export function RequestLogSheet(props: {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="upstream" className="min-h-0 overflow-auto">
-              <p className="text-muted-foreground mb-2 text-xs">
+              <p className="mb-2 text-xs text-muted-foreground">
                 {t("CHAT.REQUEST_LOG.TAB_UPSTREAM_HINT")}
               </p>
               {trimmedNote}
               <Highlight code={formatJson(upstreamBody)} />
             </TabsContent>
             <TabsContent value="system" className="min-h-0 overflow-auto">
-              <p className="text-muted-foreground mb-2 text-xs">
+              <p className="mb-2 text-xs text-muted-foreground">
                 {t("CHAT.REQUEST_LOG.TAB_SYSTEM_HINT")}
               </p>
               {trimmedNote}
               <Highlight code={row.assembledSystem ?? ""} language="markdown" />
             </TabsContent>
             <TabsContent value="final" className="min-h-0 overflow-auto">
-              <p className="text-muted-foreground mb-2 text-xs">
+              <p className="mb-2 text-xs text-muted-foreground">
                 {t("CHAT.REQUEST_LOG.TAB_FINAL_HINT")}
               </p>
               {trimmedNote}
@@ -189,13 +189,13 @@ export function RequestLogSheet(props: {
               <Highlight code={formatJson(row.responseHeaders)} />
             </TabsContent>
             <TabsContent value="request" className="min-h-0 overflow-auto">
-              <p className="text-muted-foreground mb-2 text-xs">
+              <p className="mb-2 text-xs text-muted-foreground">
                 {t("CHAT.REQUEST_LOG.TAB_REQUEST_HINT")}
               </p>
               <Highlight code={formatJson(row.requestBody)} />
             </TabsContent>
             <TabsContent value="sent" className="min-h-0 overflow-auto">
-              <p className="text-muted-foreground mb-2 text-xs">
+              <p className="mb-2 text-xs text-muted-foreground">
                 {t("CHAT.REQUEST_LOG.TAB_SENT_HINT")}
               </p>
               <Highlight code={formatJson(row.sent)} />

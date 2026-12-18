@@ -94,7 +94,8 @@ spec:
             - { name: REDIS_MASTER_NAME, value: newapi }
             - { name: REDIS_USERNAME, value: app }
             - name: REDIS_PASSWORD
-              valueFrom: { secretKeyRef: { name: newapi-redis, key: APP_PASSWORD } }
+              valueFrom:
+                { secretKeyRef: { name: newapi-redis, key: APP_PASSWORD } }
           ports:
             - containerPort: 3000
           # readiness gates traffic on deps (db/upstream); generous timeout, deps can be slow

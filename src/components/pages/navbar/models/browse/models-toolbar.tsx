@@ -33,7 +33,7 @@ export function SearchInput(props: {
     <div className={props.className}>
       <Icon
         name="search"
-        className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+        className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
       />
       <Input
         placeholder={props.placeholder}
@@ -60,7 +60,7 @@ export function ResetFiltersButton(props: {
       <Icon name="filter-x" className="h-4 w-4 lg:mr-1.5" />
       <span className="hidden lg:inline">{t("MODELS.FILTER.RESET")}</span>
       {props.activeFilterCount > 0 && (
-        <span className="bg-background/25 ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-none font-semibold">
+        <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-background/25 px-1 text-[10px] leading-none font-semibold">
           {props.activeFilterCount}
         </span>
       )}
@@ -79,7 +79,7 @@ export function ModelsToolbar(props: {
       <h1 className="mr-2 basis-full text-lg font-semibold tracking-tight @5xl:basis-auto">
         {t("MODELS.TITLE")}
       </h1>
-      <p className="text-muted-foreground sr-only">{t("MODELS.SUBTITLE")}</p>
+      <p className="sr-only text-muted-foreground">{t("MODELS.SUBTITLE")}</p>
       <div className="ml-auto flex flex-1 items-center justify-end gap-2">
         {props.showReset && (
           <ResetFiltersButton

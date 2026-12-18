@@ -216,11 +216,11 @@ export function CharacterEditor(props: Props) {
           label={t("RP.CHARACTER_FIRST_MESSAGE")}
           rows={4}
         />
-        <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
-          <div className="text-foreground text-xs font-medium tracking-wide uppercase">
+        <div className="flex flex-col gap-3 rounded-lg border border-border/40 p-3">
+          <div className="text-xs font-medium tracking-wide text-foreground uppercase">
             {t("RP.CHARACTER_ALT_GREETINGS_TITLE")}
           </div>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("RP.CHARACTER_ALT_GREETINGS_HINT")}
           </p>
           {greetings.map((row, index) => (
@@ -288,7 +288,7 @@ export function CharacterEditor(props: Props) {
           render={(r) => (
             <FormItem>
               <FormLabel>{t("CHAT.VOICE.CHARACTER_VOICE")}</FormLabel>
-              <p className="text-muted-foreground text-[11px]">
+              <p className="text-[11px] text-muted-foreground">
                 {t("CHAT.VOICE.CHARACTER_VOICE_HINT")}
               </p>
               <VoicePicker
@@ -306,7 +306,7 @@ export function CharacterEditor(props: Props) {
             <FormItem>
               <div className="flex items-center justify-between gap-2">
                 <FormLabel>{t("CHAT.VOICE.CHARACTER_SPEED")}</FormLabel>
-                <span className="text-muted-foreground text-xs tabular-nums">
+                <span className="text-xs text-muted-foreground tabular-nums">
                   {r.field.value > 0
                     ? `${r.field.value.toFixed(1)}x`
                     : t("CHAT.VOICE.CHARACTER_SPEED_DEFAULT")}
@@ -352,11 +352,11 @@ export function CharacterEditor(props: Props) {
           shape="banner"
           {...background.field}
         />
-        <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
-          <div className="text-foreground text-xs font-medium tracking-wide uppercase">
+        <div className="flex flex-col gap-3 rounded-lg border border-border/40 p-3">
+          <div className="text-xs font-medium tracking-wide text-foreground uppercase">
             {t("RP.CHARACTER_ASSETS_TITLE")}
           </div>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("RP.CHARACTER_ASSETS_HINT")}
           </p>
           {rows.map((row) => (
@@ -397,11 +397,11 @@ export function CharacterEditor(props: Props) {
             }}
           />
         </div>
-        <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
-          <div className="text-foreground text-xs font-medium tracking-wide uppercase">
+        <div className="flex flex-col gap-3 rounded-lg border border-border/40 p-3">
+          <div className="text-xs font-medium tracking-wide text-foreground uppercase">
             {t("RP.CHARACTER_ACTIVATION_TITLE")}
           </div>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-xs text-muted-foreground">
             {t("RP.CHARACTER_ACTIVATION_HINT")}
           </p>
           <MyFormSwitch
@@ -451,7 +451,7 @@ function AssetRowItem(props: {
   const preview = props.row.dataUrl ?? existingSrc;
   return (
     <div className="flex items-center gap-2">
-      <div className="border-border/40 bg-muted relative size-12 shrink-0 overflow-hidden rounded border">
+      <div className="relative size-12 shrink-0 overflow-hidden rounded border border-border/40 bg-muted">
         {preview ? (
           // eslint-disable-next-line @next/next/no-img-element -- local data-URL preview
           <img src={preview} alt="" className="h-full w-full object-cover" />
@@ -459,7 +459,7 @@ function AssetRowItem(props: {
           <button
             type="button"
             onClick={props.onPick}
-            className="text-muted-foreground flex h-full w-full items-center justify-center"
+            className="flex h-full w-full items-center justify-center text-muted-foreground"
           >
             <Icon name="image" className="size-4" />
           </button>

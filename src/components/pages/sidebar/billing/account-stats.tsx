@@ -53,10 +53,10 @@ export function AccountStats() {
   ];
 
   return (
-    <div className="border-border border">
+    <div className="border border-border">
       <div className="flex flex-wrap items-start justify-between gap-4 p-5">
         <div className="min-w-0">
-          <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
+          <span className="block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {t("BILLING.CURRENT_BALANCE")}
           </span>
           {isLoading ? (
@@ -69,24 +69,24 @@ export function AccountStats() {
             </span>
           )}
           {isCritical && (
-            <span className="text-destructive mt-2 block font-mono text-xs">
+            <span className="mt-2 block font-mono text-xs text-destructive">
               {t("BILLING.BALANCE.LOW")}
             </span>
           )}
         </div>
         <div className="min-w-0 text-right">
-          <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
+          <span className="block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {t("BILLING.ACCOUNT")}
           </span>
           {isLoading ? (
             <Skeleton className="mt-1 ml-auto h-5 w-32" />
           ) : (
             <>
-              <span className="text-foreground block truncate text-base font-semibold">
+              <span className="block truncate text-base font-semibold text-foreground">
                 {user?.display_name || user?.username}
               </span>
               {user && (
-                <span className="text-muted-foreground flex justify-end gap-2 font-mono text-xs tabular-nums">
+                <span className="flex justify-end gap-2 font-mono text-xs text-muted-foreground tabular-nums">
                   {user.display_name && user.display_name !== user.username && (
                     <span className="truncate select-all">{user.username}</span>
                   )}
@@ -98,9 +98,9 @@ export function AccountStats() {
         </div>
       </div>
 
-      <div className="bg-border grid grid-cols-1 gap-px border-t md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-px border-t bg-border md:grid-cols-2">
         {secondary.map((stat, i) => (
-          <div key={i} className="bg-background flex items-center gap-3 p-4">
+          <div key={i} className="flex items-center gap-3 bg-background p-4">
             <div
               className="flex h-8 w-8 shrink-0 items-center justify-center"
               style={{ color: stat.color }}
@@ -108,13 +108,13 @@ export function AccountStats() {
               {stat.icon}
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
+              <span className="block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
                 {stat.label}
               </span>
               {isLoading ? (
                 <Skeleton className="mt-1 h-5 w-20" />
               ) : (
-                <span className="text-foreground block text-base font-bold tracking-tight tabular-nums">
+                <span className="block text-base font-bold tracking-tight text-foreground tabular-nums">
                   {stat.value}
                 </span>
               )}
