@@ -85,6 +85,7 @@ function parseRewards(raw: unknown): RewardsResponse | null {
 
 async function fetchRewards(): Promise<RewardsResponse> {
   try {
+    // fetch-ok: internal bot URL from server env
     const res = await fetch(`${serverEnv.botInternalUrl}/rewards`);
     if (!res.ok) throw new Error(`bot /rewards returned ${res.status}`);
     const parsed = parseRewards(await res.json());

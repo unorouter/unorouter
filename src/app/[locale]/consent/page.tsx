@@ -35,6 +35,7 @@ type ConsentSearchParams = {
 async function fetchAuthRequestInfo(
   id: string,
 ): Promise<AuthRequestInfo | null> {
+  // fetch-ok: public API origin from env with an encoded id
   const res = await fetch(
     `${env.apiUrl}/oauth/v1/authorize/info?id=${encodeURIComponent(id)}`,
     { cache: "no-store" },

@@ -43,6 +43,7 @@ async function fetchJson<T>(
 ): Promise<T | null> {
   try {
     const cacheOpts = init?.cache ? {} : THIRTY_DAY_CACHE;
+    // fetch-ok: only called with the constant leaderboard URLs above
     const res = await fetch(url, {
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       headers: { "User-Agent": "unorouter-benchmarks", ...init?.headers },

@@ -45,6 +45,7 @@ export async function forwardChatCompletions(args: {
   delete wire.group;
 
   const abort = new AbortController();
+  // fetch-ok: gateway base URL with a constant endpoint path
   const upstreamPromise = fetch(
     `${upstreamApiUrl}${API_ENDPOINTS.chatCompletions}`,
     {

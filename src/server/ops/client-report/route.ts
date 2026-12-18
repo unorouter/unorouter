@@ -31,6 +31,7 @@ export const clientReportRoute = new Elysia({ prefix: "/client-report" }).post(
     if (h.get("sec-gpc") === "1" || BOT.test(h.get("user-agent") ?? ""))
       return status(204);
     if (!dsn || !ourProject(body)) return status(403);
+    // fetch-ok: GlitchTip host from server env, project checked against our DSN
     const res = await fetch(
       `${serverEnv.glitchtipUrl}/api${dsn.pathname}/envelope/?sentry_key=${dsn.username}&sentry_version=7`,
       {

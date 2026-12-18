@@ -31,6 +31,21 @@
       "rules": {
         "unorouter/no-sqlocal-transaction": "error"
       }
+    },
+    {
+      "files": [
+        "src/server/**",
+        "src/app/**",
+        "src/lib/config/**",
+        "src/lib/db/server/**",
+        "src/lib/api/**",
+        "src/lib/custom-fetch.ts",
+        "src/proxy.ts",
+        "src/instrumentation.ts"
+      ],
+      "rules": {
+        "unorouter/no-unguarded-fetch": "error"
+      }
     }
   ]
 }

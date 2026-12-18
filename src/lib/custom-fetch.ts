@@ -110,6 +110,7 @@ export const customFetch = async <T>(
       ? ""
       : await getServerHeader("user-agent");
 
+  // fetch-ok: generated client paths on the gateway base URL
   const res = await fetch(new URL(url, upstreamApiUrl).toString(), {
     ...options,
     credentials: "include",

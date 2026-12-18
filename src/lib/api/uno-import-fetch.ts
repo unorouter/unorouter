@@ -7,6 +7,7 @@ export async function unoImportFetch<T>(
 ): Promise<T> {
   let res: Response;
   try {
+    // fetch-ok: card import service URL from env with generated paths
     res = await fetch(`${env.cardsUrl}${url}`, {
       ...init,
       headers: { ...init?.headers, "content-type": "application/json" },
