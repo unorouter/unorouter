@@ -81,14 +81,6 @@ export function useBillingActions() {
   const creemFeePercent = topUpInfo?.creem_fee_percent ?? 0;
   const creemFeeThreshold = topUpInfo?.creem_fee_threshold ?? 0;
 
-  const availableMethods: PaymentMethod[] = [];
-  if (enableCard) availableMethods.push("card");
-  // With Creem off the card tab already runs on Stripe, a second tab would repeat it.
-  if (enableStripe && enableCreem) availableMethods.push("stripe");
-  if (enablePayPal) availableMethods.push("paypal");
-  if (enableCrypto) availableMethods.push("crypto");
-  if (enableDigistore) availableMethods.push("digistore");
-
   // The cookie is client only, so the server snapshot is false and hydration matches.
   const partnerCookie = useSyncExternalStore(
     noopSubscribe,
@@ -103,11 +95,20 @@ export function useBillingActions() {
       safeJsonParse<{ creem_affiliate_code?: string }>(authUser?.setting, {})
         .creem_affiliate_code,
     );
+  // A partner only earns on the Creem card rail, so a partner buyer gets no other card checkout. Crypto stays for those without a card.
+  const partnerCardOnly = fromPartner && enableCreem;
 
-  // Pix and UPI buyers would not look for them under "card". A partner only
-  // earns on the Creem card rail, so a visitor from a partner link starts there.
+  const availableMethods: PaymentMethod[] = [];
+  if (enableCard) availableMethods.push("card");
+  // With Creem off the card tab already runs on Stripe, a second tab would repeat it.
+  if (enableStripe && enableCreem && !partnerCardOnly)
+    availableMethods.push("stripe");
+  if (enablePayPal && !partnerCardOnly) availableMethods.push("paypal");
+  if (enableCrypto) availableMethods.push("crypto");
+  if (enableDigistore && !partnerCardOnly) availableMethods.push("digistore");
+
+  // Pix and UPI buyers would not look for them under "card".
   const preferStripe =
-    !fromPartner &&
     (locale === "pt-BR" || locale === "hi") &&
     availableMethods.includes("stripe");
   // Undefined until the offered methods are known, so the tab never flips under a click.
