@@ -57,6 +57,7 @@
     "@tanstack/react-query": "5.107.1",
     "@tanstack/react-table": "9.3.1",
     "@tanstack/react-virtual": "3.14.26",
+    "@unorouter/safe-fetch": "github:unorouter/safe-fetch#1476bef12fc9a94668ab993e4c6c9732c01c9367",
     "ai": "7.0.170",
     "ai-model-verifier": "3.16.0",
     "assistant-stream": "0.3.57",

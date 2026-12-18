@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
   },
   // Bundling satori rewrites harfbuzz's wasm path to "/ROOT" and every badge 500s.
   serverExternalPackages: ["wasmoon", "sharp", "unpdf", "satori"],
+  transpilePackages: ["@unorouter/safe-fetch"],
   // The SW route bundles with esbuild at request time, which the tracer misses.
   outputFileTracingIncludes: {
     "/sw-worker/**": [

@@ -1,5 +1,6 @@
 import { msg } from "@/lib/config/constants";
-import { FetchRefusedError, safeFetchFollow } from "@/lib/config/safe-fetch";
+import { safeFetchFollow } from "@/lib/config/safe-fetch";
+import { FetchRefusedError } from "@unorouter/safe-fetch";
 import { extractPdfText } from "@/lib/ai/chat/pipeline/pdf-extract";
 import type { FetchPageBody } from "@/lib/validation/chat";
 import { rec, safeJsonParse } from "@/lib/utils/base";

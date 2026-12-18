@@ -16,7 +16,7 @@ import { blogDomainRoute } from "@/server/blog/route";
 import { modelsDomainRoute } from "@/server/models/route";
 import { opsDomainRoute } from "@/server/ops/route";
 import { UpstreamImageError } from "@/server/ai/image/upstream";
-import { FetchRefusedError } from "@/lib/config/safe-fetch";
+import { FetchRefusedError } from "@unorouter/safe-fetch";
 import { recordServerError } from "@/server/ops/server-error";
 import { fromTypes, openapi } from "@elysiajs/openapi";
 import { APICallError, RetryError } from "ai";
