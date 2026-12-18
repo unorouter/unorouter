@@ -4549,7 +4549,9 @@
       "VOICE_ENABLED_HINT": "Lit ce chat à voix haute avec tes réglages de voix. Désactive-le pour garder ce chat silencieux.",
       "EXTRA_PERSONAS": "Autres personas dans ce chat",
       "SEARCH_PERSONAS": "Rechercher des personas",
-      "NO_PERSONAS": "Aucune persona pour l’instant."
+      "NO_PERSONAS": "Aucune persona pour l’instant.",
+      "VOICE_PRESET": "Preset de voix",
+      "VOICE_PRESET_NONE": "Réglages de voix par défaut"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Non pris en charge par tous les fournisseurs de ce modèle. Le définir n'a aucun effet.",
@@ -4847,7 +4849,14 @@
       "VOICE_NAME_HINT": "Avec un nom, cette voix est associée à ce personnage comme celles ajoutées. Les répliques sans nom de la liste l’utilisent toujours.",
       "SPEAKER_PROMPT": "Instructions pour le modèle des interlocuteurs (facultatif)",
       "SPEAKER_PROMPT_HINT": "Vos propres instructions pour le modèle des interlocuteurs, placées avant la demande fixe d’indiquer qui dit chaque réplique. Utilisez-les si un modèle refuse votre histoire.",
-      "SPEAKER_FALLBACK": "Le modèle des locuteurs n’a pas donné de réponse exploitable, les voix ont donc été attribuées par nom."
+      "SPEAKER_FALLBACK": "Le modèle des locuteurs n’a pas donné de réponse exploitable, les voix ont donc été attribuées par nom.",
+      "PRESETS": "Presets de voix",
+      "PRESET_PICK": "Charger un preset",
+      "PRESET_UPDATE": "Mettre à jour le preset",
+      "PRESET_NAME": "Nom du nouveau preset",
+      "PRESET_SAVE_NEW": "Enregistrer comme preset",
+      "PRESETS_HINT": "Choisir un preset le charge dans les réglages ci-dessous. Enregistre le formulaire pour en faire ton réglage par défaut, ou choisis un preset par chat dans ses réglages. La clé API n'est jamais stockée dans un preset.",
+      "PRESET_SAVED": "Preset de voix enregistré"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Parler en tant que"

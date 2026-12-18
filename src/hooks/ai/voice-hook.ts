@@ -6,8 +6,11 @@ import { AUTO_GROUP, NONE_VALUE } from "@/lib/config/constants";
 
 import {
   readLocalVoiceSettings,
+  toVoicePresetSettings,
   upsertLocalVoiceSettings,
+  voicePresetStore,
 } from "@/lib/db/client/data/voice";
+import { uid } from "@/lib/utils/base";
 import { queryKeys } from "@/lib/react-query/keys";
 import { useApiMutation } from "@/lib/react-query/hooks";
 import { rec, recArr, stringItems } from "@/lib/utils/base";
@@ -19,6 +22,62 @@ import {
   type VoiceSettingsForm,
 } from "@/lib/validation/voice";
 import { useQuery } from "@tanstack/react-query";
+
+function voiceRowFromForm(form: VoiceSettingsForm) {
+  return {
+    ...form,
+    apiKey: form.apiKey.trim().replace(/^Bearer\s+/i, ""),
+    voiceId: form.voiceId || null,
+    narratorVoiceId: form.narratorVoiceId || null,
+    voiceName: form.voiceName.trim() || null,
+    speakerPrompt: form.speakerPrompt.trim() || null,
+    speakerModel:
+      form.speakerModel && form.speakerModel !== NONE_VALUE
+        ? form.speakerModel
+        : null,
+    speakerGroup:
+      form.speakerGroup && form.speakerGroup !== AUTO_GROUP
+        ? form.speakerGroup
+        : null,
+  };
+}
+
+export function useVoicePresetsQuery() {
+  return useQuery({
+    queryKey: queryKeys.voicePresets(),
+    queryFn: async () => (await voicePresetStore.list()) ?? [],
+  });
+}
+
+// id null creates a preset, otherwise it overwrites that one.
+export function useSaveVoicePresetMutation() {
+  return useApiMutation({
+    mutationFn: async (args: {
+      id: string | null;
+      name: string;
+      form: VoiceSettingsForm;
+    }) => {
+      const now = dayjs().toDate();
+      const id = args.id ?? uid();
+      await voicePresetStore.upsert({
+        id,
+        name: args.name.trim(),
+        settings: toVoicePresetSettings(voiceRowFromForm(args.form)),
+        updatedAt: now,
+      });
+      return { id };
+    },
+    invalidates: [queryKeys.voicePresets()],
+    successKey: "CHAT.VOICE.PRESET_SAVED",
+  });
+}
+
+export function useDeleteVoicePresetMutation() {
+  return useApiMutation({
+    mutationFn: (id: string) => voicePresetStore.drop(id),
+    invalidates: [queryKeys.voicePresets()],
+  });
+}
 
 export function useVoiceSettingsQuery() {
   return useQuery({
@@ -43,20 +102,7 @@ export function useSaveVoiceSettingsMutation() {
       });
       const now = dayjs().toDate();
       await upsertLocalVoiceSettings({
-        ...form,
-        apiKey: form.apiKey.trim().replace(/^Bearer\s+/i, ""),
-        voiceId: form.voiceId || null,
-        narratorVoiceId: form.narratorVoiceId || null,
-        voiceName: form.voiceName.trim() || null,
-        speakerPrompt: form.speakerPrompt.trim() || null,
-        speakerModel:
-          form.speakerModel && form.speakerModel !== NONE_VALUE
-            ? form.speakerModel
-            : null,
-        speakerGroup:
-          form.speakerGroup && form.speakerGroup !== AUTO_GROUP
-            ? form.speakerGroup
-            : null,
+        ...voiceRowFromForm(form),
         createdAt: now,
         updatedAt: now,
       });

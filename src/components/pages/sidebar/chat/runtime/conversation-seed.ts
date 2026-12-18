@@ -132,6 +132,7 @@ async function seed(args: SeedArgs): Promise<void> {
     memoryEnabled: seedField("memoryEnabled"),
     imageEnabled: seedField("imageEnabled"),
     voiceEnabled: defaults.voiceEnabled ?? null,
+    voicePresetId: defaults.voicePresetId ?? null,
     utilityModel: seedField("utilityModel"),
     titleModel: seedField("titleModel"),
     titlePrompt: seedField("titlePrompt"),

@@ -4549,7 +4549,9 @@
       "VOICE_ENABLED_HINT": "Lee este chat en voz alta con tus ajustes de voz. Desactívalo para que este chat quede en silencio.",
       "EXTRA_PERSONAS": "Más personas en este chat",
       "SEARCH_PERSONAS": "Buscar personas",
-      "NO_PERSONAS": "Aún no hay personas."
+      "NO_PERSONAS": "Aún no hay personas.",
+      "VOICE_PRESET": "Preset de voz",
+      "VOICE_PRESET_NONE": "Ajustes de voz predeterminados"
     },
     "SAMPLING": {
       "UNSUPPORTED": "No soportado por todos los proveedores que sirven este modelo. Configurarlo no tiene efecto.",
@@ -4847,7 +4849,14 @@
       "VOICE_NAME_HINT": "Con un nombre, esta voz se asigna a ese personaje como las añadidas. Las líneas que no son de ningún nombre de la lista siguen usándola.",
       "SPEAKER_PROMPT": "Instrucciones para el modelo de hablantes (opcional)",
       "SPEAKER_PROMPT_HINT": "Tus propias instrucciones para el modelo de hablantes, colocadas antes de la petición fija de indicar quién dice cada línea. Úsalas si un modelo rechaza tu historia.",
-      "SPEAKER_FALLBACK": "El modelo de hablantes no dio una respuesta útil, así que las voces se asignaron por nombre."
+      "SPEAKER_FALLBACK": "El modelo de hablantes no dio una respuesta útil, así que las voces se asignaron por nombre.",
+      "PRESETS": "Presets de voz",
+      "PRESET_PICK": "Cargar un preset",
+      "PRESET_UPDATE": "Actualizar preset",
+      "PRESET_NAME": "Nombre del nuevo preset",
+      "PRESET_SAVE_NEW": "Guardar como preset",
+      "PRESETS_HINT": "Al elegir un preset se carga en los ajustes de abajo. Guarda el formulario para que sea tu predeterminado, o elige un preset por chat en sus ajustes. La clave de API nunca se guarda en un preset.",
+      "PRESET_SAVED": "Preset de voz guardado"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Hablar como"

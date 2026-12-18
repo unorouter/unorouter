@@ -4549,7 +4549,9 @@
       "VOICE_ENABLED_HINT": "Đọc to cuộc trò chuyện này theo cài đặt giọng nói của bạn. Tắt để cuộc trò chuyện này im lặng.",
       "EXTRA_PERSONAS": "Thêm persona trong cuộc trò chuyện này",
       "SEARCH_PERSONAS": "Tìm persona",
-      "NO_PERSONAS": "Chưa có persona nào."
+      "NO_PERSONAS": "Chưa có persona nào.",
+      "VOICE_PRESET": "Preset giọng nói",
+      "VOICE_PRESET_NONE": "Cài đặt giọng nói mặc định"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Không phải tất cả nhà cung cấp của mô hình này đều hỗ trợ. Đặt giá trị sẽ không có tác dụng.",
@@ -4847,7 +4849,14 @@
       "VOICE_NAME_HINT": "Khi có tên, giọng này được gán cho nhân vật đó giống các giọng đã thêm. Các câu không thuộc tên nào trong danh sách vẫn dùng giọng này.",
       "SPEAKER_PROMPT": "Hướng dẫn cho mô hình người nói (không bắt buộc)",
       "SPEAKER_PROMPT_HINT": "Hướng dẫn riêng của bạn cho mô hình người nói, đặt trước yêu cầu cố định là cho biết ai nói từng câu. Dùng khi một mô hình từ chối câu chuyện của bạn.",
-      "SPEAKER_FALLBACK": "Mô hình người nói không trả lời được, nên giọng được gán theo tên."
+      "SPEAKER_FALLBACK": "Mô hình người nói không trả lời được, nên giọng được gán theo tên.",
+      "PRESETS": "Preset giọng nói",
+      "PRESET_PICK": "Tải một preset",
+      "PRESET_UPDATE": "Cập nhật preset",
+      "PRESET_NAME": "Tên preset mới",
+      "PRESET_SAVE_NEW": "Lưu thành preset",
+      "PRESETS_HINT": "Chọn một preset sẽ tải nó vào phần cài đặt bên dưới. Lưu biểu mẫu để đặt làm mặc định, hoặc chọn preset cho từng cuộc chat trong cài đặt của nó. Khóa API không bao giờ được lưu trong preset.",
+      "PRESET_SAVED": "Đã lưu preset giọng nói"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Nói với tư cách"

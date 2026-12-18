@@ -105,6 +105,7 @@ function sharedForm(src: StreamOverrides) {
     memoryEnabled: src.memoryEnabled ?? false,
     imageEnabled: src.imageEnabled ?? false,
     voiceEnabled: src.voiceEnabled ?? true,
+    voicePresetId: src.voicePresetId ?? NONE_VALUE,
     utilityModel: src.utilityModel ?? NONE_VALUE,
     titleModel: src.titleModel ?? NONE_VALUE,
     titlePrompt: src.titlePrompt ?? "",
@@ -232,6 +233,8 @@ function sharedOverrides(data: ConversationOverridesForm) {
     memoryEnabled: data.memoryEnabled,
     imageEnabled: data.imageEnabled,
     voiceEnabled: data.voiceEnabled,
+    voicePresetId:
+      data.voicePresetId === NONE_VALUE ? null : data.voicePresetId,
     utilityModel: data.utilityModel === NONE_VALUE ? null : data.utilityModel,
     titleModel: data.titleModel === NONE_VALUE ? null : data.titleModel,
     titlePrompt: data.titlePrompt || null,

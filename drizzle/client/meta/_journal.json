@@ -211,6 +211,13 @@
       "when": 1797622276566,
       "tag": "0029_easy_alex_power",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1797622716433,
+      "tag": "0030_powerful_franklin_richards",
+      "breakpoints": true
     }
   ]
 }

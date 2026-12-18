@@ -23,10 +23,14 @@ import {
 } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import {
+  useDeleteVoicePresetMutation,
   useFishVoicesQuery,
+  useSaveVoicePresetMutation,
   useSaveVoiceSettingsMutation,
+  useVoicePresetsQuery,
   useVoiceSettingsQuery,
 } from "@/hooks/ai/voice-hook";
+import type { UseFormReturn } from "react-hook-form";
 import { useRpForm } from "@/hooks/ui/use-rp-form";
 import {
   speak,
@@ -74,6 +78,119 @@ const READ_MODE_KEYS = {
 } as const;
 
 const TEST_KEY = "voice-settings-test";
+
+// Loads a preset into the form below; saving the form makes it the default.
+// Chats pick a preset in their own settings.
+function VoicePresetBar(props: { form: UseFormReturn<VoiceSettingsForm> }) {
+  const t = useTranslations();
+  const presetsQuery = useVoicePresetsQuery();
+  const saveMut = useSaveVoicePresetMutation();
+  const deleteMut = useDeleteVoicePresetMutation();
+  const [selected, setSelected] = useState<string | null>(null);
+  const [newName, setNewName] = useState("");
+  const presets = presetsQuery.data ?? [];
+  const current = presets.find((p) => p.id === selected) ?? null;
+
+  const load = (id: string) => {
+    const preset = presets.find((p) => p.id === id);
+    if (!preset) return;
+    setSelected(id);
+    const values = props.form.getValues();
+    props.form.reset(
+      formDefaults(voiceSettingsForm, {
+        ...values,
+        ...preset.settings,
+        apiKey: values.apiKey,
+      }),
+      // The form keeps dirty fields across resets by default; a loaded preset
+      // has to replace them.
+      { keepDefaultValues: true, keepDirtyValues: false },
+    );
+  };
+
+  return (
+    <div className="border-border flex flex-col gap-2 rounded-lg border p-3">
+      <span className="text-sm font-medium">{t("CHAT.VOICE.PRESETS")}</span>
+      <div className="flex flex-wrap items-center gap-2">
+        <Select value={selected ?? ""} onValueChange={(v) => v && load(v)}>
+          <SelectTrigger className="min-w-48 flex-1">
+            <SelectValue placeholder={t("CHAT.VOICE.PRESET_PICK")}>
+              {current?.name}
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            {presets.map((p) => (
+              <SelectItem key={p.id} value={p.id}>
+                {p.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        {current && (
+          <>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={saveMut.isPending}
+              onClick={() =>
+                saveMut.mutate({
+                  id: current.id,
+                  name: current.name,
+                  form: props.form.getValues(),
+                })
+              }
+            >
+              {t("CHAT.VOICE.PRESET_UPDATE")}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() =>
+                deleteMut.mutate(current.id, {
+                  onSuccess: () => setSelected(null),
+                })
+              }
+            >
+              <Icon name="trash-2" className="size-4" />
+            </Button>
+          </>
+        )}
+      </div>
+      <div className="flex items-center gap-2">
+        <Input
+          value={newName}
+          onChange={(e) => setNewName(e.target.value)}
+          placeholder={t("CHAT.VOICE.PRESET_NAME")}
+          maxLength={100}
+          className="flex-1"
+        />
+        <Button
+          type="button"
+          size="sm"
+          disabled={!newName.trim() || saveMut.isPending}
+          onClick={() =>
+            saveMut.mutate(
+              { id: null, name: newName, form: props.form.getValues() },
+              {
+                onSuccess: (res) => {
+                  setSelected(res.id);
+                  setNewName("");
+                },
+              },
+            )
+          }
+        >
+          {t("CHAT.VOICE.PRESET_SAVE_NEW")}
+        </Button>
+      </div>
+      <p className="text-muted-foreground text-xs">
+        {t("CHAT.VOICE.PRESETS_HINT")}
+      </p>
+    </div>
+  );
+}
 
 export function VoiceSettingsPage() {
   const t = useTranslations();
@@ -144,6 +261,7 @@ export function VoiceSettingsPage() {
             {t("CHAT.VOICE.INTRO")}
           </p>
         </div>
+        <VoicePresetBar form={form} />
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit((v) => saveMut.mutate(v))}

@@ -95,6 +95,7 @@ export const queryKeys = {
   assistantChats: () => ["assistant-chats"] as const,
   jsPlugin: (id: string) => ["js-plugins", id] as const,
   voiceSettings: () => ["voice-settings"] as const,
+  voicePresets: () => ["voice-presets"] as const,
   fishVoices: (q: string, lang: string) => ["fish-voices", q, lang] as const,
 
   imageSessionLists: () => ["image-sessions"] as const,

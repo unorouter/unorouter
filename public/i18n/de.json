@@ -4549,7 +4549,9 @@
       "VOICE_ENABLED_HINT": "Diesen Chat mit deinen Stimmeinstellungen vorlesen. Ausschalten, damit dieser Chat stumm bleibt.",
       "EXTRA_PERSONAS": "Weitere Personas in diesem Chat",
       "SEARCH_PERSONAS": "Personas suchen",
-      "NO_PERSONAS": "Noch keine Personas."
+      "NO_PERSONAS": "Noch keine Personas.",
+      "VOICE_PRESET": "Stimm-Preset",
+      "VOICE_PRESET_NONE": "Standard-Stimmeinstellungen"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Wird nicht von allen Anbietern dieses Modells unterstützt. Eine Änderung hat keine Wirkung.",
@@ -4847,7 +4849,14 @@
       "VOICE_NAME_HINT": "Mit einem Namen wird diese Stimme wie die hinzugefügten dieser Figur zugeordnet. Zeilen, die keinem aufgeführten Namen gehören, nutzen sie weiterhin.",
       "SPEAKER_PROMPT": "Anweisungen für das Sprecher-Modell (optional)",
       "SPEAKER_PROMPT_HINT": "Deine eigenen Anweisungen für das Sprecher-Modell. Sie stehen vor der festen Bitte, für jede Zeile den Sprecher zu nennen. Nutze sie, wenn ein Modell deine Geschichte ablehnt.",
-      "SPEAKER_FALLBACK": "Das Sprechermodell hat keine brauchbare Antwort geliefert, deshalb wurden die Stimmen nach Namen zugeordnet."
+      "SPEAKER_FALLBACK": "Das Sprechermodell hat keine brauchbare Antwort geliefert, deshalb wurden die Stimmen nach Namen zugeordnet.",
+      "PRESETS": "Stimm-Presets",
+      "PRESET_PICK": "Preset laden",
+      "PRESET_UPDATE": "Preset aktualisieren",
+      "PRESET_NAME": "Name des neuen Presets",
+      "PRESET_SAVE_NEW": "Als Preset speichern",
+      "PRESETS_HINT": "Ein gewähltes Preset wird in die Einstellungen unten geladen. Speichere das Formular, um es zum Standard zu machen, oder wähle ein Preset pro Chat in dessen Einstellungen. Der API-Schlüssel wird nie in einem Preset gespeichert.",
+      "PRESET_SAVED": "Stimm-Preset gespeichert"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Sprechen als"

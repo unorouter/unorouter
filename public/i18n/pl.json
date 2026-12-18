@@ -4549,7 +4549,9 @@
       "VOICE_ENABLED_HINT": "Czytaj ten czat na głos według ustawień głosu. Wyłącz, aby ten czat pozostał cichy.",
       "EXTRA_PERSONAS": "Więcej person w tym czacie",
       "SEARCH_PERSONAS": "Szukaj person",
-      "NO_PERSONAS": "Brak person."
+      "NO_PERSONAS": "Brak person.",
+      "VOICE_PRESET": "Preset głosu",
+      "VOICE_PRESET_NONE": "Domyślne ustawienia głosu"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Nie obsługiwane przez wszystkich dostawców obsługujących ten model. Ustawienie tego nie ma efektu.",
@@ -4847,7 +4849,14 @@
       "VOICE_NAME_HINT": "Z imieniem ten głos jest przypisywany tej postaci tak jak dodane. Kwestie bez imienia z listy nadal go używają.",
       "SPEAKER_PROMPT": "Instrukcje dla modelu mówców (opcjonalnie)",
       "SPEAKER_PROMPT_HINT": "Twoje własne instrukcje dla modelu mówców, umieszczone przed stałą prośbą o wskazanie, kto mówi każdą kwestię. Użyj ich, jeśli model odrzuca twoją historię.",
-      "SPEAKER_FALLBACK": "Model mówców nie dał użytecznej odpowiedzi, więc głosy przypisano według imion."
+      "SPEAKER_FALLBACK": "Model mówców nie dał użytecznej odpowiedzi, więc głosy przypisano według imion.",
+      "PRESETS": "Presety głosu",
+      "PRESET_PICK": "Wczytaj preset",
+      "PRESET_UPDATE": "Zaktualizuj preset",
+      "PRESET_NAME": "Nazwa nowego presetu",
+      "PRESET_SAVE_NEW": "Zapisz jako preset",
+      "PRESETS_HINT": "Wybrany preset wczytuje się do ustawień poniżej. Zapisz formularz, aby był domyślny, albo wybierz preset dla czatu w jego ustawieniach. Klucz API nigdy nie jest zapisywany w presecie.",
+      "PRESET_SAVED": "Zapisano preset głosu"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Mów jako"

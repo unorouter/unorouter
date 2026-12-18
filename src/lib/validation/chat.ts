@@ -178,6 +178,7 @@ export type StreamOverrides = Partial<
     | "memoryEnabled"
     | "imageEnabled"
     | "voiceEnabled"
+    | "voicePresetId"
     | "utilityModel"
     | "titleModel"
     | "titlePrompt"

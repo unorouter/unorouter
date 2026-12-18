@@ -6,7 +6,7 @@ import {
   readPrimaryCharacter,
 } from "@/lib/db/client/data/chat/chat";
 import { characterStore } from "@/lib/db/client/data/rp/rp";
-import { readLocalVoiceSettings } from "@/lib/db/client/data/voice";
+import { readVoiceSettingsFor } from "@/lib/db/client/data/voice";
 import {
   AUDIO_BLOCKED,
   speak,
@@ -22,9 +22,9 @@ export async function speakMessage(
   characterId?: string | null,
 ): Promise<void> {
   void unlockVoice().catch(() => {});
-  const settings = await readLocalVoiceSettings();
+  const message = await messageStore.get(messageId);
+  const settings = await readVoiceSettingsFor(message?.convId ?? null);
   if (!settings?.apiKey) return;
-  const message = characterId ? null : await messageStore.get(messageId);
   const speakerId = characterId ?? message?.characterId ?? null;
   const character = speakerId
     ? await characterStore.get(speakerId)
@@ -46,7 +46,7 @@ export async function autoplayReply(
   text: string,
   characterId: string | null,
 ): Promise<void> {
-  const settings = await readLocalVoiceSettings();
+  const settings = await readVoiceSettingsFor(convId);
   if (!settings?.autoplay || !settings.apiKey) return;
   if ((await conversationStore.get(convId))?.voiceEnabled === false) return;
   // Autoplay without a tap is expected to be refused; only a tap reports it.

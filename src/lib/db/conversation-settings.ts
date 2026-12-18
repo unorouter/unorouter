@@ -38,6 +38,7 @@ export const CONVERSATION_SETTINGS_KEYS = [
   "titlePrompt",
   "imageEnabled",
   "voiceEnabled",
+  "voicePresetId",
   "promptInstruction",
   "imageModel",
   "imagePreview",

@@ -4549,7 +4549,9 @@
       "VOICE_ENABLED_HINT": "Bu sohbeti ses ayarlarınla sesli oku. Bu sohbetin sessiz kalması için kapat.",
       "EXTRA_PERSONAS": "Bu sohbetteki diğer personalar",
       "SEARCH_PERSONAS": "Persona ara",
-      "NO_PERSONAS": "Henüz persona yok."
+      "NO_PERSONAS": "Henüz persona yok.",
+      "VOICE_PRESET": "Ses preset'i",
+      "VOICE_PRESET_NONE": "Varsayılan ses ayarları"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Bu modeli sunan tüm sağlayıcılar tarafından desteklenmez. Ayarlamak etkisizdir.",
@@ -4847,7 +4849,14 @@
       "VOICE_NAME_HINT": "Bir adla bu ses, eklenenler gibi o karaktere eşlenir. Listedeki hiçbir ada ait olmayan replikler yine bu sesi kullanır.",
       "SPEAKER_PROMPT": "Konuşmacı modeli talimatları (isteğe bağlı)",
       "SPEAKER_PROMPT_HINT": "Konuşmacı modeli için kendi talimatların, her repliği kimin söylediğini soran sabit isteğin önüne eklenir. Bir model hikâyeni reddederse kullan.",
-      "SPEAKER_FALLBACK": "Konuşmacı modeli kullanılabilir bir yanıt vermedi, bu yüzden sesler isimlere göre eşleştirildi."
+      "SPEAKER_FALLBACK": "Konuşmacı modeli kullanılabilir bir yanıt vermedi, bu yüzden sesler isimlere göre eşleştirildi.",
+      "PRESETS": "Ses preset'leri",
+      "PRESET_PICK": "Bir preset yükle",
+      "PRESET_UPDATE": "Preset'i güncelle",
+      "PRESET_NAME": "Yeni preset adı",
+      "PRESET_SAVE_NEW": "Preset olarak kaydet",
+      "PRESETS_HINT": "Seçilen preset aşağıdaki ayarlara yüklenir. Varsayılan yapmak için formu kaydet ya da her sohbetin ayarlarında bir preset seç. API anahtarı hiçbir zaman preset'e kaydedilmez.",
+      "PRESET_SAVED": "Ses preset'i kaydedildi"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Şu olarak konuş"

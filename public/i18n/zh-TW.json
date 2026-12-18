@@ -4549,7 +4549,9 @@
       "VOICE_ENABLED_HINT": "依你的語音設定朗讀此聊天。關閉後此聊天不再朗讀。",
       "EXTRA_PERSONAS": "此聊天中的其他人物",
       "SEARCH_PERSONAS": "搜尋人物",
-      "NO_PERSONAS": "還沒有人物。"
+      "NO_PERSONAS": "還沒有人物。",
+      "VOICE_PRESET": "語音預設",
+      "VOICE_PRESET_NONE": "預設語音設定"
     },
     "SAMPLING": {
       "UNSUPPORTED": "此模型並非所有提供者都支援。設定後不會生效。",
@@ -4847,7 +4849,14 @@
       "VOICE_NAME_HINT": "填寫名稱後，這個聲音會像新增的聲音一樣對應到該角色。不屬於清單中任何名字的台詞仍使用這個聲音。",
       "SPEAKER_PROMPT": "說話者模型指令（選填）",
       "SPEAKER_PROMPT_HINT": "你給說話者模型的自訂指令，放在要求標出每句台詞由誰說的固定請求之前。模型拒絕你的故事時可以使用。",
-      "SPEAKER_FALLBACK": "說話者模型沒有給出可用的回答，因此依名字分配了聲音。"
+      "SPEAKER_FALLBACK": "說話者模型沒有給出可用的回答，因此依名字分配了聲音。",
+      "PRESETS": "語音預設",
+      "PRESET_PICK": "載入預設",
+      "PRESET_UPDATE": "更新預設",
+      "PRESET_NAME": "新預設名稱",
+      "PRESET_SAVE_NEW": "儲存為預設",
+      "PRESETS_HINT": "選擇的預設會載入下方設定。儲存表單即設為預設值，也可以在每個聊天的設定中個別選擇預設。API 金鑰不會儲存在預設中。",
+      "PRESET_SAVED": "已儲存語音預設"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "發言人物"

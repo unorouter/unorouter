@@ -28,6 +28,7 @@ import { useCharactersQuery } from "@/hooks/ai/rp/characters";
 import { useLorebooksQuery } from "@/hooks/ai/rp/lorebooks";
 import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { usePresetsQuery } from "@/hooks/ai/rp/presets";
+import { useVoicePresetsQuery } from "@/hooks/ai/voice-hook";
 import { ModelField } from "@/components/pages/sidebar/chat/overrides/model-fields";
 import { IMAGE_STYLE_TEMPLATES } from "@/lib/ai/chat/image-style-templates";
 import {
@@ -123,6 +124,7 @@ export function OverridesGenerationFields(props: {
   webSearchEnabled: boolean;
 }) {
   const t = useTranslations();
+  const voicePresetsQuery = useVoicePresetsQuery();
 
   return (
     <>
@@ -269,6 +271,13 @@ export function OverridesGenerationFields(props: {
         <span className="text-muted-foreground text-xs">
           {t("CHAT.OVERRIDES.VOICE_ENABLED_HINT")}
         </span>
+        <MyFormEntitySelect
+          control={props.control}
+          name="voicePresetId"
+          label={t("CHAT.OVERRIDES.VOICE_PRESET")}
+          noneLabel={t("CHAT.OVERRIDES.VOICE_PRESET_NONE")}
+          options={voicePresetsQuery.data}
+        />
       </div>
 
       <div className="flex flex-col gap-3 border-t pt-3">

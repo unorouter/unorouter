@@ -4549,7 +4549,9 @@
       "VOICE_ENABLED_HINT": "Bacakan obrolan ini dengan pengaturan suaramu. Matikan agar obrolan ini tetap senyap.",
       "EXTRA_PERSONAS": "Persona lain di chat ini",
       "SEARCH_PERSONAS": "Cari persona",
-      "NO_PERSONAS": "Belum ada persona."
+      "NO_PERSONAS": "Belum ada persona.",
+      "VOICE_PRESET": "Preset suara",
+      "VOICE_PRESET_NONE": "Pengaturan suara default"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Tidak didukung oleh semua penyedia yang melayani model ini. Mengaturnya tidak berpengaruh.",
@@ -4847,7 +4849,14 @@
       "VOICE_NAME_HINT": "Dengan nama, suara ini dicocokkan ke karakter itu seperti suara yang ditambahkan. Baris tanpa nama dari daftar tetap memakainya.",
       "SPEAKER_PROMPT": "Instruksi untuk model pembicara (opsional)",
       "SPEAKER_PROMPT_HINT": "Instruksi milikmu untuk model pembicara, diletakkan sebelum permintaan tetap untuk menyebut siapa yang mengucapkan tiap baris. Gunakan jika model menolak ceritamu.",
-      "SPEAKER_FALLBACK": "Model pembicara tidak memberi jawaban yang bisa dipakai, jadi suara dicocokkan berdasarkan nama."
+      "SPEAKER_FALLBACK": "Model pembicara tidak memberi jawaban yang bisa dipakai, jadi suara dicocokkan berdasarkan nama.",
+      "PRESETS": "Preset suara",
+      "PRESET_PICK": "Muat preset",
+      "PRESET_UPDATE": "Perbarui preset",
+      "PRESET_NAME": "Nama preset baru",
+      "PRESET_SAVE_NEW": "Simpan sebagai preset",
+      "PRESETS_HINT": "Memilih preset akan memuatnya ke pengaturan di bawah. Simpan formulir untuk menjadikannya default, atau pilih preset per chat di pengaturannya. Kunci API tidak pernah disimpan di preset.",
+      "PRESET_SAVED": "Preset suara disimpan"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Bicara sebagai"

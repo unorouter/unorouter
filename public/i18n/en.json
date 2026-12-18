@@ -4620,7 +4620,9 @@
       "VOICE_ENABLED_HINT": "Read this chat aloud with your Voice settings. Turn it off to keep this chat silent.",
       "EXTRA_PERSONAS": "More personas in this chat",
       "SEARCH_PERSONAS": "Search personas",
-      "NO_PERSONAS": "No personas yet."
+      "NO_PERSONAS": "No personas yet.",
+      "VOICE_PRESET": "Voice preset",
+      "VOICE_PRESET_NONE": "Default voice settings"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Not supported by all providers serving this model. Setting it has no effect.",
@@ -4918,7 +4920,14 @@
       "VOICE_NAME_HINT": "With a name, this voice is matched to that character like the added ones. Lines no listed name claims still use it.",
       "SPEAKER_PROMPT": "Speaker model instructions (optional)",
       "SPEAKER_PROMPT_HINT": "Your own instructions for the speaker model, placed before the fixed request to list who says each line. Use it if a model refuses your story.",
-      "SPEAKER_FALLBACK": "The speaker model gave no usable answer, so voices were matched by name."
+      "SPEAKER_FALLBACK": "The speaker model gave no usable answer, so voices were matched by name.",
+      "PRESETS": "Voice presets",
+      "PRESET_PICK": "Load a preset",
+      "PRESET_UPDATE": "Update preset",
+      "PRESET_NAME": "New preset name",
+      "PRESET_SAVE_NEW": "Save as preset",
+      "PRESETS_HINT": "Picking a preset loads it into the settings below. Save the form to make it your default, or pick a preset per chat in its conversation settings. The API key is never stored in a preset.",
+      "PRESET_SAVED": "Voice preset saved"
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "Speak as"

@@ -108,6 +108,24 @@ export const jsPlugins = sqliteTable("js_plugins", {
     .default(sql`(unixepoch() * 1000)`),
 });
 
+// Named snapshots of the voice settings a chat can switch to. The API key stays
+// in voice_settings only.
+export const voicePresets = sqliteTable("voice_presets", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => uid()),
+  name: text("name").notNull(),
+  settings: text("settings", { mode: "json" })
+    .$type<Record<string, unknown>>()
+    .notNull(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" })
+    .notNull()
+    .default(sql`(unixepoch() * 1000)`),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+    .notNull()
+    .default(sql`(unixepoch() * 1000)`),
+});
+
 // Setup assistant conversations. items is what the panel shows, history the
 // model messages sent back on the next turn.
 export const assistantChats = sqliteTable("assistant_chats", {

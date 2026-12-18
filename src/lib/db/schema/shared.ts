@@ -87,6 +87,7 @@ export const conversations = sqliteTable(
     titlePrompt: text("title_prompt"),
     imageEnabled: integer("image_enabled", { mode: "boolean" }),
     voiceEnabled: integer("voice_enabled", { mode: "boolean" }),
+    voicePresetId: text("voice_preset_id"),
     promptInstruction: text("prompt_instruction"),
     imageModel: text("image_model"),
     imagePreview: integer("image_preview", { mode: "boolean" }),
