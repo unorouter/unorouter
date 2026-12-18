@@ -69,7 +69,6 @@ export async function postImageRequest(
     ...bffServiceHeader(),
   };
   if (built.kind === "json") headers["Content-Type"] = "application/json";
-  // fetch-ok: gateway base URL with a constant endpoint path
   const res = await fetch(`${upstreamApiUrl}${built.path}`, {
     method: "POST",
     headers,

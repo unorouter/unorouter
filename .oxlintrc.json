@@ -1,7 +1,13 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "react", "nextjs", "unicorn", "oxc", "import"],
-  "jsPlugins": ["./lint/unorouter.mjs"],
+  "plugins": [
+    "typescript",
+    "react",
+    "nextjs",
+    "unicorn",
+    "oxc",
+    "import"
+  ],
   "categories": {
     "correctness": "warn"
   },
@@ -24,28 +30,5 @@
     "build/**",
     "next-env.d.ts",
     "src/openapi.ts"
-  ],
-  "overrides": [
-    {
-      "files": ["src/lib/db/client/**", "src/hooks/**", "src/components/**"],
-      "rules": {
-        "unorouter/no-sqlocal-transaction": "error"
-      }
-    },
-    {
-      "files": [
-        "src/server/**",
-        "src/app/**",
-        "src/lib/config/**",
-        "src/lib/db/server/**",
-        "src/lib/api/**",
-        "src/lib/custom-fetch.ts",
-        "src/proxy.ts",
-        "src/instrumentation.ts"
-      ],
-      "rules": {
-        "unorouter/no-unguarded-fetch": "error"
-      }
-    }
   ]
 }

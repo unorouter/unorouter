@@ -148,7 +148,6 @@ async function upstreamPost(
   context: string,
   group?: string | null,
 ): Promise<Response> {
-  // fetch-ok: gateway base URL with a constant endpoint path
   const res = await fetch(`${upstreamApiUrl}${path}`, {
     method: "POST",
     headers: {

@@ -31,7 +31,6 @@ function getClient(): ServerRuntimeClient | null {
     beforeSend: stripEvent,
     transport: (options) =>
       createTransport(options, async (request) => {
-        // fetch-ok: GlitchTip DSN rewritten to the internal host from server env
         const res = await fetch(options.url, {
           method: "POST",
           body:

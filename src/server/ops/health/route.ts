@@ -16,7 +16,6 @@ export const healthRoute = new Elysia({ prefix: "/health" }).get(
     }
 
     try {
-      // fetch-ok: gateway base URL with a fixed path
       const res = await fetch(`${upstreamApiUrl}/api/status`, {
         signal: AbortSignal.timeout(5_000),
       });

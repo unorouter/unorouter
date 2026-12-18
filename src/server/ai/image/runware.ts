@@ -20,7 +20,6 @@ export async function runwareTask<T>(
   task: Record<string, unknown>,
   timeoutMs: number,
 ): Promise<{ data?: T[]; errors?: RunwareErrors }> {
-  // fetch-ok: constant vendor endpoint
   const res = await fetch(RUNWARE_ENDPOINT, {
     method: "POST",
     headers: {

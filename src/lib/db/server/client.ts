@@ -15,12 +15,10 @@ let _db: LibSQLDatabase<typeof schema> | null = null;
 async function fetchRetryingReset(input: Request | string | URL) {
   const spare = input instanceof Request ? input.clone() : input;
   try {
-    // fetch-ok: libsql transport to the Turso URL from server env
     return await fetch(input);
   } catch (e) {
     if (!(e instanceof Error && "code" in e && e.code === "ECONNRESET"))
       throw e;
-    // fetch-ok: libsql transport to the Turso URL from server env
     return fetch(spare);
   }
 }
