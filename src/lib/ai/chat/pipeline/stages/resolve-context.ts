@@ -6,8 +6,13 @@ import { extractLastUserText, type StreamMessages } from "../transforms";
 type ResolvedContext = {
   convCtx: LoadedConvContext | null;
   searchSystemMessage: string | undefined;
-  webSearchOn: boolean;
+  webSearch: "used" | "empty" | null;
 };
+
+// Without it a model asked whether it can search says no, since it only ever
+// sees its tools.
+const SEARCH_EMPTY_NOTE =
+  "Web search is on for this chat, but the search for the user's latest message returned nothing. Say so if the user expected current information.";
 
 export async function resolveContext(
   apiKey: string,
@@ -26,15 +31,16 @@ export async function resolveContext(
     userId !== GUEST_USER_ID &&
     (!!body.webSearch || (convCtx?.settings.webSearchEnabled ?? false));
 
-  let searchSystemMessage: string | undefined;
-  if (effectiveWebSearch) {
-    const lastUserText = extractLastUserText(body.messages);
-    searchSystemMessage = await deps.webSearch({
-      apiKey,
-      lastUserText,
-      settings: convCtx?.settings,
-    });
-  }
-
-  return { convCtx, searchSystemMessage, webSearchOn: effectiveWebSearch };
+  if (!effectiveWebSearch)
+    return { convCtx, searchSystemMessage: undefined, webSearch: null };
+  const block = await deps.webSearch({
+    apiKey,
+    lastUserText: extractLastUserText(body.messages),
+    settings: convCtx?.settings,
+  });
+  return {
+    convCtx,
+    searchSystemMessage: block ?? SEARCH_EMPTY_NOTE,
+    webSearch: block ? "used" : "empty",
+  };
 }

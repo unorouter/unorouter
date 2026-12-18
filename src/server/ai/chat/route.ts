@@ -262,11 +262,11 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
 
   .post(
     "/web-search",
-    async ({ body, apiKey, userId }) => {
-      const block = await resolveWebSearch(apiKey, userId, body.text);
+    async ({ body, userId }) => {
+      const block = await resolveWebSearch(userId, body.text);
       return { success: true, data: { block } };
     },
-    // Every call runs a three-model classifier race and may spend a Tavily credit.
+    // Every call spends a Tavily credit.
     { body: webSearchBody, beforeHandle: rateLimit("chat-web-search", 20) },
   )
 

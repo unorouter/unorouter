@@ -1,18 +1,16 @@
-import { freeModelRace } from "@/lib/ai/chat/free-model-race";
-import {
-  GUEST_USER_ID,
-  TAVILY_TIMEOUT_MS,
-  WEB_SEARCH_CLASSIFIER_SYSTEM_PROMPT,
-} from "@/lib/config/constants";
+import { GUEST_USER_ID, TAVILY_TIMEOUT_MS } from "@/lib/config/constants";
+import { dayjs } from "@/lib/utils/format/date";
 import { logger } from "@/lib/utils/logger";
-import { serverFreeModelRaceDeps } from "@/server/ai/chat/free-model-race.service";
 import { serverEnv } from "@/server/env";
 
 const MAX_RESULTS = 5;
-// The free classifiers reason before answering and take 2 to 4 s.
-const CLASSIFY_TIMEOUT_MS = 8_000;
 // Tavily rejects long queries, and a whole roleplay turn makes a poor one.
 const MAX_QUERY_CHARS = 400;
+// A general search for "today's news" returns months old pages; Tavily's news
+// topic with a day window returns current ones.
+const NEWS_QUERY =
+  /\b(news|headlines?|today'?s?|tonight|yesterday|this (week|morning)|latest|breaking|current events?)\b/i;
+const NEWS_DAYS = 3;
 
 type TavilyResult = {
   title: string;
@@ -24,30 +22,6 @@ type TavilySearchResponse = {
   query: string;
   results: TavilyResult[];
 };
-
-async function needsWebSearch(
-  apiKey: string,
-  userText: string,
-): Promise<boolean> {
-  try {
-    const result = await freeModelRace({
-      ...serverFreeModelRaceDeps(apiKey),
-      systemPrompt: WEB_SEARCH_CLASSIFIER_SYSTEM_PROMPT,
-      prompt: userText,
-      maxOutputTokens: 3,
-      abortSignal: AbortSignal.timeout(CLASSIFY_TIMEOUT_MS),
-    });
-    return result.text.trim().toLowerCase().startsWith("yes");
-  } catch (err) {
-    // The user switched search on, so a classifier outage must not silently
-    // turn it off.
-    logger.warn("Web search classification failed, searching anyway", {
-      context: "tavily.classify",
-      error: String(err),
-    });
-    return true;
-  }
-}
 
 async function searchTavily(
   query: string,
@@ -65,6 +39,7 @@ async function searchTavily(
         query,
         max_results: MAX_RESULTS,
         include_answer: false,
+        ...(NEWS_QUERY.test(query) ? { topic: "news", days: NEWS_DAYS } : {}),
       }),
     });
 
@@ -98,15 +73,11 @@ async function searchTavily(
 }
 
 export async function resolveWebSearch(
-  apiKey: string,
   userId: number,
   text: string,
 ): Promise<string | null> {
   if (userId === GUEST_USER_ID) return null;
-  // Key check first: the classifier is an upstream LLM call, wasted when the
-  // search it gates cannot run.
   if (!text || !serverEnv.tavilyApiKey) return null;
-  if (!(await needsWebSearch(apiKey, text))) return null;
   const result = await searchTavily(text.trim().slice(0, MAX_QUERY_CHARS));
   if (!result || result.results.length === 0) return null;
   return formatSearchContext(result);
@@ -118,7 +89,7 @@ function formatSearchContext(search: TavilySearchResponse): string {
     .join("\n\n");
 
   return [
-    "Web search is on for this chat. The results below were fetched live for the user's latest message, so you do have current web information.",
+    `Web search is on for this chat. Today is ${dayjs().format("dddd, MMMM D, YYYY")}. The results below were fetched live for the user's latest message, so you do have current web information.`,
     "Use them for an accurate, up-to-date answer and cite the URLs you rely on.",
     "If the user asks whether you can search the web, say yes: their message is searched before you answer.",
     "",
