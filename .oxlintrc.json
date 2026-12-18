@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "nextjs", "unicorn", "oxc", "import"],
+  "jsPlugins": ["./lint/unorouter.mjs"],
+  "categories": {
+    "correctness": "warn"
+  },
+  "rules": {
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
+      }
+    ],
+    "react/exhaustive-deps": "warn",
+    "react/incompatible-library": "off"
+  },
+  "ignorePatterns": [
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "src/openapi.ts"
+  ],
+  "overrides": [
+    {
+      "files": ["src/lib/db/client/**", "src/hooks/**", "src/components/**"],
+      "rules": {
+        "unorouter/no-sqlocal-transaction": "error"
+      }
+    }
+  ]
+}
