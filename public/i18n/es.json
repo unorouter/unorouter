@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "Mantener los roles de sistema tal cual",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Envía cada mensaje de sistema como un mensaje de sistema real donde el preset lo coloca, incluidas las inyecciones finales. Anula los modelos que normalmente pliegan el texto de sistema en turnos de usuario (GLM, Kimi, DeepSeek, Gemini). Algunos proveedores rechazan un mensaje de sistema después del primer turno.",
     "DELETE_WITH_RELATED": "Eliminar con tarjetas y lorebooks",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "Mostrar más (quedan {count})"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Mostrar más (quedan {count})",
+    "PRESET_REGEX_SCRIPTS": "Scripts de regex",
+    "PRESET_REGEX_SCRIPTS_HINT": "Un array JSON de scripts de regex que se ejecutan en cada chat con este preset, antes que los del personaje. Uno-chan puede escribirlos por ti.",
+    "PRESET_TRIGGERS": "Scripts de triggers",
+    "PRESET_TRIGGERS_HINT": "Un array JSON de scripts de triggers, incluido Lua, que se ejecutan en cada chat con este preset, antes que los del personaje.",
+    "PRESET_SCRIPTS_INVALID": "Los scripts de regex o de triggers no son un array JSON válido."
   },
   "ERRORS": {
     "MISSING_ENV": "Variable de entorno requerida faltante: {var}",

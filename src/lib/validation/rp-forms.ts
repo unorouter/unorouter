@@ -222,6 +222,8 @@ export const samplingPresetFormSchema = t.Object({
   disableCaching: t.Boolean({ default: false }),
   keepReasoning: t.Boolean({ default: false }),
   keepSystemRoles: t.Boolean({ default: false }),
+  regexScriptsJson: t.String({ default: "", maxLength: MAX_DESC_LEN }),
+  triggersJson: t.String({ default: "", maxLength: MAX_DESC_LEN }),
   isDefault: t.Boolean({ default: false }),
 });
 

@@ -22,7 +22,10 @@ export async function runStartTriggers(
   ops?: TriggerOps,
 ): Promise<StartTriggerResult> {
   const primary = convCtx.boundCharacters[0]?.character;
-  const scripts = parseTriggerScripts(primary?.triggers);
+  const scripts = [
+    ...parseTriggerScripts(convCtx.preset?.triggers),
+    ...parseTriggerScripts(primary?.triggers),
+  ];
   if (scripts.length === 0) {
     return { extraSystemPrompt: "", stopSending: false, alerts: [] };
   }

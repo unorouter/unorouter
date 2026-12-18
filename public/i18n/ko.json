@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "시스템 역할을 그대로 유지",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "모든 시스템 메시지를 프리셋이 둔 위치에서 진짜 시스템 메시지로 보냅니다. 끝부분 삽입도 포함됩니다. 보통 시스템 텍스트가 사용자 턴으로 합쳐지는 모델(GLM, Kimi, DeepSeek, Gemini)에도 적용됩니다. 첫 턴 이후의 시스템 메시지를 거부하는 제공자도 있습니다.",
     "DELETE_WITH_RELATED": "카드와 로어북까지 삭제",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "더 보기 ({count}개 남음)"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "더 보기 ({count}개 남음)",
+    "PRESET_REGEX_SCRIPTS": "정규식 스크립트",
+    "PRESET_REGEX_SCRIPTS_HINT": "이 프리셋을 쓰는 모든 채팅에서 캐릭터 스크립트보다 먼저 실행되는 정규식 스크립트의 JSON 배열. 우노짱이 대신 써 줄 수 있어요.",
+    "PRESET_TRIGGERS": "트리거 스크립트",
+    "PRESET_TRIGGERS_HINT": "이 프리셋을 쓰는 모든 채팅에서 캐릭터 것보다 먼저 실행되는 트리거 스크립트(Lua 포함)의 JSON 배열.",
+    "PRESET_SCRIPTS_INVALID": "정규식 또는 트리거 스크립트가 올바른 JSON 배열이 아닙니다."
   },
   "ERRORS": {
     "MISSING_ENV": "필수 환경 변수 누락: {var}",

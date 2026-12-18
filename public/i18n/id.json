@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "Pertahankan peran sistem apa adanya",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Mengirim setiap pesan sistem sebagai pesan sistem sungguhan di tempat preset menaruhnya, termasuk injeksi akhir. Mengesampingkan model yang biasanya melipat teks sistem ke giliran pengguna (GLM, Kimi, DeepSeek, Gemini). Beberapa penyedia menolak pesan sistem setelah giliran pertama.",
     "DELETE_WITH_RELATED": "Hapus beserta kartu dan lorebook",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "Tampilkan lebih banyak ({count} lagi)"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Tampilkan lebih banyak ({count} lagi)",
+    "PRESET_REGEX_SCRIPTS": "Skrip regex",
+    "PRESET_REGEX_SCRIPTS_HINT": "Array JSON berisi skrip regex yang berjalan di setiap chat dengan preset ini, sebelum skrip karakter. Uno-chan bisa menuliskannya untukmu.",
+    "PRESET_TRIGGERS": "Skrip trigger",
+    "PRESET_TRIGGERS_HINT": "Array JSON berisi skrip trigger, termasuk Lua, yang berjalan di setiap chat dengan preset ini, sebelum skrip karakter.",
+    "PRESET_SCRIPTS_INVALID": "Skrip regex atau trigger bukan array JSON yang valid."
   },
   "ERRORS": {
     "MISSING_ENV": "Env yang diperlukan hilang: {var}",

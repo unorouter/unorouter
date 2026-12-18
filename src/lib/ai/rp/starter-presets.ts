@@ -32,6 +32,8 @@ const NULL_SAMPLING: Pick<
   | "reasoningEffort"
   | "chatMemory"
   | "contextTokens"
+  | "regexScripts"
+  | "triggers"
 > = {
   topP: null,
   topK: null,
@@ -53,6 +55,8 @@ const NULL_SAMPLING: Pick<
   reasoningEffort: null,
   chatMemory: null,
   contextTokens: null,
+  regexScripts: null,
+  triggers: null,
 };
 
 const FLAGS_OFF = {

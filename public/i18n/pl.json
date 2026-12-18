@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "Zachowaj role systemowe w oryginale",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Wysyła każdą wiadomość systemową jako prawdziwą wiadomość systemową tam, gdzie umieszcza ją preset, łącznie z wstrzyknięciami na końcu. Nadpisuje modele, w których tekst systemowy jest zwykle wtapiany w tury użytkownika (GLM, Kimi, DeepSeek, Gemini). Niektórzy dostawcy odrzucają wiadomość systemową po pierwszej turze.",
     "DELETE_WITH_RELATED": "Usuń razem z kartami i lorebookami",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "Pokaż więcej (pozostało {count})"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Pokaż więcej (pozostało {count})",
+    "PRESET_REGEX_SCRIPTS": "Skrypty regex",
+    "PRESET_REGEX_SCRIPTS_HINT": "Tablica JSON skryptów regex uruchamianych w każdym czacie z tym presetem, przed skryptami postaci. Uno-chan może je dla ciebie napisać.",
+    "PRESET_TRIGGERS": "Skrypty wyzwalaczy",
+    "PRESET_TRIGGERS_HINT": "Tablica JSON skryptów wyzwalaczy, także Lua, uruchamianych w każdym czacie z tym presetem, przed skryptami postaci.",
+    "PRESET_SCRIPTS_INVALID": "Skrypty regex lub wyzwalaczy nie są poprawną tablicą JSON."
   },
   "ERRORS": {
     "MISSING_ENV": "Brakująca wymagana zmienna env: {var}",

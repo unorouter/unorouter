@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "System-Rollen wie geschrieben senden",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Sendet jede Systemnachricht als echte Systemnachricht an der Stelle, an die das Preset sie setzt, auch Ende-Injektionen. Überschreibt Modelle, bei denen Systemtext sonst in Nutzer-Nachrichten gefaltet wird (GLM, Kimi, DeepSeek, Gemini). Manche Anbieter lehnen eine Systemnachricht nach dem ersten Zug ab.",
     "DELETE_WITH_RELATED": "Mit Karten und Lorebooks löschen",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "Mehr anzeigen (noch {count})"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Mehr anzeigen (noch {count})",
+    "PRESET_REGEX_SCRIPTS": "Regex-Skripte",
+    "PRESET_REGEX_SCRIPTS_HINT": "Ein JSON-Array mit Regex-Skripten, die in jedem Chat mit diesem Preset laufen, vor denen des Charakters. Uno-chan kann sie für dich schreiben.",
+    "PRESET_TRIGGERS": "Trigger-Skripte",
+    "PRESET_TRIGGERS_HINT": "Ein JSON-Array mit Trigger-Skripten, auch Lua, die in jedem Chat mit diesem Preset laufen, vor denen des Charakters.",
+    "PRESET_SCRIPTS_INVALID": "Die Regex- oder Trigger-Skripte sind kein gültiges JSON-Array."
   },
   "ERRORS": {
     "MISSING_ENV": "Erforderliche Umgebungsvariable fehlt: {var}",

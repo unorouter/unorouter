@@ -27,13 +27,20 @@ export async function preprocessMessages(
   const primaryChar = convCtx?.boundCharacters[0]?.character;
 
   const pdfInlined = inlineLinkText(await inlinePdfText(messages));
-  const regexScripts = parseRegexScripts(primaryChar?.regexScripts);
+  const preset = convCtx?.preset;
+  const regexScripts = [
+    ...parseRegexScripts(preset?.regexScripts),
+    ...parseRegexScripts(primaryChar?.regexScripts),
+  ];
   let out =
     regexScripts.length > 0
       ? applyRegexScripts(pdfInlined, regexScripts)
       : pdfInlined;
 
-  const luaCodes = extractLuaCodes(parseTriggerScripts(primaryChar?.triggers));
+  const luaCodes = extractLuaCodes([
+    ...parseTriggerScripts(preset?.triggers),
+    ...parseTriggerScripts(primaryChar?.triggers),
+  ]);
   if (luaCodes.length > 0) {
     out = await applyEditInput(out, (ctx, text) =>
       runLuaEditTrigger(luaCodes, "editinput", ctx, text),

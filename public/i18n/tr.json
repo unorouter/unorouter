@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "Sistem rollerini yazıldığı gibi koru",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Her sistem mesajını, ön ayarın koyduğu yerde gerçek bir sistem mesajı olarak gönderir, son eklemeler dahil. Sistem metninin normalde kullanıcı turlarına katlandığı modelleri (GLM, Kimi, DeepSeek, Gemini) geçersiz kılar. Bazı sağlayıcılar ilk turdan sonraki sistem mesajını reddeder.",
     "DELETE_WITH_RELATED": "Kartlar ve lorebook'larla birlikte sil",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "Daha fazla göster ({count} kaldı)"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Daha fazla göster ({count} kaldı)",
+    "PRESET_REGEX_SCRIPTS": "Regex betikleri",
+    "PRESET_REGEX_SCRIPTS_HINT": "Bu preset'i kullanan her sohbette, karakterin betiklerinden önce çalışan regex betiklerinin JSON dizisi. Uno-chan bunları senin için yazabilir.",
+    "PRESET_TRIGGERS": "Tetikleyici betikleri",
+    "PRESET_TRIGGERS_HINT": "Bu preset'i kullanan her sohbette, karakterinkilerden önce çalışan, Lua dahil tetikleyici betiklerinin JSON dizisi.",
+    "PRESET_SCRIPTS_INVALID": "Regex veya tetikleyici betikleri geçerli bir JSON dizisi değil."
   },
   "ERRORS": {
     "MISSING_ENV": "Gerekli env eksik: {var}",

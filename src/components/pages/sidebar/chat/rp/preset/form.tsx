@@ -1,6 +1,7 @@
 "use client";
 
-import { rec, safeJsonParse } from "@/lib/utils/base";
+import { jsonArray, rec, safeJsonParse } from "@/lib/utils/base";
+import { toast } from "sonner";
 import { MyFormInput } from "@/components/elements/form/my-form-input";
 import { MyFormKeyedSelect } from "@/components/elements/form/my-form-keyed-select";
 import {
@@ -59,8 +60,23 @@ function parseProviderRouting(raw: string | null | undefined): {
   return { slugs, only };
 }
 
-function toPresetBody(data: SamplingPresetForm) {
-  const { providersOnly, ...rest } = data;
+const scriptsJson = (value: unknown) =>
+  jsonArray(value).length > 0 ? JSON.stringify(value, null, 2) : "";
+
+// Empty text clears the list; anything else must be a JSON array of objects.
+function parseScripts(text: string) {
+  if (!text.trim()) return null;
+  const parsed = safeJsonParse<unknown>(text, undefined);
+  return Array.isArray(parsed) && parsed.every((x) => rec(x))
+    ? parsed
+    : undefined;
+}
+
+function toPresetBody(
+  data: SamplingPresetForm,
+  scripts: { regexScripts: unknown[] | null; triggers: unknown[] | null },
+) {
+  const { providersOnly, regexScriptsJson, triggersJson, ...rest } = data;
   const slugs = data.providers
     .split(",")
     .map((s) => s.trim())
@@ -84,6 +100,7 @@ function toPresetBody(data: SamplingPresetForm) {
     utilityGroup: unpinned(data.utilityGroup),
     titleGroup: unpinned(data.titleGroup),
     imageGroup: unpinned(data.imageGroup),
+    ...scripts,
   };
 }
 
@@ -108,12 +125,20 @@ export function PresetForm(props: Props) {
     streamingEnabled: editing?.streamingEnabled ?? true,
     autoScrollStream: editing?.autoScrollStream ?? true,
     showReasoning: editing?.showReasoning ?? true,
+    regexScriptsJson: scriptsJson(editing?.regexScripts),
+    triggersJson: scriptsJson(editing?.triggers),
   });
   const form = useRpForm(samplingPresetFormSchema, formValues);
   const onInvalid = useInvalidToast(samplingPresetFormSchema);
 
   const onSubmit = (data: SamplingPresetForm) => {
-    const body = toPresetBody(data);
+    const regexScripts = parseScripts(data.regexScriptsJson);
+    const triggers = parseScripts(data.triggersJson);
+    if (regexScripts === undefined || triggers === undefined) {
+      toast.error(t("RP.PRESET_SCRIPTS_INVALID"));
+      return;
+    }
+    const body = toPresetBody(data, { regexScripts, triggers });
     if (props.editingId === "new") {
       createMut.mutate({ body }, { onSuccess: props.onDone });
     } else {
@@ -477,6 +502,24 @@ export function PresetForm(props: Props) {
                 description={t("RP.PRESET_IMPERSONATE_PROMPT_HINT")}
               />
             </div>
+            <MyFormTextarea
+              control={form.control}
+              name="regexScriptsJson"
+              schema={samplingPresetFormSchema}
+              label={t("RP.PRESET_REGEX_SCRIPTS")}
+              rows={6}
+              className="font-mono text-xs"
+              description={t("RP.PRESET_REGEX_SCRIPTS_HINT")}
+            />
+            <MyFormTextarea
+              control={form.control}
+              name="triggersJson"
+              schema={samplingPresetFormSchema}
+              label={t("RP.PRESET_TRIGGERS")}
+              rows={6}
+              className="font-mono text-xs"
+              description={t("RP.PRESET_TRIGGERS_HINT")}
+            />
           </TabsContent>
         </Tabs>
 

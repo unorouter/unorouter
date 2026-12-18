@@ -111,6 +111,10 @@
     {
       "tag": "0027_steady_spiral",
       "sql": "CREATE TABLE `assistant_chats` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`title` text NOT NULL,\n\t`items` text NOT NULL,\n\t`history` text NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\t`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL\n);\n"
+    },
+    {
+      "tag": "0028_clear_turbo",
+      "sql": "ALTER TABLE `sampling_presets` ADD `regex_scripts` text;--> statement-breakpoint\nALTER TABLE `sampling_presets` ADD `triggers` text;"
     }
   ]
 }

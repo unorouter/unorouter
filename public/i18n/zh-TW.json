@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "按原樣保留系統角色",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "在預設放置的位置，把每則系統訊息作為真正的系統訊息傳送，包括末尾注入。會覆蓋通常把系統文字併入使用者輪次的模型（GLM、Kimi、DeepSeek、Gemini）。有些提供商會拒絕第一輪之後的系統訊息。",
     "DELETE_WITH_RELATED": "連同卡片和世界書一起刪除",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "顯示更多（還剩 {count} 條）"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "顯示更多（還剩 {count} 條）",
+    "PRESET_REGEX_SCRIPTS": "正規表示式腳本",
+    "PRESET_REGEX_SCRIPTS_HINT": "在使用此預設的每個聊天中執行的正規表示式腳本 JSON 陣列，先於角色自己的腳本。Uno醬可以幫你寫。",
+    "PRESET_TRIGGERS": "觸發器腳本",
+    "PRESET_TRIGGERS_HINT": "在使用此預設的每個聊天中執行的觸發器腳本（含 Lua）JSON 陣列，先於角色自己的腳本。",
+    "PRESET_SCRIPTS_INVALID": "正規表示式或觸發器腳本不是有效的 JSON 陣列。"
   },
   "ERRORS": {
     "MISSING_ENV": "缺少必要的環境變數：{var}",

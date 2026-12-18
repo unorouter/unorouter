@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "Giữ nguyên vai trò hệ thống",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Gửi mọi tin nhắn hệ thống như tin nhắn hệ thống thật ở đúng vị trí preset đặt, kể cả phần chèn cuối. Ghi đè các mô hình thường gộp văn bản hệ thống vào lượt người dùng (GLM, Kimi, DeepSeek, Gemini). Một số nhà cung cấp từ chối tin nhắn hệ thống sau lượt đầu tiên.",
     "DELETE_WITH_RELATED": "Xóa kèm thẻ và lorebook",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "Xem thêm (còn {count})"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Xem thêm (còn {count})",
+    "PRESET_REGEX_SCRIPTS": "Script regex",
+    "PRESET_REGEX_SCRIPTS_HINT": "Mảng JSON các script regex chạy trong mọi cuộc chat dùng preset này, trước script của nhân vật. Uno-chan có thể viết chúng cho bạn.",
+    "PRESET_TRIGGERS": "Script trigger",
+    "PRESET_TRIGGERS_HINT": "Mảng JSON các script trigger, kể cả Lua, chạy trong mọi cuộc chat dùng preset này, trước script của nhân vật.",
+    "PRESET_SCRIPTS_INVALID": "Script regex hoặc trigger không phải là mảng JSON hợp lệ."
   },
   "ERRORS": {
     "MISSING_ENV": "Thiếu biến môi trường bắt buộc: {var}",

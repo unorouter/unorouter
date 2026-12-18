@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -41,7 +43,13 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { stepCountIs, streamText, type ModelMessage } from "ai";
 import { useAtom, useAtomValue } from "jotai";
 import { useTranslations } from "next-intl";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type ComponentProps,
+} from "react";
 
 type Item = AssistantItem;
 
@@ -109,6 +117,40 @@ function prefillFetch(prefill: string, inner: typeof fetch): typeof fetch {
     };
     return inner(input, { ...init, body: JSON.stringify(wire) });
   };
+}
+
+const MARKDOWN: Components = {
+  p: (p: ComponentProps<"p">) => <p className="mb-2 last:mb-0">{p.children}</p>,
+  ul: (p: ComponentProps<"ul">) => (
+    <ul className="mb-2 list-disc pl-5">{p.children}</ul>
+  ),
+  ol: (p: ComponentProps<"ol">) => (
+    <ol className="mb-2 list-decimal pl-5">{p.children}</ol>
+  ),
+  li: (p: ComponentProps<"li">) => <li className="mb-0.5">{p.children}</li>,
+  pre: (p: ComponentProps<"pre">) => (
+    <pre className="bg-muted my-2 overflow-x-auto rounded p-2 text-xs">
+      {p.children}
+    </pre>
+  ),
+  code: (p: ComponentProps<"code">) => (
+    <code className="bg-muted rounded px-1 font-mono text-xs">
+      {p.children}
+    </code>
+  ),
+  a: (p: ComponentProps<"a">) => (
+    <a href={p.href} target="_blank" rel="noreferrer" className="underline">
+      {p.children}
+    </a>
+  ),
+};
+
+function ReplyMarkdown(props: { text: string }) {
+  return (
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN}>
+      {props.text}
+    </ReactMarkdown>
+  );
 }
 
 function ChangeCard(props: {
@@ -401,72 +443,76 @@ export function AssistantPanel(props: {
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent className="flex h-[85svh] flex-col gap-3 sm:max-w-2xl">
-        <DialogHeader className="flex-row items-center justify-between gap-2 pr-8">
-          <DialogTitle className="flex items-center gap-2">
-            <Image
-              src="/images/uno-chan/avatar.webp"
-              alt=""
-              width={28}
-              height={28}
-              className="rounded-full"
-            />
-            {t("CHAT.ASSISTANT.TITLE")}
-          </DialogTitle>
-          <div className="flex items-center gap-1">
+        <DialogHeader className="gap-2">
+          <div className="flex items-center justify-between gap-2 pr-8">
+            <DialogTitle className="flex min-w-0 items-center gap-2">
+              <Image
+                src="/images/uno-chan/avatar.webp"
+                alt=""
+                width={28}
+                height={28}
+                className="rounded-full"
+              />
+              {t("CHAT.ASSISTANT.TITLE")}
+            </DialogTitle>
+            <div className="flex shrink-0 items-center gap-1">
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      aria-label={t("CHAT.ASSISTANT.HISTORY")}
+                    />
+                  }
+                >
+                  <Icon name="message-square" className="size-4" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-72">
+                  <DropdownMenuItem onClick={reset}>
+                    <Icon name="plus" className="size-4" />
+                    {t("CHAT.ASSISTANT.NEW")}
+                  </DropdownMenuItem>
+                  {items.length > 0 && (
+                    <DropdownMenuItem onClick={() => void removeChat()}>
+                      <Icon name="trash-2" className="size-4" />
+                      {t("CHAT.ASSISTANT.DELETE")}
+                    </DropdownMenuItem>
+                  )}
+                  {(chatsQuery.data ?? []).length > 0 && (
+                    <DropdownMenuSeparator />
+                  )}
+                  {(chatsQuery.data ?? []).slice(0, 30).map((row) => (
+                    <DropdownMenuItem
+                      key={row.id}
+                      onClick={() => openChat(row)}
+                      className="flex flex-col items-start gap-0"
+                    >
+                      <span className="w-full truncate">{row.title}</span>
+                      <span className="text-muted-foreground text-xs">
+                        {dayjs(row.updatedAt).fromNow()}
+                      </span>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <Button
+                size="icon"
+                variant={showSettings ? "secondary" : "ghost"}
+                aria-label={t("CHAT.ASSISTANT.SETTINGS")}
+                onClick={() => setShowSettings((v) => !v)}
+              >
+                <Icon name="settings-2" className="size-4" />
+              </Button>
+            </div>
+          </div>
+          <div className="min-w-0 [&>*]:max-w-full">
             <ModelSelector
               value={model}
               onChange={(m) => setPicked({ model: m, group: null })}
               group={group}
               onGroupChange={(g) => model && setPicked({ model, group: g })}
             />
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    aria-label={t("CHAT.ASSISTANT.HISTORY")}
-                  />
-                }
-              >
-                <Icon name="message-square" className="size-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-72">
-                <DropdownMenuItem onClick={reset}>
-                  <Icon name="plus" className="size-4" />
-                  {t("CHAT.ASSISTANT.NEW")}
-                </DropdownMenuItem>
-                {items.length > 0 && (
-                  <DropdownMenuItem onClick={() => void removeChat()}>
-                    <Icon name="trash-2" className="size-4" />
-                    {t("CHAT.ASSISTANT.DELETE")}
-                  </DropdownMenuItem>
-                )}
-                {(chatsQuery.data ?? []).length > 0 && (
-                  <DropdownMenuSeparator />
-                )}
-                {(chatsQuery.data ?? []).slice(0, 30).map((row) => (
-                  <DropdownMenuItem
-                    key={row.id}
-                    onClick={() => openChat(row)}
-                    className="flex flex-col items-start gap-0"
-                  >
-                    <span className="w-full truncate">{row.title}</span>
-                    <span className="text-muted-foreground text-xs">
-                      {dayjs(row.updatedAt).fromNow()}
-                    </span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Button
-              size="icon"
-              variant={showSettings ? "secondary" : "ghost"}
-              aria-label={t("CHAT.ASSISTANT.SETTINGS")}
-              onClick={() => setShowSettings((v) => !v)}
-            >
-              <Icon name="settings-2" className="size-4" />
-            </Button>
           </div>
         </DialogHeader>
         {showSettings && (
@@ -554,8 +600,10 @@ export function AssistantPanel(props: {
                   height={28}
                   className="shrink-0 rounded-full"
                 />
-                <div className="pt-1 text-sm whitespace-pre-wrap">
-                  {stripThinkForDisplay(item.text).trim()}
+                <div className="min-w-0 pt-1 text-sm break-words">
+                  <ReplyMarkdown
+                    text={stripThinkForDisplay(item.text).trim()}
+                  />
                 </div>
               </div>
             ),

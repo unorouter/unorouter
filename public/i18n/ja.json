@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "システムロールをそのまま送る",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "すべてのシステムメッセージを、プリセットが置いた位置で本物のシステムメッセージとして送ります。末尾のインジェクションも含みます。通常はシステム文がユーザーターンにまとめられるモデル（GLM、Kimi、DeepSeek、Gemini）でも上書きします。最初のターン以降のシステムメッセージを拒否するプロバイダーもあります。",
     "DELETE_WITH_RELATED": "カードとロアブックも削除",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "さらに表示（残り {count} 件）"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "さらに表示（残り {count} 件）",
+    "PRESET_REGEX_SCRIPTS": "正規表現スクリプト",
+    "PRESET_REGEX_SCRIPTS_HINT": "このプリセットを使うすべてのチャットで、キャラクターのスクリプトより先に動く正規表現スクリプトの JSON 配列。ウノちゃんに書いてもらうこともできます。",
+    "PRESET_TRIGGERS": "トリガースクリプト",
+    "PRESET_TRIGGERS_HINT": "このプリセットを使うすべてのチャットで、キャラクターのものより先に動くトリガースクリプト（Lua を含む）の JSON 配列。",
+    "PRESET_SCRIPTS_INVALID": "正規表現またはトリガーのスクリプトが正しい JSON 配列ではありません。"
   },
   "ERRORS": {
     "MISSING_ENV": "必要な環境変数が不足しています: {var}",

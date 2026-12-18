@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "Garder les rôles système tels quels",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Envoie chaque message système comme un vrai message système à l'endroit où le preset le place, injections de fin comprises. Passe outre les modèles dont le texte système est normalement replié dans les tours utilisateur (GLM, Kimi, DeepSeek, Gemini). Certains fournisseurs refusent un message système après le premier tour.",
     "DELETE_WITH_RELATED": "Supprimer avec cartes et lorebooks",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "Afficher plus ({count} restantes)"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Afficher plus ({count} restantes)",
+    "PRESET_REGEX_SCRIPTS": "Scripts regex",
+    "PRESET_REGEX_SCRIPTS_HINT": "Un tableau JSON de scripts regex exécutés dans chaque chat utilisant ce preset, avant ceux du personnage. Uno-chan peut les écrire pour toi.",
+    "PRESET_TRIGGERS": "Scripts de déclencheurs",
+    "PRESET_TRIGGERS_HINT": "Un tableau JSON de scripts de déclencheurs, Lua compris, exécutés dans chaque chat utilisant ce preset, avant ceux du personnage.",
+    "PRESET_SCRIPTS_INVALID": "Les scripts regex ou de déclencheurs ne forment pas un tableau JSON valide."
   },
   "ERRORS": {
     "MISSING_ENV": "Variable d'environnement requise manquante : {var}",

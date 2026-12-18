@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "إبقاء أدوار النظام كما كُتبت",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "يرسل كل رسالة نظام كرسالة نظام حقيقية في المكان الذي يضعها فيه الإعداد المسبق، بما في ذلك الحقن في النهاية. يتجاوز النماذج التي يُدمج فيها نص النظام عادةً في أدوار المستخدم (GLM وKimi وDeepSeek وGemini). بعض المزودين يرفضون رسالة نظام بعد الدور الأول.",
     "DELETE_WITH_RELATED": "حذف مع البطاقات وكتب المعرفة",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "عرض المزيد (متبقٍ {count})"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "عرض المزيد (متبقٍ {count})",
+    "PRESET_REGEX_SCRIPTS": "سكربتات regex",
+    "PRESET_REGEX_SCRIPTS_HINT": "مصفوفة JSON من سكربتات regex تعمل في كل دردشة تستخدم هذا الإعداد المسبق، قبل سكربتات الشخصية. تستطيع أونو-تشان كتابتها لك.",
+    "PRESET_TRIGGERS": "سكربتات المشغلات",
+    "PRESET_TRIGGERS_HINT": "مصفوفة JSON من سكربتات المشغلات، بما فيها Lua، تعمل في كل دردشة تستخدم هذا الإعداد المسبق، قبل سكربتات الشخصية.",
+    "PRESET_SCRIPTS_INVALID": "سكربتات regex أو المشغلات ليست مصفوفة JSON صالحة."
   },
   "ERRORS": {
     "MISSING_ENV": "متغيّر بيئة مطلوب مفقود: {var}",

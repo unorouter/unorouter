@@ -98,7 +98,28 @@ const characterPatch = t.Partial(
   }),
 );
 
-const presetPatch = t.Partial(t.Omit(samplingPresetBody, ["isDefault"]));
+const presetPatch = t.Partial(
+  t.Composite([
+    t.Omit(samplingPresetBody, ["isDefault", "regexScripts", "triggers"]),
+    t.Object({
+      regexScripts: t.Array(regexScript),
+      triggers: t.Array(t.Record(t.String(), t.Unknown())),
+    }),
+  ]),
+);
+
+// Shared by characters and presets: both hold regex and trigger script lists.
+function badScripts(patch: Record<string, unknown>) {
+  const regexErr = badRegex(patch.regexScripts);
+  if (regexErr) return regexErr;
+  if (
+    patch.triggers !== undefined &&
+    parseTriggerScripts(patch.triggers).length !==
+      jsonArray(patch.triggers).length
+  )
+    return "every trigger needs a valid type (start, input, output, display, request, manual) and an effect array";
+  return null;
+}
 
 const entryFields = t.Object({
   comment: t.Optional(t.String()),
@@ -354,17 +375,8 @@ const TOOLS: AssistantTool[] = [
       const patch = rec(args?.patch) ?? {};
       const err = check(characterPatch, patch);
       if (err) return { error: err };
-      const regexErr = badRegex(patch.regexScripts);
-      if (regexErr) return { error: regexErr };
-      if (
-        patch.triggers !== undefined &&
-        parseTriggerScripts(patch.triggers).length !==
-          jsonArray(patch.triggers).length
-      )
-        return {
-          error:
-            "every trigger needs a valid type (start, input, output, display, request, manual) and an effect array",
-        };
+      const scriptErr = badScripts(patch);
+      if (scriptErr) return { error: scriptErr };
       const row = await characterStore.get(id);
       if (!row) return { error: "character not found" };
       const keys = Object.keys(patch).filter((k) =>
@@ -389,13 +401,13 @@ const TOOLS: AssistantTool[] = [
   {
     name: "update_preset",
     description:
-      "Change fields of an existing preset. Only the fields in patch change. The user approves the change before it is saved.",
+      "Change fields of an existing preset, including its regexScripts and triggers, which apply in every chat using it. Only the fields in patch change, and a script list replaces the whole list. The user approves the change before it is saved.",
     input: t.Object({ id: t.String(), patch: presetPatch }),
     execute: async (input, ctx) => {
       const args = rec(input);
       const id = String(args?.id);
       const patch = rec(args?.patch) ?? {};
-      const err = check(presetPatch, patch);
+      const err = check(presetPatch, patch) ?? badScripts(patch);
       if (err) return { error: err };
       const row = await presetStore.get(id);
       if (!row) return { error: "preset not found" };
@@ -425,7 +437,7 @@ const TOOLS: AssistantTool[] = [
     execute: async (input, ctx) => {
       const args = rec(input);
       const patch = rec(args?.patch) ?? {};
-      const err = check(presetPatch, patch);
+      const err = check(presetPatch, patch) ?? badScripts(patch);
       if (err) return { error: err };
       const base =
         typeof args?.basedOnId === "string"

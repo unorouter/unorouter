@@ -250,18 +250,35 @@ export async function readPrimaryCharacter(convId: string) {
   return rows[0] ?? null;
 }
 
+async function readConvPreset(convId: string) {
+  const conv = await conversationStore.get(convId);
+  return conv?.presetId ? presetStore.get(conv.presetId) : null;
+}
+
 export async function readConvRegexScripts(
   convId: string,
 ): Promise<RegexScript[]> {
-  const ch = await readPrimaryCharacter(convId);
-  return parseRegexScripts(ch?.regexScripts);
+  const [preset, ch] = await Promise.all([
+    readConvPreset(convId),
+    readPrimaryCharacter(convId),
+  ]);
+  return [
+    ...parseRegexScripts(preset?.regexScripts),
+    ...parseRegexScripts(ch?.regexScripts),
+  ];
 }
 
 export async function readConvTriggers(
   convId: string,
 ): Promise<TriggerScript[]> {
-  const ch = await readPrimaryCharacter(convId);
-  return parseTriggerScripts(ch?.triggers);
+  const [preset, ch] = await Promise.all([
+    readConvPreset(convId),
+    readPrimaryCharacter(convId),
+  ]);
+  return [
+    ...parseTriggerScripts(preset?.triggers),
+    ...parseTriggerScripts(ch?.triggers),
+  ];
 }
 
 async function readLocalMessageItems(convId: string) {

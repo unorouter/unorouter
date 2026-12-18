@@ -5200,7 +5200,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "לשמור על תפקידי מערכת כפי שנכתבו",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "שולח כל הודעת מערכת כהודעת מערכת אמיתית במקום שהפריסט שם אותה, כולל הזרקות בסוף. עוקף מודלים שבהם טקסט המערכת בדרך כלל מקופל לתורות משתמש (GLM, Kimi, DeepSeek, Gemini). יש ספקים שדוחים הודעת מערכת אחרי התור הראשון.",
     "DELETE_WITH_RELATED": "מחק יחד עם הכרטיסים וספרי הידע",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "הצג עוד (נותרו {count})"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "הצג עוד (נותרו {count})",
+    "PRESET_REGEX_SCRIPTS": "סקריפטי regex",
+    "PRESET_REGEX_SCRIPTS_HINT": "מערך JSON של סקריפטי regex שרצים בכל צ'אט עם הפריסט הזה, לפני הסקריפטים של הדמות. אונו-צ'אן יכולה לכתוב אותם בשבילכם.",
+    "PRESET_TRIGGERS": "סקריפטי טריגרים",
+    "PRESET_TRIGGERS_HINT": "מערך JSON של סקריפטי טריגרים, כולל Lua, שרצים בכל צ'אט עם הפריסט הזה, לפני אלה של הדמות.",
+    "PRESET_SCRIPTS_INVALID": "סקריפטי ה-regex או הטריגרים אינם מערך JSON תקין."
   },
   "ERRORS": {
     "MISSING_ENV": "חסר משתנה סביבה נדרש: {var}",

@@ -5271,7 +5271,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "Keep system roles as written",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Sends every system message as a real system message where the preset puts it, including end injections. Overrides models that normally get system text folded into user turns (GLM, Kimi, DeepSeek, Gemini). Some providers reject a system message after the first turn.",
     "DELETE_WITH_RELATED": "Delete with cards and lorebooks",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "Show more ({count} left)"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Show more ({count} left)",
+    "PRESET_REGEX_SCRIPTS": "Regex scripts",
+    "PRESET_REGEX_SCRIPTS_HINT": "A JSON array of regex scripts that run in every chat using this preset, before the character's own. Uno-chan can write these for you.",
+    "PRESET_TRIGGERS": "Trigger scripts",
+    "PRESET_TRIGGERS_HINT": "A JSON array of trigger scripts, Lua included, that run in every chat using this preset, before the character's own.",
+    "PRESET_SCRIPTS_INVALID": "The regex or trigger scripts are not a valid JSON array."
   },
   "ERRORS": {
     "MISSING_ENV": "Missing required env: {var}",

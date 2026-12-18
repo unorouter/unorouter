@@ -5252,7 +5252,12 @@
     "PRESET_KEEP_SYSTEM_ROLES": "Manter papéis de sistema como escritos",
     "PRESET_KEEP_SYSTEM_ROLES_HINT": "Envia cada mensagem de sistema como uma mensagem de sistema real onde o preset a coloca, incluindo injeções finais. Ignora modelos que normalmente dobram o texto de sistema em turnos de usuário (GLM, Kimi, DeepSeek, Gemini). Alguns provedores rejeitam uma mensagem de sistema depois do primeiro turno.",
     "DELETE_WITH_RELATED": "Excluir com cards e lorebooks",
-    "LOREBOOK_ENTRIES_SHOW_MORE": "Mostrar mais ({count} restantes)"
+    "LOREBOOK_ENTRIES_SHOW_MORE": "Mostrar mais ({count} restantes)",
+    "PRESET_REGEX_SCRIPTS": "Scripts de regex",
+    "PRESET_REGEX_SCRIPTS_HINT": "Um array JSON de scripts de regex que rodam em todo chat com este preset, antes dos do personagem. A Uno-chan pode escrevê-los para você.",
+    "PRESET_TRIGGERS": "Scripts de gatilho",
+    "PRESET_TRIGGERS_HINT": "Um array JSON de scripts de gatilho, incluindo Lua, que rodam em todo chat com este preset, antes dos do personagem.",
+    "PRESET_SCRIPTS_INVALID": "Os scripts de regex ou de gatilho não são um array JSON válido."
   },
   "ERRORS": {
     "MISSING_ENV": "Variável de ambiente obrigatória ausente: {var}",

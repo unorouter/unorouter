@@ -400,6 +400,9 @@ export const samplingPresets = sqliteTable(
     disableCaching: integer("disable_caching", { mode: "boolean" })
       .notNull()
       .default(false),
+    // Apply in every chat using the preset, before the character's own scripts.
+    regexScripts: text("regex_scripts", { mode: "json" }),
+    triggers: text("triggers", { mode: "json" }),
     keepReasoning: integer("keep_reasoning", { mode: "boolean" })
       .notNull()
       .default(false),
