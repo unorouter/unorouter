@@ -4830,7 +4830,7 @@
       "MENU": "Asistente",
       "TITLE": "Asistente de configuración",
       "INTRO": "Pídeme que cambie tus presets, personajes, lorebooks, scripts de regex o scripts de triggers. Verás cada cambio antes de que se guarde.",
-      "MODEL_HINT": "Usa tu modelo de chat {model}. Cada mensaje se cobra como una solicitud normal.",
+      "MODEL_HINT": "Usa el modelo elegido arriba. Empieza con el modelo auxiliar de tu preset, o con tu modelo de chat si no hay ninguno. Cada mensaje se cobra como una solicitud normal.",
       "NO_MODEL": "Elige primero un modelo de chat.",
       "PLACEHOLDER": "Por ejemplo: haz una copia de mi preset ajustada para glm-5.3",
       "SEND": "Enviar",

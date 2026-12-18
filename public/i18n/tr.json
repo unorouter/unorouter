@@ -4830,7 +4830,7 @@
       "MENU": "Asistan",
       "TITLE": "Kurulum asistanı",
       "INTRO": "Preset, karakter, lorebook, regex betiği veya tetikleyici betiklerini değiştirmemi iste. Her değişiklik kaydedilmeden önce sana gösterilir.",
-      "MODEL_HINT": "Sohbet modelin {model} kullanılır. Her mesaj normal bir istek gibi ücretlendirilir.",
+      "MODEL_HINT": "Yukarıda seçilen modelle çalışır. Varsayılan olarak preset'inin yardımcı modelini, yoksa sohbet modelini kullanır. Her mesaj normal bir istek gibi ücretlendirilir.",
       "NO_MODEL": "Önce bir sohbet modeli seç.",
       "PLACEHOLDER": "Örneğin: preset'imin glm-5.3 için ayarlanmış bir kopyasını oluştur",
       "SEND": "Gönder",

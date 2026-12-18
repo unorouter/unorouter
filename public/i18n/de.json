@@ -4830,7 +4830,7 @@
       "MENU": "Assistent",
       "TITLE": "Einrichtungsassistent",
       "INTRO": "Bitte mich, deine Presets, Charaktere, Lorebooks, Regex-Skripte oder Trigger-Skripte zu ändern. Jede Änderung wird dir vor dem Speichern gezeigt.",
-      "MODEL_HINT": "Nutzt dein Chatmodell {model}. Jede Nachricht wird wie eine normale Anfrage abgerechnet.",
+      "MODEL_HINT": "Läuft mit dem oben gewählten Modell. Es startet mit dem Hilfsmodell deines Presets oder mit deinem Chatmodell, wenn keines gesetzt ist. Jede Nachricht wird wie eine normale Anfrage abgerechnet.",
       "NO_MODEL": "Wähle zuerst ein Chatmodell.",
       "PLACEHOLDER": "Zum Beispiel: Kopiere mein Preset und optimiere es für glm-5.3",
       "SEND": "Senden",

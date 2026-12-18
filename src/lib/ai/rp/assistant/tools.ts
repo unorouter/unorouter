@@ -152,6 +152,14 @@ async function presetForChat(convId: string | null) {
   return all.find((p) => p.isDefault) ?? null;
 }
 
+// Like Risu's auxiliary model: the preset's utility model when one is set.
+export async function assistantUtilityModel(convId: string | null) {
+  const preset = await presetForChat(convId);
+  return preset?.utilityModel
+    ? { model: preset.utilityModel, group: preset.utilityGroup ?? null }
+    : null;
+}
+
 type ItemKind = "character" | "preset" | "lorebook";
 
 const LIST_CAP = 50;

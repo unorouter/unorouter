@@ -4882,7 +4882,7 @@
       "MENU": "Assistant",
       "TITLE": "Setup assistant",
       "INTRO": "Ask me to change your presets, characters, lorebooks, regex scripts or trigger scripts. Every change is shown to you before it is saved.",
-      "MODEL_HINT": "Uses your chat model {model}. Each message is billed like a normal request.",
+      "MODEL_HINT": "Runs on the model picked above. It starts on your preset's utility model, or on your chat model when none is set. Each message is billed like a normal request.",
       "NO_MODEL": "Pick a chat model first.",
       "PLACEHOLDER": "For example: make a copy of my preset tuned for glm-5.3",
       "SEND": "Send",

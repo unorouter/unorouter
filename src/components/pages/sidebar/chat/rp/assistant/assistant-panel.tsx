@@ -13,19 +13,21 @@ import { resolveModelTarget } from "@/components/pages/sidebar/chat/runtime/tran
 import { ASSISTANT_SYSTEM_PROMPT } from "@/lib/ai/rp/assistant/prompt";
 import {
   assistantSnapshot,
+  assistantUtilityModel,
   buildAssistantTools,
   type AssistantChange,
 } from "@/lib/ai/rp/assistant/tools";
 import { stripThinkForDisplay } from "@/lib/ai/chat/think-tags";
 import { queryKeys } from "@/lib/react-query/keys";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
-import { chatModelAtom, convIdAtom } from "@/store/chat-store";
+import { ModelSelector } from "@/components/elements/model/model-selector";
+import { chatGroupAtom, chatModelAtom, convIdAtom } from "@/store/chat-store";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { useQueryClient } from "@tanstack/react-query";
 import { stepCountIs, streamText, type ModelMessage } from "ai";
 import { useAtomValue } from "jotai";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type ChangeStatus = "pending" | "applied" | "rejected";
 
@@ -146,8 +148,24 @@ export function AssistantPanel(props: {
 }) {
   const t = useTranslations();
   const qc = useQueryClient();
-  const model = useAtomValue(chatModelAtom);
+  const chatModel = useAtomValue(chatModelAtom);
+  const chatGroup = useAtomValue(chatGroupAtom);
   const convId = useAtomValue(convIdAtom);
+  const [picked, setPicked] = useState<{
+    model: string;
+    group: string | null;
+  } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void assistantUtilityModel(convId).then((utility) => {
+      if (live && utility) setPicked((prev) => prev ?? utility);
+    });
+    return () => {
+      live = false;
+    };
+  }, [convId]);
+  const model = picked?.model ?? chatModel;
+  const group = picked ? picked.group : chatGroup;
   const [items, setItems] = useState<Item[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -215,7 +233,10 @@ export function AssistantPanel(props: {
         baseURL: target.baseURL,
         apiKey: target.apiKey,
         ...(target.isCustom ? {} : { includeUsage: true }),
-        ...(target.extraHeaders ? { headers: target.extraHeaders } : {}),
+        headers: {
+          ...(group && !target.isCustom ? { "X-Group": group } : {}),
+          ...target.extraHeaders,
+        },
         fetch: waitingFetch(controller.signal, setWaiting),
       });
       const snapshot = await assistantSnapshot(convId, model);
@@ -284,11 +305,19 @@ export function AssistantPanel(props: {
             <Icon name="sparkles" className="size-4" />
             {t("CHAT.ASSISTANT.TITLE")}
           </DialogTitle>
-          {items.length > 0 && (
-            <Button size="sm" variant="ghost" onClick={reset}>
-              {t("CHAT.ASSISTANT.NEW")}
-            </Button>
-          )}
+          <div className="flex items-center gap-1">
+            <ModelSelector
+              value={model}
+              onChange={(m) => setPicked({ model: m, group: null })}
+              group={group}
+              onGroupChange={(g) => model && setPicked({ model, group: g })}
+            />
+            {items.length > 0 && (
+              <Button size="sm" variant="ghost" onClick={reset}>
+                {t("CHAT.ASSISTANT.NEW")}
+              </Button>
+            )}
+          </div>
         </DialogHeader>
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
           {items.length === 0 && (
@@ -296,7 +325,7 @@ export function AssistantPanel(props: {
               <p>{t("CHAT.ASSISTANT.INTRO")}</p>
               <p>
                 {model
-                  ? t("CHAT.ASSISTANT.MODEL_HINT", { model })
+                  ? t("CHAT.ASSISTANT.MODEL_HINT")
                   : t("CHAT.ASSISTANT.NO_MODEL")}
               </p>
             </div>

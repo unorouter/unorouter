@@ -4830,7 +4830,7 @@
       "MENU": "Asystent",
       "TITLE": "Asystent konfiguracji",
       "INTRO": "Poproś mnie o zmianę presetów, postaci, lorebooków, skryptów regex lub skryptów wyzwalaczy. Każdą zmianę zobaczysz przed zapisaniem.",
-      "MODEL_HINT": "Używa twojego modelu czatu {model}. Każda wiadomość jest rozliczana jak zwykłe zapytanie.",
+      "MODEL_HINT": "Działa na modelu wybranym powyżej. Domyślnie to model pomocniczy twojego presetu, a gdy go nie ma, model czatu. Każda wiadomość jest rozliczana jak zwykłe zapytanie.",
       "NO_MODEL": "Najpierw wybierz model czatu.",
       "PLACEHOLDER": "Na przykład: zrób kopię mojego presetu dostrojoną do glm-5.3",
       "SEND": "Wyślij",

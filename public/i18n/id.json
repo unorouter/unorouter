@@ -4830,7 +4830,7 @@
       "MENU": "Asisten",
       "TITLE": "Asisten pengaturan",
       "INTRO": "Minta saya mengubah preset, karakter, lorebook, skrip regex, atau skrip trigger kamu. Setiap perubahan ditampilkan kepadamu sebelum disimpan.",
-      "MODEL_HINT": "Memakai model chat kamu {model}. Setiap pesan ditagih seperti permintaan biasa.",
+      "MODEL_HINT": "Berjalan dengan model yang dipilih di atas. Awalnya memakai model utilitas preset kamu, atau model chat jika belum diatur. Setiap pesan ditagih seperti permintaan biasa.",
       "NO_MODEL": "Pilih model chat terlebih dahulu.",
       "PLACEHOLDER": "Contoh: buat salinan preset saya yang disesuaikan untuk glm-5.3",
       "SEND": "Kirim",
