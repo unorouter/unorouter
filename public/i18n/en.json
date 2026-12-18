@@ -4904,9 +4904,9 @@
       "SPEAK_AS": "Speak as"
     },
     "ASSISTANT": {
-      "MENU": "Assistant",
-      "TITLE": "Setup assistant",
-      "INTRO": "Ask me to change your presets, characters, lorebooks, regex scripts or trigger scripts. Every change is shown to you before it is saved.",
+      "MENU": "Uno-chan",
+      "TITLE": "Uno-chan",
+      "INTRO": "Hi, I'm Uno-chan! Ask me to change your presets, characters, lorebooks, regex scripts or trigger scripts. I show you every change before it is saved.",
       "MODEL_HINT": "Runs on the model picked above. It starts on your preset's utility model, or on your chat model when none is set. Each message is billed like a normal request.",
       "NO_MODEL": "Pick a chat model first.",
       "PLACEHOLDER": "For example: make a copy of my preset tuned for glm-5.3",

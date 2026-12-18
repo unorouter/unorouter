@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -402,7 +403,13 @@ export function AssistantPanel(props: {
       <DialogContent className="flex h-[85svh] flex-col gap-3 sm:max-w-2xl">
         <DialogHeader className="flex-row items-center justify-between gap-2 pr-8">
           <DialogTitle className="flex items-center gap-2">
-            <Icon name="sparkles" className="size-4" />
+            <Image
+              src="/images/uno-chan/avatar.webp"
+              alt=""
+              width={28}
+              height={28}
+              className="rounded-full"
+            />
             {t("CHAT.ASSISTANT.TITLE")}
           </DialogTitle>
           <div className="flex items-center gap-1">
@@ -422,7 +429,7 @@ export function AssistantPanel(props: {
                   />
                 }
               >
-                <Icon name="history" className="size-4" />
+                <Icon name="message-square" className="size-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-72">
                 <DropdownMenuItem onClick={reset}>
@@ -512,7 +519,14 @@ export function AssistantPanel(props: {
         )}
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
           {items.length === 0 && (
-            <div className="text-muted-foreground flex flex-col gap-2 text-sm">
+            <div className="text-muted-foreground flex flex-col items-center gap-2 text-center text-sm">
+              <Image
+                src="/images/uno-chan/wave.webp"
+                alt=""
+                width={160}
+                height={160}
+                className="rounded-full"
+              />
               <p>{t("CHAT.ASSISTANT.INTRO")}</p>
               <p>
                 {model
@@ -532,14 +546,23 @@ export function AssistantPanel(props: {
                 {item.text}
               </div>
             ) : (
-              <div key={i} className="max-w-[95%] text-sm whitespace-pre-wrap">
-                {stripThinkForDisplay(item.text).trim()}
+              <div key={i} className="flex max-w-[95%] items-start gap-2">
+                <Image
+                  src="/images/uno-chan/avatar.webp"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="shrink-0 rounded-full"
+                />
+                <div className="pt-1 text-sm whitespace-pre-wrap">
+                  {stripThinkForDisplay(item.text).trim()}
+                </div>
               </div>
             ),
           )}
           {busy && waiting === null && items.at(-1)?.kind !== "assistant" && (
             <Icon
-              name="loader-circle"
+              name="loader"
               className="text-muted-foreground size-4 animate-spin"
             />
           )}

@@ -4904,9 +4904,9 @@
       "SPEAK_AS": "Falar como"
     },
     "ASSISTANT": {
-      "MENU": "Assistente",
-      "TITLE": "Assistente de configuração",
-      "INTRO": "Peça para eu alterar seus presets, personagens, lorebooks, scripts de regex ou scripts de gatilho. Toda alteração é mostrada a você antes de ser salva.",
+      "MENU": "Uno-chan",
+      "TITLE": "Uno-chan",
+      "INTRO": "Oi, eu sou a Uno-chan! Peça para eu alterar seus presets, personagens, lorebooks, scripts de regex ou scripts de gatilho. Eu mostro cada alteração antes de salvar.",
       "MODEL_HINT": "Usa o modelo escolhido acima. Começa com o modelo auxiliar do seu preset, ou com seu modelo de chat se não houver um. Cada mensagem é cobrada como uma solicitação normal.",
       "NO_MODEL": "Escolha um modelo de chat primeiro.",
       "PLACEHOLDER": "Por exemplo: faça uma cópia do meu preset ajustada para glm-5.3",

@@ -4852,9 +4852,9 @@
       "SPEAK_AS": "Nói với tư cách"
     },
     "ASSISTANT": {
-      "MENU": "Trợ lý",
-      "TITLE": "Trợ lý thiết lập",
-      "INTRO": "Hãy nhờ tôi thay đổi preset, nhân vật, lorebook, script regex hoặc script trigger của bạn. Mọi thay đổi đều được hiển thị cho bạn trước khi lưu.",
+      "MENU": "Uno-chan",
+      "TITLE": "Uno-chan",
+      "INTRO": "Chào, mình là Uno-chan! Hãy nhờ mình thay đổi preset, nhân vật, lorebook, script regex hoặc script trigger. Mình sẽ cho bạn xem mọi thay đổi trước khi lưu.",
       "MODEL_HINT": "Chạy trên mô hình được chọn ở trên. Mặc định là mô hình phụ trợ của preset, hoặc mô hình chat nếu chưa đặt. Mỗi tin nhắn được tính phí như một yêu cầu bình thường.",
       "NO_MODEL": "Hãy chọn một mô hình chat trước.",
       "PLACEHOLDER": "Ví dụ: tạo bản sao preset của tôi được tối ưu cho glm-5.3",

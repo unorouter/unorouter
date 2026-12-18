@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
+import Image from "next/image";
 import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 
@@ -23,7 +24,13 @@ export function RpNavItems() {
   return (
     <>
       <DropdownMenuItem onClick={() => setAssistantOpen(true)}>
-        <Icon name="sparkles" className="size-4" />
+        <Image
+          src="/images/uno-chan/avatar.webp"
+          alt=""
+          width={16}
+          height={16}
+          className="rounded-full"
+        />
         {t("CHAT.ASSISTANT.MENU")}
       </DropdownMenuItem>
       <DropdownMenuItem onClick={() => setOpenRpTab("characters")}>

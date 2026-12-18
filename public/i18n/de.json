@@ -4852,9 +4852,9 @@
       "SPEAK_AS": "Sprechen als"
     },
     "ASSISTANT": {
-      "MENU": "Assistent",
-      "TITLE": "Einrichtungsassistent",
-      "INTRO": "Bitte mich, deine Presets, Charaktere, Lorebooks, Regex-Skripte oder Trigger-Skripte zu ändern. Jede Änderung wird dir vor dem Speichern gezeigt.",
+      "MENU": "Uno-chan",
+      "TITLE": "Uno-chan",
+      "INTRO": "Hi, ich bin Uno-chan! Bitte mich, deine Presets, Charaktere, Lorebooks, Regex-Skripte oder Trigger-Skripte zu ändern. Jede Änderung zeige ich dir vor dem Speichern.",
       "MODEL_HINT": "Läuft mit dem oben gewählten Modell. Es startet mit dem Hilfsmodell deines Presets oder mit deinem Chatmodell, wenn keines gesetzt ist. Jede Nachricht wird wie eine normale Anfrage abgerechnet.",
       "NO_MODEL": "Wähle zuerst ein Chatmodell.",
       "PLACEHOLDER": "Zum Beispiel: Kopiere mein Preset und optimiere es für glm-5.3",

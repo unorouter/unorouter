@@ -4852,9 +4852,9 @@
       "SPEAK_AS": "Mów jako"
     },
     "ASSISTANT": {
-      "MENU": "Asystent",
-      "TITLE": "Asystent konfiguracji",
-      "INTRO": "Poproś mnie o zmianę presetów, postaci, lorebooków, skryptów regex lub skryptów wyzwalaczy. Każdą zmianę zobaczysz przed zapisaniem.",
+      "MENU": "Uno-chan",
+      "TITLE": "Uno-chan",
+      "INTRO": "Cześć, jestem Uno-chan! Poproś mnie o zmianę presetów, postaci, lorebooków, skryptów regex lub skryptów wyzwalaczy. Każdą zmianę pokażę ci przed zapisaniem.",
       "MODEL_HINT": "Działa na modelu wybranym powyżej. Domyślnie to model pomocniczy twojego presetu, a gdy go nie ma, model czatu. Każda wiadomość jest rozliczana jak zwykłe zapytanie.",
       "NO_MODEL": "Najpierw wybierz model czatu.",
       "PLACEHOLDER": "Na przykład: zrób kopię mojego presetu dostrojoną do glm-5.3",

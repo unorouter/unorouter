@@ -4852,9 +4852,9 @@
       "SPEAK_AS": "Şu olarak konuş"
     },
     "ASSISTANT": {
-      "MENU": "Asistan",
-      "TITLE": "Kurulum asistanı",
-      "INTRO": "Preset, karakter, lorebook, regex betiği veya tetikleyici betiklerini değiştirmemi iste. Her değişiklik kaydedilmeden önce sana gösterilir.",
+      "MENU": "Uno-chan",
+      "TITLE": "Uno-chan",
+      "INTRO": "Merhaba, ben Uno-chan! Preset, karakter, lorebook, regex betiği veya tetikleyici betiklerini değiştirmemi iste. Her değişikliği kaydetmeden önce sana gösteririm.",
       "MODEL_HINT": "Yukarıda seçilen modelle çalışır. Varsayılan olarak preset'inin yardımcı modelini, yoksa sohbet modelini kullanır. Her mesaj normal bir istek gibi ücretlendirilir.",
       "NO_MODEL": "Önce bir sohbet modeli seç.",
       "PLACEHOLDER": "Örneğin: preset'imin glm-5.3 için ayarlanmış bir kopyasını oluştur",
