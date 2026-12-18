@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "מערך JSON של סקריפטי regex שרצים בכל צ'אט עם הפריסט הזה, לפני הסקריפטים של הדמות. אונו-צ'אן יכולה לכתוב אותם בשבילכם.",
     "PRESET_TRIGGERS": "סקריפטי טריגרים",
     "PRESET_TRIGGERS_HINT": "מערך JSON של סקריפטי טריגרים, כולל Lua, שרצים בכל צ'אט עם הפריסט הזה, לפני אלה של הדמות.",
-    "PRESET_SCRIPTS_INVALID": "סקריפטי ה-regex או הטריגרים אינם מערך JSON תקין."
+    "PRESET_SCRIPTS_INVALID": "סקריפטי ה-regex או הטריגרים אינם מערך JSON תקין.",
+    "PRESET_UTILITY_PROMPT": "פרומפט מערכת למודל העזר",
+    "PRESET_UTILITY_PROMPT_HINT": "נשלח ראשון בכל קריאה למודל העזר: סיכומי זיכרון, פרומפטים של המאייר וקריאות axLLM בסקריפטים. שימו כאן ג'יילברייק אם מודל העזר מסרב.",
+    "PRESET_UTILITY_PREFILL": "פתיח קבוע למודל העזר",
+    "PRESET_UTILITY_PREFILL_HINT": "תחילת כל תשובה של מודל העזר. חלק מהספקים מתעלמים ממנה."
   },
   "ERRORS": {
     "MISSING_ENV": "חסר משתנה סביבה נדרש: {var}",

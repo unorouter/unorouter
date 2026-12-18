@@ -1,5 +1,7 @@
 "use client";
 
+import { utilityOpts } from "@/lib/ai/chat/chatml";
+
 import { isCustomModelId } from "@/lib/ai/chat/custom-provider-id";
 import { CUSTOM_CIVITAI_MODEL_ID, isValidAir } from "@/lib/ai/image/constants";
 import { rpc } from "@/lib/rpc";
@@ -32,6 +34,8 @@ import { resolveModelTarget } from "@/components/pages/sidebar/chat/runtime/tran
 export type IllustratorConvSettings = {
   imageEnabled: boolean;
   utilityModel: string | null;
+  utilityPrompt: string | null;
+  utilityPrefill: string | null;
   defaultModel: string | null;
   promptInstruction: string | undefined;
   imageModel: string | null;
@@ -57,6 +61,8 @@ export async function resolveIllustratorSettings(
   return {
     imageEnabled: !!(s.imageEnabled ?? preset?.imageEnabled),
     utilityModel: (s.utilityModel ?? preset?.utilityModel) || null,
+    utilityPrompt: preset?.utilityPrompt ?? null,
+    utilityPrefill: preset?.utilityPrefill ?? null,
     defaultModel: s.defaultModel ?? null,
     promptInstruction:
       s.promptInstruction ?? preset?.promptInstruction ?? undefined,
@@ -175,11 +181,17 @@ export async function resolveRefUrls(mediaIds: string[]): Promise<string[]> {
 async function writeImagePrompt(input: IllustratorRunInput) {
   const target = await resolveModelTarget(input.utilityModel);
   try {
-    const result = await target.deps.runUtilityLLM(target.model, {
-      systemPrompt: input.promptInstruction ?? DEFAULT_IMAGE_INSTRUCTION,
-      prompt: input.responseText,
-      maxOutputTokens: 200,
-    });
+    const result = await target.deps.runUtilityLLM(
+      target.model,
+      utilityOpts(
+        {
+          systemPrompt: input.promptInstruction ?? DEFAULT_IMAGE_INSTRUCTION,
+          prompt: input.responseText,
+          maxOutputTokens: 200,
+        },
+        input,
+      ),
+    );
     const prompt = result.text.trim();
     if (!prompt || !input.reviewPrompt) return prompt || null;
     return (await input.reviewPrompt(prompt))?.trim() || null;
@@ -194,6 +206,8 @@ type IllustratorRunInput = {
   taskId: string;
   responseText: string;
   utilityModel: string;
+  utilityPrompt?: string | null;
+  utilityPrefill?: string | null;
   promptInstruction?: string;
   imageModel?: string | null;
   imageGroup?: string | null;

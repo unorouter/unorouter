@@ -5,6 +5,8 @@ export type FreeModelGenerate = (
     prompt: string;
     maxOutputTokens?: number;
     reasoningEffort?: "low";
+    // Sent as a trailing assistant turn the model continues from.
+    prefill?: string;
     abortSignal?: AbortSignal;
     // Per call: one generate serves a race whose models do not share lanes.
     group?: string | null;

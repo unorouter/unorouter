@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "Tablica JSON skryptów regex uruchamianych w każdym czacie z tym presetem, przed skryptami postaci. Uno-chan może je dla ciebie napisać.",
     "PRESET_TRIGGERS": "Skrypty wyzwalaczy",
     "PRESET_TRIGGERS_HINT": "Tablica JSON skryptów wyzwalaczy, także Lua, uruchamianych w każdym czacie z tym presetem, przed skryptami postaci.",
-    "PRESET_SCRIPTS_INVALID": "Skrypty regex lub wyzwalaczy nie są poprawną tablicą JSON."
+    "PRESET_SCRIPTS_INVALID": "Skrypty regex lub wyzwalaczy nie są poprawną tablicą JSON.",
+    "PRESET_UTILITY_PROMPT": "Prompt systemowy modelu pomocniczego",
+    "PRESET_UTILITY_PROMPT_HINT": "Wysyłany jako pierwszy przy każdym wywołaniu modelu pomocniczego: podsumowania pamięci, prompty ilustratora i wywołania axLLM w skryptach. Wstaw tu jailbreak, jeśli model pomocniczy odmawia.",
+    "PRESET_UTILITY_PREFILL": "Prefill modelu pomocniczego",
+    "PRESET_UTILITY_PREFILL_HINT": "Początek każdej odpowiedzi modelu pomocniczego. Niektórzy dostawcy go ignorują."
   },
   "ERRORS": {
     "MISSING_ENV": "Brakująca wymagana zmienna env: {var}",

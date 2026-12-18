@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "Mảng JSON các script regex chạy trong mọi cuộc chat dùng preset này, trước script của nhân vật. Uno-chan có thể viết chúng cho bạn.",
     "PRESET_TRIGGERS": "Script trigger",
     "PRESET_TRIGGERS_HINT": "Mảng JSON các script trigger, kể cả Lua, chạy trong mọi cuộc chat dùng preset này, trước script của nhân vật.",
-    "PRESET_SCRIPTS_INVALID": "Script regex hoặc trigger không phải là mảng JSON hợp lệ."
+    "PRESET_SCRIPTS_INVALID": "Script regex hoặc trigger không phải là mảng JSON hợp lệ.",
+    "PRESET_UTILITY_PROMPT": "Prompt hệ thống của mô hình phụ trợ",
+    "PRESET_UTILITY_PROMPT_HINT": "Được gửi đầu tiên trong mọi lần gọi mô hình phụ trợ: tóm tắt bộ nhớ, prompt của họa sĩ minh họa và các lệnh axLLM trong script. Đặt jailbreak ở đây nếu mô hình phụ trợ từ chối.",
+    "PRESET_UTILITY_PREFILL": "Prefill của mô hình phụ trợ",
+    "PRESET_UTILITY_PREFILL_HINT": "Phần mở đầu của mọi câu trả lời từ mô hình phụ trợ. Một số nhà cung cấp bỏ qua nó."
   },
   "ERRORS": {
     "MISSING_ENV": "Thiếu biến môi trường bắt buộc: {var}",

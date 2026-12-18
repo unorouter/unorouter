@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "在使用此預設的每個聊天中執行的正規表示式腳本 JSON 陣列，先於角色自己的腳本。Uno醬可以幫你寫。",
     "PRESET_TRIGGERS": "觸發器腳本",
     "PRESET_TRIGGERS_HINT": "在使用此預設的每個聊天中執行的觸發器腳本（含 Lua）JSON 陣列，先於角色自己的腳本。",
-    "PRESET_SCRIPTS_INVALID": "正規表示式或觸發器腳本不是有效的 JSON 陣列。"
+    "PRESET_SCRIPTS_INVALID": "正規表示式或觸發器腳本不是有效的 JSON 陣列。",
+    "PRESET_UTILITY_PROMPT": "輔助模型系統提示",
+    "PRESET_UTILITY_PROMPT_HINT": "每次呼叫輔助模型時最先送出：記憶摘要、插畫提示詞以及腳本中的 axLLM 呼叫。如果輔助模型拒絕，請在這裡放入越獄提示。",
+    "PRESET_UTILITY_PREFILL": "輔助模型預填",
+    "PRESET_UTILITY_PREFILL_HINT": "輔助模型每則回覆的開頭。部分服務商會忽略它。"
   },
   "ERRORS": {
     "MISSING_ENV": "缺少必要的環境變數：{var}",

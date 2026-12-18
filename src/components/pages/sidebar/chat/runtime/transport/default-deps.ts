@@ -8,6 +8,7 @@ import { API_ENDPOINTS } from "@/lib/ai/endpoints";
 import { inlinePdfText } from "@/lib/ai/chat/pipeline/pdf-extract";
 import { readContextLinks } from "@/components/pages/sidebar/chat/runtime/tools/link-read";
 import { handleElysia } from "@/lib/utils/base";
+import { toChatML } from "@/lib/ai/chat/chatml";
 import { rpc } from "@/lib/rpc";
 import getQueryClient from "@/lib/react-query/client";
 import { queryKeys } from "@/lib/react-query/keys";
@@ -34,9 +35,18 @@ async function fetchModelInfo(
 }
 
 const runUtilityLLM: FreeModelGenerate = async (model, opts) => {
-  const prompt = opts.systemPrompt
-    ? `<|im_start|>system<|im_sep|>${opts.systemPrompt}<|im_end|><|im_start|>user<|im_sep|>${opts.prompt}<|im_end|>`
-    : opts.prompt;
+  const prompt =
+    opts.systemPrompt || opts.prefill
+      ? toChatML([
+          ...(opts.systemPrompt
+            ? [{ role: "system" as const, content: opts.systemPrompt }]
+            : []),
+          { role: "user", content: opts.prompt },
+          ...(opts.prefill
+            ? [{ role: "assistant" as const, content: opts.prefill }]
+            : []),
+        ])
+      : opts.prompt;
   const text = handleElysia(
     await rpc.api.ai.chat["trigger-op"].llm.post({
       prompt,

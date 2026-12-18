@@ -74,6 +74,8 @@ export const samplingPresetBody = t.Object({
   disableCaching: t.Boolean({ default: false }),
   keepReasoning: t.Boolean({ default: false }),
   keepSystemRoles: t.Boolean({ default: false }),
+  utilityPrompt: nullable(t.String({ maxLength: MAX_DESC_LEN })),
+  utilityPrefill: nullable(t.String({ maxLength: MAX_DESC_LEN })),
   regexScripts: nullable(t.Array(t.Record(t.String(), t.Unknown()))),
   triggers: nullable(t.Array(t.Record(t.String(), t.Unknown()))),
   isDefault: t.Optional(t.Boolean()),

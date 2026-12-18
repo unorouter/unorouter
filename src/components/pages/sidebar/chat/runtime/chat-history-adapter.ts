@@ -525,6 +525,8 @@ async function fireIllustrator(
       taskId: job.taskId,
       responseText: args.responseText,
       utilityModel: job.utilityModel,
+      utilityPrompt: job.settings.utilityPrompt,
+      utilityPrefill: job.settings.utilityPrefill,
       promptInstruction: job.settings.promptInstruction,
       imageModel: job.settings.imageModel,
       imageGroup: job.settings.imageGroup,

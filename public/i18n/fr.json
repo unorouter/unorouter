@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "Un tableau JSON de scripts regex exécutés dans chaque chat utilisant ce preset, avant ceux du personnage. Uno-chan peut les écrire pour toi.",
     "PRESET_TRIGGERS": "Scripts de déclencheurs",
     "PRESET_TRIGGERS_HINT": "Un tableau JSON de scripts de déclencheurs, Lua compris, exécutés dans chaque chat utilisant ce preset, avant ceux du personnage.",
-    "PRESET_SCRIPTS_INVALID": "Les scripts regex ou de déclencheurs ne forment pas un tableau JSON valide."
+    "PRESET_SCRIPTS_INVALID": "Les scripts regex ou de déclencheurs ne forment pas un tableau JSON valide.",
+    "PRESET_UTILITY_PROMPT": "Prompt système du modèle utilitaire",
+    "PRESET_UTILITY_PROMPT_HINT": "Envoyé en premier à chaque appel du modèle utilitaire : résumés de mémoire, prompts de l'illustrateur et appels axLLM dans les scripts. Mets un jailbreak ici si le modèle utilitaire refuse.",
+    "PRESET_UTILITY_PREFILL": "Prefill du modèle utilitaire",
+    "PRESET_UTILITY_PREFILL_HINT": "Le début de chaque réponse du modèle utilitaire. Certains fournisseurs l'ignorent."
   },
   "ERRORS": {
     "MISSING_ENV": "Variable d'environnement requise manquante : {var}",

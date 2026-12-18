@@ -5276,7 +5276,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "A JSON array of regex scripts that run in every chat using this preset, before the character's own. Uno-chan can write these for you.",
     "PRESET_TRIGGERS": "Trigger scripts",
     "PRESET_TRIGGERS_HINT": "A JSON array of trigger scripts, Lua included, that run in every chat using this preset, before the character's own.",
-    "PRESET_SCRIPTS_INVALID": "The regex or trigger scripts are not a valid JSON array."
+    "PRESET_SCRIPTS_INVALID": "The regex or trigger scripts are not a valid JSON array.",
+    "PRESET_UTILITY_PROMPT": "Utility system prompt",
+    "PRESET_UTILITY_PROMPT_HINT": "Sent first with every utility model call: memory summaries, illustrator prompts and axLLM calls in scripts. Put a jailbreak here if the utility model refuses.",
+    "PRESET_UTILITY_PREFILL": "Utility prefill",
+    "PRESET_UTILITY_PREFILL_HINT": "The start of every utility model reply. Some providers ignore it."
   },
   "ERRORS": {
     "MISSING_ENV": "Missing required env: {var}",

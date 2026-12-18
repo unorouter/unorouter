@@ -36,21 +36,23 @@ export function buildLuaApi(ctx: TriggerContext): Record<string, LuaFn> {
   const safe = (id: string) => luaSafeIds.has(id);
   const low = (id: string) => luaLowLevelIds.has(id);
 
-  const llm = async (id: string, promptStr: string): Promise<string> => {
-    if (!low(id)) return JSON.stringify(null);
-    if (!ctx.ops?.runLLM) return LLM_UNSUPPORTED;
-    try {
-      // promptStr comes from user-authored Lua across the wasm boundary, so
-      // every entry is shaped here before it is interpolated into ChatML.
-      const prompt = recArr(JSON.parse(promptStr)).map((p) => ({
-        role: typeof p.role === "string" ? p.role : "user",
-        content: typeof p.content === "string" ? p.content : "",
-      }));
-      return llmResult(await ctx.ops.runLLM(promptToChatML(prompt)));
-    } catch (err) {
-      return JSON.stringify({ success: false, result: String(err) });
-    }
-  };
+  const makeLlm =
+    (aux: boolean) =>
+    async (id: string, promptStr: string): Promise<string> => {
+      if (!low(id)) return JSON.stringify(null);
+      if (!ctx.ops?.runLLM) return LLM_UNSUPPORTED;
+      try {
+        // promptStr comes from user-authored Lua across the wasm boundary, so
+        // every entry is shaped here before it is interpolated into ChatML.
+        const prompt = recArr(JSON.parse(promptStr)).map((p) => ({
+          role: typeof p.role === "string" ? p.role : "user",
+          content: typeof p.content === "string" ? p.content : "",
+        }));
+        return llmResult(await ctx.ops.runLLM(promptToChatML(prompt), aux));
+      } catch (err) {
+        return JSON.stringify({ success: false, result: String(err) });
+      }
+    };
 
   const api = buildRisuChatApi(
     () => ctx,
@@ -150,8 +152,8 @@ export function buildLuaApi(ctx: TriggerContext): Record<string, LuaFn> {
         "Error: Image generation failed"
       );
     },
-    LLMMain: llm,
-    axLLMMain: llm,
+    LLMMain: makeLlm(false),
+    axLLMMain: makeLlm(true),
     simpleLLM: async (id: string, prompt: string) => {
       if (!low(id)) return;
       if (!ctx.ops?.runLLM) return LLM_UNSUPPORTED;

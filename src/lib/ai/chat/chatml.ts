@@ -41,3 +41,43 @@ export function parseChatML(data: string): ChatMLMessage[] | null {
       return { role, content: v };
     });
 }
+
+export function toChatML(messages: ChatMLMessage[]): string {
+  return messages
+    .map((m) => `${STARTER}${m.role}${SEPARATOR}${m.content}${ENDER}`)
+    .join("");
+}
+
+export type UtilityJailbreak = {
+  utilityPrompt?: string | null;
+  utilityPrefill?: string | null;
+};
+
+// The preset's utility prompt goes first and its prefill last, so a model that
+// refuses bare tasks gets the same jailbreak slot the chat has.
+export function withUtilityJailbreak(
+  prompt: string,
+  jb: UtilityJailbreak,
+): string {
+  const system = jb.utilityPrompt?.trim();
+  const prefill = jb.utilityPrefill?.trim();
+  if (!system && !prefill) return prompt;
+  return toChatML([
+    ...(system ? [{ role: "system" as const, content: system }] : []),
+    ...(parseChatML(prompt) ?? [{ role: "user" as const, content: prompt }]),
+    ...(prefill ? [{ role: "assistant" as const, content: prefill }] : []),
+  ]);
+}
+
+export function utilityOpts<T extends { systemPrompt: string }>(
+  opts: T,
+  jb: UtilityJailbreak,
+): T & { prefill?: string } {
+  const system = jb.utilityPrompt?.trim();
+  const prefill = jb.utilityPrefill?.trim();
+  return {
+    ...opts,
+    systemPrompt: [system, opts.systemPrompt].filter(Boolean).join("\n\n"),
+    ...(prefill ? { prefill } : {}),
+  };
+}

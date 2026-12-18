@@ -134,7 +134,8 @@ export type TriggerContext = {
 };
 
 export type TriggerOps = {
-  runLLM?: (prompt: string) => Promise<string>;
+  // aux routes to the preset's utility model, like Risu's auxiliary model.
+  runLLM?: (prompt: string, aux?: boolean) => Promise<string>;
   similarity?: (source: string, values: string[]) => Promise<string[]>;
   imgGen?: (prompt: string, negative: string) => Promise<string>;
   alert?: (

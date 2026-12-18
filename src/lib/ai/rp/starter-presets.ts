@@ -34,6 +34,8 @@ const NULL_SAMPLING: Pick<
   | "contextTokens"
   | "regexScripts"
   | "triggers"
+  | "utilityPrompt"
+  | "utilityPrefill"
 > = {
   topP: null,
   topK: null,
@@ -57,6 +59,8 @@ const NULL_SAMPLING: Pick<
   contextTokens: null,
   regexScripts: null,
   triggers: null,
+  utilityPrompt: null,
+  utilityPrefill: null,
 };
 
 const FLAGS_OFF = {

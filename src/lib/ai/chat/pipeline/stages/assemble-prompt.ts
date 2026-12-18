@@ -1,3 +1,4 @@
+import { utilityOpts } from "@/lib/ai/chat/chatml";
 import type { HistoryTurn } from "@/lib/ai/chat/macros";
 import {
   CONTEXT_SAFETY_MARGIN,
@@ -105,6 +106,8 @@ export async function assemblePrompt(
       : presetDefaults?.utilityGroup,
     summaryMemory: convSettings?.summaryMemory,
     summaryAnchor: convSettings?.summaryAnchor,
+    utilityPrompt: presetDefaults?.utilityPrompt,
+    utilityPrefill: presetDefaults?.utilityPrefill,
   };
   const memory = await buildMemory(
     apiKey,
@@ -245,6 +248,8 @@ async function buildMemory(
         summaryAnchor?: number | null;
         utilityModel?: string | null;
         utilityGroup?: string | null;
+        utilityPrompt?: string | null;
+        utilityPrefill?: string | null;
       }
     | undefined,
   history: HistoryTurn[],
@@ -262,7 +267,10 @@ async function buildMemory(
   const utilityGroup = settings.utilityModel ? settings.utilityGroup : null;
   const summary = await rollSummary({
     generate: (modelName, opts) =>
-      deps.runUtilityLLM(modelName, { ...opts, group: utilityGroup }),
+      deps.runUtilityLLM(modelName, {
+        ...utilityOpts(opts, settings),
+        group: utilityGroup,
+      }),
     model: utilityModel,
     history,
     priorSummary: settings.summaryMemory ?? "",

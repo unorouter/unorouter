@@ -95,6 +95,8 @@ function toPresetBody(
     reasoningEffort:
       data.reasoningEffort === NONE_VALUE ? null : data.reasoningEffort,
     utilityModel: unset(data.utilityModel),
+    utilityPrompt: data.utilityPrompt.trim() ? data.utilityPrompt : null,
+    utilityPrefill: data.utilityPrefill.trim() ? data.utilityPrefill : null,
     titleModel: unset(data.titleModel),
     imageModel: unset(data.imageModel),
     utilityGroup: unpinned(data.utilityGroup),
@@ -293,6 +295,22 @@ export function PresetForm(props: Props) {
                   groupName="utilityGroup"
                   labelKey="RP.PRESET_UTILITY_MODEL"
                   hintKey="RP.PRESET_UTILITY_MODEL_HINT"
+                />
+                <MyFormTextarea
+                  control={form.control}
+                  name="utilityPrompt"
+                  schema={samplingPresetFormSchema}
+                  label={t("RP.PRESET_UTILITY_PROMPT")}
+                  rows={3}
+                  description={t("RP.PRESET_UTILITY_PROMPT_HINT")}
+                />
+                <MyFormTextarea
+                  control={form.control}
+                  name="utilityPrefill"
+                  schema={samplingPresetFormSchema}
+                  label={t("RP.PRESET_UTILITY_PREFILL")}
+                  rows={2}
+                  description={t("RP.PRESET_UTILITY_PREFILL_HINT")}
                 />
                 <ModelField
                   control={form.control}

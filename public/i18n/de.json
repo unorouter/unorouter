@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "Ein JSON-Array mit Regex-Skripten, die in jedem Chat mit diesem Preset laufen, vor denen des Charakters. Uno-chan kann sie für dich schreiben.",
     "PRESET_TRIGGERS": "Trigger-Skripte",
     "PRESET_TRIGGERS_HINT": "Ein JSON-Array mit Trigger-Skripten, auch Lua, die in jedem Chat mit diesem Preset laufen, vor denen des Charakters.",
-    "PRESET_SCRIPTS_INVALID": "Die Regex- oder Trigger-Skripte sind kein gültiges JSON-Array."
+    "PRESET_SCRIPTS_INVALID": "Die Regex- oder Trigger-Skripte sind kein gültiges JSON-Array.",
+    "PRESET_UTILITY_PROMPT": "System-Prompt für das Hilfsmodell",
+    "PRESET_UTILITY_PROMPT_HINT": "Wird bei jedem Aufruf des Hilfsmodells zuerst gesendet: Zusammenfassungen, Illustrator-Prompts und axLLM-Aufrufe in Skripten. Setz hier einen Jailbreak ein, falls das Hilfsmodell ablehnt.",
+    "PRESET_UTILITY_PREFILL": "Prefill für das Hilfsmodell",
+    "PRESET_UTILITY_PREFILL_HINT": "Der Anfang jeder Antwort des Hilfsmodells. Manche Anbieter ignorieren ihn."
   },
   "ERRORS": {
     "MISSING_ENV": "Erforderliche Umgebungsvariable fehlt: {var}",

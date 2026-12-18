@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "Un array JSON de scripts de regex que se ejecutan en cada chat con este preset, antes que los del personaje. Uno-chan puede escribirlos por ti.",
     "PRESET_TRIGGERS": "Scripts de triggers",
     "PRESET_TRIGGERS_HINT": "Un array JSON de scripts de triggers, incluido Lua, que se ejecutan en cada chat con este preset, antes que los del personaje.",
-    "PRESET_SCRIPTS_INVALID": "Los scripts de regex o de triggers no son un array JSON válido."
+    "PRESET_SCRIPTS_INVALID": "Los scripts de regex o de triggers no son un array JSON válido.",
+    "PRESET_UTILITY_PROMPT": "Prompt de sistema del modelo auxiliar",
+    "PRESET_UTILITY_PROMPT_HINT": "Se envía primero en cada llamada al modelo auxiliar: resúmenes de memoria, prompts del ilustrador y llamadas axLLM en scripts. Pon aquí un jailbreak si el modelo auxiliar se niega.",
+    "PRESET_UTILITY_PREFILL": "Prefill del modelo auxiliar",
+    "PRESET_UTILITY_PREFILL_HINT": "El inicio de cada respuesta del modelo auxiliar. Algunos proveedores lo ignoran."
   },
   "ERRORS": {
     "MISSING_ENV": "Variable de entorno requerida faltante: {var}",

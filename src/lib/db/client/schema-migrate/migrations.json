@@ -115,6 +115,10 @@
     {
       "tag": "0028_clear_turbo",
       "sql": "ALTER TABLE `sampling_presets` ADD `regex_scripts` text;--> statement-breakpoint\nALTER TABLE `sampling_presets` ADD `triggers` text;"
+    },
+    {
+      "tag": "0029_easy_alex_power",
+      "sql": "ALTER TABLE `sampling_presets` ADD `utility_prompt` text;--> statement-breakpoint\nALTER TABLE `sampling_presets` ADD `utility_prefill` text;"
     }
   ]
 }

@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "Bu preset'i kullanan her sohbette, karakterin betiklerinden önce çalışan regex betiklerinin JSON dizisi. Uno-chan bunları senin için yazabilir.",
     "PRESET_TRIGGERS": "Tetikleyici betikleri",
     "PRESET_TRIGGERS_HINT": "Bu preset'i kullanan her sohbette, karakterinkilerden önce çalışan, Lua dahil tetikleyici betiklerinin JSON dizisi.",
-    "PRESET_SCRIPTS_INVALID": "Regex veya tetikleyici betikleri geçerli bir JSON dizisi değil."
+    "PRESET_SCRIPTS_INVALID": "Regex veya tetikleyici betikleri geçerli bir JSON dizisi değil.",
+    "PRESET_UTILITY_PROMPT": "Yardımcı model sistem istemi",
+    "PRESET_UTILITY_PROMPT_HINT": "Yardımcı modelin her çağrısında ilk gönderilir: hafıza özetleri, illüstratör istemleri ve betiklerdeki axLLM çağrıları. Yardımcı model reddederse buraya bir jailbreak koy.",
+    "PRESET_UTILITY_PREFILL": "Yardımcı model prefill",
+    "PRESET_UTILITY_PREFILL_HINT": "Yardımcı modelin her yanıtının başlangıcı. Bazı sağlayıcılar bunu yok sayar."
   },
   "ERRORS": {
     "MISSING_ENV": "Gerekli env eksik: {var}",

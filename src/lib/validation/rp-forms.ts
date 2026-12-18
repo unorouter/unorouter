@@ -194,6 +194,8 @@ export const samplingPresetFormSchema = t.Object({
   imageEnabled: nullable(t.Boolean()),
   utilityModel: t.String({ default: "", maxLength: 256 }),
   utilityGroup: t.String({ default: AUTO_GROUP, maxLength: 128 }),
+  utilityPrompt: t.String({ default: "", maxLength: MAX_DESC_LEN }),
+  utilityPrefill: t.String({ default: "", maxLength: MAX_DESC_LEN }),
   titleModel: t.String({ default: "", maxLength: 256 }),
   titleGroup: t.String({ default: AUTO_GROUP, maxLength: 128 }),
   titlePrompt: t.String({ default: "", maxLength: 4_096 }),

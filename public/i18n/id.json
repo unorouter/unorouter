@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "Array JSON berisi skrip regex yang berjalan di setiap chat dengan preset ini, sebelum skrip karakter. Uno-chan bisa menuliskannya untukmu.",
     "PRESET_TRIGGERS": "Skrip trigger",
     "PRESET_TRIGGERS_HINT": "Array JSON berisi skrip trigger, termasuk Lua, yang berjalan di setiap chat dengan preset ini, sebelum skrip karakter.",
-    "PRESET_SCRIPTS_INVALID": "Skrip regex atau trigger bukan array JSON yang valid."
+    "PRESET_SCRIPTS_INVALID": "Skrip regex atau trigger bukan array JSON yang valid.",
+    "PRESET_UTILITY_PROMPT": "Prompt sistem model utilitas",
+    "PRESET_UTILITY_PROMPT_HINT": "Dikirim pertama di setiap panggilan model utilitas: ringkasan memori, prompt ilustrator, dan panggilan axLLM di skrip. Taruh jailbreak di sini jika model utilitas menolak.",
+    "PRESET_UTILITY_PREFILL": "Prefill model utilitas",
+    "PRESET_UTILITY_PREFILL_HINT": "Awal dari setiap balasan model utilitas. Beberapa penyedia mengabaikannya."
   },
   "ERRORS": {
     "MISSING_ENV": "Env yang diperlukan hilang: {var}",

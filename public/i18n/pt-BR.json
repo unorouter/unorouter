@@ -5257,7 +5257,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "Um array JSON de scripts de regex que rodam em todo chat com este preset, antes dos do personagem. A Uno-chan pode escrevê-los para você.",
     "PRESET_TRIGGERS": "Scripts de gatilho",
     "PRESET_TRIGGERS_HINT": "Um array JSON de scripts de gatilho, incluindo Lua, que rodam em todo chat com este preset, antes dos do personagem.",
-    "PRESET_SCRIPTS_INVALID": "Os scripts de regex ou de gatilho não são um array JSON válido."
+    "PRESET_SCRIPTS_INVALID": "Os scripts de regex ou de gatilho não são um array JSON válido.",
+    "PRESET_UTILITY_PROMPT": "Prompt de sistema do modelo auxiliar",
+    "PRESET_UTILITY_PROMPT_HINT": "Enviado primeiro em toda chamada ao modelo auxiliar: resumos de memória, prompts do ilustrador e chamadas axLLM em scripts. Coloque um jailbreak aqui se o modelo auxiliar recusar.",
+    "PRESET_UTILITY_PREFILL": "Prefill do modelo auxiliar",
+    "PRESET_UTILITY_PREFILL_HINT": "O início de toda resposta do modelo auxiliar. Alguns provedores ignoram."
   },
   "ERRORS": {
     "MISSING_ENV": "Variável de ambiente obrigatória ausente: {var}",

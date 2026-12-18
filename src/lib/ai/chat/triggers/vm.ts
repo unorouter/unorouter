@@ -264,7 +264,7 @@ async function runEffects(
         let outv = "Error: LLM unsupported";
         if (ctx.ops?.runLLM) {
           try {
-            outv = await ctx.ops.runLLM(parse(e.value));
+            outv = await ctx.ops.runLLM(parse(e.value), e.model === "submodel");
           } catch (err) {
             outv = "Error: " + String(err);
           }

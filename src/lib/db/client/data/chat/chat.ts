@@ -255,6 +255,9 @@ async function readConvPreset(convId: string) {
   return conv?.presetId ? presetStore.get(conv.presetId) : null;
 }
 
+export const readConvPresetFor = (convId: string | null) =>
+  convId ? readConvPreset(convId) : Promise.resolve(null);
+
 export async function readConvRegexScripts(
   convId: string,
 ): Promise<RegexScript[]> {

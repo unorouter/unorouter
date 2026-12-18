@@ -204,6 +204,13 @@
       "when": 1797619474899,
       "tag": "0028_clear_turbo",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1797622276566,
+      "tag": "0029_easy_alex_power",
+      "breakpoints": true
     }
   ]
 }

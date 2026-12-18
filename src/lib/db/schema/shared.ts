@@ -363,6 +363,9 @@ export const samplingPresets = sqliteTable(
     utilityModel: text("utility_model"),
     // Provider lane for the model beside it, shipped as X-Group. Null = auto.
     utilityGroup: text("utility_group"),
+    // Sent with every utility model call, for models that refuse bare tasks.
+    utilityPrompt: text("utility_prompt"),
+    utilityPrefill: text("utility_prefill"),
     titleModel: text("title_model"),
     titleGroup: text("title_group"),
     titlePrompt: text("title_prompt"),

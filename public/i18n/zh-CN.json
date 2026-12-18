@@ -5205,7 +5205,11 @@
     "PRESET_REGEX_SCRIPTS_HINT": "在使用此预设的每个聊天中运行的正则脚本 JSON 数组，先于角色自身的脚本。Uno酱可以帮你写。",
     "PRESET_TRIGGERS": "触发器脚本",
     "PRESET_TRIGGERS_HINT": "在使用此预设的每个聊天中运行的触发器脚本（含 Lua）JSON 数组，先于角色自身的脚本。",
-    "PRESET_SCRIPTS_INVALID": "正则或触发器脚本不是有效的 JSON 数组。"
+    "PRESET_SCRIPTS_INVALID": "正则或触发器脚本不是有效的 JSON 数组。",
+    "PRESET_UTILITY_PROMPT": "辅助模型系统提示",
+    "PRESET_UTILITY_PROMPT_HINT": "每次调用辅助模型时最先发送：记忆摘要、插画提示词以及脚本中的 axLLM 调用。如果辅助模型拒绝，请在这里放入越狱提示。",
+    "PRESET_UTILITY_PREFILL": "辅助模型预填充",
+    "PRESET_UTILITY_PREFILL_HINT": "辅助模型每条回复的开头。部分服务商会忽略它。"
   },
   "ERRORS": {
     "MISSING_ENV": "缺少必需的环境变量：{var}",

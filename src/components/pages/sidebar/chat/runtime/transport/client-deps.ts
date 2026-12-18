@@ -42,7 +42,12 @@ export function buildClientDeps(provider: CustomProviderRow): AssemblerDeps {
     generateText({
       model: chatSdk.chatModel(modelName),
       system: opts.systemPrompt,
-      prompt: opts.prompt,
+      messages: [
+        { role: "user", content: opts.prompt },
+        ...(opts.prefill
+          ? [{ role: "assistant" as const, content: opts.prefill }]
+          : []),
+      ],
       maxOutputTokens: opts.maxOutputTokens,
       maxRetries: 0,
       ...(opts.abortSignal ? { abortSignal: opts.abortSignal } : {}),
