@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "在 {target} 中新增条目",
       "CHANGE_ENTRY": "修改 {target} 中的条目",
       "DELETE_ENTRY": "从 {target} 删除条目",
-      "WAITING": "已达到免费模型限制，{seconds} 秒后重试"
+      "WAITING": "已达到免费模型限制，{seconds} 秒后重试",
+      "HISTORY": "对话",
+      "DELETE": "删除此对话",
+      "SETTINGS": "助手设置",
+      "INSTRUCTIONS": "助手指令",
+      "INSTRUCTIONS_HINT": "最先发送的内容，例如你的越狱提示。只保存在此设备上。",
+      "PREFILL": "预填充",
+      "PREFILL_HINT": "助手每条回复的开头。部分服务商会忽略它。",
+      "HIDE_NAMES": "隐藏名称",
+      "HIDE_NAMES_HINT": "发送 ID 而不是角色、世界书和预设的名称。助手为修改而读取的内容仍会完整发送。"
     }
   },
   "ROOM": {

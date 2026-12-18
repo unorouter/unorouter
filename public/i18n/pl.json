@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "Nowy wpis w {target}",
       "CHANGE_ENTRY": "Zmień wpis w {target}",
       "DELETE_ENTRY": "Usuń wpis z {target}",
-      "WAITING": "Osiągnięto limit darmowego modelu, ponowna próba za {seconds} s"
+      "WAITING": "Osiągnięto limit darmowego modelu, ponowna próba za {seconds} s",
+      "HISTORY": "Rozmowy",
+      "DELETE": "Usuń tę rozmowę",
+      "SETTINGS": "Ustawienia asystenta",
+      "INSTRUCTIONS": "Instrukcje dla asystenta",
+      "INSTRUCTIONS_HINT": "Wysyłane przed wszystkim innym, na przykład twój jailbreak. Zostają na tym urządzeniu.",
+      "PREFILL": "Prefill",
+      "PREFILL_HINT": "Początek każdej odpowiedzi asystenta. Niektórzy dostawcy go ignorują.",
+      "HIDE_NAMES": "Ukryj nazwy",
+      "HIDE_NAMES_HINT": "Wysyła identyfikatory zamiast nazw postaci, lorebooków i presetów. To, co asystent czyta, żeby coś zmienić, nadal jest wysyłane w całości."
     }
   },
   "ROOM": {

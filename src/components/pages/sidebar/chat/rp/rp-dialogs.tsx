@@ -2,6 +2,7 @@
 
 import type { RpTab } from "@/lib/validation/rp-forms";
 import { atom, useAtom } from "jotai";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 
 const CharacterList = dynamic(() =>
@@ -44,6 +45,10 @@ export function RpDialogs() {
   const [openTab, setOpenTab] = useAtom(openRpTabAtom);
   const [roomOpen, setRoomOpen] = useAtom(roomPanelOpenAtom);
   const [assistantOpen, setAssistantOpen] = useAtom(assistantOpenAtom);
+  // Stays mounted once opened, so closing it keeps the conversation and any
+  // turn still running.
+  const [assistantMounted, setAssistantMounted] = useState(false);
+  if (assistantOpen && !assistantMounted) setAssistantMounted(true);
   return (
     <>
       {assistantOpen && <AssistantPanel open onOpenChange={setAssistantOpen} />}

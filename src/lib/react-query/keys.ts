@@ -92,6 +92,7 @@ export const queryKeys = {
   customProviderCatalog: (baseUrl: string, proxy: boolean) =>
     ["custom-provider-catalog", baseUrl, proxy] as const,
   jsPlugins: () => ["js-plugins"] as const,
+  assistantChats: () => ["assistant-chats"] as const,
   jsPlugin: (id: string) => ["js-plugins", id] as const,
   voiceSettings: () => ["voice-settings"] as const,
   fishVoices: (q: string, lang: string) => ["fish-voices", q, lang] as const,

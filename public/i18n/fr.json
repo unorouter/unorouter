@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "Nouvelle entrée dans {target}",
       "CHANGE_ENTRY": "Modifier une entrée de {target}",
       "DELETE_ENTRY": "Supprimer une entrée de {target}",
-      "WAITING": "Limite du modèle gratuit atteinte, nouvel essai dans {seconds} s"
+      "WAITING": "Limite du modèle gratuit atteinte, nouvel essai dans {seconds} s",
+      "HISTORY": "Conversations",
+      "DELETE": "Supprimer cette conversation",
+      "SETTINGS": "Réglages de l'assistant",
+      "INSTRUCTIONS": "Instructions de l'assistant",
+      "INSTRUCTIONS_HINT": "Envoyées avant tout le reste, par exemple ton jailbreak. Restent sur cet appareil.",
+      "PREFILL": "Prefill",
+      "PREFILL_HINT": "Le début de chaque réponse de l'assistant. Certains fournisseurs l'ignorent.",
+      "HIDE_NAMES": "Masquer les noms",
+      "HIDE_NAMES_HINT": "Envoie des identifiants au lieu des noms de tes personnages, lorebooks et presets. Ce que l'assistant lit pour le modifier est quand même envoyé en entier."
     }
   },
   "ROOM": {

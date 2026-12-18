@@ -4899,7 +4899,16 @@
       "ADD_ENTRY": "Nova entrada em {target}",
       "CHANGE_ENTRY": "Alterar uma entrada de {target}",
       "DELETE_ENTRY": "Excluir uma entrada de {target}",
-      "WAITING": "Limite do modelo gratuito atingido, tentando de novo em {seconds} s"
+      "WAITING": "Limite do modelo gratuito atingido, tentando de novo em {seconds} s",
+      "HISTORY": "Conversas",
+      "DELETE": "Excluir esta conversa",
+      "SETTINGS": "Configurações do assistente",
+      "INSTRUCTIONS": "Instruções do assistente",
+      "INSTRUCTIONS_HINT": "Enviadas antes de tudo, por exemplo seu jailbreak. Ficam neste dispositivo.",
+      "PREFILL": "Prefill",
+      "PREFILL_HINT": "O início de toda resposta do assistente. Alguns provedores ignoram.",
+      "HIDE_NAMES": "Ocultar nomes",
+      "HIDE_NAMES_HINT": "Envia ids em vez dos nomes dos seus personagens, lorebooks e presets. O que o assistente lê para alterar ainda é enviado por completo."
     }
   },
   "ROOM": {

@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "Neuer Eintrag in {target}",
       "CHANGE_ENTRY": "Eintrag in {target} ändern",
       "DELETE_ENTRY": "Eintrag aus {target} löschen",
-      "WAITING": "Limit des Gratismodells erreicht, neuer Versuch in {seconds} s"
+      "WAITING": "Limit des Gratismodells erreicht, neuer Versuch in {seconds} s",
+      "HISTORY": "Gespräche",
+      "DELETE": "Dieses Gespräch löschen",
+      "SETTINGS": "Assistent-Einstellungen",
+      "INSTRUCTIONS": "Anweisungen für den Assistenten",
+      "INSTRUCTIONS_HINT": "Wird vor allem anderen gesendet, zum Beispiel dein Jailbreak. Bleibt auf diesem Gerät.",
+      "PREFILL": "Prefill",
+      "PREFILL_HINT": "Der Anfang jeder Antwort des Assistenten. Manche Anbieter ignorieren ihn.",
+      "HIDE_NAMES": "Namen ausblenden",
+      "HIDE_NAMES_HINT": "Sendet IDs statt der Namen deiner Charaktere, Lorebooks und Presets. Was der Assistent zum Ändern liest, wird trotzdem vollständig gesendet."
     }
   },
   "ROOM": {

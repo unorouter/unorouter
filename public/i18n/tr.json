@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "{target} içinde yeni giriş",
       "CHANGE_ENTRY": "{target} içindeki bir girişi değiştir",
       "DELETE_ENTRY": "{target} içinden bir girişi sil",
-      "WAITING": "Ücretsiz model sınırına ulaşıldı, {seconds} sn sonra yeniden denenecek"
+      "WAITING": "Ücretsiz model sınırına ulaşıldı, {seconds} sn sonra yeniden denenecek",
+      "HISTORY": "Sohbetler",
+      "DELETE": "Bu sohbeti sil",
+      "SETTINGS": "Asistan ayarları",
+      "INSTRUCTIONS": "Asistan talimatları",
+      "INSTRUCTIONS_HINT": "Her şeyden önce gönderilir, örneğin jailbreak'in. Bu cihazda kalır.",
+      "PREFILL": "Prefill",
+      "PREFILL_HINT": "Asistanın her yanıtının başlangıcı. Bazı sağlayıcılar bunu yok sayar.",
+      "HIDE_NAMES": "Adları gizle",
+      "HIDE_NAMES_HINT": "Karakter, lorebook ve preset adları yerine kimlikleri gönderir. Asistanın değiştirmek için okuduğu her şey yine tam olarak gönderilir."
     }
   },
   "ROOM": {

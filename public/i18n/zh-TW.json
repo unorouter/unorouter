@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "在 {target} 中新增條目",
       "CHANGE_ENTRY": "修改 {target} 中的條目",
       "DELETE_ENTRY": "從 {target} 刪除條目",
-      "WAITING": "已達免費模型限制，{seconds} 秒後重試"
+      "WAITING": "已達免費模型限制，{seconds} 秒後重試",
+      "HISTORY": "對話",
+      "DELETE": "刪除此對話",
+      "SETTINGS": "助理設定",
+      "INSTRUCTIONS": "助理指令",
+      "INSTRUCTIONS_HINT": "最先送出的內容，例如你的越獄提示。只儲存在此裝置上。",
+      "PREFILL": "預填",
+      "PREFILL_HINT": "助理每則回覆的開頭。部分服務商會忽略它。",
+      "HIDE_NAMES": "隱藏名稱",
+      "HIDE_NAMES_HINT": "傳送 ID 而非角色、世界書與預設的名稱。助理為修改而讀取的內容仍會完整傳送。"
     }
   },
   "ROOM": {

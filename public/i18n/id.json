@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "Entri baru di {target}",
       "CHANGE_ENTRY": "Ubah entri di {target}",
       "DELETE_ENTRY": "Hapus entri dari {target}",
-      "WAITING": "Batas model gratis tercapai, mencoba lagi dalam {seconds} detik"
+      "WAITING": "Batas model gratis tercapai, mencoba lagi dalam {seconds} detik",
+      "HISTORY": "Percakapan",
+      "DELETE": "Hapus percakapan ini",
+      "SETTINGS": "Pengaturan asisten",
+      "INSTRUCTIONS": "Instruksi asisten",
+      "INSTRUCTIONS_HINT": "Dikirim sebelum semua yang lain, misalnya jailbreak kamu. Tetap di perangkat ini.",
+      "PREFILL": "Prefill",
+      "PREFILL_HINT": "Awal dari setiap balasan asisten. Beberapa penyedia mengabaikannya.",
+      "HIDE_NAMES": "Sembunyikan nama",
+      "HIDE_NAMES_HINT": "Mengirim id alih-alih nama karakter, lorebook, dan preset kamu. Apa pun yang dibaca asisten untuk diubah tetap dikirim utuh."
     }
   },
   "ROOM": {

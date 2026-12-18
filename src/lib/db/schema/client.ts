@@ -14,6 +14,8 @@ import type {
   ReferenceEntry,
 } from "@/lib/validation/image";
 import type { ThemeImages, UserTheme } from "@/lib/theme/theme-types";
+import type { AssistantItem } from "@/lib/ai/rp/assistant/tools";
+import type { ModelMessage } from "ai";
 import { uid } from "@/lib/utils/base";
 import { getTableName, sql } from "drizzle-orm";
 import {
@@ -98,6 +100,23 @@ export const jsPlugins = sqliteTable("js_plugins", {
   // Set for a script imported with a character: it runs only in that
   // character's chats.
   characterId: text("character_id"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" })
+    .notNull()
+    .default(sql`(unixepoch() * 1000)`),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+    .notNull()
+    .default(sql`(unixepoch() * 1000)`),
+});
+
+// Setup assistant conversations. items is what the panel shows, history the
+// model messages sent back on the next turn.
+export const assistantChats = sqliteTable("assistant_chats", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => uid()),
+  title: text("title").notNull(),
+  items: text("items", { mode: "json" }).$type<AssistantItem[]>().notNull(),
+  history: text("history", { mode: "json" }).$type<ModelMessage[]>().notNull(),
   createdAt: integer("created_at", { mode: "timestamp_ms" })
     .notNull()
     .default(sql`(unixepoch() * 1000)`),

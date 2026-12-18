@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "Nuova voce in {target}",
       "CHANGE_ENTRY": "Modifica una voce di {target}",
       "DELETE_ENTRY": "Elimina una voce da {target}",
-      "WAITING": "Limite del modello gratuito raggiunto, nuovo tentativo tra {seconds} s"
+      "WAITING": "Limite del modello gratuito raggiunto, nuovo tentativo tra {seconds} s",
+      "HISTORY": "Conversazioni",
+      "DELETE": "Elimina questa conversazione",
+      "SETTINGS": "Impostazioni dell'assistente",
+      "INSTRUCTIONS": "Istruzioni per l'assistente",
+      "INSTRUCTIONS_HINT": "Inviate prima di tutto il resto, ad esempio il tuo jailbreak. Restano su questo dispositivo.",
+      "PREFILL": "Prefill",
+      "PREFILL_HINT": "L'inizio di ogni risposta dell'assistente. Alcuni provider lo ignorano.",
+      "HIDE_NAMES": "Nascondi i nomi",
+      "HIDE_NAMES_HINT": "Invia gli id al posto dei nomi di personaggi, lorebook e preset. Ciò che l'assistente legge per modificarlo viene comunque inviato per intero."
     }
   },
   "ROOM": {

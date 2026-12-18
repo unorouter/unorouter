@@ -16,30 +16,33 @@ import {
   assistantUtilityModel,
   buildAssistantTools,
   type AssistantChange,
+  type AssistantItem,
 } from "@/lib/ai/rp/assistant/tools";
+import { assistantChatStore } from "@/lib/db/client/data/rp/assistant-chats";
+import { assistantSettingsAtom } from "@/store/assistant-store";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Switch } from "@/components/ui/switch";
+import { rec, safeJsonParse, uid } from "@/lib/utils/base";
+import { dayjs } from "@/lib/utils/format/date";
 import { stripThinkForDisplay } from "@/lib/ai/chat/think-tags";
 import { queryKeys } from "@/lib/react-query/keys";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { ModelSelector } from "@/components/elements/model/model-selector";
 import { chatGroupAtom, chatModelAtom, convIdAtom } from "@/store/chat-store";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { stepCountIs, streamText, type ModelMessage } from "ai";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-type ChangeStatus = "pending" | "applied" | "rejected";
-
-type Item =
-  | { kind: "user"; text: string }
-  | { kind: "assistant"; text: string }
-  | {
-      kind: "change";
-      id: number;
-      change: AssistantChange;
-      status: ChangeStatus;
-    };
+type Item = AssistantItem;
 
 const MAX_STEPS = 12;
 const MAX_WAIT_S = 90;
@@ -85,6 +88,26 @@ const isChangeTool = (tool: string): tool is keyof typeof CHANGE_TITLES =>
 function show(value: unknown) {
   if (value === null || value === undefined) return "";
   return typeof value === "string" ? value : JSON.stringify(value, null, 2);
+}
+
+// Added on the wire so it never enters the saved history: only a request that
+// ends on the user's message gets it, which is the first step of a turn.
+function prefillFetch(prefill: string, inner: typeof fetch): typeof fetch {
+  if (!prefill.trim()) return inner;
+  return (input, init) => {
+    const body =
+      typeof init?.body === "string"
+        ? rec(safeJsonParse(init.body, null))
+        : undefined;
+    const messages = Array.isArray(body?.messages) ? body.messages : null;
+    if (!body || !messages || rec(messages.at(-1))?.role !== "user")
+      return inner(input, init);
+    const wire = {
+      ...body,
+      messages: [...messages, { role: "assistant", content: prefill }],
+    };
+    return inner(input, { ...init, body: JSON.stringify(wire) });
+  };
 }
 
 function ChangeCard(props: {
@@ -166,6 +189,12 @@ export function AssistantPanel(props: {
   }, [convId]);
   const model = picked?.model ?? chatModel;
   const group = picked ? picked.group : chatGroup;
+  const [settings, setSettings] = useAtom(assistantSettingsAtom);
+  const [showSettings, setShowSettings] = useState(false);
+  const chatsQuery = useQuery({
+    queryKey: queryKeys.assistantChats(),
+    queryFn: async () => (await assistantChatStore.list()) ?? [],
+  });
   const [items, setItems] = useState<Item[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -176,11 +205,63 @@ export function AssistantPanel(props: {
   const nextId = useRef(0);
   const abort = useRef<AbortController | null>(null);
   const listEnd = useRef<HTMLDivElement>(null);
+  const chatId = useRef<string | null>(null);
 
   const scrollDown = () =>
     requestAnimationFrame(() =>
       listEnd.current?.scrollIntoView({ block: "end" }),
     );
+
+  const openChat = (row: {
+    id: string;
+    items: Item[];
+    history: ModelMessage[];
+  }) => {
+    abort.current?.abort();
+    history.current = row.history;
+    // An approval left open when the page closed can no longer be applied.
+    setItems(
+      row.items.map((it) =>
+        it.kind === "change" && it.status === "pending"
+          ? { ...it, status: "rejected" }
+          : it,
+      ),
+    );
+    nextId.current =
+      Math.max(
+        -1,
+        ...row.items.map((it) => (it.kind === "change" ? it.id : -1)),
+      ) + 1;
+    chatId.current = row.id;
+    setError(null);
+    scrollDown();
+  };
+
+  const restoreLatest = useEffectEvent((row: Parameters<typeof openChat>[0]) =>
+    openChat(row),
+  );
+  useEffect(() => {
+    void assistantChatStore.list().then((rows) => {
+      if (rows?.[0]) restoreLatest(rows[0]);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (busy || items.length === 0) return;
+    chatId.current ??= uid();
+    const first = items.find((it) => it.kind === "user");
+    void assistantChatStore
+      .upsert({
+        id: chatId.current,
+        title: (first?.kind === "user" ? first.text : "").slice(0, 80),
+        items,
+        history: history.current,
+        updatedAt: dayjs().toDate(),
+      })
+      .then(() =>
+        qc.invalidateQueries({ queryKey: queryKeys.assistantChats() }),
+      );
+  }, [items, busy, qc]);
 
   const decide = (id: number, ok: boolean) => {
     pending.current.get(id)?.(ok);
@@ -237,14 +318,26 @@ export function AssistantPanel(props: {
           ...(group && !target.isCustom ? { "X-Group": group } : {}),
           ...target.extraHeaders,
         },
-        fetch: waitingFetch(controller.signal, setWaiting),
+        fetch: prefillFetch(
+          settings.prefill,
+          waitingFetch(controller.signal, setWaiting),
+        ),
       });
-      const snapshot = await assistantSnapshot(convId, model);
+      const snapshot = await assistantSnapshot(
+        convId,
+        model,
+        settings.hideNames,
+      );
+      const instructions = settings.instructions.trim();
       const result = streamText({
         model: sdk.chatModel(target.model),
-        system: `${ASSISTANT_SYSTEM_PROMPT}\n\nState:\n${JSON.stringify(snapshot)}`,
+        system: `${instructions ? `${instructions}\n\n` : ""}${ASSISTANT_SYSTEM_PROMPT}\n\nState:\n${JSON.stringify(snapshot)}`,
         messages: history.current,
-        tools: buildAssistantTools({ approve, onWrite }),
+        tools: buildAssistantTools({
+          approve,
+          onWrite,
+          hideNames: settings.hideNames,
+        }),
         stopWhen: stepCountIs(MAX_STEPS),
         maxRetries: 0,
         abortSignal: controller.signal,
@@ -294,7 +387,14 @@ export function AssistantPanel(props: {
     abort.current?.abort();
     history.current = [];
     setItems([]);
+    chatId.current = null;
     setError(null);
+  };
+
+  const removeChat = async () => {
+    if (chatId.current) await assistantChatStore.drop(chatId.current);
+    await qc.invalidateQueries({ queryKey: queryKeys.assistantChats() });
+    reset();
   };
 
   return (
@@ -312,13 +412,104 @@ export function AssistantPanel(props: {
               group={group}
               onGroupChange={(g) => model && setPicked({ model, group: g })}
             />
-            {items.length > 0 && (
-              <Button size="sm" variant="ghost" onClick={reset}>
-                {t("CHAT.ASSISTANT.NEW")}
-              </Button>
-            )}
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    aria-label={t("CHAT.ASSISTANT.HISTORY")}
+                  />
+                }
+              >
+                <Icon name="history" className="size-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-72">
+                <DropdownMenuItem onClick={reset}>
+                  <Icon name="plus" className="size-4" />
+                  {t("CHAT.ASSISTANT.NEW")}
+                </DropdownMenuItem>
+                {items.length > 0 && (
+                  <DropdownMenuItem onClick={() => void removeChat()}>
+                    <Icon name="trash-2" className="size-4" />
+                    {t("CHAT.ASSISTANT.DELETE")}
+                  </DropdownMenuItem>
+                )}
+                {(chatsQuery.data ?? []).length > 0 && (
+                  <DropdownMenuSeparator />
+                )}
+                {(chatsQuery.data ?? []).slice(0, 30).map((row) => (
+                  <DropdownMenuItem
+                    key={row.id}
+                    onClick={() => openChat(row)}
+                    className="flex flex-col items-start gap-0"
+                  >
+                    <span className="w-full truncate">{row.title}</span>
+                    <span className="text-muted-foreground text-xs">
+                      {dayjs(row.updatedAt).fromNow()}
+                    </span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Button
+              size="icon"
+              variant={showSettings ? "secondary" : "ghost"}
+              aria-label={t("CHAT.ASSISTANT.SETTINGS")}
+              onClick={() => setShowSettings((v) => !v)}
+            >
+              <Icon name="settings-2" className="size-4" />
+            </Button>
           </div>
         </DialogHeader>
+        {showSettings && (
+          <div className="border-border flex flex-col gap-3 rounded-lg border p-3 text-sm">
+            <label className="flex flex-col gap-1">
+              <span className="font-medium">
+                {t("CHAT.ASSISTANT.INSTRUCTIONS")}
+              </span>
+              <Textarea
+                value={settings.instructions}
+                onChange={(e) =>
+                  setSettings({ ...settings, instructions: e.target.value })
+                }
+                className="max-h-48 min-h-16"
+              />
+              <span className="text-muted-foreground text-xs">
+                {t("CHAT.ASSISTANT.INSTRUCTIONS_HINT")}
+              </span>
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-medium">{t("CHAT.ASSISTANT.PREFILL")}</span>
+              <Textarea
+                value={settings.prefill}
+                onChange={(e) =>
+                  setSettings({ ...settings, prefill: e.target.value })
+                }
+                className="max-h-32 min-h-10"
+              />
+              <span className="text-muted-foreground text-xs">
+                {t("CHAT.ASSISTANT.PREFILL_HINT")}
+              </span>
+            </label>
+            <label className="flex items-start gap-2">
+              <Switch
+                checked={settings.hideNames}
+                onCheckedChange={(v) =>
+                  setSettings({ ...settings, hideNames: v })
+                }
+              />
+              <span className="flex flex-col gap-0.5">
+                <span className="font-medium">
+                  {t("CHAT.ASSISTANT.HIDE_NAMES")}
+                </span>
+                <span className="text-muted-foreground text-xs">
+                  {t("CHAT.ASSISTANT.HIDE_NAMES_HINT")}
+                </span>
+              </span>
+            </label>
+          </div>
+        )}
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
           {items.length === 0 && (
             <div className="text-muted-foreground flex flex-col gap-2 text-sm">

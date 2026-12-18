@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "Mục mới trong {target}",
       "CHANGE_ENTRY": "Thay đổi một mục trong {target}",
       "DELETE_ENTRY": "Xóa một mục khỏi {target}",
-      "WAITING": "Đã chạm giới hạn mô hình miễn phí, thử lại sau {seconds} giây"
+      "WAITING": "Đã chạm giới hạn mô hình miễn phí, thử lại sau {seconds} giây",
+      "HISTORY": "Cuộc trò chuyện",
+      "DELETE": "Xóa cuộc trò chuyện này",
+      "SETTINGS": "Cài đặt trợ lý",
+      "INSTRUCTIONS": "Chỉ dẫn cho trợ lý",
+      "INSTRUCTIONS_HINT": "Được gửi trước mọi thứ khác, ví dụ jailbreak của bạn. Chỉ lưu trên thiết bị này.",
+      "PREFILL": "Prefill",
+      "PREFILL_HINT": "Phần mở đầu của mọi câu trả lời của trợ lý. Một số nhà cung cấp bỏ qua nó.",
+      "HIDE_NAMES": "Ẩn tên",
+      "HIDE_NAMES_HINT": "Gửi id thay cho tên nhân vật, lorebook và preset của bạn. Những gì trợ lý đọc để chỉnh sửa vẫn được gửi đầy đủ."
     }
   },
   "ROOM": {

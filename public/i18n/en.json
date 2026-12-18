@@ -4899,7 +4899,16 @@
       "ADD_ENTRY": "New entry in {target}",
       "CHANGE_ENTRY": "Change entry in {target}",
       "DELETE_ENTRY": "Delete entry from {target}",
-      "WAITING": "Free model limit reached, retrying in {seconds}s"
+      "WAITING": "Free model limit reached, retrying in {seconds}s",
+      "HISTORY": "Conversations",
+      "DELETE": "Delete this conversation",
+      "SETTINGS": "Assistant settings",
+      "INSTRUCTIONS": "Assistant instructions",
+      "INSTRUCTIONS_HINT": "Sent before everything else, for example your jailbreak. Stays on this device.",
+      "PREFILL": "Prefill",
+      "PREFILL_HINT": "The start of every assistant reply. Some providers ignore it.",
+      "HIDE_NAMES": "Hide names",
+      "HIDE_NAMES_HINT": "Sends ids instead of the names of your characters, lorebooks and presets. Anything the assistant reads to change it is still sent in full."
     }
   },
   "ROOM": {

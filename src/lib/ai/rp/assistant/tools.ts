@@ -29,7 +29,18 @@ export type AssistantChange = {
   after: Record<string, unknown>;
 };
 
+export type AssistantItem =
+  | { kind: "user"; text: string }
+  | { kind: "assistant"; text: string }
+  | {
+      kind: "change";
+      id: number;
+      change: AssistantChange;
+      status: "pending" | "applied" | "rejected";
+    };
+
 export type AssistantToolContext = {
+  hideNames: boolean;
   approve: (change: AssistantChange) => Promise<boolean>;
   onWrite: (kind: "character" | "preset" | "lorebook", id: string) => void;
 };
@@ -185,7 +196,11 @@ async function namesOf<T extends { id: string; name: string }>(
 
 // Sent with every turn so a typical change needs no lookup call: free models
 // allow about one request a minute.
-export async function assistantSnapshot(convId: string | null, model: string) {
+export async function assistantSnapshot(
+  convId: string | null,
+  model: string,
+  hideNames: boolean,
+) {
   const preset = await presetForChat(convId);
   const bindings = convId ? await readLocalConversationBindings(convId) : null;
   const capped = async (kind: ItemKind) => {
@@ -194,7 +209,7 @@ export async function assistantSnapshot(convId: string | null, model: string) {
       ? { first: all.slice(0, LIST_CAP), total: all.length }
       : all;
   };
-  return {
+  const snapshot = {
     openChat: convId
       ? {
           model,
@@ -215,6 +230,20 @@ export async function assistantSnapshot(convId: string | null, model: string) {
     characters: await capped("character"),
     lorebooks: await capped("lorebook"),
   };
+  return hideNames ? dropNames(snapshot) : snapshot;
+}
+
+// Names of cards, books and presets are often explicit, and a model that sees
+// them may refuse even a settings-only task.
+function dropNames(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(dropNames);
+  const obj = rec(value);
+  if (!obj) return value;
+  return Object.fromEntries(
+    Object.entries(obj)
+      .filter(([k]) => k !== "name")
+      .map(([k, v]) => [k, dropNames(v)]),
+  );
 }
 
 const TOOLS: AssistantTool[] = [
@@ -229,11 +258,12 @@ const TOOLS: AssistantTool[] = [
         t.Literal("lorebook"),
       ]),
     }),
-    execute: async (input) => {
+    execute: async (input, ctx) => {
       const kind = rec(input)?.kind;
-      return listNames(
+      const rows = await listNames(
         kind === "character" || kind === "preset" ? kind : "lorebook",
       );
+      return ctx.hideNames ? dropNames(rows) : rows;
     },
   },
   {

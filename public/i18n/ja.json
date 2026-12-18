@@ -4847,7 +4847,16 @@
       "ADD_ENTRY": "{target} に新しいエントリー",
       "CHANGE_ENTRY": "{target} のエントリーを変更",
       "DELETE_ENTRY": "{target} からエントリーを削除",
-      "WAITING": "無料モデルの上限に達しました。{seconds} 秒後に再試行します"
+      "WAITING": "無料モデルの上限に達しました。{seconds} 秒後に再試行します",
+      "HISTORY": "会話",
+      "DELETE": "この会話を削除",
+      "SETTINGS": "アシスタント設定",
+      "INSTRUCTIONS": "アシスタントへの指示",
+      "INSTRUCTIONS_HINT": "他のすべてより先に送信されます（例：脱獄プロンプト）。この端末にのみ保存されます。",
+      "PREFILL": "プレフィル",
+      "PREFILL_HINT": "アシスタントの各返答の書き出し。無視するプロバイダーもあります。",
+      "HIDE_NAMES": "名前を隠す",
+      "HIDE_NAMES_HINT": "キャラクター、ロアブック、プリセットの名前の代わりに ID を送ります。アシスタントが変更のために読む内容はそのまま送信されます。"
     }
   },
   "ROOM": {
