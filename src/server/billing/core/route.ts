@@ -34,6 +34,8 @@ import {
   topUp,
   updateSubscriptionPreference,
 } from "@/openapi";
+import { PARTNER_CODE_KEY } from "@/lib/config/constants";
+import { parseCookie } from "cookie";
 import { Elysia } from "elysia";
 import { deriveUpstream } from "@/server/constants";
 
@@ -117,11 +119,21 @@ export const billingRoute = new Elysia({ prefix: "/core" })
   )
   .post(
     "/creem-pay",
-    async ({ body, upstream }) => {
+    async ({ body, upstream, request }) => {
       // Zero mirrors an omitted amount: upstream only treats amount > 0 as a
       // pay-what-you-want override.
       return unwrap(
-        await requestCreemPay({ ...body, amount: body.amount ?? 0 }, upstream),
+        await requestCreemPay(
+          {
+            ...body,
+            amount: body.amount ?? 0,
+            affiliate_code:
+              parseCookie(request.headers.get("cookie") ?? "")[
+                PARTNER_CODE_KEY
+              ] ?? "",
+          },
+          upstream,
+        ),
       );
     },
     {

@@ -72,6 +72,9 @@ export const OAUTH_VERIFY_QUERY = "verify" as const;
 
 export const RESEND_COOLDOWN_SECONDS = 60;
 export const AFF_CODE_KEY = "aff" as const;
+// Creem affiliate partners. Matches the 180 day attribution window of the Creem program.
+export const PARTNER_CODE_KEY = "partner" as const;
+export const PARTNER_COOKIE_MAX_AGE = 60 * 60 * 24 * 180;
 export function affLink(code?: string) {
   return code ? `${env.appUrl}/?${AFF_CODE_KEY}=${code}` : env.appUrl;
 }

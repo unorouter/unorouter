@@ -226,6 +226,7 @@ export interface CreemPayData {
  * CreemPayRequest schema
  */
 export interface CreemPayRequest {
+  affiliate_code: string;
   amount: number;
   payment_method: string;
   product_id: string;
