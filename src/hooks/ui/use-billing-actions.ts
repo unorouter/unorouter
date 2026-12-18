@@ -15,7 +15,7 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useLocale } from "next-intl";
 import { PARTNER_CODE_KEY } from "@/lib/config/constants";
 import { getCookie } from "cookies-next/client";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 type SubscribeOptions = { onUnauthorized?: () => void };
 
@@ -45,6 +45,10 @@ function resolveCardRail(
   if (method !== "card") return undefined;
   if (enableCreem) return "creem";
   return enableStripe ? "stripe" : undefined;
+}
+
+function noopSubscribe() {
+  return () => {};
 }
 
 export function useBillingActions() {
@@ -84,11 +88,12 @@ export function useBillingActions() {
   if (enableCrypto) availableMethods.push("crypto");
   if (enableDigistore) availableMethods.push("digistore");
 
-  // Read after mount: the cookie is client only and the first render must match the server.
-  const [fromPartner, setFromPartner] = useState(false);
-  useEffect(() => {
-    setFromPartner(Boolean(getCookie(PARTNER_CODE_KEY)));
-  }, []);
+  // The cookie is client only, so the server snapshot is false and hydration matches.
+  const fromPartner = useSyncExternalStore(
+    noopSubscribe,
+    () => Boolean(getCookie(PARTNER_CODE_KEY)),
+    () => false,
+  );
 
   // Pix and UPI buyers would not look for them under "card". A partner only
   // earns on the Creem card rail, so a visitor from a partner link starts there.

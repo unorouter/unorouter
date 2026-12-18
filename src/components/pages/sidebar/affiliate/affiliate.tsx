@@ -57,6 +57,8 @@ export function Affiliate() {
         description={t("AFFILIATE.DESCRIPTION")}
       />
 
+      <PartnerProgram />
+
       <div className="bg-border mb-6 grid grid-cols-2 gap-px md:grid-cols-5">
         {(
           [
@@ -243,7 +245,6 @@ export function Affiliate() {
         </TabsContent>
       </Tabs>
 
-      <PartnerProgram />
 
       <TransferDialog
         open={transferOpen}

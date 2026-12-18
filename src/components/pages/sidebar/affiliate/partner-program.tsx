@@ -31,7 +31,7 @@ export function PartnerProgram() {
   }
 
   return (
-    <section className="border-border mt-6 border p-5">
+    <section className="border-border mb-6 border p-5">
       <span className="text-muted-foreground mb-3 block font-mono text-[10px] font-medium tracking-widest uppercase">
         {t("AFFILIATE.PARTNER.TITLE")}
       </span>
