@@ -656,6 +656,25 @@
       "guide": "guide"
     },
     "POSTS": {
+      "PARTNER_PROGRAM": {
+        "TITLE": "The {appName} partner program pays 20% cash on every top-up",
+        "META_TITLE": "{appName} partner program, 20% cash on every top-up",
+        "DESCRIPTION": "Bring people to {appName} and earn 20% in cash on every top-up they make, paid out by Creem.",
+        "AUTHOR": "{appName} team",
+        "INTRO": "Until this week, we had a referral program, where you would get 10% of your referral's top-ups as free credit for your UnoRouter usage. We're still a small business, and as you might know, creators need cash in these uncertain times.",
+        "H_PROGRAM": "The partner program",
+        "P_PROGRAM": "The partner program pays out 20% of each top-up a referred customer makes, lifetime, via Creem. You will be paid via bank transfer or USDC. Creem pays out on the 1st and 15th of every month, as soon as you have $50 in balance.",
+        "H_CATCH": "One catch",
+        "P_CATCH": "One catch is that the checkout must be via Creem. Creem checkout is the only one that knows about the referral. It's not built into the third-party payment providers like Stripe, Freemius, Digistore24 or NOWPayments. Your affiliate link directs the user to the Creem tab on the billing page.",
+        "H_READ": "What we read first",
+        "P_READ": "What we read first is that the larger affiliate programs pay out after the default refund period, and when a chargeback happens after the payout, it must be absorbed by the affiliate. While we were trying out the signup, we made our own real top-up and got the commission. Then we tried out canceling the payment and the commission stayed.",
+        "H_RULES": "The rules",
+        "P_RULES": "Accounts are never referred to their owners. An account can only use one referral link, the one that was first visited. When UnoRouter refunds or chargebacks a top-up for the account in question, we revoke the commission for it.",
+        "H_WHO": "Who this is for",
+        "P_WHO": "Creators of custom presets for language models can share them. And please add your link in the description of presets and bots, so that others can do more with them, as well. Affiliate marketing provides a way for the people, who UnoRouter serves, other bot makers, preset creators and post creators, to also earn money from referring or co-advertising UnoRouter.",
+        "CTA": "Apply on the <creem>Creem partner page</creem> and read the <partner_docs>partner program docs</partner_docs> for the full rules.",
+        "META_DESCRIPTION": "Bring people to {appName} and earn 20% in cash on every top-up they make, paid out by Creem."
+      },
       "COMO_PAGAR_COM_PIX": {
         "TITLE": "How to pay with Pix on {appName}",
         "META_TITLE": "How to pay for an AI API with Pix, step by step",

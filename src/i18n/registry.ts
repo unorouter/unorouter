@@ -163,6 +163,24 @@ export const LEGAL_REGISTRY = [
 
 export const BLOG_REGISTRY = [
   {
+    slug: "partner-program",
+    date: "2026-12-18",
+    tags: ["announcement", "community"],
+    i18nKey: "BLOG.POSTS.PARTNER_PROGRAM",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    category: "update",
+    wordCount: 293,
+    headings: [
+      { id: "the-partner-program", i18nLeaf: "H_PROGRAM", level: 2 },
+      { id: "one-catch", i18nLeaf: "H_CATCH", level: 2 },
+      { id: "what-we-read-first", i18nLeaf: "H_READ", level: 2 },
+      { id: "the-rules", i18nLeaf: "H_RULES", level: 2 },
+      { id: "who-this-is-for", i18nLeaf: "H_WHO", level: 2 },
+    ],
+    locales: ["en"],
+  },
+  {
     slug: "como-pagar-com-pix",
     date: "2026-12-15",
     tags: ["guide", "product"],

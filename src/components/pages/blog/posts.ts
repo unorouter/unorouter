@@ -13,6 +13,7 @@ import { AiModelVerifierContent } from "@/components/pages/blog/posts/2026-09-03
 import { SyncEngineStoryContent } from "@/components/pages/blog/posts/2026-11-30-sync-engine-story-content";
 import { ConsentForFreeModelsContent } from "@/components/pages/blog/posts/2026-10-16-consent-for-free-models-content";
 import { ConsentPerProviderContent } from "@/components/pages/blog/posts/2026-10-21-consent-per-provider-content";
+import { PartnerProgramContent } from "@/components/pages/blog/posts/2026-12-18-partner-program-content";
 import { QronosJoinsPartnersContent } from "@/components/pages/blog/posts/2026-10-23-qronos-joins-partners-content";
 import { CustomProviderImagesVideosContent } from "@/components/pages/blog/posts/2026-11-24-custom-provider-images-videos-content";
 import {
@@ -28,15 +29,12 @@ import {
   type BlogSlug,
 } from "@/i18n/registry";
 import { APP_VALUES } from "@/lib/config/constants";
-import type {
-  BlogPost,
-  FaqI18nKey,
-  TldrI18nKey,
-} from "@/lib/types";
+import type { BlogPost, FaqI18nKey, TldrI18nKey } from "@/lib/types";
 import type { Locale, useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 
 const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
+  "partner-program": PartnerProgramContent,
   launch: LaunchContent,
   "agent-ready": AgentReadyContent,
   "claude-authenticity": ClaudeAuthenticityContent,
