@@ -4093,11 +4093,11 @@
       "LABEL": "Payment method",
       "CARD": "Card / Google & Apple Pay / Alipay",
       "STRIPE": "Pix, UPI or card",
-      "STRIPE_HINT": "via Stripe",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / other cards",
-      "DIGISTORE": "Digistore24 (card, PayPal and more)",
-      "PARTNER_NOTE": "Pay by card to support the partner who sent you here. Other payment methods do not count for them."
+      "DIGISTORE": "Card, PayPal and more",
+      "PARTNER_NOTE": "Pay by card to support the partner who sent you here. Other payment methods do not count for them.",
+      "RECOMMENDED": "Recommended"
     },
     "SUPPORT_TITLE": "Need help?",
     "SUPPORT_TEXT": "Questions about billing or your account? Email us at {supportEmail} and we will respond within one business day.",

@@ -1,9 +1,10 @@
 "use client";
 
+import { useAuthUser } from "@/hooks/auth/auth-hook";
 import { useTopUpInfoQuery } from "@/hooks/billing/billing-hook";
 import { useApiMutation } from "@/lib/react-query/hooks";
 import { rpc } from "@/lib/rpc";
-import { handleElysia } from "@/lib/utils/base";
+import { handleElysia, safeJsonParse } from "@/lib/utils/base";
 import type { SubscriptionPlanDTO } from "@/openapi";
 import {
   choosePaymentMethodAtom,
@@ -89,11 +90,19 @@ export function useBillingActions() {
   if (enableDigistore) availableMethods.push("digistore");
 
   // The cookie is client only, so the server snapshot is false and hydration matches.
-  const fromPartner = useSyncExternalStore(
+  const partnerCookie = useSyncExternalStore(
     noopSubscribe,
     () => Boolean(getCookie(PARTNER_CODE_KEY)),
     () => false,
   );
+  // The gateway keeps the partner code on the account, so the hint survives another device.
+  const authUser = useAuthUser();
+  const fromPartner =
+    partnerCookie ||
+    Boolean(
+      safeJsonParse<{ creem_affiliate_code?: string }>(authUser?.setting, {})
+        .creem_affiliate_code,
+    );
 
   // Pix and UPI buyers would not look for them under "card". A partner only
   // earns on the Creem card rail, so a visitor from a partner link starts there.

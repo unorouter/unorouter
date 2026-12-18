@@ -2,7 +2,42 @@
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
+import type { TranslationKey } from "@/lib/types";
+import type { PaymentMethod } from "@/store/client-store";
 import { useTranslations } from "next-intl";
+
+// Provider names are brands, identical in every language.
+const PAYMENT_TABS = [
+  {
+    method: "card",
+    provider: "Creem",
+    labelKey: "BILLING.PAYMENT_METHOD.CARD",
+  },
+  {
+    method: "stripe",
+    provider: "Stripe",
+    labelKey: "BILLING.PAYMENT_METHOD.STRIPE",
+  },
+  {
+    method: "paypal",
+    provider: "Freemius",
+    labelKey: "BILLING.PAYMENT_METHOD.PAYPAL",
+  },
+  {
+    method: "crypto",
+    provider: "NOWPayments",
+    labelKey: "BILLING.PAYMENT_METHOD.CRYPTO",
+  },
+  {
+    method: "digistore",
+    provider: "Digistore24",
+    labelKey: "BILLING.PAYMENT_METHOD.DIGISTORE",
+  },
+] as const satisfies readonly {
+  method: PaymentMethod;
+  provider: string;
+  labelKey: TranslationKey;
+}[];
 
 export function PaymentMethodToggle(props: {
   centered?: boolean;
@@ -34,36 +69,25 @@ export function PaymentMethodToggle(props: {
           if (method) billing.choosePaymentMethod(method);
         }}
       >
-        {/* Long localized labels (vi) overflow a phone; wrap instead of widening. Trigger height is overridden because h-[calc(100%-1px)] resolves against the wrapped list. */}
-        <TabsList className="h-auto max-w-full flex-wrap group-data-horizontal/tabs:h-auto [&>button]:h-8 [&>button]:flex-none">
-          {billing.availableMethods.includes("card") && (
-            <TabsTrigger value="card">
-              {t("BILLING.PAYMENT_METHOD.CARD")}
-            </TabsTrigger>
-          )}
-          {billing.availableMethods.includes("stripe") && (
-            <TabsTrigger value="stripe">
-              {t("BILLING.PAYMENT_METHOD.STRIPE")}
-              <span className="text-muted-foreground text-[10px]">
-                {t("BILLING.PAYMENT_METHOD.STRIPE_HINT")}
+        {/* Provider on top, its payment methods below, so a buyer sees which checkout each tab opens. Wraps on a phone instead of widening. */}
+        <TabsList className="h-auto max-w-full flex-wrap group-data-horizontal/tabs:h-auto [&>button]:h-auto [&>button]:flex-none [&>button]:flex-col [&>button]:items-start [&>button]:gap-0 [&>button]:py-1.5">
+          {PAYMENT_TABS.filter((tab) =>
+            billing.availableMethods.includes(tab.method),
+          ).map((tab) => (
+            <TabsTrigger key={tab.method} value={tab.method}>
+              <span className="flex items-center gap-1.5 text-xs font-semibold">
+                {tab.provider}
+                {billing.fromPartner && tab.method === "card" && (
+                  <span className="bg-primary text-primary-foreground px-1 py-px text-[9px] font-medium tracking-wide uppercase">
+                    {t("BILLING.PAYMENT_METHOD.RECOMMENDED")}
+                  </span>
+                )}
+              </span>
+              <span className="text-muted-foreground text-[10px] font-normal">
+                {t(tab.labelKey)}
               </span>
             </TabsTrigger>
-          )}
-          {billing.availableMethods.includes("paypal") && (
-            <TabsTrigger value="paypal">
-              {t("BILLING.PAYMENT_METHOD.PAYPAL")}
-            </TabsTrigger>
-          )}
-          {billing.availableMethods.includes("crypto") && (
-            <TabsTrigger value="crypto">
-              {t("BILLING.PAYMENT_METHOD.CRYPTO")}
-            </TabsTrigger>
-          )}
-          {billing.availableMethods.includes("digistore") && (
-            <TabsTrigger value="digistore">
-              {t("BILLING.PAYMENT_METHOD.DIGISTORE")}
-            </TabsTrigger>
-          )}
+          ))}
         </TabsList>
       </Tabs>
       {billing.fromPartner && billing.availableMethods.includes("card") && (

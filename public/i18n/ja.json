@@ -4043,11 +4043,11 @@
       "LABEL": "支払い方法",
       "CARD": "カード / Google & Apple Pay / Alipay",
       "STRIPE": "Pix、UPI、カード",
-      "STRIPE_HINT": "Stripe 経由",
       "CRYPTO": "暗号通貨",
       "PAYPAL": "PayPal / その他のカード",
-      "DIGISTORE": "Digistore24（カード、PayPal など）",
-      "PARTNER_NOTE": "紹介してくれたパートナーを応援するには、カードで支払ってください。ほかの支払い方法はパートナーの実績になりません。"
+      "DIGISTORE": "カード、PayPal など",
+      "PARTNER_NOTE": "紹介してくれたパートナーを応援するには、カードで支払ってください。ほかの支払い方法はパートナーの実績になりません。",
+      "RECOMMENDED": "おすすめ"
     },
     "TRANSACTIONS": {
       "DATE": "日付",

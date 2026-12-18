@@ -4043,11 +4043,11 @@
       "LABEL": "支付方式",
       "CARD": "银行卡 / Google & Apple Pay / 支付宝",
       "STRIPE": "Pix、UPI 或银行卡",
-      "STRIPE_HINT": "通过 Stripe",
       "CRYPTO": "加密货币",
       "PAYPAL": "PayPal / 其他银行卡",
-      "DIGISTORE": "Digistore24（银行卡、PayPal 等）",
-      "PARTNER_NOTE": "用银行卡付款即可支持把你介绍过来的合作伙伴。其他付款方式不会计入他们的佣金。"
+      "DIGISTORE": "银行卡、PayPal 等",
+      "PARTNER_NOTE": "用银行卡付款即可支持把你介绍过来的合作伙伴。其他付款方式不会计入他们的佣金。",
+      "RECOMMENDED": "推荐"
     },
     "TRANSACTIONS": {
       "DATE": "日期",

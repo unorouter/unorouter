@@ -4043,11 +4043,11 @@
       "LABEL": "Método de pago",
       "CARD": "Tarjeta / Google & Apple Pay / Alipay",
       "STRIPE": "Pix, UPI o tarjeta",
-      "STRIPE_HINT": "con Stripe",
       "CRYPTO": "Cripto",
       "PAYPAL": "PayPal / otras tarjetas",
-      "DIGISTORE": "Digistore24 (tarjeta, PayPal y más)",
-      "PARTNER_NOTE": "Paga con tarjeta para apoyar al socio que te trajo aquí. Los demás métodos de pago no cuentan para él."
+      "DIGISTORE": "Tarjeta, PayPal y más",
+      "PARTNER_NOTE": "Paga con tarjeta para apoyar al socio que te trajo aquí. Los demás métodos de pago no cuentan para él.",
+      "RECOMMENDED": "Recomendado"
     },
     "TRANSACTIONS": {
       "DATE": "Fecha",

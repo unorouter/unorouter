@@ -4095,11 +4095,11 @@
       "LABEL": "Método de pagamento",
       "CARD": "Cartão / Google & Apple Pay / Alipay",
       "STRIPE": "Pix, UPI ou cartão",
-      "STRIPE_HINT": "via Stripe",
       "CRYPTO": "Cripto",
       "PAYPAL": "PayPal / outros cartões",
-      "DIGISTORE": "Digistore24 (cartão, PayPal e mais)",
-      "PARTNER_NOTE": "Pague com cartão para apoiar o parceiro que te trouxe até aqui. Os outros meios de pagamento não contam para ele."
+      "DIGISTORE": "Cartão, PayPal e mais",
+      "PARTNER_NOTE": "Pague com cartão para apoiar o parceiro que te trouxe até aqui. Os outros meios de pagamento não contam para ele.",
+      "RECOMMENDED": "Recomendado"
     },
     "TRANSACTIONS": {
       "DATE": "Data",

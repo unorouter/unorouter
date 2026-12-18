@@ -4043,11 +4043,11 @@
       "LABEL": "Ödeme yöntemi",
       "CARD": "Kart / Google & Apple Pay / Alipay",
       "STRIPE": "Pix, UPI veya kart",
-      "STRIPE_HINT": "Stripe ile",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / diğer kartlar",
-      "DIGISTORE": "Digistore24 (kart, PayPal ve daha fazlası)",
-      "PARTNER_NOTE": "Seni buraya yönlendiren partneri desteklemek için kartla öde. Diğer ödeme yöntemleri onun için sayılmaz."
+      "DIGISTORE": "Kart, PayPal ve daha fazlası",
+      "PARTNER_NOTE": "Seni buraya yönlendiren partneri desteklemek için kartla öde. Diğer ödeme yöntemleri onun için sayılmaz.",
+      "RECOMMENDED": "Önerilen"
     },
     "TRANSACTIONS": {
       "DATE": "Tarih",
