@@ -1542,7 +1542,8 @@
     "TIER": {
       "1": "Inicial",
       "2": "Pro",
-      "3": "Escala"
+      "3": "Escala",
+      "4": "Máximo"
     },
     "TOPUP": {
       "STEP": "Empieza aquí",

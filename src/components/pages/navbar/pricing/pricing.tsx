@@ -26,13 +26,11 @@ type TopUpOption = {
   handler: () => void;
 };
 
-// Must match the rate-limit discount the subscription writes, or the card promises a speed
-// the gateway does not give.
-const FREE_RATE_LIMIT_PCT_BY_TIER = [50, 75, 100];
 const TIER_KEYS = [
   "PRICING.TIER.1",
   "PRICING.TIER.2",
   "PRICING.TIER.3",
+  "PRICING.TIER.4",
 ] as const satisfies TranslationKey[];
 
 const CUSTOM_MIN = 1;
@@ -134,13 +132,14 @@ export function Pricing() {
     return [];
   }
 
-  function buildFeatures(index: number): PricingFeature[] {
-    const pct = FREE_RATE_LIMIT_PCT_BY_TIER[index];
+  function buildFeatures(plan: SubscriptionPlanDTO): PricingFeature[] {
+    const pct = plan.plan.free_rate_limit_window_pct;
+    if (pct <= 0) return [{ label: t("PRICING.FEATURE.CREDIT") }];
     return [
       { label: t("PRICING.FEATURE.CREDIT") },
       {
         label:
-          pct === 100
+          pct >= 100
             ? t("PRICING.FEATURE.NO_FREE_WAIT")
             : t("PRICING.FEATURE.FREE_WAIT", { percent: String(pct) }),
         note: t("PRICING.FEATURE.FREE_WAIT_NOTE"),
@@ -277,7 +276,7 @@ export function Pricing() {
           </p>
         )}
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((plan, i) => {
             const tierKey = TIER_KEYS[i];
             const name = tierKey ? t(tierKey) : plan.plan.title;
@@ -291,7 +290,7 @@ export function Pricing() {
                 deliveryLabel={deliveryLabelFor(plan)}
                 resetNote={resetNoteFor(plan)}
                 popular={i === 1}
-                features={buildFeatures(i)}
+                features={buildFeatures(plan)}
                 cta={t("PRICING.CTA")}
                 onSubscribe={handleSubscribe(plan)}
                 disabled={billing.isSubMutating}

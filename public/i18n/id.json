@@ -1542,7 +1542,8 @@
     "TIER": {
       "1": "Pemula",
       "2": "Pro",
-      "3": "Skala"
+      "3": "Skala",
+      "4": "Maks"
     },
     "TOPUP": {
       "STEP": "Mulai di sini",

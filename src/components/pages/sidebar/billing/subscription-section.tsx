@@ -221,7 +221,7 @@ export function SubscriptionSection() {
           <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
             {t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")}
           </span>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             {plans.map((plan, i) => {
               const recommended = i === Math.floor((plans.length - 1) / 2);
               const multiplier =
@@ -297,9 +297,6 @@ export function SubscriptionSection() {
                         {plan.estimated_total_usd.toFixed(2)}
                       </div>
                     )}
-                    {/* Read from the plan rather than the card's position: the
-                        pricing page derives it from a tier index, which silently
-                        mislabels every plan once one is added or reordered. */}
                     {plan.plan.free_rate_limit_window_pct > 0 && (
                       <div className="flex items-center gap-2">
                         <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />

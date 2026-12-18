@@ -1542,7 +1542,8 @@
     "TIER": {
       "1": "Başlangıç",
       "2": "Pro",
-      "3": "Ölçek"
+      "3": "Ölçek",
+      "4": "Maks"
     },
     "TOPUP": {
       "STEP": "Buradan başla",
