@@ -14,6 +14,7 @@ import {
 } from "@/lib/ai/chat/provider-mutations";
 import { makeClientTriggerOps } from "@/components/pages/sidebar/chat/runtime/transport/trigger-ops-client";
 import type { CustomProviderRow } from "@/lib/db/schema/rows";
+import { resolveAdapter } from "@/lib/ai/providers/registry";
 
 function makeProvider(
   provider: CustomProviderRow,
@@ -38,20 +39,23 @@ export function buildClientDeps(provider: CustomProviderRow): AssemblerDeps {
   const chatSdk = makeProvider(provider, provider.proxy === true);
   const firstModel = provider.models[0]?.key;
 
-  const generate: FreeModelGenerate = (modelName, opts) =>
-    generateText({
+  const generate: FreeModelGenerate = (modelName, opts) => {
+    const flags = resolveAdapter(modelName).roleFlags;
+    // Gemini 400s on a request that ends on a model turn.
+    const prefill =
+      flags.endUserStub && !flags.prefillSupported ? undefined : opts.prefill;
+    return generateText({
       model: chatSdk.chatModel(modelName),
       system: opts.systemPrompt,
       messages: [
         { role: "user", content: opts.prompt },
-        ...(opts.prefill
-          ? [{ role: "assistant" as const, content: opts.prefill }]
-          : []),
+        ...(prefill ? [{ role: "assistant" as const, content: prefill }] : []),
       ],
       maxOutputTokens: opts.maxOutputTokens,
       maxRetries: 0,
       ...(opts.abortSignal ? { abortSignal: opts.abortSignal } : {}),
     });
+  };
 
   const baseUrl = normalizeBaseUrl(provider.baseUrl);
   return {
