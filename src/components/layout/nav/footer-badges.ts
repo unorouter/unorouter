@@ -105,6 +105,7 @@ export const FOOTER_BADGES: {
     src: "https://unitelist.com/assets/images/badge.png",
     name: "Unite List",
     width: 150,
+    follow: true,
   },
   {
     href: "https://dofollow.tools",
@@ -129,6 +130,7 @@ export const FOOTER_BADGES: {
     src: "https://acidtools.com/assets/images/badge-dark.png",
     name: "Acid Tools",
     width: 150,
+    follow: true,
   },
   {
     href: "https://tools.launchllama.co/products/unorouter",
@@ -277,13 +279,7 @@ export const FOOTER_BADGES: {
     width: 96,
   },
   {
-    href: "https://aialtfinder.com",
-    src: "https://aialtfinder.com/api/badge",
-    name: "12 categories of alternatives",
-    width: 86,
-  },
-  {
-    href: "https://aiatlasdictionary.com/",
+    href: "https://aiatlasdictionary.com/tools/unorouter",
     src: "https://globewithmaha.wordpress.com/wp-content/uploads/2026/08/aiatlasdictionary-badge.png",
     name: "AI Tools Directory & Free AI Tools",
     width: 36,
@@ -582,7 +578,7 @@ export const FOOTER_BADGES: {
     width: 120,
   },
   {
-    href: "https://discovernewtools.com/projects/unorouter?utm_source=badge",
+    href: "https://discovernewtools.com/projects/unorouter-5134?utm_source=badge",
     src: "https://discovernewtools.com/discovernewtools/images/badges/featured-on-light.svg",
     name: "discovernewtools.com",
     width: 82,
@@ -755,6 +751,7 @@ export const FOOTER_BADGES: {
     src: "https://www.justsimple.tools/badge.svg",
     name: "JustTools",
     width: 120,
+    follow: true,
   },
   {
     href: "https://kickproduct.com/products/unorouter",
@@ -767,12 +764,6 @@ export const FOOTER_BADGES: {
     src: "https://larklaunch.com/badge/light.svg",
     name: "LarkLaunch",
     width: 83,
-  },
-  {
-    href: "https://launch01.com/projects/unorouter?utm_source=badge",
-    src: "https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1782997254784/3uiqk91geh6/featured-on-light.svg",
-    name: "launch01.com",
-    width: 120,
   },
   {
     href: "https://launchaf.com/products/product-755",
@@ -798,12 +789,6 @@ export const FOOTER_BADGES: {
     name: "Launchdog",
     width: 89,
     follow: true,
-  },
-  {
-    href: "https://launchelion.com/tools/unorouter?ref=unorouter",
-    src: "https://launchelion.com/api/badge",
-    name: "264 AI tools",
-    width: 86,
   },
   {
     href: "https://launchfeeds.com/projects/unorouter?utm_source=badge",
@@ -1174,12 +1159,6 @@ export const FOOTER_BADGES: {
     width: 81,
   },
   {
-    href: "https://smolbest.com/projects/unorouter?utm_source=badge",
-    src: "https://smolbest.com/smolbest/images/badges/featured-on-light.svg",
-    name: "Smol Best",
-    width: 120,
-  },
-  {
     href: "https://smolfind.com/projects/unorouter?utm_source=badge",
     src: "https://smolfind.com/smolfind/images/badges/featured-on-light.svg",
     name: "Smol Find",
@@ -1316,10 +1295,12 @@ export const FOOTER_BADGES: {
     width: 120,
   },
   {
-    href: "https://superlaunchai.com/product/unorouter",
+    href: "https://superlaunchai.com/",
     src: "https://superlaunchai.com/badge.svg",
     name: "SuperLaunch AI",
+    alt: "Curated on SuperLaunch AI",
     width: 120,
+    follow: true,
   },
   {
     href: "https://swipetolaunch.com/p/unorouter?ref=badge",
@@ -1332,12 +1313,6 @@ export const FOOTER_BADGES: {
     src: "https://thankjohn.com/badge.svg",
     name: "Thank John",
     width: 78,
-  },
-  {
-    href: "https://theaitoolsindex.com",
-    src: "https://theaitoolsindex.com/api/badge",
-    name: "262 AI tools indexed",
-    width: 101,
   },
   {
     href: "https://thelaunchdirectory.com/launch/unorouter",
@@ -1412,10 +1387,11 @@ export const FOOTER_BADGES: {
     width: 96,
   },
   {
-    href: "https://www.tooluck.org/item/unorouter",
-    src: "https://www.tooluck.org/badges/tooluck-badge-light.svg",
+    href: "https://tooluck.org/item/unorouter",
+    src: "https://tooluck.org/badges/tooluck-badge-light.svg",
     name: "Tooluck: Find the AI tool that fits your Work & Creativity",
     width: 92,
+    follow: true,
   },
   {
     href: "https://www.topaitools4u.site/tools/unorouter",
@@ -1805,6 +1781,10 @@ export const FOOTER_BADGES: {
     alt: "Listed on utilo",
     width: 96,
     follow: true,
+    data: {
+      "data-utilo-verification":
+        "5f0b6c04994013937c86437c0459eafbe8780dfd87e581e843dbbc39fa871789",
+    },
   },
   {
     href: "https://launchbear.co/products/unorouter?ref=badge",
