@@ -447,7 +447,7 @@ export function AssistantPanel(props: {
           <div className="flex items-center justify-between gap-2 pr-8">
             <DialogTitle className="flex min-w-0 items-center gap-2">
               <Image
-                src="/images/uno-chan/avatar.webp"
+                src="/images/uno-chan/avatar-2.webp"
                 alt=""
                 width={28}
                 height={28}
@@ -567,7 +567,7 @@ export function AssistantPanel(props: {
           {items.length === 0 && (
             <div className="flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
               <Image
-                src="/images/uno-chan/wave.webp"
+                src="/images/uno-chan/wave-2.webp"
                 alt=""
                 width={160}
                 height={160}
@@ -594,7 +594,7 @@ export function AssistantPanel(props: {
             ) : (
               <div key={i} className="flex max-w-[95%] items-start gap-2">
                 <Image
-                  src="/images/uno-chan/avatar.webp"
+                  src="/images/uno-chan/avatar-2.webp"
                   alt=""
                   width={28}
                   height={28}

@@ -25,7 +25,7 @@ export function RpNavItems() {
     <>
       <DropdownMenuItem onClick={() => setAssistantOpen(true)}>
         <Image
-          src="/images/uno-chan/avatar.webp"
+          src="/images/uno-chan/avatar-2.webp"
           alt=""
           width={16}
           height={16}
