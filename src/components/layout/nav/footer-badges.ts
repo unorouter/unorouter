@@ -80,7 +80,9 @@ export const FOOTER_BADGES: {
     href: "https://launchbuff.com/products/unorouter-ratcls",
     src: "https://launchbuff.com/badge-featured-dark.svg",
     name: "LaunchBuff",
+    alt: "Featured on LaunchBuff",
     width: 160,
+    follow: true,
   },
   {
     href: "https://ufind.best/products/unorouter?utm_source=ufind.best",
