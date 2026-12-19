@@ -163,6 +163,25 @@ export const LEGAL_REGISTRY = [
 
 export const BLOG_REGISTRY = [
   {
+    slug: "build-series-001-results",
+    date: "2026-12-19",
+    tags: ["announcement", "community"],
+    i18nKey: "BLOG.POSTS.BUILD_SERIES_001_RESULTS",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    category: "update",
+    wordCount: 480,
+    headings: [
+      { id: "how-we-picked", i18nLeaf: "H_PICKED", level: 2 },
+      { id: "first-place-sideworld", i18nLeaf: "H_FIRST", level: 2 },
+      { id: "second-place-gradlaunch-ai", i18nLeaf: "H_SECOND", level: 2 },
+      { id: "third-place-ask-your-notes", i18nLeaf: "H_THIRD", level: 2 },
+      { id: "the-rest-of-the-top-10", i18nLeaf: "H_TOP", level: 2 },
+      { id: "certificates-and-the-next-round", i18nLeaf: "H_NEXT", level: 2 },
+    ],
+    locales: ["en"],
+  },
+  {
     slug: "partner-program",
     date: "2026-12-18",
     tags: ["announcement", "community"],

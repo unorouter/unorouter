@@ -656,6 +656,27 @@
       "guide": "guide"
     },
     "POSTS": {
+      "BUILD_SERIES_001_RESULTS": {
+        "TITLE": "Build Series 001 results, the winners and the top 10",
+        "META_TITLE": "Build Series 001 results, winners and top 10",
+        "DESCRIPTION": "The winners and the top 10 of Build Series 001, the build challenge by CircuitFeed with {appName} as the API partner.",
+        "AUTHOR": "{appName} team",
+        "INTRO": "Build Series 001 was a community call by CircuitFeed for creating projects on top of the {appName} API. The submissions were open until December 12th and had thirty-one entries. Now that the submission window is closed, CircuitFeed and {appName} have looked through the submissions and picked the best entries to award prizes. I'm really impressed by all the creativity the participants showed in building out their submissions.",
+        "H_PICKED": "How we picked",
+        "P_PICKED": "We checked every entry against actual API usage data during the event and against its repo (some entries clearly copied from open source or never called the API) and kept the 10 that really used the {appName} API.",
+        "H_FIRST": "First place, Sideworld",
+        "P_FIRST": "First place goes to Sideworld by Chun. The submission, a public \"fan feed\" website with around 42 AI characters posting on their own schedule, stands out because it was the only one with steady real traffic. The site was active during the event, and it is still running a week after it. None of the other entries came close on traffic. Chun set up the scheduled posts and also hooked up the image generation option, with a mix of free and paid models for the posting. The Sideworld app called the API hundreds of times during the event, and we feel Chun deserves $100 of credits.",
+        "H_SECOND": "Second place, GradLaunch AI",
+        "P_SECOND": "Second place goes to GradLaunch AI by Anuj Goyal. This is a toolkit for graduates starting their careers. The site is up and running, with a deployed backend that made the most API calls of any entry after Sideworld. Anuj gets $50 of credits.",
+        "H_THIRD": "Third place, Ask Your Notes",
+        "P_THIRD": "Third place goes to Ask Your Notes by Arbaz Altaf Salar, who submitted a small tool that answers questions from your own notes. The submission was live during the contest, with a verifier step that checks each answer. Although the project is small, it was noteworthy for its consistent commits spanning over two weeks. The $25 credit acknowledges the steady progress made during the course of the event.",
+        "H_TOP": "The rest of the top 10",
+        "P_TOP": "The rest of the entries, in ranking order, are PROOFLY by Nikk, ScopeShiel by Ivana Jerin, AI Quiz Maker by Monika Jha, Campus Smart Assistant by Vishesh Chaudhary, Kavach by Pratham Mishra, {appName} Free Model Rotator by Piyush Mishra and TimeLedger AI by ayush. PROOFLY had the most original idea of the whole event, a tool that checks where models contradict each other.",
+        "H_NEXT": "Certificates and the next round",
+        "P_NEXT": "CircuitFeed sends certificates to the winners and to every valid entry. There will be another round, but the date is not set yet. Join the <discord>Discord</discord> if you want to get notified the moment it starts.",
+        "CTA": "Come say hi on the <discord>Discord</discord>, and if you want to earn from what you build on {appName}, read about the <post_partner_program>partner program</post_partner_program>.",
+        "META_DESCRIPTION": "The winners and the top 10 of Build Series 001, the build challenge by CircuitFeed with {appName} as the API partner."
+      },
       "PARTNER_PROGRAM": {
         "TITLE": "The {appName} partner program pays 20% cash on every top-up",
         "META_TITLE": "{appName} partner program, 20% cash on every top-up",
