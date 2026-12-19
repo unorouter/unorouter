@@ -95,8 +95,12 @@ export async function transformRoles(
     processedMessages = appendUserStub(processedMessages);
   // A history that already ends on the model is a continue, which has no
   // fresh reasoning to seed.
+  // A model that rejects a trailing assistant (Gemini) cannot take a seeded reasoning turn either.
+  const trailingAssistantRejected =
+    autoFlags.endUserStub && !autoFlags.prefillSupported;
   const reasoningPrefill =
-    processedMessages.at(-1)?.role !== "assistant" || prefillText
+    !trailingAssistantRejected &&
+    (processedMessages.at(-1)?.role !== "assistant" || prefillText)
       ? assembled.reasoningPrefill
       : undefined;
   if (reasoningPrefill)
