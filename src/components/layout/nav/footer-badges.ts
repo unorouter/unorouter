@@ -402,9 +402,10 @@ export const FOOTER_BADGES: {
     src: "https://ainovatools.com/api/tools/4a02eeed-58df-4a50-942e-f3e0fd63151b/badge?style=default&theme=light&locale=en",
     name: "AI Tools Directory (November 2026)",
     width: 78,
+    follow: true,
   },
   {
-    href: "https://aitoolboxer.com/projects/unorouter?utm_source=badge",
+    href: "https://aitoolboxer.com/projects/unorouter-9590?utm_source=badge",
     src: "https://aitoolboxer.com/aitoolboxer/images/badges/featured-on-light.svg",
     name: "AI Tool Boxer",
     width: 120,
@@ -833,6 +834,7 @@ export const FOOTER_BADGES: {
     src: "https://www.launchit.site/badges/launchit-dark.svg",
     name: "Launchit",
     width: 89,
+    follow: true,
   },
   {
     href: "https://launchkiwi.com/p/unorouter",
@@ -977,6 +979,7 @@ export const FOOTER_BADGES: {
     src: "https://mossai.org/badge/featured.svg",
     name: "MossAI",
     width: 62,
+    follow: true,
   },
   {
     href: "https://mozolist.com/launch/unorouter",
@@ -1169,12 +1172,6 @@ export const FOOTER_BADGES: {
     src: "https://skylaun.ch/badge/skylaunch-badge-light.svg",
     name: "Launch your product. Free dofollow backlink",
     width: 81,
-  },
-  {
-    href: "https://smartees.tech/t/unorouter",
-    src: "https://smartees.tech/badge/smartees-listed-dark.svg",
-    name: "Smartees",
-    width: 100,
   },
   {
     href: "https://smolbest.com/projects/unorouter?utm_source=badge",
@@ -1573,6 +1570,7 @@ export const FOOTER_BADGES: {
     name: "256 herramientas de IA",
     alt: "Destacado en Lanzamientos IA",
     width: 97,
+    follow: true,
   },
   {
     href: "https://bestaitools.online?ref=embed&utm_source=badge&utm_medium=embed&utm_campaign=unorouter",
@@ -1608,6 +1606,7 @@ export const FOOTER_BADGES: {
     name: "256 KI-Tools im Index",
     alt: "Vorgestellt auf Beste KI Tools",
     width: 90,
+    follow: true,
   },
   {
     href: "https://www.indiesignal.club/products/unorouter-4556bcaf-b16c-4824-970a-10b00b7514aa",
@@ -1636,6 +1635,7 @@ export const FOOTER_BADGES: {
     name: "12 categorías de alternativas",
     alt: "Destacado en Alternativas IA",
     width: 97,
+    follow: true,
   },
   {
     href: "https://saasdirectoryinfo.com/launch/unorouter",
@@ -1804,6 +1804,7 @@ export const FOOTER_BADGES: {
     name: "utilo",
     alt: "Listed on utilo",
     width: 96,
+    follow: true,
   },
   {
     href: "https://launchbear.co/products/unorouter?ref=badge",
@@ -2302,6 +2303,7 @@ export const FOOTER_BADGES: {
     name: "FastD",
     alt: "Featured on FastD",
     width: 103,
+    follow: true,
   },
   {
     href: "https://skachat.xyz/?utm_source=badge",
@@ -2309,6 +2311,7 @@ export const FOOTER_BADGES: {
     name: "SkaChat",
     alt: "Featured on SkaChat",
     width: 103,
+    follow: true,
   },
   {
     href: "https://xlayers.dev/?utm_source=badge",
@@ -2316,6 +2319,7 @@ export const FOOTER_BADGES: {
     name: "Xlayers",
     alt: "Featured on Xlayers",
     width: 103,
+    follow: true,
   },
   {
     href: "https://upperstory.io/?utm_source=badge",
@@ -2323,6 +2327,7 @@ export const FOOTER_BADGES: {
     name: "Upperstory",
     alt: "Featured on Upperstory",
     width: 103,
+    follow: true,
   },
   {
     href: "https://xemvip.com/?utm_source=badge",
@@ -2330,6 +2335,7 @@ export const FOOTER_BADGES: {
     name: "XemVIP",
     alt: "Featured on XemVIP",
     width: 103,
+    follow: true,
   },
   {
     href: "https://zerocostai.pro",
