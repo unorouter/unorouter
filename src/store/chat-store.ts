@@ -30,6 +30,7 @@ export type ChatLoadout = {
   personaId: string | null;
   characterIds: string[];
   lorebookIds: string[];
+  voicePresetId?: string | null;
 };
 
 const EMPTY_LOADOUT: ChatLoadout = {
@@ -37,6 +38,7 @@ const EMPTY_LOADOUT: ChatLoadout = {
   personaId: null,
   characterIds: [],
   lorebookIds: [],
+  voicePresetId: null,
 };
 
 type BestDeal = { enabled: boolean; pool: string[] };

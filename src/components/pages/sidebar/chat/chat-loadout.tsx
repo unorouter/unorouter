@@ -7,6 +7,7 @@ import { useCharactersQuery } from "@/hooks/ai/rp/characters";
 import { useLorebooksQuery } from "@/hooks/ai/rp/lorebooks";
 import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { usePresetsQuery } from "@/hooks/ai/rp/presets";
+import { useVoicePresetsQuery } from "@/hooks/ai/voice-hook";
 import { useMediaFocal, useMediaSrc } from "@/hooks/ai/use-media-src";
 import { readLocalCard } from "@/lib/db/client/data/rp/rp";
 import { Icon } from "@/components/ui/icon";
@@ -158,6 +159,7 @@ export function ChatLoadout() {
   const characters = useCharactersQuery().data;
   const lorebooks = useLorebooksQuery().data;
   const cards = useCardsQuery().data;
+  const voicePresets = useVoicePresetsQuery().data;
 
   const patch = (next: Partial<ChatLoadout>) =>
     setLoadout({ ...loadout, ...next });
@@ -205,6 +207,15 @@ export function ChatLoadout() {
           options={personas}
           onChange={(id) => patch({ personaId: id })}
         />
+        {(voicePresets?.length ?? 0) > 0 && (
+          <EntityPicker
+            label={t("CHAT.OVERRIDES.VOICE_PRESET")}
+            noneLabel={t("CHAT.OVERRIDES.VOICE_PRESET_NONE")}
+            value={loadout.voicePresetId ?? null}
+            options={voicePresets}
+            onChange={(id) => patch({ voicePresetId: id })}
+          />
+        )}
       </div>
       {(characters?.length ?? 0) > 0 && (
         <CharacterGallery
