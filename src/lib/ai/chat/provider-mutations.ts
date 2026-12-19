@@ -8,6 +8,7 @@ export type BodyMutations = {
   moonshotPartial?: boolean;
   claudeAdaptive?: { effort: "high" | "xhigh" | "max" };
   cacheBust?: boolean;
+  geminiThoughts?: { model: string };
 };
 
 function hasBodyMutation(opts?: BodyMutations): opts is BodyMutations {
@@ -73,6 +74,40 @@ function withoutUserAgent(
   return { ...init, headers };
 }
 
+const GEMINI_25_BUDGETS: Record<string, number> = {
+  minimal: 1024,
+  low: 1024,
+  medium: 8192,
+  high: 24576,
+};
+
+// Google's OpenAI endpoint returns thoughts only with include_thoughts, and
+// 400s when reasoning_effort rides beside a thinking_config.
+function applyGeminiThoughts(body: Record<string, unknown>, model: string) {
+  const effort = body.reasoning_effort;
+  if (effort === "none") return;
+  delete body.reasoning_effort;
+  const level =
+    typeof effort !== "string"
+      ? {}
+      : /gemini-2\./i.test(model)
+        ? { thinking_budget: GEMINI_25_BUDGETS[effort] ?? 24576 }
+        : { thinking_level: effort };
+  const extra = rec(body.extra_body) ?? {};
+  const google = rec(extra.google) ?? {};
+  body.extra_body = {
+    ...extra,
+    google: {
+      ...google,
+      thinking_config: {
+        ...rec(google.thinking_config),
+        ...level,
+        include_thoughts: true,
+      },
+    },
+  };
+}
+
 export function makeUpstreamFetch(opts?: BodyMutations): typeof fetch {
   return async (input, init) => {
     init = withoutUserAgent(init);
@@ -113,6 +148,8 @@ export function makeUpstreamFetch(opts?: BodyMutations): typeof fetch {
           body.output_config = { effort: opts.claudeAdaptive.effort };
           delete body.reasoning_effort;
         }
+        if (opts.geminiThoughts)
+          applyGeminiThoughts(body, opts.geminiThoughts.model);
         init = { ...init, body: JSON.stringify(body) };
       }
     } catch {}

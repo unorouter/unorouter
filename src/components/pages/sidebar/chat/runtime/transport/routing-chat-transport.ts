@@ -235,6 +235,8 @@ async function runClientStream(args: {
   const group = chatStore.get(chatGroupAtom);
   const xGroup = group && group !== AUTO_GROUP ? group : null;
   const prefill = prefillOpensThink(prepared.messagesForUpstream);
+  const googleDirect =
+    URL.parse(args.baseURL)?.hostname === "generativelanguage.googleapis.com";
   const pinnedModels = group
     ? null
     : Object.keys(chatStore.get(groupByModelAtom));
@@ -364,12 +366,21 @@ async function runClientStream(args: {
     apiKey: args.apiKey,
     // Without stream_options.include_usage the gateway only relays usage when
     // the upstream volunteers it, and most lanes do not.
-    ...(args.includeUsage ? { includeUsage: true } : {}),
+    ...(args.includeUsage || googleDirect ? { includeUsage: true } : {}),
     headers: { ...(xGroup ? { "X-Group": xGroup } : {}), ...args.extraHeaders },
     fetch: timer.wrapFetch(
       inlineImagesFetch(
         resumableFetch(
-          retryToolStep(makeUpstreamFetch(prepared.bodyMutations)),
+          retryToolStep(
+            makeUpstreamFetch(
+              googleDirect
+                ? {
+                    ...prepared.bodyMutations,
+                    geminiThoughts: { model: args.model },
+                  }
+                : prepared.bodyMutations,
+            ),
+          ),
         ),
       ),
     ),
@@ -378,7 +389,7 @@ async function runClientStream(args: {
   const result = streamText({
     model: wrapLanguageModel({
       model: sdk.chatModel(args.model),
-      middleware: chatReasoningMiddleware(prefill),
+      middleware: chatReasoningMiddleware(prefill, googleDirect),
     }),
     messages: await convertToModelMessages(prepared.messagesForUpstream),
     system: prepared.effectiveSystem,

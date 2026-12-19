@@ -110,10 +110,15 @@ function coalesceReasoningMiddleware(): LanguageModelMiddleware {
 // stream, then prefill, the tag extractor, coalescing last.
 export function chatReasoningMiddleware(
   prefill: boolean,
+  geminiThoughts = false,
 ): LanguageModelMiddleware[] {
   return [
     coalesceReasoningMiddleware(),
     extractReasoningMiddleware({ tagName: "think" }),
+    // Only for Google's own endpoint: RP cards write literal <thought> tags.
+    ...(geminiThoughts
+      ? [extractReasoningMiddleware({ tagName: "thought" })]
+      : []),
     ...(prefill ? [prefillThinkMiddleware()] : []),
     nativeReasoningMiddleware(),
   ];
