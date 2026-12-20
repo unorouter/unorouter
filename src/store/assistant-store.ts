@@ -4,6 +4,7 @@ export type AssistantSettings = {
   instructions: string;
   prefill: string;
   hideNames: boolean;
+  model?: { model: string; group: string | null } | null;
 };
 
 export const assistantSettingsAtom = atomWithStorage<AssistantSettings>(

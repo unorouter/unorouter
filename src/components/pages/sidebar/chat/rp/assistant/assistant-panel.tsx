@@ -219,22 +219,26 @@ export function AssistantPanel(props: {
   const chatModel = useAtomValue(chatModelAtom);
   const chatGroup = useAtomValue(chatGroupAtom);
   const convId = useAtomValue(convIdAtom);
-  const [picked, setPicked] = useState<{
+  const [utility, setUtility] = useState<{
     model: string;
     group: string | null;
   } | null>(null);
   useEffect(() => {
     let live = true;
-    void assistantUtilityModel(convId).then((utility) => {
-      if (live && utility) setPicked((prev) => prev ?? utility);
+    void assistantUtilityModel(convId).then((found) => {
+      if (live) setUtility(found);
     });
     return () => {
       live = false;
     };
   }, [convId]);
+  const [settings, setSettings] = useAtom(assistantSettingsAtom);
+  // Kept in settings so the pick survives closing the panel, which unmounts it.
+  const picked = settings.model ?? utility;
+  const setPicked = (next: { model: string; group: string | null }) =>
+    setSettings({ ...settings, model: next });
   const model = picked?.model ?? chatModel;
   const group = picked ? picked.group : chatGroup;
-  const [settings, setSettings] = useAtom(assistantSettingsAtom);
   const [showSettings, setShowSettings] = useState(false);
   const chatsQuery = useQuery({
     queryKey: queryKeys.assistantChats(),
