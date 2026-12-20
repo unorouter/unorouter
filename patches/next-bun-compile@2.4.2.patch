@@ -1,0 +1,144 @@
+diff --git a/dist/runtime/serve.js b/dist/runtime/serve.js
+index 077e0e1f172b129a6595d98fd2f84ccb989ab9dd..047225d4ae259638dcc38829226da59c1e3549da 100644
+--- a/dist/runtime/serve.js
++++ b/dist/runtime/serve.js
+@@ -290,6 +290,110 @@ function contentTypeFor(assetMap, key, fallback) {
+   return t || fallback || "application/octet-stream";
+ }
+ 
++// unorouter: a chunk of another build (rollout, tab open across a deploy) comes from R2, any failure falls through to Next.
++const CHUNK_PATH = /^\/_next\/static\/immutable\/[\w.\-\/\[\]@~]{1,300}$/;
++const CHUNK_LRU_BYTES = 64 * 1024 * 1024;
++const CHUNK_MAX_BYTES = 8 * 1024 * 1024;
++const CHUNK_TIMEOUT_MS = 3000;
++
++function createChunkFallback(env = process.env) {
++  const accessKeyId = env.R2_CHUNKS_ACCESS_KEY_ID;
++  const secretAccessKey = env.R2_CHUNKS_SECRET_ACCESS_KEY;
++  const endpoint = env.R2_CHUNKS_ENDPOINT;
++  const bucket = env.R2_CHUNKS_BUCKET;
++  if (env.CHUNK_FALLBACK === "off") return null;
++  if (!accessKeyId || !secretAccessKey || !endpoint || !bucket) return null;
++  let s3;
++  try {
++    s3 = new Bun.S3Client({ accessKeyId, secretAccessKey, endpoint, bucket });
++  } catch (err) {
++    console.warn("next-bun-compile: chunk fallback off:", err && err.message);
++    return null;
++  }
++  const capEnv = Number(env.CHUNK_FALLBACK_DAILY_READS);
++  const cap = Number.isFinite(capEnv) && capEnv >= 0 ? capEnv : 50000;
++  const lru = new Map();
++  let lruBytes = 0;
++  const inflight = new Map();
++  let day = "";
++  let reads = 0;
++
++  const remember = (key, entry) => {
++    if (entry.body.byteLength > CHUNK_LRU_BYTES / 8) return;
++    lru.set(key, entry);
++    lruBytes += entry.body.byteLength;
++    for (const [k, v] of lru) {
++      if (lruBytes <= CHUNK_LRU_BYTES) break;
++      lru.delete(k);
++      lruBytes -= v.body.byteLength;
++    }
++  };
++
++  const read = async (key) => {
++    const today = new Date().toISOString().slice(0, 10);
++    if (today !== day) {
++      day = today;
++      reads = 0;
++    }
++    if (reads >= cap) return null;
++    if (++reads === cap) {
++      console.warn(`next-bun-compile: chunk fallback hit its daily cap of ${cap} R2 reads`);
++    }
++    const res = await fetch(s3.presign(key, { expiresIn: 60 }), {
++      signal: AbortSignal.timeout(CHUNK_TIMEOUT_MS),
++    });
++    const len = Number(res.headers.get("content-length"));
++    if (!res.ok || len > CHUNK_MAX_BYTES) {
++      await res.body?.cancel();
++      console.log(`next-bun-compile: chunk fallback R2 ${res.status} /${key}`);
++      return null;
++    }
++    const body = new Uint8Array(await res.arrayBuffer());
++    if (body.byteLength > CHUNK_MAX_BYTES) return null;
++    console.log(`next-bun-compile: chunk fallback R2 200 /${key} ${body.byteLength}B`);
++    const entry = {
++      body,
++      headers: {
++        "Content-Type": Bun.file(key).type || "application/octet-stream",
++        "Cache-Control": IMMUTABLE,
++        "Content-Length": String(body.byteLength),
++      },
++    };
++    remember(key, entry);
++    return entry;
++  };
++
++  return async (req) => {
++    try {
++      if (req.method !== "GET" && req.method !== "HEAD") return null;
++      const pathname = new URL(req.url).pathname;
++      if (!CHUNK_PATH.test(pathname)) return null;
++      if (pathname.includes("..") || pathname.includes("//")) return null;
++      if (pathname.endsWith(".map")) return null;
++      const key = pathname.slice(1);
++      let entry = lru.get(key);
++      if (entry) {
++        lru.delete(key);
++        lru.set(key, entry);
++      } else {
++        let pending = inflight.get(key);
++        if (!pending) {
++          pending = read(key).finally(() => inflight.delete(key));
++          inflight.set(key, pending);
++        }
++        entry = await pending;
++      }
++      if (!entry) return null;
++      return new Response(req.method === "HEAD" ? null : entry.body, {
++        headers: entry.headers,
++      });
++    } catch (err) {
++      console.warn("next-bun-compile: chunk fallback failed:", err && err.message);
++      return null;
++    }
++  };
++}
++
+ /** Tier 1: exact-path static Responses. */
+ async function buildTier1Routes(tier1, assetMap, bridge) {
+   const routes = {};
+@@ -1797,7 +1901,12 @@ async function start(opts) {
+     return Math.min(Number(m[1]), 31536000) * 1000;
+   };
+ 
++  const chunkFallback = createChunkFallback();
+   const fetchWithL1 = async (req, server) => {
++    if (chunkFallback) {
++      const chunk = await chunkFallback(req);
++      if (chunk) return chunk;
++    }
+     const key = l1Cacheable(req);
+     if (key) {
+       const hit = l1.get(key);
+@@ -2016,6 +2125,9 @@ async function start(opts) {
+   console.log(
+     `   - Static:   ${tier1.length} assets, ${tier2Paths.size} prerendered pages served from memory`
+   );
++  if (chunkFallback) {
++    console.log(`   - Chunks:   missing immutable chunks are read from R2`);
++  }
+   if (l1Enabled) {
+     // Worth printing: the ceiling is derived from the container limit, so an
+     // operator who sizes a pod down has no other way to see the tier follow.
+@@ -2052,4 +2164,5 @@ module.exports._internal = {
+   cdnCacheTag,
+   cdnPurgeBodies,
+   cdnPurger,
++  createChunkFallback,
+ };

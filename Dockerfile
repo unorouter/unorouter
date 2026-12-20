@@ -34,6 +34,10 @@ RUN mkdir -p /app/sourcemaps && cd .next/static && find . \( -name '*.map' -o -n
 # Server chunks and their maps the same way, so server stacks resolve to source lines too.
 RUN mkdir -p /app/sourcemaps/server && cd .next/server && find . \( -name '*.js.map' -o -name '*.js' \) -exec cp --parents {} /app/sourcemaps/server/ \;
 
+# CI exports this with --target chunks for R2 (scripts/upload-chunks.ts). prod stays last, the default target.
+FROM scratch AS chunks
+COPY --from=builder /app/.next/static/immutable /_next/static/immutable
+
 FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f AS prod
 WORKDIR /app
 ENV NODE_ENV=production

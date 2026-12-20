@@ -83,6 +83,7 @@ Four guards in `src/lib/db/client/`, each commented at the site with its data-lo
 
 - Cloudflare `/_next/static/` rule (1y) MUST carry `status_code_ttl 400-599 = -1`. The anonymous HTML cache rule needs `status_code_ttl 300-599 = -1` and `browser_ttl bypass`. A cached rollout 404 killed every page on a colo, twice. Never `purge_everything`.
 - Each deploy is a SW update for every open tab, so do not deploy twice within 30 min.
+- Chunks of other builds come from R2. CI (`scripts/upload-chunks.ts`, amd64 leg) uploads every build's `_next/static/immutable` tree before the pin, and `patches/next-bun-compile@<version>.patch` reads a Tier 1 miss from the bucket. bun silently skips the patch after a next-bun-compile bump, so carry it over and look for `Chunks:` in the pod start log. `CHUNK_FALLBACK=off` turns it off.
 - Point a stuck user at `unorouter.com/en/recover` (inline script, precached, works while the worker is wedged).
 - `/en/offline` is in `additionalPrecacheEntries`. The serwist glob never covers rendered HTML.
 

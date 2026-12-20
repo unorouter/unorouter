@@ -92,6 +92,37 @@ jobs:
           cache-from: type=gha,scope=unorouter-${{ matrix.arch }}
           cache-to: type=gha,mode=max,scope=unorouter-${{ matrix.arch }}
 
+      # Pods read chunks of other builds from R2. A failed upload fails this job, so
+      # manifest and deploy never pin an image whose chunks are missing. The cluster is
+      # amd64 only, so that leg's chunks are the ones pods reference.
+      - name: Export immutable chunks
+        if: matrix.arch == 'amd64'
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          target: chunks
+          build-args: |
+            GIT_SHA=${{ github.sha }}
+            NEXT_PUBLIC_LEGAL_NAME=${{ secrets.LEGAL_NAME }}
+            NEXT_PUBLIC_LEGAL_ADDRESS=${{ secrets.LEGAL_ADDRESS }}
+            NEXT_PUBLIC_LEGAL_VAT_ID=${{ secrets.LEGAL_VAT_ID }}
+          outputs: type=local,dest=/tmp/chunks
+          cache-from: type=gha,scope=unorouter-${{ matrix.arch }}
+
+      - if: matrix.arch == 'amd64'
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+
+      - name: Upload chunks to R2
+        if: matrix.arch == 'amd64'
+        env:
+          GIT_SHA: ${{ github.sha }}
+          R2_CHUNKS_ACCESS_KEY_ID: ${{ secrets.R2_CHUNKS_ACCESS_KEY_ID }}
+          R2_CHUNKS_SECRET_ACCESS_KEY: ${{ secrets.R2_CHUNKS_SECRET_ACCESS_KEY }}
+          R2_CHUNKS_ENDPOINT: ${{ secrets.R2_CHUNKS_ENDPOINT }}
+          R2_CHUNKS_BUCKET: ${{ secrets.R2_CHUNKS_BUCKET }}
+        run: bun scripts/upload-chunks.ts /tmp/chunks
+
       - name: Export digest
         run: |
           mkdir -p /tmp/digests

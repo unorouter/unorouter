@@ -151,7 +151,8 @@
     "typescript": "7.0.2"
   },
   "patchedDependencies": {
-    "@sqlite.org/sqlite-wasm@3.54.1-build1": "patches/@sqlite.org%2Fsqlite-wasm@3.54.1-build1.patch"
+    "@sqlite.org/sqlite-wasm@3.54.1-build1": "patches/@sqlite.org%2Fsqlite-wasm@3.54.1-build1.patch",
+    "next-bun-compile@2.4.2": "patches/next-bun-compile@2.4.2.patch"
   },
   "overrides": {
     "@sqlite.org/sqlite-wasm": "3.54.1-build1",
