@@ -26,7 +26,6 @@ const V1_LOW_LEVEL = new Set([
   "extractRegex",
   "runImgGen",
   "showAlert",
-  "triggerlua",
 ]);
 
 type Resolver = VarResolver & {

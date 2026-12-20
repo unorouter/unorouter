@@ -1,4 +1,5 @@
 import { recArr } from "@/lib/utils/base";
+import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import type { TriggerContext } from "../types";
 import {
   buildRisuChatApi,
@@ -128,6 +129,10 @@ export function buildLuaApi(ctx: TriggerContext): Record<string, LuaFn> {
       ctx.vars["__backgroundEmbedding"] = value;
     },
 
+    // log() lands in the debug log, so a diagnostics export carries it.
+    logMain: (value: string) => {
+      logChatDebug("lua.log", { value: String(value).slice(0, 2000) });
+    },
     cbs: api.cbs,
     getTokens: gated(api.getTokens),
     hash: open(api.hash),

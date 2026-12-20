@@ -77,6 +77,7 @@ function scheduleIdleClose(state: EngineState): void {
 function luaCodeWrapper(code: string): string {
   return `
 json = require 'json'
+throw = error
 
 function getChat(id, index)
     return json.decode(getChatMain(id, index))
