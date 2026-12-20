@@ -4981,6 +4981,7 @@
       "REJECT": "Reject",
       "APPLIED": "Applied",
       "REJECTED": "Rejected",
+      "AWAITING": "Waiting for you to apply or reject the change above.",
       "ERROR": "The assistant failed: {error}",
       "CHANGE_CHARACTER": "Change character {target}",
       "CHANGE_PRESET": "Change preset {target}",

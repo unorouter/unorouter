@@ -4889,6 +4889,7 @@
       "REJECT": "거절",
       "APPLIED": "적용됨",
       "REJECTED": "거절됨",
+      "AWAITING": "위의 변경 사항을 적용하거나 거절하기를 기다리고 있습니다.",
       "ERROR": "어시스턴트 오류: {error}",
       "CHANGE_CHARACTER": "캐릭터 {target} 변경",
       "CHANGE_PRESET": "프리셋 {target} 변경",

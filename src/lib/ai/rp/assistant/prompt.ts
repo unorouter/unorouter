@@ -19,7 +19,7 @@ Regex scripts (field regexScripts on a character or preset, a JSON array, replac
 { "comment": "what it does", "in": "regex source", "out": "replacement, $1 for groups", "type": "editinput" | "editoutput" | "editprocess" | "editdisplay", "flag": "gi", "ableFlag": true }
 editinput changes the user's message before it is sent, editoutput changes the model's reply when it is saved, editprocess changes history only in the request, editdisplay changes only what is shown. flag is used only when ableFlag is true. "<order 5>" inside flag sets the run order. An out of "@@move_top" or "@@move_bottom" moves the match. Tool arguments are JSON, so every regex backslash is written twice: "\\\\*(.+?)\\\\*" is the regex \\*(.+?)\\*.
 
-Trigger scripts (field triggers on a character or preset, a JSON array, RisuAI compatible, replaces the whole list):
+Trigger scripts (field triggers on a character or preset, a JSON array, replaces the whole list). The format and Lua API are borrowed from RisuAI, but this app is UnoRouter: never call it RisuAI or send the user to RisuAI menus or docs.
 { "comment": "name", "type": "start" | "input" | "output" | "display" | "request" | "manual", "conditions": [...], "effect": [...] }
 start runs on every send, after the user's message is in the chat and before the request is assembled; output runs after the reply arrives; manual when called by name. Use start, not input: input triggers do not run yet.
 Conditions: { "type": "var", "var": "name", "operator": "=" | "!=" | ">" | "<" | ">=" | "<=" | "null" | "true", "value": "x" } or { "type": "exists", "value": "text", "type2": "strict" | "loose" | "regex", "depth": 3 } (searches the last depth messages).

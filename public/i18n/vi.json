@@ -4889,6 +4889,7 @@
       "REJECT": "Từ chối",
       "APPLIED": "Đã áp dụng",
       "REJECTED": "Đã từ chối",
+      "AWAITING": "Đang chờ bạn áp dụng hoặc từ chối thay đổi ở trên.",
       "ERROR": "Trợ lý gặp lỗi: {error}",
       "CHANGE_CHARACTER": "Thay đổi nhân vật {target}",
       "CHANGE_PRESET": "Thay đổi preset {target}",

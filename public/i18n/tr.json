@@ -4889,6 +4889,7 @@
       "REJECT": "Reddet",
       "APPLIED": "Uygulandı",
       "REJECTED": "Reddedildi",
+      "AWAITING": "Yukarıdaki değişikliği uygulamanı veya reddetmeni bekliyor.",
       "ERROR": "Asistan başarısız oldu: {error}",
       "CHANGE_CHARACTER": "{target} karakterini değiştir",
       "CHANGE_PRESET": "{target} preset'ini değiştir",

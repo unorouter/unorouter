@@ -4889,6 +4889,7 @@
       "REJECT": "Tolak",
       "APPLIED": "Diterapkan",
       "REJECTED": "Ditolak",
+      "AWAITING": "Menunggu kamu menerapkan atau menolak perubahan di atas.",
       "ERROR": "Asisten gagal: {error}",
       "CHANGE_CHARACTER": "Ubah karakter {target}",
       "CHANGE_PRESET": "Ubah preset {target}",

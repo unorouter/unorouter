@@ -4889,6 +4889,7 @@
       "REJECT": "Ablehnen",
       "APPLIED": "Übernommen",
       "REJECTED": "Abgelehnt",
+      "AWAITING": "Wartet darauf, dass du die Änderung oben übernimmst oder ablehnst.",
       "ERROR": "Der Assistent ist fehlgeschlagen: {error}",
       "CHANGE_CHARACTER": "Charakter {target} ändern",
       "CHANGE_PRESET": "Preset {target} ändern",

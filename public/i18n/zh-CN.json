@@ -4889,6 +4889,7 @@
       "REJECT": "拒绝",
       "APPLIED": "已应用",
       "REJECTED": "已拒绝",
+      "AWAITING": "正在等待你应用或拒绝上方的更改。",
       "ERROR": "助手出错：{error}",
       "CHANGE_CHARACTER": "修改角色 {target}",
       "CHANGE_PRESET": "修改预设 {target}",

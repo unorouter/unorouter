@@ -4889,6 +4889,7 @@
       "REJECT": "דחה",
       "APPLIED": "הוחל",
       "REJECTED": "נדחה",
+      "AWAITING": "ממתין שתחיל או תדחה את השינוי שלמעלה.",
       "ERROR": "העוזר נכשל: {error}",
       "CHANGE_CHARACTER": "שינוי הדמות {target}",
       "CHANGE_PRESET": "שינוי הפריסט {target}",

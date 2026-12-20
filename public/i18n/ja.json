@@ -4889,6 +4889,7 @@
       "REJECT": "却下",
       "APPLIED": "適用済み",
       "REJECTED": "却下済み",
+      "AWAITING": "上の変更を適用するか却下するのを待っています。",
       "ERROR": "アシスタントが失敗しました：{error}",
       "CHANGE_CHARACTER": "キャラクター {target} を変更",
       "CHANGE_PRESET": "プリセット {target} を変更",

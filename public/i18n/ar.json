@@ -4889,6 +4889,7 @@
       "REJECT": "رفض",
       "APPLIED": "تم التطبيق",
       "REJECTED": "تم الرفض",
+      "AWAITING": "بانتظار أن تطبّق التغيير أعلاه أو ترفضه.",
       "ERROR": "فشل المساعد: {error}",
       "CHANGE_CHARACTER": "تغيير الشخصية {target}",
       "CHANGE_PRESET": "تغيير الإعداد المسبق {target}",

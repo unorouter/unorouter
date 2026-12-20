@@ -666,6 +666,13 @@ export function AssistantPanel(props: {
               className="size-4 animate-spin text-muted-foreground"
             />
           )}
+          {items.some(
+            (it) => it.kind === "change" && it.status === "pending",
+          ) && (
+            <div className="text-sm text-muted-foreground">
+              {t("CHAT.ASSISTANT.AWAITING")}
+            </div>
+          )}
           {waiting !== null && (
             <div className="text-sm text-muted-foreground">
               {t("CHAT.ASSISTANT.WAITING", { seconds: waiting })}

@@ -4889,6 +4889,7 @@
       "REJECT": "Rechazar",
       "APPLIED": "Aplicado",
       "REJECTED": "Rechazado",
+      "AWAITING": "Esperando a que apliques o rechaces el cambio de arriba.",
       "ERROR": "El asistente falló: {error}",
       "CHANGE_CHARACTER": "Cambiar el personaje {target}",
       "CHANGE_PRESET": "Cambiar el preset {target}",

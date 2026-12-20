@@ -4889,6 +4889,7 @@
       "REJECT": "Odrzuć",
       "APPLIED": "Zastosowano",
       "REJECTED": "Odrzucono",
+      "AWAITING": "Czeka, aż zastosujesz lub odrzucisz zmianę powyżej.",
       "ERROR": "Asystent zawiódł: {error}",
       "CHANGE_CHARACTER": "Zmień postać {target}",
       "CHANGE_PRESET": "Zmień preset {target}",
