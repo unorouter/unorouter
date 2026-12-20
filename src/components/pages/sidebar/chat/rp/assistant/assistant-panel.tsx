@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 import { Textarea } from "@/components/ui/textarea";
+import { useIsMobile } from "@/hooks/ui/use-mobile";
 import { resolveModelTarget } from "@/components/pages/sidebar/chat/runtime/transport/resolve-model-target";
 import { ASSISTANT_SYSTEM_PROMPT } from "@/lib/ai/rp/assistant/prompt";
 import {
@@ -214,6 +215,7 @@ export function AssistantPanel(props: {
 }) {
   const t = useTranslations();
   const qc = useQueryClient();
+  const isMobile = useIsMobile();
   const chatModel = useAtomValue(chatModelAtom);
   const chatGroup = useAtomValue(chatGroupAtom);
   const convId = useAtomValue(convIdAtom);
@@ -344,6 +346,7 @@ export function AssistantPanel(props: {
     setInput("");
     setError(null);
     setBusy(true);
+    const turnStart = items.length;
     setItems((prev) => [...prev, { kind: "user", text }]);
     history.current = [...history.current, { role: "user", content: text }];
     scrollDown();
@@ -412,6 +415,10 @@ export function AssistantPanel(props: {
       if (!controller.signal.aborted)
         setError(err instanceof Error ? err.message : String(err));
       history.current = history.current.slice(0, -1);
+      // The failed turn never reached history, so it leaves the list too and
+      // its text goes back in the box for a retry.
+      setItems((prev) => prev.slice(0, turnStart));
+      setInput((prev) => prev || text);
     } finally {
       for (const resolve of pending.current.values()) resolve(false);
       pending.current.clear();
@@ -424,6 +431,20 @@ export function AssistantPanel(props: {
       setWaiting(null);
       setBusy(false);
     }
+  };
+
+  // Cuts the chat back to before the user message at items[index].
+  const rewind = (index: number) => {
+    const userTurn = items
+      .slice(0, index)
+      .filter((it) => it.kind === "user").length;
+    let seen = -1;
+    const cut = history.current.findIndex(
+      (m) => m.role === "user" && ++seen === userTurn,
+    );
+    history.current = cut === -1 ? [] : history.current.slice(0, cut);
+    setItems(items.slice(0, index));
+    setError(null);
   };
 
   const reset = () => {
@@ -587,9 +608,36 @@ export function AssistantPanel(props: {
             ) : item.kind === "user" ? (
               <div
                 key={i}
-                className="ml-auto max-w-[85%] rounded-lg bg-primary px-3 py-2 text-sm whitespace-pre-wrap text-primary-foreground"
+                className="ml-auto flex max-w-[85%] flex-col items-end gap-1"
               >
-                {item.text}
+                <div className="rounded-lg bg-primary px-3 py-2 text-sm whitespace-pre-wrap text-primary-foreground">
+                  {item.text}
+                </div>
+                {!busy && (
+                  <div className="flex gap-1">
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="size-7"
+                      aria-label={t("COMMON.EDIT")}
+                      onClick={() => {
+                        rewind(i);
+                        setInput(item.text);
+                      }}
+                    >
+                      <Icon name="pencil" className="size-3.5" />
+                    </Button>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="size-7"
+                      aria-label={t("COMMON.DELETE")}
+                      onClick={() => rewind(i)}
+                    >
+                      <Icon name="trash-2" className="size-3.5" />
+                    </Button>
+                  </div>
+                )}
               </div>
             ) : (
               <div key={i} className="flex max-w-[95%] items-start gap-2">
@@ -631,7 +679,7 @@ export function AssistantPanel(props: {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
+              if (e.key === "Enter" && !e.shiftKey && !isMobile) {
                 e.preventDefault();
                 void send();
               }
