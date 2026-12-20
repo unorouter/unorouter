@@ -2490,7 +2490,7 @@ export const FOOTER_TEXT_LINKS = [
     href: "https://www.webprojectlist.com/doncryptusunorouter/unorouter/",
     label: "WebProjectList",
   },
-  { href: "https://webtech.tools", label: "WebTech" },
+  { href: "https://webtech.tools/tools/developer-tools/unorouter", label: "WebTech" },
   {
     href: "https://whatisaitools.com/",
     label: "What Is Ai Tools",
