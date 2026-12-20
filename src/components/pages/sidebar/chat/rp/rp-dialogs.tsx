@@ -51,7 +51,9 @@ export function RpDialogs() {
   if (assistantOpen && !assistantMounted) setAssistantMounted(true);
   return (
     <>
-      {assistantOpen && <AssistantPanel open onOpenChange={setAssistantOpen} />}
+      {assistantMounted && (
+        <AssistantPanel open={assistantOpen} onOpenChange={setAssistantOpen} />
+      )}
       {roomOpen && <RoomHostPanel open onOpenChange={setRoomOpen} />}
       {openTab === "characters" && (
         <CharacterList
