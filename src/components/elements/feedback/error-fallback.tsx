@@ -36,10 +36,13 @@ export function ErrorFallback(props: ErrorFallbackProps) {
   const [clearing, setClearing] = useState(false);
   const [clearingCaches, setClearingCaches] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [recovering, setRecovering] = useState(false);
 
   useEffect(() => {
     console.error(props.error);
-    if (!recoverChunkError(props.error))
+    const recovers = recoverChunkError(props.error);
+    setRecovering(recovers);
+    if (!recovers)
       captureCaughtError({ source: "route.error", error: props.error });
   }, [props.error]);
 
@@ -68,6 +71,22 @@ export function ErrorFallback(props: ErrorFallbackProps) {
       setTimeout(() => setCopied(false), 2000);
     } catch {}
   };
+
+  // The chunk repair waits out a rollout, so the reset button stays out of reach meanwhile.
+  if (recovering) {
+    return (
+      <div
+        className={cn(
+          "flex items-center justify-center gap-2 p-4 text-sm text-muted-foreground",
+          props.fullScreen ? "bg-background min-h-screen" : "flex-1",
+          props.className,
+        )}
+      >
+        <Icon name="loader" className="h-4 w-4 animate-spin" />
+        {t("COMMON.UPDATE_AVAILABLE")}
+      </div>
+    );
+  }
 
   return (
     <div

@@ -71,11 +71,11 @@ const CHUNK_RELOAD_KEY = "chunk-reload-once";
 // BROWSER cache: a rollout 404 was once served with a one-year max-age, and no
 // edge purge reaches that. cache: "reload" refetches past the HTTP cache and
 // replaces the entry. During a rollout the chunk request can also land on a pod
-// of the other build and 404, so it retries a few times before giving up.
+// of the other build and 404, so it retries for about a minute, which covers a rollout.
 export async function repairChunks(error: unknown): Promise<void> {
   const message = error instanceof Error ? error.message : String(error);
   const urls = message.match(/\/_next\/static\/[^\s"')]+/g) ?? [];
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 20; attempt++) {
     const ok = await Promise.all(
       urls.map((u) =>
         fetch(u, { cache: "reload" }).then(

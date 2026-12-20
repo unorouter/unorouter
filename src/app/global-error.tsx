@@ -14,10 +14,13 @@ import { useEffect, useState } from "react";
 export default function GlobalError(props: RouteErrorProps) {
   const [clearing, setClearing] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [recovering, setRecovering] = useState(false);
 
   useEffect(() => {
     console.error(props.error);
-    if (!recoverChunkError(props.error))
+    const recovers = recoverChunkError(props.error);
+    setRecovering(recovers);
+    if (!recovers)
       captureCaughtError({ source: "global.error", error: props.error });
   }, [props.error]);
 
@@ -42,6 +45,17 @@ export default function GlobalError(props: RouteErrorProps) {
       setTimeout(() => setCopied(false), 2000);
     } catch {}
   };
+
+  // The chunk repair waits out a rollout, so the reset button stays out of reach meanwhile.
+  if (recovering) {
+    return (
+      <html>
+        <body className="flex min-h-screen items-center justify-center bg-background p-4 font-sans text-sm text-muted-foreground">
+          Loading the new version
+        </body>
+      </html>
+    );
+  }
 
   return (
     <html>
