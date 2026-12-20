@@ -673,7 +673,7 @@
         "H_TOP": "The rest of the top 10",
         "P_TOP": "The rest of the entries, in ranking order, are PROOFLY by Nikk, ScopeShiel by Ivana Jerin, AI Quiz Maker by Monika Jha, Campus Smart Assistant by Vishesh Chaudhary, Kavach by Pratham Mishra, {appName} Free Model Rotator by Piyush Mishra and TimeLedger AI by ayush. PROOFLY had the most original idea of the whole event, a tool that checks where models contradict each other.",
         "H_NEXT": "Certificates and the next round",
-        "P_NEXT": "CircuitFeed sends certificates to the winners and to every valid entry. There will be another round, but the date is not set yet. Join the <discord>Discord</discord> if you want to get notified the moment it starts.",
+        "P_NEXT": "CircuitFeed sends certificates to the winners and to every valid entry, and posted the full results on <circuitfeed>its hackathon page</circuitfeed>. There will be another round, but the date is not set yet. Join the <discord>Discord</discord> if you want to get notified the moment it starts.",
         "CTA": "Come say hi on the <discord>Discord</discord>, and if you want to earn from what you build on {appName}, read about the <post_partner_program>partner program</post_partner_program>.",
         "META_DESCRIPTION": "The winners and the top 10 of Build Series 001, the build challenge by CircuitFeed with {appName} as the API partner."
       },
