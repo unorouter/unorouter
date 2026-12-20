@@ -27,7 +27,7 @@ import type { ChatUIMessage } from "@/lib/types";
 import { captureFailedRequest, logChatDebug } from "@/lib/utils/chat-debug-log";
 import { gatewayCodeMessage, CONSENT_REQUIRED } from "@/lib/api/own-purpose";
 import { isTranslationKey, msg } from "@/lib/config/constants";
-import { rec } from "@/lib/utils/base";
+import { rec, uid } from "@/lib/utils/base";
 import { queryKeys } from "@/lib/react-query/keys";
 import { extractErrorDetail, handleError } from "@/lib/utils/client";
 import {
@@ -212,6 +212,18 @@ function ChatRuntimeHook() {
         status: detail.status,
         requestId: detail.requestId,
       });
+      // Refused before the first chunk, the turn has no reply row to carry the
+      // error, so it would live only in memory and vanish on reload.
+      const lastMessage = messagesRef.current.at(-1);
+      const persist = history.persistRef.current;
+      if (persist && lastMessage?.role === "user") {
+        const reply: ChatUIMessage = { id: uid(), role: "assistant", parts: [] };
+        void persist(reply, lastMessage.id).catch((err: unknown) =>
+          logChatDebug("history.error_turn_persist_error", {
+            error: String(err).slice(0, 200),
+          }),
+        );
+      }
       if (mapped) toast.error(t(mapped));
       else handleError(e, t);
     },
@@ -260,6 +272,8 @@ function ChatRuntimeHook() {
   });
 
   // useChat stops a chat it owns on unmount, which ends a reply still streaming.
+  const messagesRef = useRef(chat.messages);
+  messagesRef.current = chat.messages;
   const statusRef = useRef(chat.status);
   statusRef.current = chat.status;
   useEffect(
