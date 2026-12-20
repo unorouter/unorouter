@@ -1,6 +1,7 @@
 "use client";
 
-import { useElysiaQuery } from "@/lib/react-query/hooks";
+import { useApiMutation, useElysiaQuery } from "@/lib/react-query/hooks";
+import { handleElysia } from "@/lib/utils/base";
 
 import { queryKeys } from "@/lib/react-query/keys";
 import { rpc } from "@/lib/rpc";
@@ -34,4 +35,25 @@ export function useWrappedQuery(
   return useElysiaQuery(queryKeys.wrapped(query), () =>
     rpc.api.billing.dashboard.wrapped.get({ query }),
   );
+}
+
+// Disabled check-in answers success false, so a failed query means hide the card.
+export function useCheckinStatusQuery() {
+  return useElysiaQuery(
+    queryKeys.checkinStatus(),
+    () => rpc.api.billing.dashboard.checkin.get({ query: {} }),
+    { retry: false },
+  );
+}
+
+export function useCheckinMutation() {
+  return useApiMutation({
+    mutationFn: async (args: { turnstile?: string }) =>
+      handleElysia(
+        await rpc.api.billing.dashboard.checkin.post(undefined, {
+          query: args,
+        }),
+      ),
+    invalidates: [queryKeys.checkinStatus()],
+  });
 }

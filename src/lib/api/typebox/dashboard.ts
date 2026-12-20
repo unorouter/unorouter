@@ -28,3 +28,11 @@ export const flowRow = t.Object({
 });
 
 export type FlowRow = Static<typeof flowRow>;
+
+export const checkinQuery = t.Object({
+  month: t.Optional(t.String()),
+});
+
+export const checkinTurnstileQuery = t.Object({
+  turnstile: t.Optional(t.String()),
+});

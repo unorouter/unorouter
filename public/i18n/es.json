@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "Todos los modelos",
       "ALL_GROUPS": "Todos los grupos",
       "CLEAR_FILTERS": "Borrar filtros"
+    },
+    "CHECKIN": {
+      "TITLE": "Registro diario",
+      "DESC_BOOST": "Regístrate una vez al día y los modelos gratuitos esperan un {pct}% menos entre solicitudes durante 24 horas.",
+      "DESC_QUOTA": "Regístrate una vez al día para recibir entre {min} y {max} de saldo.",
+      "BOOST_ACTIVE": "Modelos gratuitos un {pct}% más rápidos durante {hours} h {minutes} min más",
+      "BUTTON": "Registrarme",
+      "DONE_TODAY": "Ya te registraste hoy. Vuelve mañana.",
+      "SUCCESS_BOOST": "Registro hecho. Los modelos gratuitos son un {pct}% más rápidos durante 24 horas.",
+      "SUCCESS_QUOTA": "Registro hecho. Recibiste {quota}.",
+      "LINK_HINT": "Vincula una cuenta de Google, Discord o GitHub para usar el registro diario.",
+      "LINK_ACTION": "Abrir ajustes"
     }
   },
   "TOKEN": {

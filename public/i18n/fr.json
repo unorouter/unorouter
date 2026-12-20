@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "Tous les modèles",
       "ALL_GROUPS": "Tous les groupes",
       "CLEAR_FILTERS": "Effacer les filtres"
+    },
+    "CHECKIN": {
+      "TITLE": "Pointage quotidien",
+      "DESC_BOOST": "Pointez une fois par jour et les modèles gratuits attendent {pct} % de moins entre les requêtes pendant 24 heures.",
+      "DESC_QUOTA": "Pointez une fois par jour pour recevoir entre {min} et {max} de solde.",
+      "BOOST_ACTIVE": "Modèles gratuits {pct} % plus rapides encore {hours} h {minutes} min",
+      "BUTTON": "Pointer",
+      "DONE_TODAY": "Déjà pointé aujourd’hui. Revenez demain.",
+      "SUCCESS_BOOST": "Pointage effectué. Les modèles gratuits sont {pct} % plus rapides pendant 24 heures.",
+      "SUCCESS_QUOTA": "Pointage effectué. Vous avez reçu {quota}.",
+      "LINK_HINT": "Associez un compte Google, Discord ou GitHub pour utiliser le pointage quotidien.",
+      "LINK_ACTION": "Ouvrir les paramètres"
     }
   },
   "TOKEN": {

@@ -23,6 +23,7 @@ export const queryKeys = {
   ) => ["dashboard-quota", params] as const,
   dashboardFlow: (params?: EdenQuery<typeof rpc.api.billing.dashboard.flow>) =>
     ["dashboard-flow", params] as const,
+  checkinStatus: () => ["checkin-status"] as const,
   wrapped: (params?: EdenQuery<typeof rpc.api.billing.dashboard.wrapped>) =>
     ["wrapped", params] as const,
 

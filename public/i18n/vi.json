@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "Tất cả mô hình",
       "ALL_GROUPS": "Tất cả nhóm",
       "CLEAR_FILTERS": "Xóa bộ lọc"
+    },
+    "CHECKIN": {
+      "TITLE": "Điểm danh hằng ngày",
+      "DESC_BOOST": "Điểm danh mỗi ngày một lần để các mô hình miễn phí chờ ít hơn {pct}% giữa các yêu cầu trong 24 giờ.",
+      "DESC_QUOTA": "Điểm danh mỗi ngày một lần để nhận từ {min} đến {max} số dư.",
+      "BOOST_ACTIVE": "Mô hình miễn phí nhanh hơn {pct}%, còn {hours} giờ {minutes} phút",
+      "BUTTON": "Điểm danh",
+      "DONE_TODAY": "Hôm nay bạn đã điểm danh. Hãy quay lại vào ngày mai.",
+      "SUCCESS_BOOST": "Đã điểm danh. Mô hình miễn phí nhanh hơn {pct}% trong 24 giờ.",
+      "SUCCESS_QUOTA": "Đã điểm danh. Bạn nhận được {quota}.",
+      "LINK_HINT": "Liên kết tài khoản Google, Discord hoặc GitHub để dùng tính năng điểm danh hằng ngày.",
+      "LINK_ACTION": "Mở cài đặt"
     }
   },
   "TOKEN": {

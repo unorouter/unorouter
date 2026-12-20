@@ -14,6 +14,7 @@ import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { useRef } from "react";
 import { AnalyticsSection } from "./analytics-section";
+import { CheckinCard } from "./checkin-card";
 import { FlowSection } from "./flow-section";
 import { OverviewSection } from "./overview-section";
 import { upper } from "@/lib/utils/base";
@@ -77,6 +78,7 @@ export function Dashboard(props: DashboardProps) {
       </div>
 
       <ConnectNudge className="mb-6" />
+      <CheckinCard className="mb-6" />
 
       <Tabs value={activeSection} onValueChange={setSection} className="gap-6">
         <TabsList variant="line">

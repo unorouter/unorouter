@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "全部模型",
       "ALL_GROUPS": "全部分组",
       "CLEAR_FILTERS": "清除筛选"
+    },
+    "CHECKIN": {
+      "TITLE": "每日签到",
+      "DESC_BOOST": "每天签到一次，24 小时内免费模型的请求间隔缩短 {pct}%。",
+      "DESC_QUOTA": "每天签到一次，可获得 {min} 至 {max} 的余额。",
+      "BOOST_ACTIVE": "免费模型提速 {pct}%，剩余 {hours} 小时 {minutes} 分钟",
+      "BUTTON": "签到",
+      "DONE_TODAY": "今天已签到，明天再来吧。",
+      "SUCCESS_BOOST": "签到成功。免费模型在 24 小时内提速 {pct}%。",
+      "SUCCESS_QUOTA": "签到成功。你获得了 {quota}。",
+      "LINK_HINT": "请绑定 Google、Discord 或 GitHub 账号后再使用每日签到。",
+      "LINK_ACTION": "打开设置"
     }
   },
   "TOKEN": {

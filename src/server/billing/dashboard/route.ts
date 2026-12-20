@@ -1,4 +1,6 @@
 import {
+  checkinQuery,
+  checkinTurnstileQuery,
   flowQuery,
   flowRow,
   quotaQuery,
@@ -6,6 +8,8 @@ import {
 } from "@/lib/api/typebox/dashboard";
 import { unwrap } from "@/lib/utils/base";
 import {
+  doCheckin,
+  getCheckinStatus,
   getSelfWrapped,
   getUserFlowQuotaDates,
   getUserQuotaDates,
@@ -35,4 +39,15 @@ export const dashboardRoute = new Elysia({ prefix: "/dashboard" })
     async ({ query, upstream }) =>
       unwrap(await getSelfWrapped(query, upstream)),
     { query: wrappedQuery },
+  )
+  .get(
+    "/checkin",
+    async ({ query, upstream }) =>
+      unwrap(await getCheckinStatus(query, upstream)),
+    { query: checkinQuery },
+  )
+  .post(
+    "/checkin",
+    async ({ query, upstream }) => unwrap(await doCheckin(query, upstream)),
+    { query: checkinTurnstileQuery },
   );

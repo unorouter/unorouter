@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "Tüm modeller",
       "ALL_GROUPS": "Tüm gruplar",
       "CLEAR_FILTERS": "Filtreleri temizle"
+    },
+    "CHECKIN": {
+      "TITLE": "Günlük giriş",
+      "DESC_BOOST": "Günde bir kez giriş yap, ücretsiz modeller 24 saat boyunca istekler arasında %{pct} daha az beklesin.",
+      "DESC_QUOTA": "Günde bir kez giriş yaparak {min} ile {max} arasında bakiye kazan.",
+      "BOOST_ACTIVE": "Ücretsiz modeller %{pct} daha hızlı, kalan süre {hours} sa {minutes} dk",
+      "BUTTON": "Giriş yap",
+      "DONE_TODAY": "Bugün zaten giriş yaptın. Yarın tekrar gel.",
+      "SUCCESS_BOOST": "Giriş yapıldı. Ücretsiz modeller 24 saat boyunca %{pct} daha hızlı.",
+      "SUCCESS_QUOTA": "Giriş yapıldı. {quota} kazandın.",
+      "LINK_HINT": "Günlük girişi kullanmak için bir Google, Discord veya GitHub hesabı bağla.",
+      "LINK_ACTION": "Ayarları aç"
     }
   },
   "TOKEN": {

@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "全部模型",
       "ALL_GROUPS": "全部群組",
       "CLEAR_FILTERS": "清除篩選"
+    },
+    "CHECKIN": {
+      "TITLE": "每日簽到",
+      "DESC_BOOST": "每天簽到一次，24 小時內免費模型的請求間隔縮短 {pct}%。",
+      "DESC_QUOTA": "每天簽到一次，可獲得 {min} 至 {max} 的餘額。",
+      "BOOST_ACTIVE": "免費模型加速 {pct}%，剩餘 {hours} 小時 {minutes} 分鐘",
+      "BUTTON": "簽到",
+      "DONE_TODAY": "今天已簽到，明天再來吧。",
+      "SUCCESS_BOOST": "簽到成功。免費模型在 24 小時內加速 {pct}%。",
+      "SUCCESS_QUOTA": "簽到成功。你獲得了 {quota}。",
+      "LINK_HINT": "請綁定 Google、Discord 或 GitHub 帳號後再使用每日簽到。",
+      "LINK_ACTION": "開啟設定"
     }
   },
   "TOKEN": {

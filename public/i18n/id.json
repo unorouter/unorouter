@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "Semua model",
       "ALL_GROUPS": "Semua grup",
       "CLEAR_FILTERS": "Hapus filter"
+    },
+    "CHECKIN": {
+      "TITLE": "Check-in harian",
+      "DESC_BOOST": "Check-in sekali sehari dan model gratis menunggu {pct}% lebih singkat di antara permintaan selama 24 jam.",
+      "DESC_QUOTA": "Check-in sekali sehari untuk menerima saldo antara {min} dan {max}.",
+      "BOOST_ACTIVE": "Model gratis {pct}% lebih cepat, sisa {hours} jam {minutes} menit",
+      "BUTTON": "Check-in",
+      "DONE_TODAY": "Sudah check-in hari ini. Kembali lagi besok.",
+      "SUCCESS_BOOST": "Berhasil check-in. Model gratis {pct}% lebih cepat selama 24 jam.",
+      "SUCCESS_QUOTA": "Berhasil check-in. Kamu menerima {quota}.",
+      "LINK_HINT": "Hubungkan akun Google, Discord, atau GitHub untuk memakai check-in harian.",
+      "LINK_ACTION": "Buka pengaturan"
     }
   },
   "TOKEN": {

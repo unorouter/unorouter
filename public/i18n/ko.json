@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "모든 모델",
       "ALL_GROUPS": "모든 그룹",
       "CLEAR_FILTERS": "필터 지우기"
+    },
+    "CHECKIN": {
+      "TITLE": "일일 출석 체크",
+      "DESC_BOOST": "하루에 한 번 출석하면 24시간 동안 무료 모델의 요청 간 대기 시간이 {pct}% 줄어듭니다.",
+      "DESC_QUOTA": "하루에 한 번 출석하면 {min}에서 {max} 사이의 잔액을 받습니다.",
+      "BOOST_ACTIVE": "무료 모델 {pct}% 빠름, {hours}시간 {minutes}분 남음",
+      "BUTTON": "출석하기",
+      "DONE_TODAY": "오늘은 이미 출석했습니다. 내일 다시 오세요.",
+      "SUCCESS_BOOST": "출석 완료. 24시간 동안 무료 모델이 {pct}% 빨라집니다.",
+      "SUCCESS_QUOTA": "출석 완료. {quota}을(를) 받았습니다.",
+      "LINK_HINT": "일일 출석 체크를 사용하려면 Google, Discord 또는 GitHub 계정을 연결하세요.",
+      "LINK_ACTION": "설정 열기"
     }
   },
   "TOKEN": {

@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "Wszystkie modele",
       "ALL_GROUPS": "Wszystkie grupy",
       "CLEAR_FILTERS": "Wyczyść filtry"
+    },
+    "CHECKIN": {
+      "TITLE": "Codzienne meldowanie",
+      "DESC_BOOST": "Melduj się raz dziennie, a darmowe modele przez 24 godziny czekają o {pct}% krócej między zapytaniami.",
+      "DESC_QUOTA": "Melduj się raz dziennie, aby otrzymać od {min} do {max} salda.",
+      "BOOST_ACTIVE": "Darmowe modele szybsze o {pct}% jeszcze przez {hours} godz. {minutes} min",
+      "BUTTON": "Zamelduj się",
+      "DONE_TODAY": "Dziś już się zameldowano. Wróć jutro.",
+      "SUCCESS_BOOST": "Zameldowano. Darmowe modele są szybsze o {pct}% przez 24 godziny.",
+      "SUCCESS_QUOTA": "Zameldowano. Otrzymano {quota}.",
+      "LINK_HINT": "Połącz konto Google, Discord lub GitHub, aby korzystać z codziennego meldowania.",
+      "LINK_ACTION": "Otwórz ustawienia"
     }
   },
   "TOKEN": {

@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "Tutti i modelli",
       "ALL_GROUPS": "Tutti i gruppi",
       "CLEAR_FILTERS": "Cancella filtri"
+    },
+    "CHECKIN": {
+      "TITLE": "Check-in giornaliero",
+      "DESC_BOOST": "Fai il check-in una volta al giorno e per 24 ore i modelli gratuiti attendono il {pct}% in meno tra le richieste.",
+      "DESC_QUOTA": "Fai il check-in una volta al giorno per ricevere tra {min} e {max} di credito.",
+      "BOOST_ACTIVE": "Modelli gratuiti più veloci del {pct}% per altri {hours} h {minutes} min",
+      "BUTTON": "Fai il check-in",
+      "DONE_TODAY": "Check-in già fatto oggi. Torna domani.",
+      "SUCCESS_BOOST": "Check-in fatto. I modelli gratuiti sono più veloci del {pct}% per 24 ore.",
+      "SUCCESS_QUOTA": "Check-in fatto. Hai ricevuto {quota}.",
+      "LINK_HINT": "Collega un account Google, Discord o GitHub per usare il check-in giornaliero.",
+      "LINK_ACTION": "Apri impostazioni"
     }
   },
   "TOKEN": {

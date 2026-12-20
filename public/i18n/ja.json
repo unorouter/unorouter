@@ -3443,6 +3443,18 @@
       "ALL_MODELS": "すべてのモデル",
       "ALL_GROUPS": "すべてのグループ",
       "CLEAR_FILTERS": "フィルターを解除"
+    },
+    "CHECKIN": {
+      "TITLE": "デイリーチェックイン",
+      "DESC_BOOST": "1日1回チェックインすると、24時間は無料モデルのリクエスト間の待ち時間が{pct}%短くなります。",
+      "DESC_QUOTA": "1日1回チェックインすると、{min}から{max}の残高を受け取れます。",
+      "BOOST_ACTIVE": "無料モデルが{pct}%高速、残り{hours}時間{minutes}分",
+      "BUTTON": "チェックイン",
+      "DONE_TODAY": "今日はチェックイン済みです。また明日どうぞ。",
+      "SUCCESS_BOOST": "チェックインしました。無料モデルが24時間{pct}%高速になります。",
+      "SUCCESS_QUOTA": "チェックインしました。{quota}を受け取りました。",
+      "LINK_HINT": "デイリーチェックインを使うには、Google、Discord、GitHubのいずれかのアカウントを連携してください。",
+      "LINK_ACTION": "設定を開く"
     }
   },
   "TOKEN": {

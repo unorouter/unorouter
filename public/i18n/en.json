@@ -3535,6 +3535,18 @@
       "ALL_MODELS": "All models",
       "ALL_GROUPS": "All groups",
       "CLEAR_FILTERS": "Clear filters"
+    },
+    "CHECKIN": {
+      "TITLE": "Daily check-in",
+      "DESC_BOOST": "Check in once a day and free models wait {pct}% less between requests for 24 hours.",
+      "DESC_QUOTA": "Check in once a day to receive between {min} and {max} of balance.",
+      "BOOST_ACTIVE": "Free models {pct}% faster for {hours} h {minutes} min more",
+      "BUTTON": "Check in",
+      "DONE_TODAY": "Checked in today. Come back tomorrow.",
+      "SUCCESS_BOOST": "Checked in. Free models are {pct}% faster for 24 hours.",
+      "SUCCESS_QUOTA": "Checked in. You received {quota}.",
+      "LINK_HINT": "Link a Google, Discord or GitHub account to use the daily check-in.",
+      "LINK_ACTION": "Open settings"
     }
   },
   "TOKEN": {
