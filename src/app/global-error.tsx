@@ -7,6 +7,7 @@ import { captureCaughtError } from "@/lib/utils/chat-debug-log";
 import {
   clearAllClientStorage,
   formatError,
+  isChunkLoadError,
   recoverChunkError,
 } from "@/lib/utils/recovery";
 import { useEffect, useState } from "react";
@@ -63,8 +64,9 @@ export default function GlobalError(props: RouteErrorProps) {
         <div className="w-full max-w-lg space-y-4 text-center">
           <h2 className="text-2xl font-bold">Something went wrong</h2>
           <p className="text-sm text-muted-foreground">
-            An unexpected error occurred. If retrying does not help, reset the
-            app data below to clear corrupt local state.
+            {isChunkLoadError(props.error)
+              ? "A new version was released while this page was open. Try again or reload the page."
+              : "An unexpected error occurred. If retrying does not help, reset the app data below to clear corrupt local state."}
           </p>
 
           <details className="text-left" open>
@@ -89,13 +91,16 @@ export default function GlobalError(props: RouteErrorProps) {
             >
               Try again
             </button>
-            <button
-              onClick={reset}
-              disabled={clearing}
-              className="rounded-md border border-destructive/50 px-4 py-2 text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50"
-            >
-              {clearing ? "Resetting..." : "Reset app data & reload"}
-            </button>
+            {/* A missing chunk is a deploy race, never corrupt data, so wiping chats cannot fix it. */}
+            {!isChunkLoadError(props.error) && (
+              <button
+                onClick={reset}
+                disabled={clearing}
+                className="rounded-md border border-destructive/50 px-4 py-2 text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50"
+              >
+                {clearing ? "Resetting..." : "Reset app data & reload"}
+              </button>
+            )}
             <button
               onClick={() => (window.location.href = "/")}
               className="rounded-md border border-border px-4 py-2 transition-colors hover:bg-muted"
