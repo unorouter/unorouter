@@ -89,7 +89,7 @@ spec:
             - secretRef: { name: unorouter-env }
           env:
             # missing chunks from R2 (patches/next-bun-compile, R2_CHUNKS_* via unorouter-env); CHUNK_FALLBACK=off disables
-            - { name: CHUNK_FALLBACK_DAILY_READS, value: "50000" }
+            - { name: CHUNK_FALLBACK_DAILY_READS, value: "5000" }
             # chat resume mirror on the gateway's Sentinel set (src/server/ai/chat/stream-mirror.ts)
             - name: REDIS_SENTINEL_ADDRS
               value: newapi-redis-ha-0.newapi-redis-ha.services.svc.cluster.local:26379,newapi-redis-ha-1.newapi-redis-ha.services.svc.cluster.local:26379,newapi-redis-ha-2.newapi-redis-ha.services.svc.cluster.local:26379
