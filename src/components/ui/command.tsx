@@ -14,6 +14,22 @@ import {
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group";
 import { SearchIcon, CheckIcon } from "lucide-react";
 
+// cmdk's own filter matches letters scattered in order, so "gemma" listed mistral-large.
+export function commandFilter(
+  value: string,
+  search: string,
+  keywords?: string[],
+): number {
+  const name = value.toLowerCase();
+  const texts = [name, ...(keywords ?? []).map((k) => k.toLowerCase())];
+  const terms = search.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = (text: string, term: string) =>
+    text.includes(term) || text.replace(/[\s._:/-]+/g, "").includes(term);
+  if (!terms.every((term) => texts.some((text) => found(text, term)))) return 0;
+  if (terms.length === 0 || name.startsWith(terms[0])) return 1;
+  return terms.every((term) => found(name, term)) ? 0.8 : 0.5;
+}
+
 function Command({
   className,
   ...props
@@ -21,6 +37,7 @@ function Command({
   return (
     <CommandPrimitive
       data-slot="command"
+      filter={commandFilter}
       className={cn(
         "bg-popover text-popover-foreground flex size-full flex-col overflow-hidden rounded-xl! p-1",
         className,
