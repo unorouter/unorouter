@@ -737,7 +737,7 @@ const ComposerContinueButton: FC = () => {
 
 // A browser that refuses storage cannot keep a single message, and every action
 // fails with a generic error that reads like our bug. Name the real cause.
-const StorageBlockedNotice: FC = () => {
+export const StorageBlockedNotice: FC = () => {
   const t = useTranslations();
   const qc = useQueryClient();
   const kind = useStorageBlocked();

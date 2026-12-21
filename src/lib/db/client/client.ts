@@ -152,6 +152,15 @@ export function retryLocalDbOpen(): void {
 }
 
 // The user saw the emptied notice and chose to go on with an empty database.
+// The marker otherwise moves only on open, so data created and lost within one
+// page life would reopen empty without the emptied banner.
+export function noteLocalDbHasData(): void {
+  try {
+    if (Number(localStorage.getItem(LAST_ROWS_KEY) ?? 0) === 0)
+      localStorage.setItem(LAST_ROWS_KEY, "1");
+  } catch {}
+}
+
 export function acceptEmptiedLocalDb(): void {
   logChatDebug("db.emptied.accepted");
   try {

@@ -10,7 +10,15 @@ import type { InferInsertModel, InferSelectModel, SQL } from "drizzle-orm";
 import type { SQLiteColumn } from "drizzle-orm/sqlite-core";
 import { eq, getTableName } from "drizzle-orm";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
-import { getLocalDb } from "../client";
+
+// The tables the emptied guard counts on open.
+const COUNTED_TABLES = new Set([
+  "conversations",
+  "characters",
+  "lorebooks",
+  "sampling_presets",
+]);
+import { getLocalDb, noteLocalDbHasData } from "../client";
 import { msg } from "@/lib/config/constants";
 
 // drizzle's values()/set() overloads only resolve against a CONCRETE table, so a
@@ -105,6 +113,7 @@ export function makeTableStore<TTable extends ScopedTable>(
         .insert(table)
         .values(row as never)
         .onConflictDoUpdate({ target: pk, set: row });
+      if (COUNTED_TABLES.has(getTableName(table))) noteLocalDbHasData();
     },
 
     async update(id: StorePkValue, patch: Partial<StoreRow>): Promise<void> {

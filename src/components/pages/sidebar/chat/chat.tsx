@@ -3,6 +3,7 @@
 import { useQueryState } from "nuqs";
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
 import { ProviderConsentPanel } from "@/components/elements/model/provider-consent-panel";
+import { StorageBlockedNotice } from "@/components/ui/assistant-ui/thread";
 import { Thread } from "@/components/ui/assistant-ui/thread";
 import { useConversationQuery } from "@/hooks/ai/chat-hook";
 import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
@@ -84,6 +85,10 @@ export function Chat(props: ChatProps) {
   if (gate.needsConsent && gate.selectedModel)
     return (
       <div className="chat-shell-reveal flex min-h-0 flex-1 flex-col">
+        {/* A lost database outranks the consent question. */}
+        <div className="flex justify-center px-4 pt-4 empty:hidden">
+          <StorageBlockedNotice />
+        </div>
         <ProviderConsentPanel model={gate.selectedModel} />
       </div>
     );
