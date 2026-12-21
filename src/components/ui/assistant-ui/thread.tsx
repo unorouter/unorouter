@@ -132,7 +132,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { dayjs } from "@/lib/utils/format/date";
+import { queryKeys } from "@/lib/react-query/keys";
 import { toast } from "sonner";
 
 const MarkdownText = dynamic<TextMessagePartProps>(
@@ -739,7 +741,26 @@ const StorageBlockedNotice: FC = () => {
   const t = useTranslations();
   const qc = useQueryClient();
   const kind = useStorageBlocked();
+  const autoBackup = useQuery({
+    queryKey: queryKeys.autoBackup(),
+    queryFn: async () =>
+      (await import("@/lib/db/client/data/auto-backup")).readAutoBackupMeta(),
+    enabled: kind === "emptied",
+    refetchOnMount: "always",
+  }).data;
   if (!kind) return null;
+  const restore = async () => {
+    acceptEmptiedLocalDb();
+    try {
+      const { restoreAutoBackup } =
+        await import("@/lib/db/client/data/auto-backup");
+      await restoreAutoBackup();
+      toast.success(t("CHAT.AUTO_BACKUP_RESTORED"));
+    } catch (e) {
+      toast.error(String(e));
+    }
+    void qc.invalidateQueries();
+  };
   const retry = () => {
     retryLocalDbOpen();
     void qc.invalidateQueries();
@@ -767,6 +788,13 @@ const StorageBlockedNotice: FC = () => {
       </div>
       {kind !== "blocked" && (
         <div className="flex flex-wrap justify-end gap-2">
+          {kind === "emptied" && autoBackup && (
+            <Button size="sm" onClick={() => void restore()}>
+              {t("CHAT.DB_EMPTIED_RESTORE", {
+                date: dayjs(autoBackup.ts).format("MMM D, HH:mm"),
+              })}
+            </Button>
+          )}
           <Button
             variant="outline"
             size="sm"

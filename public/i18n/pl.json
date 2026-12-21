@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "Przypomnienie o kopii",
       "BACKUP_REMINDER_EVERY": "{days, plural, one {Codziennie} few {Co # dni} many {Co # dni} other {Co # dnia}}",
       "BACKUP_REMINDER_OFF": "Wyłączone",
-      "PULL_TO_REFRESH": "Pociągnij, aby odświeżyć"
+      "PULL_TO_REFRESH": "Pociągnij, aby odświeżyć",
+      "LOCAL_DB_AUTO_RESTORE": "Przywróć automatyczną kopię zapasową ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "Dodaje z powrotem do tej przeglądarki automatyczną kopię zapasową z {date}. Wszystko, co utworzono od tego czasu, zostaje."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "Wyślij na inne urządzenie",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "Początek każdej odpowiedzi asystenta. Niektórzy dostawcy go ignorują.",
       "HIDE_NAMES": "Ukryj nazwy",
       "HIDE_NAMES_HINT": "Wysyła identyfikatory zamiast nazw postaci, lorebooków i presetów. To, co asystent czyta, żeby coś zmienić, nadal jest wysyłane w całości."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Przywróć automatyczną kopię zapasową ({date})",
+    "AUTO_BACKUP_RESTORED": "Przywrócono automatyczną kopię zapasową"
   },
   "ROOM": {
     "HOST_TITLE": "Pokój wieloosobowy",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "Wyślij log debugowania",
       "P_DEBUG_LOG_1": "Gdy odpowiedź znika, zostaje naliczona dwa razy albo czat zachowuje się dziwnie, log debugowania pokazuje wsparciu dokładnie, co Twoja przeglądarka wysłała i odebrała. Otwórz menu w prawym górnym rogu czatu, potem Narzędzia, potem Import / Eksport / Debugowanie, i wybierz Eksportuj dziennik debugowania.",
       "IMG_DEBUG_LOG_ALT": "Menu czatu otwarte na Narzędzia, potem Import / Eksport / Debugowanie, z podświetlonym Eksportuj dziennik debugowania",
-      "P_DEBUG_LOG_2": "Pobiera to plik o nazwie unorouter-diagnostics z datą. Dołącz go do zgłoszenia na Discordzie albo wyślij e-mailem. Nie zawiera klucza API ani hasła. Wyczyść dziennik debugowania opróżnia go ponownie."
+      "P_DEBUG_LOG_2": "Pobiera to plik o nazwie unorouter-diagnostics z datą. Dołącz go do zgłoszenia na Discordzie albo wyślij e-mailem. Nie zawiera klucza API ani hasła. Wyczyść dziennik debugowania opróżnia go ponownie.",
+      "P_RESTORE_AUTO": "{appName} trzyma też automatyczną kopię w osobnej części przeglądarki, odświeżaną mniej więcej raz dziennie. Zawiera czaty, postacie, lorebooki, presety i awatary, ale nie obrazy wygenerowane w czatach. Jeśli baza danych kiedyś otworzy się pusta, czerwony baner zaproponuje jej przywrócenie, a tę samą opcję znajdziesz w Narzędzia, Baza danych. Kopia znika po wyczyszczeniu danych witryny albo samodzielnym usunięciu bazy danych, więc nie zastępuje pobranej kopii zapasowej."
     },
     "THEME": {
       "META": {

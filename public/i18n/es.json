@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "Recordatorio de copia",
       "BACKUP_REMINDER_EVERY": "{days, plural, one {Cada día} other {Cada # días}}",
       "BACKUP_REMINDER_OFF": "Desactivado",
-      "PULL_TO_REFRESH": "Deslizar para actualizar"
+      "PULL_TO_REFRESH": "Deslizar para actualizar",
+      "LOCAL_DB_AUTO_RESTORE": "Restaurar copia de seguridad automática ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "Vuelve a añadir a este navegador la copia de seguridad automática del {date}. Todo lo que hayas creado desde entonces se conserva."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "Enviar a otro dispositivo",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "El inicio de cada respuesta del asistente. Algunos proveedores lo ignoran.",
       "HIDE_NAMES": "Ocultar nombres",
       "HIDE_NAMES_HINT": "Envía ids en lugar de los nombres de tus personajes, lorebooks y presets. Lo que el asistente lee para cambiarlo se sigue enviando completo."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Restaurar copia de seguridad automática ({date})",
+    "AUTO_BACKUP_RESTORED": "Copia de seguridad automática restaurada"
   },
   "ROOM": {
     "HOST_TITLE": "Sala multijugador",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "Enviar un registro de depuración",
       "P_DEBUG_LOG_1": "Si una respuesta desaparece, se cobra dos veces o el chat se comporta de forma rara, un registro de depuración muestra al soporte exactamente lo que tu navegador envió y recibió. Abre el menú arriba a la derecha del chat, luego Herramientas, luego Importar / Exportar / Depurar, y elige Exportar registro de depuración.",
       "IMG_DEBUG_LOG_ALT": "Menú del chat abierto en Herramientas, luego Importar / Exportar / Depurar, con Exportar registro de depuración resaltado",
-      "P_DEBUG_LOG_2": "Se descarga un archivo llamado unorouter-diagnostics con la fecha. Adjúntalo a tu ticket de soporte en Discord o envíalo por correo. No contiene ninguna clave de API ni contraseña. Borrar registro de depuración lo vacía de nuevo."
+      "P_DEBUG_LOG_2": "Se descarga un archivo llamado unorouter-diagnostics con la fecha. Adjúntalo a tu ticket de soporte en Discord o envíalo por correo. No contiene ninguna clave de API ni contraseña. Borrar registro de depuración lo vacía de nuevo.",
+      "P_RESTORE_AUTO": "{appName} también guarda una copia automática en una parte separada de tu navegador, que se actualiza más o menos una vez al día. Incluye tus chats, personajes, lorebooks, presets y avatares, pero no las imágenes generadas en los chats. Si la base de datos llega a abrirse vacía, el aviso rojo ofrece restaurarla, y en Herramientas, Base de datos tienes la misma opción. La copia desaparece si borras los datos del sitio o eliminas tú mismo la base de datos, así que no sustituye a una copia de seguridad descargada."
     },
     "THEME": {
       "META": {

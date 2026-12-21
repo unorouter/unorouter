@@ -4707,7 +4707,9 @@
       "BACKUP_REMINDER": "Backup reminder",
       "BACKUP_REMINDER_EVERY": "{days, plural, one {Every day} other {Every # days}}",
       "BACKUP_REMINDER_OFF": "Off",
-      "PULL_TO_REFRESH": "Pull to refresh"
+      "PULL_TO_REFRESH": "Pull to refresh",
+      "LOCAL_DB_AUTO_RESTORE": "Restore automatic backup ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "Adds the automatic backup from {date} back into this browser. Anything you created since then stays."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "Send to another device",
@@ -4999,7 +5001,9 @@
       "PREFILL_HINT": "The start of every assistant reply. Some providers ignore it.",
       "HIDE_NAMES": "Hide names",
       "HIDE_NAMES_HINT": "Sends ids instead of the names of your characters, lorebooks and presets. Anything the assistant reads to change it is still sent in full."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Restore automatic backup ({date})",
+    "AUTO_BACKUP_RESTORED": "Automatic backup restored"
   },
   "ROOM": {
     "HOST_TITLE": "Multiplayer room",
@@ -6747,7 +6751,8 @@
       "H_DEBUG_LOG": "Send a debug log",
       "P_DEBUG_LOG_1": "When a reply goes missing, gets billed twice or the chat behaves oddly, a debug log shows support exactly what your browser sent and received. Open the menu at the top right of the chat, then Tools, then Import / Export / Debug, and choose Export debug log.",
       "IMG_DEBUG_LOG_ALT": "Chat menu open on Tools, then Import / Export / Debug, with Export debug log highlighted",
-      "P_DEBUG_LOG_2": "This downloads a file named unorouter-diagnostics with the date. Attach it to your support ticket on Discord or send it by email. It holds no API key or password. Clear debug log empties it again."
+      "P_DEBUG_LOG_2": "This downloads a file named unorouter-diagnostics with the date. Attach it to your support ticket on Discord or send it by email. It holds no API key or password. Clear debug log empties it again.",
+      "P_RESTORE_AUTO": "{appName} also keeps an automatic copy in a separate part of your browser, refreshed about once a day. It holds your chats, characters, lorebooks, presets and avatars, but not images generated in chats. If the database ever opens empty, the red banner offers to restore it, and Tools, Database has the same option. The copy is gone when you clear site data or delete the database yourself, so it does not replace a downloaded backup."
     },
     "THEME": {
       "META": {

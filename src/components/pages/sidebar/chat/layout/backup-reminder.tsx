@@ -53,6 +53,12 @@ export function BackupReminder() {
     refetchInterval: RECHECK_MS,
   });
 
+  useEffect(() => {
+    void import("@/lib/db/client/data/auto-backup").then((m) =>
+      m.scheduleAutoBackup(),
+    );
+  }, []);
+
   const state = stateQuery.data;
   const due = !!state && customCount > 0 && backupIsDue(state, state.now);
   const ageDays = state ? backupAgeDays(state, state.now) : null;

@@ -90,6 +90,7 @@ export const queryKeys = {
   customProvider: (id: string) => ["custom-providers", id] as const,
   storagePersisted: () => ["storage-persisted"] as const,
   backupReminder: () => ["backup-reminder"] as const,
+  autoBackup: () => ["auto-backup"] as const,
   customProviderCatalog: (baseUrl: string, proxy: boolean) =>
     ["custom-provider-catalog", baseUrl, proxy] as const,
   jsPlugins: () => ["js-plugins"] as const,

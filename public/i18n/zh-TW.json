@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "備份提醒",
       "BACKUP_REMINDER_EVERY": "{days, plural, other {每 # 天}}",
       "BACKUP_REMINDER_OFF": "關閉",
-      "PULL_TO_REFRESH": "下拉重新整理"
+      "PULL_TO_REFRESH": "下拉重新整理",
+      "LOCAL_DB_AUTO_RESTORE": "還原自動備份（{date}）",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "將 {date} 的自動備份重新加入這個瀏覽器。之後新建立的內容都會保留。"
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "傳送到另一台裝置",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "助理每則回覆的開頭。部分服務商會忽略它。",
       "HIDE_NAMES": "隱藏名稱",
       "HIDE_NAMES_HINT": "傳送 ID 而非角色、世界書與預設的名稱。助理為修改而讀取的內容仍會完整傳送。"
-    }
+    },
+    "DB_EMPTIED_RESTORE": "還原自動備份（{date}）",
+    "AUTO_BACKUP_RESTORED": "已還原自動備份"
   },
   "ROOM": {
     "HOST_TITLE": "多人房間",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "傳送除錯日誌",
       "P_DEBUG_LOG_1": "如果回覆遺失、被重複扣款，或聊天行為異常，除錯日誌能讓客服準確看到你的瀏覽器送出和收到了什麼。打開聊天右上角的選單，依序進入工具、匯入 / 匯出 / 除錯，然後選擇匯出偵錯記錄。",
       "IMG_DEBUG_LOG_ALT": "聊天選單依序展開工具、匯入 / 匯出 / 除錯，並醒目標示匯出偵錯記錄",
-      "P_DEBUG_LOG_2": "這會下載一個帶日期的 unorouter-diagnostics 檔案。請把它附在 Discord 的客服工單中，或透過電子郵件寄出。檔案中不含 API 金鑰和密碼。點擊清除除錯日誌即可再次清空。"
+      "P_DEBUG_LOG_2": "這會下載一個帶日期的 unorouter-diagnostics 檔案。請把它附在 Discord 的客服工單中，或透過電子郵件寄出。檔案中不含 API 金鑰和密碼。點擊清除除錯日誌即可再次清空。",
+      "P_RESTORE_AUTO": "{appName} 也會在瀏覽器中獨立的區域保存一份自動副本，大約每天更新一次。其中包含你的聊天、角色、世界書、預設和頭像，但不包括聊天中產生的圖片。如果資料庫開啟時是空的，紅色橫幅會提示你還原，工具、資料庫裡也有同樣的選項。清除網站資料或自己刪除資料庫後，這份副本也會消失，所以它無法取代下載的備份。"
     },
     "THEME": {
       "META": {

@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "Backup-Erinnerung",
       "BACKUP_REMINDER_EVERY": "{days, plural, one {Jeden Tag} other {Alle # Tage}}",
       "BACKUP_REMINDER_OFF": "Aus",
-      "PULL_TO_REFRESH": "Zum Aktualisieren ziehen"
+      "PULL_TO_REFRESH": "Zum Aktualisieren ziehen",
+      "LOCAL_DB_AUTO_RESTORE": "Automatisches Backup wiederherstellen ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "Fügt das automatische Backup vom {date} wieder in diesen Browser ein. Alles, was du seitdem erstellt hast, bleibt erhalten."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "An ein anderes Gerät senden",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "Der Anfang jeder Antwort des Assistenten. Manche Anbieter ignorieren ihn.",
       "HIDE_NAMES": "Namen ausblenden",
       "HIDE_NAMES_HINT": "Sendet IDs statt der Namen deiner Charaktere, Lorebooks und Presets. Was der Assistent zum Ändern liest, wird trotzdem vollständig gesendet."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Automatisches Backup wiederherstellen ({date})",
+    "AUTO_BACKUP_RESTORED": "Automatisches Backup wiederhergestellt"
   },
   "ROOM": {
     "HOST_TITLE": "Mehrspieler-Raum",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "Debug-Log senden",
       "P_DEBUG_LOG_1": "Wenn eine Antwort verschwindet, doppelt abgerechnet wird oder der Chat sich seltsam verhält, zeigt ein Debug-Log dem Support genau, was dein Browser gesendet und empfangen hat. Öffne das Menü oben rechts im Chat, dann Werkzeuge, dann Import / Export / Debug, und wähle Debug-Log exportieren.",
       "IMG_DEBUG_LOG_ALT": "Chatmenü geöffnet bei Werkzeuge, dann Import / Export / Debug, mit hervorgehobenem Debug-Log exportieren",
-      "P_DEBUG_LOG_2": "Damit lädst du eine Datei namens unorouter-diagnostics mit Datum herunter. Hänge sie an dein Support-Ticket auf Discord oder schick sie per E-Mail. Sie enthält keinen API-Schlüssel und kein Passwort. Debug-Protokoll löschen löscht sie wieder."
+      "P_DEBUG_LOG_2": "Damit lädst du eine Datei namens unorouter-diagnostics mit Datum herunter. Hänge sie an dein Support-Ticket auf Discord oder schick sie per E-Mail. Sie enthält keinen API-Schlüssel und kein Passwort. Debug-Protokoll löschen löscht sie wieder.",
+      "P_RESTORE_AUTO": "{appName} legt außerdem eine automatische Kopie in einem separaten Bereich deines Browsers ab, die etwa einmal am Tag aktualisiert wird. Sie enthält deine Chats, Charaktere, Lorebooks, Presets und Avatare, aber keine im Chat erzeugten Bilder. Falls die Datenbank einmal leer geöffnet wird, bietet das rote Banner die Wiederherstellung an, und unter Werkzeuge, Datenbank gibt es dieselbe Option. Die Kopie ist weg, sobald du die Websitedaten löschst oder die Datenbank selbst entfernst. Ein heruntergeladenes Backup ersetzt sie also nicht."
     },
     "THEME": {
       "META": {

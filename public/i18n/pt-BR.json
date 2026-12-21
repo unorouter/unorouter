@@ -4667,7 +4667,9 @@
       "BACKUP_REMINDER": "Lembrete de backup",
       "BACKUP_REMINDER_EVERY": "{days, plural, one {Todo dia} other {A cada # dias}}",
       "BACKUP_REMINDER_OFF": "Desligado",
-      "PULL_TO_REFRESH": "Puxar para atualizar"
+      "PULL_TO_REFRESH": "Puxar para atualizar",
+      "LOCAL_DB_AUTO_RESTORE": "Restaurar backup automático ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "Adiciona de volta a este navegador o backup automático de {date}. Tudo o que você criou desde então continua aqui."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "Enviar para outro dispositivo",
@@ -4959,7 +4961,9 @@
       "PREFILL_HINT": "O início de toda resposta do assistente. Alguns provedores ignoram.",
       "HIDE_NAMES": "Ocultar nomes",
       "HIDE_NAMES_HINT": "Envia ids em vez dos nomes dos seus personagens, lorebooks e presets. O que o assistente lê para alterar ainda é enviado por completo."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Restaurar backup automático ({date})",
+    "AUTO_BACKUP_RESTORED": "Backup automático restaurado"
   },
   "ROOM": {
     "HOST_TITLE": "Sala multijogador",
@@ -6707,7 +6711,8 @@
       "H_DEBUG_LOG": "Enviar um log de depuração",
       "P_DEBUG_LOG_1": "Quando uma resposta some, é cobrada duas vezes ou o chat se comporta de forma estranha, um log de depuração mostra ao suporte exatamente o que seu navegador enviou e recebeu. Abra o menu no canto superior direito do chat, depois Ferramentas, depois Importar / Exportar / Depurar, e escolha Exportar registro de depuração.",
       "IMG_DEBUG_LOG_ALT": "Menu do chat aberto em Ferramentas, depois Importar / Exportar / Depurar, com Exportar registro de depuração destacado",
-      "P_DEBUG_LOG_2": "Isso baixa um arquivo chamado unorouter-diagnostics com a data. Anexe ao seu ticket de suporte no Discord ou envie por e-mail. Ele não contém chave de API nem senha. Limpar registro de depuração esvazia ele de novo."
+      "P_DEBUG_LOG_2": "Isso baixa um arquivo chamado unorouter-diagnostics com a data. Anexe ao seu ticket de suporte no Discord ou envie por e-mail. Ele não contém chave de API nem senha. Limpar registro de depuração esvazia ele de novo.",
+      "P_RESTORE_AUTO": "O {appName} também guarda uma cópia automática em uma parte separada do seu navegador, atualizada mais ou menos uma vez por dia. Ela inclui seus chats, personagens, lorebooks, presets e avatares, mas não as imagens geradas nos chats. Se o banco de dados abrir vazio, o banner vermelho oferece a restauração, e em Ferramentas, Banco de dados há a mesma opção. A cópia some quando você limpa os dados do site ou apaga o banco de dados por conta própria, então ela não substitui um backup baixado."
     },
     "THEME": {
       "META": {

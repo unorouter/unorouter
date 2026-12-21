@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "Pengingat cadangan",
       "BACKUP_REMINDER_EVERY": "{days, plural, other {Setiap # hari}}",
       "BACKUP_REMINDER_OFF": "Mati",
-      "PULL_TO_REFRESH": "Tarik untuk menyegarkan"
+      "PULL_TO_REFRESH": "Tarik untuk menyegarkan",
+      "LOCAL_DB_AUTO_RESTORE": "Pulihkan cadangan otomatis ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "Menambahkan kembali cadangan otomatis dari {date} ke peramban ini. Semua yang Anda buat sejak itu tetap ada."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "Kirim ke perangkat lain",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "Awal dari setiap balasan asisten. Beberapa penyedia mengabaikannya.",
       "HIDE_NAMES": "Sembunyikan nama",
       "HIDE_NAMES_HINT": "Mengirim id alih-alih nama karakter, lorebook, dan preset kamu. Apa pun yang dibaca asisten untuk diubah tetap dikirim utuh."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Pulihkan cadangan otomatis ({date})",
+    "AUTO_BACKUP_RESTORED": "Cadangan otomatis dipulihkan"
   },
   "ROOM": {
     "HOST_TITLE": "Ruang multipemain",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "Kirim log debug",
       "P_DEBUG_LOG_1": "Kalau balasan hilang, ditagih dua kali, atau chat bertingkah aneh, log debug menunjukkan ke tim support apa persisnya yang dikirim dan diterima browser kamu. Buka menu di kanan atas chat, lalu Alat, lalu Impor / Ekspor / Debug, dan pilih Ekspor log debug.",
       "IMG_DEBUG_LOG_ALT": "Menu chat terbuka di Alat, lalu Impor / Ekspor / Debug, dengan Ekspor log debug disorot",
-      "P_DEBUG_LOG_2": "Ini mengunduh file bernama unorouter-diagnostics dengan tanggal. Lampirkan ke tiket support kamu di Discord atau kirim lewat email. File ini tidak berisi API key atau password. Hapus log debug mengosongkannya lagi."
+      "P_DEBUG_LOG_2": "Ini mengunduh file bernama unorouter-diagnostics dengan tanggal. Lampirkan ke tiket support kamu di Discord atau kirim lewat email. File ini tidak berisi API key atau password. Hapus log debug mengosongkannya lagi.",
+      "P_RESTORE_AUTO": "{appName} juga menyimpan salinan otomatis di bagian terpisah peramban Anda, yang diperbarui kira-kira sekali sehari. Isinya obrolan, karakter, lorebook, preset, dan avatar Anda, tetapi tidak termasuk gambar yang dibuat di obrolan. Jika basis data suatu saat terbuka kosong, banner merah menawarkan untuk memulihkannya, dan Alat, Basis data punya opsi yang sama. Salinan ini hilang saat Anda menghapus data situs atau menghapus basis data sendiri, jadi salinan ini tidak menggantikan cadangan yang diunduh."
     },
     "THEME": {
       "META": {

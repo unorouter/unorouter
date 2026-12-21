@@ -27,7 +27,8 @@ import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { pickFile } from "@/lib/utils/client";
 import { logger } from "@/lib/utils/logger";
 import { dbTransferAtom } from "@/store/chat-store";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { dayjs } from "@/lib/utils/format/date";
 import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -121,6 +122,34 @@ export function DatabaseSubmenu() {
     }
   };
 
+  const autoBackup = useQuery({
+    queryKey: queryKeys.autoBackup(),
+    queryFn: async () =>
+      (await import("@/lib/db/client/data/auto-backup")).readAutoBackupMeta(),
+    refetchOnMount: "always",
+  }).data;
+
+  const restoreAuto = async (date: string) => {
+    const ok = await confirm({
+      title: t("CHAT.MORE.LOCAL_DB_AUTO_RESTORE", { date }),
+      description: t("CHAT.MORE.LOCAL_DB_AUTO_RESTORE_CONFIRM", { date }),
+      confirmLabel: t("CHAT.MORE.LOCAL_DB_AUTO_RESTORE", { date }),
+      cancelLabel: t("COMMON.CANCEL"),
+    });
+    if (!ok) return;
+    try {
+      const { restoreAutoBackup } =
+        await import("@/lib/db/client/data/auto-backup");
+      toastImportResult(t, "merge", await restoreAutoBackup());
+    } catch (err) {
+      logger.error("Auto backup restore failed", {
+        context: "local-db.menu",
+        error: String(err),
+      });
+      toast.error(String(err));
+    }
+  };
+
   const wipe = async () => {
     const ok = await confirm({
       title: t("COMMON.CONFIRM.WIPE_DB_TITLE"),
@@ -182,6 +211,18 @@ export function DatabaseSubmenu() {
           <Icon name="upload" className="size-4" />
           {t("CHAT.MORE.LOCAL_DB_UPLOAD")}
         </DropdownMenuItem>
+        {autoBackup && (
+          <DropdownMenuItem
+            onClick={() =>
+              void restoreAuto(dayjs(autoBackup.ts).format("MMM D, HH:mm"))
+            }
+          >
+            <Icon name="rotate-ccw" className="size-4" />
+            {t("CHAT.MORE.LOCAL_DB_AUTO_RESTORE", {
+              date: dayjs(autoBackup.ts).format("MMM D, HH:mm"),
+            })}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => setTransfer({ mode: "send", opts })}>
           <Icon name="send" className="size-4" />

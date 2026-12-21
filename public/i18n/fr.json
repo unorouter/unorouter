@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "Rappel de sauvegarde",
       "BACKUP_REMINDER_EVERY": "{days, plural, one {Chaque jour} other {Tous les # jours}}",
       "BACKUP_REMINDER_OFF": "Désactivé",
-      "PULL_TO_REFRESH": "Tirer pour actualiser"
+      "PULL_TO_REFRESH": "Tirer pour actualiser",
+      "LOCAL_DB_AUTO_RESTORE": "Restaurer la sauvegarde automatique ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "Réintègre dans ce navigateur la sauvegarde automatique du {date}. Tout ce que vous avez créé depuis est conservé."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "Envoyer vers un autre appareil",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "Le début de chaque réponse de l'assistant. Certains fournisseurs l'ignorent.",
       "HIDE_NAMES": "Masquer les noms",
       "HIDE_NAMES_HINT": "Envoie des identifiants au lieu des noms de tes personnages, lorebooks et presets. Ce que l'assistant lit pour le modifier est quand même envoyé en entier."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Restaurer la sauvegarde automatique ({date})",
+    "AUTO_BACKUP_RESTORED": "Sauvegarde automatique restaurée"
   },
   "ROOM": {
     "HOST_TITLE": "Salon multijoueur",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "Envoyer un journal de débogage",
       "P_DEBUG_LOG_1": "Quand une réponse disparaît, est facturée deux fois ou que le chat se comporte bizarrement, un journal de débogage montre au support exactement ce que votre navigateur a envoyé et reçu. Ouvrez le menu en haut à droite du chat, puis Outils, puis Importer / Exporter / Déboguer, et choisissez Exporter le journal de débogage.",
       "IMG_DEBUG_LOG_ALT": "Menu du chat ouvert sur Outils, puis Importer / Exporter / Déboguer, avec Exporter le journal de débogage en surbrillance",
-      "P_DEBUG_LOG_2": "Un fichier nommé unorouter-diagnostics avec la date est téléchargé. Joignez-le à votre ticket de support sur Discord ou envoyez-le par e-mail. Il ne contient ni clé d’API ni mot de passe. Effacer le journal de débogage le vide à nouveau."
+      "P_DEBUG_LOG_2": "Un fichier nommé unorouter-diagnostics avec la date est téléchargé. Joignez-le à votre ticket de support sur Discord ou envoyez-le par e-mail. Il ne contient ni clé d’API ni mot de passe. Effacer le journal de débogage le vide à nouveau.",
+      "P_RESTORE_AUTO": "{appName} conserve aussi une copie automatique dans une partie distincte de votre navigateur, actualisée environ une fois par jour. Elle contient vos discussions, personnages, lorebooks, préréglages et avatars, mais pas les images générées dans les discussions. Si la base de données s'ouvre un jour vide, la bannière rouge propose de la restaurer, et Outils, Base de données offre la même option. La copie disparaît si vous effacez les données du site ou supprimez vous-même la base de données. Elle ne remplace donc pas une sauvegarde téléchargée."
     },
     "THEME": {
       "META": {

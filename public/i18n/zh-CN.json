@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "备份提醒",
       "BACKUP_REMINDER_EVERY": "{days, plural, other {每 # 天}}",
       "BACKUP_REMINDER_OFF": "关闭",
-      "PULL_TO_REFRESH": "下拉刷新"
+      "PULL_TO_REFRESH": "下拉刷新",
+      "LOCAL_DB_AUTO_RESTORE": "恢复自动备份（{date}）",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "将 {date} 的自动备份重新加入这个浏览器。此后新建的内容都会保留。"
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "发送到另一台设备",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "助手每条回复的开头。部分服务商会忽略它。",
       "HIDE_NAMES": "隐藏名称",
       "HIDE_NAMES_HINT": "发送 ID 而不是角色、世界书和预设的名称。助手为修改而读取的内容仍会完整发送。"
-    }
+    },
+    "DB_EMPTIED_RESTORE": "恢复自动备份（{date}）",
+    "AUTO_BACKUP_RESTORED": "已恢复自动备份"
   },
   "ROOM": {
     "HOST_TITLE": "多人房间",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "发送调试日志",
       "P_DEBUG_LOG_1": "如果回复丢失、被重复扣费，或者聊天表现异常，调试日志可以让客服准确看到你的浏览器发送和收到了什么。打开聊天右上角的菜单，依次进入工具、导入 / 导出 / 调试，然后选择导出调试日志。",
       "IMG_DEBUG_LOG_ALT": "聊天菜单依次展开工具、导入 / 导出 / 调试，并高亮导出调试日志",
-      "P_DEBUG_LOG_2": "这会下载一个带日期的 unorouter-diagnostics 文件。请把它附在 Discord 的客服工单里，或通过邮件发送。文件中不包含 API 密钥和密码。点击清除调试日志可以再次清空。"
+      "P_DEBUG_LOG_2": "这会下载一个带日期的 unorouter-diagnostics 文件。请把它附在 Discord 的客服工单里，或通过邮件发送。文件中不包含 API 密钥和密码。点击清除调试日志可以再次清空。",
+      "P_RESTORE_AUTO": "{appName} 还会在浏览器中单独的区域保存一份自动副本，大约每天更新一次。其中包含你的聊天、角色、世界书、预设和头像，但不包括聊天中生成的图像。如果数据库打开时是空的，红色横幅会提示你恢复，工具、数据库里也有同样的选项。清除网站数据或自己删除数据库后，这份副本也会消失，所以它不能代替下载的备份。"
     },
     "THEME": {
       "META": {

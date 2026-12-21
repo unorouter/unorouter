@@ -167,6 +167,7 @@ export async function downloadLocalDb(
 // pressure that later killed tabs (#33076). The live database is never mutated.
 export async function buildExportFile(
   opts: Required<DbExportOptions>,
+  extra: { chatMedia?: boolean } = {},
 ): Promise<{ file: File; lazy: boolean; cleanup: () => Promise<void> }> {
   const local = await getLocalDb();
   if (!local) throw new Error("SQLocal unavailable");
@@ -191,7 +192,7 @@ export async function buildExportFile(
     let deleted: string[] = [];
     try {
       before = await attachedSize(local);
-      deleted = await deleteExcluded(local, opts);
+      deleted = await deleteExcluded(local, opts, extra.chatMedia ?? true);
       await local.exec("VACUUM exp", [], "run");
       after = await attachedSize(local);
     } finally {
@@ -225,6 +226,7 @@ export async function buildExportFile(
 async function deleteExcluded(
   local: LocalClient,
   opts: Required<DbExportOptions>,
+  chatMedia: boolean,
 ): Promise<string[]> {
   const deleted: string[] = [];
   const drop = async (table: string, where?: string) => {
@@ -249,7 +251,7 @@ async function deleteExcluded(
   }
   if (!opts.includeMedia) {
     await drop("media");
-  } else if (!opts.includeChats) {
+  } else if (!opts.includeChats || !chatMedia) {
     await drop("media", "conv_id IS NOT NULL");
   }
   return deleted;

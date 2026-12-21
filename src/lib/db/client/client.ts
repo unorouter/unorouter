@@ -204,6 +204,9 @@ async function removeOpfsEntries(): Promise<void> {
 // sync access handles that make removeEntry throw NoModificationAllowedError.
 export async function wipeLocalDb(): Promise<void> {
   logChatDebug("db.wipe");
+  const { deleteAutoBackups } =
+    await import("@/lib/db/client/data/auto-backup");
+  await deleteAutoBackups();
   const pending = cached;
   cached = null;
   try {

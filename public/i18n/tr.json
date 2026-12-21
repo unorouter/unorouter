@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "Yedek hatırlatıcısı",
       "BACKUP_REMINDER_EVERY": "{days, plural, one {Her gün} other {# günde bir}}",
       "BACKUP_REMINDER_OFF": "Kapalı",
-      "PULL_TO_REFRESH": "Yenilemek için çek"
+      "PULL_TO_REFRESH": "Yenilemek için çek",
+      "LOCAL_DB_AUTO_RESTORE": "Otomatik yedeği geri yükle ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "{date} tarihli otomatik yedeği bu tarayıcıya geri ekler. O zamandan beri oluşturduğunuz her şey korunur."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "Başka bir cihaza gönder",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "Asistanın her yanıtının başlangıcı. Bazı sağlayıcılar bunu yok sayar.",
       "HIDE_NAMES": "Adları gizle",
       "HIDE_NAMES_HINT": "Karakter, lorebook ve preset adları yerine kimlikleri gönderir. Asistanın değiştirmek için okuduğu her şey yine tam olarak gönderilir."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Otomatik yedeği geri yükle ({date})",
+    "AUTO_BACKUP_RESTORED": "Otomatik yedek geri yüklendi"
   },
   "ROOM": {
     "HOST_TITLE": "Çok oyunculu oda",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "Hata ayıklama günlüğü gönder",
       "P_DEBUG_LOG_1": "Bir yanıt kaybolduğunda, iki kez ücretlendirildiğinde ya da sohbet tuhaf davrandığında, hata ayıklama günlüğü desteğe tarayıcınızın tam olarak ne gönderip aldığını gösterir. Sohbetin sağ üstündeki menüyü açın, ardından Araçlar, ardından İçe / Dışa Aktar / Hata Ayıklama, ve Hata ayıklama günlüğünü dışa aktar’ı seçin.",
       "IMG_DEBUG_LOG_ALT": "Sohbet menüsü Araçlar’da açık, ardından İçe / Dışa Aktar / Hata Ayıklama, Hata ayıklama günlüğünü dışa aktar vurgulanmış",
-      "P_DEBUG_LOG_2": "Bu, tarihli unorouter-diagnostics adlı bir dosya indirir. Discord’daki destek talebinize ekleyin ya da e-postayla gönderin. İçinde API anahtarı veya parola yoktur. Hata ayıklama günlüğünü temizle onu yeniden boşaltır."
+      "P_DEBUG_LOG_2": "Bu, tarihli unorouter-diagnostics adlı bir dosya indirir. Discord’daki destek talebinize ekleyin ya da e-postayla gönderin. İçinde API anahtarı veya parola yoktur. Hata ayıklama günlüğünü temizle onu yeniden boşaltır.",
+      "P_RESTORE_AUTO": "{appName} ayrıca tarayıcınızın ayrı bir bölümünde otomatik bir kopya tutar ve bu kopya yaklaşık günde bir kez yenilenir. Kopyada sohbetleriniz, karakterleriniz, lorebook'larınız, ön ayarlarınız ve avatarlarınız bulunur, ancak sohbetlerde üretilen görseller bulunmaz. Veritabanı bir gün boş açılırsa kırmızı banner geri yüklemeyi önerir, aynı seçenek Araçlar, Veritabanı altında da vardır. Site verilerini temizlediğinizde veya veritabanını kendiniz sildiğinizde kopya da gider, bu yüzden indirilmiş bir yedeğin yerini tutmaz."
     },
     "THEME": {
       "META": {

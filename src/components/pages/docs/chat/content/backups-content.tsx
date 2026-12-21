@@ -43,6 +43,7 @@ export async function BackupsContent() {
       <DocSection id="restore" title={k("H_RESTORE")}>
         <p>{k("P_RESTORE_1")}</p>
         <p>{k("P_RESTORE_2")}</p>
+        <p>{k("P_RESTORE_AUTO")}</p>
       </DocSection>
 
       <DocSection id="transfer" title={k("H_TRANSFER")}>

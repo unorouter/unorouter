@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "Nhắc sao lưu",
       "BACKUP_REMINDER_EVERY": "{days, plural, other {Mỗi # ngày}}",
       "BACKUP_REMINDER_OFF": "Tắt",
-      "PULL_TO_REFRESH": "Kéo để làm mới"
+      "PULL_TO_REFRESH": "Kéo để làm mới",
+      "LOCAL_DB_AUTO_RESTORE": "Khôi phục bản sao lưu tự động ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "Thêm lại bản sao lưu tự động từ {date} vào trình duyệt này. Mọi thứ bạn tạo từ lúc đó vẫn được giữ nguyên."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "Gửi sang thiết bị khác",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "Phần mở đầu của mọi câu trả lời của trợ lý. Một số nhà cung cấp bỏ qua nó.",
       "HIDE_NAMES": "Ẩn tên",
       "HIDE_NAMES_HINT": "Gửi id thay cho tên nhân vật, lorebook và preset của bạn. Những gì trợ lý đọc để chỉnh sửa vẫn được gửi đầy đủ."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Khôi phục bản sao lưu tự động ({date})",
+    "AUTO_BACKUP_RESTORED": "Đã khôi phục bản sao lưu tự động"
   },
   "ROOM": {
     "HOST_TITLE": "Phòng nhiều người",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "Gửi nhật ký gỡ lỗi",
       "P_DEBUG_LOG_1": "Khi một câu trả lời bị mất, bị tính phí hai lần hoặc khung chat hoạt động lạ, nhật ký gỡ lỗi cho bộ phận hỗ trợ thấy chính xác trình duyệt của bạn đã gửi và nhận gì. Mở menu ở góc trên bên phải khung chat, chọn Công cụ, rồi Nhập / Xuất / Gỡ lỗi, và chọn Xuất nhật ký gỡ lỗi.",
       "IMG_DEBUG_LOG_ALT": "Menu chat mở ở Công cụ, rồi Nhập / Xuất / Gỡ lỗi, với Xuất nhật ký gỡ lỗi được tô sáng",
-      "P_DEBUG_LOG_2": "Thao tác này tải về một tệp tên unorouter-diagnostics kèm ngày. Đính kèm tệp vào phiếu hỗ trợ trên Discord hoặc gửi qua email. Tệp không chứa khóa API hay mật khẩu. Xóa nhật ký gỡ lỗi sẽ làm trống tệp lại."
+      "P_DEBUG_LOG_2": "Thao tác này tải về một tệp tên unorouter-diagnostics kèm ngày. Đính kèm tệp vào phiếu hỗ trợ trên Discord hoặc gửi qua email. Tệp không chứa khóa API hay mật khẩu. Xóa nhật ký gỡ lỗi sẽ làm trống tệp lại.",
+      "P_RESTORE_AUTO": "{appName} còn giữ một bản sao tự động ở một phần riêng trong trình duyệt của bạn, được làm mới khoảng mỗi ngày một lần. Bản này chứa các cuộc trò chuyện, nhân vật, lorebook, preset và ảnh đại diện của bạn, nhưng không có ảnh được tạo trong cuộc trò chuyện. Nếu cơ sở dữ liệu có lúc mở ra trống, biểu ngữ màu đỏ sẽ đề nghị khôi phục, và Công cụ, Cơ sở dữ liệu cũng có tùy chọn này. Bản sao sẽ mất khi bạn xóa dữ liệu trang hoặc tự xóa cơ sở dữ liệu, nên nó không thay thế được bản sao lưu đã tải xuống."
     },
     "THEME": {
       "META": {

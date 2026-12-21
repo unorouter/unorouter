@@ -4615,7 +4615,9 @@
       "BACKUP_REMINDER": "Promemoria backup",
       "BACKUP_REMINDER_EVERY": "{days, plural, one {Ogni giorno} other {Ogni # giorni}}",
       "BACKUP_REMINDER_OFF": "Disattivato",
-      "PULL_TO_REFRESH": "Trascina per aggiornare"
+      "PULL_TO_REFRESH": "Trascina per aggiornare",
+      "LOCAL_DB_AUTO_RESTORE": "Ripristina backup automatico ({date})",
+      "LOCAL_DB_AUTO_RESTORE_CONFIRM": "Riaggiunge a questo browser il backup automatico del {date}. Tutto ciò che hai creato da allora resta."
     },
     "DB_TRANSFER": {
       "SEND_TITLE": "Invia a un altro dispositivo",
@@ -4907,7 +4909,9 @@
       "PREFILL_HINT": "L'inizio di ogni risposta dell'assistente. Alcuni provider lo ignorano.",
       "HIDE_NAMES": "Nascondi i nomi",
       "HIDE_NAMES_HINT": "Invia gli id al posto dei nomi di personaggi, lorebook e preset. Ciò che l'assistente legge per modificarlo viene comunque inviato per intero."
-    }
+    },
+    "DB_EMPTIED_RESTORE": "Ripristina backup automatico ({date})",
+    "AUTO_BACKUP_RESTORED": "Backup automatico ripristinato"
   },
   "ROOM": {
     "HOST_TITLE": "Stanza multigiocatore",
@@ -6655,7 +6659,8 @@
       "H_DEBUG_LOG": "Inviare un log di debug",
       "P_DEBUG_LOG_1": "Quando una risposta sparisce, viene addebitata due volte o la chat si comporta in modo strano, un log di debug mostra al supporto esattamente cosa ha inviato e ricevuto il tuo browser. Apri il menu in alto a destra della chat, poi Strumenti, poi Importa / Esporta / Debug, e scegli Esporta registro di debug.",
       "IMG_DEBUG_LOG_ALT": "Menu della chat aperto su Strumenti, poi Importa / Esporta / Debug, con Esporta registro di debug evidenziato",
-      "P_DEBUG_LOG_2": "Viene scaricato un file chiamato unorouter-diagnostics con la data. Allegalo al tuo ticket di supporto su Discord o invialo via e-mail. Non contiene chiavi API né password. Cancella registro di debug lo svuota di nuovo."
+      "P_DEBUG_LOG_2": "Viene scaricato un file chiamato unorouter-diagnostics con la data. Allegalo al tuo ticket di supporto su Discord o invialo via e-mail. Non contiene chiavi API né password. Cancella registro di debug lo svuota di nuovo.",
+      "P_RESTORE_AUTO": "{appName} conserva anche una copia automatica in una parte separata del browser, aggiornata circa una volta al giorno. Contiene chat, personaggi, lorebook, preset e avatar, ma non le immagini generate nelle chat. Se il database si apre vuoto, il banner rosso propone di ripristinarlo, e in Strumenti, Database trovi la stessa opzione. La copia sparisce quando cancelli i dati del sito o elimini tu stesso il database, quindi non sostituisce un backup scaricato."
     },
     "THEME": {
       "META": {
