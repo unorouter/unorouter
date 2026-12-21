@@ -8,7 +8,8 @@ import type {
 } from "@/lib/types";
 import type { InferInsertModel, InferSelectModel, SQL } from "drizzle-orm";
 import type { SQLiteColumn } from "drizzle-orm/sqlite-core";
-import { eq } from "drizzle-orm";
+import { eq, getTableName } from "drizzle-orm";
+import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { getLocalDb } from "../client";
 import { msg } from "@/lib/config/constants";
 
@@ -112,6 +113,7 @@ export function makeTableStore<TTable extends ScopedTable>(
     },
 
     async drop(id: StorePkValue): Promise<void> {
+      logChatDebug("db.delete", { table: getTableName(table) });
       const local = await requireLocalDb();
       await local.db.delete(table).where(eq(pk, id));
     },

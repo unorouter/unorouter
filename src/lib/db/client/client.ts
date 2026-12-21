@@ -36,7 +36,12 @@ import {
   singleDbPath,
 } from "@/lib/db/client/data-migrate/adopt-single-db";
 import type { LocalClient } from "@/lib/types";
-import { logChatDebug } from "@/lib/utils/chat-debug-log";
+import {
+  freezeDbDebugLog,
+  getDbDebugLog,
+  logChatDebug,
+} from "@/lib/utils/chat-debug-log";
+import { reportError } from "@/lib/utils/error-report";
 import { reportDbActivity } from "@/lib/db/client/db-activity";
 import { logger } from "@/lib/utils/logger";
 import { drizzle } from "drizzle-orm/sqlite-proxy";
@@ -148,6 +153,7 @@ export function retryLocalDbOpen(): void {
 
 // The user saw the emptied notice and chose to go on with an empty database.
 export function acceptEmptiedLocalDb(): void {
+  logChatDebug("db.emptied.accepted");
   try {
     localStorage.removeItem(LAST_ROWS_KEY);
   } catch {}
@@ -197,6 +203,7 @@ async function removeOpfsEntries(): Promise<void> {
 // one that failed to open, and the worker from that failed open still holds the
 // sync access handles that make removeEntry throw NoModificationAllowedError.
 export async function wipeLocalDb(): Promise<void> {
+  logChatDebug("db.wipe");
   const pending = cached;
   cached = null;
   try {
@@ -374,10 +381,23 @@ async function assertNotSilentlyEmptied(
 ): Promise<void> {
   const info = await sql.getDatabaseInfo();
   const liveBytes = info.databaseSizeBytes ?? 0;
-  const rows = await sql.sql<{ n: number }>(
-    "SELECT (SELECT COUNT(*) FROM conversations) + (SELECT COUNT(*) FROM characters) + (SELECT COUNT(*) FROM lorebooks) + (SELECT COUNT(*) FROM sampling_presets) AS n",
+  const rows = await sql.sql<{
+    conversations: number;
+    characters: number;
+    lorebooks: number;
+    presets: number;
+    freePages: number;
+  }>(
+    "SELECT (SELECT COUNT(*) FROM conversations) AS conversations, (SELECT COUNT(*) FROM characters) AS characters, (SELECT COUNT(*) FROM lorebooks) AS lorebooks, (SELECT COUNT(*) FROM sampling_presets) AS presets, (SELECT freelist_count FROM pragma_freelist_count) AS freePages",
   );
-  const rowCount = Number(rows[0]?.n ?? 0);
+  const counts = rows[0];
+  const rowCount = counts
+    ? Number(counts.conversations) +
+      Number(counts.characters) +
+      Number(counts.lorebooks) +
+      Number(counts.presets)
+    : 0;
+  logChatDebug("db.open.rows", { ...counts, liveBytes });
   const emptied = noteRowCount(
     rowCount,
     liveBytes,
@@ -441,6 +461,17 @@ function noteRowCount(
         rowsBefore: before,
         liveBytes,
       });
+      const detail = {
+        rowsBefore: before,
+        liveBytes,
+        release: process.env.NEXT_PUBLIC_RELEASE_VERSION ?? "dev",
+      };
+      if (freezeDbDebugLog(`${before}:${liveBytes}`, detail)) {
+        reportError(new Error("Local DB emptied on open"), {
+          source: "local-db.emptied",
+          detail: { ...detail, dbLog: getDbDebugLog().slice(-60) },
+        });
+      }
       // Kept, so every open stops here until the user chooses.
       return true;
     }

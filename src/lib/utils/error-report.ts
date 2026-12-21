@@ -80,7 +80,11 @@ async function createClient(): Promise<BrowserClient | null> {
 
 export function reportError(
   error: unknown,
-  context: { source: string; componentStack?: string | null },
+  context: {
+    source: string;
+    componentStack?: string | null;
+    detail?: Record<string, unknown>;
+  },
 ): void {
   if (
     error instanceof Error &&
@@ -98,6 +102,7 @@ export function reportError(
         componentStack: context.componentStack.slice(0, 2000),
       });
     }
+    if (context.detail) scope.setContext("detail", context.detail);
     reporter.captureException(error, undefined, scope);
   });
 }

@@ -35,6 +35,9 @@ export async function runMigrations(sql: SQLocalDrizzle): Promise<void> {
     : 0;
 
   const driftReplay = !knownTag;
+  if (!lastTag)
+    logChatDebug("db.migrate.fresh", { migrations: migrations.length });
+  else if (!knownTag) logChatDebug("db.migrate.drift_replay", { lastTag });
 
   for (let i = startIndex; i < migrations.length; i++) {
     const m = migrations[i];

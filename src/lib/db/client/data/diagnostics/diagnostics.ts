@@ -15,6 +15,7 @@ import {
   getCaughtErrors,
   getChatDebugLog,
   getDbDebugLog,
+  getFrozenDbDebugLog,
   getStreamTimingLog,
   getFailedRequestCaptures,
   logChatDebug,
@@ -349,6 +350,7 @@ async function buildDiagnosticsHead() {
     convIds: convs.map((c) => c.id),
     debugLog: getChatDebugLog(),
     dbLog: getDbDebugLog(),
+    frozenDbLog: getFrozenDbDebugLog(),
     timingLog: getStreamTimingLog(),
   };
 }
@@ -428,6 +430,7 @@ export async function buildDiagnostics(): Promise<Record<string, unknown>> {
     jsPlugins: await describeJsPlugins(),
     debugLog: head.debugLog,
     dbLog: head.dbLog,
+    frozenDbLog: head.frozenDbLog,
     timingLog: head.timingLog,
   };
 }

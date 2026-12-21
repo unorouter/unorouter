@@ -1,4 +1,4 @@
-import { webStorage } from "@/lib/utils/base";
+import { safeJsonParse, webStorage } from "@/lib/utils/base";
 import { reportError } from "@/lib/utils/error-report";
 
 export type ChatDebugEntry = {
@@ -127,6 +127,16 @@ const timingLog = makeLog<ChatDebugEntry>(
   true,
 );
 
+// Storage lifecycle events, kept in the shared db log that chat noise cannot rotate out.
+const DB_EVENT_PREFIXES = [
+  "db.",
+  "import.",
+  "reconcile.",
+  "migration.",
+  "ensure.",
+  "recovery.",
+];
+
 // A failed Drizzle query appends its bound values, which are message text.
 const stripSqlParams = (s: string) => s.replace(/\nparams:[\s\S]*/, "");
 
@@ -153,7 +163,8 @@ export function logChatDebug(
     }
   }
   debugLog.push(entry);
-  if (event.startsWith("db.")) dbLog.push({ ...entry, tab: TAB_ID });
+  if (DB_EVENT_PREFIXES.some((p) => event.startsWith(p)))
+    dbLog.push({ ...entry, tab: TAB_ID });
   if (event === "stream.timing") timingLog.push({ ...entry, tab: TAB_ID });
 }
 
@@ -186,6 +197,45 @@ export function getStreamTimingLog(): ChatDebugEntry[] {
 
 export function getChatDebugLog(): ChatDebugEntry[] {
   return debugLog.get().slice();
+}
+
+const FROZEN_KEY = "unorouter-db-frozen-log";
+
+// Written once per incident: the open retries that follow it fill the rotating
+// logs within a minute and push out whatever caused it.
+export function freezeDbDebugLog(
+  signature: string,
+  detail: Record<string, unknown>,
+): boolean {
+  try {
+    const store = webStorage("localStorage");
+    if (!store) return false;
+    const prev = safeJsonParse<{ signature?: string }>(
+      store.getItem(FROZEN_KEY),
+      {},
+    );
+    if (prev.signature === signature) return false;
+    store.setItem(
+      FROZEN_KEY,
+      JSON.stringify({
+        ts: Date.now(),
+        signature,
+        detail,
+        dbLog: getDbDebugLog().slice(-300),
+        chatLog: debugLog.get().slice(-150),
+      }),
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function getFrozenDbDebugLog(): unknown {
+  return safeJsonParse<unknown>(
+    webStorage("localStorage")?.getItem(FROZEN_KEY) ?? null,
+    null,
+  );
 }
 
 export type TextFingerprint = {
