@@ -481,7 +481,13 @@ function noteRowCount(
       if (freezeDbDebugLog(`${before}:${liveBytes}`, detail)) {
         reportError(new Error("Local DB emptied on open"), {
           source: "local-db.emptied",
-          detail: { ...detail, dbLog: getDbDebugLog().slice(-60) },
+          // Strings: the SDK flattens nested objects past depth 3 to "[Object]".
+          detail: {
+            ...detail,
+            dbLog: getDbDebugLog()
+              .slice(-60)
+              .map((e) => JSON.stringify(e).slice(0, 500)),
+          },
         });
       }
       // Kept, so every open stops here until the user chooses.
