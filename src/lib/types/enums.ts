@@ -85,6 +85,7 @@ export enum Vendor {
   THINKINGMACHINES = "thinking machines",
   IFM = "ifm",
   PARTICLE = "particle",
+  PRIMEINTELLECT = "prime intellect",
   REFLECTION = "reflection ai",
   TELEAI = "teleai",
   VOLTROPY = "voltropy",
