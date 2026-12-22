@@ -32,10 +32,14 @@ export async function runTriggerLLM(
 }
 
 // Tried in order: one model per call, since vectors of two models never compare.
+// The free ones each have their own per account limit.
 const EMBED_MODELS = [
-  "text-embedding-3-small",
   "text-embedding-3-large",
   "jina-embeddings-v5-text-small:free",
+  "jina-embeddings-v4:free",
+  "jina-embeddings-v3:free",
+  "sea-lion-e5-embedding-600m:free",
+  "sea-lion-modernbert-embedding-600m:free",
 ];
 
 async function embedAll(apiKey: string, inputs: string[]) {
