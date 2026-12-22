@@ -42,7 +42,7 @@ import {
 } from "./custom-forward.service";
 import { abortStream, tailStream } from "./stream-buffer";
 import { mirrorTail, publishAbort } from "./stream-mirror";
-import { resolveWebSearch } from "./web-search.service";
+import { isWebSearchQuotaSpent, resolveWebSearch } from "./web-search.service";
 import { fetchPage } from "./tools/fetch-page.service";
 import { attributeSpeakers } from "@/server/ai/voice/speakers.service";
 import { voiceSpeakersBody } from "@/lib/validation/voice";
@@ -260,11 +260,18 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
     { body: forwardBody },
   )
 
+  .get("/web-search/status", async () => ({
+    success: true,
+    data: { quotaSpent: await isWebSearchQuotaSpent() },
+  }))
+
   .post(
     "/web-search",
     async ({ body, userId }) => {
-      const block = await resolveWebSearch(userId, body.text);
-      return { success: true, data: { block } };
+      return {
+        success: true,
+        data: await resolveWebSearch(userId, body.text),
+      };
     },
     // Every call spends a Tavily credit.
     { body: webSearchBody, beforeHandle: rateLimit("chat-web-search", 20) },

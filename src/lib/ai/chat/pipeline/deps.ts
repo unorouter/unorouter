@@ -16,6 +16,8 @@ type SemanticHit = { id: string; text: string };
 
 type ConvSettings = LoadedConvContext["settings"];
 
+export type WebSearchOutcome = { block: string | null; quotaSpent: boolean };
+
 export type AssemblerDeps = {
   getModelInfo: (model: string) => Promise<PricingCatalogDetail | undefined>;
 
@@ -30,7 +32,7 @@ export type AssemblerDeps = {
     apiKey: string;
     lastUserText: string | null;
     settings: ConvSettings | undefined;
-  }) => Promise<string | undefined>;
+  }) => Promise<WebSearchOutcome>;
 
   runUtilityLLM: FreeModelGenerate;
 

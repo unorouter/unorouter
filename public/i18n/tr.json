@@ -4412,7 +4412,8 @@
       "ON": "Web arama etkin",
       "OFF": "Web arama devre dışı",
       "USED": "Web'de arandı",
-      "EMPTY": "Web araması sonuç bulamadı"
+      "EMPTY": "Web araması sonuç bulamadı",
+      "SPENT": "Bu ayın web aramaları tükendi"
     },
     "REQUEST_LOG": {
       "VIEW": "İstek logunu görüntüle",

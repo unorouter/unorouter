@@ -4412,7 +4412,8 @@
       "ON": "Wyszukiwanie web włączone",
       "OFF": "Wyszukiwanie web wyłączone",
       "USED": "Przeszukano internet",
-      "EMPTY": "Wyszukiwanie w sieci nic nie znalazło"
+      "EMPTY": "Wyszukiwanie w sieci nic nie znalazło",
+      "SPENT": "Wyszukiwania w sieci na ten miesiąc zostały wykorzystane"
     },
     "REQUEST_LOG": {
       "VIEW": "Zobacz log zapytania",

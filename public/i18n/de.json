@@ -4412,7 +4412,8 @@
       "ON": "Websuche aktiviert",
       "OFF": "Websuche deaktiviert",
       "USED": "Im Web gesucht",
-      "EMPTY": "Websuche hat nichts gefunden"
+      "EMPTY": "Websuche hat nichts gefunden",
+      "SPENT": "Die Websuchen für diesen Monat sind aufgebraucht"
     },
     "REQUEST_LOG": {
       "VIEW": "Anfrageprotokoll anzeigen",

@@ -6,13 +6,15 @@ import { extractLastUserText, type StreamMessages } from "../transforms";
 type ResolvedContext = {
   convCtx: LoadedConvContext | null;
   searchSystemMessage: string | undefined;
-  webSearch: "used" | "empty" | null;
+  webSearch: "used" | "empty" | "spent" | null;
 };
 
 // Without it a model asked whether it can search says no, since it only ever
 // sees its tools.
 const SEARCH_EMPTY_NOTE =
   "Web search is on for this chat, but the search for the user's latest message returned nothing. Say so if the user expected current information.";
+const SEARCH_SPENT_NOTE =
+  "Web search is on for this chat but unavailable right now, so nothing was searched. Say so if the user expected current information.";
 
 export async function resolveContext(
   apiKey: string,
@@ -33,14 +35,22 @@ export async function resolveContext(
 
   if (!effectiveWebSearch)
     return { convCtx, searchSystemMessage: undefined, webSearch: null };
-  const block = await deps.webSearch({
+  const search = await deps.webSearch({
     apiKey,
     lastUserText: extractLastUserText(body.messages),
     settings: convCtx?.settings,
   });
+  if (search.block)
+    return {
+      convCtx,
+      searchSystemMessage: search.block,
+      webSearch: "used",
+    };
   return {
     convCtx,
-    searchSystemMessage: block ?? SEARCH_EMPTY_NOTE,
-    webSearch: block ? "used" : "empty",
+    searchSystemMessage: search.quotaSpent
+      ? SEARCH_SPENT_NOTE
+      : SEARCH_EMPTY_NOTE,
+    webSearch: search.quotaSpent ? "spent" : "empty",
   };
 }

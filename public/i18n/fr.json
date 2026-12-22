@@ -4412,7 +4412,8 @@
       "ON": "Recherche web activée",
       "OFF": "Recherche web désactivée",
       "USED": "Recherche web effectuée",
-      "EMPTY": "La recherche web n'a rien trouvé"
+      "EMPTY": "La recherche web n'a rien trouvé",
+      "SPENT": "Les recherches web de ce mois sont épuisées"
     },
     "REQUEST_LOG": {
       "VIEW": "Voir le journal de requête",

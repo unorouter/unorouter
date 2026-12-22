@@ -52,6 +52,7 @@ import {
 } from "@/components/pages/sidebar/chat/rp/voice/speak";
 import { speakMessage } from "@/components/pages/sidebar/chat/rp/voice/voice-run";
 import { useForkConversationMutation } from "@/hooks/ai/rp/conversations";
+import { useWebSearchStatusQuery } from "@/hooks/ai/chat-hook";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { WebSearchChip } from "@/components/pages/sidebar/chat/runtime/tools/web-search-chip";
 import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
@@ -638,20 +639,33 @@ const ComposerWebSearchToggle: FC = () => {
   const hydrated = useHydrated();
   const authQuery = useAuthQuery();
   const [webSearch, setWebSearch] = useAtom(chatWebSearchAtom);
+  const statusQuery = useWebSearchStatusQuery(hydrated && !!authQuery.data);
+  const spent = statusQuery.data?.quotaSpent === true;
+  const active = webSearch && !spent;
   // Auth-gated: the streamed auth data can be present on the server but not yet in the client query
   // cache during the hydration render (or vice versa), mismatching this subtree. Render nothing until
   // hydration so server + first client paint agree; the toggle pops in right after for logged-in users.
   if (!hydrated || !authQuery.data) return null;
   return (
     <TooltipIconButton
-      tooltip={webSearch ? t("CHAT.WEB_SEARCH.ON") : t("CHAT.WEB_SEARCH.OFF")}
-      variant={webSearch ? "default" : "ghost"}
-      className="aui-composer-web-search size-8 rounded-full transition-colors"
+      tooltip={
+        spent
+          ? t("CHAT.WEB_SEARCH.SPENT")
+          : active
+            ? t("CHAT.WEB_SEARCH.ON")
+            : t("CHAT.WEB_SEARCH.OFF")
+      }
+      aria-disabled={spent}
+      variant={active ? "default" : "ghost"}
+      className={cn(
+        "aui-composer-web-search size-8 rounded-full transition-colors",
+        spent && "cursor-not-allowed opacity-50",
+      )}
       onClick={() => {
-        setWebSearch(!webSearch);
+        if (!spent) setWebSearch(!webSearch);
       }}
     >
-      {webSearch ? (
+      {active ? (
         <Icon name="globe" className="size-4" />
       ) : (
         <Icon name="globe-lock" className="size-4" />

@@ -4412,7 +4412,8 @@
       "ON": "Pencarian web diaktifkan",
       "OFF": "Pencarian web dinonaktifkan",
       "USED": "Mencari di web",
-      "EMPTY": "Pencarian web tidak menemukan apa pun"
+      "EMPTY": "Pencarian web tidak menemukan apa pun",
+      "SPENT": "Kuota pencarian web bulan ini sudah habis"
     },
     "REQUEST_LOG": {
       "VIEW": "Lihat log permintaan",

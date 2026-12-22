@@ -4504,7 +4504,8 @@
       "ON": "Web search enabled",
       "OFF": "Web search disabled",
       "USED": "Searched the web",
-      "EMPTY": "Web search found nothing"
+      "EMPTY": "Web search found nothing",
+      "SPENT": "Web searches are used up for this month"
     },
     "REQUEST_LOG": {
       "VIEW": "View request log",

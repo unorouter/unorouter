@@ -4412,7 +4412,8 @@
       "ON": "Búsqueda web activada",
       "OFF": "Búsqueda web desactivada",
       "USED": "Buscó en la web",
-      "EMPTY": "La búsqueda web no encontró nada"
+      "EMPTY": "La búsqueda web no encontró nada",
+      "SPENT": "Las búsquedas web de este mes se han agotado"
     },
     "REQUEST_LOG": {
       "VIEW": "Ver registro de solicitud",

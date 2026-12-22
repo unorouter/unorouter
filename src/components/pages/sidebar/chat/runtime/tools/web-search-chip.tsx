@@ -6,6 +6,12 @@ import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { webSearchData } from "@/lib/validation/chat";
 
+const LABELS = {
+  used: "CHAT.WEB_SEARCH.USED",
+  empty: "CHAT.WEB_SEARCH.EMPTY",
+  spent: "CHAT.WEB_SEARCH.SPENT",
+} as const;
+
 export function WebSearchChip(props: { data: unknown }) {
   const t = useTranslations();
   if (!Value.Check(webSearchData, props.data)) return null;
@@ -18,7 +24,7 @@ export function WebSearchChip(props: { data: unknown }) {
       )}
     >
       <Icon name={used ? "globe" : "globe-lock"} className="size-3 shrink-0" />
-      {used ? t("CHAT.WEB_SEARCH.USED") : t("CHAT.WEB_SEARCH.EMPTY")}
+      {t(LABELS[props.data.status])}
     </span>
   );
 }

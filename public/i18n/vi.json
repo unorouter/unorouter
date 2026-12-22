@@ -4412,7 +4412,8 @@
       "ON": "Đã bật tìm kiếm web",
       "OFF": "Đã tắt tìm kiếm web",
       "USED": "Đã tìm trên web",
-      "EMPTY": "Tìm kiếm web không có kết quả"
+      "EMPTY": "Tìm kiếm web không có kết quả",
+      "SPENT": "Đã dùng hết lượt tìm kiếm web của tháng này"
     },
     "REQUEST_LOG": {
       "VIEW": "Xem nhật ký yêu cầu",

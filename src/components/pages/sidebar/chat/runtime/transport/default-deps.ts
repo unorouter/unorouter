@@ -67,11 +67,15 @@ export function buildDefaultClientDeps(): AssemblerDeps {
     inlinePdfText,
     readContextLinks,
     webSearch: async (args) => {
-      if (!args.lastUserText) return undefined;
+      if (!args.lastUserText) return { block: null, quotaSpent: false };
       const data = handleElysia(
         await rpc.api.ai.chat["web-search"].post({ text: args.lastUserText }),
       );
-      return data.block ?? undefined;
+      if (data.quotaSpent)
+        void getQueryClient().invalidateQueries({
+          queryKey: queryKeys.webSearchStatus(),
+        });
+      return data;
     },
     runUtilityLLM,
     retrieveSemantic: async (_apiKey, query, candidates, opts) => {

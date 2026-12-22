@@ -208,6 +208,14 @@ export function useDeleteConversationsMutation() {
   });
 }
 
+export function useWebSearchStatusQuery(enabled: boolean) {
+  return useElysiaQuery(
+    queryKeys.webSearchStatus(),
+    () => rpc.api.ai.chat["web-search"].status.get(),
+    { enabled, staleTime: 5 * 60 * 1000 },
+  );
+}
+
 export function useTaskStatusQuery(
   taskId: string,
   enabled = false,

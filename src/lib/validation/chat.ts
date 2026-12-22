@@ -40,7 +40,7 @@ export type LinkReadData = Static<typeof linkReadData>;
 
 // Shown under a reply when web search was on: found results, or found none.
 export const webSearchData = t.Object({
-  status: t.Union([t.Literal("used"), t.Literal("empty")]),
+  status: t.Union([t.Literal("used"), t.Literal("empty"), t.Literal("spent")]),
 });
 
 export type PersistMessageItem =
