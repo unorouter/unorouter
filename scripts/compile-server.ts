@@ -2,7 +2,7 @@
 // Turns `next build` standalone output into one native executable (bun compile).
 import { error, log } from "console";
 import { spawnSync } from "child_process";
-import { cpSync, writeFileSync } from "fs";
+import { cpSync, readdirSync, writeFileSync } from "fs";
 import { join, resolve } from "path";
 
 const OUT = resolve(process.argv[2] ?? "server");
@@ -22,13 +22,20 @@ writeFileSync(
   'require("./chunk-fallback.ts");\nrequire("./server.js");\n',
 );
 
+// Next loads routes by runtime path, so each one is an entry point. A "**" glob would skip /.well-known.
+const routes = readdirSync(join(APP, ".next/server"), {
+  recursive: true,
+  encoding: "utf8",
+})
+  .filter((file) => file.endsWith(".js"))
+  .map((file) => `.next/server/${file}`);
 const assets = [".next", "public", "src", "drizzle", "node_modules/@img"];
 const build = spawnSync(
   process.execPath,
   [
     "compile",
     "./entry.js",
-    ".next/server/**/*.js",
+    ...routes,
     ...assets.flatMap((dir) => ["--asset", dir]),
     "--outfile",
     OUT,
@@ -40,4 +47,6 @@ if (build.status !== 0) {
   error(output);
   process.exit(1);
 }
-log(`[compile] ${OUT}, ${output.match(/^warn/gm)?.length ?? 0} warnings`);
+log(
+  `[compile] ${OUT}, ${routes.length} server files, ${output.match(/^warn/gm)?.length ?? 0} warnings`,
+);
