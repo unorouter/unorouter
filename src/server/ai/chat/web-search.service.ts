@@ -15,8 +15,12 @@ const NEWS_QUERY =
   /\b(news|headlines?|today'?s?|tonight|yesterday|this (week|morning)|latest|breaking|current events?)\b/i;
 const NEWS_DAYS = 3;
 const EXA_TEXT_CHARS = 1000;
-// Out of credit or revoked keys rest a day, rate limited ones a minute.
-const LIMIT_STATUSES = new Set([401, 402, 403, 432, 433]);
+// Out of credit or revoked keys rest a day, rate limited ones a minute. Exa
+// also answers 403 for a single refused query, so a 403 only counts as a limit
+// when its body says so.
+const LIMIT_STATUSES = new Set([401, 402, 432, 433]);
+const LIMIT_BODY =
+  /credit|quota|balance|billing|limit|plan|expired|invalid api key/i;
 const LIMIT_PARK_MS = 24 * 60 * 60 * 1000;
 const RATE_PARK_MS = 60_000;
 // Set when every key of every pool is out; renamed from the single-key flag so
@@ -145,8 +149,12 @@ async function search(query: string): Promise<SearchResponse | null> {
         current = index;
         return { query, results: parseResults(k.provider, await res.json()) };
       }
-      if (res.status === 429 || LIMIT_STATUSES.has(res.status)) {
-        const limit = res.status !== 429;
+      const body = (await res.text().catch(() => "")).slice(0, 200);
+      const limitHit =
+        LIMIT_STATUSES.has(res.status) ||
+        (res.status === 403 && LIMIT_BODY.test(body));
+      if (res.status === 429 || limitHit) {
+        const limit = limitHit;
         parked.set(k.key, {
           until: Date.now() + (limit ? LIMIT_PARK_MS : RATE_PARK_MS),
           limit,
@@ -155,6 +163,7 @@ async function search(query: string): Promise<SearchResponse | null> {
           context: "web-search",
           ...tag,
           status: res.status,
+          body,
         });
         continue;
       }
@@ -162,6 +171,7 @@ async function search(query: string): Promise<SearchResponse | null> {
         context: "web-search",
         ...tag,
         status: res.status,
+        body,
       });
     } catch (err) {
       logger.warn("Web search failed", {
