@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
-// Uploads this build's immutable chunks to R2, where the pods' fallback in the
-// patched next-bun-compile serve.js finds chunks of other builds.
+// Uploads this build's immutable chunks to R2, where src/server/chunk-fallback.ts
+// finds chunks of other builds.
 import { error, log } from "console";
 import { readdirSync, statSync } from "fs";
 import { join, relative } from "path";
@@ -46,7 +46,7 @@ const walk = (dir: string): string[] =>
     e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
   );
 
-// Browser source maps stay private (NBC_PRIVATE_SOURCEMAPS).
+// Browser source maps stay private.
 const local = new Map(
   walk(join(DIR, PREFIX))
     .filter((f) => !f.endsWith(".map"))
@@ -122,23 +122,3 @@ await pool([...chunks, ...manifests], (key) => s3.delete(key));
 log(
   `[chunks] deleted ${chunks.length} of ${stale.length} stale chunks, ${manifests.length} of ${oldManifests.length} old manifests`,
 );
-
-declare global {
-  var Bun: {
-    S3Client: new (opts: typeof env) => {
-      list(opts: { maxKeys: number; continuationToken?: string }): Promise<{
-        contents?: { key: string; size?: number; lastModified?: string }[];
-        isTruncated?: boolean;
-        nextContinuationToken?: string;
-      }>;
-      write(
-        key: string,
-        data: string | Blob,
-        opts?: { type: string },
-      ): Promise<number>;
-      delete(key: string): Promise<void>;
-      file(key: string): { json(): Promise<unknown> };
-    };
-    file(path: string): Blob;
-  };
-}

@@ -1,6 +1,7 @@
 import { withSerwist } from "@serwist/turbopack";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { join } from "node:path";
 import { LOCALES } from "./src/lib/config/constants";
 
 const localePattern = `/:locale(${LOCALES.join("|")})`;
@@ -8,6 +9,9 @@ const localePattern = `/:locale(${LOCALES.join("|")})`;
 const statusHost = [{ type: "host", value: "status\\..*" }] as const;
 
 const nextConfig: NextConfig = {
+  // scripts/compile-server.ts turns this into the server binary.
+  output: "standalone",
+  adapterPath: join(process.cwd(), "scripts/next-adapter.mjs"),
   // Skew protection, a navigation across deploys becomes a full reload.
   deploymentId: process.env.NEXT_DEPLOYMENT_ID,
   // Turbopack reuses plain chunk names across builds with different bytes, so
@@ -28,6 +32,15 @@ const nextConfig: NextConfig = {
       module: { browser: "./src/lib/empty-module.ts" },
       // Unresolvable runtime worker URL; only installOpfsSAHPoolVfs is used.
       "./sqlite3-worker1.mjs": { browser: "./src/lib/empty-module.ts" },
+      // Browser only; bun compile rejects the 200k entry array literals in the server copies.
+      "gpt-tokenizer/encoding/o200k_base": {
+        browser: "./node_modules/gpt-tokenizer/esm/encoding/o200k_base.js",
+        default: "./src/lib/empty-module.ts",
+      },
+      "gpt-tokenizer/encoding/cl100k_base": {
+        browser: "./node_modules/gpt-tokenizer/esm/encoding/cl100k_base.js",
+        default: "./src/lib/empty-module.ts",
+      },
     },
   },
   // Bundling satori rewrites harfbuzz's wasm path to "/ROOT" and every badge 500s.

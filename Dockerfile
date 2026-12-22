@@ -1,4 +1,4 @@
-FROM oven/bun:1.4 AS builder
+FROM oven/bun:1.5 AS builder
 WORKDIR /app
 COPY package.json ./
 # patchedDependencies in package.json point here; bun install fails without it.
@@ -8,14 +8,6 @@ COPY . .
 # The Docker context excludes all private env files.
 RUN cp .env.public .env
 ENV STANDALONE=1
-ENV NEXT_ADAPTER_PATH=next-bun-compile
-ENV NEXT_BUN_COMPILE_VERBOSE=1
-# next-bun-compile 2 writes <NBC_OUT>/<NBC_BINARY>, defaulting to dist/app
-ENV NBC_OUT=.
-ENV NBC_BINARY=server
-# Browser .map files stay out of the served binary; the build copies them aside for GlitchTip.
-ENV NBC_PRIVATE_SOURCEMAPS=1
-ARG TARGETARCH
 ARG GIT_SHA=dev
 ENV NEXT_PUBLIC_RELEASE_VERSION=$GIT_SHA
 # Impressum identity: public on the site, but kept out of the public repo.
@@ -27,7 +19,11 @@ ENV NEXT_PUBLIC_LEGAL_NAME=$NEXT_PUBLIC_LEGAL_NAME \
     NEXT_PUBLIC_LEGAL_VAT_ID=$NEXT_PUBLIC_LEGAL_VAT_ID
 ENV NEXT_DEPLOYMENT_ID=$GIT_SHA
 RUN --mount=type=cache,target=/app/.next/cache \
-    NBC_TARGET=bun-linux-$([ "$TARGETARCH" = arm64 ] && echo arm64 || echo x64) bun run build
+    bun run build
+# bun compile only targets the platform it runs on; each arch has its own CI runner.
+RUN bun run build:server ./server
+# The binary keeps its build path, Next writes its caches below it.
+RUN mkdir -p /app/cache
 # Browser source maps stay out of the served assets; k8s/sourcemaps.yaml uploads them to GlitchTip by
 # debug id. GlitchTip only applies a map uploaded together with its minified file, so the .js go too.
 RUN mkdir -p /app/sourcemaps && cd .next/static && find . \( -name '*.map' -o -name '*.js' \) -exec cp --parents {} /app/sourcemaps/ \;
@@ -45,9 +41,10 @@ ARG GIT_SHA=dev
 ENV NEXT_DEPLOYMENT_ID=$GIT_SHA
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
-# the binary extracts its runtime tree here on first start and runs with it as cwd
-ENV NBC_RUNTIME_DIR=/app
+# Longer than cloudflared's 90 s idle pool; Next's 5 s default would 502 on a reused connection.
+ENV KEEP_ALIVE_TIMEOUT=255000
 COPY --from=builder --chown=nonroot:nonroot /app/server ./server
+COPY --from=builder --chown=nonroot:nonroot /app/cache ./.next/standalone/.next/cache
 COPY --from=builder --chown=nonroot:nonroot /app/sourcemaps ./sourcemaps
 EXPOSE 3000
 ENTRYPOINT ["./server"]

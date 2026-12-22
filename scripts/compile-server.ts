@@ -1,0 +1,43 @@
+#!/usr/bin/env bun
+// Turns `next build` standalone output into one native executable (bun compile).
+import { error, log } from "console";
+import { spawnSync } from "child_process";
+import { cpSync, writeFileSync } from "fs";
+import { join, resolve } from "path";
+
+const OUT = resolve(process.argv[2] ?? "server");
+const APP = resolve(".next/standalone");
+
+// Browser source maps stay private, GlitchTip gets them from the image.
+const notMap = (src: string) => !src.endsWith(".map");
+cpSync(".next/static", join(APP, ".next/static"), {
+  recursive: true,
+  filter: notMap,
+});
+cpSync("public", join(APP, "public"), { recursive: true });
+
+cpSync("src/server/chunk-fallback.ts", join(APP, "chunk-fallback.ts"));
+writeFileSync(
+  join(APP, "entry.js"),
+  'require("./chunk-fallback.ts");\nrequire("./server.js");\n',
+);
+
+const assets = [".next", "public", "src", "drizzle", "node_modules/@img"];
+const build = spawnSync(
+  process.execPath,
+  [
+    "compile",
+    "./entry.js",
+    ".next/server/**/*.js",
+    ...assets.flatMap((dir) => ["--asset", dir]),
+    "--outfile",
+    OUT,
+  ],
+  { cwd: APP, encoding: "utf8", maxBuffer: 1 << 28 },
+);
+const output = build.stderr;
+if (build.status !== 0) {
+  error(output);
+  process.exit(1);
+}
+log(`[compile] ${OUT}, ${output.match(/^warn/gm)?.length ?? 0} warnings`);
