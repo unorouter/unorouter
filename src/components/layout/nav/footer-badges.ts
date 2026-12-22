@@ -2390,7 +2390,7 @@ export const FOOTER_TEXT_LINKS = [
     href: "https://aitoolsdirectory.si/tool/unorouter",
     label: "FEATURED ON AIToolsDirectory.si",
   },
-  { href: "https://www.aitoolzdir.com", label: "AI Toolz Dir" },
+  { href: "https://www.aitoolzdir.com/tool/unorouter", label: "AI Toolz Dir" },
   {
     href: "https://aitop10.tools/",
     label: "AiTop10 Tools",
