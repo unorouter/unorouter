@@ -5,12 +5,263 @@
  *
  * OpenAPI spec version: 0.0.1
  */
-import { customFetch } from "./lib/custom-fetch";
+import { customFetch } from './lib/custom-fetch';
+export interface AddChannelInputResult {
+  channel_id: number;
+  input_index: number;
+}
+
+export type BalanceWindowNameAnyOf = {[key: string]: string};
+
+/**
+ * @nullable
+ */
+export type BalanceWindowName = BalanceWindowNameAnyOf | null;
+
+export interface BalanceWindow {
+  limit: number;
+  /** @nullable */
+  name: BalanceWindowName;
+  resetAt?: number;
+  unit?: string;
+  used: number;
+}
+
+export type ChannelBalanceDetailKeysAnyOf = {[key: string]: ChannelBalanceDetail};
+
+/**
+ * @nullable
+ */
+export type ChannelBalanceDetailKeys = ChannelBalanceDetailKeysAnyOf | null;
+
+export interface ChannelBalanceDetail {
+  /** @nullable */
+  amount: number | null;
+  currency: string;
+  error?: string;
+  /** @nullable */
+  keys?: ChannelBalanceDetailKeys;
+  unlimited: boolean;
+  /** @nullable */
+  windows: BalanceWindow[] | null;
+}
+
+export type ChannelInfoMultiKeyDisabledReasonAnyOf = {[key: string]: string};
+
+/**
+ * @nullable
+ */
+export type ChannelInfoMultiKeyDisabledReason = ChannelInfoMultiKeyDisabledReasonAnyOf | null;
+
+export type ChannelInfoMultiKeyDisabledTimeAnyOf = {[key: string]: number};
+
+/**
+ * @nullable
+ */
+export type ChannelInfoMultiKeyDisabledTime = ChannelInfoMultiKeyDisabledTimeAnyOf | null;
+
+export type ChannelInfoMultiKeyStatusListAnyOf = {[key: string]: number};
+
+/**
+ * @nullable
+ */
+export type ChannelInfoMultiKeyStatusList = ChannelInfoMultiKeyStatusListAnyOf | null;
+
+export interface ChannelInfo {
+  is_multi_key: boolean;
+  /** @nullable */
+  multi_key_disabled_reason?: ChannelInfoMultiKeyDisabledReason;
+  /** @nullable */
+  multi_key_disabled_time?: ChannelInfoMultiKeyDisabledTime;
+  multi_key_mode: string;
+  multi_key_polling_index: number;
+  multi_key_size: number;
+  /** @nullable */
+  multi_key_status_list: ChannelInfoMultiKeyStatusList;
+}
+
+export interface Channel {
+  /** @nullable */
+  auto_ban: number | null;
+  balance: number;
+  balance_detail?: ChannelBalanceDetail;
+  balance_updated_time: number;
+  /** @nullable */
+  base_url: string | null;
+  channel_info: ChannelInfo;
+  created_time: number;
+  group: string;
+  /** @nullable */
+  header_override: string | null;
+  id: number;
+  key: string;
+  /** @nullable */
+  model_mapping: string | null;
+  models: string;
+  name: string;
+  /** @nullable */
+  openai_organization: string | null;
+  other: string;
+  other_info: string;
+  /** @nullable */
+  param_override: string | null;
+  /** @nullable */
+  priority: number | null;
+  /**
+     * @maxLength 1024
+     * @nullable
+     */
+  remark: string | null;
+  response_time: number;
+  /** @nullable */
+  setting: string | null;
+  settings: string;
+  status: number;
+  /** @nullable */
+  status_code_mapping: string | null;
+  /** @nullable */
+  tag: string | null;
+  /** @nullable */
+  test_model: string | null;
+  test_time: number;
+  type: number;
+  used_quota: number;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  weight: number | null;
+  /** @nullable */
+  workflow_templates: string | null;
+}
+
+/**
+ * AddChannelRequest schema
+ */
+export interface AddChannelRequest {
+  batch_add_set_key_prefix_2_name: boolean;
+  channel: Channel;
+  mode: string;
+  multi_key_mode: string;
+}
+
+export interface AddChannelResult {
+  id?: number;
+  /** @nullable */
+  ids: number[] | null;
+  /** @nullable */
+  results: AddChannelInputResult[] | null;
+}
+
+/**
+ * AdminBindSubscriptionRequest schema
+ */
+export interface AdminBindSubscriptionRequest {
+  plan_id: number;
+  user_id: number;
+}
+
+/**
+ * AdminCompleteTopupRequest schema
+ */
+export interface AdminCompleteTopupRequest {
+  trade_no: string;
+}
+
+/**
+ * AdminCreateUserSubscriptionRequest schema
+ */
+export interface AdminCreateUserSubscriptionRequest {
+  plan_id: number;
+}
+
+/**
+ * AdminResetSubscriptionRequest schema
+ */
+export interface AdminResetSubscriptionRequest {
+  /** @nullable */
+  advance_reset_time: boolean | null;
+  plan_id: number;
+}
+
+/**
+ * AdminUpdateSubscriptionPlanStatusRequest schema
+ */
+export interface AdminUpdateSubscriptionPlanStatusRequest {
+  /** @nullable */
+  enabled: boolean | null;
+}
+
+export interface SubscriptionPlan {
+  /** @nullable */
+  allow_balance_pay: boolean | null;
+  /** @nullable */
+  allow_wallet_overflow: boolean | null;
+  created_at: number;
+  creem_product_id: string;
+  currency: string;
+  custom_seconds: number;
+  downgrade_group: string;
+  duration_unit: string;
+  duration_value: number;
+  enabled: boolean;
+  free_rate_limit_window_pct: number;
+  id: number;
+  max_purchase_per_user: number;
+  nowpayments_plan_id: string;
+  price_amount: number;
+  quota_reset_custom_seconds: number;
+  quota_reset_period: string;
+  sort_order: number;
+  stripe_price_id: string;
+  subtitle: string;
+  title: string;
+  total_amount: number;
+  updated_at: number;
+  upgrade_group: string;
+  waffo_pancake_product_id: string;
+}
+
+/**
+ * AdminUpsertSubscriptionPlanRequest schema
+ */
+export interface AdminUpsertSubscriptionPlanRequest {
+  plan: SubscriptionPlan;
+}
+
+export interface AffinityCacheClearData {
+  deleted: number;
+}
+
+/**
+ * AmountRequest schema
+ */
+export interface AmountRequest {
+  amount: number;
+}
+
 export interface AnnouncementEntry {
   content: string;
   extra?: string;
   publishDate: string;
   type?: string;
+}
+
+export type AnonymousSchema0DataAnyOf = {[key: string]: unknown};
+
+/**
+ * @nullable
+ */
+export type AnonymousSchema0Data = AnonymousSchema0DataAnyOf | null;
+
+/**
+ * Response_map-string-interface {} schema
+ */
+export interface AnonymousSchema0 {
+  /** @nullable */
+  data: AnonymousSchema0Data;
+  message: string;
+  success: boolean;
 }
 
 export interface ApiInfoEntry {
@@ -27,6 +278,13 @@ export interface ApiResponse {
   success: boolean;
 }
 
+/**
+ * AudioTranscriptionResponse schema
+ */
+export interface AudioTranscriptionResponse {
+  text: string;
+}
+
 export interface LoginSessionView {
   created_at: number;
   current: boolean;
@@ -41,6 +299,29 @@ export interface LoginSessionView {
 export interface AuthRotationData {
   access_expires_at?: number;
   access_token?: string;
+  session?: LoginSessionView;
+  token_type?: string;
+}
+
+export interface AvailableReplica {
+  available_count: number;
+  hardware_id: number;
+  hardware_name: string;
+  location_id: number;
+  location_name: string;
+  max_gpus: number;
+}
+
+export interface AvailableReplicasResponse {
+  /** @nullable */
+  replicas: AvailableReplica[] | null;
+}
+
+export interface BackupCodesData {
+  access_expires_at?: number;
+  access_token?: string;
+  /** @nullable */
+  backup_codes: string[] | null;
   session?: LoginSessionView;
   token_type?: string;
 }
@@ -66,6 +347,27 @@ export interface BillingPreferenceRequest {
   billing_preference: string;
 }
 
+export interface GeminiPromptTokensDetails {
+  modality: string;
+  tokenCount: number;
+}
+
+export interface BillingUsage {
+  billing_usage?: BillingUsage;
+  cachedContentTokenCount: number;
+  candidatesTokenCount: number;
+  /** @nullable */
+  candidatesTokensDetails: GeminiPromptTokensDetails[] | null;
+  promptTokenCount: number;
+  /** @nullable */
+  promptTokensDetails: GeminiPromptTokensDetails[] | null;
+  thoughtsTokenCount: number;
+  toolUsePromptTokenCount: number;
+  /** @nullable */
+  toolUsePromptTokensDetails: GeminiPromptTokensDetails[] | null;
+  totalTokenCount: number;
+}
+
 export interface BucketPoint {
   avg_latency_ms: number;
   avg_tps: number;
@@ -74,9 +376,140 @@ export interface BucketPoint {
   ts: number;
 }
 
+export interface CacheWriteTokenDetails {
+  ttl_12h_tokens: number;
+  ttl_30m_tokens: number;
+}
+
+export interface CachedTokenDetails {
+  /** @nullable */
+  audio_tokens?: number | null;
+  /** @nullable */
+  image_tokens?: number | null;
+  /** @nullable */
+  text_tokens?: number | null;
+}
+
 export interface CardItemDTO {
   status: string;
   value: string;
+}
+
+export type ChannelAffinityCacheStatsByRuleNameAnyOf = {[key: string]: number};
+
+/**
+ * @nullable
+ */
+export type ChannelAffinityCacheStatsByRuleName = ChannelAffinityCacheStatsByRuleNameAnyOf | null;
+
+export interface ChannelAffinityCacheStats {
+  /** @nullable */
+  by_rule_name: ChannelAffinityCacheStatsByRuleName;
+  cache_algo: string;
+  cache_capacity: number;
+  enabled: boolean;
+  total: number;
+  unknown: number;
+}
+
+export interface ChannelAffinityUsageCacheStats {
+  cached_token_rate_mode: string;
+  cached_tokens: number;
+  completion_tokens: number;
+  hit: number;
+  key_fp: string;
+  last_seen_at: number;
+  prompt_cache_hit_tokens: number;
+  prompt_tokens: number;
+  rule_name: string;
+  total: number;
+  total_tokens: number;
+  using_group: string;
+  window_seconds: number;
+}
+
+/**
+ * ChannelBalanceResponse schema
+ */
+export interface ChannelBalanceResponse {
+  balance?: number;
+  balance_detail?: unknown;
+  message: string;
+  raw_response?: string;
+  success: boolean;
+}
+
+/**
+ * ChannelBatch schema
+ */
+export interface ChannelBatch {
+  /** @nullable */
+  ids: number[] | null;
+  /** @nullable */
+  tag: string | null;
+}
+
+export interface ChannelDiagnostic {
+  base_url: string;
+  channel_id: number;
+  channel_name: string;
+  created_at: number;
+  error_code: string;
+  first_seen_at: number;
+  from_status: number;
+  id: number;
+  model_name: string;
+  occurrence_count: number;
+  probe_only: boolean;
+  response_time_ms: number;
+  seconds_in_prev_status: number;
+  status_code: number;
+  status_reason: string;
+  to_status: number;
+  trigger_source: string;
+}
+
+export interface ChannelDiagnosticStatRow {
+  base_url: string;
+  channel_id: number;
+  channel_name: string;
+  disable_count: number;
+  enable_count: number;
+  last_to_status: number;
+  seconds_down: number;
+  seconds_up: number;
+  transitions: number;
+  uptime_percent: number;
+}
+
+export interface ChannelKeyData {
+  key: string;
+}
+
+/**
+ * ChannelTag schema
+ */
+export interface ChannelTag {
+  /** @nullable */
+  groups: string | null;
+  /** @nullable */
+  header_override: string | null;
+  /** @nullable */
+  model_mapping: string | null;
+  /** @nullable */
+  models: string | null;
+  /** @nullable */
+  new_tag: string | null;
+  /** @nullable */
+  param_override: string | null;
+  /** @nullable */
+  priority: number | null;
+  tag: string;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  weight: number | null;
 }
 
 export interface ChatMessage {
@@ -139,7 +572,80 @@ export interface CheckinStatusData {
   stats: CheckinStats;
 }
 
-export type CompactBarDTOEventsAnyOf = { [key: string]: number[] };
+export interface ClaudeCacheCreationUsage {
+  ephemeral_1h_input_tokens?: number;
+  ephemeral_5m_input_tokens?: number;
+}
+
+/**
+ * ClaudeMessageResponse schema
+ */
+export interface ClaudeMessageResponse {
+  /** @nullable */
+  content: unknown[] | null;
+  id: string;
+  model: string;
+  role: string;
+  stop_reason: string;
+  /** @nullable */
+  stop_sequence: string | null;
+  type: string;
+  usage: unknown;
+}
+
+export interface ClaudeOutputTokensDetails {
+  thinking_tokens: number;
+}
+
+export interface ClaudeServerToolUse {
+  code_execution_requests?: number;
+  tool_search_requests?: number;
+  web_fetch_requests?: number;
+  web_search_requests?: number;
+}
+
+export interface ClaudeUsage {
+  billing_usage?: BillingUsage;
+  cache_creation?: ClaudeCacheCreationUsage;
+  cache_creation_input_tokens: number;
+  cache_read_input_tokens: number;
+  claude_cache_creation_1_h_tokens: number;
+  claude_cache_creation_5_m_tokens: number;
+  input_tokens: number;
+  output_tokens: number;
+  output_tokens_details?: ClaudeOutputTokensDetails;
+  server_tool_use?: ClaudeServerToolUse;
+}
+
+export interface ClusterNameAvailabilityResponse {
+  available: boolean;
+  name: string;
+}
+
+export interface CodexOAuthCompleteData {
+  account_id: string;
+  channel_id?: number;
+  email: string;
+  expires_at: string;
+  key?: string;
+  last_refresh: string;
+}
+
+export interface CodexOAuthStartData {
+  authorize_url: string;
+}
+
+/**
+ * CodexUsageData schema
+ */
+export interface CodexUsageData {
+  data: unknown;
+  message: string;
+  success: boolean;
+  upstream_status: number;
+}
+
+export type CompactBarDTOEventsAnyOf = {[key: string]: number[]};
 
 /**
  * @nullable
@@ -153,7 +659,7 @@ export interface CompactBarDTO {
   events?: CompactBarDTOEvents;
 }
 
-export type CompactPageDTOBarsAnyOf = { [key: string]: CompactBarDTO };
+export type CompactPageDTOBarsAnyOf = {[key: string]: CompactBarDTO};
 
 /**
  * @nullable
@@ -200,20 +706,134 @@ export interface CompactPageDTO {
 }
 
 /**
+ * CompletionResponse schema
+ */
+export interface CompletionResponse {
+  /** @nullable */
+  choices: unknown[] | null;
+  created: number;
+  id: string;
+  model: string;
+  object: string;
+  usage: CompletionUsage;
+}
+
+/**
  * ContactRequest schema
  */
 export interface ContactRequest {
   /** @maxLength 254 */
   email: string;
   /**
-   * @minLength 10
-   * @maxLength 5000
-   */
+     * @minLength 10
+     * @maxLength 5000
+     */
   message: string;
   /** @maxLength 100 */
   name: string;
   /** @maxLength 200 */
   subject: string;
+}
+
+export type ContainerConfigEnvVariablesAnyOf = {[key: string]: string};
+
+/**
+ * @nullable
+ */
+export type ContainerConfigEnvVariables = ContainerConfigEnvVariablesAnyOf | null;
+
+export type ContainerConfigSecretEnvVariablesAnyOf = {[key: string]: string};
+
+/**
+ * @nullable
+ */
+export type ContainerConfigSecretEnvVariables = ContainerConfigSecretEnvVariablesAnyOf | null;
+
+export interface ContainerConfig {
+  /** @nullable */
+  args?: string[] | null;
+  /** @nullable */
+  entrypoint?: string[] | null;
+  /** @nullable */
+  env_variables?: ContainerConfigEnvVariables;
+  replica_count: number;
+  /** @nullable */
+  secret_env_variables?: ContainerConfigSecretEnvVariables;
+  traffic_port?: number;
+}
+
+export interface ContainerEventItem {
+  message: string;
+  time: number;
+}
+
+export interface ContainerDetailResponse {
+  brand_name: string;
+  container_id: string;
+  created_at: number;
+  deployment_id: string;
+  device_id: string;
+  /** @nullable */
+  events: ContainerEventItem[] | null;
+  gpus_per_container: number;
+  hardware: string;
+  public_url: string;
+  status: string;
+  uptime_percent: number;
+}
+
+export interface ContainerItem {
+  brand_name: string;
+  container_id: string;
+  created_at: number;
+  device_id: string;
+  /** @nullable */
+  events: ContainerEventItem[] | null;
+  gpus_per_container: number;
+  hardware: string;
+  public_url: string;
+  status: string;
+  uptime_percent: number;
+}
+
+export interface ContainerListResponse {
+  /** @nullable */
+  containers: ContainerItem[] | null;
+  total: number;
+}
+
+export interface CopyChannelData {
+  id: number;
+}
+
+/**
+ * CreateCustomOAuthProviderRequest schema
+ */
+export interface CreateCustomOAuthProviderRequest {
+  access_denied_message: string;
+  access_policy: string;
+  auth_style: number;
+  authorization_endpoint: string;
+  client_id: string;
+  client_secret: string;
+  display_name_field: string;
+  email_field: string;
+  enabled: boolean;
+  icon: string;
+  name: string;
+  scopes: string;
+  slug: string;
+  token_endpoint: string;
+  user_id_field: string;
+  user_info_endpoint: string;
+  username_field: string;
+  well_known: string;
+}
+
+export interface CreateDeploymentResponse {
+  deployment_id: string;
+  message: string;
+  status: string;
 }
 
 /**
@@ -273,6 +893,61 @@ export interface CustomOAuthInfo {
   slug: string;
 }
 
+export interface CustomOAuthProviderResponse {
+  access_denied_message: string;
+  access_policy: string;
+  auth_style: number;
+  authorization_endpoint: string;
+  client_id: string;
+  display_name_field: string;
+  email_field: string;
+  enabled: boolean;
+  icon: string;
+  id: number;
+  name: string;
+  scopes: string;
+  slug: string;
+  token_endpoint: string;
+  user_id_field: string;
+  user_info_endpoint: string;
+  username_field: string;
+  well_known: string;
+}
+
+export type DecisionsResponseAnswersAnyOf = {[key: string]: unknown};
+
+/**
+ * @nullable
+ */
+export type DecisionsResponseAnswers = DecisionsResponseAnswersAnyOf | null;
+
+export interface DecisionsUsage {
+  /** @nullable */
+  input_tokens: number | null;
+  /** @nullable */
+  output_tokens: number | null;
+}
+
+/**
+ * DecisionsResponse schema
+ */
+export interface DecisionsResponse {
+  /** @nullable */
+  answers: DecisionsResponseAnswers;
+  model: string;
+  usage: DecisionsUsage;
+}
+
+export interface DeleteDeploymentResponse {
+  deployment_id: string;
+  message: string;
+  status: string;
+}
+
+export interface DeletedCountData {
+  deleted: number;
+}
+
 export interface DeloPayPayData {
   pay_link: string;
 }
@@ -283,6 +958,164 @@ export interface DeloPayPayData {
 export interface DeloPayPayRequest {
   amount: number;
   payment_method: string;
+}
+
+export type DeploymentContainerConfigEnvVariablesAnyOf = {[key: string]: unknown};
+
+/**
+ * @nullable
+ */
+export type DeploymentContainerConfigEnvVariables = DeploymentContainerConfigEnvVariablesAnyOf | null;
+
+export interface DeploymentContainerConfig {
+  /** @nullable */
+  entrypoint: string[] | null;
+  /** @nullable */
+  env_variables: DeploymentContainerConfigEnvVariables;
+  image_url: string;
+  traffic_port: number;
+}
+
+export interface DeploymentLocation {
+  id: number;
+  iso2: string;
+  name: string;
+}
+
+export interface DeploymentResourceConfig {
+  cpu: string;
+  gpu: string;
+  memory: string;
+}
+
+export interface DeploymentDetailResponse {
+  amount_paid: number;
+  brand_name: string;
+  completed_percent: number;
+  compute_minutes_remaining: number;
+  compute_minutes_served: number;
+  container_config: DeploymentContainerConfig;
+  created_at: number;
+  deployment_name: string;
+  description: string;
+  gpus_per_container: number;
+  hardware_id: number;
+  hardware_name: string;
+  id: string;
+  instance_count: number;
+  /** @nullable */
+  locations: DeploymentLocation[] | null;
+  model_name: string;
+  model_version: string;
+  resource_config: DeploymentResourceConfig;
+  status: string;
+  total_containers: number;
+  total_gpus: number;
+  updated_at: number;
+}
+
+export interface DeploymentItem {
+  brand_name: string;
+  completed_percent: number;
+  compute_minutes_remaining: number;
+  compute_minutes_served: number;
+  container_name: string;
+  created_at: number;
+  deployment_name: string;
+  description: string;
+  hardware_info: string;
+  hardware_name: string;
+  hardware_quantity: number;
+  id: string;
+  instance_count: number;
+  model_name: string;
+  model_version: string;
+  provider: string;
+  resource_config: DeploymentResourceConfig;
+  status: string;
+  time_remaining: string;
+  time_remaining_minutes: number;
+  type: string;
+  updated_at: number;
+}
+
+export type DeploymentListResponseStatusCountsAnyOf = {[key: string]: number};
+
+/**
+ * @nullable
+ */
+export type DeploymentListResponseStatusCounts = DeploymentListResponseStatusCountsAnyOf | null;
+
+export interface DeploymentListResponse {
+  /** @nullable */
+  items: DeploymentItem[] | null;
+  page: number;
+  page_size: number;
+  /** @nullable */
+  status_counts: DeploymentListResponseStatusCounts;
+  total: number;
+}
+
+export interface RegistryConfig {
+  image_url: string;
+  registry_secret?: string;
+  registry_username?: string;
+}
+
+/**
+ * DeploymentRequest schema
+ */
+export interface DeploymentRequest {
+  container_config: ContainerConfig;
+  duration_hours: number;
+  gpus_per_container: number;
+  hardware_id: number;
+  /** @nullable */
+  location_ids: number[] | null;
+  registry_config: RegistryConfig;
+  resource_private_name: string;
+}
+
+export interface DeploymentSearchResponse {
+  /** @nullable */
+  items: DeploymentItem[] | null;
+  page: number;
+  page_size: number;
+  total: number;
+}
+
+export interface DeploymentSettingsResponse {
+  can_connect: boolean;
+  configured: boolean;
+  enabled: boolean;
+  provider: string;
+}
+
+export interface DeploymentStatusResponse {
+  deployment_id: string;
+  status: string;
+}
+
+export type DifferenceItemConfidenceAnyOf = {[key: string]: boolean};
+
+/**
+ * @nullable
+ */
+export type DifferenceItemConfidence = DifferenceItemConfidenceAnyOf | null;
+
+export type DifferenceItemUpstreamsAnyOf = {[key: string]: unknown};
+
+/**
+ * @nullable
+ */
+export type DifferenceItemUpstreams = DifferenceItemUpstreamsAnyOf | null;
+
+export interface DifferenceItem {
+  /** @nullable */
+  confidence: DifferenceItemConfidence;
+  current: unknown;
+  /** @nullable */
+  upstreams: DifferenceItemUpstreams;
 }
 
 export interface DigistorePayData {
@@ -297,14 +1130,193 @@ export interface DigistorePayRequest {
   payment_method: string;
 }
 
+export interface DiskCacheInfo {
+  exists: boolean;
+  file_count: number;
+  path: string;
+  total_size: number;
+}
+
+export interface DiskCacheStats {
+  active_disk_files: number;
+  active_memory_buffers: number;
+  current_disk_usage_bytes: number;
+  current_memory_usage_bytes: number;
+  disk_cache_hits: number;
+  disk_cache_max_bytes: number;
+  disk_cache_threshold_bytes: number;
+  memory_cache_hits: number;
+}
+
+export interface DiskSpaceInfo {
+  /**
+     * @minimum 0
+     * @maximum 18446744073709552000
+     */
+  free: number;
+  /**
+     * @minimum 0
+     * @maximum 18446744073709552000
+     */
+  total: number;
+  /**
+     * @minimum 0
+     * @maximum 18446744073709552000
+     */
+  used: number;
+  used_percent: number;
+}
+
+export interface EmbeddingResponseItem {
+  /** @nullable */
+  embedding: number[] | null;
+  index: number;
+  object: string;
+}
+
+export interface OutputTokenDetails {
+  audio_tokens: number;
+  image_tokens: number;
+  reasoning_tokens: number;
+  text_tokens: number;
+}
+
+export interface InputTokenDetails {
+  audio_tokens: number;
+  cache_creation_input_tokens?: number;
+  cache_write_tokens?: number;
+  cache_write_tokens_details?: CacheWriteTokenDetails;
+  cached_creation_tokens?: number;
+  cached_tokens: number;
+  cached_tokens_details?: CachedTokenDetails;
+  image_tokens: number;
+  text_tokens: number;
+}
+
+export interface Usage {
+  billing_usage?: BillingUsage;
+  claude_cache_creation_1_h_tokens: number;
+  claude_cache_creation_5_m_tokens: number;
+  completion_tokens: number;
+  completion_tokens_details: OutputTokenDetails;
+  cost?: unknown;
+  input_tokens: number;
+  input_tokens_details: InputTokenDetails;
+  output_tokens: number;
+  output_tokens_details?: OutputTokenDetails;
+  prompt_cache_hit_tokens?: number;
+  prompt_tokens: number;
+  prompt_tokens_details: InputTokenDetails;
+  total_tokens: number;
+  usage_semantic?: string;
+  usage_source?: string;
+}
+
+/**
+ * EmbeddingResponse schema
+ */
+export interface EmbeddingResponse {
+  /** @nullable */
+  data: EmbeddingResponseItem[] | null;
+  model: string;
+  object: string;
+  usage?: Usage;
+}
+
 export interface EndpointInfo {
   method: string;
   path: string;
 }
 
+export interface EpayPayResponse {
+  params: unknown;
+  url: string;
+}
+
+/**
+ * EpayRequest schema
+ */
+export interface EpayRequest {
+  amount: number;
+  payment_method: string;
+}
+
+/**
+ * ExtendDurationRequest schema
+ */
+export interface ExtendDurationRequest {
+  duration_hours: number;
+}
+
 export interface FAQEntry {
   answer: string;
   question: string;
+}
+
+/**
+ * FetchCustomOAuthDiscoveryRequest schema
+ */
+export interface FetchCustomOAuthDiscoveryRequest {
+  issuer_url: string;
+  well_known_url: string;
+}
+
+export type FetchDiscoveryDataDiscoveryAnyOf = {[key: string]: unknown};
+
+/**
+ * @nullable
+ */
+export type FetchDiscoveryDataDiscovery = FetchDiscoveryDataDiscoveryAnyOf | null;
+
+export interface FetchDiscoveryData {
+  /** @nullable */
+  discovery: FetchDiscoveryDataDiscovery;
+  well_known_url: string;
+}
+
+export interface UpstreamDTO {
+  base_url: string;
+  endpoint: string;
+  id?: number;
+  name: string;
+}
+
+/**
+ * FetchUpstreamRatiosRequest schema
+ */
+export interface FetchUpstreamRatiosRequest {
+  /** @nullable */
+  channel_ids: number[] | null;
+  include_unchanged: boolean;
+  timeout: number;
+  /** @nullable */
+  upstreams: UpstreamDTO[] | null;
+}
+
+export type FetchUpstreamRatiosResultDifferencesAnyOf = {[key: string]: {[key: string]: DifferenceItem}};
+
+/**
+ * @nullable
+ */
+export type FetchUpstreamRatiosResultDifferences = FetchUpstreamRatiosResultDifferencesAnyOf | null;
+
+export interface TestResult {
+  error?: string;
+  name: string;
+  status: string;
+}
+
+export interface FetchUpstreamRatiosResult {
+  /** @nullable */
+  differences: FetchUpstreamRatiosResultDifferences;
+  prices: unknown;
+  /** @nullable */
+  test_results: TestResult[] | null;
+}
+
+export interface FixAbilityData {
+  fails: number;
+  success: number;
 }
 
 export interface FlowQuotaData {
@@ -334,6 +1346,68 @@ export interface FreemiusPayRequest {
   payment_method: string;
 }
 
+/**
+ * GeminiModelList schema
+ */
+export interface GeminiModelList {
+  models: unknown;
+  nextPageToken: unknown;
+}
+
+export interface GeminiUsageMetadata {
+  billing_usage?: BillingUsage;
+  cachedContentTokenCount: number;
+  candidatesTokenCount: number;
+  /** @nullable */
+  candidatesTokensDetails: GeminiPromptTokensDetails[] | null;
+  promptTokenCount: number;
+  /** @nullable */
+  promptTokensDetails: GeminiPromptTokensDetails[] | null;
+  thoughtsTokenCount: number;
+  toolUsePromptTokenCount: number;
+  /** @nullable */
+  toolUsePromptTokensDetails: GeminiPromptTokensDetails[] | null;
+  totalTokenCount: number;
+}
+
+export type GetAllChannelsDataTypeCountsAnyOf = {[key: string]: number};
+
+/**
+ * @nullable
+ */
+export type GetAllChannelsDataTypeCounts = GetAllChannelsDataTypeCountsAnyOf | null;
+
+export interface GetAllChannelsData {
+  /** @nullable */
+  items: Channel[] | null;
+  page: number;
+  page_size: number;
+  total: number;
+  /** @nullable */
+  type_counts: GetAllChannelsDataTypeCounts;
+}
+
+export interface GrantDiscordQuotaData {
+  ip_duplicate?: boolean;
+  linked: boolean;
+  user_id: number;
+  user_mismatch?: boolean;
+}
+
+/**
+ * GrantDiscordQuotaRequest schema
+ */
+export interface GrantDiscordQuotaRequest {
+  check_ip_unique?: boolean;
+  discord_id: string;
+  dry_run?: boolean;
+  expected_user_id?: number;
+  granted_by?: string;
+  quota: number;
+  reason?: string;
+  source?: string;
+}
+
 export interface GroupDataPolicy {
   onward_unvetted: boolean;
   prompts: string;
@@ -354,6 +1428,55 @@ export interface GroupResult {
   success_rate: number;
   /** @nullable */
   uptime_percent?: number | null;
+}
+
+/**
+ * GuestTokenLimitsRequest schema
+ */
+export interface GuestTokenLimitsRequest {
+  /** Full guest token key, with or without the sk- prefix */
+  key: string;
+  /** Comma-separated model names the guest token may call */
+  model_limits: string;
+}
+
+export interface HardwareType {
+  available: boolean;
+  available_count?: number;
+  brand_name?: string;
+  cpu?: string;
+  description?: string;
+  gpu_memory: number;
+  gpu_type: string;
+  hourly_rate: number;
+  id: number;
+  max_gpus: number;
+  memory?: number;
+  name: string;
+  storage?: number;
+}
+
+export interface HardwareTypesResponse {
+  /** @nullable */
+  hardware_types: HardwareType[] | null;
+  total: number;
+  total_available: number;
+}
+
+export interface ImageData {
+  b64_json: string;
+  revised_prompt: string;
+  seed?: number;
+  url: string;
+}
+
+/**
+ * ImageGenerationResponse schema
+ */
+export interface ImageGenerationResponse {
+  created: number;
+  /** @nullable */
+  data: ImageData[] | null;
 }
 
 export interface ImageParamRange {
@@ -408,6 +1531,76 @@ export interface InvitedUser {
   username: string;
 }
 
+export interface KeyStatus {
+  disabled_time?: number;
+  index: number;
+  key_preview: string;
+  reason?: string;
+  status: number;
+}
+
+export interface LanePromptCapacityRow {
+  channel_id: number;
+  channel_name: string;
+  proven_tokens: number;
+  rejects_from: number;
+  status: number;
+}
+
+export interface LiteLLMModelDetail {
+  /** @nullable */
+  cache_read_input_token_cost?: number | null;
+  /** @nullable */
+  input_cost_per_token?: number | null;
+  /** @nullable */
+  max_input_tokens?: number | null;
+  /** @nullable */
+  max_output_tokens?: number | null;
+  mode: string;
+  /** @nullable */
+  output_cost_per_token?: number | null;
+  supports_function_calling: boolean;
+  supports_pdf_input: boolean;
+  supports_reasoning: boolean;
+  supports_vision: boolean;
+}
+
+export interface LiteLLMParams {
+  model: string;
+}
+
+export interface LiteLLMModelInfo {
+  litellm_params: LiteLLMParams;
+  model_info: LiteLLMModelDetail;
+  model_name: string;
+}
+
+/**
+ * LiteLLMModelInfoList schema
+ */
+export interface LiteLLMModelInfoList {
+  /** @nullable */
+  data: LiteLLMModelInfo[] | null;
+}
+
+export interface Location {
+  available?: number;
+  country?: string;
+  description?: string;
+  id: number;
+  iso2?: string;
+  latitude?: number;
+  longitude?: number;
+  name: string;
+  region?: string;
+}
+
+export interface LocationsListResponse {
+  /** @nullable */
+  locations: Location[] | null;
+  total: number;
+}
+
 export interface Log {
   channel: number;
   channel_name: string;
@@ -442,6 +1635,32 @@ export interface LogByRequestData {
   use_time: number;
 }
 
+export interface LogCleanupResult {
+  deleted_count: number;
+  /** @nullable */
+  failed_files: string[] | null;
+  freed_bytes: number;
+}
+
+export interface LogFileInfo {
+  mod_time: string;
+  name: string;
+  size: number;
+}
+
+export interface LogFilesResponse {
+  enabled: boolean;
+  file_count: number;
+  /** @nullable */
+  files: LogFileInfo[] | null;
+  log_dir: string;
+  /** @nullable */
+  newest_time?: string | null;
+  /** @nullable */
+  oldest_time?: string | null;
+  total_size: number;
+}
+
 export interface LogStatData {
   quota: number;
   rpm: number;
@@ -468,9 +1687,93 @@ export interface LoginRequest {
   username: string;
 }
 
+/**
+ * ManageRequest schema
+ */
+export interface ManageRequest {
+  action: string;
+  /** @nullable */
+  groups: string[] | null;
+  id: number;
+  mode: string;
+  value: number;
+}
+
+export interface RewardIpCheckData {
+  cleared: boolean;
+  earlier_accounts: number;
+  earlier_rewarded: number;
+  earlier_same_email: number;
+}
+
+export interface ManageUserData {
+  reward_ip?: RewardIpCheckData;
+  role: number;
+  status: number;
+}
+
+export interface MemoryStats {
+  /**
+     * @minimum 0
+     * @maximum 18446744073709552000
+     */
+  alloc: number;
+  /**
+     * @minimum 0
+     * @maximum 4294967295
+     */
+  num_gc: number;
+  num_goroutine: number;
+  /**
+     * @minimum 0
+     * @maximum 18446744073709552000
+     */
+  sys: number;
+  /**
+     * @minimum 0
+     * @maximum 18446744073709552000
+     */
+  total_alloc: number;
+}
+
 export interface MessageResponse {
   message: string;
   success: boolean;
+}
+
+export interface Midjourney {
+  action: string;
+  buttons: string;
+  channel_id: number;
+  code: number;
+  description: string;
+  fail_reason: string;
+  finish_time: number;
+  id: number;
+  image_url: string;
+  mj_id: string;
+  progress: string;
+  prompt: string;
+  prompt_en: string;
+  properties: string;
+  quota: number;
+  start_time: number;
+  state: string;
+  status: string;
+  submit_time: number;
+  user_id: number;
+  video_url: string;
+  video_urls: string;
+}
+
+/**
+ * MidjourneyResponse schema
+ */
+export interface MidjourneyResponse {
+  code: number;
+  description: string;
+  properties: unknown;
+  result: string;
 }
 
 export interface ModelHistoryModel {
@@ -493,15 +1796,12 @@ export interface ModelHistorySeries {
   points: ModelHistoryPoint[];
 }
 
-export type ModelMetadataDefaultParametersAnyOf = {
-  [key: string]: number | null;
-};
+export type ModelMetadataDefaultParametersAnyOf = {[key: string]: number | null};
 
 /**
  * @nullable
  */
-export type ModelMetadataDefaultParameters =
-  ModelMetadataDefaultParametersAnyOf | null;
+export type ModelMetadataDefaultParameters = ModelMetadataDefaultParametersAnyOf | null;
 
 export interface ModelMetadata {
   /** @nullable */
@@ -518,6 +1818,8 @@ export interface ModelMetadata {
   isModerated?: boolean;
   isReasoning?: boolean;
   knowledgeCutoff?: string;
+  listInputPrice?: number;
+  listOutputPrice?: number;
   maxInputTokens?: number;
   maxOutputTokens?: number;
   mode?: string;
@@ -586,6 +1888,15 @@ export interface ModelRankingResponse {
   total_tokens: number;
 }
 
+export interface ModelSquareOrder {
+  /** @nullable */
+  recommended: string[] | null;
+  /** @nullable */
+  requests: string[] | null;
+  /** @nullable */
+  tokens: string[] | null;
+}
+
 export interface SuccessRatePoint {
   success_rate: number;
   ts: number;
@@ -602,6 +1913,49 @@ export interface ModelSummary {
   recent_success_series?: SuccessRatePoint[] | null;
   request_count: number;
   success_rate: number;
+}
+
+/**
+ * ModerationResponse schema
+ */
+export interface ModerationResponse {
+  id: string;
+  model: string;
+  /** @nullable */
+  results: unknown[] | null;
+}
+
+export interface Monitor {
+  group?: string;
+  name: string;
+  status: number;
+  uptime: number;
+}
+
+/**
+ * MultiKeyManageRequest schema
+ */
+export interface MultiKeyManageRequest {
+  action: string;
+  channel_id: number;
+  /** @nullable */
+  key_index?: number | null;
+  page?: number;
+  page_size?: number;
+  /** @nullable */
+  status?: number | null;
+}
+
+export interface MultiKeyStatusResponse {
+  auto_disabled_count: number;
+  enabled_count: number;
+  /** @nullable */
+  keys: KeyStatus[] | null;
+  manual_disabled_count: number;
+  page: number;
+  page_size: number;
+  total: number;
+  total_pages: number;
 }
 
 export interface NotifyEventData {
@@ -658,9 +2012,9 @@ export interface NotifySubscriptionRequest {
   /** Preferred locale for push payload text (max 16 chars) */
   locale?: string;
   /**
-   * Topics to subscribe to; concrete names or single-wildcard patterns
-   * @nullable
-   */
+     * Topics to subscribe to; concrete names or single-wildcard patterns
+     * @nullable
+     */
   topics: string[] | null;
 }
 
@@ -743,6 +2097,37 @@ export interface OAuthExchangeRequest {
 }
 
 /**
+ * OllamaModelRequest schema
+ */
+export interface OllamaModelRequest {
+  channel_id: number;
+  model_name: string;
+}
+
+export interface OllamaVersionData {
+  version: string;
+}
+
+/**
+ * OpenAIModelList schema
+ */
+export interface OpenAIModelList {
+  data: unknown;
+  object: string;
+}
+
+export interface OpenAIModels {
+  context_length?: number;
+  created: number;
+  id: string;
+  max_output_tokens?: number;
+  object: string;
+  owned_by: string;
+  /** @nullable */
+  supported_endpoint_types: string[] | null;
+}
+
+/**
  * OpenAISubscriptionResponse schema
  */
 export interface OpenAISubscriptionResponse {
@@ -752,6 +2137,27 @@ export interface OpenAISubscriptionResponse {
   object: string;
   soft_limit_usd: number;
   system_hard_limit_usd: number;
+}
+
+/**
+ * OpenAIUsageResponse schema
+ */
+export interface OpenAIUsageResponse {
+  object: string;
+  total_usage: number;
+}
+
+export interface Option {
+  key: string;
+  value: string;
+}
+
+/**
+ * OptionUpdateRequest schema
+ */
+export interface OptionUpdateRequest {
+  key: string;
+  value: unknown;
 }
 
 export interface OwnPurposeObjectionData {
@@ -842,6 +2248,111 @@ export interface PasswordResetRequest {
   token: string;
 }
 
+export interface PatchChannel {
+  /** @nullable */
+  auto_ban: number | null;
+  balance: number;
+  balance_detail?: ChannelBalanceDetail;
+  balance_updated_time: number;
+  /** @nullable */
+  base_url: string | null;
+  channel_info: ChannelInfo;
+  created_time: number;
+  group: string;
+  /** @nullable */
+  header_override: string | null;
+  id: number;
+  key: string;
+  /** @nullable */
+  key_mode: string | null;
+  /** @nullable */
+  model_mapping: string | null;
+  models: string;
+  /** @nullable */
+  multi_key_mode: string | null;
+  name: string;
+  /** @nullable */
+  openai_organization: string | null;
+  other: string;
+  other_info: string;
+  /** @nullable */
+  param_override: string | null;
+  /** @nullable */
+  priority: number | null;
+  /**
+     * @maxLength 1024
+     * @nullable
+     */
+  remark: string | null;
+  response_time: number;
+  /** @nullable */
+  setting: string | null;
+  settings: string;
+  status: number;
+  /** @nullable */
+  status_code_mapping: string | null;
+  /** @nullable */
+  tag: string | null;
+  /** @nullable */
+  test_model: string | null;
+  test_time: number;
+  type: number;
+  used_quota: number;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  weight: number | null;
+  /** @nullable */
+  workflow_templates: string | null;
+}
+
+/**
+ * PaymentComplianceRequest schema
+ */
+export interface PaymentComplianceRequest {
+  confirmed: boolean;
+}
+
+export interface PerformanceConfig {
+  disk_cache_enabled: boolean;
+  disk_cache_max_size_mb: number;
+  disk_cache_path: string;
+  disk_cache_threshold_mb: number;
+  is_running_in_container: boolean;
+  monitor_cpu_threshold: number;
+  monitor_disk_threshold: number;
+  monitor_enabled: boolean;
+  monitor_memory_threshold: number;
+}
+
+export interface PerformanceStats {
+  cache_stats: DiskCacheStats;
+  config: PerformanceConfig;
+  disk_cache_info: DiskCacheInfo;
+  disk_space_info: DiskSpaceInfo;
+  memory_stats: MemoryStats;
+}
+
+export interface PrefillGroup {
+  created_time: number;
+  description?: string;
+  id: number;
+  /** @nullable */
+  items: string | null;
+  name: string;
+  type: string;
+  updated_time: number;
+}
+
+export interface PriceBreakdown {
+  compute_cost: number;
+  hourly_rate: number;
+  network_cost?: number;
+  storage_cost?: number;
+  total_cost: number;
+}
+
 export interface PriceDrop {
   completion_ratio: number;
   day: string;
@@ -857,6 +2368,29 @@ export interface PriceDropsResponse {
   drops: PriceDrop[];
 }
 
+/**
+ * PriceEstimationRequest schema
+ */
+export interface PriceEstimationRequest {
+  currency: string;
+  duration_hours: number;
+  duration_qty: number;
+  duration_type: string;
+  gpus_per_container: number;
+  hardware_id: number;
+  hardware_qty: number;
+  /** @nullable */
+  location_ids: number[] | null;
+  replica_count: number;
+}
+
+export interface PriceEstimationResponse {
+  currency: string;
+  estimated_cost: number;
+  estimation_valid: boolean;
+  price_breakdown: PriceBreakdown;
+}
+
 export interface PricingCatalogCounts {
   free: number;
   models: number;
@@ -864,15 +2398,12 @@ export interface PricingCatalogCounts {
   vendors: number;
 }
 
-export type PricingCatalogDataSupportedEndpointAnyOf = {
-  [key: string]: EndpointInfo;
-};
+export type PricingCatalogDataSupportedEndpointAnyOf = {[key: string]: EndpointInfo};
 
 /**
  * @nullable
  */
-export type PricingCatalogDataSupportedEndpoint =
-  PricingCatalogDataSupportedEndpointAnyOf | null;
+export type PricingCatalogDataSupportedEndpoint = PricingCatalogDataSupportedEndpointAnyOf | null;
 
 export interface PricingCatalogModel {
   /** @nullable */
@@ -926,13 +2457,11 @@ export interface PricingCatalogData {
   vendors: PricingVendor[];
 }
 
-export type PricingCatalogDetailGridPricingItem = { [key: string]: unknown };
+export type PricingCatalogDetailGridPricingItem = {[key: string]: unknown};
 
-export type PricingCatalogDetailGroupProviders = {
-  [key: string]: GroupDataPolicy;
-};
+export type PricingCatalogDetailGroupProviders = {[key: string]: GroupDataPolicy};
 
-export type PricingCatalogDetailGroupRatio = { [key: string]: number };
+export type PricingCatalogDetailGroupRatio = {[key: string]: number};
 
 /**
  * PricingCatalogDetail schema
@@ -986,11 +2515,82 @@ export interface PricingCatalogDetail {
   vendor_id: number;
 }
 
-export type PricingModelGroupsDataGroupProviders = {
-  [key: string]: GroupDataPolicy;
-};
+export type PricingDataGroupRatioAnyOf = {[key: string]: number};
 
-export type PricingModelGroupsDataGroupRatio = { [key: string]: number };
+/**
+ * @nullable
+ */
+export type PricingDataGroupRatio = PricingDataGroupRatioAnyOf | null;
+
+export type PricingDataSupportedEndpointAnyOf = {[key: string]: EndpointInfo};
+
+/**
+ * @nullable
+ */
+export type PricingDataSupportedEndpoint = PricingDataSupportedEndpointAnyOf | null;
+
+export type PricingDataUsableGroupAnyOf = {[key: string]: string};
+
+/**
+ * @nullable
+ */
+export type PricingDataUsableGroup = PricingDataUsableGroupAnyOf | null;
+
+export interface PricingModel {
+  /** @nullable */
+  audio_completion_ratio?: number | null;
+  /** @nullable */
+  audio_ratio?: number | null;
+  billing_expr?: string;
+  billing_mode?: string;
+  /** @nullable */
+  cache_ratio?: number | null;
+  completion_ratio: number;
+  /** @nullable */
+  create_cache_ratio?: number | null;
+  created_time?: number;
+  description?: string;
+  enable_groups: string[];
+  grid_pricing?: unknown;
+  icon?: string;
+  /** @nullable */
+  image_ratio?: number | null;
+  is_free: boolean;
+  metadata: string;
+  model_name: string;
+  model_price: number;
+  model_ratio: number;
+  online: boolean;
+  owner_by: string;
+  pricing_version?: string;
+  quota_type: number;
+  /** @nullable */
+  supported_endpoint_types: string[] | null;
+  tags?: string;
+  vendor_id?: number;
+}
+
+/**
+ * PricingData schema
+ */
+export interface PricingData {
+  auto_groups: string[];
+  data: PricingModel[];
+  /** @nullable */
+  group_ratio: PricingDataGroupRatio;
+  model_order: ModelSquareOrder;
+  show_original_price: boolean;
+  success: boolean;
+  /** @nullable */
+  supported_endpoint: PricingDataSupportedEndpoint;
+  /** @nullable */
+  usable_group: PricingDataUsableGroup;
+  vendors: PricingVendor[];
+}
+
+export type PricingModelGroupsDataGroupProviders = {[key: string]: GroupDataPolicy};
+
+export type PricingModelGroupsDataGroupRatio = {[key: string]: number};
 
 /**
  * PricingModelGroupsData schema
@@ -1030,9 +2630,9 @@ export interface ProviderConsentGrantData {
  */
 export interface ProviderConsentGrantRequest {
   /**
-   * @nullable
-   * @items.maxLength 500
-   */
+     * @nullable
+     * @items.maxLength 500
+     */
   aliases: string[] | null;
   /** @maxLength 16 */
   locale: string;
@@ -1042,12 +2642,12 @@ export interface ProviderConsentGrantRequest {
   text: string;
 }
 
-export type ProviderConsentItemStatus =
-  (typeof ProviderConsentItemStatus)[keyof typeof ProviderConsentItemStatus];
+export type ProviderConsentItemStatus = typeof ProviderConsentItemStatus[keyof typeof ProviderConsentItemStatus];
+
 
 export const ProviderConsentItemStatus = {
-  given: "given",
-  missing: "missing",
+  given: 'given',
+  missing: 'missing',
 } as const;
 
 export interface ProviderConsentModelItem {
@@ -1242,12 +2842,22 @@ export interface ReferralCommissionWithUser {
   top_up_id: number;
 }
 
-export type RegisterRequestCustomerType =
-  (typeof RegisterRequestCustomerType)[keyof typeof RegisterRequestCustomerType];
+export interface RefreshCodexData {
+  account_id: string;
+  channel_id: number;
+  channel_name: string;
+  channel_type: number;
+  email: string;
+  expires_at: string;
+  last_refresh: string;
+}
+
+export type RegisterRequestCustomerType = typeof RegisterRequestCustomerType[keyof typeof RegisterRequestCustomerType];
+
 
 export const RegisterRequestCustomerType = {
-  consumer: "consumer",
-  business: "business",
+  consumer: 'consumer',
+  business: 'business',
 } as const;
 
 /**
@@ -1259,9 +2869,9 @@ export interface RegisterRequest {
   /** @maxLength 50 */
   email?: string;
   /**
-   * @minLength 8
-   * @maxLength 72
-   */
+     * @minLength 8
+     * @maxLength 72
+     */
   password: string;
   /** @maxLength 16 */
   terms_locale?: string;
@@ -1274,12 +2884,59 @@ export interface RegisterRequest {
   verification_code?: string;
 }
 
+export type RelayNotImplementedErrorError = {
+  message: string;
+  type: string;
+};
+
+/**
+ * RelayNotImplementedError schema
+ */
+export interface RelayNotImplementedError {
+  error: RelayNotImplementedErrorError;
+}
+
+export interface RerankResponseResult {
+  document?: unknown;
+  index: number;
+  relevance_score: number;
+}
+
+/**
+ * RerankResponse schema
+ */
+export interface RerankResponse {
+  /** @nullable */
+  results: RerankResponseResult[] | null;
+  usage: Usage;
+}
+
 /**
  * Response_Array-controller.ComponentDTO schema
  */
 export interface ResponseArrayControllerComponentDTO {
   /** @nullable */
   data: ComponentDTO[] | null;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_Array-controller.EventDTO schema
+ */
+export interface ResponseArrayControllerEventDTO {
+  /** @nullable */
+  data: EventDTO[] | null;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_Array-controller.LanePromptCapacityRow schema
+ */
+export interface ResponseArrayControllerLanePromptCapacityRow {
+  /** @nullable */
+  data: LanePromptCapacityRow[] | null;
   message: string;
   success: boolean;
 }
@@ -1301,36 +2958,6 @@ export interface ResponseArrayControllerStatusBarDataDTO {
   success: boolean;
 }
 
-export interface SubscriptionPlan {
-  /** @nullable */
-  allow_balance_pay: boolean | null;
-  /** @nullable */
-  allow_wallet_overflow: boolean | null;
-  created_at: number;
-  creem_product_id: string;
-  currency: string;
-  custom_seconds: number;
-  downgrade_group: string;
-  duration_unit: string;
-  duration_value: number;
-  enabled: boolean;
-  free_rate_limit_window_pct: number;
-  id: number;
-  max_purchase_per_user: number;
-  nowpayments_plan_id: string;
-  price_amount: number;
-  quota_reset_custom_seconds: number;
-  quota_reset_period: string;
-  sort_order: number;
-  stripe_price_id: string;
-  subtitle: string;
-  title: string;
-  total_amount: number;
-  updated_at: number;
-  upgrade_group: string;
-  waffo_pancake_product_id: string;
-}
-
 export interface SubscriptionPlanDTO {
   estimated_total_usd: number;
   plan: SubscriptionPlan;
@@ -1348,6 +2975,88 @@ export interface ResponseArrayControllerSubscriptionPlanDTO {
 }
 
 /**
+ * Response_Array-dto.CustomOAuthProviderResponse schema
+ */
+export interface ResponseArrayDtoCustomOAuthProviderResponse {
+  /** @nullable */
+  data: CustomOAuthProviderResponse[] | null;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_Array-dto.OpenAIModels schema
+ */
+export interface ResponseArrayDtoOpenAIModels {
+  /** @nullable */
+  data: OpenAIModels[] | null;
+  message: string;
+  success: boolean;
+}
+
+export interface SyncableChannel {
+  base_url: string;
+  id: number;
+  name: string;
+  status: number;
+  type: number;
+}
+
+/**
+ * Response_Array-dto.SyncableChannel schema
+ */
+export interface ResponseArrayDtoSyncableChannel {
+  /** @nullable */
+  data: SyncableChannel[] | null;
+  message: string;
+  success: boolean;
+}
+
+export interface UptimeGroupResult {
+  categoryName: string;
+  /** @nullable */
+  monitors: Monitor[] | null;
+}
+
+/**
+ * Response_Array-dto.UptimeGroupResult schema
+ */
+export interface ResponseArrayDtoUptimeGroupResult {
+  /** @nullable */
+  data: UptimeGroupResult[] | null;
+  message: string;
+  success: boolean;
+}
+
+export interface UserOAuthBindingResponse {
+  provider_icon: string;
+  provider_id: number;
+  provider_name: string;
+  provider_slug: string;
+  provider_user_id: string;
+}
+
+/**
+ * Response_Array-dto.UserOAuthBindingResponse schema
+ */
+export interface ResponseArrayDtoUserOAuthBindingResponse {
+  /** @nullable */
+  data: UserOAuthBindingResponse[] | null;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_Array-model.ChannelDiagnosticStatRow schema
+ */
+export interface ResponseArrayModelChannelDiagnosticStatRow {
+  /** @nullable */
+  data: ChannelDiagnosticStatRow[] | null;
+  message: string;
+  success: boolean;
+}
+
+/**
  * Response_Array-model.FlowQuotaData schema
  */
 export interface ResponseArrayModelFlowQuotaData {
@@ -1358,20 +3067,41 @@ export interface ResponseArrayModelFlowQuotaData {
 }
 
 /**
- * Response_Array-model.QuotaData schema
+ * Response_Array-model.Log schema
  */
-export interface ResponseArrayModelQuotaData {
+export interface ResponseArrayModelLog {
   /** @nullable */
-  data: QuotaData[] | null;
+  data: Log[] | null;
   message: string;
   success: boolean;
 }
 
 /**
- * Response_controller.CompactPageDTO schema
+ * Response_Array-model.Option schema
  */
-export interface ResponseControllerCompactPageDTO {
-  data: CompactPageDTO;
+export interface ResponseArrayModelOption {
+  /** @nullable */
+  data: Option[] | null;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_Array-model.PrefillGroup schema
+ */
+export interface ResponseArrayModelPrefillGroup {
+  /** @nullable */
+  data: PrefillGroup[] | null;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_Array-model.QuotaData schema
+ */
+export interface ResponseArrayModelQuotaData {
+  /** @nullable */
+  data: QuotaData[] | null;
   message: string;
   success: boolean;
 }
@@ -1399,6 +3129,77 @@ export interface UserSubscription {
 export interface SubscriptionSummary {
   plan_title: string;
   subscription: UserSubscription;
+}
+
+/**
+ * Response_Array-model.SubscriptionSummary schema
+ */
+export interface ResponseArrayModelSubscriptionSummary {
+  /** @nullable */
+  data: SubscriptionSummary[] | null;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_Array-string schema
+ */
+export interface ResponseArrayString {
+  /** @nullable */
+  data: string[] | null;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_controller.CompactPageDTO schema
+ */
+export interface ResponseControllerCompactPageDTO {
+  data: CompactPageDTO;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_controller.GetAllChannelsData schema
+ */
+export interface ResponseControllerGetAllChannelsData {
+  data: GetAllChannelsData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_controller.PatchChannel schema
+ */
+export interface ResponseControllerPatchChannel {
+  data: PatchChannel;
+  message: string;
+  success: boolean;
+}
+
+export type SearchChannelsDataTypeCountsAnyOf = {[key: string]: number};
+
+/**
+ * @nullable
+ */
+export type SearchChannelsDataTypeCounts = SearchChannelsDataTypeCountsAnyOf | null;
+
+export interface SearchChannelsData {
+  /** @nullable */
+  items: Channel[] | null;
+  total: number;
+  /** @nullable */
+  type_counts: SearchChannelsDataTypeCounts;
+}
+
+/**
+ * Response_controller.SearchChannelsData schema
+ */
+export interface ResponseControllerSearchChannelsData {
+  data: SearchChannelsData;
+  message: string;
+  success: boolean;
 }
 
 export interface SubscriptionSelfData {
@@ -1454,10 +3255,46 @@ export interface ResponseControllerTokenResponse {
 }
 
 /**
+ * Response_dto.AddChannelResult schema
+ */
+export interface ResponseDtoAddChannelResult {
+  data: AddChannelResult;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.AffinityCacheClearData schema
+ */
+export interface ResponseDtoAffinityCacheClearData {
+  data: AffinityCacheClearData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.ApiResponse schema
+ */
+export interface ResponseDtoApiResponse {
+  data: ApiResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
  * Response_dto.AuthRotationData schema
  */
 export interface ResponseDtoAuthRotationData {
   data: AuthRotationData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.BackupCodesData schema
+ */
+export interface ResponseDtoBackupCodesData {
+  data: BackupCodesData;
   message: string;
   success: boolean;
 }
@@ -1481,6 +3318,15 @@ export interface ResponseDtoBillingPreferenceData {
 }
 
 /**
+ * Response_dto.ChannelKeyData schema
+ */
+export interface ResponseDtoChannelKeyData {
+  data: ChannelKeyData;
+  message: string;
+  success: boolean;
+}
+
+/**
  * Response_dto.CheckinResultData schema
  */
 export interface ResponseDtoCheckinResultData {
@@ -1499,10 +3345,100 @@ export interface ResponseDtoCheckinStatusData {
 }
 
 /**
+ * Response_dto.ClusterNameAvailabilityResponse schema
+ */
+export interface ResponseDtoClusterNameAvailabilityResponse {
+  data: ClusterNameAvailabilityResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.CodexOAuthCompleteData schema
+ */
+export interface ResponseDtoCodexOAuthCompleteData {
+  data: CodexOAuthCompleteData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.CodexOAuthStartData schema
+ */
+export interface ResponseDtoCodexOAuthStartData {
+  data: CodexOAuthStartData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.ContainerDetailResponse schema
+ */
+export interface ResponseDtoContainerDetailResponse {
+  data: ContainerDetailResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.ContainerListResponse schema
+ */
+export interface ResponseDtoContainerListResponse {
+  data: ContainerListResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.CopyChannelData schema
+ */
+export interface ResponseDtoCopyChannelData {
+  data: CopyChannelData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.CreateDeploymentResponse schema
+ */
+export interface ResponseDtoCreateDeploymentResponse {
+  data: CreateDeploymentResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
  * Response_dto.CreemPayData schema
  */
 export interface ResponseDtoCreemPayData {
   data: CreemPayData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.CustomOAuthProviderResponse schema
+ */
+export interface ResponseDtoCustomOAuthProviderResponse {
+  data: CustomOAuthProviderResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.DeleteDeploymentResponse schema
+ */
+export interface ResponseDtoDeleteDeploymentResponse {
+  data: DeleteDeploymentResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.DeletedCountData schema
+ */
+export interface ResponseDtoDeletedCountData {
+  data: DeletedCountData;
   message: string;
   success: boolean;
 }
@@ -1517,10 +3453,100 @@ export interface ResponseDtoDeloPayPayData {
 }
 
 /**
+ * Response_dto.DeploymentDetailResponse schema
+ */
+export interface ResponseDtoDeploymentDetailResponse {
+  data: DeploymentDetailResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.DeploymentItem schema
+ */
+export interface ResponseDtoDeploymentItem {
+  data: DeploymentItem;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.DeploymentListResponse schema
+ */
+export interface ResponseDtoDeploymentListResponse {
+  data: DeploymentListResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.DeploymentSearchResponse schema
+ */
+export interface ResponseDtoDeploymentSearchResponse {
+  data: DeploymentSearchResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.DeploymentSettingsResponse schema
+ */
+export interface ResponseDtoDeploymentSettingsResponse {
+  data: DeploymentSettingsResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.DeploymentStatusResponse schema
+ */
+export interface ResponseDtoDeploymentStatusResponse {
+  data: DeploymentStatusResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
  * Response_dto.DigistorePayData schema
  */
 export interface ResponseDtoDigistorePayData {
   data: DigistorePayData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.EpayPayResponse schema
+ */
+export interface ResponseDtoEpayPayResponse {
+  data: EpayPayResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.FetchDiscoveryData schema
+ */
+export interface ResponseDtoFetchDiscoveryData {
+  data: FetchDiscoveryData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.FetchUpstreamRatiosResult schema
+ */
+export interface ResponseDtoFetchUpstreamRatiosResult {
+  data: FetchUpstreamRatiosResult;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.FixAbilityData schema
+ */
+export interface ResponseDtoFixAbilityData {
+  data: FixAbilityData;
   message: string;
   success: boolean;
 }
@@ -1535,10 +3561,55 @@ export interface ResponseDtoFreemiusPayData {
 }
 
 /**
+ * Response_dto.GrantDiscordQuotaData schema
+ */
+export interface ResponseDtoGrantDiscordQuotaData {
+  data: GrantDiscordQuotaData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.HardwareTypesResponse schema
+ */
+export interface ResponseDtoHardwareTypesResponse {
+  data: HardwareTypesResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.LocationsListResponse schema
+ */
+export interface ResponseDtoLocationsListResponse {
+  data: LocationsListResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
  * Response_dto.LogByRequestData schema
  */
 export interface ResponseDtoLogByRequestData {
   data: LogByRequestData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.LogCleanupResult schema
+ */
+export interface ResponseDtoLogCleanupResult {
+  data: LogCleanupResult;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.LogFilesResponse schema
+ */
+export interface ResponseDtoLogFilesResponse {
+  data: LogFilesResponse;
   message: string;
   success: boolean;
 }
@@ -1562,10 +3633,28 @@ export interface ResponseDtoLoginData {
 }
 
 /**
+ * Response_dto.ManageUserData schema
+ */
+export interface ResponseDtoManageUserData {
+  data: ManageUserData;
+  message: string;
+  success: boolean;
+}
+
+/**
  * Response_dto.MessageResponse schema
  */
 export interface ResponseDtoMessageResponse {
   data: MessageResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.MultiKeyStatusResponse schema
+ */
+export interface ResponseDtoMultiKeyStatusResponse {
+  data: MultiKeyStatusResponse;
   message: string;
   success: boolean;
 }
@@ -1584,6 +3673,15 @@ export interface ResponseDtoNowPaymentsPayData {
  */
 export interface ResponseDtoOAuthExchangeData {
   data: OAuthExchangeData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.OllamaVersionData schema
+ */
+export interface ResponseDtoOllamaVersionData {
+  data: OllamaVersionData;
   message: string;
   success: boolean;
 }
@@ -1635,9 +3733,9 @@ export interface TaskAdminInfo {
 export interface TaskPluginRuntimeInfo {
   api_version: number;
   /**
-   * @minimum 0
-   * @maximum 18446744073709552000
-   */
+     * @minimum 0
+     * @maximum 18446744073709552000
+     */
   generation: number;
   key: string;
   version: string;
@@ -1696,6 +3794,23 @@ export interface ResponseDtoPageDataDtoTaskDto {
   success: boolean;
 }
 
+export type ResponseDtoPageDataModelChannelDiagnosticData = {
+  /** @nullable */
+  items: ChannelDiagnostic[] | null;
+  page: number;
+  page_size: number;
+  total: number;
+};
+
+/**
+ * Response_dto.PageData-model.ChannelDiagnostic schema
+ */
+export interface ResponseDtoPageDataModelChannelDiagnostic {
+  data: ResponseDtoPageDataModelChannelDiagnosticData;
+  message: string;
+  success: boolean;
+}
+
 export type ResponseDtoPageDataModelInvitedUserData = {
   /** @nullable */
   items: InvitedUser[] | null;
@@ -1726,6 +3841,23 @@ export type ResponseDtoPageDataModelLogData = {
  */
 export interface ResponseDtoPageDataModelLog {
   data: ResponseDtoPageDataModelLogData;
+  message: string;
+  success: boolean;
+}
+
+export type ResponseDtoPageDataModelMidjourneyData = {
+  /** @nullable */
+  items: Midjourney[] | null;
+  page: number;
+  page_size: number;
+  total: number;
+};
+
+/**
+ * Response_dto.PageData-model.Midjourney schema
+ */
+export interface ResponseDtoPageDataModelMidjourney {
+  data: ResponseDtoPageDataModelMidjourneyData;
   message: string;
   success: boolean;
 }
@@ -1830,6 +3962,81 @@ export interface ResponseDtoPageDataModelTopUp {
   success: boolean;
 }
 
+export type UserAdminPermissionsAnyOf = {[key: string]: {[key: string]: boolean}};
+
+/**
+ * @nullable
+ */
+export type UserAdminPermissions = UserAdminPermissionsAnyOf | null;
+
+export interface User {
+  /** @nullable */
+  admin_permissions?: UserAdminPermissions;
+  aff_code: string;
+  aff_count: number;
+  aff_history_quota: number;
+  aff_quota: number;
+  created_at: number;
+  creem_customer: string;
+  customer_type: string;
+  customer_type_at: number;
+  discord_id: string;
+  /** @maxLength 20 */
+  display_name: string;
+  /** @maxLength 50 */
+  email: string;
+  github_id: string;
+  google_id: string;
+  group: string;
+  id: number;
+  inviter_id: number;
+  last_login_at: number;
+  linux_do_id: string;
+  oidc_id: string;
+  original_password: string;
+  /**
+     * @minLength 8
+     * @maxLength 128
+     */
+  password: string;
+  quota: number;
+  /** @nullable */
+  referral_commission_percent: number | null;
+  register_ip?: string;
+  /** @maxLength 255 */
+  remark?: string;
+  request_count: number;
+  role: number;
+  setting: string;
+  status: number;
+  stripe_customer: string;
+  telegram_id: string;
+  /** @nullable */
+  topup_bonus_percent: number | null;
+  used_quota: number;
+  /** @maxLength 20 */
+  username: string;
+  verification_code: string;
+  wechat_id: string;
+}
+
+export type ResponseDtoPageDataModelUserData = {
+  /** @nullable */
+  items: User[] | null;
+  page: number;
+  page_size: number;
+  total: number;
+};
+
+/**
+ * Response_dto.PageData-model.User schema
+ */
+export interface ResponseDtoPageDataModelUser {
+  data: ResponseDtoPageDataModelUserData;
+  message: string;
+  success: boolean;
+}
+
 /**
  * Response_dto.PartnerGrantData schema
  */
@@ -1876,6 +4083,15 @@ export interface ResponseDtoPasskeyStatusData {
 }
 
 /**
+ * Response_dto.PerformanceStats schema
+ */
+export interface ResponseDtoPerformanceStats {
+  data: PerformanceStats;
+  message: string;
+  success: boolean;
+}
+
+/**
  * Response_dto.ProviderConsentGrantData schema
  */
 export interface ResponseDtoProviderConsentGrantData {
@@ -1889,6 +4105,15 @@ export interface ResponseDtoProviderConsentGrantData {
  */
 export interface ResponseDtoProviderConsentListData {
   data: ProviderConsentListData;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_dto.RefreshCodexData schema
+ */
+export interface ResponseDtoRefreshCodexData {
+  data: RefreshCodexData;
   message: string;
   success: boolean;
 }
@@ -1927,7 +4152,22 @@ export interface ResponseDtoSetup2FAResponse {
   success: boolean;
 }
 
-export type StatusDataChatsItem = { [key: string]: string };
+export interface SetupData {
+  database_type: string;
+  root_init: boolean;
+  status: boolean;
+}
+
+/**
+ * Response_dto.SetupData schema
+ */
+export interface ResponseDtoSetupData {
+  data: SetupData;
+  message: string;
+  success: boolean;
+}
+
+export type StatusDataChatsItem = {[key: string]: string};
 
 export interface StatusData {
   HeaderNavModules: string;
@@ -2044,6 +4284,19 @@ export interface ResponseDtoStripePayLinkData {
   success: boolean;
 }
 
+export interface SubscriptionActionData {
+  message?: string;
+}
+
+/**
+ * Response_dto.SubscriptionActionData schema
+ */
+export interface ResponseDtoSubscriptionActionData {
+  data: SubscriptionActionData;
+  message: string;
+  success: boolean;
+}
+
 export interface TermsAcceptanceData {
   accepted_at: number;
   version: string;
@@ -2054,6 +4307,33 @@ export interface TermsAcceptanceData {
  */
 export interface ResponseDtoTermsAcceptanceData {
   data: TermsAcceptanceData;
+  message: string;
+  success: boolean;
+}
+
+export interface TestConnectionResponse {
+  hardware_count: number;
+  total_available: number;
+}
+
+/**
+ * Response_dto.TestConnectionResponse schema
+ */
+export interface ResponseDtoTestConnectionResponse {
+  data: TestConnectionResponse;
+  message: string;
+  success: boolean;
+}
+
+export interface TestStatusData {
+  http_stats: unknown;
+}
+
+/**
+ * Response_dto.TestStatusData schema
+ */
+export interface ResponseDtoTestStatusData {
+  data: TestStatusData;
   message: string;
   success: boolean;
 }
@@ -2072,14 +4352,77 @@ export interface ResponseDtoTimeoutPreferenceData {
   success: boolean;
 }
 
-export type TopUpInfoDataDiscountAnyOf = { [key: string]: number };
+export interface TokenAutoGroupsData {
+  /** @nullable */
+  groups: string[] | null;
+  max_count: number;
+}
+
+/**
+ * Response_dto.TokenAutoGroupsData schema
+ */
+export interface ResponseDtoTokenAutoGroupsData {
+  data: TokenAutoGroupsData;
+  message: string;
+  success: boolean;
+}
+
+export interface TokenGroupRenameResponse {
+  changed: number;
+}
+
+/**
+ * Response_dto.TokenGroupRenameResponse schema
+ */
+export interface ResponseDtoTokenGroupRenameResponse {
+  data: TokenGroupRenameResponse;
+  message: string;
+  success: boolean;
+}
+
+export interface TokenUserQuota {
+  total_available: number;
+  total_used: number;
+}
+
+export type TokenUsageDataModelLimitsAnyOf = {[key: string]: boolean};
+
+/**
+ * @nullable
+ */
+export type TokenUsageDataModelLimits = TokenUsageDataModelLimitsAnyOf | null;
+
+export interface TokenUsageData {
+  expires_at: number;
+  /** @nullable */
+  model_limits: TokenUsageDataModelLimits;
+  model_limits_enabled: boolean;
+  name: string;
+  object: string;
+  total_available: number;
+  total_granted: number;
+  total_used: number;
+  unlimited_quota: boolean;
+  user_quota?: TokenUserQuota;
+}
+
+/**
+ * Response_dto.TokenUsageData schema
+ */
+export interface ResponseDtoTokenUsageData {
+  data: TokenUsageData;
+  message: string;
+  success: boolean;
+}
+
+export type TopUpInfoDataDiscountAnyOf = {[key: string]: number};
 
 /**
  * @nullable
  */
 export type TopUpInfoDataDiscount = TopUpInfoDataDiscountAnyOf | null;
 
-export type TopUpInfoDataPayMethodsItem = { [key: string]: string };
+export type TopUpInfoDataPayMethodsItem = {[key: string]: string};
 
 export interface TopUpInfoData {
   /** @nullable */
@@ -2133,6 +4476,24 @@ export interface ResponseDtoTopUpInfoData {
   success: boolean;
 }
 
+export interface TransferDiscordQuotaData {
+  from_balance: number;
+  from_linked: boolean;
+  from_user_id: number;
+  insufficient: boolean;
+  to_linked: boolean;
+  to_user_id: number;
+}
+
+/**
+ * Response_dto.TransferDiscordQuotaData schema
+ */
+export interface ResponseDtoTransferDiscordQuotaData {
+  data: TransferDiscordQuotaData;
+  message: string;
+  success: boolean;
+}
+
 export interface TwoFAStatusData {
   backup_codes_remaining?: number;
   enabled: boolean;
@@ -2144,6 +4505,37 @@ export interface TwoFAStatusData {
  */
 export interface ResponseDtoTwoFAStatusData {
   data: TwoFAStatusData;
+  message: string;
+  success: boolean;
+}
+
+export interface UpdateNameResponse {
+  id: string;
+  message: string;
+  name: string;
+  status: string;
+}
+
+/**
+ * Response_dto.UpdateNameResponse schema
+ */
+export interface ResponseDtoUpdateNameResponse {
+  data: UpdateNameResponse;
+  message: string;
+  success: boolean;
+}
+
+export interface UserBotViewData {
+  quota: number;
+  setting: string;
+  username: string;
+}
+
+/**
+ * Response_dto.UserBotViewData schema
+ */
+export interface ResponseDtoUserBotViewData {
+  data: UserBotViewData;
   message: string;
   success: boolean;
 }
@@ -2233,6 +4625,50 @@ export interface ResponseInt {
   success: boolean;
 }
 
+/**
+ * Response_int64 schema
+ */
+export interface ResponseInt64 {
+  data: number;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_ionet.AvailableReplicasResponse schema
+ */
+export interface ResponseIonetAvailableReplicasResponse {
+  data: AvailableReplicasResponse;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_ionet.PriceEstimationResponse schema
+ */
+export interface ResponseIonetPriceEstimationResponse {
+  data: PriceEstimationResponse;
+  message: string;
+  success: boolean;
+}
+
+export type ResponseMapIntArrayStringDataAnyOf = {[key: string]: string[]};
+
+/**
+ * @nullable
+ */
+export type ResponseMapIntArrayStringData = ResponseMapIntArrayStringDataAnyOf | null;
+
+/**
+ * Response_map-int-Array-string schema
+ */
+export interface ResponseMapIntArrayString {
+  /** @nullable */
+  data: ResponseMapIntArrayStringData;
+  message: string;
+  success: boolean;
+}
+
 export interface UserGroupInfo {
   desc: string;
   online: boolean;
@@ -2243,15 +4679,12 @@ export interface UserGroupInfo {
   unsafe_third_country: boolean;
 }
 
-export type ResponseMapStringDtoUserGroupInfoDataAnyOf = {
-  [key: string]: UserGroupInfo;
-};
+export type ResponseMapStringDtoUserGroupInfoDataAnyOf = {[key: string]: UserGroupInfo};
 
 /**
  * @nullable
  */
-export type ResponseMapStringDtoUserGroupInfoData =
-  ResponseMapStringDtoUserGroupInfoDataAnyOf | null;
+export type ResponseMapStringDtoUserGroupInfoData = ResponseMapStringDtoUserGroupInfoDataAnyOf | null;
 
 /**
  * Response_map-string-dto.UserGroupInfo schema
@@ -2263,13 +4696,12 @@ export interface ResponseMapStringDtoUserGroupInfo {
   success: boolean;
 }
 
-export type ResponseMapStringStringDataAnyOf = { [key: string]: string };
+export type ResponseMapStringStringDataAnyOf = {[key: string]: string};
 
 /**
  * @nullable
  */
-export type ResponseMapStringStringData =
-  ResponseMapStringStringDataAnyOf | null;
+export type ResponseMapStringStringData = ResponseMapStringStringDataAnyOf | null;
 
 /**
  * Response_map-string-string schema
@@ -2282,10 +4714,72 @@ export interface ResponseMapStringString {
 }
 
 /**
+ * Response_model.Channel schema
+ */
+export interface ResponseModelChannel {
+  data: Channel;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_model.PrefillGroup schema
+ */
+export interface ResponseModelPrefillGroup {
+  data: PrefillGroup;
+  message: string;
+  success: boolean;
+}
+
+/**
  * Response_model.QuotaDataSummary schema
  */
 export interface ResponseModelQuotaDataSummary {
   data: QuotaDataSummary;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_model.Redemption schema
+ */
+export interface ResponseModelRedemption {
+  data: Redemption;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_model.SubscriptionPlan schema
+ */
+export interface ResponseModelSubscriptionPlan {
+  data: SubscriptionPlan;
+  message: string;
+  success: boolean;
+}
+
+export interface SubscriptionResetResult {
+  advance_reset_time: boolean;
+  matched_count: number;
+  plan_id: number;
+  reset_count: number;
+  user_count: number;
+}
+
+/**
+ * Response_model.SubscriptionResetResult schema
+ */
+export interface ResponseModelSubscriptionResetResult {
+  data: SubscriptionResetResult;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_model.User schema
+ */
+export interface ResponseModelUser {
+  data: User;
   message: string;
   success: boolean;
 }
@@ -2335,15 +4829,12 @@ export interface ResponsePerfMetricsQueryResult {
   success: boolean;
 }
 
-export type SummaryAllResultRecentSuccessSeriesAnyOf = {
-  [key: string]: SuccessRatePoint[];
-};
+export type SummaryAllResultRecentSuccessSeriesAnyOf = {[key: string]: SuccessRatePoint[]};
 
 /**
  * @nullable
  */
-export type SummaryAllResultRecentSuccessSeries =
-  SummaryAllResultRecentSuccessSeriesAnyOf | null;
+export type SummaryAllResultRecentSuccessSeries = SummaryAllResultRecentSuccessSeriesAnyOf | null;
 
 export interface SummaryAllResult {
   /** @nullable */
@@ -2360,6 +4851,24 @@ export interface SummaryAllResult {
  */
 export interface ResponsePerfMetricsSummaryAllResult {
   data: SummaryAllResult;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_service.ChannelAffinityCacheStats schema
+ */
+export interface ResponseServiceChannelAffinityCacheStats {
+  data: ChannelAffinityCacheStats;
+  message: string;
+  success: boolean;
+}
+
+/**
+ * Response_service.ChannelAffinityUsageCacheStats schema
+ */
+export interface ResponseServiceChannelAffinityUsageCacheStats {
+  data: ChannelAffinityUsageCacheStats;
   message: string;
   success: boolean;
 }
@@ -2410,6 +4919,31 @@ export interface ResponseString {
 }
 
 /**
+ * ResponsesAPIResponse schema
+ */
+export interface ResponsesAPIResponse {
+  created_at: number;
+  id: string;
+  model: string;
+  object: string;
+  /** @nullable */
+  output: unknown[] | null;
+  status: string;
+  usage?: unknown;
+}
+
+/**
+ * SetupRequest schema
+ */
+export interface SetupRequest {
+  DemoSiteEnabled: boolean;
+  SelfUseModeEnabled: boolean;
+  confirmPassword: string;
+  password: string;
+  username: string;
+}
+
+/**
  * StripePayRequest schema
  */
 export interface StripePayRequest {
@@ -2417,6 +4951,13 @@ export interface StripePayRequest {
   cancel_url?: string;
   payment_method: string;
   success_url?: string;
+}
+
+/**
+ * SubscriptionBalancePayRequest schema
+ */
+export interface SubscriptionBalancePayRequest {
+  plan_id: number;
 }
 
 /**
@@ -2437,6 +4978,14 @@ export interface SubscriptionDeloPayPayRequest {
  * SubscriptionDigistorePayRequest schema
  */
 export interface SubscriptionDigistorePayRequest {
+  plan_id: number;
+}
+
+/**
+ * SubscriptionEpayPayRequest schema
+ */
+export interface SubscriptionEpayPayRequest {
+  payment_method: string;
   plan_id: number;
 }
 
@@ -2483,11 +5032,46 @@ export interface TermsAcceptRequest {
 }
 
 /**
+ * TestChannelResponse schema
+ */
+export interface TestChannelResponse {
+  error_code?: unknown;
+  message: string;
+  success: boolean;
+  time: number;
+}
+
+/**
+ * TestIoNetConnectionRequest schema
+ */
+export interface TestIoNetConnectionRequest {
+  api_key: string;
+}
+
+/**
  * TimeoutPreferenceRequest schema
  */
 export interface TimeoutPreferenceRequest {
   max_chain_first_token_seconds: number;
   max_first_token_seconds: number;
+}
+
+/**
+ * TokenBatch schema
+ */
+export interface TokenBatch {
+  /** @nullable */
+  ids: number[] | null;
+}
+
+/**
+ * TokenGroupRenameRequest schema
+ */
+export interface TokenGroupRenameRequest {
+  /** Group name the tokens reference today */
+  from: string;
+  /** Group name to reference instead */
+  to: string;
 }
 
 /**
@@ -2505,6 +5089,15 @@ export interface TransferAffQuotaRequest {
 }
 
 /**
+ * TransferDiscordQuotaRequest schema
+ */
+export interface TransferDiscordQuotaRequest {
+  from_discord_id: string;
+  quota: number;
+  to_discord_id: string;
+}
+
+/**
  * UniversalVerifyRequest schema
  */
 export interface UniversalVerifyRequest {
@@ -2515,6 +5108,77 @@ export interface UniversalVerifyRequest {
   password?: string;
   password_encrypted?: string;
   scope: string;
+}
+
+/**
+ * UpdateCustomOAuthProviderRequest schema
+ */
+export interface UpdateCustomOAuthProviderRequest {
+  /** @nullable */
+  access_denied_message: string | null;
+  /** @nullable */
+  access_policy: string | null;
+  /** @nullable */
+  auth_style: number | null;
+  authorization_endpoint: string;
+  client_id: string;
+  client_secret: string;
+  display_name_field: string;
+  email_field: string;
+  /** @nullable */
+  enabled: boolean | null;
+  /** @nullable */
+  icon: string | null;
+  name: string;
+  scopes: string;
+  slug: string;
+  token_endpoint: string;
+  user_id_field: string;
+  user_info_endpoint: string;
+  username_field: string;
+  /** @nullable */
+  well_known: string | null;
+}
+
+/**
+ * UpdateDeploymentNameRequest schema
+ */
+export interface UpdateDeploymentNameRequest {
+  name: string;
+}
+
+export type UpdateDeploymentRequestEnvVariablesAnyOf = {[key: string]: string};
+
+/**
+ * @nullable
+ */
+export type UpdateDeploymentRequestEnvVariables = UpdateDeploymentRequestEnvVariablesAnyOf | null;
+
+export type UpdateDeploymentRequestSecretEnvVariablesAnyOf = {[key: string]: string};
+
+/**
+ * @nullable
+ */
+export type UpdateDeploymentRequestSecretEnvVariables = UpdateDeploymentRequestSecretEnvVariablesAnyOf | null;
+
+/**
+ * UpdateDeploymentRequest schema
+ */
+export interface UpdateDeploymentRequest {
+  /** @nullable */
+  args?: string[] | null;
+  command?: string;
+  /** @nullable */
+  entrypoint?: string[] | null;
+  /** @nullable */
+  env_variables?: UpdateDeploymentRequestEnvVariables;
+  image_url?: string;
+  registry_secret?: string;
+  registry_username?: string;
+  /** @nullable */
+  secret_env_variables?: UpdateDeploymentRequestSecretEnvVariables;
+  /** @nullable */
+  traffic_port?: number | null;
 }
 
 /**
@@ -2580,9 +5244,158 @@ export interface Verify2FARequest {
   flow_token?: string;
 }
 
+/**
+ * codexOAuthCompleteRequest schema
+ */
+export interface CodexOAuthCompleteRequest {
+  input: string;
+}
+
+/**
+ * fetchModelsRequest schema
+ */
+export interface FetchModelsRequest {
+  /** @nullable */
+  advanced_custom: string | null;
+  /** @nullable */
+  base_url: string | null;
+  channel_id: number;
+  /** @nullable */
+  header_override: string | null;
+  key: string;
+  /** @nullable */
+  proxy: string | null;
+  task_plugin_key: string;
+  type: number;
+}
+
+/**
+ * unknown-interface schema
+ */
+export interface UnknownInterface {}
+
+export type GetAllChannelsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  id_sort?: boolean;
+  tag_mode?: boolean;
+  /** Filter by status */
+  status?: string;
+  type?: number;
+  /** Filter by group */
+  group?: string;
+  /** Column to sort by */
+  sort_by?: string;
+  /** asc or desc */
+  sort_order?: string;
+};
+
+export type CopyChannelParams = {
+  /** Name suffix */
+  suffix?: string;
+  reset_balance?: boolean;
+};
+
+export type PruneChannelDiagnosticsParams = {
+  /** Delete rows older than this unix-second cutoff */
+  before_timestamp?: number;
+};
+
+export type GetChannelDiagnosticsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  /** Filter by channel ID */
+  channel_id?: number;
+  /** Filter by resulting status (1 enabled / 2 manual disabled / 3 auto disabled) */
+  to_status?: number;
+  /** Filter by trigger source (live_request|scheduled_test|manual|by_tag|balance) */
+  trigger_source?: string;
+  /** Filter by parsed upstream HTTP status code */
+  status_code?: number;
+  /** Filter by triggering model name */
+  model_name?: string;
+  /** Search channel name / base url / reason substring */
+  keyword?: string;
+  /** Row type: all (default) | transitions | probe */
+  row_type?: string;
+  start_timestamp?: number;
+  end_timestamp?: number;
+  /** Sort column: created_at|first_seen_at|status_code|occurrence_count|channel_id|seconds_in_prev_status */
+  sort_by?: string;
+  /** Sort direction: asc|desc (default desc) */
+  sort_order?: string;
+};
+
+export type GetLanePromptCapacityParams = {
+  /** Model whose lanes to report (required) */
+  model_name?: string;
+};
+
+export type GetChannelDiagnosticStatsParams = {
+  /** Window start (unix seconds); defaults to last 7 days */
+  start_timestamp?: number;
+  /** Sort: transitions|uptime|downtime (default transitions) */
+  order_by?: string;
+  /** Max channels returned (0 = all) */
+  limit?: number;
+};
+
+export type SearchChannelsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  /** Search keyword */
+  keyword?: string;
+  /** Filter by group */
+  group?: string;
+  /** Filter by model */
+  model?: string;
+  /** Filter by status */
+  status?: string;
+  id_sort?: boolean;
+  tag_mode?: boolean;
+  type?: number;
+  /** Column to sort by */
+  sort_by?: string;
+  /** asc or desc */
+  sort_order?: string;
+};
+
+export type GetTagModelsParams = {
+  /** Tag name */
+  tag?: string;
+};
+
+export type TestChannelParams = {
+  /** Model to test */
+  model?: string;
+  /** Endpoint type */
+  endpoint_type?: string;
+  stream?: boolean;
+};
+
 export type SendContactMessageParams = {
   /** Cloudflare Turnstile verification token */
   turnstile?: string;
+};
+
+export type GetAllQuotaDatesParams = {
+  start_timestamp?: number;
+  end_timestamp?: number;
+  /** Filter by username */
+  username?: string;
+};
+
+export type GetFlowQuotaDatesParams = {
+  start_timestamp?: number;
+  end_timestamp?: number;
+  /** Filter by username (ignored for non-admin callers) */
+  username?: string;
 };
 
 export type GetUserFlowQuotaDatesParams = {
@@ -2609,9 +5422,96 @@ export type GetQuotaDataSummaryParams = {
   end_timestamp?: number;
 };
 
+export type GetAllDeploymentsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  /** Filter by status */
+  status?: string;
+};
+
+export type GetAvailableReplicasParams = {
+  hardware_id?: number;
+  gpu_count?: number;
+};
+
+export type CheckClusterNameAvailabilityParams = {
+  /** Cluster name to check */
+  name?: string;
+};
+
+export type SearchDeploymentsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  /** Filter by status */
+  status?: string;
+  /** Search keyword */
+  keyword?: string;
+};
+
+export type GetDeploymentLogsParams = {
+  /** Container ID */
+  container_id?: string;
+  /** Log level */
+  level?: string;
+  /** Stream type */
+  stream?: string;
+  /** Pagination cursor */
+  cursor?: string;
+  limit?: number;
+  follow?: boolean;
+  /** Start time (RFC3339) */
+  start_time?: string;
+  /** End time (RFC3339) */
+  end_time?: string;
+};
+
+export type DeleteHistoryLogsParams = {
+  target_timestamp?: number;
+};
+
+export type GetAllLogsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  type?: number;
+  start_timestamp?: number;
+  end_timestamp?: number;
+  /** Filter by username */
+  username?: string;
+  /** Filter by the Discord ID bound to a user */
+  discord_id?: string;
+  /** Filter by token name */
+  token_name?: string;
+  /** Filter by model name */
+  model_name?: string;
+  channel?: number;
+  /** Filter by group */
+  group?: string;
+  /** Filter by request ID */
+  request_id?: string;
+  /** Filter by upstream request ID */
+  upstream_request_id?: string;
+  /** Filter by subscription plan title (substring) */
+  subscription_plan?: string;
+};
+
 export type GetLogByRequestParams = {
   /** Full request ID naming exactly one log row */
   request_id?: string;
+};
+
+export type GetChannelAffinityUsageCacheStatsParams = {
+  /** Filter by rule name */
+  rule_name?: string;
+  /** Filter by group */
+  using_group?: string;
+  /** Filter by key fingerprint */
+  key_fp?: string;
 };
 
 export type GetUserLogsParams = {
@@ -2669,6 +5569,34 @@ export type GetLogsStatParams = {
   group?: string;
 };
 
+export type GetAllMidjourneyParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  /** Filter by channel ID */
+  channel_id?: string;
+  /** Midjourney task ID */
+  mj_id?: string;
+  /** Start timestamp */
+  start_timestamp?: string;
+  /** End timestamp */
+  end_timestamp?: string;
+};
+
+export type GetUserMidjourneyParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  /** Midjourney task ID */
+  mj_id?: string;
+  /** Start timestamp */
+  start_timestamp?: string;
+  /** End timestamp */
+  end_timestamp?: string;
+};
+
 export type GetModelStatusBucketsParams = {
   /** Model name (required) */
   model?: string;
@@ -2676,6 +5604,15 @@ export type GetModelStatusBucketsParams = {
   bucket?: string;
   /** History window in hours (default 24, max 720) */
   hours?: number;
+};
+
+export type GetModelStatusIncidentsParams = {
+  /** Unix seconds; default now-24h */
+  since?: number;
+  /** Unix seconds; default now */
+  until?: number;
+  /** Optional model filter */
+  model?: string;
 };
 
 export type GetModelStatusPageCompactParams = {
@@ -2687,11 +5624,30 @@ export type GetModelStatusPageCompactParams = {
   compact?: number;
 };
 
+export type GetAllModelsMetaParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+};
+
+export type SearchModelsMetaParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+};
+
 export type GetNotifyEventsParams = {
   /** Only return events newer than this unix timestamp */
   since?: string;
   /** Comma-separated topic filter */
   topics?: string;
+};
+
+export type GetRoomHistoryParams = {
+  /** Room id from the invite link */
+  room?: string;
 };
 
 export type EmailBindParams = {
@@ -2728,11 +5684,28 @@ export type GenerateOAuthCodeQueryParams = {
   terms_text?: string;
 };
 
+export type GenerateOAuthCodeParams = {
+  /** Cloudflare Turnstile verification token */
+  turnstile?: string;
+};
+
+export type WeChatAuthParams = {
+  /** WeChat auth code */
+  code?: string;
+};
+
 export type HandleOAuthParams = {
   /** OAuth state */
   state?: string;
   /** OAuth authorization code */
   code?: string;
+};
+
+export type ClearChannelAffinityCacheParams = {
+  /** Clear all entries */
+  all?: string;
+  /** Filter by rule name */
+  rule_name?: string;
 };
 
 export type GetPerfMetricsParams = {
@@ -2747,6 +5720,11 @@ export type GetPerfMetricsParams = {
 export type GetPerfMetricsSummaryParams = {
   /** Lookback window in hours (default 24, max 720) */
   hours?: number;
+};
+
+export type GetPrefillGroupsParams = {
+  /** Filter by group type */
+  type?: string;
 };
 
 export type GetPricingCatalogParams = {
@@ -2789,6 +5767,29 @@ export type GetModelPriceHistoryParams = {
   model?: string;
 };
 
+export type GetAllRedemptionsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+};
+
+export type UpdateRedemptionParams = {
+  /** Only update status */
+  status_only?: string;
+};
+
+export type SearchRedemptionsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  /** Search keyword */
+  keyword?: string;
+  /** Redemption status filter */
+  status?: string;
+};
+
 export type SendPasswordResetEmailParams = {
   /** Cloudflare Turnstile verification token */
   turnstile?: string;
@@ -2801,6 +5802,25 @@ export type GetUserSubscriptionOrdersParams = {
   p?: number;
   /** Items per page */
   page_size?: number;
+};
+
+export type GetAllTaskParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  start_timestamp?: number;
+  end_timestamp?: number;
+  /** Filter by platform */
+  platform?: string;
+  /** Filter by task ID */
+  task_id?: string;
+  /** Filter by status */
+  status?: string;
+  /** Filter by action */
+  action?: string;
+  /** Filter by channel ID */
+  channel_id?: string;
 };
 
 export type GetUserTaskParams = {
@@ -2820,6 +5840,13 @@ export type GetUserTaskParams = {
   action?: string;
 };
 
+export type GetAllTokensParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+};
+
 export type UpdateTokenParams = {
   /** Only update status */
   status_only?: string;
@@ -2834,6 +5861,13 @@ export type SearchTokensParams = {
   keyword?: string;
   /** Filter by token */
   token?: string;
+};
+
+export type GetAllUsersParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
 };
 
 export type GetReferralCommissionsParams = {
@@ -2882,6 +5916,34 @@ export type RegisterParams = {
   turnstile?: string;
 };
 
+export type SearchUsersParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  /** Search keyword */
+  keyword?: string;
+  /** Filter by group */
+  group?: string;
+  /** Only users whose balance is below zero */
+  negative_quota?: boolean;
+  /** Only users with consent enforcement switched on for their account */
+  consent_enforced?: boolean;
+  /** Field to sort by */
+  sort_by?: string;
+  /** Sort order: asc or desc */
+  sort_order?: string;
+};
+
+export type GetAllTopUpsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+  /** Search keyword */
+  keyword?: string;
+};
+
 export type GetUserTopUpsParams = {
   /** Page number (1-based) */
   p?: number;
@@ -2889,6 +5951,20 @@ export type GetUserTopUpsParams = {
   page_size?: number;
   /** Search keyword */
   keyword?: string;
+};
+
+export type GetAllVendorsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
+};
+
+export type SearchVendorsParams = {
+  /** Page number (1-based) */
+  p?: number;
+  /** Items per page */
+  page_size?: number;
 };
 
 export type SendEmailVerificationParams = {
@@ -2903,4628 +5979,18087 @@ export type GetVerificationMethodsParams = {
   scope: string;
 };
 
-const getHeaders = (
-  ...sources: (
-    | RequestInit["headers"]
-    | Record<
-        string,
-        string | number | boolean | bigint | readonly string[] | undefined
-      >
-  )[]
-) => {
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
   const seen = new Set<string>();
   const layers: [string, string | readonly string[]][][] = [];
   for (const source of sources.reverse()) {
     if (!source) continue;
-    const entries =
-      source instanceof Headers
-        ? source.entries()
-        : Symbol.iterator in source
-          ? Array.from(
-              source as Iterable<Iterable<string>>,
-              (entry) => Array.from(entry) as [string, string],
-            )
-          : Object.entries<
-              string | number | boolean | bigint | readonly string[] | undefined
-            >(source);
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
     const layer: [string, string | readonly string[]][] = [];
     for (const [name, value] of entries) {
-      if (value !== undefined && !seen.has(name.toLowerCase()))
-        layer.push([name, typeof value === "object" ? value : String(value)]);
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
     }
     for (const [name] of layer) seen.add(name.toLowerCase());
     layers.push(layer);
   }
-  return Object.fromEntries(layers.reverse().flat()) as Extract<
-    RequestInit["headers"],
-    Record<string, unknown>
-  >;
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
-const jsonRequestOptions = <Method extends string>(
-  method: Method,
-  body: unknown,
-  headers: globalThis.Parameters<typeof getHeaders>[number],
-) => ({
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
   method,
-  headers: getHeaders({ "Content-Type": "application/json" }, headers),
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
   body: JSON.stringify(body),
 });
 
-export type sendContactMessageResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
+export type getOAuthProtectedResourceMetadataResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
 
-export type sendContactMessageResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
+export type getOAuthProtectedResourceMetadataResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
 
-export type sendContactMessageResponseSuccess = (
-  | sendContactMessageResponse200ApplicationJson
-  | sendContactMessageResponse200ApplicationXml
-) & {
+export type getOAuthProtectedResourceMetadataResponseSuccess = (getOAuthProtectedResourceMetadataResponse200ApplicationJson | getOAuthProtectedResourceMetadataResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type sendContactMessageResponse = sendContactMessageResponseSuccess;
+;
 
-export const getSendContactMessageUrl = (params?: SendContactMessageParams) => {
+export type getOAuthProtectedResourceMetadataResponse = (getOAuthProtectedResourceMetadataResponseSuccess)
+
+export const getGetOAuthProtectedResourceMetadataUrl = () => {
+
+
+
+
+  return `/.well-known/oauth-protected-resource`
+}
+
+/**
+ * @summary Get O Auth Protected Resource Metadata
+ */
+export const getOAuthProtectedResourceMetadata = async ( options?: Parameters<typeof customFetch>[1]): Promise<getOAuthProtectedResourceMetadataResponse> => {
+
+  return customFetch<getOAuthProtectedResourceMetadataResponse>(getGetOAuthProtectedResourceMetadataUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getAboutResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type getAboutResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type getAboutResponseSuccess = (getAboutResponse200ApplicationJson | getAboutResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAboutResponse = (getAboutResponseSuccess)
+
+export const getGetAboutUrl = () => {
+
+
+
+
+  return `/api/about`
+}
+
+/**
+ * @summary Get About
+ */
+export const getAbout = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAboutResponse> => {
+
+  return customFetch<getAboutResponse>(getGetAboutUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getAllChannelsResponse200ApplicationJson = {
+  data: ResponseControllerGetAllChannelsData
+  status: 200
+}
+
+export type getAllChannelsResponse200ApplicationXml = {
+  data: ResponseControllerGetAllChannelsData
+  status: 200
+}
+
+export type getAllChannelsResponseSuccess = (getAllChannelsResponse200ApplicationJson | getAllChannelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllChannelsResponse = (getAllChannelsResponseSuccess)
+
+export const getGetAllChannelsUrl = (params?: GetAllChannelsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/contact?${stringifiedParams}`
-    : `/api/contact`;
+  return stringifiedParams.length > 0 ? `/api/channel/?${stringifiedParams}` : `/api/channel/`
+}
+
+/**
+ * @summary Get All Channels
+ */
+export const getAllChannels = async (params?: GetAllChannelsParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllChannelsResponse> => {
+
+  return customFetch<getAllChannelsResponse>(getGetAllChannelsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type addChannelResponse200ApplicationJson = {
+  data: ResponseDtoAddChannelResult
+  status: 200
+}
+
+export type addChannelResponse200ApplicationXml = {
+  data: ResponseDtoAddChannelResult
+  status: 200
+}
+
+export type addChannelResponseSuccess = (addChannelResponse200ApplicationJson | addChannelResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type addChannelResponse = (addChannelResponseSuccess)
+
+export const getAddChannelUrl = () => {
+
+
+
+
+  return `/api/channel/`
+}
+
+/**
+ * @summary Add Channel
+ */
+export const addChannel = async (addChannelRequest: AddChannelRequest, options?: Parameters<typeof customFetch>[1]): Promise<addChannelResponse> => {
+
+  return customFetch<addChannelResponse>(getAddChannelUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', addChannelRequest, options?.headers)
+  }
+);}
+
+
+
+export type updateChannelResponse200ApplicationJson = {
+  data: ResponseControllerPatchChannel
+  status: 200
+}
+
+export type updateChannelResponse200ApplicationXml = {
+  data: ResponseControllerPatchChannel
+  status: 200
+}
+
+export type updateChannelResponseSuccess = (updateChannelResponse200ApplicationJson | updateChannelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateChannelResponse = (updateChannelResponseSuccess)
+
+export const getUpdateChannelUrl = () => {
+
+
+
+
+  return `/api/channel/`
+}
+
+/**
+ * @summary Update Channel
+ */
+export const updateChannel = async (patchChannel: PatchChannel, options?: Parameters<typeof customFetch>[1]): Promise<updateChannelResponse> => {
+
+  return customFetch<updateChannelResponse>(getUpdateChannelUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', patchChannel, options?.headers)
+  }
+);}
+
+
+
+export type deleteChannelBatchResponse200ApplicationJson = {
+  data: ResponseInt
+  status: 200
+}
+
+export type deleteChannelBatchResponse200ApplicationXml = {
+  data: ResponseInt
+  status: 200
+}
+
+export type deleteChannelBatchResponseSuccess = (deleteChannelBatchResponse200ApplicationJson | deleteChannelBatchResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteChannelBatchResponse = (deleteChannelBatchResponseSuccess)
+
+export const getDeleteChannelBatchUrl = () => {
+
+
+
+
+  return `/api/channel/batch`
+}
+
+/**
+ * @summary Delete Channel Batch
+ */
+export const deleteChannelBatch = async (channelBatch: ChannelBatch, options?: Parameters<typeof customFetch>[1]): Promise<deleteChannelBatchResponse> => {
+
+  return customFetch<deleteChannelBatchResponse>(getDeleteChannelBatchUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', channelBatch, options?.headers)
+  }
+);}
+
+
+
+export type batchSetChannelTagResponse200ApplicationJson = {
+  data: ResponseInt
+  status: 200
+}
+
+export type batchSetChannelTagResponse200ApplicationXml = {
+  data: ResponseInt
+  status: 200
+}
+
+export type batchSetChannelTagResponseSuccess = (batchSetChannelTagResponse200ApplicationJson | batchSetChannelTagResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type batchSetChannelTagResponse = (batchSetChannelTagResponseSuccess)
+
+export const getBatchSetChannelTagUrl = () => {
+
+
+
+
+  return `/api/channel/batch/tag`
+}
+
+/**
+ * @summary Batch Set Channel Tag
+ */
+export const batchSetChannelTag = async (channelBatch: ChannelBatch, options?: Parameters<typeof customFetch>[1]): Promise<batchSetChannelTagResponse> => {
+
+  return customFetch<batchSetChannelTagResponse>(getBatchSetChannelTagUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', channelBatch, options?.headers)
+  }
+);}
+
+
+
+export type completeCodexOAuthResponse200ApplicationJson = {
+  data: ResponseDtoCodexOAuthCompleteData
+  status: 200
+}
+
+export type completeCodexOAuthResponse200ApplicationXml = {
+  data: ResponseDtoCodexOAuthCompleteData
+  status: 200
+}
+
+export type completeCodexOAuthResponseSuccess = (completeCodexOAuthResponse200ApplicationJson | completeCodexOAuthResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type completeCodexOAuthResponse = (completeCodexOAuthResponseSuccess)
+
+export const getCompleteCodexOAuthUrl = () => {
+
+
+
+
+  return `/api/channel/codex/oauth/complete`
+}
+
+/**
+ * @summary Complete Codex O Auth
+ */
+export const completeCodexOAuth = async (codexOAuthCompleteRequest: CodexOAuthCompleteRequest, options?: Parameters<typeof customFetch>[1]): Promise<completeCodexOAuthResponse> => {
+
+  return customFetch<completeCodexOAuthResponse>(getCompleteCodexOAuthUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', codexOAuthCompleteRequest, options?.headers)
+  }
+);}
+
+
+
+export type startCodexOAuthResponse200ApplicationJson = {
+  data: ResponseDtoCodexOAuthStartData
+  status: 200
+}
+
+export type startCodexOAuthResponse200ApplicationXml = {
+  data: ResponseDtoCodexOAuthStartData
+  status: 200
+}
+
+export type startCodexOAuthResponseSuccess = (startCodexOAuthResponse200ApplicationJson | startCodexOAuthResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type startCodexOAuthResponse = (startCodexOAuthResponseSuccess)
+
+export const getStartCodexOAuthUrl = () => {
+
+
+
+
+  return `/api/channel/codex/oauth/start`
+}
+
+/**
+ * @summary Start Codex O Auth
+ */
+export const startCodexOAuth = async ( options?: Parameters<typeof customFetch>[1]): Promise<startCodexOAuthResponse> => {
+
+  return customFetch<startCodexOAuthResponse>(getStartCodexOAuthUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type copyChannelResponse200ApplicationJson = {
+  data: ResponseDtoCopyChannelData
+  status: 200
+}
+
+export type copyChannelResponse200ApplicationXml = {
+  data: ResponseDtoCopyChannelData
+  status: 200
+}
+
+export type copyChannelResponseSuccess = (copyChannelResponse200ApplicationJson | copyChannelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type copyChannelResponse = (copyChannelResponseSuccess)
+
+export const getCopyChannelUrl = (id: string,
+    params?: CopyChannelParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/channel/copy/${id}?${stringifiedParams}` : `/api/channel/copy/${id}`
+}
+
+/**
+ * @summary Copy Channel
+ */
+export const copyChannel = async (id: string,
+    params?: CopyChannelParams, options?: Parameters<typeof customFetch>[1]): Promise<copyChannelResponse> => {
+
+  return customFetch<copyChannelResponse>(getCopyChannelUrl(id,params),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type pruneChannelDiagnosticsResponse200ApplicationJson = {
+  data: ResponseInt64
+  status: 200
+}
+
+export type pruneChannelDiagnosticsResponse200ApplicationXml = {
+  data: ResponseInt64
+  status: 200
+}
+
+export type pruneChannelDiagnosticsResponseSuccess = (pruneChannelDiagnosticsResponse200ApplicationJson | pruneChannelDiagnosticsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type pruneChannelDiagnosticsResponse = (pruneChannelDiagnosticsResponseSuccess)
+
+export const getPruneChannelDiagnosticsUrl = (params?: PruneChannelDiagnosticsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/channel/diagnostics?${stringifiedParams}` : `/api/channel/diagnostics`
+}
+
+/**
+ * @summary Prune Channel Diagnostics
+ */
+export const pruneChannelDiagnostics = async (params?: PruneChannelDiagnosticsParams, options?: Parameters<typeof customFetch>[1]): Promise<pruneChannelDiagnosticsResponse> => {
+
+  return customFetch<pruneChannelDiagnosticsResponse>(getPruneChannelDiagnosticsUrl(params),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getChannelDiagnosticsResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelChannelDiagnostic
+  status: 200
+}
+
+export type getChannelDiagnosticsResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelChannelDiagnostic
+  status: 200
+}
+
+export type getChannelDiagnosticsResponseSuccess = (getChannelDiagnosticsResponse200ApplicationJson | getChannelDiagnosticsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getChannelDiagnosticsResponse = (getChannelDiagnosticsResponseSuccess)
+
+export const getGetChannelDiagnosticsUrl = (params?: GetChannelDiagnosticsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/channel/diagnostics?${stringifiedParams}` : `/api/channel/diagnostics`
+}
+
+/**
+ * @summary Get Channel Diagnostics
+ */
+export const getChannelDiagnostics = async (params?: GetChannelDiagnosticsParams, options?: Parameters<typeof customFetch>[1]): Promise<getChannelDiagnosticsResponse> => {
+
+  return customFetch<getChannelDiagnosticsResponse>(getGetChannelDiagnosticsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getLanePromptCapacityResponse200ApplicationJson = {
+  data: ResponseArrayControllerLanePromptCapacityRow
+  status: 200
+}
+
+export type getLanePromptCapacityResponse200ApplicationXml = {
+  data: ResponseArrayControllerLanePromptCapacityRow
+  status: 200
+}
+
+export type getLanePromptCapacityResponseSuccess = (getLanePromptCapacityResponse200ApplicationJson | getLanePromptCapacityResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getLanePromptCapacityResponse = (getLanePromptCapacityResponseSuccess)
+
+export const getGetLanePromptCapacityUrl = (params?: GetLanePromptCapacityParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/channel/diagnostics/prompt_capacity?${stringifiedParams}` : `/api/channel/diagnostics/prompt_capacity`
+}
+
+/**
+ * @summary Get Lane Prompt Capacity
+ */
+export const getLanePromptCapacity = async (params?: GetLanePromptCapacityParams, options?: Parameters<typeof customFetch>[1]): Promise<getLanePromptCapacityResponse> => {
+
+  return customFetch<getLanePromptCapacityResponse>(getGetLanePromptCapacityUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getChannelDiagnosticStatsResponse200ApplicationJson = {
+  data: ResponseArrayModelChannelDiagnosticStatRow
+  status: 200
+}
+
+export type getChannelDiagnosticStatsResponse200ApplicationXml = {
+  data: ResponseArrayModelChannelDiagnosticStatRow
+  status: 200
+}
+
+export type getChannelDiagnosticStatsResponseSuccess = (getChannelDiagnosticStatsResponse200ApplicationJson | getChannelDiagnosticStatsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getChannelDiagnosticStatsResponse = (getChannelDiagnosticStatsResponseSuccess)
+
+export const getGetChannelDiagnosticStatsUrl = (params?: GetChannelDiagnosticStatsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/channel/diagnostics/stats?${stringifiedParams}` : `/api/channel/diagnostics/stats`
+}
+
+/**
+ * @summary Get Channel Diagnostic Stats
+ */
+export const getChannelDiagnosticStats = async (params?: GetChannelDiagnosticStatsParams, options?: Parameters<typeof customFetch>[1]): Promise<getChannelDiagnosticStatsResponse> => {
+
+  return customFetch<getChannelDiagnosticStatsResponse>(getGetChannelDiagnosticStatsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteDisabledChannelResponse200ApplicationJson = {
+  data: ResponseInt64
+  status: 200
+}
+
+export type deleteDisabledChannelResponse200ApplicationXml = {
+  data: ResponseInt64
+  status: 200
+}
+
+export type deleteDisabledChannelResponseSuccess = (deleteDisabledChannelResponse200ApplicationJson | deleteDisabledChannelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteDisabledChannelResponse = (deleteDisabledChannelResponseSuccess)
+
+export const getDeleteDisabledChannelUrl = () => {
+
+
+
+
+  return `/api/channel/disabled`
+}
+
+/**
+ * @summary Delete Disabled Channel
+ */
+export const deleteDisabledChannel = async ( options?: Parameters<typeof customFetch>[1]): Promise<deleteDisabledChannelResponse> => {
+
+  return customFetch<deleteDisabledChannelResponse>(getDeleteDisabledChannelUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type fetchModelsResponse200ApplicationJson = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type fetchModelsResponse200ApplicationXml = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type fetchModelsResponseSuccess = (fetchModelsResponse200ApplicationJson | fetchModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type fetchModelsResponse = (fetchModelsResponseSuccess)
+
+export const getFetchModelsUrl = () => {
+
+
+
+
+  return `/api/channel/fetch_models`
+}
+
+/**
+ * @summary Fetch Models
+ */
+export const fetchModels = async (fetchModelsRequest: FetchModelsRequest, options?: Parameters<typeof customFetch>[1]): Promise<fetchModelsResponse> => {
+
+  return customFetch<fetchModelsResponse>(getFetchModelsUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', fetchModelsRequest, options?.headers)
+  }
+);}
+
+
+
+export type fetchUpstreamModelsResponse200ApplicationJson = {
+  data: ResponseDtoApiResponse
+  status: 200
+}
+
+export type fetchUpstreamModelsResponse200ApplicationXml = {
+  data: ResponseDtoApiResponse
+  status: 200
+}
+
+export type fetchUpstreamModelsResponseSuccess = (fetchUpstreamModelsResponse200ApplicationJson | fetchUpstreamModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type fetchUpstreamModelsResponse = (fetchUpstreamModelsResponseSuccess)
+
+export const getFetchUpstreamModelsUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/fetch_models/${id}`
+}
+
+/**
+ * @summary Fetch Upstream Models
+ */
+export const fetchUpstreamModels = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<fetchUpstreamModelsResponse> => {
+
+  return customFetch<fetchUpstreamModelsResponse>(getFetchUpstreamModelsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type fixChannelsAbilitiesResponse200ApplicationJson = {
+  data: ResponseDtoFixAbilityData
+  status: 200
+}
+
+export type fixChannelsAbilitiesResponse200ApplicationXml = {
+  data: ResponseDtoFixAbilityData
+  status: 200
+}
+
+export type fixChannelsAbilitiesResponseSuccess = (fixChannelsAbilitiesResponse200ApplicationJson | fixChannelsAbilitiesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type fixChannelsAbilitiesResponse = (fixChannelsAbilitiesResponseSuccess)
+
+export const getFixChannelsAbilitiesUrl = () => {
+
+
+
+
+  return `/api/channel/fix`
+}
+
+/**
+ * @summary Fix Channels Abilities
+ */
+export const fixChannelsAbilities = async ( options?: Parameters<typeof customFetch>[1]): Promise<fixChannelsAbilitiesResponse> => {
+
+  return customFetch<fixChannelsAbilitiesResponse>(getFixChannelsAbilitiesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type channelListModelsResponse200ApplicationJson = {
+  data: ResponseArrayDtoOpenAIModels
+  status: 200
+}
+
+export type channelListModelsResponse200ApplicationXml = {
+  data: ResponseArrayDtoOpenAIModels
+  status: 200
+}
+
+export type channelListModelsResponseSuccess = (channelListModelsResponse200ApplicationJson | channelListModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type channelListModelsResponse = (channelListModelsResponseSuccess)
+
+export const getChannelListModelsUrl = () => {
+
+
+
+
+  return `/api/channel/models`
+}
+
+/**
+ * @summary Channel List Models
+ */
+export const channelListModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<channelListModelsResponse> => {
+
+  return customFetch<channelListModelsResponse>(getChannelListModelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type enabledListModelsResponse200ApplicationJson = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type enabledListModelsResponse200ApplicationXml = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type enabledListModelsResponseSuccess = (enabledListModelsResponse200ApplicationJson | enabledListModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type enabledListModelsResponse = (enabledListModelsResponseSuccess)
+
+export const getEnabledListModelsUrl = () => {
+
+
+
+
+  return `/api/channel/models_enabled`
+}
+
+/**
+ * @summary Enabled List Models
+ */
+export const enabledListModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<enabledListModelsResponse> => {
+
+  return customFetch<enabledListModelsResponse>(getEnabledListModelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type manageMultiKeysResponse200ApplicationJson = {
+  data: ResponseDtoMultiKeyStatusResponse
+  status: 200
+}
+
+export type manageMultiKeysResponse200ApplicationXml = {
+  data: ResponseDtoMultiKeyStatusResponse
+  status: 200
+}
+
+export type manageMultiKeysResponseSuccess = (manageMultiKeysResponse200ApplicationJson | manageMultiKeysResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type manageMultiKeysResponse = (manageMultiKeysResponseSuccess)
+
+export const getManageMultiKeysUrl = () => {
+
+
+
+
+  return `/api/channel/multi_key/manage`
+}
+
+/**
+ * @summary Manage Multi Keys
+ */
+export const manageMultiKeys = async (multiKeyManageRequest: MultiKeyManageRequest, options?: Parameters<typeof customFetch>[1]): Promise<manageMultiKeysResponse> => {
+
+  return customFetch<manageMultiKeysResponse>(getManageMultiKeysUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', multiKeyManageRequest, options?.headers)
+  }
+);}
+
+
+
+export type ollamaDeleteModelResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type ollamaDeleteModelResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type ollamaDeleteModelResponseSuccess = (ollamaDeleteModelResponse200ApplicationJson | ollamaDeleteModelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type ollamaDeleteModelResponse = (ollamaDeleteModelResponseSuccess)
+
+export const getOllamaDeleteModelUrl = () => {
+
+
+
+
+  return `/api/channel/ollama/delete`
+}
+
+/**
+ * @summary Ollama Delete Model
+ */
+export const ollamaDeleteModel = async (ollamaModelRequest: OllamaModelRequest, options?: Parameters<typeof customFetch>[1]): Promise<ollamaDeleteModelResponse> => {
+
+  return customFetch<ollamaDeleteModelResponse>(getOllamaDeleteModelUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('DELETE', ollamaModelRequest, options?.headers)
+  }
+);}
+
+
+
+export type ollamaPullModelResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type ollamaPullModelResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type ollamaPullModelResponseSuccess = (ollamaPullModelResponse200ApplicationJson | ollamaPullModelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type ollamaPullModelResponse = (ollamaPullModelResponseSuccess)
+
+export const getOllamaPullModelUrl = () => {
+
+
+
+
+  return `/api/channel/ollama/pull`
+}
+
+/**
+ * @summary Ollama Pull Model
+ */
+export const ollamaPullModel = async (ollamaModelRequest: OllamaModelRequest, options?: Parameters<typeof customFetch>[1]): Promise<ollamaPullModelResponse> => {
+
+  return customFetch<ollamaPullModelResponse>(getOllamaPullModelUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', ollamaModelRequest, options?.headers)
+  }
+);}
+
+
+
+export type ollamaPullModelStreamResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type ollamaPullModelStreamResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type ollamaPullModelStreamResponseSuccess = (ollamaPullModelStreamResponse200ApplicationJson | ollamaPullModelStreamResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type ollamaPullModelStreamResponse = (ollamaPullModelStreamResponseSuccess)
+
+export const getOllamaPullModelStreamUrl = () => {
+
+
+
+
+  return `/api/channel/ollama/pull/stream`
+}
+
+/**
+ * @summary Ollama Pull Model Stream
+ */
+export const ollamaPullModelStream = async ( options?: Parameters<typeof customFetch>[1]): Promise<ollamaPullModelStreamResponse> => {
+
+  return customFetch<ollamaPullModelStreamResponse>(getOllamaPullModelStreamUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type ollamaVersionResponse200ApplicationJson = {
+  data: ResponseDtoOllamaVersionData
+  status: 200
+}
+
+export type ollamaVersionResponse200ApplicationXml = {
+  data: ResponseDtoOllamaVersionData
+  status: 200
+}
+
+export type ollamaVersionResponseSuccess = (ollamaVersionResponse200ApplicationJson | ollamaVersionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type ollamaVersionResponse = (ollamaVersionResponseSuccess)
+
+export const getOllamaVersionUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/ollama/version/${id}`
+}
+
+/**
+ * @summary Ollama Version
+ */
+export const ollamaVersion = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<ollamaVersionResponse> => {
+
+  return customFetch<ollamaVersionResponse>(getOllamaVersionUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getChannelOpsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getChannelOpsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getChannelOpsResponseSuccess = (getChannelOpsResponse200ApplicationJson | getChannelOpsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getChannelOpsResponse = (getChannelOpsResponseSuccess)
+
+export const getGetChannelOpsUrl = () => {
+
+
+
+
+  return `/api/channel/ops`
+}
+
+/**
+ * @summary Get Channel Ops
+ */
+export const getChannelOps = async ( options?: Parameters<typeof customFetch>[1]): Promise<getChannelOpsResponse> => {
+
+  return customFetch<getChannelOpsResponse>(getGetChannelOpsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteOrphanedAbilitiesResponse200ApplicationJson = {
+  data: ResponseDtoDeletedCountData
+  status: 200
+}
+
+export type deleteOrphanedAbilitiesResponse200ApplicationXml = {
+  data: ResponseDtoDeletedCountData
+  status: 200
+}
+
+export type deleteOrphanedAbilitiesResponseSuccess = (deleteOrphanedAbilitiesResponse200ApplicationJson | deleteOrphanedAbilitiesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteOrphanedAbilitiesResponse = (deleteOrphanedAbilitiesResponseSuccess)
+
+export const getDeleteOrphanedAbilitiesUrl = () => {
+
+
+
+
+  return `/api/channel/orphaned-abilities`
+}
+
+/**
+ * @summary Delete Orphaned Abilities
+ */
+export const deleteOrphanedAbilities = async ( options?: Parameters<typeof customFetch>[1]): Promise<deleteOrphanedAbilitiesResponse> => {
+
+  return customFetch<deleteOrphanedAbilitiesResponse>(getDeleteOrphanedAbilitiesUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type searchChannelsResponse200ApplicationJson = {
+  data: ResponseControllerSearchChannelsData
+  status: 200
+}
+
+export type searchChannelsResponse200ApplicationXml = {
+  data: ResponseControllerSearchChannelsData
+  status: 200
+}
+
+export type searchChannelsResponseSuccess = (searchChannelsResponse200ApplicationJson | searchChannelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type searchChannelsResponse = (searchChannelsResponseSuccess)
+
+export const getSearchChannelsUrl = (params?: SearchChannelsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/channel/search?${stringifiedParams}` : `/api/channel/search`
+}
+
+/**
+ * @summary Search Channels
+ */
+export const searchChannels = async (params?: SearchChannelsParams, options?: Parameters<typeof customFetch>[1]): Promise<searchChannelsResponse> => {
+
+  return customFetch<searchChannelsResponse>(getSearchChannelsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type editTagChannelsResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type editTagChannelsResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type editTagChannelsResponseSuccess = (editTagChannelsResponse200ApplicationJson | editTagChannelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type editTagChannelsResponse = (editTagChannelsResponseSuccess)
+
+export const getEditTagChannelsUrl = () => {
+
+
+
+
+  return `/api/channel/tag`
+}
+
+/**
+ * @summary Edit Tag Channels
+ */
+export const editTagChannels = async (channelTag: ChannelTag, options?: Parameters<typeof customFetch>[1]): Promise<editTagChannelsResponse> => {
+
+  return customFetch<editTagChannelsResponse>(getEditTagChannelsUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', channelTag, options?.headers)
+  }
+);}
+
+
+
+export type disableTagChannelsResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type disableTagChannelsResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type disableTagChannelsResponseSuccess = (disableTagChannelsResponse200ApplicationJson | disableTagChannelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type disableTagChannelsResponse = (disableTagChannelsResponseSuccess)
+
+export const getDisableTagChannelsUrl = () => {
+
+
+
+
+  return `/api/channel/tag/disabled`
+}
+
+/**
+ * @summary Disable Tag Channels
+ */
+export const disableTagChannels = async (channelTag: ChannelTag, options?: Parameters<typeof customFetch>[1]): Promise<disableTagChannelsResponse> => {
+
+  return customFetch<disableTagChannelsResponse>(getDisableTagChannelsUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', channelTag, options?.headers)
+  }
+);}
+
+
+
+export type enableTagChannelsResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type enableTagChannelsResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type enableTagChannelsResponseSuccess = (enableTagChannelsResponse200ApplicationJson | enableTagChannelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type enableTagChannelsResponse = (enableTagChannelsResponseSuccess)
+
+export const getEnableTagChannelsUrl = () => {
+
+
+
+
+  return `/api/channel/tag/enabled`
+}
+
+/**
+ * @summary Enable Tag Channels
+ */
+export const enableTagChannels = async (channelTag: ChannelTag, options?: Parameters<typeof customFetch>[1]): Promise<enableTagChannelsResponse> => {
+
+  return customFetch<enableTagChannelsResponse>(getEnableTagChannelsUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', channelTag, options?.headers)
+  }
+);}
+
+
+
+export type getTagModelsResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type getTagModelsResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type getTagModelsResponseSuccess = (getTagModelsResponse200ApplicationJson | getTagModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getTagModelsResponse = (getTagModelsResponseSuccess)
+
+export const getGetTagModelsUrl = (params?: GetTagModelsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/channel/tag/models?${stringifiedParams}` : `/api/channel/tag/models`
+}
+
+/**
+ * @summary Get Tag Models
+ */
+export const getTagModels = async (params?: GetTagModelsParams, options?: Parameters<typeof customFetch>[1]): Promise<getTagModelsResponse> => {
+
+  return customFetch<getTagModelsResponse>(getGetTagModelsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type testAllChannelsResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type testAllChannelsResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type testAllChannelsResponseSuccess = (testAllChannelsResponse200ApplicationJson | testAllChannelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type testAllChannelsResponse = (testAllChannelsResponseSuccess)
+
+export const getTestAllChannelsUrl = () => {
+
+
+
+
+  return `/api/channel/test`
+}
+
+/**
+ * @summary Test All Channels
+ */
+export const testAllChannels = async ( options?: Parameters<typeof customFetch>[1]): Promise<testAllChannelsResponse> => {
+
+  return customFetch<testAllChannelsResponse>(getTestAllChannelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type testChannelResponse200ApplicationJson = {
+  data: TestChannelResponse
+  status: 200
+}
+
+export type testChannelResponse200ApplicationXml = {
+  data: TestChannelResponse
+  status: 200
+}
+
+export type testChannelResponseSuccess = (testChannelResponse200ApplicationJson | testChannelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type testChannelResponse = (testChannelResponseSuccess)
+
+export const getTestChannelUrl = (id: string,
+    params?: TestChannelParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/channel/test/${id}?${stringifiedParams}` : `/api/channel/test/${id}`
+}
+
+/**
+ * @summary Test Channel
+ */
+export const testChannel = async (id: string,
+    params?: TestChannelParams, options?: Parameters<typeof customFetch>[1]): Promise<testChannelResponse> => {
+
+  return customFetch<testChannelResponse>(getTestChannelUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type updateAllChannelsBalanceResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type updateAllChannelsBalanceResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type updateAllChannelsBalanceResponseSuccess = (updateAllChannelsBalanceResponse200ApplicationJson | updateAllChannelsBalanceResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateAllChannelsBalanceResponse = (updateAllChannelsBalanceResponseSuccess)
+
+export const getUpdateAllChannelsBalanceUrl = () => {
+
+
+
+
+  return `/api/channel/update_balance`
+}
+
+/**
+ * @summary Update All Channels Balance
+ */
+export const updateAllChannelsBalance = async ( options?: Parameters<typeof customFetch>[1]): Promise<updateAllChannelsBalanceResponse> => {
+
+  return customFetch<updateAllChannelsBalanceResponse>(getUpdateAllChannelsBalanceUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getChannelBalanceTaskResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getChannelBalanceTaskResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getChannelBalanceTaskResponseSuccess = (getChannelBalanceTaskResponse200ApplicationJson | getChannelBalanceTaskResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getChannelBalanceTaskResponse = (getChannelBalanceTaskResponseSuccess)
+
+export const getGetChannelBalanceTaskUrl = (taskId: string,) => {
+
+
+
+
+  return `/api/channel/update_balance/task/${taskId}`
+}
+
+/**
+ * @summary Get Channel Balance Task
+ */
+export const getChannelBalanceTask = async (taskId: string, options?: Parameters<typeof customFetch>[1]): Promise<getChannelBalanceTaskResponse> => {
+
+  return customFetch<getChannelBalanceTaskResponse>(getGetChannelBalanceTaskUrl(taskId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type updateChannelBalanceResponse200ApplicationJson = {
+  data: ChannelBalanceResponse
+  status: 200
+}
+
+export type updateChannelBalanceResponse200ApplicationXml = {
+  data: ChannelBalanceResponse
+  status: 200
+}
+
+export type updateChannelBalanceResponseSuccess = (updateChannelBalanceResponse200ApplicationJson | updateChannelBalanceResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateChannelBalanceResponse = (updateChannelBalanceResponseSuccess)
+
+export const getUpdateChannelBalanceUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/update_balance/${id}`
+}
+
+/**
+ * @summary Update Channel Balance
+ */
+export const updateChannelBalance = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<updateChannelBalanceResponse> => {
+
+  return customFetch<updateChannelBalanceResponse>(getUpdateChannelBalanceUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type applyChannelUpstreamModelUpdatesResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type applyChannelUpstreamModelUpdatesResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type applyChannelUpstreamModelUpdatesResponseSuccess = (applyChannelUpstreamModelUpdatesResponse200ApplicationJson | applyChannelUpstreamModelUpdatesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type applyChannelUpstreamModelUpdatesResponse = (applyChannelUpstreamModelUpdatesResponseSuccess)
+
+export const getApplyChannelUpstreamModelUpdatesUrl = () => {
+
+
+
+
+  return `/api/channel/upstream_updates/apply`
+}
+
+/**
+ * @summary Apply Channel Upstream Model Updates
+ */
+export const applyChannelUpstreamModelUpdates = async ( options?: Parameters<typeof customFetch>[1]): Promise<applyChannelUpstreamModelUpdatesResponse> => {
+
+  return customFetch<applyChannelUpstreamModelUpdatesResponse>(getApplyChannelUpstreamModelUpdatesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type applyAllChannelUpstreamModelUpdatesResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type applyAllChannelUpstreamModelUpdatesResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type applyAllChannelUpstreamModelUpdatesResponseSuccess = (applyAllChannelUpstreamModelUpdatesResponse200ApplicationJson | applyAllChannelUpstreamModelUpdatesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type applyAllChannelUpstreamModelUpdatesResponse = (applyAllChannelUpstreamModelUpdatesResponseSuccess)
+
+export const getApplyAllChannelUpstreamModelUpdatesUrl = () => {
+
+
+
+
+  return `/api/channel/upstream_updates/apply_all`
+}
+
+/**
+ * @summary Apply All Channel Upstream Model Updates
+ */
+export const applyAllChannelUpstreamModelUpdates = async ( options?: Parameters<typeof customFetch>[1]): Promise<applyAllChannelUpstreamModelUpdatesResponse> => {
+
+  return customFetch<applyAllChannelUpstreamModelUpdatesResponse>(getApplyAllChannelUpstreamModelUpdatesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type detectChannelUpstreamModelUpdatesResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type detectChannelUpstreamModelUpdatesResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type detectChannelUpstreamModelUpdatesResponseSuccess = (detectChannelUpstreamModelUpdatesResponse200ApplicationJson | detectChannelUpstreamModelUpdatesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type detectChannelUpstreamModelUpdatesResponse = (detectChannelUpstreamModelUpdatesResponseSuccess)
+
+export const getDetectChannelUpstreamModelUpdatesUrl = () => {
+
+
+
+
+  return `/api/channel/upstream_updates/detect`
+}
+
+/**
+ * @summary Detect Channel Upstream Model Updates
+ */
+export const detectChannelUpstreamModelUpdates = async ( options?: Parameters<typeof customFetch>[1]): Promise<detectChannelUpstreamModelUpdatesResponse> => {
+
+  return customFetch<detectChannelUpstreamModelUpdatesResponse>(getDetectChannelUpstreamModelUpdatesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type detectAllChannelUpstreamModelUpdatesResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type detectAllChannelUpstreamModelUpdatesResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type detectAllChannelUpstreamModelUpdatesResponseSuccess = (detectAllChannelUpstreamModelUpdatesResponse200ApplicationJson | detectAllChannelUpstreamModelUpdatesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type detectAllChannelUpstreamModelUpdatesResponse = (detectAllChannelUpstreamModelUpdatesResponseSuccess)
+
+export const getDetectAllChannelUpstreamModelUpdatesUrl = () => {
+
+
+
+
+  return `/api/channel/upstream_updates/detect_all`
+}
+
+/**
+ * @summary Detect All Channel Upstream Model Updates
+ */
+export const detectAllChannelUpstreamModelUpdates = async ( options?: Parameters<typeof customFetch>[1]): Promise<detectAllChannelUpstreamModelUpdatesResponse> => {
+
+  return customFetch<detectAllChannelUpstreamModelUpdatesResponse>(getDetectAllChannelUpstreamModelUpdatesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type deleteChannelResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteChannelResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteChannelResponseSuccess = (deleteChannelResponse200ApplicationJson | deleteChannelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteChannelResponse = (deleteChannelResponseSuccess)
+
+export const getDeleteChannelUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/${id}`
+}
+
+/**
+ * @summary Delete Channel
+ */
+export const deleteChannel = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteChannelResponse> => {
+
+  return customFetch<deleteChannelResponse>(getDeleteChannelUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getChannelResponse200ApplicationJson = {
+  data: ResponseModelChannel
+  status: 200
+}
+
+export type getChannelResponse200ApplicationXml = {
+  data: ResponseModelChannel
+  status: 200
+}
+
+export type getChannelResponseSuccess = (getChannelResponse200ApplicationJson | getChannelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getChannelResponse = (getChannelResponseSuccess)
+
+export const getGetChannelUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/${id}`
+}
+
+/**
+ * @summary Get Channel
+ */
+export const getChannel = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getChannelResponse> => {
+
+  return customFetch<getChannelResponse>(getGetChannelUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type completeCodexOAuthForChannelResponse200ApplicationJson = {
+  data: ResponseDtoCodexOAuthCompleteData
+  status: 200
+}
+
+export type completeCodexOAuthForChannelResponse200ApplicationXml = {
+  data: ResponseDtoCodexOAuthCompleteData
+  status: 200
+}
+
+export type completeCodexOAuthForChannelResponseSuccess = (completeCodexOAuthForChannelResponse200ApplicationJson | completeCodexOAuthForChannelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type completeCodexOAuthForChannelResponse = (completeCodexOAuthForChannelResponseSuccess)
+
+export const getCompleteCodexOAuthForChannelUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/${id}/codex/oauth/complete`
+}
+
+/**
+ * @summary Complete Codex O Auth For Channel
+ */
+export const completeCodexOAuthForChannel = async (id: string,
+    codexOAuthCompleteRequest: CodexOAuthCompleteRequest, options?: Parameters<typeof customFetch>[1]): Promise<completeCodexOAuthForChannelResponse> => {
+
+  return customFetch<completeCodexOAuthForChannelResponse>(getCompleteCodexOAuthForChannelUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', codexOAuthCompleteRequest, options?.headers)
+  }
+);}
+
+
+
+export type startCodexOAuthForChannelResponse200ApplicationJson = {
+  data: ResponseDtoCodexOAuthStartData
+  status: 200
+}
+
+export type startCodexOAuthForChannelResponse200ApplicationXml = {
+  data: ResponseDtoCodexOAuthStartData
+  status: 200
+}
+
+export type startCodexOAuthForChannelResponseSuccess = (startCodexOAuthForChannelResponse200ApplicationJson | startCodexOAuthForChannelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type startCodexOAuthForChannelResponse = (startCodexOAuthForChannelResponseSuccess)
+
+export const getStartCodexOAuthForChannelUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/${id}/codex/oauth/start`
+}
+
+/**
+ * @summary Start Codex O Auth For Channel
+ */
+export const startCodexOAuthForChannel = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<startCodexOAuthForChannelResponse> => {
+
+  return customFetch<startCodexOAuthForChannelResponse>(getStartCodexOAuthForChannelUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type refreshCodexChannelCredentialResponse200ApplicationJson = {
+  data: ResponseDtoRefreshCodexData
+  status: 200
+}
+
+export type refreshCodexChannelCredentialResponse200ApplicationXml = {
+  data: ResponseDtoRefreshCodexData
+  status: 200
+}
+
+export type refreshCodexChannelCredentialResponseSuccess = (refreshCodexChannelCredentialResponse200ApplicationJson | refreshCodexChannelCredentialResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type refreshCodexChannelCredentialResponse = (refreshCodexChannelCredentialResponseSuccess)
+
+export const getRefreshCodexChannelCredentialUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/${id}/codex/refresh`
+}
+
+/**
+ * @summary Refresh Codex Channel Credential
+ */
+export const refreshCodexChannelCredential = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<refreshCodexChannelCredentialResponse> => {
+
+  return customFetch<refreshCodexChannelCredentialResponse>(getRefreshCodexChannelCredentialUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getCodexChannelUsageResponse200ApplicationJson = {
+  data: CodexUsageData
+  status: 200
+}
+
+export type getCodexChannelUsageResponse200ApplicationXml = {
+  data: CodexUsageData
+  status: 200
+}
+
+export type getCodexChannelUsageResponseSuccess = (getCodexChannelUsageResponse200ApplicationJson | getCodexChannelUsageResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getCodexChannelUsageResponse = (getCodexChannelUsageResponseSuccess)
+
+export const getGetCodexChannelUsageUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/${id}/codex/usage`
+}
+
+/**
+ * @summary Get Codex Channel Usage
+ */
+export const getCodexChannelUsage = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getCodexChannelUsageResponse> => {
+
+  return customFetch<getCodexChannelUsageResponse>(getGetCodexChannelUsageUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type resetCodexChannelUsageResponse200ApplicationJson = {
+  data: CodexUsageData
+  status: 200
+}
+
+export type resetCodexChannelUsageResponse200ApplicationXml = {
+  data: CodexUsageData
+  status: 200
+}
+
+export type resetCodexChannelUsageResponseSuccess = (resetCodexChannelUsageResponse200ApplicationJson | resetCodexChannelUsageResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type resetCodexChannelUsageResponse = (resetCodexChannelUsageResponseSuccess)
+
+export const getResetCodexChannelUsageUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/${id}/codex/usage/reset`
+}
+
+/**
+ * @summary Reset Codex Channel Usage
+ */
+export const resetCodexChannelUsage = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<resetCodexChannelUsageResponse> => {
+
+  return customFetch<resetCodexChannelUsageResponse>(getResetCodexChannelUsageUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getCodexChannelRateLimitResetCreditsResponse200ApplicationJson = {
+  data: CodexUsageData
+  status: 200
+}
+
+export type getCodexChannelRateLimitResetCreditsResponse200ApplicationXml = {
+  data: CodexUsageData
+  status: 200
+}
+
+export type getCodexChannelRateLimitResetCreditsResponseSuccess = (getCodexChannelRateLimitResetCreditsResponse200ApplicationJson | getCodexChannelRateLimitResetCreditsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getCodexChannelRateLimitResetCreditsResponse = (getCodexChannelRateLimitResetCreditsResponseSuccess)
+
+export const getGetCodexChannelRateLimitResetCreditsUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/${id}/codex/usage/reset-credits`
+}
+
+/**
+ * @summary Get Codex Channel Rate Limit Reset Credits
+ */
+export const getCodexChannelRateLimitResetCredits = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getCodexChannelRateLimitResetCreditsResponse> => {
+
+  return customFetch<getCodexChannelRateLimitResetCreditsResponse>(getGetCodexChannelRateLimitResetCreditsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getChannelKeyResponse200ApplicationJson = {
+  data: ResponseDtoChannelKeyData
+  status: 200
+}
+
+export type getChannelKeyResponse200ApplicationXml = {
+  data: ResponseDtoChannelKeyData
+  status: 200
+}
+
+export type getChannelKeyResponseSuccess = (getChannelKeyResponse200ApplicationJson | getChannelKeyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getChannelKeyResponse = (getChannelKeyResponseSuccess)
+
+export const getGetChannelKeyUrl = (id: string,) => {
+
+
+
+
+  return `/api/channel/${id}/key`
+}
+
+/**
+ * @summary Get Channel Key
+ */
+export const getChannelKey = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getChannelKeyResponse> => {
+
+  return customFetch<getChannelKeyResponse>(getGetChannelKeyUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type sendContactMessageResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type sendContactMessageResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type sendContactMessageResponseSuccess = (sendContactMessageResponse200ApplicationJson | sendContactMessageResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type sendContactMessageResponse = (sendContactMessageResponseSuccess)
+
+export const getSendContactMessageUrl = (params?: SendContactMessageParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/contact?${stringifiedParams}` : `/api/contact`
+}
 
 /**
  * @summary Send Contact Message
  */
-export const sendContactMessage = async (
-  contactRequest: ContactRequest,
-  params?: SendContactMessageParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<sendContactMessageResponse> => {
-  return customFetch<sendContactMessageResponse>(
-    getSendContactMessageUrl(params),
-    {
-      ...options,
-      ...jsonRequestOptions("POST", contactRequest, options?.headers),
-    },
-  );
-};
+export const sendContactMessage = async (contactRequest: ContactRequest,
+    params?: SendContactMessageParams, options?: Parameters<typeof customFetch>[1]): Promise<sendContactMessageResponse> => {
 
-export type getUserFlowQuotaDatesResponse200ApplicationJson = {
-  data: ResponseArrayModelFlowQuotaData;
-  status: 200;
-};
+  return customFetch<sendContactMessageResponse>(getSendContactMessageUrl(params),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', contactRequest, options?.headers)
+  }
+);}
 
-export type getUserFlowQuotaDatesResponse200ApplicationXml = {
-  data: ResponseArrayModelFlowQuotaData;
-  status: 200;
-};
 
-export type getUserFlowQuotaDatesResponseSuccess = (
-  | getUserFlowQuotaDatesResponse200ApplicationJson
-  | getUserFlowQuotaDatesResponse200ApplicationXml
-) & {
+
+export type creemWebhookResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type creemWebhookResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type creemWebhookResponseSuccess = (creemWebhookResponse200ApplicationJson | creemWebhookResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getUserFlowQuotaDatesResponse =
-  getUserFlowQuotaDatesResponseSuccess;
+;
 
-export const getGetUserFlowQuotaDatesUrl = (
-  params?: GetUserFlowQuotaDatesParams,
-) => {
+export type creemWebhookResponse = (creemWebhookResponseSuccess)
+
+export const getCreemWebhookUrl = () => {
+
+
+
+
+  return `/api/creem/webhook`
+}
+
+/**
+ * @summary Creem Webhook
+ */
+export const creemWebhook = async ( options?: Parameters<typeof customFetch>[1]): Promise<creemWebhookResponse> => {
+
+  return customFetch<creemWebhookResponse>(getCreemWebhookUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getCustomOAuthProvidersResponse200ApplicationJson = {
+  data: ResponseArrayDtoCustomOAuthProviderResponse
+  status: 200
+}
+
+export type getCustomOAuthProvidersResponse200ApplicationXml = {
+  data: ResponseArrayDtoCustomOAuthProviderResponse
+  status: 200
+}
+
+export type getCustomOAuthProvidersResponseSuccess = (getCustomOAuthProvidersResponse200ApplicationJson | getCustomOAuthProvidersResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getCustomOAuthProvidersResponse = (getCustomOAuthProvidersResponseSuccess)
+
+export const getGetCustomOAuthProvidersUrl = () => {
+
+
+
+
+  return `/api/custom-oauth-provider/`
+}
+
+/**
+ * @summary Get Custom O Auth Providers
+ */
+export const getCustomOAuthProviders = async ( options?: Parameters<typeof customFetch>[1]): Promise<getCustomOAuthProvidersResponse> => {
+
+  return customFetch<getCustomOAuthProvidersResponse>(getGetCustomOAuthProvidersUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type createCustomOAuthProviderResponse200ApplicationJson = {
+  data: ResponseDtoCustomOAuthProviderResponse
+  status: 200
+}
+
+export type createCustomOAuthProviderResponse200ApplicationXml = {
+  data: ResponseDtoCustomOAuthProviderResponse
+  status: 200
+}
+
+export type createCustomOAuthProviderResponseSuccess = (createCustomOAuthProviderResponse200ApplicationJson | createCustomOAuthProviderResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type createCustomOAuthProviderResponse = (createCustomOAuthProviderResponseSuccess)
+
+export const getCreateCustomOAuthProviderUrl = () => {
+
+
+
+
+  return `/api/custom-oauth-provider/`
+}
+
+/**
+ * @summary Create Custom O Auth Provider
+ */
+export const createCustomOAuthProvider = async (createCustomOAuthProviderRequest: CreateCustomOAuthProviderRequest, options?: Parameters<typeof customFetch>[1]): Promise<createCustomOAuthProviderResponse> => {
+
+  return customFetch<createCustomOAuthProviderResponse>(getCreateCustomOAuthProviderUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', createCustomOAuthProviderRequest, options?.headers)
+  }
+);}
+
+
+
+export type fetchCustomOAuthDiscoveryResponse200ApplicationJson = {
+  data: ResponseDtoFetchDiscoveryData
+  status: 200
+}
+
+export type fetchCustomOAuthDiscoveryResponse200ApplicationXml = {
+  data: ResponseDtoFetchDiscoveryData
+  status: 200
+}
+
+export type fetchCustomOAuthDiscoveryResponseSuccess = (fetchCustomOAuthDiscoveryResponse200ApplicationJson | fetchCustomOAuthDiscoveryResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type fetchCustomOAuthDiscoveryResponse = (fetchCustomOAuthDiscoveryResponseSuccess)
+
+export const getFetchCustomOAuthDiscoveryUrl = () => {
+
+
+
+
+  return `/api/custom-oauth-provider/discovery`
+}
+
+/**
+ * @summary Fetch Custom O Auth Discovery
+ */
+export const fetchCustomOAuthDiscovery = async (fetchCustomOAuthDiscoveryRequest: FetchCustomOAuthDiscoveryRequest, options?: Parameters<typeof customFetch>[1]): Promise<fetchCustomOAuthDiscoveryResponse> => {
+
+  return customFetch<fetchCustomOAuthDiscoveryResponse>(getFetchCustomOAuthDiscoveryUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', fetchCustomOAuthDiscoveryRequest, options?.headers)
+  }
+);}
+
+
+
+export type deleteCustomOAuthProviderResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteCustomOAuthProviderResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteCustomOAuthProviderResponseSuccess = (deleteCustomOAuthProviderResponse200ApplicationJson | deleteCustomOAuthProviderResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteCustomOAuthProviderResponse = (deleteCustomOAuthProviderResponseSuccess)
+
+export const getDeleteCustomOAuthProviderUrl = (id: string,) => {
+
+
+
+
+  return `/api/custom-oauth-provider/${id}`
+}
+
+/**
+ * @summary Delete Custom O Auth Provider
+ */
+export const deleteCustomOAuthProvider = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteCustomOAuthProviderResponse> => {
+
+  return customFetch<deleteCustomOAuthProviderResponse>(getDeleteCustomOAuthProviderUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getCustomOAuthProviderResponse200ApplicationJson = {
+  data: ResponseDtoCustomOAuthProviderResponse
+  status: 200
+}
+
+export type getCustomOAuthProviderResponse200ApplicationXml = {
+  data: ResponseDtoCustomOAuthProviderResponse
+  status: 200
+}
+
+export type getCustomOAuthProviderResponseSuccess = (getCustomOAuthProviderResponse200ApplicationJson | getCustomOAuthProviderResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getCustomOAuthProviderResponse = (getCustomOAuthProviderResponseSuccess)
+
+export const getGetCustomOAuthProviderUrl = (id: string,) => {
+
+
+
+
+  return `/api/custom-oauth-provider/${id}`
+}
+
+/**
+ * @summary Get Custom O Auth Provider
+ */
+export const getCustomOAuthProvider = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getCustomOAuthProviderResponse> => {
+
+  return customFetch<getCustomOAuthProviderResponse>(getGetCustomOAuthProviderUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type updateCustomOAuthProviderResponse200ApplicationJson = {
+  data: ResponseDtoCustomOAuthProviderResponse
+  status: 200
+}
+
+export type updateCustomOAuthProviderResponse200ApplicationXml = {
+  data: ResponseDtoCustomOAuthProviderResponse
+  status: 200
+}
+
+export type updateCustomOAuthProviderResponseSuccess = (updateCustomOAuthProviderResponse200ApplicationJson | updateCustomOAuthProviderResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateCustomOAuthProviderResponse = (updateCustomOAuthProviderResponseSuccess)
+
+export const getUpdateCustomOAuthProviderUrl = (id: string,) => {
+
+
+
+
+  return `/api/custom-oauth-provider/${id}`
+}
+
+/**
+ * @summary Update Custom O Auth Provider
+ */
+export const updateCustomOAuthProvider = async (id: string,
+    updateCustomOAuthProviderRequest: UpdateCustomOAuthProviderRequest, options?: Parameters<typeof customFetch>[1]): Promise<updateCustomOAuthProviderResponse> => {
+
+  return customFetch<updateCustomOAuthProviderResponse>(getUpdateCustomOAuthProviderUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', updateCustomOAuthProviderRequest, options?.headers)
+  }
+);}
+
+
+
+export type getAllQuotaDatesResponse200ApplicationJson = {
+  data: ResponseArrayModelQuotaData
+  status: 200
+}
+
+export type getAllQuotaDatesResponse200ApplicationXml = {
+  data: ResponseArrayModelQuotaData
+  status: 200
+}
+
+export type getAllQuotaDatesResponseSuccess = (getAllQuotaDatesResponse200ApplicationJson | getAllQuotaDatesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllQuotaDatesResponse = (getAllQuotaDatesResponseSuccess)
+
+export const getGetAllQuotaDatesUrl = (params?: GetAllQuotaDatesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/data/flow/self?${stringifiedParams}`
-    : `/api/data/flow/self`;
+  return stringifiedParams.length > 0 ? `/api/data/?${stringifiedParams}` : `/api/data/`
+}
+
+/**
+ * @summary Get All Quota Dates
+ */
+export const getAllQuotaDates = async (params?: GetAllQuotaDatesParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllQuotaDatesResponse> => {
+
+  return customFetch<getAllQuotaDatesResponse>(getGetAllQuotaDatesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getFlowQuotaDatesResponse200ApplicationJson = {
+  data: ResponseArrayModelFlowQuotaData
+  status: 200
+}
+
+export type getFlowQuotaDatesResponse200ApplicationXml = {
+  data: ResponseArrayModelFlowQuotaData
+  status: 200
+}
+
+export type getFlowQuotaDatesResponseSuccess = (getFlowQuotaDatesResponse200ApplicationJson | getFlowQuotaDatesResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type getFlowQuotaDatesResponse = (getFlowQuotaDatesResponseSuccess)
+
+export const getGetFlowQuotaDatesUrl = (params?: GetFlowQuotaDatesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/data/flow?${stringifiedParams}` : `/api/data/flow`
+}
+
+/**
+ * @summary Get Flow Quota Dates
+ */
+export const getFlowQuotaDates = async (params?: GetFlowQuotaDatesParams, options?: Parameters<typeof customFetch>[1]): Promise<getFlowQuotaDatesResponse> => {
+
+  return customFetch<getFlowQuotaDatesResponse>(getGetFlowQuotaDatesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getUserFlowQuotaDatesResponse200ApplicationJson = {
+  data: ResponseArrayModelFlowQuotaData
+  status: 200
+}
+
+export type getUserFlowQuotaDatesResponse200ApplicationXml = {
+  data: ResponseArrayModelFlowQuotaData
+  status: 200
+}
+
+export type getUserFlowQuotaDatesResponseSuccess = (getUserFlowQuotaDatesResponse200ApplicationJson | getUserFlowQuotaDatesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getUserFlowQuotaDatesResponse = (getUserFlowQuotaDatesResponseSuccess)
+
+export const getGetUserFlowQuotaDatesUrl = (params?: GetUserFlowQuotaDatesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/data/flow/self?${stringifiedParams}` : `/api/data/flow/self`
+}
 
 /**
  * @summary Get User Flow Quota Dates
  */
-export const getUserFlowQuotaDates = async (
-  params?: GetUserFlowQuotaDatesParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getUserFlowQuotaDatesResponse> => {
-  return customFetch<getUserFlowQuotaDatesResponse>(
-    getGetUserFlowQuotaDatesUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getUserFlowQuotaDates = async (params?: GetUserFlowQuotaDatesParams, options?: Parameters<typeof customFetch>[1]): Promise<getUserFlowQuotaDatesResponse> => {
+
+  return customFetch<getUserFlowQuotaDatesResponse>(getGetUserFlowQuotaDatesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getUserQuotaDatesResponse200ApplicationJson = {
-  data: ResponseArrayModelQuotaData;
-  status: 200;
-};
+  data: ResponseArrayModelQuotaData
+  status: 200
+}
 
 export type getUserQuotaDatesResponse200ApplicationXml = {
-  data: ResponseArrayModelQuotaData;
-  status: 200;
-};
+  data: ResponseArrayModelQuotaData
+  status: 200
+}
 
-export type getUserQuotaDatesResponseSuccess = (
-  | getUserQuotaDatesResponse200ApplicationJson
-  | getUserQuotaDatesResponse200ApplicationXml
-) & {
+export type getUserQuotaDatesResponseSuccess = (getUserQuotaDatesResponse200ApplicationJson | getUserQuotaDatesResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getUserQuotaDatesResponse = getUserQuotaDatesResponseSuccess;
+;
 
-export const getGetUserQuotaDatesUrl = (params?: GetUserQuotaDatesParams) => {
+export type getUserQuotaDatesResponse = (getUserQuotaDatesResponseSuccess)
+
+export const getGetUserQuotaDatesUrl = (params?: GetUserQuotaDatesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/data/self?${stringifiedParams}`
-    : `/api/data/self`;
-};
+  return stringifiedParams.length > 0 ? `/api/data/self?${stringifiedParams}` : `/api/data/self`
+}
 
 /**
  * @summary Get User Quota Dates
  */
-export const getUserQuotaDates = async (
-  params?: GetUserQuotaDatesParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getUserQuotaDatesResponse> => {
-  return customFetch<getUserQuotaDatesResponse>(
-    getGetUserQuotaDatesUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getUserQuotaDates = async (params?: GetUserQuotaDatesParams, options?: Parameters<typeof customFetch>[1]): Promise<getUserQuotaDatesResponse> => {
+
+  return customFetch<getUserQuotaDatesResponse>(getGetUserQuotaDatesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getSelfWrappedResponse200ApplicationJson = {
-  data: ResponseModelWrapped;
-  status: 200;
-};
+  data: ResponseModelWrapped
+  status: 200
+}
 
 export type getSelfWrappedResponse200ApplicationXml = {
-  data: ResponseModelWrapped;
-  status: 200;
-};
+  data: ResponseModelWrapped
+  status: 200
+}
 
-export type getSelfWrappedResponseSuccess = (
-  | getSelfWrappedResponse200ApplicationJson
-  | getSelfWrappedResponse200ApplicationXml
-) & {
+export type getSelfWrappedResponseSuccess = (getSelfWrappedResponse200ApplicationJson | getSelfWrappedResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getSelfWrappedResponse = getSelfWrappedResponseSuccess;
+;
 
-export const getGetSelfWrappedUrl = (params?: GetSelfWrappedParams) => {
+export type getSelfWrappedResponse = (getSelfWrappedResponseSuccess)
+
+export const getGetSelfWrappedUrl = (params?: GetSelfWrappedParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/data/self/wrapped?${stringifiedParams}`
-    : `/api/data/self/wrapped`;
-};
+  return stringifiedParams.length > 0 ? `/api/data/self/wrapped?${stringifiedParams}` : `/api/data/self/wrapped`
+}
 
 /**
  * @summary Get Self Wrapped
  */
-export const getSelfWrapped = async (
-  params?: GetSelfWrappedParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getSelfWrappedResponse> => {
-  return customFetch<getSelfWrappedResponse>(getGetSelfWrappedUrl(params), {
+export const getSelfWrapped = async (params?: GetSelfWrappedParams, options?: Parameters<typeof customFetch>[1]): Promise<getSelfWrappedResponse> => {
+
+  return customFetch<getSelfWrappedResponse>(getGetSelfWrappedUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getQuotaDataSummaryResponse200ApplicationJson = {
-  data: ResponseModelQuotaDataSummary;
-  status: 200;
-};
+  data: ResponseModelQuotaDataSummary
+  status: 200
+}
 
 export type getQuotaDataSummaryResponse200ApplicationXml = {
-  data: ResponseModelQuotaDataSummary;
-  status: 200;
-};
+  data: ResponseModelQuotaDataSummary
+  status: 200
+}
 
-export type getQuotaDataSummaryResponseSuccess = (
-  | getQuotaDataSummaryResponse200ApplicationJson
-  | getQuotaDataSummaryResponse200ApplicationXml
-) & {
+export type getQuotaDataSummaryResponseSuccess = (getQuotaDataSummaryResponse200ApplicationJson | getQuotaDataSummaryResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getQuotaDataSummaryResponse = getQuotaDataSummaryResponseSuccess;
+;
 
-export const getGetQuotaDataSummaryUrl = (
-  params?: GetQuotaDataSummaryParams,
-) => {
+export type getQuotaDataSummaryResponse = (getQuotaDataSummaryResponseSuccess)
+
+export const getGetQuotaDataSummaryUrl = (params?: GetQuotaDataSummaryParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/data/summary?${stringifiedParams}`
-    : `/api/data/summary`;
-};
+  return stringifiedParams.length > 0 ? `/api/data/summary?${stringifiedParams}` : `/api/data/summary`
+}
 
 /**
  * @summary Get Quota Data Summary
  */
-export const getQuotaDataSummary = async (
-  params?: GetQuotaDataSummaryParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getQuotaDataSummaryResponse> => {
-  return customFetch<getQuotaDataSummaryResponse>(
-    getGetQuotaDataSummaryUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getQuotaDataSummary = async (params?: GetQuotaDataSummaryParams, options?: Parameters<typeof customFetch>[1]): Promise<getQuotaDataSummaryResponse> => {
 
-export type getLogByRequestResponse200ApplicationJson = {
-  data: ResponseDtoLogByRequestData;
-  status: 200;
-};
+  return customFetch<getQuotaDataSummaryResponse>(getGetQuotaDataSummaryUrl(params),
+  {
+    ...options,
+    method: 'GET'
 
-export type getLogByRequestResponse200ApplicationXml = {
-  data: ResponseDtoLogByRequestData;
-  status: 200;
-};
 
-export type getLogByRequestResponseSuccess = (
-  | getLogByRequestResponse200ApplicationJson
-  | getLogByRequestResponse200ApplicationXml
-) & {
+  }
+);}
+
+
+
+export type deloPayWebhookResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deloPayWebhookResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deloPayWebhookResponseSuccess = (deloPayWebhookResponse200ApplicationJson | deloPayWebhookResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getLogByRequestResponse = getLogByRequestResponseSuccess;
+;
 
-export const getGetLogByRequestUrl = (params?: GetLogByRequestParams) => {
+export type deloPayWebhookResponse = (deloPayWebhookResponseSuccess)
+
+export const getDeloPayWebhookUrl = () => {
+
+
+
+
+  return `/api/delopay/webhook`
+}
+
+/**
+ * @summary Delo Pay Webhook
+ */
+export const deloPayWebhook = async ( options?: Parameters<typeof customFetch>[1]): Promise<deloPayWebhookResponse> => {
+
+  return customFetch<deloPayWebhookResponse>(getDeloPayWebhookUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getAllDeploymentsResponse200ApplicationJson = {
+  data: ResponseDtoDeploymentListResponse
+  status: 200
+}
+
+export type getAllDeploymentsResponse200ApplicationXml = {
+  data: ResponseDtoDeploymentListResponse
+  status: 200
+}
+
+export type getAllDeploymentsResponseSuccess = (getAllDeploymentsResponse200ApplicationJson | getAllDeploymentsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllDeploymentsResponse = (getAllDeploymentsResponseSuccess)
+
+export const getGetAllDeploymentsUrl = (params?: GetAllDeploymentsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/log/by-request?${stringifiedParams}`
-    : `/api/log/by-request`;
+  return stringifiedParams.length > 0 ? `/api/deployments/?${stringifiedParams}` : `/api/deployments/`
+}
+
+/**
+ * @summary Get All Deployments
+ */
+export const getAllDeployments = async (params?: GetAllDeploymentsParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllDeploymentsResponse> => {
+
+  return customFetch<getAllDeploymentsResponse>(getGetAllDeploymentsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type createDeploymentResponse200ApplicationJson = {
+  data: ResponseDtoCreateDeploymentResponse
+  status: 200
+}
+
+export type createDeploymentResponse200ApplicationXml = {
+  data: ResponseDtoCreateDeploymentResponse
+  status: 200
+}
+
+export type createDeploymentResponseSuccess = (createDeploymentResponse200ApplicationJson | createDeploymentResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type createDeploymentResponse = (createDeploymentResponseSuccess)
+
+export const getCreateDeploymentUrl = () => {
+
+
+
+
+  return `/api/deployments/`
+}
+
+/**
+ * @summary Create Deployment
+ */
+export const createDeployment = async (deploymentRequest: DeploymentRequest, options?: Parameters<typeof customFetch>[1]): Promise<createDeploymentResponse> => {
+
+  return customFetch<createDeploymentResponse>(getCreateDeploymentUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', deploymentRequest, options?.headers)
+  }
+);}
+
+
+
+export type getAvailableReplicasResponse200ApplicationJson = {
+  data: ResponseIonetAvailableReplicasResponse
+  status: 200
+}
+
+export type getAvailableReplicasResponse200ApplicationXml = {
+  data: ResponseIonetAvailableReplicasResponse
+  status: 200
+}
+
+export type getAvailableReplicasResponseSuccess = (getAvailableReplicasResponse200ApplicationJson | getAvailableReplicasResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAvailableReplicasResponse = (getAvailableReplicasResponseSuccess)
+
+export const getGetAvailableReplicasUrl = (params?: GetAvailableReplicasParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/deployments/available-replicas?${stringifiedParams}` : `/api/deployments/available-replicas`
+}
+
+/**
+ * @summary Get Available Replicas
+ */
+export const getAvailableReplicas = async (params?: GetAvailableReplicasParams, options?: Parameters<typeof customFetch>[1]): Promise<getAvailableReplicasResponse> => {
+
+  return customFetch<getAvailableReplicasResponse>(getGetAvailableReplicasUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type checkClusterNameAvailabilityResponse200ApplicationJson = {
+  data: ResponseDtoClusterNameAvailabilityResponse
+  status: 200
+}
+
+export type checkClusterNameAvailabilityResponse200ApplicationXml = {
+  data: ResponseDtoClusterNameAvailabilityResponse
+  status: 200
+}
+
+export type checkClusterNameAvailabilityResponseSuccess = (checkClusterNameAvailabilityResponse200ApplicationJson | checkClusterNameAvailabilityResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type checkClusterNameAvailabilityResponse = (checkClusterNameAvailabilityResponseSuccess)
+
+export const getCheckClusterNameAvailabilityUrl = (params?: CheckClusterNameAvailabilityParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/deployments/check-name?${stringifiedParams}` : `/api/deployments/check-name`
+}
+
+/**
+ * @summary Check Cluster Name Availability
+ */
+export const checkClusterNameAvailability = async (params?: CheckClusterNameAvailabilityParams, options?: Parameters<typeof customFetch>[1]): Promise<checkClusterNameAvailabilityResponse> => {
+
+  return customFetch<checkClusterNameAvailabilityResponse>(getCheckClusterNameAvailabilityUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getHardwareTypesResponse200ApplicationJson = {
+  data: ResponseDtoHardwareTypesResponse
+  status: 200
+}
+
+export type getHardwareTypesResponse200ApplicationXml = {
+  data: ResponseDtoHardwareTypesResponse
+  status: 200
+}
+
+export type getHardwareTypesResponseSuccess = (getHardwareTypesResponse200ApplicationJson | getHardwareTypesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getHardwareTypesResponse = (getHardwareTypesResponseSuccess)
+
+export const getGetHardwareTypesUrl = () => {
+
+
+
+
+  return `/api/deployments/hardware-types`
+}
+
+/**
+ * @summary Get Hardware Types
+ */
+export const getHardwareTypes = async ( options?: Parameters<typeof customFetch>[1]): Promise<getHardwareTypesResponse> => {
+
+  return customFetch<getHardwareTypesResponse>(getGetHardwareTypesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getLocationsResponse200ApplicationJson = {
+  data: ResponseDtoLocationsListResponse
+  status: 200
+}
+
+export type getLocationsResponse200ApplicationXml = {
+  data: ResponseDtoLocationsListResponse
+  status: 200
+}
+
+export type getLocationsResponseSuccess = (getLocationsResponse200ApplicationJson | getLocationsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getLocationsResponse = (getLocationsResponseSuccess)
+
+export const getGetLocationsUrl = () => {
+
+
+
+
+  return `/api/deployments/locations`
+}
+
+/**
+ * @summary Get Locations
+ */
+export const getLocations = async ( options?: Parameters<typeof customFetch>[1]): Promise<getLocationsResponse> => {
+
+  return customFetch<getLocationsResponse>(getGetLocationsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getPriceEstimationResponse200ApplicationJson = {
+  data: ResponseIonetPriceEstimationResponse
+  status: 200
+}
+
+export type getPriceEstimationResponse200ApplicationXml = {
+  data: ResponseIonetPriceEstimationResponse
+  status: 200
+}
+
+export type getPriceEstimationResponseSuccess = (getPriceEstimationResponse200ApplicationJson | getPriceEstimationResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getPriceEstimationResponse = (getPriceEstimationResponseSuccess)
+
+export const getGetPriceEstimationUrl = () => {
+
+
+
+
+  return `/api/deployments/price-estimation`
+}
+
+/**
+ * @summary Get Price Estimation
+ */
+export const getPriceEstimation = async (priceEstimationRequest: PriceEstimationRequest, options?: Parameters<typeof customFetch>[1]): Promise<getPriceEstimationResponse> => {
+
+  return customFetch<getPriceEstimationResponse>(getGetPriceEstimationUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', priceEstimationRequest, options?.headers)
+  }
+);}
+
+
+
+export type searchDeploymentsResponse200ApplicationJson = {
+  data: ResponseDtoDeploymentSearchResponse
+  status: 200
+}
+
+export type searchDeploymentsResponse200ApplicationXml = {
+  data: ResponseDtoDeploymentSearchResponse
+  status: 200
+}
+
+export type searchDeploymentsResponseSuccess = (searchDeploymentsResponse200ApplicationJson | searchDeploymentsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type searchDeploymentsResponse = (searchDeploymentsResponseSuccess)
+
+export const getSearchDeploymentsUrl = (params?: SearchDeploymentsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/deployments/search?${stringifiedParams}` : `/api/deployments/search`
+}
+
+/**
+ * @summary Search Deployments
+ */
+export const searchDeployments = async (params?: SearchDeploymentsParams, options?: Parameters<typeof customFetch>[1]): Promise<searchDeploymentsResponse> => {
+
+  return customFetch<searchDeploymentsResponse>(getSearchDeploymentsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getModelDeploymentSettingsResponse200ApplicationJson = {
+  data: ResponseDtoDeploymentSettingsResponse
+  status: 200
+}
+
+export type getModelDeploymentSettingsResponse200ApplicationXml = {
+  data: ResponseDtoDeploymentSettingsResponse
+  status: 200
+}
+
+export type getModelDeploymentSettingsResponseSuccess = (getModelDeploymentSettingsResponse200ApplicationJson | getModelDeploymentSettingsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getModelDeploymentSettingsResponse = (getModelDeploymentSettingsResponseSuccess)
+
+export const getGetModelDeploymentSettingsUrl = () => {
+
+
+
+
+  return `/api/deployments/settings`
+}
+
+/**
+ * @summary Get Model Deployment Settings
+ */
+export const getModelDeploymentSettings = async ( options?: Parameters<typeof customFetch>[1]): Promise<getModelDeploymentSettingsResponse> => {
+
+  return customFetch<getModelDeploymentSettingsResponse>(getGetModelDeploymentSettingsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type testIoNetConnectionResponse200ApplicationJson = {
+  data: ResponseDtoTestConnectionResponse
+  status: 200
+}
+
+export type testIoNetConnectionResponse200ApplicationXml = {
+  data: ResponseDtoTestConnectionResponse
+  status: 200
+}
+
+export type testIoNetConnectionResponseSuccess = (testIoNetConnectionResponse200ApplicationJson | testIoNetConnectionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type testIoNetConnectionResponse = (testIoNetConnectionResponseSuccess)
+
+export const getTestIoNetConnectionUrl = () => {
+
+
+
+
+  return `/api/deployments/settings/test-connection`
+}
+
+/**
+ * @summary Test Io Net Connection
+ */
+export const testIoNetConnection = async (testIoNetConnectionRequest: TestIoNetConnectionRequest, options?: Parameters<typeof customFetch>[1]): Promise<testIoNetConnectionResponse> => {
+
+  return customFetch<testIoNetConnectionResponse>(getTestIoNetConnectionUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', testIoNetConnectionRequest, options?.headers)
+  }
+);}
+
+
+
+export type postApiDeploymentsTestConnectionResponse200ApplicationJson = {
+  data: ResponseDtoTestConnectionResponse
+  status: 200
+}
+
+export type postApiDeploymentsTestConnectionResponse200ApplicationXml = {
+  data: ResponseDtoTestConnectionResponse
+  status: 200
+}
+
+export type postApiDeploymentsTestConnectionResponseSuccess = (postApiDeploymentsTestConnectionResponse200ApplicationJson | postApiDeploymentsTestConnectionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postApiDeploymentsTestConnectionResponse = (postApiDeploymentsTestConnectionResponseSuccess)
+
+export const getPostApiDeploymentsTestConnectionUrl = () => {
+
+
+
+
+  return `/api/deployments/test-connection`
+}
+
+/**
+ * @summary Post Api Deployments Test Connection
+ */
+export const postApiDeploymentsTestConnection = async (testIoNetConnectionRequest: TestIoNetConnectionRequest, options?: Parameters<typeof customFetch>[1]): Promise<postApiDeploymentsTestConnectionResponse> => {
+
+  return customFetch<postApiDeploymentsTestConnectionResponse>(getPostApiDeploymentsTestConnectionUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', testIoNetConnectionRequest, options?.headers)
+  }
+);}
+
+
+
+export type deleteDeploymentResponse200ApplicationJson = {
+  data: ResponseDtoDeleteDeploymentResponse
+  status: 200
+}
+
+export type deleteDeploymentResponse200ApplicationXml = {
+  data: ResponseDtoDeleteDeploymentResponse
+  status: 200
+}
+
+export type deleteDeploymentResponseSuccess = (deleteDeploymentResponse200ApplicationJson | deleteDeploymentResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteDeploymentResponse = (deleteDeploymentResponseSuccess)
+
+export const getDeleteDeploymentUrl = (id: string,) => {
+
+
+
+
+  return `/api/deployments/${id}`
+}
+
+/**
+ * @summary Delete Deployment
+ */
+export const deleteDeployment = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteDeploymentResponse> => {
+
+  return customFetch<deleteDeploymentResponse>(getDeleteDeploymentUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getDeploymentResponse200ApplicationJson = {
+  data: ResponseDtoDeploymentDetailResponse
+  status: 200
+}
+
+export type getDeploymentResponse200ApplicationXml = {
+  data: ResponseDtoDeploymentDetailResponse
+  status: 200
+}
+
+export type getDeploymentResponseSuccess = (getDeploymentResponse200ApplicationJson | getDeploymentResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getDeploymentResponse = (getDeploymentResponseSuccess)
+
+export const getGetDeploymentUrl = (id: string,) => {
+
+
+
+
+  return `/api/deployments/${id}`
+}
+
+/**
+ * @summary Get Deployment
+ */
+export const getDeployment = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getDeploymentResponse> => {
+
+  return customFetch<getDeploymentResponse>(getGetDeploymentUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type updateDeploymentResponse200ApplicationJson = {
+  data: ResponseDtoDeploymentStatusResponse
+  status: 200
+}
+
+export type updateDeploymentResponse200ApplicationXml = {
+  data: ResponseDtoDeploymentStatusResponse
+  status: 200
+}
+
+export type updateDeploymentResponseSuccess = (updateDeploymentResponse200ApplicationJson | updateDeploymentResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateDeploymentResponse = (updateDeploymentResponseSuccess)
+
+export const getUpdateDeploymentUrl = (id: string,) => {
+
+
+
+
+  return `/api/deployments/${id}`
+}
+
+/**
+ * @summary Update Deployment
+ */
+export const updateDeployment = async (id: string,
+    updateDeploymentRequest: UpdateDeploymentRequest, options?: Parameters<typeof customFetch>[1]): Promise<updateDeploymentResponse> => {
+
+  return customFetch<updateDeploymentResponse>(getUpdateDeploymentUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', updateDeploymentRequest, options?.headers)
+  }
+);}
+
+
+
+export type listDeploymentContainersResponse200ApplicationJson = {
+  data: ResponseDtoContainerListResponse
+  status: 200
+}
+
+export type listDeploymentContainersResponse200ApplicationXml = {
+  data: ResponseDtoContainerListResponse
+  status: 200
+}
+
+export type listDeploymentContainersResponseSuccess = (listDeploymentContainersResponse200ApplicationJson | listDeploymentContainersResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type listDeploymentContainersResponse = (listDeploymentContainersResponseSuccess)
+
+export const getListDeploymentContainersUrl = (id: string,) => {
+
+
+
+
+  return `/api/deployments/${id}/containers`
+}
+
+/**
+ * @summary List Deployment Containers
+ */
+export const listDeploymentContainers = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<listDeploymentContainersResponse> => {
+
+  return customFetch<listDeploymentContainersResponse>(getListDeploymentContainersUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getContainerDetailsResponse200ApplicationJson = {
+  data: ResponseDtoContainerDetailResponse
+  status: 200
+}
+
+export type getContainerDetailsResponse200ApplicationXml = {
+  data: ResponseDtoContainerDetailResponse
+  status: 200
+}
+
+export type getContainerDetailsResponseSuccess = (getContainerDetailsResponse200ApplicationJson | getContainerDetailsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getContainerDetailsResponse = (getContainerDetailsResponseSuccess)
+
+export const getGetContainerDetailsUrl = (id: string,
+    containerId: string,) => {
+
+
+
+
+  return `/api/deployments/${id}/containers/${containerId}`
+}
+
+/**
+ * @summary Get Container Details
+ */
+export const getContainerDetails = async (id: string,
+    containerId: string, options?: Parameters<typeof customFetch>[1]): Promise<getContainerDetailsResponse> => {
+
+  return customFetch<getContainerDetailsResponse>(getGetContainerDetailsUrl(id,containerId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type extendDeploymentResponse200ApplicationJson = {
+  data: ResponseDtoDeploymentItem
+  status: 200
+}
+
+export type extendDeploymentResponse200ApplicationXml = {
+  data: ResponseDtoDeploymentItem
+  status: 200
+}
+
+export type extendDeploymentResponseSuccess = (extendDeploymentResponse200ApplicationJson | extendDeploymentResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type extendDeploymentResponse = (extendDeploymentResponseSuccess)
+
+export const getExtendDeploymentUrl = (id: string,) => {
+
+
+
+
+  return `/api/deployments/${id}/extend`
+}
+
+/**
+ * @summary Extend Deployment
+ */
+export const extendDeployment = async (id: string,
+    extendDurationRequest: ExtendDurationRequest, options?: Parameters<typeof customFetch>[1]): Promise<extendDeploymentResponse> => {
+
+  return customFetch<extendDeploymentResponse>(getExtendDeploymentUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', extendDurationRequest, options?.headers)
+  }
+);}
+
+
+
+export type getDeploymentLogsResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type getDeploymentLogsResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type getDeploymentLogsResponseSuccess = (getDeploymentLogsResponse200ApplicationJson | getDeploymentLogsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getDeploymentLogsResponse = (getDeploymentLogsResponseSuccess)
+
+export const getGetDeploymentLogsUrl = (id: string,
+    params?: GetDeploymentLogsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/deployments/${id}/logs?${stringifiedParams}` : `/api/deployments/${id}/logs`
+}
+
+/**
+ * @summary Get Deployment Logs
+ */
+export const getDeploymentLogs = async (id: string,
+    params?: GetDeploymentLogsParams, options?: Parameters<typeof customFetch>[1]): Promise<getDeploymentLogsResponse> => {
+
+  return customFetch<getDeploymentLogsResponse>(getGetDeploymentLogsUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type updateDeploymentNameResponse200ApplicationJson = {
+  data: ResponseDtoUpdateNameResponse
+  status: 200
+}
+
+export type updateDeploymentNameResponse200ApplicationXml = {
+  data: ResponseDtoUpdateNameResponse
+  status: 200
+}
+
+export type updateDeploymentNameResponseSuccess = (updateDeploymentNameResponse200ApplicationJson | updateDeploymentNameResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateDeploymentNameResponse = (updateDeploymentNameResponseSuccess)
+
+export const getUpdateDeploymentNameUrl = (id: string,) => {
+
+
+
+
+  return `/api/deployments/${id}/name`
+}
+
+/**
+ * @summary Update Deployment Name
+ */
+export const updateDeploymentName = async (id: string,
+    updateDeploymentNameRequest: UpdateDeploymentNameRequest, options?: Parameters<typeof customFetch>[1]): Promise<updateDeploymentNameResponse> => {
+
+  return customFetch<updateDeploymentNameResponse>(getUpdateDeploymentNameUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', updateDeploymentNameRequest, options?.headers)
+  }
+);}
+
+
+
+export type digistoreWebhookResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type digistoreWebhookResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type digistoreWebhookResponseSuccess = (digistoreWebhookResponse200ApplicationJson | digistoreWebhookResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type digistoreWebhookResponse = (digistoreWebhookResponseSuccess)
+
+export const getDigistoreWebhookUrl = () => {
+
+
+
+
+  return `/api/digistore/webhook`
+}
+
+/**
+ * @summary Digistore Webhook
+ */
+export const digistoreWebhook = async ( options?: Parameters<typeof customFetch>[1]): Promise<digistoreWebhookResponse> => {
+
+  return customFetch<digistoreWebhookResponse>(getDigistoreWebhookUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type freemiusWebhookResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type freemiusWebhookResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type freemiusWebhookResponseSuccess = (freemiusWebhookResponse200ApplicationJson | freemiusWebhookResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type freemiusWebhookResponse = (freemiusWebhookResponseSuccess)
+
+export const getFreemiusWebhookUrl = () => {
+
+
+
+
+  return `/api/freemius/webhook`
+}
+
+/**
+ * @summary Freemius Webhook
+ */
+export const freemiusWebhook = async ( options?: Parameters<typeof customFetch>[1]): Promise<freemiusWebhookResponse> => {
+
+  return customFetch<freemiusWebhookResponse>(getFreemiusWebhookUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getGroupsResponse200ApplicationJson = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type getGroupsResponse200ApplicationXml = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type getGroupsResponseSuccess = (getGroupsResponse200ApplicationJson | getGroupsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getGroupsResponse = (getGroupsResponseSuccess)
+
+export const getGetGroupsUrl = () => {
+
+
+
+
+  return `/api/group/`
+}
+
+/**
+ * @summary Get Groups
+ */
+export const getGroups = async ( options?: Parameters<typeof customFetch>[1]): Promise<getGroupsResponse> => {
+
+  return customFetch<getGroupsResponse>(getGetGroupsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getHomePageContentResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type getHomePageContentResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type getHomePageContentResponseSuccess = (getHomePageContentResponse200ApplicationJson | getHomePageContentResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getHomePageContentResponse = (getHomePageContentResponseSuccess)
+
+export const getGetHomePageContentUrl = () => {
+
+
+
+
+  return `/api/home_page_content`
+}
+
+/**
+ * @summary Get Home Page Content
+ */
+export const getHomePageContent = async ( options?: Parameters<typeof customFetch>[1]): Promise<getHomePageContentResponse> => {
+
+  return customFetch<getHomePageContentResponse>(getGetHomePageContentUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteHistoryLogsResponse200ApplicationJson = {
+  data: ResponseInt64
+  status: 200
+}
+
+export type deleteHistoryLogsResponse200ApplicationXml = {
+  data: ResponseInt64
+  status: 200
+}
+
+export type deleteHistoryLogsResponseSuccess = (deleteHistoryLogsResponse200ApplicationJson | deleteHistoryLogsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteHistoryLogsResponse = (deleteHistoryLogsResponseSuccess)
+
+export const getDeleteHistoryLogsUrl = (params?: DeleteHistoryLogsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/log/?${stringifiedParams}` : `/api/log/`
+}
+
+/**
+ * @summary Delete History Logs
+ */
+export const deleteHistoryLogs = async (params?: DeleteHistoryLogsParams, options?: Parameters<typeof customFetch>[1]): Promise<deleteHistoryLogsResponse> => {
+
+  return customFetch<deleteHistoryLogsResponse>(getDeleteHistoryLogsUrl(params),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getAllLogsResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelLog
+  status: 200
+}
+
+export type getAllLogsResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelLog
+  status: 200
+}
+
+export type getAllLogsResponseSuccess = (getAllLogsResponse200ApplicationJson | getAllLogsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllLogsResponse = (getAllLogsResponseSuccess)
+
+export const getGetAllLogsUrl = (params?: GetAllLogsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/log/?${stringifiedParams}` : `/api/log/`
+}
+
+/**
+ * @summary Get All Logs
+ */
+export const getAllLogs = async (params?: GetAllLogsParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllLogsResponse> => {
+
+  return customFetch<getAllLogsResponse>(getGetAllLogsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getLogByRequestResponse200ApplicationJson = {
+  data: ResponseDtoLogByRequestData
+  status: 200
+}
+
+export type getLogByRequestResponse200ApplicationXml = {
+  data: ResponseDtoLogByRequestData
+  status: 200
+}
+
+export type getLogByRequestResponseSuccess = (getLogByRequestResponse200ApplicationJson | getLogByRequestResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getLogByRequestResponse = (getLogByRequestResponseSuccess)
+
+export const getGetLogByRequestUrl = (params?: GetLogByRequestParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/log/by-request?${stringifiedParams}` : `/api/log/by-request`
+}
 
 /**
  * @summary Get Log By Request
  */
-export const getLogByRequest = async (
-  params?: GetLogByRequestParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getLogByRequestResponse> => {
-  return customFetch<getLogByRequestResponse>(getGetLogByRequestUrl(params), {
+export const getLogByRequest = async (params?: GetLogByRequestParams, options?: Parameters<typeof customFetch>[1]): Promise<getLogByRequestResponse> => {
+
+  return customFetch<getLogByRequestResponse>(getGetLogByRequestUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type getUserLogsResponse200ApplicationJson = {
-  data: ResponseDtoPageDataModelLog;
-  status: 200;
-};
 
-export type getUserLogsResponse200ApplicationXml = {
-  data: ResponseDtoPageDataModelLog;
-  status: 200;
-};
+  }
+);}
 
-export type getUserLogsResponseSuccess = (
-  getUserLogsResponse200ApplicationJson | getUserLogsResponse200ApplicationXml
-) & {
+
+
+export type getChannelAffinityUsageCacheStatsResponse200ApplicationJson = {
+  data: ResponseServiceChannelAffinityUsageCacheStats
+  status: 200
+}
+
+export type getChannelAffinityUsageCacheStatsResponse200ApplicationXml = {
+  data: ResponseServiceChannelAffinityUsageCacheStats
+  status: 200
+}
+
+export type getChannelAffinityUsageCacheStatsResponseSuccess = (getChannelAffinityUsageCacheStatsResponse200ApplicationJson | getChannelAffinityUsageCacheStatsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getUserLogsResponse = getUserLogsResponseSuccess;
+;
 
-export const getGetUserLogsUrl = (params?: GetUserLogsParams) => {
+export type getChannelAffinityUsageCacheStatsResponse = (getChannelAffinityUsageCacheStatsResponseSuccess)
+
+export const getGetChannelAffinityUsageCacheStatsUrl = (params?: GetChannelAffinityUsageCacheStatsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/log/self?${stringifiedParams}`
-    : `/api/log/self`;
+  return stringifiedParams.length > 0 ? `/api/log/channel_affinity_usage_cache?${stringifiedParams}` : `/api/log/channel_affinity_usage_cache`
+}
+
+/**
+ * @summary Get Channel Affinity Usage Cache Stats
+ */
+export const getChannelAffinityUsageCacheStats = async (params?: GetChannelAffinityUsageCacheStatsParams, options?: Parameters<typeof customFetch>[1]): Promise<getChannelAffinityUsageCacheStatsResponse> => {
+
+  return customFetch<getChannelAffinityUsageCacheStatsResponse>(getGetChannelAffinityUsageCacheStatsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type exportAllLogsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type exportAllLogsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type exportAllLogsResponseSuccess = (exportAllLogsResponse200ApplicationJson | exportAllLogsResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type exportAllLogsResponse = (exportAllLogsResponseSuccess)
+
+export const getExportAllLogsUrl = () => {
+
+
+
+
+  return `/api/log/export`
+}
+
+/**
+ * @summary Export All Logs
+ */
+export const exportAllLogs = async ( options?: Parameters<typeof customFetch>[1]): Promise<exportAllLogsResponse> => {
+
+  return customFetch<exportAllLogsResponse>(getExportAllLogsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type searchAllLogsResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type searchAllLogsResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type searchAllLogsResponseSuccess = (searchAllLogsResponse200ApplicationJson | searchAllLogsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type searchAllLogsResponse = (searchAllLogsResponseSuccess)
+
+export const getSearchAllLogsUrl = () => {
+
+
+
+
+  return `/api/log/search`
+}
+
+/**
+ * @summary Search All Logs
+ */
+export const searchAllLogs = async ( options?: Parameters<typeof customFetch>[1]): Promise<searchAllLogsResponse> => {
+
+  return customFetch<searchAllLogsResponse>(getSearchAllLogsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getUserLogsResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelLog
+  status: 200
+}
+
+export type getUserLogsResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelLog
+  status: 200
+}
+
+export type getUserLogsResponseSuccess = (getUserLogsResponse200ApplicationJson | getUserLogsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getUserLogsResponse = (getUserLogsResponseSuccess)
+
+export const getGetUserLogsUrl = (params?: GetUserLogsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/log/self?${stringifiedParams}` : `/api/log/self`
+}
 
 /**
  * @summary Get User Logs
  */
-export const getUserLogs = async (
-  params?: GetUserLogsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getUserLogsResponse> => {
-  return customFetch<getUserLogsResponse>(getGetUserLogsUrl(params), {
+export const getUserLogs = async (params?: GetUserLogsParams, options?: Parameters<typeof customFetch>[1]): Promise<getUserLogsResponse> => {
+
+  return customFetch<getUserLogsResponse>(getGetUserLogsUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type getSelfPerfMetricsResponse200ApplicationJson = {
-  data: ResponsePerfMetricsSummaryAllResult;
-  status: 200;
-};
 
-export type getSelfPerfMetricsResponse200ApplicationXml = {
-  data: ResponsePerfMetricsSummaryAllResult;
-  status: 200;
-};
+  }
+);}
 
-export type getSelfPerfMetricsResponseSuccess = (
-  | getSelfPerfMetricsResponse200ApplicationJson
-  | getSelfPerfMetricsResponse200ApplicationXml
-) & {
+
+
+export type exportUserLogsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type exportUserLogsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type exportUserLogsResponseSuccess = (exportUserLogsResponse200ApplicationJson | exportUserLogsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getSelfPerfMetricsResponse = getSelfPerfMetricsResponseSuccess;
+;
 
-export const getGetSelfPerfMetricsUrl = (params?: GetSelfPerfMetricsParams) => {
+export type exportUserLogsResponse = (exportUserLogsResponseSuccess)
+
+export const getExportUserLogsUrl = () => {
+
+
+
+
+  return `/api/log/self/export`
+}
+
+/**
+ * @summary Export User Logs
+ */
+export const exportUserLogs = async ( options?: Parameters<typeof customFetch>[1]): Promise<exportUserLogsResponse> => {
+
+  return customFetch<exportUserLogsResponse>(getExportUserLogsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getSelfPerfMetricsResponse200ApplicationJson = {
+  data: ResponsePerfMetricsSummaryAllResult
+  status: 200
+}
+
+export type getSelfPerfMetricsResponse200ApplicationXml = {
+  data: ResponsePerfMetricsSummaryAllResult
+  status: 200
+}
+
+export type getSelfPerfMetricsResponseSuccess = (getSelfPerfMetricsResponse200ApplicationJson | getSelfPerfMetricsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getSelfPerfMetricsResponse = (getSelfPerfMetricsResponseSuccess)
+
+export const getGetSelfPerfMetricsUrl = (params?: GetSelfPerfMetricsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/log/self/perf?${stringifiedParams}`
-    : `/api/log/self/perf`;
-};
+  return stringifiedParams.length > 0 ? `/api/log/self/perf?${stringifiedParams}` : `/api/log/self/perf`
+}
 
 /**
  * @summary Get Self Perf Metrics
  */
-export const getSelfPerfMetrics = async (
-  params?: GetSelfPerfMetricsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getSelfPerfMetricsResponse> => {
-  return customFetch<getSelfPerfMetricsResponse>(
-    getGetSelfPerfMetricsUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getSelfPerfMetrics = async (params?: GetSelfPerfMetricsParams, options?: Parameters<typeof customFetch>[1]): Promise<getSelfPerfMetricsResponse> => {
 
-export type getLogsSelfStatResponse200ApplicationJson = {
-  data: ResponseDtoLogStatData;
-  status: 200;
-};
+  return customFetch<getSelfPerfMetricsResponse>(getGetSelfPerfMetricsUrl(params),
+  {
+    ...options,
+    method: 'GET'
 
-export type getLogsSelfStatResponse200ApplicationXml = {
-  data: ResponseDtoLogStatData;
-  status: 200;
-};
 
-export type getLogsSelfStatResponseSuccess = (
-  | getLogsSelfStatResponse200ApplicationJson
-  | getLogsSelfStatResponse200ApplicationXml
-) & {
+  }
+);}
+
+
+
+export type searchUserLogsResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type searchUserLogsResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type searchUserLogsResponseSuccess = (searchUserLogsResponse200ApplicationJson | searchUserLogsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getLogsSelfStatResponse = getLogsSelfStatResponseSuccess;
+;
 
-export const getGetLogsSelfStatUrl = (params?: GetLogsSelfStatParams) => {
+export type searchUserLogsResponse = (searchUserLogsResponseSuccess)
+
+export const getSearchUserLogsUrl = () => {
+
+
+
+
+  return `/api/log/self/search`
+}
+
+/**
+ * @summary Search User Logs
+ */
+export const searchUserLogs = async ( options?: Parameters<typeof customFetch>[1]): Promise<searchUserLogsResponse> => {
+
+  return customFetch<searchUserLogsResponse>(getSearchUserLogsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getLogsSelfStatResponse200ApplicationJson = {
+  data: ResponseDtoLogStatData
+  status: 200
+}
+
+export type getLogsSelfStatResponse200ApplicationXml = {
+  data: ResponseDtoLogStatData
+  status: 200
+}
+
+export type getLogsSelfStatResponseSuccess = (getLogsSelfStatResponse200ApplicationJson | getLogsSelfStatResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getLogsSelfStatResponse = (getLogsSelfStatResponseSuccess)
+
+export const getGetLogsSelfStatUrl = (params?: GetLogsSelfStatParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/log/self/stat?${stringifiedParams}`
-    : `/api/log/self/stat`;
-};
+  return stringifiedParams.length > 0 ? `/api/log/self/stat?${stringifiedParams}` : `/api/log/self/stat`
+}
 
 /**
  * @summary Get Logs Self Stat
  */
-export const getLogsSelfStat = async (
-  params?: GetLogsSelfStatParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getLogsSelfStatResponse> => {
-  return customFetch<getLogsSelfStatResponse>(getGetLogsSelfStatUrl(params), {
+export const getLogsSelfStat = async (params?: GetLogsSelfStatParams, options?: Parameters<typeof customFetch>[1]): Promise<getLogsSelfStatResponse> => {
+
+  return customFetch<getLogsSelfStatResponse>(getGetLogsSelfStatUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getLogsStatResponse200ApplicationJson = {
-  data: ResponseDtoLogStatData;
-  status: 200;
-};
+  data: ResponseDtoLogStatData
+  status: 200
+}
 
 export type getLogsStatResponse200ApplicationXml = {
-  data: ResponseDtoLogStatData;
-  status: 200;
-};
+  data: ResponseDtoLogStatData
+  status: 200
+}
 
-export type getLogsStatResponseSuccess = (
-  getLogsStatResponse200ApplicationJson | getLogsStatResponse200ApplicationXml
-) & {
+export type getLogsStatResponseSuccess = (getLogsStatResponse200ApplicationJson | getLogsStatResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getLogsStatResponse = getLogsStatResponseSuccess;
+;
 
-export const getGetLogsStatUrl = (params?: GetLogsStatParams) => {
+export type getLogsStatResponse = (getLogsStatResponseSuccess)
+
+export const getGetLogsStatUrl = (params?: GetLogsStatParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/log/stat?${stringifiedParams}`
-    : `/api/log/stat`;
-};
+  return stringifiedParams.length > 0 ? `/api/log/stat?${stringifiedParams}` : `/api/log/stat`
+}
 
 /**
  * @summary Get Logs Stat
  */
-export const getLogsStat = async (
-  params?: GetLogsStatParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getLogsStatResponse> => {
-  return customFetch<getLogsStatResponse>(getGetLogsStatUrl(params), {
+export const getLogsStat = async (params?: GetLogsStatParams, options?: Parameters<typeof customFetch>[1]): Promise<getLogsStatResponse> => {
+
+  return customFetch<getLogsStatResponse>(getGetLogsStatUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type getModelStatusBucketsResponse200ApplicationJson = {
-  data: ResponseArrayControllerStatusBarDataDTO;
-  status: 200;
-};
 
-export type getModelStatusBucketsResponse200ApplicationXml = {
-  data: ResponseArrayControllerStatusBarDataDTO;
-  status: 200;
-};
+  }
+);}
 
-export type getModelStatusBucketsResponseSuccess = (
-  | getModelStatusBucketsResponse200ApplicationJson
-  | getModelStatusBucketsResponse200ApplicationXml
-) & {
+
+
+export type getLogByKeyResponse200ApplicationJson = {
+  data: ResponseArrayModelLog
+  status: 200
+}
+
+export type getLogByKeyResponse200ApplicationXml = {
+  data: ResponseArrayModelLog
+  status: 200
+}
+
+export type getLogByKeyResponseSuccess = (getLogByKeyResponse200ApplicationJson | getLogByKeyResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getModelStatusBucketsResponse =
-  getModelStatusBucketsResponseSuccess;
+;
 
-export const getGetModelStatusBucketsUrl = (
-  params?: GetModelStatusBucketsParams,
-) => {
+export type getLogByKeyResponse = (getLogByKeyResponseSuccess)
+
+export const getGetLogByKeyUrl = () => {
+
+
+
+
+  return `/api/log/token`
+}
+
+/**
+ * @summary Get Log By Key
+ */
+export const getLogByKey = async ( options?: Parameters<typeof customFetch>[1]): Promise<getLogByKeyResponse> => {
+
+  return customFetch<getLogByKeyResponse>(getGetLogByKeyUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getMidjourneyResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type getMidjourneyResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type getMidjourneyResponseSuccess = (getMidjourneyResponse200ApplicationJson | getMidjourneyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getMidjourneyResponse = (getMidjourneyResponseSuccess)
+
+export const getGetMidjourneyUrl = () => {
+
+
+
+
+  return `/api/midjourney`
+}
+
+/**
+ * @summary Get Midjourney
+ */
+export const getMidjourney = async ( options?: Parameters<typeof customFetch>[1]): Promise<getMidjourneyResponse> => {
+
+  return customFetch<getMidjourneyResponse>(getGetMidjourneyUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getAllMidjourneyResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelMidjourney
+  status: 200
+}
+
+export type getAllMidjourneyResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelMidjourney
+  status: 200
+}
+
+export type getAllMidjourneyResponseSuccess = (getAllMidjourneyResponse200ApplicationJson | getAllMidjourneyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllMidjourneyResponse = (getAllMidjourneyResponseSuccess)
+
+export const getGetAllMidjourneyUrl = (params?: GetAllMidjourneyParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/model_status/buckets?${stringifiedParams}`
-    : `/api/model_status/buckets`;
+  return stringifiedParams.length > 0 ? `/api/mj/?${stringifiedParams}` : `/api/mj/`
+}
+
+/**
+ * @summary Get All Midjourney
+ */
+export const getAllMidjourney = async (params?: GetAllMidjourneyParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllMidjourneyResponse> => {
+
+  return customFetch<getAllMidjourneyResponse>(getGetAllMidjourneyUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getUserMidjourneyResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelMidjourney
+  status: 200
+}
+
+export type getUserMidjourneyResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelMidjourney
+  status: 200
+}
+
+export type getUserMidjourneyResponseSuccess = (getUserMidjourneyResponse200ApplicationJson | getUserMidjourneyResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type getUserMidjourneyResponse = (getUserMidjourneyResponseSuccess)
+
+export const getGetUserMidjourneyUrl = (params?: GetUserMidjourneyParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/mj/self?${stringifiedParams}` : `/api/mj/self`
+}
+
+/**
+ * @summary Get User Midjourney
+ */
+export const getUserMidjourney = async (params?: GetUserMidjourneyParams, options?: Parameters<typeof customFetch>[1]): Promise<getUserMidjourneyResponse> => {
+
+  return customFetch<getUserMidjourneyResponse>(getGetUserMidjourneyUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getModelStatusBucketsResponse200ApplicationJson = {
+  data: ResponseArrayControllerStatusBarDataDTO
+  status: 200
+}
+
+export type getModelStatusBucketsResponse200ApplicationXml = {
+  data: ResponseArrayControllerStatusBarDataDTO
+  status: 200
+}
+
+export type getModelStatusBucketsResponseSuccess = (getModelStatusBucketsResponse200ApplicationJson | getModelStatusBucketsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getModelStatusBucketsResponse = (getModelStatusBucketsResponseSuccess)
+
+export const getGetModelStatusBucketsUrl = (params?: GetModelStatusBucketsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/model_status/buckets?${stringifiedParams}` : `/api/model_status/buckets`
+}
 
 /**
  * @summary Get Model Status Buckets
  */
-export const getModelStatusBuckets = async (
-  params?: GetModelStatusBucketsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getModelStatusBucketsResponse> => {
-  return customFetch<getModelStatusBucketsResponse>(
-    getGetModelStatusBucketsUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getModelStatusBuckets = async (params?: GetModelStatusBucketsParams, options?: Parameters<typeof customFetch>[1]): Promise<getModelStatusBucketsResponse> => {
+
+  return customFetch<getModelStatusBucketsResponse>(getGetModelStatusBucketsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getModelStatusComponentsResponse200ApplicationJson = {
-  data: ResponseArrayControllerComponentDTO;
-  status: 200;
-};
+  data: ResponseArrayControllerComponentDTO
+  status: 200
+}
 
 export type getModelStatusComponentsResponse200ApplicationXml = {
-  data: ResponseArrayControllerComponentDTO;
-  status: 200;
-};
+  data: ResponseArrayControllerComponentDTO
+  status: 200
+}
 
-export type getModelStatusComponentsResponseSuccess = (
-  | getModelStatusComponentsResponse200ApplicationJson
-  | getModelStatusComponentsResponse200ApplicationXml
-) & {
+export type getModelStatusComponentsResponseSuccess = (getModelStatusComponentsResponse200ApplicationJson | getModelStatusComponentsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getModelStatusComponentsResponse =
-  getModelStatusComponentsResponseSuccess;
+;
+
+export type getModelStatusComponentsResponse = (getModelStatusComponentsResponseSuccess)
 
 export const getGetModelStatusComponentsUrl = () => {
-  return `/api/model_status/components`;
-};
+
+
+
+
+  return `/api/model_status/components`
+}
 
 /**
  * @summary Get Model Status Components
  */
-export const getModelStatusComponents = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getModelStatusComponentsResponse> => {
-  return customFetch<getModelStatusComponentsResponse>(
-    getGetModelStatusComponentsUrl(),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getModelStatusComponents = async ( options?: Parameters<typeof customFetch>[1]): Promise<getModelStatusComponentsResponse> => {
 
-export type getModelStatusPageCompactResponse200ApplicationJson = {
-  data: ResponseControllerCompactPageDTO;
-  status: 200;
-};
+  return customFetch<getModelStatusComponentsResponse>(getGetModelStatusComponentsUrl(),
+  {
+    ...options,
+    method: 'GET'
 
-export type getModelStatusPageCompactResponse200ApplicationXml = {
-  data: ResponseControllerCompactPageDTO;
-  status: 200;
-};
 
-export type getModelStatusPageCompactResponseSuccess = (
-  | getModelStatusPageCompactResponse200ApplicationJson
-  | getModelStatusPageCompactResponse200ApplicationXml
-) & {
+  }
+);}
+
+
+
+export type getModelStatusIncidentsResponse200ApplicationJson = {
+  data: ResponseArrayControllerEventDTO
+  status: 200
+}
+
+export type getModelStatusIncidentsResponse200ApplicationXml = {
+  data: ResponseArrayControllerEventDTO
+  status: 200
+}
+
+export type getModelStatusIncidentsResponseSuccess = (getModelStatusIncidentsResponse200ApplicationJson | getModelStatusIncidentsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getModelStatusPageCompactResponse =
-  getModelStatusPageCompactResponseSuccess;
+;
 
-export const getGetModelStatusPageCompactUrl = (
-  params?: GetModelStatusPageCompactParams,
-) => {
+export type getModelStatusIncidentsResponse = (getModelStatusIncidentsResponseSuccess)
+
+export const getGetModelStatusIncidentsUrl = (params?: GetModelStatusIncidentsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/model_status/page_compact?${stringifiedParams}`
-    : `/api/model_status/page_compact`;
+  return stringifiedParams.length > 0 ? `/api/model_status/incidents?${stringifiedParams}` : `/api/model_status/incidents`
+}
+
+/**
+ * @summary Get Model Status Incidents
+ */
+export const getModelStatusIncidents = async (params?: GetModelStatusIncidentsParams, options?: Parameters<typeof customFetch>[1]): Promise<getModelStatusIncidentsResponse> => {
+
+  return customFetch<getModelStatusIncidentsResponse>(getGetModelStatusIncidentsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getModelStatusPageCompactResponse200ApplicationJson = {
+  data: ResponseControllerCompactPageDTO
+  status: 200
+}
+
+export type getModelStatusPageCompactResponse200ApplicationXml = {
+  data: ResponseControllerCompactPageDTO
+  status: 200
+}
+
+export type getModelStatusPageCompactResponseSuccess = (getModelStatusPageCompactResponse200ApplicationJson | getModelStatusPageCompactResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type getModelStatusPageCompactResponse = (getModelStatusPageCompactResponseSuccess)
+
+export const getGetModelStatusPageCompactUrl = (params?: GetModelStatusPageCompactParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/model_status/page_compact?${stringifiedParams}` : `/api/model_status/page_compact`
+}
 
 /**
  * @summary Get Model Status Page Compact
  */
-export const getModelStatusPageCompact = async (
-  params?: GetModelStatusPageCompactParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getModelStatusPageCompactResponse> => {
-  return customFetch<getModelStatusPageCompactResponse>(
-    getGetModelStatusPageCompactUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getModelStatusPageCompact = async (params?: GetModelStatusPageCompactParams, options?: Parameters<typeof customFetch>[1]): Promise<getModelStatusPageCompactResponse> => {
 
-export type getNotifyEventsResponse200ApplicationJson = {
-  data: NotifyEventsResponse;
-  status: 200;
-};
+  return customFetch<getModelStatusPageCompactResponse>(getGetModelStatusPageCompactUrl(params),
+  {
+    ...options,
+    method: 'GET'
 
-export type getNotifyEventsResponse200ApplicationXml = {
-  data: NotifyEventsResponse;
-  status: 200;
-};
 
-export type getNotifyEventsResponseSuccess = (
-  | getNotifyEventsResponse200ApplicationJson
-  | getNotifyEventsResponse200ApplicationXml
-) & {
+  }
+);}
+
+
+
+export type dashboardListModelsResponse200ApplicationJson = {
+  data: ResponseMapIntArrayString
+  status: 200
+}
+
+export type dashboardListModelsResponse200ApplicationXml = {
+  data: ResponseMapIntArrayString
+  status: 200
+}
+
+export type dashboardListModelsResponseSuccess = (dashboardListModelsResponse200ApplicationJson | dashboardListModelsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getNotifyEventsResponse = getNotifyEventsResponseSuccess;
+;
 
-export const getGetNotifyEventsUrl = (params?: GetNotifyEventsParams) => {
+export type dashboardListModelsResponse = (dashboardListModelsResponseSuccess)
+
+export const getDashboardListModelsUrl = () => {
+
+
+
+
+  return `/api/models`
+}
+
+/**
+ * @summary Dashboard List Models
+ */
+export const dashboardListModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<dashboardListModelsResponse> => {
+
+  return customFetch<dashboardListModelsResponse>(getDashboardListModelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type createModelMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createModelMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createModelMetaResponseSuccess = (createModelMetaResponse200ApplicationJson | createModelMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type createModelMetaResponse = (createModelMetaResponseSuccess)
+
+export const getCreateModelMetaUrl = () => {
+
+
+
+
+  return `/api/models/`
+}
+
+/**
+ * @summary Create Model Meta
+ */
+export const createModelMeta = async ( options?: Parameters<typeof customFetch>[1]): Promise<createModelMetaResponse> => {
+
+  return customFetch<createModelMetaResponse>(getCreateModelMetaUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type updateModelMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type updateModelMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type updateModelMetaResponseSuccess = (updateModelMetaResponse200ApplicationJson | updateModelMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateModelMetaResponse = (updateModelMetaResponseSuccess)
+
+export const getUpdateModelMetaUrl = () => {
+
+
+
+
+  return `/api/models/`
+}
+
+/**
+ * @summary Update Model Meta
+ */
+export const updateModelMeta = async ( options?: Parameters<typeof customFetch>[1]): Promise<updateModelMetaResponse> => {
+
+  return customFetch<updateModelMetaResponse>(getUpdateModelMetaUrl(),
+  {
+    ...options,
+    method: 'PUT'
+
+
+  }
+);}
+
+
+
+export type batchDeleteModelMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type batchDeleteModelMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type batchDeleteModelMetaResponseSuccess = (batchDeleteModelMetaResponse200ApplicationJson | batchDeleteModelMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type batchDeleteModelMetaResponse = (batchDeleteModelMetaResponseSuccess)
+
+export const getBatchDeleteModelMetaUrl = () => {
+
+
+
+
+  return `/api/models/delete`
+}
+
+/**
+ * @summary Batch Delete Model Meta
+ */
+export const batchDeleteModelMeta = async ( options?: Parameters<typeof customFetch>[1]): Promise<batchDeleteModelMetaResponse> => {
+
+  return customFetch<batchDeleteModelMetaResponse>(getBatchDeleteModelMetaUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getAllModelsMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getAllModelsMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getAllModelsMetaResponseSuccess = (getAllModelsMetaResponse200ApplicationJson | getAllModelsMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllModelsMetaResponse = (getAllModelsMetaResponseSuccess)
+
+export const getGetAllModelsMetaUrl = (params?: GetAllModelsMetaParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/notify/events?${stringifiedParams}`
-    : `/api/notify/events`;
+  return stringifiedParams.length > 0 ? `/api/models/list?${stringifiedParams}` : `/api/models/list`
+}
+
+/**
+ * @summary Get All Models Meta
+ */
+export const getAllModelsMeta = async (params?: GetAllModelsMetaParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllModelsMetaResponse> => {
+
+  return customFetch<getAllModelsMetaResponse>(getGetAllModelsMetaUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getMissingModelsResponse200ApplicationJson = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type getMissingModelsResponse200ApplicationXml = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type getMissingModelsResponseSuccess = (getMissingModelsResponse200ApplicationJson | getMissingModelsResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type getMissingModelsResponse = (getMissingModelsResponseSuccess)
+
+export const getGetMissingModelsUrl = () => {
+
+
+
+
+  return `/api/models/missing`
+}
+
+/**
+ * @summary Get Missing Models
+ */
+export const getMissingModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<getMissingModelsResponse> => {
+
+  return customFetch<getMissingModelsResponse>(getGetMissingModelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteOrphanedModelsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteOrphanedModelsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteOrphanedModelsResponseSuccess = (deleteOrphanedModelsResponse200ApplicationJson | deleteOrphanedModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteOrphanedModelsResponse = (deleteOrphanedModelsResponseSuccess)
+
+export const getDeleteOrphanedModelsUrl = () => {
+
+
+
+
+  return `/api/models/orphaned`
+}
+
+/**
+ * @summary Delete Orphaned Models
+ */
+export const deleteOrphanedModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<deleteOrphanedModelsResponse> => {
+
+  return customFetch<deleteOrphanedModelsResponse>(getDeleteOrphanedModelsUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type searchModelsMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type searchModelsMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type searchModelsMetaResponseSuccess = (searchModelsMetaResponse200ApplicationJson | searchModelsMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type searchModelsMetaResponse = (searchModelsMetaResponseSuccess)
+
+export const getSearchModelsMetaUrl = (params?: SearchModelsMetaParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/models/search?${stringifiedParams}` : `/api/models/search`
+}
+
+/**
+ * @summary Search Models Meta
+ */
+export const searchModelsMeta = async (params?: SearchModelsMetaParams, options?: Parameters<typeof customFetch>[1]): Promise<searchModelsMetaResponse> => {
+
+  return customFetch<searchModelsMetaResponse>(getSearchModelsMetaUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getModelSquareUsageResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getModelSquareUsageResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getModelSquareUsageResponseSuccess = (getModelSquareUsageResponse200ApplicationJson | getModelSquareUsageResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getModelSquareUsageResponse = (getModelSquareUsageResponseSuccess)
+
+export const getGetModelSquareUsageUrl = () => {
+
+
+
+
+  return `/api/models/square_usage`
+}
+
+/**
+ * @summary Get Model Square Usage
+ */
+export const getModelSquareUsage = async ( options?: Parameters<typeof customFetch>[1]): Promise<getModelSquareUsageResponse> => {
+
+  return customFetch<getModelSquareUsageResponse>(getGetModelSquareUsageUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type syncUpstreamModelsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type syncUpstreamModelsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type syncUpstreamModelsResponseSuccess = (syncUpstreamModelsResponse200ApplicationJson | syncUpstreamModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type syncUpstreamModelsResponse = (syncUpstreamModelsResponseSuccess)
+
+export const getSyncUpstreamModelsUrl = () => {
+
+
+
+
+  return `/api/models/sync_upstream`
+}
+
+/**
+ * @summary Sync Upstream Models
+ */
+export const syncUpstreamModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<syncUpstreamModelsResponse> => {
+
+  return customFetch<syncUpstreamModelsResponse>(getSyncUpstreamModelsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type syncUpstreamPreviewResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type syncUpstreamPreviewResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type syncUpstreamPreviewResponseSuccess = (syncUpstreamPreviewResponse200ApplicationJson | syncUpstreamPreviewResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type syncUpstreamPreviewResponse = (syncUpstreamPreviewResponseSuccess)
+
+export const getSyncUpstreamPreviewUrl = () => {
+
+
+
+
+  return `/api/models/sync_upstream/preview`
+}
+
+/**
+ * @summary Sync Upstream Preview
+ */
+export const syncUpstreamPreview = async ( options?: Parameters<typeof customFetch>[1]): Promise<syncUpstreamPreviewResponse> => {
+
+  return customFetch<syncUpstreamPreviewResponse>(getSyncUpstreamPreviewUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteModelMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteModelMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteModelMetaResponseSuccess = (deleteModelMetaResponse200ApplicationJson | deleteModelMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteModelMetaResponse = (deleteModelMetaResponseSuccess)
+
+export const getDeleteModelMetaUrl = (id: string,) => {
+
+
+
+
+  return `/api/models/${id}`
+}
+
+/**
+ * @summary Delete Model Meta
+ */
+export const deleteModelMeta = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteModelMetaResponse> => {
+
+  return customFetch<deleteModelMetaResponse>(getDeleteModelMetaUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getModelMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getModelMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getModelMetaResponseSuccess = (getModelMetaResponse200ApplicationJson | getModelMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getModelMetaResponse = (getModelMetaResponseSuccess)
+
+export const getGetModelMetaUrl = (id: string,) => {
+
+
+
+
+  return `/api/models/${id}`
+}
+
+/**
+ * @summary Get Model Meta
+ */
+export const getModelMeta = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getModelMetaResponse> => {
+
+  return customFetch<getModelMetaResponse>(getGetModelMetaUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getNoticeResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type getNoticeResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type getNoticeResponseSuccess = (getNoticeResponse200ApplicationJson | getNoticeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getNoticeResponse = (getNoticeResponseSuccess)
+
+export const getGetNoticeUrl = () => {
+
+
+
+
+  return `/api/notice`
+}
+
+/**
+ * @summary Get Notice
+ */
+export const getNotice = async ( options?: Parameters<typeof customFetch>[1]): Promise<getNoticeResponse> => {
+
+  return customFetch<getNoticeResponse>(getGetNoticeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getNotifyEventsResponse200ApplicationJson = {
+  data: NotifyEventsResponse
+  status: 200
+}
+
+export type getNotifyEventsResponse200ApplicationXml = {
+  data: NotifyEventsResponse
+  status: 200
+}
+
+export type getNotifyEventsResponseSuccess = (getNotifyEventsResponse200ApplicationJson | getNotifyEventsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getNotifyEventsResponse = (getNotifyEventsResponseSuccess)
+
+export const getGetNotifyEventsUrl = (params?: GetNotifyEventsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/notify/events?${stringifiedParams}` : `/api/notify/events`
+}
 
 /**
  * @summary Get Notify Events
  */
-export const getNotifyEvents = async (
-  params?: GetNotifyEventsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getNotifyEventsResponse> => {
-  return customFetch<getNotifyEventsResponse>(getGetNotifyEventsUrl(params), {
+export const getNotifyEvents = async (params?: GetNotifyEventsParams, options?: Parameters<typeof customFetch>[1]): Promise<getNotifyEventsResponse> => {
+
+  return customFetch<getNotifyEventsResponse>(getGetNotifyEventsUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type unsubscribeNotifyPushResponse200ApplicationJson = {
-  data: NotifyUnsubscribeResponse;
-  status: 200;
-};
 
-export type unsubscribeNotifyPushResponse200ApplicationXml = {
-  data: NotifyUnsubscribeResponse;
-  status: 200;
-};
+  }
+);}
 
-export type unsubscribeNotifyPushResponseSuccess = (
-  | unsubscribeNotifyPushResponse200ApplicationJson
-  | unsubscribeNotifyPushResponse200ApplicationXml
-) & {
+
+
+export type getRoomHistoryResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getRoomHistoryResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getRoomHistoryResponseSuccess = (getRoomHistoryResponse200ApplicationJson | getRoomHistoryResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type unsubscribeNotifyPushResponse =
-  unsubscribeNotifyPushResponseSuccess;
+;
+
+export type getRoomHistoryResponse = (getRoomHistoryResponseSuccess)
+
+export const getGetRoomHistoryUrl = (params?: GetRoomHistoryParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/notify/room?${stringifiedParams}` : `/api/notify/room`
+}
+
+/**
+ * @summary Get Room History
+ */
+export const getRoomHistory = async (params?: GetRoomHistoryParams, options?: Parameters<typeof customFetch>[1]): Promise<getRoomHistoryResponse> => {
+
+  return customFetch<getRoomHistoryResponse>(getGetRoomHistoryUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type unsubscribeNotifyPushResponse200ApplicationJson = {
+  data: NotifyUnsubscribeResponse
+  status: 200
+}
+
+export type unsubscribeNotifyPushResponse200ApplicationXml = {
+  data: NotifyUnsubscribeResponse
+  status: 200
+}
+
+export type unsubscribeNotifyPushResponseSuccess = (unsubscribeNotifyPushResponse200ApplicationJson | unsubscribeNotifyPushResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type unsubscribeNotifyPushResponse = (unsubscribeNotifyPushResponseSuccess)
 
 export const getUnsubscribeNotifyPushUrl = () => {
-  return `/api/notify/subscription`;
-};
+
+
+
+
+  return `/api/notify/subscription`
+}
 
 /**
  * @summary Unsubscribe Notify Push
  */
-export const unsubscribeNotifyPush = async (
-  notifyUnsubscribeRequest: NotifyUnsubscribeRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<unsubscribeNotifyPushResponse> => {
-  return customFetch<unsubscribeNotifyPushResponse>(
-    getUnsubscribeNotifyPushUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "DELETE",
-        notifyUnsubscribeRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const unsubscribeNotifyPush = async (notifyUnsubscribeRequest: NotifyUnsubscribeRequest, options?: Parameters<typeof customFetch>[1]): Promise<unsubscribeNotifyPushResponse> => {
+
+  return customFetch<unsubscribeNotifyPushResponse>(getUnsubscribeNotifyPushUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('DELETE', notifyUnsubscribeRequest, options?.headers)
+  }
+);}
+
+
 
 export type subscribeNotifyPushResponse200ApplicationJson = {
-  data: NotifySubscriptionResponse;
-  status: 200;
-};
+  data: NotifySubscriptionResponse
+  status: 200
+}
 
 export type subscribeNotifyPushResponse200ApplicationXml = {
-  data: NotifySubscriptionResponse;
-  status: 200;
-};
+  data: NotifySubscriptionResponse
+  status: 200
+}
 
-export type subscribeNotifyPushResponseSuccess = (
-  | subscribeNotifyPushResponse200ApplicationJson
-  | subscribeNotifyPushResponse200ApplicationXml
-) & {
+export type subscribeNotifyPushResponseSuccess = (subscribeNotifyPushResponse200ApplicationJson | subscribeNotifyPushResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type subscribeNotifyPushResponse = subscribeNotifyPushResponseSuccess;
+;
+
+export type subscribeNotifyPushResponse = (subscribeNotifyPushResponseSuccess)
 
 export const getSubscribeNotifyPushUrl = () => {
-  return `/api/notify/subscription`;
-};
+
+
+
+
+  return `/api/notify/subscription`
+}
 
 /**
  * @summary Subscribe Notify Push
  */
-export const subscribeNotifyPush = async (
-  notifySubscriptionRequest: NotifySubscriptionRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<subscribeNotifyPushResponse> => {
-  return customFetch<subscribeNotifyPushResponse>(getSubscribeNotifyPushUrl(), {
+export const subscribeNotifyPush = async (notifySubscriptionRequest: NotifySubscriptionRequest, options?: Parameters<typeof customFetch>[1]): Promise<subscribeNotifyPushResponse> => {
+
+  return customFetch<subscribeNotifyPushResponse>(getSubscribeNotifyPushUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", notifySubscriptionRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', notifySubscriptionRequest, options?.headers)
+  }
+);}
+
+
 
 export type getNotifyVapidKeyResponse200ApplicationJson = {
-  data: NotifyVapidKeyResponse;
-  status: 200;
-};
+  data: NotifyVapidKeyResponse
+  status: 200
+}
 
 export type getNotifyVapidKeyResponse200ApplicationXml = {
-  data: NotifyVapidKeyResponse;
-  status: 200;
-};
+  data: NotifyVapidKeyResponse
+  status: 200
+}
 
-export type getNotifyVapidKeyResponseSuccess = (
-  | getNotifyVapidKeyResponse200ApplicationJson
-  | getNotifyVapidKeyResponse200ApplicationXml
-) & {
+export type getNotifyVapidKeyResponseSuccess = (getNotifyVapidKeyResponse200ApplicationJson | getNotifyVapidKeyResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getNotifyVapidKeyResponse = getNotifyVapidKeyResponseSuccess;
+;
+
+export type getNotifyVapidKeyResponse = (getNotifyVapidKeyResponseSuccess)
 
 export const getGetNotifyVapidKeyUrl = () => {
-  return `/api/notify/vapid`;
-};
+
+
+
+
+  return `/api/notify/vapid`
+}
 
 /**
  * @summary Get Notify Vapid Key
  */
-export const getNotifyVapidKey = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getNotifyVapidKeyResponse> => {
-  return customFetch<getNotifyVapidKeyResponse>(getGetNotifyVapidKeyUrl(), {
+export const getNotifyVapidKey = async ( options?: Parameters<typeof customFetch>[1]): Promise<getNotifyVapidKeyResponse> => {
+
+  return customFetch<getNotifyVapidKeyResponse>(getGetNotifyVapidKeyUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type emailBindResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type emailBindResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
+  }
+);}
 
-export type emailBindResponseSuccess = (
-  emailBindResponse200ApplicationJson | emailBindResponse200ApplicationXml
-) & {
+
+
+export type nowPaymentsWebhookResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type nowPaymentsWebhookResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type nowPaymentsWebhookResponseSuccess = (nowPaymentsWebhookResponse200ApplicationJson | nowPaymentsWebhookResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type emailBindResponse = emailBindResponseSuccess;
+;
 
-export const getEmailBindUrl = (params?: EmailBindParams) => {
+export type nowPaymentsWebhookResponse = (nowPaymentsWebhookResponseSuccess)
+
+export const getNowPaymentsWebhookUrl = () => {
+
+
+
+
+  return `/api/nowpayments/webhook`
+}
+
+/**
+ * @summary Now Payments Webhook
+ */
+export const nowPaymentsWebhook = async ( options?: Parameters<typeof customFetch>[1]): Promise<nowPaymentsWebhookResponse> => {
+
+  return customFetch<nowPaymentsWebhookResponse>(getNowPaymentsWebhookUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type emailBindResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type emailBindResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type emailBindResponseSuccess = (emailBindResponse200ApplicationJson | emailBindResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type emailBindResponse = (emailBindResponseSuccess)
+
+export const getEmailBindUrl = (params?: EmailBindParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/oauth/email/bind?${stringifiedParams}`
-    : `/api/oauth/email/bind`;
-};
+  return stringifiedParams.length > 0 ? `/api/oauth/email/bind?${stringifiedParams}` : `/api/oauth/email/bind`
+}
 
 /**
  * @summary Email Bind
  */
-export const emailBind = async (
-  params?: EmailBindParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<emailBindResponse> => {
-  return customFetch<emailBindResponse>(getEmailBindUrl(params), {
+export const emailBind = async (params?: EmailBindParams, options?: Parameters<typeof customFetch>[1]): Promise<emailBindResponse> => {
+
+  return customFetch<emailBindResponse>(getEmailBindUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type exchangeOAuthCodeResponse200ApplicationJson = {
-  data: ResponseDtoOAuthExchangeData;
-  status: 200;
-};
 
-export type exchangeOAuthCodeResponse200ApplicationXml = {
-  data: ResponseDtoOAuthExchangeData;
-  status: 200;
-};
+  }
+);}
 
-export type exchangeOAuthCodeResponseSuccess = (
-  | exchangeOAuthCodeResponse200ApplicationJson
-  | exchangeOAuthCodeResponse200ApplicationXml
-) & {
+
+
+export type emailBindVerifiedResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type emailBindVerifiedResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type emailBindVerifiedResponseSuccess = (emailBindVerifiedResponse200ApplicationJson | emailBindVerifiedResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type exchangeOAuthCodeResponse = exchangeOAuthCodeResponseSuccess;
+;
+
+export type emailBindVerifiedResponse = (emailBindVerifiedResponseSuccess)
+
+export const getEmailBindVerifiedUrl = () => {
+
+
+
+
+  return `/api/oauth/email/bind`
+}
+
+/**
+ * @summary Email Bind Verified
+ */
+export const emailBindVerified = async ( options?: Parameters<typeof customFetch>[1]): Promise<emailBindVerifiedResponse> => {
+
+  return customFetch<emailBindVerifiedResponse>(getEmailBindVerifiedUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type emailBindResendResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type emailBindResendResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type emailBindResendResponseSuccess = (emailBindResendResponse200ApplicationJson | emailBindResendResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type emailBindResendResponse = (emailBindResendResponseSuccess)
+
+export const getEmailBindResendUrl = () => {
+
+
+
+
+  return `/api/oauth/email/bind/resend`
+}
+
+/**
+ * @summary Email Bind Resend
+ */
+export const emailBindResend = async ( options?: Parameters<typeof customFetch>[1]): Promise<emailBindResendResponse> => {
+
+  return customFetch<emailBindResendResponse>(getEmailBindResendUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type emailBindStartResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type emailBindStartResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type emailBindStartResponseSuccess = (emailBindStartResponse200ApplicationJson | emailBindStartResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type emailBindStartResponse = (emailBindStartResponseSuccess)
+
+export const getEmailBindStartUrl = () => {
+
+
+
+
+  return `/api/oauth/email/bind/start`
+}
+
+/**
+ * @summary Email Bind Start
+ */
+export const emailBindStart = async ( options?: Parameters<typeof customFetch>[1]): Promise<emailBindStartResponse> => {
+
+  return customFetch<emailBindStartResponse>(getEmailBindStartUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type exchangeOAuthCodeResponse200ApplicationJson = {
+  data: ResponseDtoOAuthExchangeData
+  status: 200
+}
+
+export type exchangeOAuthCodeResponse200ApplicationXml = {
+  data: ResponseDtoOAuthExchangeData
+  status: 200
+}
+
+export type exchangeOAuthCodeResponseSuccess = (exchangeOAuthCodeResponse200ApplicationJson | exchangeOAuthCodeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type exchangeOAuthCodeResponse = (exchangeOAuthCodeResponseSuccess)
 
 export const getExchangeOAuthCodeUrl = () => {
-  return `/api/oauth/exchange`;
-};
+
+
+
+
+  return `/api/oauth/exchange`
+}
 
 /**
  * @summary Exchange O Auth Code
  */
-export const exchangeOAuthCode = async (
-  oAuthExchangeRequest: OAuthExchangeRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<exchangeOAuthCodeResponse> => {
-  return customFetch<exchangeOAuthCodeResponse>(getExchangeOAuthCodeUrl(), {
+export const exchangeOAuthCode = async (oAuthExchangeRequest: OAuthExchangeRequest, options?: Parameters<typeof customFetch>[1]): Promise<exchangeOAuthCodeResponse> => {
+
+  return customFetch<exchangeOAuthCodeResponse>(getExchangeOAuthCodeUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", oAuthExchangeRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', oAuthExchangeRequest, options?.headers)
+  }
+);}
+
+
 
 export type generateOAuthCodeQueryResponse200ApplicationJson = {
-  data: ResponseString;
-  status: 200;
-};
+  data: ResponseString
+  status: 200
+}
 
 export type generateOAuthCodeQueryResponse200ApplicationXml = {
-  data: ResponseString;
-  status: 200;
-};
+  data: ResponseString
+  status: 200
+}
 
-export type generateOAuthCodeQueryResponseSuccess = (
-  | generateOAuthCodeQueryResponse200ApplicationJson
-  | generateOAuthCodeQueryResponse200ApplicationXml
-) & {
+export type generateOAuthCodeQueryResponseSuccess = (generateOAuthCodeQueryResponse200ApplicationJson | generateOAuthCodeQueryResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type generateOAuthCodeQueryResponse =
-  generateOAuthCodeQueryResponseSuccess;
+;
 
-export const getGenerateOAuthCodeQueryUrl = (
-  params?: GenerateOAuthCodeQueryParams,
-) => {
+export type generateOAuthCodeQueryResponse = (generateOAuthCodeQueryResponseSuccess)
+
+export const getGenerateOAuthCodeQueryUrl = (params?: GenerateOAuthCodeQueryParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/oauth/state?${stringifiedParams}`
-    : `/api/oauth/state`;
-};
+  return stringifiedParams.length > 0 ? `/api/oauth/state?${stringifiedParams}` : `/api/oauth/state`
+}
 
 /**
  * @summary Generate O Auth Code Query
  */
-export const generateOAuthCodeQuery = async (
-  params?: GenerateOAuthCodeQueryParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<generateOAuthCodeQueryResponse> => {
-  return customFetch<generateOAuthCodeQueryResponse>(
-    getGenerateOAuthCodeQueryUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const generateOAuthCodeQuery = async (params?: GenerateOAuthCodeQueryParams, options?: Parameters<typeof customFetch>[1]): Promise<generateOAuthCodeQueryResponse> => {
 
-export type handleOAuthResponse200ApplicationJson = {
-  data: ApiResponse;
-  status: 200;
-};
+  return customFetch<generateOAuthCodeQueryResponse>(getGenerateOAuthCodeQueryUrl(params),
+  {
+    ...options,
+    method: 'GET'
 
-export type handleOAuthResponse200ApplicationXml = {
-  data: ApiResponse;
-  status: 200;
-};
 
-export type handleOAuthResponseSuccess = (
-  handleOAuthResponse200ApplicationJson | handleOAuthResponse200ApplicationXml
-) & {
+  }
+);}
+
+
+
+export type generateOAuthCodeResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type generateOAuthCodeResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type generateOAuthCodeResponseSuccess = (generateOAuthCodeResponse200ApplicationJson | generateOAuthCodeResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type handleOAuthResponse = handleOAuthResponseSuccess;
+;
 
-export const getHandleOAuthUrl = (
-  provider: string,
-  params?: HandleOAuthParams,
-) => {
+export type generateOAuthCodeResponse = (generateOAuthCodeResponseSuccess)
+
+export const getGenerateOAuthCodeUrl = (params?: GenerateOAuthCodeParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/oauth/${provider}?${stringifiedParams}`
-    : `/api/oauth/${provider}`;
+  return stringifiedParams.length > 0 ? `/api/oauth/state?${stringifiedParams}` : `/api/oauth/state`
+}
+
+/**
+ * @summary Generate O Auth Code
+ */
+export const generateOAuthCode = async (params?: GenerateOAuthCodeParams, options?: Parameters<typeof customFetch>[1]): Promise<generateOAuthCodeResponse> => {
+
+  return customFetch<generateOAuthCodeResponse>(getGenerateOAuthCodeUrl(params),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postApiOauthTelegramBindStartResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type postApiOauthTelegramBindStartResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type postApiOauthTelegramBindStartResponseSuccess = (postApiOauthTelegramBindStartResponse200ApplicationJson | postApiOauthTelegramBindStartResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type postApiOauthTelegramBindStartResponse = (postApiOauthTelegramBindStartResponseSuccess)
+
+export const getPostApiOauthTelegramBindStartUrl = () => {
+
+
+
+
+  return `/api/oauth/telegram/bind/start`
+}
+
+/**
+ * @summary Post Api Oauth Telegram Bind Start
+ */
+export const postApiOauthTelegramBindStart = async ( options?: Parameters<typeof customFetch>[1]): Promise<postApiOauthTelegramBindStartResponse> => {
+
+  return customFetch<postApiOauthTelegramBindStartResponse>(getPostApiOauthTelegramBindStartUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getApiOauthTelegramBindFlowTokenResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getApiOauthTelegramBindFlowTokenResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getApiOauthTelegramBindFlowTokenResponseSuccess = (getApiOauthTelegramBindFlowTokenResponse200ApplicationJson | getApiOauthTelegramBindFlowTokenResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getApiOauthTelegramBindFlowTokenResponse = (getApiOauthTelegramBindFlowTokenResponseSuccess)
+
+export const getGetApiOauthTelegramBindFlowTokenUrl = (flowToken: string,) => {
+
+
+
+
+  return `/api/oauth/telegram/bind/${flowToken}`
+}
+
+/**
+ * @summary Get Api Oauth Telegram Bind Flow_token
+ */
+export const getApiOauthTelegramBindFlowToken = async (flowToken: string, options?: Parameters<typeof customFetch>[1]): Promise<getApiOauthTelegramBindFlowTokenResponse> => {
+
+  return customFetch<getApiOauthTelegramBindFlowTokenResponse>(getGetApiOauthTelegramBindFlowTokenUrl(flowToken),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type telegramLegacyAuthResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type telegramLegacyAuthResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type telegramLegacyAuthResponseSuccess = (telegramLegacyAuthResponse200ApplicationJson | telegramLegacyAuthResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type telegramLegacyAuthResponse = (telegramLegacyAuthResponseSuccess)
+
+export const getTelegramLegacyAuthUrl = () => {
+
+
+
+
+  return `/api/oauth/telegram/login`
+}
+
+/**
+ * @summary Telegram Legacy Auth
+ */
+export const telegramLegacyAuth = async ( options?: Parameters<typeof customFetch>[1]): Promise<telegramLegacyAuthResponse> => {
+
+  return customFetch<telegramLegacyAuthResponse>(getTelegramLegacyAuthUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type weChatAuthResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type weChatAuthResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type weChatAuthResponseSuccess = (weChatAuthResponse200ApplicationJson | weChatAuthResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type weChatAuthResponse = (weChatAuthResponseSuccess)
+
+export const getWeChatAuthUrl = (params?: WeChatAuthParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/oauth/wechat?${stringifiedParams}` : `/api/oauth/wechat`
+}
+
+/**
+ * @summary We Chat Auth
+ */
+export const weChatAuth = async (params?: WeChatAuthParams, options?: Parameters<typeof customFetch>[1]): Promise<weChatAuthResponse> => {
+
+  return customFetch<weChatAuthResponse>(getWeChatAuthUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type weChatBindResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type weChatBindResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type weChatBindResponseSuccess = (weChatBindResponse200ApplicationJson | weChatBindResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type weChatBindResponse = (weChatBindResponseSuccess)
+
+export const getWeChatBindUrl = () => {
+
+
+
+
+  return `/api/oauth/wechat/bind`
+}
+
+/**
+ * @summary We Chat Bind
+ */
+export const weChatBind = async ( options?: Parameters<typeof customFetch>[1]): Promise<weChatBindResponse> => {
+
+  return customFetch<weChatBindResponse>(getWeChatBindUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type handleOAuthResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type handleOAuthResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type handleOAuthResponseSuccess = (handleOAuthResponse200ApplicationJson | handleOAuthResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type handleOAuthResponse = (handleOAuthResponseSuccess)
+
+export const getHandleOAuthUrl = (provider: string,
+    params?: HandleOAuthParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/oauth/${provider}?${stringifiedParams}` : `/api/oauth/${provider}`
+}
 
 /**
  * @summary Handle O Auth
  */
-export const handleOAuth = async (
-  provider: string,
-  params?: HandleOAuthParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<handleOAuthResponse> => {
-  return customFetch<handleOAuthResponse>(getHandleOAuthUrl(provider, params), {
+export const handleOAuth = async (provider: string,
+    params?: HandleOAuthParams, options?: Parameters<typeof customFetch>[1]): Promise<handleOAuthResponse> => {
+
+  return customFetch<handleOAuthResponse>(getHandleOAuthUrl(provider,params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type getPerfMetricsResponse200ApplicationJson = {
-  data: ResponsePerfMetricsQueryResult;
-  status: 200;
-};
 
-export type getPerfMetricsResponse200ApplicationXml = {
-  data: ResponsePerfMetricsQueryResult;
-  status: 200;
-};
+  }
+);}
 
-export type getPerfMetricsResponseSuccess = (
-  | getPerfMetricsResponse200ApplicationJson
-  | getPerfMetricsResponse200ApplicationXml
-) & {
+
+
+export type getOptionsResponse200ApplicationJson = {
+  data: ResponseArrayModelOption
+  status: 200
+}
+
+export type getOptionsResponse200ApplicationXml = {
+  data: ResponseArrayModelOption
+  status: 200
+}
+
+export type getOptionsResponseSuccess = (getOptionsResponse200ApplicationJson | getOptionsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getPerfMetricsResponse = getPerfMetricsResponseSuccess;
+;
 
-export const getGetPerfMetricsUrl = (params?: GetPerfMetricsParams) => {
+export type getOptionsResponse = (getOptionsResponseSuccess)
+
+export const getGetOptionsUrl = () => {
+
+
+
+
+  return `/api/option/`
+}
+
+/**
+ * @summary Get Options
+ */
+export const getOptions = async ( options?: Parameters<typeof customFetch>[1]): Promise<getOptionsResponse> => {
+
+  return customFetch<getOptionsResponse>(getGetOptionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type updateOptionResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type updateOptionResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type updateOptionResponseSuccess = (updateOptionResponse200ApplicationJson | updateOptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateOptionResponse = (updateOptionResponseSuccess)
+
+export const getUpdateOptionUrl = () => {
+
+
+
+
+  return `/api/option/`
+}
+
+/**
+ * @summary Update Option
+ */
+export const updateOption = async (optionUpdateRequest: OptionUpdateRequest, options?: Parameters<typeof customFetch>[1]): Promise<updateOptionResponse> => {
+
+  return customFetch<updateOptionResponse>(getUpdateOptionUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', optionUpdateRequest, options?.headers)
+  }
+);}
+
+
+
+export type clearChannelAffinityCacheResponse200ApplicationJson = {
+  data: ResponseDtoAffinityCacheClearData
+  status: 200
+}
+
+export type clearChannelAffinityCacheResponse200ApplicationXml = {
+  data: ResponseDtoAffinityCacheClearData
+  status: 200
+}
+
+export type clearChannelAffinityCacheResponseSuccess = (clearChannelAffinityCacheResponse200ApplicationJson | clearChannelAffinityCacheResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type clearChannelAffinityCacheResponse = (clearChannelAffinityCacheResponseSuccess)
+
+export const getClearChannelAffinityCacheUrl = (params?: ClearChannelAffinityCacheParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/perf-metrics?${stringifiedParams}`
-    : `/api/perf-metrics`;
+  return stringifiedParams.length > 0 ? `/api/option/channel_affinity_cache?${stringifiedParams}` : `/api/option/channel_affinity_cache`
+}
+
+/**
+ * @summary Clear Channel Affinity Cache
+ */
+export const clearChannelAffinityCache = async (params?: ClearChannelAffinityCacheParams, options?: Parameters<typeof customFetch>[1]): Promise<clearChannelAffinityCacheResponse> => {
+
+  return customFetch<clearChannelAffinityCacheResponse>(getClearChannelAffinityCacheUrl(params),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getChannelAffinityCacheStatsResponse200ApplicationJson = {
+  data: ResponseServiceChannelAffinityCacheStats
+  status: 200
+}
+
+export type getChannelAffinityCacheStatsResponse200ApplicationXml = {
+  data: ResponseServiceChannelAffinityCacheStats
+  status: 200
+}
+
+export type getChannelAffinityCacheStatsResponseSuccess = (getChannelAffinityCacheStatsResponse200ApplicationJson | getChannelAffinityCacheStatsResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type getChannelAffinityCacheStatsResponse = (getChannelAffinityCacheStatsResponseSuccess)
+
+export const getGetChannelAffinityCacheStatsUrl = () => {
+
+
+
+
+  return `/api/option/channel_affinity_cache`
+}
+
+/**
+ * @summary Get Channel Affinity Cache Stats
+ */
+export const getChannelAffinityCacheStats = async ( options?: Parameters<typeof customFetch>[1]): Promise<getChannelAffinityCacheStatsResponse> => {
+
+  return customFetch<getChannelAffinityCacheStatsResponse>(getGetChannelAffinityCacheStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type migrateConsoleSettingResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type migrateConsoleSettingResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type migrateConsoleSettingResponseSuccess = (migrateConsoleSettingResponse200ApplicationJson | migrateConsoleSettingResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type migrateConsoleSettingResponse = (migrateConsoleSettingResponseSuccess)
+
+export const getMigrateConsoleSettingUrl = () => {
+
+
+
+
+  return `/api/option/migrate_console_setting`
+}
+
+/**
+ * @summary Migrate Console Setting
+ */
+export const migrateConsoleSetting = async ( options?: Parameters<typeof customFetch>[1]): Promise<migrateConsoleSettingResponse> => {
+
+  return customFetch<migrateConsoleSettingResponse>(getMigrateConsoleSettingUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type confirmPaymentComplianceResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type confirmPaymentComplianceResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type confirmPaymentComplianceResponseSuccess = (confirmPaymentComplianceResponse200ApplicationJson | confirmPaymentComplianceResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type confirmPaymentComplianceResponse = (confirmPaymentComplianceResponseSuccess)
+
+export const getConfirmPaymentComplianceUrl = () => {
+
+
+
+
+  return `/api/option/payment_compliance`
+}
+
+/**
+ * @summary Confirm Payment Compliance
+ */
+export const confirmPaymentCompliance = async (paymentComplianceRequest: PaymentComplianceRequest, options?: Parameters<typeof customFetch>[1]): Promise<confirmPaymentComplianceResponse> => {
+
+  return customFetch<confirmPaymentComplianceResponse>(getConfirmPaymentComplianceUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', paymentComplianceRequest, options?.headers)
+  }
+);}
+
+
+
+export type resetModelRatioResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type resetModelRatioResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type resetModelRatioResponseSuccess = (resetModelRatioResponse200ApplicationJson | resetModelRatioResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type resetModelRatioResponse = (resetModelRatioResponseSuccess)
+
+export const getResetModelRatioUrl = () => {
+
+
+
+
+  return `/api/option/rest_model_ratio`
+}
+
+/**
+ * @summary Reset Model Ratio
+ */
+export const resetModelRatio = async ( options?: Parameters<typeof customFetch>[1]): Promise<resetModelRatioResponse> => {
+
+  return customFetch<resetModelRatioResponse>(getResetModelRatioUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type listWaffoPancakeCatalogResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type listWaffoPancakeCatalogResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type listWaffoPancakeCatalogResponseSuccess = (listWaffoPancakeCatalogResponse200ApplicationJson | listWaffoPancakeCatalogResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type listWaffoPancakeCatalogResponse = (listWaffoPancakeCatalogResponseSuccess)
+
+export const getListWaffoPancakeCatalogUrl = () => {
+
+
+
+
+  return `/api/option/waffo-pancake/catalog`
+}
+
+/**
+ * @summary List Waffo Pancake Catalog
+ */
+export const listWaffoPancakeCatalog = async ( options?: Parameters<typeof customFetch>[1]): Promise<listWaffoPancakeCatalogResponse> => {
+
+  return customFetch<listWaffoPancakeCatalogResponse>(getListWaffoPancakeCatalogUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type createWaffoPancakePairResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createWaffoPancakePairResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createWaffoPancakePairResponseSuccess = (createWaffoPancakePairResponse200ApplicationJson | createWaffoPancakePairResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type createWaffoPancakePairResponse = (createWaffoPancakePairResponseSuccess)
+
+export const getCreateWaffoPancakePairUrl = () => {
+
+
+
+
+  return `/api/option/waffo-pancake/pair`
+}
+
+/**
+ * @summary Create Waffo Pancake Pair
+ */
+export const createWaffoPancakePair = async ( options?: Parameters<typeof customFetch>[1]): Promise<createWaffoPancakePairResponse> => {
+
+  return customFetch<createWaffoPancakePairResponse>(getCreateWaffoPancakePairUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type saveWaffoPancakeResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type saveWaffoPancakeResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type saveWaffoPancakeResponseSuccess = (saveWaffoPancakeResponse200ApplicationJson | saveWaffoPancakeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type saveWaffoPancakeResponse = (saveWaffoPancakeResponseSuccess)
+
+export const getSaveWaffoPancakeUrl = () => {
+
+
+
+
+  return `/api/option/waffo-pancake/save`
+}
+
+/**
+ * @summary Save Waffo Pancake
+ */
+export const saveWaffoPancake = async ( options?: Parameters<typeof customFetch>[1]): Promise<saveWaffoPancakeResponse> => {
+
+  return customFetch<saveWaffoPancakeResponse>(getSaveWaffoPancakeUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type createWaffoPancakeSubscriptionProductResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createWaffoPancakeSubscriptionProductResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createWaffoPancakeSubscriptionProductResponseSuccess = (createWaffoPancakeSubscriptionProductResponse200ApplicationJson | createWaffoPancakeSubscriptionProductResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type createWaffoPancakeSubscriptionProductResponse = (createWaffoPancakeSubscriptionProductResponseSuccess)
+
+export const getCreateWaffoPancakeSubscriptionProductUrl = () => {
+
+
+
+
+  return `/api/option/waffo-pancake/subscription-product`
+}
+
+/**
+ * @summary Create Waffo Pancake Subscription Product
+ */
+export const createWaffoPancakeSubscriptionProduct = async ( options?: Parameters<typeof customFetch>[1]): Promise<createWaffoPancakeSubscriptionProductResponse> => {
+
+  return customFetch<createWaffoPancakeSubscriptionProductResponse>(getCreateWaffoPancakeSubscriptionProductUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type listWaffoPancakeSubscriptionProductOptionsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type listWaffoPancakeSubscriptionProductOptionsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type listWaffoPancakeSubscriptionProductOptionsResponseSuccess = (listWaffoPancakeSubscriptionProductOptionsResponse200ApplicationJson | listWaffoPancakeSubscriptionProductOptionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type listWaffoPancakeSubscriptionProductOptionsResponse = (listWaffoPancakeSubscriptionProductOptionsResponseSuccess)
+
+export const getListWaffoPancakeSubscriptionProductOptionsUrl = () => {
+
+
+
+
+  return `/api/option/waffo-pancake/subscription-product-options`
+}
+
+/**
+ * @summary List Waffo Pancake Subscription Product Options
+ */
+export const listWaffoPancakeSubscriptionProductOptions = async ( options?: Parameters<typeof customFetch>[1]): Promise<listWaffoPancakeSubscriptionProductOptionsResponse> => {
+
+  return customFetch<listWaffoPancakeSubscriptionProductOptionsResponse>(getListWaffoPancakeSubscriptionProductOptionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getPerfMetricsResponse200ApplicationJson = {
+  data: ResponsePerfMetricsQueryResult
+  status: 200
+}
+
+export type getPerfMetricsResponse200ApplicationXml = {
+  data: ResponsePerfMetricsQueryResult
+  status: 200
+}
+
+export type getPerfMetricsResponseSuccess = (getPerfMetricsResponse200ApplicationJson | getPerfMetricsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getPerfMetricsResponse = (getPerfMetricsResponseSuccess)
+
+export const getGetPerfMetricsUrl = (params?: GetPerfMetricsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/perf-metrics?${stringifiedParams}` : `/api/perf-metrics`
+}
 
 /**
  * @summary Get Perf Metrics
  */
-export const getPerfMetrics = async (
-  params?: GetPerfMetricsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getPerfMetricsResponse> => {
-  return customFetch<getPerfMetricsResponse>(getGetPerfMetricsUrl(params), {
+export const getPerfMetrics = async (params?: GetPerfMetricsParams, options?: Parameters<typeof customFetch>[1]): Promise<getPerfMetricsResponse> => {
+
+  return customFetch<getPerfMetricsResponse>(getGetPerfMetricsUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getPerfMetricsSummaryResponse200ApplicationJson = {
-  data: ResponsePerfMetricsSummaryAllResult;
-  status: 200;
-};
+  data: ResponsePerfMetricsSummaryAllResult
+  status: 200
+}
 
 export type getPerfMetricsSummaryResponse200ApplicationXml = {
-  data: ResponsePerfMetricsSummaryAllResult;
-  status: 200;
-};
+  data: ResponsePerfMetricsSummaryAllResult
+  status: 200
+}
 
-export type getPerfMetricsSummaryResponseSuccess = (
-  | getPerfMetricsSummaryResponse200ApplicationJson
-  | getPerfMetricsSummaryResponse200ApplicationXml
-) & {
+export type getPerfMetricsSummaryResponseSuccess = (getPerfMetricsSummaryResponse200ApplicationJson | getPerfMetricsSummaryResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getPerfMetricsSummaryResponse =
-  getPerfMetricsSummaryResponseSuccess;
+;
 
-export const getGetPerfMetricsSummaryUrl = (
-  params?: GetPerfMetricsSummaryParams,
-) => {
+export type getPerfMetricsSummaryResponse = (getPerfMetricsSummaryResponseSuccess)
+
+export const getGetPerfMetricsSummaryUrl = (params?: GetPerfMetricsSummaryParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/perf-metrics/summary?${stringifiedParams}`
-    : `/api/perf-metrics/summary`;
-};
+  return stringifiedParams.length > 0 ? `/api/perf-metrics/summary?${stringifiedParams}` : `/api/perf-metrics/summary`
+}
 
 /**
  * @summary Get Perf Metrics Summary
  */
-export const getPerfMetricsSummary = async (
-  params?: GetPerfMetricsSummaryParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getPerfMetricsSummaryResponse> => {
-  return customFetch<getPerfMetricsSummaryResponse>(
-    getGetPerfMetricsSummaryUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getPerfMetricsSummary = async (params?: GetPerfMetricsSummaryParams, options?: Parameters<typeof customFetch>[1]): Promise<getPerfMetricsSummaryResponse> => {
 
-export type getPricingCatalogResponse200ApplicationJson = {
-  data: PricingCatalogData;
-  status: 200;
-};
+  return customFetch<getPerfMetricsSummaryResponse>(getGetPerfMetricsSummaryUrl(params),
+  {
+    ...options,
+    method: 'GET'
 
-export type getPricingCatalogResponse200ApplicationXml = {
-  data: PricingCatalogData;
-  status: 200;
-};
 
-export type getPricingCatalogResponseSuccess = (
-  | getPricingCatalogResponse200ApplicationJson
-  | getPricingCatalogResponse200ApplicationXml
-) & {
+  }
+);}
+
+
+
+export type clearDiskCacheResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type clearDiskCacheResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type clearDiskCacheResponseSuccess = (clearDiskCacheResponse200ApplicationJson | clearDiskCacheResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getPricingCatalogResponse = getPricingCatalogResponseSuccess;
+;
 
-export const getGetPricingCatalogUrl = (params?: GetPricingCatalogParams) => {
+export type clearDiskCacheResponse = (clearDiskCacheResponseSuccess)
+
+export const getClearDiskCacheUrl = () => {
+
+
+
+
+  return `/api/performance/disk_cache`
+}
+
+/**
+ * @summary Clear Disk Cache
+ */
+export const clearDiskCache = async ( options?: Parameters<typeof customFetch>[1]): Promise<clearDiskCacheResponse> => {
+
+  return customFetch<clearDiskCacheResponse>(getClearDiskCacheUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type forceGCResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type forceGCResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type forceGCResponseSuccess = (forceGCResponse200ApplicationJson | forceGCResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type forceGCResponse = (forceGCResponseSuccess)
+
+export const getForceGCUrl = () => {
+
+
+
+
+  return `/api/performance/gc`
+}
+
+/**
+ * @summary Force G C
+ */
+export const forceGC = async ( options?: Parameters<typeof customFetch>[1]): Promise<forceGCResponse> => {
+
+  return customFetch<forceGCResponse>(getForceGCUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type cleanupLogFilesResponse200ApplicationJson = {
+  data: ResponseDtoLogCleanupResult
+  status: 200
+}
+
+export type cleanupLogFilesResponse200ApplicationXml = {
+  data: ResponseDtoLogCleanupResult
+  status: 200
+}
+
+export type cleanupLogFilesResponseSuccess = (cleanupLogFilesResponse200ApplicationJson | cleanupLogFilesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type cleanupLogFilesResponse = (cleanupLogFilesResponseSuccess)
+
+export const getCleanupLogFilesUrl = () => {
+
+
+
+
+  return `/api/performance/logs`
+}
+
+/**
+ * @summary Cleanup Log Files
+ */
+export const cleanupLogFiles = async ( options?: Parameters<typeof customFetch>[1]): Promise<cleanupLogFilesResponse> => {
+
+  return customFetch<cleanupLogFilesResponse>(getCleanupLogFilesUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getLogFilesResponse200ApplicationJson = {
+  data: ResponseDtoLogFilesResponse
+  status: 200
+}
+
+export type getLogFilesResponse200ApplicationXml = {
+  data: ResponseDtoLogFilesResponse
+  status: 200
+}
+
+export type getLogFilesResponseSuccess = (getLogFilesResponse200ApplicationJson | getLogFilesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getLogFilesResponse = (getLogFilesResponseSuccess)
+
+export const getGetLogFilesUrl = () => {
+
+
+
+
+  return `/api/performance/logs`
+}
+
+/**
+ * @summary Get Log Files
+ */
+export const getLogFiles = async ( options?: Parameters<typeof customFetch>[1]): Promise<getLogFilesResponse> => {
+
+  return customFetch<getLogFilesResponse>(getGetLogFilesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type resetPerformanceStatsResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type resetPerformanceStatsResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type resetPerformanceStatsResponseSuccess = (resetPerformanceStatsResponse200ApplicationJson | resetPerformanceStatsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type resetPerformanceStatsResponse = (resetPerformanceStatsResponseSuccess)
+
+export const getResetPerformanceStatsUrl = () => {
+
+
+
+
+  return `/api/performance/reset_stats`
+}
+
+/**
+ * @summary Reset Performance Stats
+ */
+export const resetPerformanceStats = async ( options?: Parameters<typeof customFetch>[1]): Promise<resetPerformanceStatsResponse> => {
+
+  return customFetch<resetPerformanceStatsResponse>(getResetPerformanceStatsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getPerformanceStatsResponse200ApplicationJson = {
+  data: ResponseDtoPerformanceStats
+  status: 200
+}
+
+export type getPerformanceStatsResponse200ApplicationXml = {
+  data: ResponseDtoPerformanceStats
+  status: 200
+}
+
+export type getPerformanceStatsResponseSuccess = (getPerformanceStatsResponse200ApplicationJson | getPerformanceStatsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getPerformanceStatsResponse = (getPerformanceStatsResponseSuccess)
+
+export const getGetPerformanceStatsUrl = () => {
+
+
+
+
+  return `/api/performance/stats`
+}
+
+/**
+ * @summary Get Performance Stats
+ */
+export const getPerformanceStats = async ( options?: Parameters<typeof customFetch>[1]): Promise<getPerformanceStatsResponse> => {
+
+  return customFetch<getPerformanceStatsResponse>(getGetPerformanceStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getPrefillGroupsResponse200ApplicationJson = {
+  data: ResponseArrayModelPrefillGroup
+  status: 200
+}
+
+export type getPrefillGroupsResponse200ApplicationXml = {
+  data: ResponseArrayModelPrefillGroup
+  status: 200
+}
+
+export type getPrefillGroupsResponseSuccess = (getPrefillGroupsResponse200ApplicationJson | getPrefillGroupsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getPrefillGroupsResponse = (getPrefillGroupsResponseSuccess)
+
+export const getGetPrefillGroupsUrl = (params?: GetPrefillGroupsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/pricing/catalog?${stringifiedParams}`
-    : `/api/pricing/catalog`;
+  return stringifiedParams.length > 0 ? `/api/prefill_group/?${stringifiedParams}` : `/api/prefill_group/`
+}
+
+/**
+ * @summary Get Prefill Groups
+ */
+export const getPrefillGroups = async (params?: GetPrefillGroupsParams, options?: Parameters<typeof customFetch>[1]): Promise<getPrefillGroupsResponse> => {
+
+  return customFetch<getPrefillGroupsResponse>(getGetPrefillGroupsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type createPrefillGroupResponse200ApplicationJson = {
+  data: ResponseModelPrefillGroup
+  status: 200
+}
+
+export type createPrefillGroupResponse200ApplicationXml = {
+  data: ResponseModelPrefillGroup
+  status: 200
+}
+
+export type createPrefillGroupResponseSuccess = (createPrefillGroupResponse200ApplicationJson | createPrefillGroupResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type createPrefillGroupResponse = (createPrefillGroupResponseSuccess)
+
+export const getCreatePrefillGroupUrl = () => {
+
+
+
+
+  return `/api/prefill_group/`
+}
+
+/**
+ * @summary Create Prefill Group
+ */
+export const createPrefillGroup = async (prefillGroup: PrefillGroup, options?: Parameters<typeof customFetch>[1]): Promise<createPrefillGroupResponse> => {
+
+  return customFetch<createPrefillGroupResponse>(getCreatePrefillGroupUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', prefillGroup, options?.headers)
+  }
+);}
+
+
+
+export type updatePrefillGroupResponse200ApplicationJson = {
+  data: ResponseModelPrefillGroup
+  status: 200
+}
+
+export type updatePrefillGroupResponse200ApplicationXml = {
+  data: ResponseModelPrefillGroup
+  status: 200
+}
+
+export type updatePrefillGroupResponseSuccess = (updatePrefillGroupResponse200ApplicationJson | updatePrefillGroupResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updatePrefillGroupResponse = (updatePrefillGroupResponseSuccess)
+
+export const getUpdatePrefillGroupUrl = () => {
+
+
+
+
+  return `/api/prefill_group/`
+}
+
+/**
+ * @summary Update Prefill Group
+ */
+export const updatePrefillGroup = async (prefillGroup: PrefillGroup, options?: Parameters<typeof customFetch>[1]): Promise<updatePrefillGroupResponse> => {
+
+  return customFetch<updatePrefillGroupResponse>(getUpdatePrefillGroupUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', prefillGroup, options?.headers)
+  }
+);}
+
+
+
+export type deletePrefillGroupResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deletePrefillGroupResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deletePrefillGroupResponseSuccess = (deletePrefillGroupResponse200ApplicationJson | deletePrefillGroupResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deletePrefillGroupResponse = (deletePrefillGroupResponseSuccess)
+
+export const getDeletePrefillGroupUrl = (id: string,) => {
+
+
+
+
+  return `/api/prefill_group/${id}`
+}
+
+/**
+ * @summary Delete Prefill Group
+ */
+export const deletePrefillGroup = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deletePrefillGroupResponse> => {
+
+  return customFetch<deletePrefillGroupResponse>(getDeletePrefillGroupUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getPricingResponse200ApplicationJson = {
+  data: PricingData
+  status: 200
+}
+
+export type getPricingResponse200ApplicationXml = {
+  data: PricingData
+  status: 200
+}
+
+export type getPricingResponseSuccess = (getPricingResponse200ApplicationJson | getPricingResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getPricingResponse = (getPricingResponseSuccess)
+
+export const getGetPricingUrl = () => {
+
+
+
+
+  return `/api/pricing`
+}
+
+/**
+ * @summary Get Pricing
+ */
+export const getPricing = async ( options?: Parameters<typeof customFetch>[1]): Promise<getPricingResponse> => {
+
+  return customFetch<getPricingResponse>(getGetPricingUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getPricingCatalogResponse200ApplicationJson = {
+  data: PricingCatalogData
+  status: 200
+}
+
+export type getPricingCatalogResponse200ApplicationXml = {
+  data: PricingCatalogData
+  status: 200
+}
+
+export type getPricingCatalogResponseSuccess = (getPricingCatalogResponse200ApplicationJson | getPricingCatalogResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getPricingCatalogResponse = (getPricingCatalogResponseSuccess)
+
+export const getGetPricingCatalogUrl = (params?: GetPricingCatalogParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/pricing/catalog?${stringifiedParams}` : `/api/pricing/catalog`
+}
 
 /**
  * @summary Get Pricing Catalog
  */
-export const getPricingCatalog = async (
-  params?: GetPricingCatalogParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getPricingCatalogResponse> => {
-  return customFetch<getPricingCatalogResponse>(
-    getGetPricingCatalogUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getPricingCatalog = async (params?: GetPricingCatalogParams, options?: Parameters<typeof customFetch>[1]): Promise<getPricingCatalogResponse> => {
+
+  return customFetch<getPricingCatalogResponse>(getGetPricingCatalogUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getPricingCatalogModelResponse200ApplicationJson = {
-  data: PricingCatalogDetail;
-  status: 200;
-};
+  data: PricingCatalogDetail
+  status: 200
+}
 
 export type getPricingCatalogModelResponse200ApplicationXml = {
-  data: PricingCatalogDetail;
-  status: 200;
-};
+  data: PricingCatalogDetail
+  status: 200
+}
 
-export type getPricingCatalogModelResponseSuccess = (
-  | getPricingCatalogModelResponse200ApplicationJson
-  | getPricingCatalogModelResponse200ApplicationXml
-) & {
+export type getPricingCatalogModelResponseSuccess = (getPricingCatalogModelResponse200ApplicationJson | getPricingCatalogModelResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getPricingCatalogModelResponse =
-  getPricingCatalogModelResponseSuccess;
+;
 
-export const getGetPricingCatalogModelUrl = (
-  params?: GetPricingCatalogModelParams,
-) => {
+export type getPricingCatalogModelResponse = (getPricingCatalogModelResponseSuccess)
+
+export const getGetPricingCatalogModelUrl = (params?: GetPricingCatalogModelParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/pricing/catalog/model?${stringifiedParams}`
-    : `/api/pricing/catalog/model`;
-};
+  return stringifiedParams.length > 0 ? `/api/pricing/catalog/model?${stringifiedParams}` : `/api/pricing/catalog/model`
+}
 
 /**
  * @summary Get Pricing Catalog Model
  */
-export const getPricingCatalogModel = async (
-  params?: GetPricingCatalogModelParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getPricingCatalogModelResponse> => {
-  return customFetch<getPricingCatalogModelResponse>(
-    getGetPricingCatalogModelUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getPricingCatalogModel = async (params?: GetPricingCatalogModelParams, options?: Parameters<typeof customFetch>[1]): Promise<getPricingCatalogModelResponse> => {
+
+  return customFetch<getPricingCatalogModelResponse>(getGetPricingCatalogModelUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getPricingCountsResponse200ApplicationJson = {
-  data: PricingCatalogCounts;
-  status: 200;
-};
+  data: PricingCatalogCounts
+  status: 200
+}
 
 export type getPricingCountsResponse200ApplicationXml = {
-  data: PricingCatalogCounts;
-  status: 200;
-};
+  data: PricingCatalogCounts
+  status: 200
+}
 
-export type getPricingCountsResponseSuccess = (
-  | getPricingCountsResponse200ApplicationJson
-  | getPricingCountsResponse200ApplicationXml
-) & {
+export type getPricingCountsResponseSuccess = (getPricingCountsResponse200ApplicationJson | getPricingCountsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getPricingCountsResponse = getPricingCountsResponseSuccess;
+;
+
+export type getPricingCountsResponse = (getPricingCountsResponseSuccess)
 
 export const getGetPricingCountsUrl = () => {
-  return `/api/pricing/counts`;
-};
+
+
+
+
+  return `/api/pricing/counts`
+}
 
 /**
  * @summary Get Pricing Counts
  */
-export const getPricingCounts = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getPricingCountsResponse> => {
-  return customFetch<getPricingCountsResponse>(getGetPricingCountsUrl(), {
+export const getPricingCounts = async ( options?: Parameters<typeof customFetch>[1]): Promise<getPricingCountsResponse> => {
+
+  return customFetch<getPricingCountsResponse>(getGetPricingCountsUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getPricingModelGroupsResponse200ApplicationJson = {
-  data: PricingModelGroupsData;
-  status: 200;
-};
+  data: PricingModelGroupsData
+  status: 200
+}
 
 export type getPricingModelGroupsResponse200ApplicationXml = {
-  data: PricingModelGroupsData;
-  status: 200;
-};
+  data: PricingModelGroupsData
+  status: 200
+}
 
-export type getPricingModelGroupsResponseSuccess = (
-  | getPricingModelGroupsResponse200ApplicationJson
-  | getPricingModelGroupsResponse200ApplicationXml
-) & {
+export type getPricingModelGroupsResponseSuccess = (getPricingModelGroupsResponse200ApplicationJson | getPricingModelGroupsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getPricingModelGroupsResponse =
-  getPricingModelGroupsResponseSuccess;
+;
 
-export const getGetPricingModelGroupsUrl = (
-  params?: GetPricingModelGroupsParams,
-) => {
+export type getPricingModelGroupsResponse = (getPricingModelGroupsResponseSuccess)
+
+export const getGetPricingModelGroupsUrl = (params?: GetPricingModelGroupsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/pricing/model-groups?${stringifiedParams}`
-    : `/api/pricing/model-groups`;
-};
+  return stringifiedParams.length > 0 ? `/api/pricing/model-groups?${stringifiedParams}` : `/api/pricing/model-groups`
+}
 
 /**
  * @summary Get Pricing Model Groups
  */
-export const getPricingModelGroups = async (
-  params?: GetPricingModelGroupsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getPricingModelGroupsResponse> => {
-  return customFetch<getPricingModelGroupsResponse>(
-    getGetPricingModelGroupsUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getPricingModelGroups = async (params?: GetPricingModelGroupsParams, options?: Parameters<typeof customFetch>[1]): Promise<getPricingModelGroupsResponse> => {
+
+  return customFetch<getPricingModelGroupsResponse>(getGetPricingModelGroupsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getPricingVendorsResponse200ApplicationJson = {
-  data: PricingVendorsData;
-  status: 200;
-};
+  data: PricingVendorsData
+  status: 200
+}
 
 export type getPricingVendorsResponse200ApplicationXml = {
-  data: PricingVendorsData;
-  status: 200;
-};
+  data: PricingVendorsData
+  status: 200
+}
 
-export type getPricingVendorsResponseSuccess = (
-  | getPricingVendorsResponse200ApplicationJson
-  | getPricingVendorsResponse200ApplicationXml
-) & {
+export type getPricingVendorsResponseSuccess = (getPricingVendorsResponse200ApplicationJson | getPricingVendorsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getPricingVendorsResponse = getPricingVendorsResponseSuccess;
+;
+
+export type getPricingVendorsResponse = (getPricingVendorsResponseSuccess)
 
 export const getGetPricingVendorsUrl = () => {
-  return `/api/pricing/vendors`;
-};
+
+
+
+
+  return `/api/pricing/vendors`
+}
 
 /**
  * @summary Get Pricing Vendors
  */
-export const getPricingVendors = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getPricingVendorsResponse> => {
-  return customFetch<getPricingVendorsResponse>(getGetPricingVendorsUrl(), {
+export const getPricingVendors = async ( options?: Parameters<typeof customFetch>[1]): Promise<getPricingVendorsResponse> => {
+
+  return customFetch<getPricingVendorsResponse>(getGetPricingVendorsUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type getRankingsResponse200ApplicationJson = {
-  data: ResponseServiceRankingsResponse;
-  status: 200;
-};
 
-export type getRankingsResponse200ApplicationXml = {
-  data: ResponseServiceRankingsResponse;
-  status: 200;
-};
+  }
+);}
 
-export type getRankingsResponseSuccess = (
-  getRankingsResponse200ApplicationJson | getRankingsResponse200ApplicationXml
-) & {
+
+
+export type getPrivacyPolicyResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type getPrivacyPolicyResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type getPrivacyPolicyResponseSuccess = (getPrivacyPolicyResponse200ApplicationJson | getPrivacyPolicyResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getRankingsResponse = getRankingsResponseSuccess;
+;
 
-export const getGetRankingsUrl = (params?: GetRankingsParams) => {
+export type getPrivacyPolicyResponse = (getPrivacyPolicyResponseSuccess)
+
+export const getGetPrivacyPolicyUrl = () => {
+
+
+
+
+  return `/api/privacy-policy`
+}
+
+/**
+ * @summary Get Privacy Policy
+ */
+export const getPrivacyPolicy = async ( options?: Parameters<typeof customFetch>[1]): Promise<getPrivacyPolicyResponse> => {
+
+  return customFetch<getPrivacyPolicyResponse>(getGetPrivacyPolicyUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getRankingsResponse200ApplicationJson = {
+  data: ResponseServiceRankingsResponse
+  status: 200
+}
+
+export type getRankingsResponse200ApplicationXml = {
+  data: ResponseServiceRankingsResponse
+  status: 200
+}
+
+export type getRankingsResponseSuccess = (getRankingsResponse200ApplicationJson | getRankingsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getRankingsResponse = (getRankingsResponseSuccess)
+
+export const getGetRankingsUrl = (params?: GetRankingsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/rankings?${stringifiedParams}`
-    : `/api/rankings`;
-};
+  return stringifiedParams.length > 0 ? `/api/rankings?${stringifiedParams}` : `/api/rankings`
+}
 
 /**
  * @summary Get Rankings
  */
-export const getRankings = async (
-  params?: GetRankingsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getRankingsResponse> => {
-  return customFetch<getRankingsResponse>(getGetRankingsUrl(params), {
+export const getRankings = async (params?: GetRankingsParams, options?: Parameters<typeof customFetch>[1]): Promise<getRankingsResponse> => {
+
+  return customFetch<getRankingsResponse>(getGetRankingsUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getModelRankingResponse200ApplicationJson = {
-  data: ResponseServiceModelRankingResponse;
-  status: 200;
-};
+  data: ResponseServiceModelRankingResponse
+  status: 200
+}
 
 export type getModelRankingResponse200ApplicationXml = {
-  data: ResponseServiceModelRankingResponse;
-  status: 200;
-};
+  data: ResponseServiceModelRankingResponse
+  status: 200
+}
 
-export type getModelRankingResponseSuccess = (
-  | getModelRankingResponse200ApplicationJson
-  | getModelRankingResponse200ApplicationXml
-) & {
+export type getModelRankingResponseSuccess = (getModelRankingResponse200ApplicationJson | getModelRankingResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getModelRankingResponse = getModelRankingResponseSuccess;
+;
 
-export const getGetModelRankingUrl = (params?: GetModelRankingParams) => {
+export type getModelRankingResponse = (getModelRankingResponseSuccess)
+
+export const getGetModelRankingUrl = (params?: GetModelRankingParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/rankings/model?${stringifiedParams}`
-    : `/api/rankings/model`;
-};
+  return stringifiedParams.length > 0 ? `/api/rankings/model?${stringifiedParams}` : `/api/rankings/model`
+}
 
 /**
  * @summary Get Model Ranking
  */
-export const getModelRanking = async (
-  params?: GetModelRankingParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getModelRankingResponse> => {
-  return customFetch<getModelRankingResponse>(getGetModelRankingUrl(params), {
+export const getModelRanking = async (params?: GetModelRankingParams, options?: Parameters<typeof customFetch>[1]): Promise<getModelRankingResponse> => {
+
+  return customFetch<getModelRankingResponse>(getGetModelRankingUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getPriceDropsResponse200ApplicationJson = {
-  data: ResponseServicePriceDropsResponse;
-  status: 200;
-};
+  data: ResponseServicePriceDropsResponse
+  status: 200
+}
 
 export type getPriceDropsResponse200ApplicationXml = {
-  data: ResponseServicePriceDropsResponse;
-  status: 200;
-};
+  data: ResponseServicePriceDropsResponse
+  status: 200
+}
 
-export type getPriceDropsResponseSuccess = (
-  | getPriceDropsResponse200ApplicationJson
-  | getPriceDropsResponse200ApplicationXml
-) & {
+export type getPriceDropsResponseSuccess = (getPriceDropsResponse200ApplicationJson | getPriceDropsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getPriceDropsResponse = getPriceDropsResponseSuccess;
+;
+
+export type getPriceDropsResponse = (getPriceDropsResponseSuccess)
 
 export const getGetPriceDropsUrl = () => {
-  return `/api/rankings/price-drops`;
-};
+
+
+
+
+  return `/api/rankings/price-drops`
+}
 
 /**
  * @summary Get Price Drops
  */
-export const getPriceDrops = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getPriceDropsResponse> => {
-  return customFetch<getPriceDropsResponse>(getGetPriceDropsUrl(), {
+export const getPriceDrops = async ( options?: Parameters<typeof customFetch>[1]): Promise<getPriceDropsResponse> => {
+
+  return customFetch<getPriceDropsResponse>(getGetPriceDropsUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getModelPriceHistoryResponse200ApplicationJson = {
-  data: ResponseServiceModelPriceHistory;
-  status: 200;
-};
+  data: ResponseServiceModelPriceHistory
+  status: 200
+}
 
 export type getModelPriceHistoryResponse200ApplicationXml = {
-  data: ResponseServiceModelPriceHistory;
-  status: 200;
-};
+  data: ResponseServiceModelPriceHistory
+  status: 200
+}
 
-export type getModelPriceHistoryResponseSuccess = (
-  | getModelPriceHistoryResponse200ApplicationJson
-  | getModelPriceHistoryResponse200ApplicationXml
-) & {
+export type getModelPriceHistoryResponseSuccess = (getModelPriceHistoryResponse200ApplicationJson | getModelPriceHistoryResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getModelPriceHistoryResponse = getModelPriceHistoryResponseSuccess;
+;
 
-export const getGetModelPriceHistoryUrl = (
-  params?: GetModelPriceHistoryParams,
-) => {
+export type getModelPriceHistoryResponse = (getModelPriceHistoryResponseSuccess)
+
+export const getGetModelPriceHistoryUrl = (params?: GetModelPriceHistoryParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/rankings/price-history?${stringifiedParams}`
-    : `/api/rankings/price-history`;
-};
+  return stringifiedParams.length > 0 ? `/api/rankings/price-history?${stringifiedParams}` : `/api/rankings/price-history`
+}
 
 /**
  * @summary Get Model Price History
  */
-export const getModelPriceHistory = async (
-  params?: GetModelPriceHistoryParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getModelPriceHistoryResponse> => {
-  return customFetch<getModelPriceHistoryResponse>(
-    getGetModelPriceHistoryUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getModelPriceHistory = async (params?: GetModelPriceHistoryParams, options?: Parameters<typeof customFetch>[1]): Promise<getModelPriceHistoryResponse> => {
 
-export type sendPasswordResetEmailResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
+  return customFetch<getModelPriceHistoryResponse>(getGetModelPriceHistoryUrl(params),
+  {
+    ...options,
+    method: 'GET'
 
-export type sendPasswordResetEmailResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type sendPasswordResetEmailResponseSuccess = (
-  | sendPasswordResetEmailResponse200ApplicationJson
-  | sendPasswordResetEmailResponse200ApplicationXml
-) & {
+  }
+);}
+
+
+
+export type getRatioConfigResponse200ApplicationJson = {
+  data: AnonymousSchema0
+  status: 200
+}
+
+export type getRatioConfigResponse200ApplicationXml = {
+  data: AnonymousSchema0
+  status: 200
+}
+
+export type getRatioConfigResponseSuccess = (getRatioConfigResponse200ApplicationJson | getRatioConfigResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type sendPasswordResetEmailResponse =
-  sendPasswordResetEmailResponseSuccess;
+;
 
-export const getSendPasswordResetEmailUrl = (
-  params?: SendPasswordResetEmailParams,
-) => {
+export type getRatioConfigResponse = (getRatioConfigResponseSuccess)
+
+export const getGetRatioConfigUrl = () => {
+
+
+
+
+  return `/api/ratio_config`
+}
+
+/**
+ * @summary Get Ratio Config
+ */
+export const getRatioConfig = async ( options?: Parameters<typeof customFetch>[1]): Promise<getRatioConfigResponse> => {
+
+  return customFetch<getRatioConfigResponse>(getGetRatioConfigUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getSyncableChannelsResponse200ApplicationJson = {
+  data: ResponseArrayDtoSyncableChannel
+  status: 200
+}
+
+export type getSyncableChannelsResponse200ApplicationXml = {
+  data: ResponseArrayDtoSyncableChannel
+  status: 200
+}
+
+export type getSyncableChannelsResponseSuccess = (getSyncableChannelsResponse200ApplicationJson | getSyncableChannelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getSyncableChannelsResponse = (getSyncableChannelsResponseSuccess)
+
+export const getGetSyncableChannelsUrl = () => {
+
+
+
+
+  return `/api/ratio_sync/channels`
+}
+
+/**
+ * @summary Get Syncable Channels
+ */
+export const getSyncableChannels = async ( options?: Parameters<typeof customFetch>[1]): Promise<getSyncableChannelsResponse> => {
+
+  return customFetch<getSyncableChannelsResponse>(getGetSyncableChannelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type fetchUpstreamRatiosResponse200ApplicationJson = {
+  data: ResponseDtoFetchUpstreamRatiosResult
+  status: 200
+}
+
+export type fetchUpstreamRatiosResponse200ApplicationXml = {
+  data: ResponseDtoFetchUpstreamRatiosResult
+  status: 200
+}
+
+export type fetchUpstreamRatiosResponseSuccess = (fetchUpstreamRatiosResponse200ApplicationJson | fetchUpstreamRatiosResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type fetchUpstreamRatiosResponse = (fetchUpstreamRatiosResponseSuccess)
+
+export const getFetchUpstreamRatiosUrl = () => {
+
+
+
+
+  return `/api/ratio_sync/fetch`
+}
+
+/**
+ * @summary Fetch Upstream Ratios
+ */
+export const fetchUpstreamRatios = async (fetchUpstreamRatiosRequest: FetchUpstreamRatiosRequest, options?: Parameters<typeof customFetch>[1]): Promise<fetchUpstreamRatiosResponse> => {
+
+  return customFetch<fetchUpstreamRatiosResponse>(getFetchUpstreamRatiosUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', fetchUpstreamRatiosRequest, options?.headers)
+  }
+);}
+
+
+
+export type getAllRedemptionsResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelRedemption
+  status: 200
+}
+
+export type getAllRedemptionsResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelRedemption
+  status: 200
+}
+
+export type getAllRedemptionsResponseSuccess = (getAllRedemptionsResponse200ApplicationJson | getAllRedemptionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllRedemptionsResponse = (getAllRedemptionsResponseSuccess)
+
+export const getGetAllRedemptionsUrl = (params?: GetAllRedemptionsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/reset_password?${stringifiedParams}`
-    : `/api/reset_password`;
+  return stringifiedParams.length > 0 ? `/api/redemption/?${stringifiedParams}` : `/api/redemption/`
+}
+
+/**
+ * @summary Get All Redemptions
+ */
+export const getAllRedemptions = async (params?: GetAllRedemptionsParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllRedemptionsResponse> => {
+
+  return customFetch<getAllRedemptionsResponse>(getGetAllRedemptionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type addRedemptionResponse200ApplicationJson = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type addRedemptionResponse200ApplicationXml = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type addRedemptionResponseSuccess = (addRedemptionResponse200ApplicationJson | addRedemptionResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type addRedemptionResponse = (addRedemptionResponseSuccess)
+
+export const getAddRedemptionUrl = () => {
+
+
+
+
+  return `/api/redemption/`
+}
+
+/**
+ * @summary Add Redemption
+ */
+export const addRedemption = async (redemption: Redemption, options?: Parameters<typeof customFetch>[1]): Promise<addRedemptionResponse> => {
+
+  return customFetch<addRedemptionResponse>(getAddRedemptionUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', redemption, options?.headers)
+  }
+);}
+
+
+
+export type updateRedemptionResponse200ApplicationJson = {
+  data: ResponseModelRedemption
+  status: 200
+}
+
+export type updateRedemptionResponse200ApplicationXml = {
+  data: ResponseModelRedemption
+  status: 200
+}
+
+export type updateRedemptionResponseSuccess = (updateRedemptionResponse200ApplicationJson | updateRedemptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateRedemptionResponse = (updateRedemptionResponseSuccess)
+
+export const getUpdateRedemptionUrl = (params?: UpdateRedemptionParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/redemption/?${stringifiedParams}` : `/api/redemption/`
+}
+
+/**
+ * @summary Update Redemption
+ */
+export const updateRedemption = async (redemption: Redemption,
+    params?: UpdateRedemptionParams, options?: Parameters<typeof customFetch>[1]): Promise<updateRedemptionResponse> => {
+
+  return customFetch<updateRedemptionResponse>(getUpdateRedemptionUrl(params),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', redemption, options?.headers)
+  }
+);}
+
+
+
+export type deleteRedemptionBatchResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteRedemptionBatchResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteRedemptionBatchResponseSuccess = (deleteRedemptionBatchResponse200ApplicationJson | deleteRedemptionBatchResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteRedemptionBatchResponse = (deleteRedemptionBatchResponseSuccess)
+
+export const getDeleteRedemptionBatchUrl = () => {
+
+
+
+
+  return `/api/redemption/batch`
+}
+
+/**
+ * @summary Delete Redemption Batch
+ */
+export const deleteRedemptionBatch = async ( options?: Parameters<typeof customFetch>[1]): Promise<deleteRedemptionBatchResponse> => {
+
+  return customFetch<deleteRedemptionBatchResponse>(getDeleteRedemptionBatchUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type deleteInvalidRedemptionResponse200ApplicationJson = {
+  data: ResponseInt64
+  status: 200
+}
+
+export type deleteInvalidRedemptionResponse200ApplicationXml = {
+  data: ResponseInt64
+  status: 200
+}
+
+export type deleteInvalidRedemptionResponseSuccess = (deleteInvalidRedemptionResponse200ApplicationJson | deleteInvalidRedemptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteInvalidRedemptionResponse = (deleteInvalidRedemptionResponseSuccess)
+
+export const getDeleteInvalidRedemptionUrl = () => {
+
+
+
+
+  return `/api/redemption/invalid`
+}
+
+/**
+ * @summary Delete Invalid Redemption
+ */
+export const deleteInvalidRedemption = async ( options?: Parameters<typeof customFetch>[1]): Promise<deleteInvalidRedemptionResponse> => {
+
+  return customFetch<deleteInvalidRedemptionResponse>(getDeleteInvalidRedemptionUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type searchRedemptionsResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelRedemption
+  status: 200
+}
+
+export type searchRedemptionsResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelRedemption
+  status: 200
+}
+
+export type searchRedemptionsResponseSuccess = (searchRedemptionsResponse200ApplicationJson | searchRedemptionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type searchRedemptionsResponse = (searchRedemptionsResponseSuccess)
+
+export const getSearchRedemptionsUrl = (params?: SearchRedemptionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/redemption/search?${stringifiedParams}` : `/api/redemption/search`
+}
+
+/**
+ * @summary Search Redemptions
+ */
+export const searchRedemptions = async (params?: SearchRedemptionsParams, options?: Parameters<typeof customFetch>[1]): Promise<searchRedemptionsResponse> => {
+
+  return customFetch<searchRedemptionsResponse>(getSearchRedemptionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteRedemptionResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteRedemptionResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteRedemptionResponseSuccess = (deleteRedemptionResponse200ApplicationJson | deleteRedemptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteRedemptionResponse = (deleteRedemptionResponseSuccess)
+
+export const getDeleteRedemptionUrl = (id: string,) => {
+
+
+
+
+  return `/api/redemption/${id}`
+}
+
+/**
+ * @summary Delete Redemption
+ */
+export const deleteRedemption = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteRedemptionResponse> => {
+
+  return customFetch<deleteRedemptionResponse>(getDeleteRedemptionUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getRedemptionResponse200ApplicationJson = {
+  data: ResponseModelRedemption
+  status: 200
+}
+
+export type getRedemptionResponse200ApplicationXml = {
+  data: ResponseModelRedemption
+  status: 200
+}
+
+export type getRedemptionResponseSuccess = (getRedemptionResponse200ApplicationJson | getRedemptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getRedemptionResponse = (getRedemptionResponseSuccess)
+
+export const getGetRedemptionUrl = (id: string,) => {
+
+
+
+
+  return `/api/redemption/${id}`
+}
+
+/**
+ * @summary Get Redemption
+ */
+export const getRedemption = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getRedemptionResponse> => {
+
+  return customFetch<getRedemptionResponse>(getGetRedemptionUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type sendPasswordResetEmailResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type sendPasswordResetEmailResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type sendPasswordResetEmailResponseSuccess = (sendPasswordResetEmailResponse200ApplicationJson | sendPasswordResetEmailResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type sendPasswordResetEmailResponse = (sendPasswordResetEmailResponseSuccess)
+
+export const getSendPasswordResetEmailUrl = (params?: SendPasswordResetEmailParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/reset_password?${stringifiedParams}` : `/api/reset_password`
+}
 
 /**
  * @summary Send Password Reset Email
  */
-export const sendPasswordResetEmail = async (
-  params?: SendPasswordResetEmailParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<sendPasswordResetEmailResponse> => {
-  return customFetch<sendPasswordResetEmailResponse>(
-    getSendPasswordResetEmailUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const sendPasswordResetEmail = async (params?: SendPasswordResetEmailParams, options?: Parameters<typeof customFetch>[1]): Promise<sendPasswordResetEmailResponse> => {
 
-export type getStatusResponse200ApplicationJson = {
-  data: ResponseDtoStatusData;
-  status: 200;
-};
+  return customFetch<sendPasswordResetEmailResponse>(getSendPasswordResetEmailUrl(params),
+  {
+    ...options,
+    method: 'GET'
 
-export type getStatusResponse200ApplicationXml = {
-  data: ResponseDtoStatusData;
-  status: 200;
-};
 
-export type getStatusResponseSuccess = (
-  getStatusResponse200ApplicationJson | getStatusResponse200ApplicationXml
-) & {
+  }
+);}
+
+
+
+export type getSetupResponse200ApplicationJson = {
+  data: ResponseDtoSetupData
+  status: 200
+}
+
+export type getSetupResponse200ApplicationXml = {
+  data: ResponseDtoSetupData
+  status: 200
+}
+
+export type getSetupResponseSuccess = (getSetupResponse200ApplicationJson | getSetupResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getStatusResponse = getStatusResponseSuccess;
+;
+
+export type getSetupResponse = (getSetupResponseSuccess)
+
+export const getGetSetupUrl = () => {
+
+
+
+
+  return `/api/setup`
+}
+
+/**
+ * @summary Get Setup
+ */
+export const getSetup = async ( options?: Parameters<typeof customFetch>[1]): Promise<getSetupResponse> => {
+
+  return customFetch<getSetupResponse>(getGetSetupUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type postSetupResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type postSetupResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type postSetupResponseSuccess = (postSetupResponse200ApplicationJson | postSetupResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postSetupResponse = (postSetupResponseSuccess)
+
+export const getPostSetupUrl = () => {
+
+
+
+
+  return `/api/setup`
+}
+
+/**
+ * @summary Post Setup
+ */
+export const postSetup = async (setupRequest: SetupRequest, options?: Parameters<typeof customFetch>[1]): Promise<postSetupResponse> => {
+
+  return customFetch<postSetupResponse>(getPostSetupUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', setupRequest, options?.headers)
+  }
+);}
+
+
+
+export type getStatusResponse200ApplicationJson = {
+  data: ResponseDtoStatusData
+  status: 200
+}
+
+export type getStatusResponse200ApplicationXml = {
+  data: ResponseDtoStatusData
+  status: 200
+}
+
+export type getStatusResponseSuccess = (getStatusResponse200ApplicationJson | getStatusResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getStatusResponse = (getStatusResponseSuccess)
 
 export const getGetStatusUrl = () => {
-  return `/api/status`;
-};
+
+
+
+
+  return `/api/status`
+}
 
 /**
  * @summary Get Status
  */
-export const getStatus = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getStatusResponse> => {
-  return customFetch<getStatusResponse>(getGetStatusUrl(), {
+export const getStatus = async ( options?: Parameters<typeof customFetch>[1]): Promise<getStatusResponse> => {
+
+  return customFetch<getStatusResponse>(getGetStatusUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type subscriptionRequestCreemPayResponse200ApplicationJson = {
-  data: ResponseDtoCreemPayData;
-  status: 200;
-};
 
-export type subscriptionRequestCreemPayResponse200ApplicationXml = {
-  data: ResponseDtoCreemPayData;
-  status: 200;
-};
+  }
+);}
 
-export type subscriptionRequestCreemPayResponseSuccess = (
-  | subscriptionRequestCreemPayResponse200ApplicationJson
-  | subscriptionRequestCreemPayResponse200ApplicationXml
-) & {
+
+
+export type testStatusResponse200ApplicationJson = {
+  data: ResponseDtoTestStatusData
+  status: 200
+}
+
+export type testStatusResponse200ApplicationXml = {
+  data: ResponseDtoTestStatusData
+  status: 200
+}
+
+export type testStatusResponseSuccess = (testStatusResponse200ApplicationJson | testStatusResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type subscriptionRequestCreemPayResponse =
-  subscriptionRequestCreemPayResponseSuccess;
+;
+
+export type testStatusResponse = (testStatusResponseSuccess)
+
+export const getTestStatusUrl = () => {
+
+
+
+
+  return `/api/status/test`
+}
+
+/**
+ * @summary Test Status
+ */
+export const testStatus = async ( options?: Parameters<typeof customFetch>[1]): Promise<testStatusResponse> => {
+
+  return customFetch<testStatusResponse>(getTestStatusUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type stripeWebhookResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type stripeWebhookResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type stripeWebhookResponseSuccess = (stripeWebhookResponse200ApplicationJson | stripeWebhookResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type stripeWebhookResponse = (stripeWebhookResponseSuccess)
+
+export const getStripeWebhookUrl = () => {
+
+
+
+
+  return `/api/stripe/webhook`
+}
+
+/**
+ * @summary Stripe Webhook
+ */
+export const stripeWebhook = async ( options?: Parameters<typeof customFetch>[1]): Promise<stripeWebhookResponse> => {
+
+  return customFetch<stripeWebhookResponse>(getStripeWebhookUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type adminBindSubscriptionResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminBindSubscriptionResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminBindSubscriptionResponseSuccess = (adminBindSubscriptionResponse200ApplicationJson | adminBindSubscriptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminBindSubscriptionResponse = (adminBindSubscriptionResponseSuccess)
+
+export const getAdminBindSubscriptionUrl = () => {
+
+
+
+
+  return `/api/subscription/admin/bind`
+}
+
+/**
+ * @summary Admin Bind Subscription
+ */
+export const adminBindSubscription = async (adminBindSubscriptionRequest: AdminBindSubscriptionRequest, options?: Parameters<typeof customFetch>[1]): Promise<adminBindSubscriptionResponse> => {
+
+  return customFetch<adminBindSubscriptionResponse>(getAdminBindSubscriptionUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', adminBindSubscriptionRequest, options?.headers)
+  }
+);}
+
+
+
+export type adminListSubscriptionPlansResponse200ApplicationJson = {
+  data: ResponseArrayControllerSubscriptionPlanDTO
+  status: 200
+}
+
+export type adminListSubscriptionPlansResponse200ApplicationXml = {
+  data: ResponseArrayControllerSubscriptionPlanDTO
+  status: 200
+}
+
+export type adminListSubscriptionPlansResponseSuccess = (adminListSubscriptionPlansResponse200ApplicationJson | adminListSubscriptionPlansResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminListSubscriptionPlansResponse = (adminListSubscriptionPlansResponseSuccess)
+
+export const getAdminListSubscriptionPlansUrl = () => {
+
+
+
+
+  return `/api/subscription/admin/plans`
+}
+
+/**
+ * @summary Admin List Subscription Plans
+ */
+export const adminListSubscriptionPlans = async ( options?: Parameters<typeof customFetch>[1]): Promise<adminListSubscriptionPlansResponse> => {
+
+  return customFetch<adminListSubscriptionPlansResponse>(getAdminListSubscriptionPlansUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type adminCreateSubscriptionPlanResponse200ApplicationJson = {
+  data: ResponseModelSubscriptionPlan
+  status: 200
+}
+
+export type adminCreateSubscriptionPlanResponse200ApplicationXml = {
+  data: ResponseModelSubscriptionPlan
+  status: 200
+}
+
+export type adminCreateSubscriptionPlanResponseSuccess = (adminCreateSubscriptionPlanResponse200ApplicationJson | adminCreateSubscriptionPlanResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminCreateSubscriptionPlanResponse = (adminCreateSubscriptionPlanResponseSuccess)
+
+export const getAdminCreateSubscriptionPlanUrl = () => {
+
+
+
+
+  return `/api/subscription/admin/plans`
+}
+
+/**
+ * @summary Admin Create Subscription Plan
+ */
+export const adminCreateSubscriptionPlan = async (adminUpsertSubscriptionPlanRequest: AdminUpsertSubscriptionPlanRequest, options?: Parameters<typeof customFetch>[1]): Promise<adminCreateSubscriptionPlanResponse> => {
+
+  return customFetch<adminCreateSubscriptionPlanResponse>(getAdminCreateSubscriptionPlanUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', adminUpsertSubscriptionPlanRequest, options?.headers)
+  }
+);}
+
+
+
+export type adminUpdateSubscriptionPlanStatusResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminUpdateSubscriptionPlanStatusResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminUpdateSubscriptionPlanStatusResponseSuccess = (adminUpdateSubscriptionPlanStatusResponse200ApplicationJson | adminUpdateSubscriptionPlanStatusResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminUpdateSubscriptionPlanStatusResponse = (adminUpdateSubscriptionPlanStatusResponseSuccess)
+
+export const getAdminUpdateSubscriptionPlanStatusUrl = (id: string,) => {
+
+
+
+
+  return `/api/subscription/admin/plans/${id}`
+}
+
+/**
+ * @summary Admin Update Subscription Plan Status
+ */
+export const adminUpdateSubscriptionPlanStatus = async (id: string,
+    adminUpdateSubscriptionPlanStatusRequest: AdminUpdateSubscriptionPlanStatusRequest, options?: Parameters<typeof customFetch>[1]): Promise<adminUpdateSubscriptionPlanStatusResponse> => {
+
+  return customFetch<adminUpdateSubscriptionPlanStatusResponse>(getAdminUpdateSubscriptionPlanStatusUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('PATCH', adminUpdateSubscriptionPlanStatusRequest, options?.headers)
+  }
+);}
+
+
+
+export type adminUpdateSubscriptionPlanResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminUpdateSubscriptionPlanResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminUpdateSubscriptionPlanResponseSuccess = (adminUpdateSubscriptionPlanResponse200ApplicationJson | adminUpdateSubscriptionPlanResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminUpdateSubscriptionPlanResponse = (adminUpdateSubscriptionPlanResponseSuccess)
+
+export const getAdminUpdateSubscriptionPlanUrl = (id: string,) => {
+
+
+
+
+  return `/api/subscription/admin/plans/${id}`
+}
+
+/**
+ * @summary Admin Update Subscription Plan
+ */
+export const adminUpdateSubscriptionPlan = async (id: string,
+    adminUpsertSubscriptionPlanRequest: AdminUpsertSubscriptionPlanRequest, options?: Parameters<typeof customFetch>[1]): Promise<adminUpdateSubscriptionPlanResponse> => {
+
+  return customFetch<adminUpdateSubscriptionPlanResponse>(getAdminUpdateSubscriptionPlanUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', adminUpsertSubscriptionPlanRequest, options?.headers)
+  }
+);}
+
+
+
+export type adminResetPlanSubscriptionsResponse200ApplicationJson = {
+  data: ResponseModelSubscriptionResetResult
+  status: 200
+}
+
+export type adminResetPlanSubscriptionsResponse200ApplicationXml = {
+  data: ResponseModelSubscriptionResetResult
+  status: 200
+}
+
+export type adminResetPlanSubscriptionsResponseSuccess = (adminResetPlanSubscriptionsResponse200ApplicationJson | adminResetPlanSubscriptionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminResetPlanSubscriptionsResponse = (adminResetPlanSubscriptionsResponseSuccess)
+
+export const getAdminResetPlanSubscriptionsUrl = (id: string,) => {
+
+
+
+
+  return `/api/subscription/admin/plans/${id}/subscriptions/reset`
+}
+
+/**
+ * @summary Admin Reset Plan Subscriptions
+ */
+export const adminResetPlanSubscriptions = async (id: string,
+    adminResetSubscriptionRequest: AdminResetSubscriptionRequest, options?: Parameters<typeof customFetch>[1]): Promise<adminResetPlanSubscriptionsResponse> => {
+
+  return customFetch<adminResetPlanSubscriptionsResponse>(getAdminResetPlanSubscriptionsUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', adminResetSubscriptionRequest, options?.headers)
+  }
+);}
+
+
+
+export type adminDeleteUserSubscriptionResponse200ApplicationJson = {
+  data: ResponseDtoSubscriptionActionData
+  status: 200
+}
+
+export type adminDeleteUserSubscriptionResponse200ApplicationXml = {
+  data: ResponseDtoSubscriptionActionData
+  status: 200
+}
+
+export type adminDeleteUserSubscriptionResponseSuccess = (adminDeleteUserSubscriptionResponse200ApplicationJson | adminDeleteUserSubscriptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminDeleteUserSubscriptionResponse = (adminDeleteUserSubscriptionResponseSuccess)
+
+export const getAdminDeleteUserSubscriptionUrl = (id: string,) => {
+
+
+
+
+  return `/api/subscription/admin/user_subscriptions/${id}`
+}
+
+/**
+ * @summary Admin Delete User Subscription
+ */
+export const adminDeleteUserSubscription = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<adminDeleteUserSubscriptionResponse> => {
+
+  return customFetch<adminDeleteUserSubscriptionResponse>(getAdminDeleteUserSubscriptionUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type adminInvalidateUserSubscriptionResponse200ApplicationJson = {
+  data: ResponseDtoSubscriptionActionData
+  status: 200
+}
+
+export type adminInvalidateUserSubscriptionResponse200ApplicationXml = {
+  data: ResponseDtoSubscriptionActionData
+  status: 200
+}
+
+export type adminInvalidateUserSubscriptionResponseSuccess = (adminInvalidateUserSubscriptionResponse200ApplicationJson | adminInvalidateUserSubscriptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminInvalidateUserSubscriptionResponse = (adminInvalidateUserSubscriptionResponseSuccess)
+
+export const getAdminInvalidateUserSubscriptionUrl = (id: string,) => {
+
+
+
+
+  return `/api/subscription/admin/user_subscriptions/${id}/invalidate`
+}
+
+/**
+ * @summary Admin Invalidate User Subscription
+ */
+export const adminInvalidateUserSubscription = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<adminInvalidateUserSubscriptionResponse> => {
+
+  return customFetch<adminInvalidateUserSubscriptionResponse>(getAdminInvalidateUserSubscriptionUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type adminListUserSubscriptionsResponse200ApplicationJson = {
+  data: ResponseArrayModelSubscriptionSummary
+  status: 200
+}
+
+export type adminListUserSubscriptionsResponse200ApplicationXml = {
+  data: ResponseArrayModelSubscriptionSummary
+  status: 200
+}
+
+export type adminListUserSubscriptionsResponseSuccess = (adminListUserSubscriptionsResponse200ApplicationJson | adminListUserSubscriptionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminListUserSubscriptionsResponse = (adminListUserSubscriptionsResponseSuccess)
+
+export const getAdminListUserSubscriptionsUrl = (id: string,) => {
+
+
+
+
+  return `/api/subscription/admin/users/${id}/subscriptions`
+}
+
+/**
+ * @summary Admin List User Subscriptions
+ */
+export const adminListUserSubscriptions = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<adminListUserSubscriptionsResponse> => {
+
+  return customFetch<adminListUserSubscriptionsResponse>(getAdminListUserSubscriptionsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type adminCreateUserSubscriptionResponse200ApplicationJson = {
+  data: ResponseDtoSubscriptionActionData
+  status: 200
+}
+
+export type adminCreateUserSubscriptionResponse200ApplicationXml = {
+  data: ResponseDtoSubscriptionActionData
+  status: 200
+}
+
+export type adminCreateUserSubscriptionResponseSuccess = (adminCreateUserSubscriptionResponse200ApplicationJson | adminCreateUserSubscriptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminCreateUserSubscriptionResponse = (adminCreateUserSubscriptionResponseSuccess)
+
+export const getAdminCreateUserSubscriptionUrl = (id: string,) => {
+
+
+
+
+  return `/api/subscription/admin/users/${id}/subscriptions`
+}
+
+/**
+ * @summary Admin Create User Subscription
+ */
+export const adminCreateUserSubscription = async (id: string,
+    adminCreateUserSubscriptionRequest: AdminCreateUserSubscriptionRequest, options?: Parameters<typeof customFetch>[1]): Promise<adminCreateUserSubscriptionResponse> => {
+
+  return customFetch<adminCreateUserSubscriptionResponse>(getAdminCreateUserSubscriptionUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', adminCreateUserSubscriptionRequest, options?.headers)
+  }
+);}
+
+
+
+export type adminResetUserSubscriptionsByPlanResponse200ApplicationJson = {
+  data: ResponseModelSubscriptionResetResult
+  status: 200
+}
+
+export type adminResetUserSubscriptionsByPlanResponse200ApplicationXml = {
+  data: ResponseModelSubscriptionResetResult
+  status: 200
+}
+
+export type adminResetUserSubscriptionsByPlanResponseSuccess = (adminResetUserSubscriptionsByPlanResponse200ApplicationJson | adminResetUserSubscriptionsByPlanResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminResetUserSubscriptionsByPlanResponse = (adminResetUserSubscriptionsByPlanResponseSuccess)
+
+export const getAdminResetUserSubscriptionsByPlanUrl = (id: string,) => {
+
+
+
+
+  return `/api/subscription/admin/users/${id}/subscriptions/reset`
+}
+
+/**
+ * @summary Admin Reset User Subscriptions By Plan
+ */
+export const adminResetUserSubscriptionsByPlan = async (id: string,
+    adminResetSubscriptionRequest: AdminResetSubscriptionRequest, options?: Parameters<typeof customFetch>[1]): Promise<adminResetUserSubscriptionsByPlanResponse> => {
+
+  return customFetch<adminResetUserSubscriptionsByPlanResponse>(getAdminResetUserSubscriptionsByPlanUrl(id),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', adminResetSubscriptionRequest, options?.headers)
+  }
+);}
+
+
+
+export type subscriptionRequestBalancePayResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type subscriptionRequestBalancePayResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type subscriptionRequestBalancePayResponseSuccess = (subscriptionRequestBalancePayResponse200ApplicationJson | subscriptionRequestBalancePayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type subscriptionRequestBalancePayResponse = (subscriptionRequestBalancePayResponseSuccess)
+
+export const getSubscriptionRequestBalancePayUrl = () => {
+
+
+
+
+  return `/api/subscription/balance/pay`
+}
+
+/**
+ * @summary Subscription Request Balance Pay
+ */
+export const subscriptionRequestBalancePay = async (subscriptionBalancePayRequest: SubscriptionBalancePayRequest, options?: Parameters<typeof customFetch>[1]): Promise<subscriptionRequestBalancePayResponse> => {
+
+  return customFetch<subscriptionRequestBalancePayResponse>(getSubscriptionRequestBalancePayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', subscriptionBalancePayRequest, options?.headers)
+  }
+);}
+
+
+
+export type subscriptionRequestCreemPayResponse200ApplicationJson = {
+  data: ResponseDtoCreemPayData
+  status: 200
+}
+
+export type subscriptionRequestCreemPayResponse200ApplicationXml = {
+  data: ResponseDtoCreemPayData
+  status: 200
+}
+
+export type subscriptionRequestCreemPayResponseSuccess = (subscriptionRequestCreemPayResponse200ApplicationJson | subscriptionRequestCreemPayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type subscriptionRequestCreemPayResponse = (subscriptionRequestCreemPayResponseSuccess)
 
 export const getSubscriptionRequestCreemPayUrl = () => {
-  return `/api/subscription/creem/pay`;
-};
+
+
+
+
+  return `/api/subscription/creem/pay`
+}
 
 /**
  * @summary Subscription Request Creem Pay
  */
-export const subscriptionRequestCreemPay = async (
-  subscriptionCreemPayRequest: SubscriptionCreemPayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<subscriptionRequestCreemPayResponse> => {
-  return customFetch<subscriptionRequestCreemPayResponse>(
-    getSubscriptionRequestCreemPayUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "POST",
-        subscriptionCreemPayRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const subscriptionRequestCreemPay = async (subscriptionCreemPayRequest: SubscriptionCreemPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<subscriptionRequestCreemPayResponse> => {
+
+  return customFetch<subscriptionRequestCreemPayResponse>(getSubscriptionRequestCreemPayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', subscriptionCreemPayRequest, options?.headers)
+  }
+);}
+
+
 
 export type subscriptionRequestDeloPayPayResponse200ApplicationJson = {
-  data: ResponseDtoDeloPayPayData;
-  status: 200;
-};
+  data: ResponseDtoDeloPayPayData
+  status: 200
+}
 
 export type subscriptionRequestDeloPayPayResponse200ApplicationXml = {
-  data: ResponseDtoDeloPayPayData;
-  status: 200;
-};
+  data: ResponseDtoDeloPayPayData
+  status: 200
+}
 
-export type subscriptionRequestDeloPayPayResponseSuccess = (
-  | subscriptionRequestDeloPayPayResponse200ApplicationJson
-  | subscriptionRequestDeloPayPayResponse200ApplicationXml
-) & {
+export type subscriptionRequestDeloPayPayResponseSuccess = (subscriptionRequestDeloPayPayResponse200ApplicationJson | subscriptionRequestDeloPayPayResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type subscriptionRequestDeloPayPayResponse =
-  subscriptionRequestDeloPayPayResponseSuccess;
+;
+
+export type subscriptionRequestDeloPayPayResponse = (subscriptionRequestDeloPayPayResponseSuccess)
 
 export const getSubscriptionRequestDeloPayPayUrl = () => {
-  return `/api/subscription/delopay/pay`;
-};
+
+
+
+
+  return `/api/subscription/delopay/pay`
+}
 
 /**
  * @summary Subscription Request Delo Pay Pay
  */
-export const subscriptionRequestDeloPayPay = async (
-  subscriptionDeloPayPayRequest: SubscriptionDeloPayPayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<subscriptionRequestDeloPayPayResponse> => {
-  return customFetch<subscriptionRequestDeloPayPayResponse>(
-    getSubscriptionRequestDeloPayPayUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "POST",
-        subscriptionDeloPayPayRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const subscriptionRequestDeloPayPay = async (subscriptionDeloPayPayRequest: SubscriptionDeloPayPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<subscriptionRequestDeloPayPayResponse> => {
+
+  return customFetch<subscriptionRequestDeloPayPayResponse>(getSubscriptionRequestDeloPayPayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', subscriptionDeloPayPayRequest, options?.headers)
+  }
+);}
+
+
 
 export type subscriptionRequestDigistorePayResponse200ApplicationJson = {
-  data: ResponseDtoDigistorePayData;
-  status: 200;
-};
+  data: ResponseDtoDigistorePayData
+  status: 200
+}
 
 export type subscriptionRequestDigistorePayResponse200ApplicationXml = {
-  data: ResponseDtoDigistorePayData;
-  status: 200;
-};
+  data: ResponseDtoDigistorePayData
+  status: 200
+}
 
-export type subscriptionRequestDigistorePayResponseSuccess = (
-  | subscriptionRequestDigistorePayResponse200ApplicationJson
-  | subscriptionRequestDigistorePayResponse200ApplicationXml
-) & {
+export type subscriptionRequestDigistorePayResponseSuccess = (subscriptionRequestDigistorePayResponse200ApplicationJson | subscriptionRequestDigistorePayResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type subscriptionRequestDigistorePayResponse =
-  subscriptionRequestDigistorePayResponseSuccess;
+;
+
+export type subscriptionRequestDigistorePayResponse = (subscriptionRequestDigistorePayResponseSuccess)
 
 export const getSubscriptionRequestDigistorePayUrl = () => {
-  return `/api/subscription/digistore/pay`;
-};
+
+
+
+
+  return `/api/subscription/digistore/pay`
+}
 
 /**
  * @summary Subscription Request Digistore Pay
  */
-export const subscriptionRequestDigistorePay = async (
-  subscriptionDigistorePayRequest: SubscriptionDigistorePayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<subscriptionRequestDigistorePayResponse> => {
-  return customFetch<subscriptionRequestDigistorePayResponse>(
-    getSubscriptionRequestDigistorePayUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "POST",
-        subscriptionDigistorePayRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const subscriptionRequestDigistorePay = async (subscriptionDigistorePayRequest: SubscriptionDigistorePayRequest, options?: Parameters<typeof customFetch>[1]): Promise<subscriptionRequestDigistorePayResponse> => {
 
-export type subscriptionRequestFreemiusPayResponse200ApplicationJson = {
-  data: ResponseDtoFreemiusPayData;
-  status: 200;
-};
+  return customFetch<subscriptionRequestDigistorePayResponse>(getSubscriptionRequestDigistorePayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', subscriptionDigistorePayRequest, options?.headers)
+  }
+);}
 
-export type subscriptionRequestFreemiusPayResponse200ApplicationXml = {
-  data: ResponseDtoFreemiusPayData;
-  status: 200;
-};
 
-export type subscriptionRequestFreemiusPayResponseSuccess = (
-  | subscriptionRequestFreemiusPayResponse200ApplicationJson
-  | subscriptionRequestFreemiusPayResponse200ApplicationXml
-) & {
+
+export type getApiSubscriptionEpayNotifyResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type getApiSubscriptionEpayNotifyResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type getApiSubscriptionEpayNotifyResponseSuccess = (getApiSubscriptionEpayNotifyResponse200ApplicationJson | getApiSubscriptionEpayNotifyResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type subscriptionRequestFreemiusPayResponse =
-  subscriptionRequestFreemiusPayResponseSuccess;
+;
+
+export type getApiSubscriptionEpayNotifyResponse = (getApiSubscriptionEpayNotifyResponseSuccess)
+
+export const getGetApiSubscriptionEpayNotifyUrl = () => {
+
+
+
+
+  return `/api/subscription/epay/notify`
+}
+
+/**
+ * @summary Get Api Subscription Epay Notify
+ */
+export const getApiSubscriptionEpayNotify = async ( options?: Parameters<typeof customFetch>[1]): Promise<getApiSubscriptionEpayNotifyResponse> => {
+
+  return customFetch<getApiSubscriptionEpayNotifyResponse>(getGetApiSubscriptionEpayNotifyUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type subscriptionEpayNotifyResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type subscriptionEpayNotifyResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type subscriptionEpayNotifyResponseSuccess = (subscriptionEpayNotifyResponse200ApplicationJson | subscriptionEpayNotifyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type subscriptionEpayNotifyResponse = (subscriptionEpayNotifyResponseSuccess)
+
+export const getSubscriptionEpayNotifyUrl = () => {
+
+
+
+
+  return `/api/subscription/epay/notify`
+}
+
+/**
+ * @summary Subscription Epay Notify
+ */
+export const subscriptionEpayNotify = async ( options?: Parameters<typeof customFetch>[1]): Promise<subscriptionEpayNotifyResponse> => {
+
+  return customFetch<subscriptionEpayNotifyResponse>(getSubscriptionEpayNotifyUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type subscriptionRequestEpayResponse200ApplicationJson = {
+  data: ResponseDtoEpayPayResponse
+  status: 200
+}
+
+export type subscriptionRequestEpayResponse200ApplicationXml = {
+  data: ResponseDtoEpayPayResponse
+  status: 200
+}
+
+export type subscriptionRequestEpayResponseSuccess = (subscriptionRequestEpayResponse200ApplicationJson | subscriptionRequestEpayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type subscriptionRequestEpayResponse = (subscriptionRequestEpayResponseSuccess)
+
+export const getSubscriptionRequestEpayUrl = () => {
+
+
+
+
+  return `/api/subscription/epay/pay`
+}
+
+/**
+ * @summary Subscription Request Epay
+ */
+export const subscriptionRequestEpay = async (subscriptionEpayPayRequest: SubscriptionEpayPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<subscriptionRequestEpayResponse> => {
+
+  return customFetch<subscriptionRequestEpayResponse>(getSubscriptionRequestEpayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', subscriptionEpayPayRequest, options?.headers)
+  }
+);}
+
+
+
+export type subscriptionEpayReturnResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type subscriptionEpayReturnResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type subscriptionEpayReturnResponseSuccess = (subscriptionEpayReturnResponse200ApplicationJson | subscriptionEpayReturnResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type subscriptionEpayReturnResponse = (subscriptionEpayReturnResponseSuccess)
+
+export const getSubscriptionEpayReturnUrl = () => {
+
+
+
+
+  return `/api/subscription/epay/return`
+}
+
+/**
+ * @summary Subscription Epay Return
+ */
+export const subscriptionEpayReturn = async ( options?: Parameters<typeof customFetch>[1]): Promise<subscriptionEpayReturnResponse> => {
+
+  return customFetch<subscriptionEpayReturnResponse>(getSubscriptionEpayReturnUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type postApiSubscriptionEpayReturnResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type postApiSubscriptionEpayReturnResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type postApiSubscriptionEpayReturnResponseSuccess = (postApiSubscriptionEpayReturnResponse200ApplicationJson | postApiSubscriptionEpayReturnResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postApiSubscriptionEpayReturnResponse = (postApiSubscriptionEpayReturnResponseSuccess)
+
+export const getPostApiSubscriptionEpayReturnUrl = () => {
+
+
+
+
+  return `/api/subscription/epay/return`
+}
+
+/**
+ * @summary Post Api Subscription Epay Return
+ */
+export const postApiSubscriptionEpayReturn = async ( options?: Parameters<typeof customFetch>[1]): Promise<postApiSubscriptionEpayReturnResponse> => {
+
+  return customFetch<postApiSubscriptionEpayReturnResponse>(getPostApiSubscriptionEpayReturnUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type subscriptionRequestFreemiusPayResponse200ApplicationJson = {
+  data: ResponseDtoFreemiusPayData
+  status: 200
+}
+
+export type subscriptionRequestFreemiusPayResponse200ApplicationXml = {
+  data: ResponseDtoFreemiusPayData
+  status: 200
+}
+
+export type subscriptionRequestFreemiusPayResponseSuccess = (subscriptionRequestFreemiusPayResponse200ApplicationJson | subscriptionRequestFreemiusPayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type subscriptionRequestFreemiusPayResponse = (subscriptionRequestFreemiusPayResponseSuccess)
 
 export const getSubscriptionRequestFreemiusPayUrl = () => {
-  return `/api/subscription/freemius/pay`;
-};
+
+
+
+
+  return `/api/subscription/freemius/pay`
+}
 
 /**
  * @summary Subscription Request Freemius Pay
  */
-export const subscriptionRequestFreemiusPay = async (
-  subscriptionFreemiusPayRequest: SubscriptionFreemiusPayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<subscriptionRequestFreemiusPayResponse> => {
-  return customFetch<subscriptionRequestFreemiusPayResponse>(
-    getSubscriptionRequestFreemiusPayUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "POST",
-        subscriptionFreemiusPayRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const subscriptionRequestFreemiusPay = async (subscriptionFreemiusPayRequest: SubscriptionFreemiusPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<subscriptionRequestFreemiusPayResponse> => {
+
+  return customFetch<subscriptionRequestFreemiusPayResponse>(getSubscriptionRequestFreemiusPayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', subscriptionFreemiusPayRequest, options?.headers)
+  }
+);}
+
+
 
 export type subscriptionRequestNowPaymentsPayResponse200ApplicationJson = {
-  data: ResponseDtoNowPaymentsPayData;
-  status: 200;
-};
+  data: ResponseDtoNowPaymentsPayData
+  status: 200
+}
 
 export type subscriptionRequestNowPaymentsPayResponse200ApplicationXml = {
-  data: ResponseDtoNowPaymentsPayData;
-  status: 200;
-};
+  data: ResponseDtoNowPaymentsPayData
+  status: 200
+}
 
-export type subscriptionRequestNowPaymentsPayResponseSuccess = (
-  | subscriptionRequestNowPaymentsPayResponse200ApplicationJson
-  | subscriptionRequestNowPaymentsPayResponse200ApplicationXml
-) & {
+export type subscriptionRequestNowPaymentsPayResponseSuccess = (subscriptionRequestNowPaymentsPayResponse200ApplicationJson | subscriptionRequestNowPaymentsPayResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type subscriptionRequestNowPaymentsPayResponse =
-  subscriptionRequestNowPaymentsPayResponseSuccess;
+;
+
+export type subscriptionRequestNowPaymentsPayResponse = (subscriptionRequestNowPaymentsPayResponseSuccess)
 
 export const getSubscriptionRequestNowPaymentsPayUrl = () => {
-  return `/api/subscription/nowpayments/pay`;
-};
+
+
+
+
+  return `/api/subscription/nowpayments/pay`
+}
 
 /**
  * @summary Subscription Request Now Payments Pay
  */
-export const subscriptionRequestNowPaymentsPay = async (
-  subscriptionNowPaymentsPayRequest: SubscriptionNowPaymentsPayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<subscriptionRequestNowPaymentsPayResponse> => {
-  return customFetch<subscriptionRequestNowPaymentsPayResponse>(
-    getSubscriptionRequestNowPaymentsPayUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "POST",
-        subscriptionNowPaymentsPayRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const subscriptionRequestNowPaymentsPay = async (subscriptionNowPaymentsPayRequest: SubscriptionNowPaymentsPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<subscriptionRequestNowPaymentsPayResponse> => {
+
+  return customFetch<subscriptionRequestNowPaymentsPayResponse>(getSubscriptionRequestNowPaymentsPayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', subscriptionNowPaymentsPayRequest, options?.headers)
+  }
+);}
+
+
 
 export type getUserSubscriptionOrdersResponse200ApplicationJson = {
-  data: ResponseDtoPageDataModelSubscriptionOrder;
-  status: 200;
-};
+  data: ResponseDtoPageDataModelSubscriptionOrder
+  status: 200
+}
 
 export type getUserSubscriptionOrdersResponse200ApplicationXml = {
-  data: ResponseDtoPageDataModelSubscriptionOrder;
-  status: 200;
-};
+  data: ResponseDtoPageDataModelSubscriptionOrder
+  status: 200
+}
 
-export type getUserSubscriptionOrdersResponseSuccess = (
-  | getUserSubscriptionOrdersResponse200ApplicationJson
-  | getUserSubscriptionOrdersResponse200ApplicationXml
-) & {
+export type getUserSubscriptionOrdersResponseSuccess = (getUserSubscriptionOrdersResponse200ApplicationJson | getUserSubscriptionOrdersResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getUserSubscriptionOrdersResponse =
-  getUserSubscriptionOrdersResponseSuccess;
+;
 
-export const getGetUserSubscriptionOrdersUrl = (
-  params?: GetUserSubscriptionOrdersParams,
-) => {
+export type getUserSubscriptionOrdersResponse = (getUserSubscriptionOrdersResponseSuccess)
+
+export const getGetUserSubscriptionOrdersUrl = (params?: GetUserSubscriptionOrdersParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/subscription/orders/self?${stringifiedParams}`
-    : `/api/subscription/orders/self`;
-};
+  return stringifiedParams.length > 0 ? `/api/subscription/orders/self?${stringifiedParams}` : `/api/subscription/orders/self`
+}
 
 /**
  * @summary Get User Subscription Orders
  */
-export const getUserSubscriptionOrders = async (
-  params?: GetUserSubscriptionOrdersParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getUserSubscriptionOrdersResponse> => {
-  return customFetch<getUserSubscriptionOrdersResponse>(
-    getGetUserSubscriptionOrdersUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getUserSubscriptionOrders = async (params?: GetUserSubscriptionOrdersParams, options?: Parameters<typeof customFetch>[1]): Promise<getUserSubscriptionOrdersResponse> => {
+
+  return customFetch<getUserSubscriptionOrdersResponse>(getGetUserSubscriptionOrdersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getSubscriptionPlansResponse200ApplicationJson = {
-  data: ResponseArrayControllerSubscriptionPlanDTO;
-  status: 200;
-};
+  data: ResponseArrayControllerSubscriptionPlanDTO
+  status: 200
+}
 
 export type getSubscriptionPlansResponse200ApplicationXml = {
-  data: ResponseArrayControllerSubscriptionPlanDTO;
-  status: 200;
-};
+  data: ResponseArrayControllerSubscriptionPlanDTO
+  status: 200
+}
 
-export type getSubscriptionPlansResponseSuccess = (
-  | getSubscriptionPlansResponse200ApplicationJson
-  | getSubscriptionPlansResponse200ApplicationXml
-) & {
+export type getSubscriptionPlansResponseSuccess = (getSubscriptionPlansResponse200ApplicationJson | getSubscriptionPlansResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getSubscriptionPlansResponse = getSubscriptionPlansResponseSuccess;
+;
+
+export type getSubscriptionPlansResponse = (getSubscriptionPlansResponseSuccess)
 
 export const getGetSubscriptionPlansUrl = () => {
-  return `/api/subscription/plans`;
-};
+
+
+
+
+  return `/api/subscription/plans`
+}
 
 /**
  * @summary Get Subscription Plans
  */
-export const getSubscriptionPlans = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getSubscriptionPlansResponse> => {
-  return customFetch<getSubscriptionPlansResponse>(
-    getGetSubscriptionPlansUrl(),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getSubscriptionPlans = async ( options?: Parameters<typeof customFetch>[1]): Promise<getSubscriptionPlansResponse> => {
+
+  return customFetch<getSubscriptionPlansResponse>(getGetSubscriptionPlansUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getSubscriptionSelfResponse200ApplicationJson = {
-  data: ResponseControllerSubscriptionSelfData;
-  status: 200;
-};
+  data: ResponseControllerSubscriptionSelfData
+  status: 200
+}
 
 export type getSubscriptionSelfResponse200ApplicationXml = {
-  data: ResponseControllerSubscriptionSelfData;
-  status: 200;
-};
+  data: ResponseControllerSubscriptionSelfData
+  status: 200
+}
 
-export type getSubscriptionSelfResponseSuccess = (
-  | getSubscriptionSelfResponse200ApplicationJson
-  | getSubscriptionSelfResponse200ApplicationXml
-) & {
+export type getSubscriptionSelfResponseSuccess = (getSubscriptionSelfResponse200ApplicationJson | getSubscriptionSelfResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getSubscriptionSelfResponse = getSubscriptionSelfResponseSuccess;
+;
+
+export type getSubscriptionSelfResponse = (getSubscriptionSelfResponseSuccess)
 
 export const getGetSubscriptionSelfUrl = () => {
-  return `/api/subscription/self`;
-};
+
+
+
+
+  return `/api/subscription/self`
+}
 
 /**
  * @summary Get Subscription Self
  */
-export const getSubscriptionSelf = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getSubscriptionSelfResponse> => {
-  return customFetch<getSubscriptionSelfResponse>(getGetSubscriptionSelfUrl(), {
+export const getSubscriptionSelf = async ( options?: Parameters<typeof customFetch>[1]): Promise<getSubscriptionSelfResponse> => {
+
+  return customFetch<getSubscriptionSelfResponse>(getGetSubscriptionSelfUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type updateSubscriptionPreferenceResponse200ApplicationJson = {
-  data: ResponseDtoBillingPreferenceData;
-  status: 200;
-};
+  data: ResponseDtoBillingPreferenceData
+  status: 200
+}
 
 export type updateSubscriptionPreferenceResponse200ApplicationXml = {
-  data: ResponseDtoBillingPreferenceData;
-  status: 200;
-};
+  data: ResponseDtoBillingPreferenceData
+  status: 200
+}
 
-export type updateSubscriptionPreferenceResponseSuccess = (
-  | updateSubscriptionPreferenceResponse200ApplicationJson
-  | updateSubscriptionPreferenceResponse200ApplicationXml
-) & {
+export type updateSubscriptionPreferenceResponseSuccess = (updateSubscriptionPreferenceResponse200ApplicationJson | updateSubscriptionPreferenceResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type updateSubscriptionPreferenceResponse =
-  updateSubscriptionPreferenceResponseSuccess;
+;
+
+export type updateSubscriptionPreferenceResponse = (updateSubscriptionPreferenceResponseSuccess)
 
 export const getUpdateSubscriptionPreferenceUrl = () => {
-  return `/api/subscription/self/preference`;
-};
+
+
+
+
+  return `/api/subscription/self/preference`
+}
 
 /**
  * @summary Update Subscription Preference
  */
-export const updateSubscriptionPreference = async (
-  billingPreferenceRequest: BillingPreferenceRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<updateSubscriptionPreferenceResponse> => {
-  return customFetch<updateSubscriptionPreferenceResponse>(
-    getUpdateSubscriptionPreferenceUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions("PUT", billingPreferenceRequest, options?.headers),
-    },
-  );
-};
+export const updateSubscriptionPreference = async (billingPreferenceRequest: BillingPreferenceRequest, options?: Parameters<typeof customFetch>[1]): Promise<updateSubscriptionPreferenceResponse> => {
+
+  return customFetch<updateSubscriptionPreferenceResponse>(getUpdateSubscriptionPreferenceUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', billingPreferenceRequest, options?.headers)
+  }
+);}
+
+
 
 export type subscriptionRequestStripePayResponse200ApplicationJson = {
-  data: ResponseDtoStripePayLinkData;
-  status: 200;
-};
+  data: ResponseDtoStripePayLinkData
+  status: 200
+}
 
 export type subscriptionRequestStripePayResponse200ApplicationXml = {
-  data: ResponseDtoStripePayLinkData;
-  status: 200;
-};
+  data: ResponseDtoStripePayLinkData
+  status: 200
+}
 
-export type subscriptionRequestStripePayResponseSuccess = (
-  | subscriptionRequestStripePayResponse200ApplicationJson
-  | subscriptionRequestStripePayResponse200ApplicationXml
-) & {
+export type subscriptionRequestStripePayResponseSuccess = (subscriptionRequestStripePayResponse200ApplicationJson | subscriptionRequestStripePayResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type subscriptionRequestStripePayResponse =
-  subscriptionRequestStripePayResponseSuccess;
+;
+
+export type subscriptionRequestStripePayResponse = (subscriptionRequestStripePayResponseSuccess)
 
 export const getSubscriptionRequestStripePayUrl = () => {
-  return `/api/subscription/stripe/pay`;
-};
+
+
+
+
+  return `/api/subscription/stripe/pay`
+}
 
 /**
  * @summary Subscription Request Stripe Pay
  */
-export const subscriptionRequestStripePay = async (
-  subscriptionStripePayRequest: SubscriptionStripePayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<subscriptionRequestStripePayResponse> => {
-  return customFetch<subscriptionRequestStripePayResponse>(
-    getSubscriptionRequestStripePayUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "POST",
-        subscriptionStripePayRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const subscriptionRequestStripePay = async (subscriptionStripePayRequest: SubscriptionStripePayRequest, options?: Parameters<typeof customFetch>[1]): Promise<subscriptionRequestStripePayResponse> => {
 
-export type getUserTaskResponse200ApplicationJson = {
-  data: ResponseDtoPageDataDtoTaskDto;
-  status: 200;
-};
+  return customFetch<subscriptionRequestStripePayResponse>(getSubscriptionRequestStripePayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', subscriptionStripePayRequest, options?.headers)
+  }
+);}
 
-export type getUserTaskResponse200ApplicationXml = {
-  data: ResponseDtoPageDataDtoTaskDto;
-  status: 200;
-};
 
-export type getUserTaskResponseSuccess = (
-  getUserTaskResponse200ApplicationJson | getUserTaskResponse200ApplicationXml
-) & {
+
+export type subscriptionRequestWaffoPancakePayResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type subscriptionRequestWaffoPancakePayResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type subscriptionRequestWaffoPancakePayResponseSuccess = (subscriptionRequestWaffoPancakePayResponse200ApplicationJson | subscriptionRequestWaffoPancakePayResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getUserTaskResponse = getUserTaskResponseSuccess;
+;
 
-export const getGetUserTaskUrl = (params?: GetUserTaskParams) => {
+export type subscriptionRequestWaffoPancakePayResponse = (subscriptionRequestWaffoPancakePayResponseSuccess)
+
+export const getSubscriptionRequestWaffoPancakePayUrl = () => {
+
+
+
+
+  return `/api/subscription/waffo-pancake/pay`
+}
+
+/**
+ * @summary Subscription Request Waffo Pancake Pay
+ */
+export const subscriptionRequestWaffoPancakePay = async ( options?: Parameters<typeof customFetch>[1]): Promise<subscriptionRequestWaffoPancakePayResponse> => {
+
+  return customFetch<subscriptionRequestWaffoPancakePayResponse>(getSubscriptionRequestWaffoPancakePayUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getAllTaskResponse200ApplicationJson = {
+  data: ResponseDtoPageDataDtoTaskDto
+  status: 200
+}
+
+export type getAllTaskResponse200ApplicationXml = {
+  data: ResponseDtoPageDataDtoTaskDto
+  status: 200
+}
+
+export type getAllTaskResponseSuccess = (getAllTaskResponse200ApplicationJson | getAllTaskResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllTaskResponse = (getAllTaskResponseSuccess)
+
+export const getGetAllTaskUrl = (params?: GetAllTaskParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/task/self?${stringifiedParams}`
-    : `/api/task/self`;
+  return stringifiedParams.length > 0 ? `/api/task/?${stringifiedParams}` : `/api/task/`
+}
+
+/**
+ * @summary Get All Task
+ */
+export const getAllTask = async (params?: GetAllTaskParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllTaskResponse> => {
+
+  return customFetch<getAllTaskResponse>(getGetAllTaskUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getUserTaskResponse200ApplicationJson = {
+  data: ResponseDtoPageDataDtoTaskDto
+  status: 200
+}
+
+export type getUserTaskResponse200ApplicationXml = {
+  data: ResponseDtoPageDataDtoTaskDto
+  status: 200
+}
+
+export type getUserTaskResponseSuccess = (getUserTaskResponse200ApplicationJson | getUserTaskResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type getUserTaskResponse = (getUserTaskResponseSuccess)
+
+export const getGetUserTaskUrl = (params?: GetUserTaskParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/task/self?${stringifiedParams}` : `/api/task/self`
+}
 
 /**
  * @summary Get User Task
  */
-export const getUserTask = async (
-  params?: GetUserTaskParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getUserTaskResponse> => {
-  return customFetch<getUserTaskResponse>(getGetUserTaskUrl(params), {
+export const getUserTask = async (params?: GetUserTaskParams, options?: Parameters<typeof customFetch>[1]): Promise<getUserTaskResponse> => {
+
+  return customFetch<getUserTaskResponse>(getGetUserTaskUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type addTokenResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type addTokenResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
+  }
+);}
 
-export type addTokenResponseSuccess = (
-  addTokenResponse200ApplicationJson | addTokenResponse200ApplicationXml
-) & {
+
+
+export type getAllTokensResponse200ApplicationJson = {
+  data: ResponseDtoPageDataControllerTokenResponse
+  status: 200
+}
+
+export type getAllTokensResponse200ApplicationXml = {
+  data: ResponseDtoPageDataControllerTokenResponse
+  status: 200
+}
+
+export type getAllTokensResponseSuccess = (getAllTokensResponse200ApplicationJson | getAllTokensResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type addTokenResponse = addTokenResponseSuccess;
+;
+
+export type getAllTokensResponse = (getAllTokensResponseSuccess)
+
+export const getGetAllTokensUrl = (params?: GetAllTokensParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/token/?${stringifiedParams}` : `/api/token/`
+}
+
+/**
+ * @summary Get All Tokens
+ */
+export const getAllTokens = async (params?: GetAllTokensParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllTokensResponse> => {
+
+  return customFetch<getAllTokensResponse>(getGetAllTokensUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type addTokenResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type addTokenResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type addTokenResponseSuccess = (addTokenResponse200ApplicationJson | addTokenResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type addTokenResponse = (addTokenResponseSuccess)
 
 export const getAddTokenUrl = () => {
-  return `/api/token/`;
-};
+
+
+
+
+  return `/api/token/`
+}
 
 /**
  * @summary Add Token
  */
-export const addToken = async (
-  createTokenRequest: CreateTokenRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<addTokenResponse> => {
-  return customFetch<addTokenResponse>(getAddTokenUrl(), {
+export const addToken = async (createTokenRequest: CreateTokenRequest, options?: Parameters<typeof customFetch>[1]): Promise<addTokenResponse> => {
+
+  return customFetch<addTokenResponse>(getAddTokenUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", createTokenRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', createTokenRequest, options?.headers)
+  }
+);}
+
+
 
 export type updateTokenResponse200ApplicationJson = {
-  data: ResponseControllerTokenResponse;
-  status: 200;
-};
+  data: ResponseControllerTokenResponse
+  status: 200
+}
 
 export type updateTokenResponse200ApplicationXml = {
-  data: ResponseControllerTokenResponse;
-  status: 200;
-};
+  data: ResponseControllerTokenResponse
+  status: 200
+}
 
-export type updateTokenResponseSuccess = (
-  updateTokenResponse200ApplicationJson | updateTokenResponse200ApplicationXml
-) & {
+export type updateTokenResponseSuccess = (updateTokenResponse200ApplicationJson | updateTokenResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type updateTokenResponse = updateTokenResponseSuccess;
+;
 
-export const getUpdateTokenUrl = (params?: UpdateTokenParams) => {
+export type updateTokenResponse = (updateTokenResponseSuccess)
+
+export const getUpdateTokenUrl = (params?: UpdateTokenParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/token/?${stringifiedParams}`
-    : `/api/token/`;
-};
+  return stringifiedParams.length > 0 ? `/api/token/?${stringifiedParams}` : `/api/token/`
+}
 
 /**
  * @summary Update Token
  */
-export const updateToken = async (
-  updateTokenRequest: UpdateTokenRequest,
-  params?: UpdateTokenParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<updateTokenResponse> => {
-  return customFetch<updateTokenResponse>(getUpdateTokenUrl(params), {
+export const updateToken = async (updateTokenRequest: UpdateTokenRequest,
+    params?: UpdateTokenParams, options?: Parameters<typeof customFetch>[1]): Promise<updateTokenResponse> => {
+
+  return customFetch<updateTokenResponse>(getUpdateTokenUrl(params),
+  {
     ...options,
-    ...jsonRequestOptions("PUT", updateTokenRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('PUT', updateTokenRequest, options?.headers)
+  }
+);}
 
-export type searchTokensResponse200ApplicationJson = {
-  data: ResponseDtoPageDataControllerTokenResponse;
-  status: 200;
-};
 
-export type searchTokensResponse200ApplicationXml = {
-  data: ResponseDtoPageDataControllerTokenResponse;
-  status: 200;
-};
 
-export type searchTokensResponseSuccess = (
-  searchTokensResponse200ApplicationJson | searchTokensResponse200ApplicationXml
-) & {
+export type getTokenAutoGroupsResponse200ApplicationJson = {
+  data: ResponseDtoTokenAutoGroupsData
+  status: 200
+}
+
+export type getTokenAutoGroupsResponse200ApplicationXml = {
+  data: ResponseDtoTokenAutoGroupsData
+  status: 200
+}
+
+export type getTokenAutoGroupsResponseSuccess = (getTokenAutoGroupsResponse200ApplicationJson | getTokenAutoGroupsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type searchTokensResponse = searchTokensResponseSuccess;
+;
 
-export const getSearchTokensUrl = (params?: SearchTokensParams) => {
+export type getTokenAutoGroupsResponse = (getTokenAutoGroupsResponseSuccess)
+
+export const getGetTokenAutoGroupsUrl = () => {
+
+
+
+
+  return `/api/token/auto-groups`
+}
+
+/**
+ * @summary Get Token Auto Groups
+ */
+export const getTokenAutoGroups = async ( options?: Parameters<typeof customFetch>[1]): Promise<getTokenAutoGroupsResponse> => {
+
+  return customFetch<getTokenAutoGroupsResponse>(getGetTokenAutoGroupsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteTokenBatchResponse200ApplicationJson = {
+  data: ResponseInt
+  status: 200
+}
+
+export type deleteTokenBatchResponse200ApplicationXml = {
+  data: ResponseInt
+  status: 200
+}
+
+export type deleteTokenBatchResponseSuccess = (deleteTokenBatchResponse200ApplicationJson | deleteTokenBatchResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteTokenBatchResponse = (deleteTokenBatchResponseSuccess)
+
+export const getDeleteTokenBatchUrl = () => {
+
+
+
+
+  return `/api/token/batch`
+}
+
+/**
+ * @summary Delete Token Batch
+ */
+export const deleteTokenBatch = async (tokenBatch: TokenBatch, options?: Parameters<typeof customFetch>[1]): Promise<deleteTokenBatchResponse> => {
+
+  return customFetch<deleteTokenBatchResponse>(getDeleteTokenBatchUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', tokenBatch, options?.headers)
+  }
+);}
+
+
+
+export type getTokenKeysBatchResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getTokenKeysBatchResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getTokenKeysBatchResponseSuccess = (getTokenKeysBatchResponse200ApplicationJson | getTokenKeysBatchResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getTokenKeysBatchResponse = (getTokenKeysBatchResponseSuccess)
+
+export const getGetTokenKeysBatchUrl = () => {
+
+
+
+
+  return `/api/token/batch/keys`
+}
+
+/**
+ * @summary Get Token Keys Batch
+ */
+export const getTokenKeysBatch = async ( options?: Parameters<typeof customFetch>[1]): Promise<getTokenKeysBatchResponse> => {
+
+  return customFetch<getTokenKeysBatchResponse>(getGetTokenKeysBatchUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type renameTokenGroupResponse200ApplicationJson = {
+  data: ResponseDtoTokenGroupRenameResponse
+  status: 200
+}
+
+export type renameTokenGroupResponse200ApplicationXml = {
+  data: ResponseDtoTokenGroupRenameResponse
+  status: 200
+}
+
+export type renameTokenGroupResponseSuccess = (renameTokenGroupResponse200ApplicationJson | renameTokenGroupResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type renameTokenGroupResponse = (renameTokenGroupResponseSuccess)
+
+export const getRenameTokenGroupUrl = () => {
+
+
+
+
+  return `/api/token/group-rename`
+}
+
+/**
+ * @summary Rename Token Group
+ */
+export const renameTokenGroup = async (tokenGroupRenameRequest: TokenGroupRenameRequest, options?: Parameters<typeof customFetch>[1]): Promise<renameTokenGroupResponse> => {
+
+  return customFetch<renameTokenGroupResponse>(getRenameTokenGroupUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', tokenGroupRenameRequest, options?.headers)
+  }
+);}
+
+
+
+export type updateGuestTokenModelLimitsResponse200ApplicationJson = {
+  data: ResponseDtoMessageResponse
+  status: 200
+}
+
+export type updateGuestTokenModelLimitsResponse200ApplicationXml = {
+  data: ResponseDtoMessageResponse
+  status: 200
+}
+
+export type updateGuestTokenModelLimitsResponseSuccess = (updateGuestTokenModelLimitsResponse200ApplicationJson | updateGuestTokenModelLimitsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateGuestTokenModelLimitsResponse = (updateGuestTokenModelLimitsResponseSuccess)
+
+export const getUpdateGuestTokenModelLimitsUrl = () => {
+
+
+
+
+  return `/api/token/guest-model-limits`
+}
+
+/**
+ * @summary Update Guest Token Model Limits
+ */
+export const updateGuestTokenModelLimits = async (guestTokenLimitsRequest: GuestTokenLimitsRequest, options?: Parameters<typeof customFetch>[1]): Promise<updateGuestTokenModelLimitsResponse> => {
+
+  return customFetch<updateGuestTokenModelLimitsResponse>(getUpdateGuestTokenModelLimitsUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', guestTokenLimitsRequest, options?.headers)
+  }
+);}
+
+
+
+export type searchTokensResponse200ApplicationJson = {
+  data: ResponseDtoPageDataControllerTokenResponse
+  status: 200
+}
+
+export type searchTokensResponse200ApplicationXml = {
+  data: ResponseDtoPageDataControllerTokenResponse
+  status: 200
+}
+
+export type searchTokensResponseSuccess = (searchTokensResponse200ApplicationJson | searchTokensResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type searchTokensResponse = (searchTokensResponseSuccess)
+
+export const getSearchTokensUrl = (params?: SearchTokensParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/token/search?${stringifiedParams}`
-    : `/api/token/search`;
-};
+  return stringifiedParams.length > 0 ? `/api/token/search?${stringifiedParams}` : `/api/token/search`
+}
 
 /**
  * @summary Search Tokens
  */
-export const searchTokens = async (
-  params?: SearchTokensParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<searchTokensResponse> => {
-  return customFetch<searchTokensResponse>(getSearchTokensUrl(params), {
+export const searchTokens = async (params?: SearchTokensParams, options?: Parameters<typeof customFetch>[1]): Promise<searchTokensResponse> => {
+
+  return customFetch<searchTokensResponse>(getSearchTokensUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type deleteTokenResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
+  data: MessageResponse
+  status: 200
+}
 
 export type deleteTokenResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
+  data: MessageResponse
+  status: 200
+}
 
-export type deleteTokenResponseSuccess = (
-  deleteTokenResponse200ApplicationJson | deleteTokenResponse200ApplicationXml
-) & {
+export type deleteTokenResponseSuccess = (deleteTokenResponse200ApplicationJson | deleteTokenResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type deleteTokenResponse = deleteTokenResponseSuccess;
+;
 
-export const getDeleteTokenUrl = (id: string) => {
-  return `/api/token/${id}`;
-};
+export type deleteTokenResponse = (deleteTokenResponseSuccess)
+
+export const getDeleteTokenUrl = (id: string,) => {
+
+
+
+
+  return `/api/token/${id}`
+}
 
 /**
  * @summary Delete Token
  */
-export const deleteToken = async (
-  id: string,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<deleteTokenResponse> => {
-  return customFetch<deleteTokenResponse>(getDeleteTokenUrl(id), {
+export const deleteToken = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteTokenResponse> => {
+
+  return customFetch<deleteTokenResponse>(getDeleteTokenUrl(id),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
 
-export type getTokenKeyResponse200ApplicationJson = {
-  data: ResponseMapStringString;
-  status: 200;
-};
 
-export type getTokenKeyResponse200ApplicationXml = {
-  data: ResponseMapStringString;
-  status: 200;
-};
+  }
+);}
 
-export type getTokenKeyResponseSuccess = (
-  getTokenKeyResponse200ApplicationJson | getTokenKeyResponse200ApplicationXml
-) & {
+
+
+export type getTokenResponse200ApplicationJson = {
+  data: ResponseControllerTokenResponse
+  status: 200
+}
+
+export type getTokenResponse200ApplicationXml = {
+  data: ResponseControllerTokenResponse
+  status: 200
+}
+
+export type getTokenResponseSuccess = (getTokenResponse200ApplicationJson | getTokenResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getTokenKeyResponse = getTokenKeyResponseSuccess;
+;
 
-export const getGetTokenKeyUrl = (id: string) => {
-  return `/api/token/${id}/key`;
+export type getTokenResponse = (getTokenResponseSuccess)
+
+export const getGetTokenUrl = (id: string,) => {
+
+
+
+
+  return `/api/token/${id}`
+}
+
+/**
+ * @summary Get Token
+ */
+export const getToken = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getTokenResponse> => {
+
+  return customFetch<getTokenResponse>(getGetTokenUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getTokenKeyResponse200ApplicationJson = {
+  data: ResponseMapStringString
+  status: 200
+}
+
+export type getTokenKeyResponse200ApplicationXml = {
+  data: ResponseMapStringString
+  status: 200
+}
+
+export type getTokenKeyResponseSuccess = (getTokenKeyResponse200ApplicationJson | getTokenKeyResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type getTokenKeyResponse = (getTokenKeyResponseSuccess)
+
+export const getGetTokenKeyUrl = (id: string,) => {
+
+
+
+
+  return `/api/token/${id}/key`
+}
 
 /**
  * @summary Get Token Key
  */
-export const getTokenKey = async (
-  id: string,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getTokenKeyResponse> => {
-  return customFetch<getTokenKeyResponse>(getGetTokenKeyUrl(id), {
+export const getTokenKey = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getTokenKeyResponse> => {
+
+  return customFetch<getTokenKeyResponse>(getGetTokenKeyUrl(id),
+  {
     ...options,
-    method: "POST",
-  });
-};
+    method: 'POST'
 
-export type disable2FAResponse200ApplicationJson = {
-  data: ResponseDtoAuthRotationData;
-  status: 200;
-};
 
-export type disable2FAResponse200ApplicationXml = {
-  data: ResponseDtoAuthRotationData;
-  status: 200;
-};
+  }
+);}
 
-export type disable2FAResponseSuccess = (
-  disable2FAResponse200ApplicationJson | disable2FAResponse200ApplicationXml
-) & {
+
+
+export type getUptimeKumaStatusResponse200ApplicationJson = {
+  data: ResponseArrayDtoUptimeGroupResult
+  status: 200
+}
+
+export type getUptimeKumaStatusResponse200ApplicationXml = {
+  data: ResponseArrayDtoUptimeGroupResult
+  status: 200
+}
+
+export type getUptimeKumaStatusResponseSuccess = (getUptimeKumaStatusResponse200ApplicationJson | getUptimeKumaStatusResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type disable2FAResponse = disable2FAResponseSuccess;
+;
+
+export type getUptimeKumaStatusResponse = (getUptimeKumaStatusResponseSuccess)
+
+export const getGetUptimeKumaStatusUrl = () => {
+
+
+
+
+  return `/api/uptime/status`
+}
+
+/**
+ * @summary Get Uptime Kuma Status
+ */
+export const getUptimeKumaStatus = async ( options?: Parameters<typeof customFetch>[1]): Promise<getUptimeKumaStatusResponse> => {
+
+  return customFetch<getUptimeKumaStatusResponse>(getGetUptimeKumaStatusUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getTokenUsageResponse200ApplicationJson = {
+  data: ResponseDtoTokenUsageData
+  status: 200
+}
+
+export type getTokenUsageResponse200ApplicationXml = {
+  data: ResponseDtoTokenUsageData
+  status: 200
+}
+
+export type getTokenUsageResponseSuccess = (getTokenUsageResponse200ApplicationJson | getTokenUsageResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getTokenUsageResponse = (getTokenUsageResponseSuccess)
+
+export const getGetTokenUsageUrl = () => {
+
+
+
+
+  return `/api/usage/token/`
+}
+
+/**
+ * @summary Get Token Usage
+ */
+export const getTokenUsage = async ( options?: Parameters<typeof customFetch>[1]): Promise<getTokenUsageResponse> => {
+
+  return customFetch<getTokenUsageResponse>(getGetTokenUsageUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getUserAgreementResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type getUserAgreementResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type getUserAgreementResponseSuccess = (getUserAgreementResponse200ApplicationJson | getUserAgreementResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getUserAgreementResponse = (getUserAgreementResponseSuccess)
+
+export const getGetUserAgreementUrl = () => {
+
+
+
+
+  return `/api/user-agreement`
+}
+
+/**
+ * @summary Get User Agreement
+ */
+export const getUserAgreement = async ( options?: Parameters<typeof customFetch>[1]): Promise<getUserAgreementResponse> => {
+
+  return customFetch<getUserAgreementResponse>(getGetUserAgreementUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getAllUsersResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelUser
+  status: 200
+}
+
+export type getAllUsersResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelUser
+  status: 200
+}
+
+export type getAllUsersResponseSuccess = (getAllUsersResponse200ApplicationJson | getAllUsersResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllUsersResponse = (getAllUsersResponseSuccess)
+
+export const getGetAllUsersUrl = (params?: GetAllUsersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/user/?${stringifiedParams}` : `/api/user/`
+}
+
+/**
+ * @summary Get All Users
+ */
+export const getAllUsers = async (params?: GetAllUsersParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllUsersResponse> => {
+
+  return customFetch<getAllUsersResponse>(getGetAllUsersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type createUserResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type createUserResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type createUserResponseSuccess = (createUserResponse200ApplicationJson | createUserResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type createUserResponse = (createUserResponseSuccess)
+
+export const getCreateUserUrl = () => {
+
+
+
+
+  return `/api/user/`
+}
+
+/**
+ * @summary Create User
+ */
+export const createUser = async (user: User, options?: Parameters<typeof customFetch>[1]): Promise<createUserResponse> => {
+
+  return customFetch<createUserResponse>(getCreateUserUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', user, options?.headers)
+  }
+);}
+
+
+
+export type updateUserResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type updateUserResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type updateUserResponseSuccess = (updateUserResponse200ApplicationJson | updateUserResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateUserResponse = (updateUserResponseSuccess)
+
+export const getUpdateUserUrl = () => {
+
+
+
+
+  return `/api/user/`
+}
+
+/**
+ * @summary Update User
+ */
+export const updateUser = async (user: User, options?: Parameters<typeof customFetch>[1]): Promise<updateUserResponse> => {
+
+  return customFetch<updateUserResponse>(getUpdateUserUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', user, options?.headers)
+  }
+);}
+
+
+
+export type regenerateBackupCodesResponse200ApplicationJson = {
+  data: ResponseDtoBackupCodesData
+  status: 200
+}
+
+export type regenerateBackupCodesResponse200ApplicationXml = {
+  data: ResponseDtoBackupCodesData
+  status: 200
+}
+
+export type regenerateBackupCodesResponseSuccess = (regenerateBackupCodesResponse200ApplicationJson | regenerateBackupCodesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type regenerateBackupCodesResponse = (regenerateBackupCodesResponseSuccess)
+
+export const getRegenerateBackupCodesUrl = () => {
+
+
+
+
+  return `/api/user/2fa/backup_codes`
+}
+
+/**
+ * @summary Regenerate Backup Codes
+ */
+export const regenerateBackupCodes = async ( options?: Parameters<typeof customFetch>[1]): Promise<regenerateBackupCodesResponse> => {
+
+  return customFetch<regenerateBackupCodesResponse>(getRegenerateBackupCodesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type disable2FAResponse200ApplicationJson = {
+  data: ResponseDtoAuthRotationData
+  status: 200
+}
+
+export type disable2FAResponse200ApplicationXml = {
+  data: ResponseDtoAuthRotationData
+  status: 200
+}
+
+export type disable2FAResponseSuccess = (disable2FAResponse200ApplicationJson | disable2FAResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type disable2FAResponse = (disable2FAResponseSuccess)
 
 export const getDisable2FAUrl = () => {
-  return `/api/user/2fa/disable`;
-};
+
+
+
+
+  return `/api/user/2fa/disable`
+}
 
 /**
  * @summary Disable2 F A
  */
-export const disable2FA = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<disable2FAResponse> => {
-  return customFetch<disable2FAResponse>(getDisable2FAUrl(), {
+export const disable2FA = async ( options?: Parameters<typeof customFetch>[1]): Promise<disable2FAResponse> => {
+
+  return customFetch<disable2FAResponse>(getDisable2FAUrl(),
+  {
     ...options,
-    method: "POST",
-  });
-};
+    method: 'POST'
+
+
+  }
+);}
+
+
 
 export type enable2FAResponse200ApplicationJson = {
-  data: ResponseDtoAuthRotationData;
-  status: 200;
-};
+  data: ResponseDtoAuthRotationData
+  status: 200
+}
 
 export type enable2FAResponse200ApplicationXml = {
-  data: ResponseDtoAuthRotationData;
-  status: 200;
-};
+  data: ResponseDtoAuthRotationData
+  status: 200
+}
 
-export type enable2FAResponseSuccess = (
-  enable2FAResponse200ApplicationJson | enable2FAResponse200ApplicationXml
-) & {
+export type enable2FAResponseSuccess = (enable2FAResponse200ApplicationJson | enable2FAResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type enable2FAResponse = enable2FAResponseSuccess;
+;
+
+export type enable2FAResponse = (enable2FAResponseSuccess)
 
 export const getEnable2FAUrl = () => {
-  return `/api/user/2fa/enable`;
-};
+
+
+
+
+  return `/api/user/2fa/enable`
+}
 
 /**
  * @summary Enable2 F A
  */
-export const enable2FA = async (
-  verify2FARequest: Verify2FARequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<enable2FAResponse> => {
-  return customFetch<enable2FAResponse>(getEnable2FAUrl(), {
+export const enable2FA = async (verify2FARequest: Verify2FARequest, options?: Parameters<typeof customFetch>[1]): Promise<enable2FAResponse> => {
+
+  return customFetch<enable2FAResponse>(getEnable2FAUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", verify2FARequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', verify2FARequest, options?.headers)
+  }
+);}
+
+
 
 export type setup2FAResponse200ApplicationJson = {
-  data: ResponseDtoSetup2FAResponse;
-  status: 200;
-};
+  data: ResponseDtoSetup2FAResponse
+  status: 200
+}
 
 export type setup2FAResponse200ApplicationXml = {
-  data: ResponseDtoSetup2FAResponse;
-  status: 200;
-};
+  data: ResponseDtoSetup2FAResponse
+  status: 200
+}
 
-export type setup2FAResponseSuccess = (
-  setup2FAResponse200ApplicationJson | setup2FAResponse200ApplicationXml
-) & {
+export type setup2FAResponseSuccess = (setup2FAResponse200ApplicationJson | setup2FAResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type setup2FAResponse = setup2FAResponseSuccess;
+;
+
+export type setup2FAResponse = (setup2FAResponseSuccess)
 
 export const getSetup2FAUrl = () => {
-  return `/api/user/2fa/setup`;
-};
+
+
+
+
+  return `/api/user/2fa/setup`
+}
 
 /**
  * @summary Setup2 F A
  */
-export const setup2FA = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<setup2FAResponse> => {
-  return customFetch<setup2FAResponse>(getSetup2FAUrl(), {
+export const setup2FA = async ( options?: Parameters<typeof customFetch>[1]): Promise<setup2FAResponse> => {
+
+  return customFetch<setup2FAResponse>(getSetup2FAUrl(),
+  {
     ...options,
-    method: "POST",
-  });
-};
+    method: 'POST'
 
-export type get2FAStatusResponse200ApplicationJson = {
-  data: ResponseDtoTwoFAStatusData;
-  status: 200;
-};
 
-export type get2FAStatusResponse200ApplicationXml = {
-  data: ResponseDtoTwoFAStatusData;
-  status: 200;
-};
+  }
+);}
 
-export type get2FAStatusResponseSuccess = (
-  get2FAStatusResponse200ApplicationJson | get2FAStatusResponse200ApplicationXml
-) & {
+
+
+export type admin2FAStatsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type admin2FAStatsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type admin2FAStatsResponseSuccess = (admin2FAStatsResponse200ApplicationJson | admin2FAStatsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type get2FAStatusResponse = get2FAStatusResponseSuccess;
+;
+
+export type admin2FAStatsResponse = (admin2FAStatsResponseSuccess)
+
+export const getAdmin2FAStatsUrl = () => {
+
+
+
+
+  return `/api/user/2fa/stats`
+}
+
+/**
+ * @summary Admin2 F A Stats
+ */
+export const admin2FAStats = async ( options?: Parameters<typeof customFetch>[1]): Promise<admin2FAStatsResponse> => {
+
+  return customFetch<admin2FAStatsResponse>(getAdmin2FAStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type get2FAStatusResponse200ApplicationJson = {
+  data: ResponseDtoTwoFAStatusData
+  status: 200
+}
+
+export type get2FAStatusResponse200ApplicationXml = {
+  data: ResponseDtoTwoFAStatusData
+  status: 200
+}
+
+export type get2FAStatusResponseSuccess = (get2FAStatusResponse200ApplicationJson | get2FAStatusResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type get2FAStatusResponse = (get2FAStatusResponseSuccess)
 
 export const getGet2FAStatusUrl = () => {
-  return `/api/user/2fa/status`;
-};
+
+
+
+
+  return `/api/user/2fa/status`
+}
 
 /**
  * @summary Get2 F A Status
  */
-export const get2FAStatus = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<get2FAStatusResponse> => {
-  return customFetch<get2FAStatusResponse>(getGet2FAStatusUrl(), {
+export const get2FAStatus = async ( options?: Parameters<typeof customFetch>[1]): Promise<get2FAStatusResponse> => {
+
+  return customFetch<get2FAStatusResponse>(getGet2FAStatusUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type getReferralCommissionsResponse200ApplicationJson = {
-  data: ResponseDtoPageDataModelReferralCommissionWithUser;
-  status: 200;
-};
 
-export type getReferralCommissionsResponse200ApplicationXml = {
-  data: ResponseDtoPageDataModelReferralCommissionWithUser;
-  status: 200;
-};
+  }
+);}
 
-export type getReferralCommissionsResponseSuccess = (
-  | getReferralCommissionsResponse200ApplicationJson
-  | getReferralCommissionsResponse200ApplicationXml
-) & {
+
+
+export type listAccessTokensResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type listAccessTokensResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type listAccessTokensResponseSuccess = (listAccessTokensResponse200ApplicationJson | listAccessTokensResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getReferralCommissionsResponse =
-  getReferralCommissionsResponseSuccess;
+;
 
-export const getGetReferralCommissionsUrl = (
-  params?: GetReferralCommissionsParams,
-) => {
+export type listAccessTokensResponse = (listAccessTokensResponseSuccess)
+
+export const getListAccessTokensUrl = () => {
+
+
+
+
+  return `/api/user/access_tokens`
+}
+
+/**
+ * @summary List Access Tokens
+ */
+export const listAccessTokens = async ( options?: Parameters<typeof customFetch>[1]): Promise<listAccessTokensResponse> => {
+
+  return customFetch<listAccessTokensResponse>(getListAccessTokensUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type createAccessTokenResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createAccessTokenResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createAccessTokenResponseSuccess = (createAccessTokenResponse200ApplicationJson | createAccessTokenResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type createAccessTokenResponse = (createAccessTokenResponseSuccess)
+
+export const getCreateAccessTokenUrl = () => {
+
+
+
+
+  return `/api/user/access_tokens`
+}
+
+/**
+ * @summary Create Access Token
+ */
+export const createAccessToken = async ( options?: Parameters<typeof customFetch>[1]): Promise<createAccessTokenResponse> => {
+
+  return customFetch<createAccessTokenResponse>(getCreateAccessTokenUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getAccessTokenCatalogResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getAccessTokenCatalogResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getAccessTokenCatalogResponseSuccess = (getAccessTokenCatalogResponse200ApplicationJson | getAccessTokenCatalogResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAccessTokenCatalogResponse = (getAccessTokenCatalogResponseSuccess)
+
+export const getGetAccessTokenCatalogUrl = () => {
+
+
+
+
+  return `/api/user/access_tokens/catalog`
+}
+
+/**
+ * @summary Get Access Token Catalog
+ */
+export const getAccessTokenCatalog = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAccessTokenCatalogResponse> => {
+
+  return customFetch<getAccessTokenCatalogResponse>(getGetAccessTokenCatalogUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type revokeLegacyAccessTokenResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type revokeLegacyAccessTokenResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type revokeLegacyAccessTokenResponseSuccess = (revokeLegacyAccessTokenResponse200ApplicationJson | revokeLegacyAccessTokenResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type revokeLegacyAccessTokenResponse = (revokeLegacyAccessTokenResponseSuccess)
+
+export const getRevokeLegacyAccessTokenUrl = () => {
+
+
+
+
+  return `/api/user/access_tokens/legacy`
+}
+
+/**
+ * @summary Revoke Legacy Access Token
+ */
+export const revokeLegacyAccessToken = async ( options?: Parameters<typeof customFetch>[1]): Promise<revokeLegacyAccessTokenResponse> => {
+
+  return customFetch<revokeLegacyAccessTokenResponse>(getRevokeLegacyAccessTokenUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getAccessTokenScopesResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getAccessTokenScopesResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getAccessTokenScopesResponseSuccess = (getAccessTokenScopesResponse200ApplicationJson | getAccessTokenScopesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAccessTokenScopesResponse = (getAccessTokenScopesResponseSuccess)
+
+export const getGetAccessTokenScopesUrl = () => {
+
+
+
+
+  return `/api/user/access_tokens/scopes`
+}
+
+/**
+ * @summary Get Access Token Scopes
+ */
+export const getAccessTokenScopes = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAccessTokenScopesResponse> => {
+
+  return customFetch<getAccessTokenScopesResponse>(getGetAccessTokenScopesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteAccessTokenResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteAccessTokenResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteAccessTokenResponseSuccess = (deleteAccessTokenResponse200ApplicationJson | deleteAccessTokenResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteAccessTokenResponse = (deleteAccessTokenResponseSuccess)
+
+export const getDeleteAccessTokenUrl = (id: string,) => {
+
+
+
+
+  return `/api/user/access_tokens/${id}`
+}
+
+/**
+ * @summary Delete Access Token
+ */
+export const deleteAccessToken = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteAccessTokenResponse> => {
+
+  return customFetch<deleteAccessTokenResponse>(getDeleteAccessTokenUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type updateAccessTokenResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type updateAccessTokenResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type updateAccessTokenResponseSuccess = (updateAccessTokenResponse200ApplicationJson | updateAccessTokenResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateAccessTokenResponse = (updateAccessTokenResponseSuccess)
+
+export const getUpdateAccessTokenUrl = (id: string,) => {
+
+
+
+
+  return `/api/user/access_tokens/${id}`
+}
+
+/**
+ * @summary Update Access Token
+ */
+export const updateAccessToken = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<updateAccessTokenResponse> => {
+
+  return customFetch<updateAccessTokenResponse>(getUpdateAccessTokenUrl(id),
+  {
+    ...options,
+    method: 'PATCH'
+
+
+  }
+);}
+
+
+
+export type getAffCodeResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type getAffCodeResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type getAffCodeResponseSuccess = (getAffCodeResponse200ApplicationJson | getAffCodeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAffCodeResponse = (getAffCodeResponseSuccess)
+
+export const getGetAffCodeUrl = () => {
+
+
+
+
+  return `/api/user/aff`
+}
+
+/**
+ * @summary Get Aff Code
+ */
+export const getAffCode = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAffCodeResponse> => {
+
+  return customFetch<getAffCodeResponse>(getGetAffCodeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getReferralCommissionsResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelReferralCommissionWithUser
+  status: 200
+}
+
+export type getReferralCommissionsResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelReferralCommissionWithUser
+  status: 200
+}
+
+export type getReferralCommissionsResponseSuccess = (getReferralCommissionsResponse200ApplicationJson | getReferralCommissionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getReferralCommissionsResponse = (getReferralCommissionsResponseSuccess)
+
+export const getGetReferralCommissionsUrl = (params?: GetReferralCommissionsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/user/aff/commissions?${stringifiedParams}`
-    : `/api/user/aff/commissions`;
-};
+  return stringifiedParams.length > 0 ? `/api/user/aff/commissions?${stringifiedParams}` : `/api/user/aff/commissions`
+}
 
 /**
  * @summary Get Referral Commissions
  */
-export const getReferralCommissions = async (
-  params?: GetReferralCommissionsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getReferralCommissionsResponse> => {
-  return customFetch<getReferralCommissionsResponse>(
-    getGetReferralCommissionsUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getReferralCommissions = async (params?: GetReferralCommissionsParams, options?: Parameters<typeof customFetch>[1]): Promise<getReferralCommissionsResponse> => {
+
+  return customFetch<getReferralCommissionsResponse>(getGetReferralCommissionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getInvitedUsersResponse200ApplicationJson = {
-  data: ResponseDtoPageDataModelInvitedUser;
-  status: 200;
-};
+  data: ResponseDtoPageDataModelInvitedUser
+  status: 200
+}
 
 export type getInvitedUsersResponse200ApplicationXml = {
-  data: ResponseDtoPageDataModelInvitedUser;
-  status: 200;
-};
+  data: ResponseDtoPageDataModelInvitedUser
+  status: 200
+}
 
-export type getInvitedUsersResponseSuccess = (
-  | getInvitedUsersResponse200ApplicationJson
-  | getInvitedUsersResponse200ApplicationXml
-) & {
+export type getInvitedUsersResponseSuccess = (getInvitedUsersResponse200ApplicationJson | getInvitedUsersResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getInvitedUsersResponse = getInvitedUsersResponseSuccess;
+;
 
-export const getGetInvitedUsersUrl = (params?: GetInvitedUsersParams) => {
+export type getInvitedUsersResponse = (getInvitedUsersResponseSuccess)
+
+export const getGetInvitedUsersUrl = (params?: GetInvitedUsersParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/user/aff/invitees?${stringifiedParams}`
-    : `/api/user/aff/invitees`;
-};
+  return stringifiedParams.length > 0 ? `/api/user/aff/invitees?${stringifiedParams}` : `/api/user/aff/invitees`
+}
 
 /**
  * @summary Get Invited Users
  */
-export const getInvitedUsers = async (
-  params?: GetInvitedUsersParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getInvitedUsersResponse> => {
-  return customFetch<getInvitedUsersResponse>(getGetInvitedUsersUrl(params), {
+export const getInvitedUsers = async (params?: GetInvitedUsersParams, options?: Parameters<typeof customFetch>[1]): Promise<getInvitedUsersResponse> => {
+
+  return customFetch<getInvitedUsersResponse>(getGetInvitedUsersUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type transferAffQuotaResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
+  data: MessageResponse
+  status: 200
+}
 
 export type transferAffQuotaResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
+  data: MessageResponse
+  status: 200
+}
 
-export type transferAffQuotaResponseSuccess = (
-  | transferAffQuotaResponse200ApplicationJson
-  | transferAffQuotaResponse200ApplicationXml
-) & {
+export type transferAffQuotaResponseSuccess = (transferAffQuotaResponse200ApplicationJson | transferAffQuotaResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type transferAffQuotaResponse = transferAffQuotaResponseSuccess;
+;
+
+export type transferAffQuotaResponse = (transferAffQuotaResponseSuccess)
 
 export const getTransferAffQuotaUrl = () => {
-  return `/api/user/aff_transfer`;
-};
+
+
+
+
+  return `/api/user/aff_transfer`
+}
 
 /**
  * @summary Transfer Aff Quota
  */
-export const transferAffQuota = async (
-  transferAffQuotaRequest: TransferAffQuotaRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<transferAffQuotaResponse> => {
-  return customFetch<transferAffQuotaResponse>(getTransferAffQuotaUrl(), {
+export const transferAffQuota = async (transferAffQuotaRequest: TransferAffQuotaRequest, options?: Parameters<typeof customFetch>[1]): Promise<transferAffQuotaResponse> => {
+
+  return customFetch<transferAffQuotaResponse>(getTransferAffQuotaUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", transferAffQuotaRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', transferAffQuotaRequest, options?.headers)
+  }
+);}
 
-export type getBillingPortalResponse200ApplicationJson = {
-  data: ResponseDtoBillingPortalData;
-  status: 200;
-};
 
-export type getBillingPortalResponse200ApplicationXml = {
-  data: ResponseDtoBillingPortalData;
-  status: 200;
-};
 
-export type getBillingPortalResponseSuccess = (
-  | getBillingPortalResponse200ApplicationJson
-  | getBillingPortalResponse200ApplicationXml
-) & {
+export type requestAmountResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestAmountResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestAmountResponseSuccess = (requestAmountResponse200ApplicationJson | requestAmountResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getBillingPortalResponse = getBillingPortalResponseSuccess;
+;
 
-export const getGetBillingPortalUrl = (params?: GetBillingPortalParams) => {
+export type requestAmountResponse = (requestAmountResponseSuccess)
+
+export const getRequestAmountUrl = () => {
+
+
+
+
+  return `/api/user/amount`
+}
+
+/**
+ * @summary Request Amount
+ */
+export const requestAmount = async (amountRequest: AmountRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestAmountResponse> => {
+
+  return customFetch<requestAmountResponse>(getRequestAmountUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', amountRequest, options?.headers)
+  }
+);}
+
+
+
+export type getBillingPortalResponse200ApplicationJson = {
+  data: ResponseDtoBillingPortalData
+  status: 200
+}
+
+export type getBillingPortalResponse200ApplicationXml = {
+  data: ResponseDtoBillingPortalData
+  status: 200
+}
+
+export type getBillingPortalResponseSuccess = (getBillingPortalResponse200ApplicationJson | getBillingPortalResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getBillingPortalResponse = (getBillingPortalResponseSuccess)
+
+export const getGetBillingPortalUrl = (params?: GetBillingPortalParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/user/billing-portal?${stringifiedParams}`
-    : `/api/user/billing-portal`;
-};
+  return stringifiedParams.length > 0 ? `/api/user/billing-portal?${stringifiedParams}` : `/api/user/billing-portal`
+}
 
 /**
  * @summary Get Billing Portal
  */
-export const getBillingPortal = async (
-  params?: GetBillingPortalParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getBillingPortalResponse> => {
-  return customFetch<getBillingPortalResponse>(getGetBillingPortalUrl(params), {
+export const getBillingPortal = async (params?: GetBillingPortalParams, options?: Parameters<typeof customFetch>[1]): Promise<getBillingPortalResponse> => {
+
+  return customFetch<getBillingPortalResponse>(getGetBillingPortalUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type selfClearBindingResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
+  data: MessageResponse
+  status: 200
+}
 
 export type selfClearBindingResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
+  data: MessageResponse
+  status: 200
+}
 
-export type selfClearBindingResponseSuccess = (
-  | selfClearBindingResponse200ApplicationJson
-  | selfClearBindingResponse200ApplicationXml
-) & {
+export type selfClearBindingResponseSuccess = (selfClearBindingResponse200ApplicationJson | selfClearBindingResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type selfClearBindingResponse = selfClearBindingResponseSuccess;
+;
 
-export const getSelfClearBindingUrl = (bindingType: string) => {
-  return `/api/user/bindings/${bindingType}`;
-};
+export type selfClearBindingResponse = (selfClearBindingResponseSuccess)
+
+export const getSelfClearBindingUrl = (bindingType: string,) => {
+
+
+
+
+  return `/api/user/bindings/${bindingType}`
+}
 
 /**
  * @summary Self Clear Binding
  */
-export const selfClearBinding = async (
-  bindingType: string,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<selfClearBindingResponse> => {
-  return customFetch<selfClearBindingResponse>(
-    getSelfClearBindingUrl(bindingType),
-    {
-      ...options,
-      method: "DELETE",
-    },
-  );
-};
+export const selfClearBinding = async (bindingType: string, options?: Parameters<typeof customFetch>[1]): Promise<selfClearBindingResponse> => {
+
+  return customFetch<selfClearBindingResponse>(getSelfClearBindingUrl(bindingType),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
 
 export type getCheckinStatusResponse200ApplicationJson = {
-  data: ResponseDtoCheckinStatusData;
-  status: 200;
-};
+  data: ResponseDtoCheckinStatusData
+  status: 200
+}
 
 export type getCheckinStatusResponse200ApplicationXml = {
-  data: ResponseDtoCheckinStatusData;
-  status: 200;
-};
+  data: ResponseDtoCheckinStatusData
+  status: 200
+}
 
-export type getCheckinStatusResponseSuccess = (
-  | getCheckinStatusResponse200ApplicationJson
-  | getCheckinStatusResponse200ApplicationXml
-) & {
+export type getCheckinStatusResponseSuccess = (getCheckinStatusResponse200ApplicationJson | getCheckinStatusResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getCheckinStatusResponse = getCheckinStatusResponseSuccess;
+;
 
-export const getGetCheckinStatusUrl = (params?: GetCheckinStatusParams) => {
+export type getCheckinStatusResponse = (getCheckinStatusResponseSuccess)
+
+export const getGetCheckinStatusUrl = (params?: GetCheckinStatusParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/user/checkin?${stringifiedParams}`
-    : `/api/user/checkin`;
-};
+  return stringifiedParams.length > 0 ? `/api/user/checkin?${stringifiedParams}` : `/api/user/checkin`
+}
 
 /**
  * @summary Get Checkin Status
  */
-export const getCheckinStatus = async (
-  params?: GetCheckinStatusParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getCheckinStatusResponse> => {
-  return customFetch<getCheckinStatusResponse>(getGetCheckinStatusUrl(params), {
+export const getCheckinStatus = async (params?: GetCheckinStatusParams, options?: Parameters<typeof customFetch>[1]): Promise<getCheckinStatusResponse> => {
+
+  return customFetch<getCheckinStatusResponse>(getGetCheckinStatusUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type doCheckinResponse200ApplicationJson = {
-  data: ResponseDtoCheckinResultData;
-  status: 200;
-};
+  data: ResponseDtoCheckinResultData
+  status: 200
+}
 
 export type doCheckinResponse200ApplicationXml = {
-  data: ResponseDtoCheckinResultData;
-  status: 200;
-};
+  data: ResponseDtoCheckinResultData
+  status: 200
+}
 
-export type doCheckinResponseSuccess = (
-  doCheckinResponse200ApplicationJson | doCheckinResponse200ApplicationXml
-) & {
+export type doCheckinResponseSuccess = (doCheckinResponse200ApplicationJson | doCheckinResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type doCheckinResponse = doCheckinResponseSuccess;
+;
 
-export const getDoCheckinUrl = (params?: DoCheckinParams) => {
+export type doCheckinResponse = (doCheckinResponseSuccess)
+
+export const getDoCheckinUrl = (params?: DoCheckinParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/user/checkin?${stringifiedParams}`
-    : `/api/user/checkin`;
-};
+  return stringifiedParams.length > 0 ? `/api/user/checkin?${stringifiedParams}` : `/api/user/checkin`
+}
 
 /**
  * @summary Do Checkin
  */
-export const doCheckin = async (
-  params?: DoCheckinParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<doCheckinResponse> => {
-  return customFetch<doCheckinResponse>(getDoCheckinUrl(params), {
+export const doCheckin = async (params?: DoCheckinParams, options?: Parameters<typeof customFetch>[1]): Promise<doCheckinResponse> => {
+
+  return customFetch<doCheckinResponse>(getDoCheckinUrl(params),
+  {
     ...options,
-    method: "POST",
-  });
-};
+    method: 'POST'
+
+
+  }
+);}
+
+
 
 export type requestCreemPayResponse200ApplicationJson = {
-  data: ResponseDtoCreemPayData;
-  status: 200;
-};
+  data: ResponseDtoCreemPayData
+  status: 200
+}
 
 export type requestCreemPayResponse200ApplicationXml = {
-  data: ResponseDtoCreemPayData;
-  status: 200;
-};
+  data: ResponseDtoCreemPayData
+  status: 200
+}
 
-export type requestCreemPayResponseSuccess = (
-  | requestCreemPayResponse200ApplicationJson
-  | requestCreemPayResponse200ApplicationXml
-) & {
+export type requestCreemPayResponseSuccess = (requestCreemPayResponse200ApplicationJson | requestCreemPayResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type requestCreemPayResponse = requestCreemPayResponseSuccess;
+;
+
+export type requestCreemPayResponse = (requestCreemPayResponseSuccess)
 
 export const getRequestCreemPayUrl = () => {
-  return `/api/user/creem/pay`;
-};
+
+
+
+
+  return `/api/user/creem/pay`
+}
 
 /**
  * @summary Request Creem Pay
  */
-export const requestCreemPay = async (
-  creemPayRequest: CreemPayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<requestCreemPayResponse> => {
-  return customFetch<requestCreemPayResponse>(getRequestCreemPayUrl(), {
+export const requestCreemPay = async (creemPayRequest: CreemPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestCreemPayResponse> => {
+
+  return customFetch<requestCreemPayResponse>(getRequestCreemPayUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", creemPayRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', creemPayRequest, options?.headers)
+  }
+);}
 
-export type requestDeloPayPayResponse200ApplicationJson = {
-  data: ResponseDtoDeloPayPayData;
-  status: 200;
-};
 
-export type requestDeloPayPayResponse200ApplicationXml = {
-  data: ResponseDtoDeloPayPayData;
-  status: 200;
-};
 
-export type requestDeloPayPayResponseSuccess = (
-  | requestDeloPayPayResponse200ApplicationJson
-  | requestDeloPayPayResponse200ApplicationXml
-) & {
+export type requestDeloPayAmountResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestDeloPayAmountResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestDeloPayAmountResponseSuccess = (requestDeloPayAmountResponse200ApplicationJson | requestDeloPayAmountResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type requestDeloPayPayResponse = requestDeloPayPayResponseSuccess;
+;
+
+export type requestDeloPayAmountResponse = (requestDeloPayAmountResponseSuccess)
+
+export const getRequestDeloPayAmountUrl = () => {
+
+
+
+
+  return `/api/user/delopay/amount`
+}
+
+/**
+ * @summary Request Delo Pay Amount
+ */
+export const requestDeloPayAmount = async (deloPayPayRequest: DeloPayPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestDeloPayAmountResponse> => {
+
+  return customFetch<requestDeloPayAmountResponse>(getRequestDeloPayAmountUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', deloPayPayRequest, options?.headers)
+  }
+);}
+
+
+
+export type requestDeloPayPayResponse200ApplicationJson = {
+  data: ResponseDtoDeloPayPayData
+  status: 200
+}
+
+export type requestDeloPayPayResponse200ApplicationXml = {
+  data: ResponseDtoDeloPayPayData
+  status: 200
+}
+
+export type requestDeloPayPayResponseSuccess = (requestDeloPayPayResponse200ApplicationJson | requestDeloPayPayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestDeloPayPayResponse = (requestDeloPayPayResponseSuccess)
 
 export const getRequestDeloPayPayUrl = () => {
-  return `/api/user/delopay/pay`;
-};
+
+
+
+
+  return `/api/user/delopay/pay`
+}
 
 /**
  * @summary Request Delo Pay Pay
  */
-export const requestDeloPayPay = async (
-  deloPayPayRequest: DeloPayPayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<requestDeloPayPayResponse> => {
-  return customFetch<requestDeloPayPayResponse>(getRequestDeloPayPayUrl(), {
+export const requestDeloPayPay = async (deloPayPayRequest: DeloPayPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestDeloPayPayResponse> => {
+
+  return customFetch<requestDeloPayPayResponse>(getRequestDeloPayPayUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", deloPayPayRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', deloPayPayRequest, options?.headers)
+  }
+);}
 
-export type requestDigistorePayResponse200ApplicationJson = {
-  data: ResponseDtoDigistorePayData;
-  status: 200;
-};
 
-export type requestDigistorePayResponse200ApplicationXml = {
-  data: ResponseDtoDigistorePayData;
-  status: 200;
-};
 
-export type requestDigistorePayResponseSuccess = (
-  | requestDigistorePayResponse200ApplicationJson
-  | requestDigistorePayResponse200ApplicationXml
-) & {
+export type requestDigistoreAmountResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestDigistoreAmountResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestDigistoreAmountResponseSuccess = (requestDigistoreAmountResponse200ApplicationJson | requestDigistoreAmountResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type requestDigistorePayResponse = requestDigistorePayResponseSuccess;
+;
+
+export type requestDigistoreAmountResponse = (requestDigistoreAmountResponseSuccess)
+
+export const getRequestDigistoreAmountUrl = () => {
+
+
+
+
+  return `/api/user/digistore/amount`
+}
+
+/**
+ * @summary Request Digistore Amount
+ */
+export const requestDigistoreAmount = async (digistorePayRequest: DigistorePayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestDigistoreAmountResponse> => {
+
+  return customFetch<requestDigistoreAmountResponse>(getRequestDigistoreAmountUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', digistorePayRequest, options?.headers)
+  }
+);}
+
+
+
+export type requestDigistorePayResponse200ApplicationJson = {
+  data: ResponseDtoDigistorePayData
+  status: 200
+}
+
+export type requestDigistorePayResponse200ApplicationXml = {
+  data: ResponseDtoDigistorePayData
+  status: 200
+}
+
+export type requestDigistorePayResponseSuccess = (requestDigistorePayResponse200ApplicationJson | requestDigistorePayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestDigistorePayResponse = (requestDigistorePayResponseSuccess)
 
 export const getRequestDigistorePayUrl = () => {
-  return `/api/user/digistore/pay`;
-};
+
+
+
+
+  return `/api/user/digistore/pay`
+}
 
 /**
  * @summary Request Digistore Pay
  */
-export const requestDigistorePay = async (
-  digistorePayRequest: DigistorePayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<requestDigistorePayResponse> => {
-  return customFetch<requestDigistorePayResponse>(getRequestDigistorePayUrl(), {
+export const requestDigistorePay = async (digistorePayRequest: DigistorePayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestDigistorePayResponse> => {
+
+  return customFetch<requestDigistorePayResponse>(getRequestDigistorePayUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", digistorePayRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', digistorePayRequest, options?.headers)
+  }
+);}
 
-export type requestFreemiusPayResponse200ApplicationJson = {
-  data: ResponseDtoFreemiusPayData;
-  status: 200;
-};
 
-export type requestFreemiusPayResponse200ApplicationXml = {
-  data: ResponseDtoFreemiusPayData;
-  status: 200;
-};
 
-export type requestFreemiusPayResponseSuccess = (
-  | requestFreemiusPayResponse200ApplicationJson
-  | requestFreemiusPayResponse200ApplicationXml
-) & {
+export type grantDiscordQuotaResponse200ApplicationJson = {
+  data: ResponseDtoGrantDiscordQuotaData
+  status: 200
+}
+
+export type grantDiscordQuotaResponse200ApplicationXml = {
+  data: ResponseDtoGrantDiscordQuotaData
+  status: 200
+}
+
+export type grantDiscordQuotaResponseSuccess = (grantDiscordQuotaResponse200ApplicationJson | grantDiscordQuotaResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type requestFreemiusPayResponse = requestFreemiusPayResponseSuccess;
+;
+
+export type grantDiscordQuotaResponse = (grantDiscordQuotaResponseSuccess)
+
+export const getGrantDiscordQuotaUrl = () => {
+
+
+
+
+  return `/api/user/discord_grant`
+}
+
+/**
+ * @summary Grant Discord Quota
+ */
+export const grantDiscordQuota = async (grantDiscordQuotaRequest: GrantDiscordQuotaRequest, options?: Parameters<typeof customFetch>[1]): Promise<grantDiscordQuotaResponse> => {
+
+  return customFetch<grantDiscordQuotaResponse>(getGrantDiscordQuotaUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', grantDiscordQuotaRequest, options?.headers)
+  }
+);}
+
+
+
+export type transferDiscordQuotaResponse200ApplicationJson = {
+  data: ResponseDtoTransferDiscordQuotaData
+  status: 200
+}
+
+export type transferDiscordQuotaResponse200ApplicationXml = {
+  data: ResponseDtoTransferDiscordQuotaData
+  status: 200
+}
+
+export type transferDiscordQuotaResponseSuccess = (transferDiscordQuotaResponse200ApplicationJson | transferDiscordQuotaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type transferDiscordQuotaResponse = (transferDiscordQuotaResponseSuccess)
+
+export const getTransferDiscordQuotaUrl = () => {
+
+
+
+
+  return `/api/user/discord_transfer`
+}
+
+/**
+ * @summary Transfer Discord Quota
+ */
+export const transferDiscordQuota = async (transferDiscordQuotaRequest: TransferDiscordQuotaRequest, options?: Parameters<typeof customFetch>[1]): Promise<transferDiscordQuotaResponse> => {
+
+  return customFetch<transferDiscordQuotaResponse>(getTransferDiscordQuotaUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', transferDiscordQuotaRequest, options?.headers)
+  }
+);}
+
+
+
+export type getApiUserEpayNotifyResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type getApiUserEpayNotifyResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type getApiUserEpayNotifyResponseSuccess = (getApiUserEpayNotifyResponse200ApplicationJson | getApiUserEpayNotifyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getApiUserEpayNotifyResponse = (getApiUserEpayNotifyResponseSuccess)
+
+export const getGetApiUserEpayNotifyUrl = () => {
+
+
+
+
+  return `/api/user/epay/notify`
+}
+
+/**
+ * @summary Get Api User Epay Notify
+ */
+export const getApiUserEpayNotify = async ( options?: Parameters<typeof customFetch>[1]): Promise<getApiUserEpayNotifyResponse> => {
+
+  return customFetch<getApiUserEpayNotifyResponse>(getGetApiUserEpayNotifyUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type epayNotifyResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type epayNotifyResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type epayNotifyResponseSuccess = (epayNotifyResponse200ApplicationJson | epayNotifyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type epayNotifyResponse = (epayNotifyResponseSuccess)
+
+export const getEpayNotifyUrl = () => {
+
+
+
+
+  return `/api/user/epay/notify`
+}
+
+/**
+ * @summary Epay Notify
+ */
+export const epayNotify = async ( options?: Parameters<typeof customFetch>[1]): Promise<epayNotifyResponse> => {
+
+  return customFetch<epayNotifyResponse>(getEpayNotifyUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type requestFreemiusAmountResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestFreemiusAmountResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestFreemiusAmountResponseSuccess = (requestFreemiusAmountResponse200ApplicationJson | requestFreemiusAmountResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestFreemiusAmountResponse = (requestFreemiusAmountResponseSuccess)
+
+export const getRequestFreemiusAmountUrl = () => {
+
+
+
+
+  return `/api/user/freemius/amount`
+}
+
+/**
+ * @summary Request Freemius Amount
+ */
+export const requestFreemiusAmount = async (freemiusPayRequest: FreemiusPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestFreemiusAmountResponse> => {
+
+  return customFetch<requestFreemiusAmountResponse>(getRequestFreemiusAmountUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', freemiusPayRequest, options?.headers)
+  }
+);}
+
+
+
+export type requestFreemiusPayResponse200ApplicationJson = {
+  data: ResponseDtoFreemiusPayData
+  status: 200
+}
+
+export type requestFreemiusPayResponse200ApplicationXml = {
+  data: ResponseDtoFreemiusPayData
+  status: 200
+}
+
+export type requestFreemiusPayResponseSuccess = (requestFreemiusPayResponse200ApplicationJson | requestFreemiusPayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestFreemiusPayResponse = (requestFreemiusPayResponseSuccess)
 
 export const getRequestFreemiusPayUrl = () => {
-  return `/api/user/freemius/pay`;
-};
+
+
+
+
+  return `/api/user/freemius/pay`
+}
 
 /**
  * @summary Request Freemius Pay
  */
-export const requestFreemiusPay = async (
-  freemiusPayRequest: FreemiusPayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<requestFreemiusPayResponse> => {
-  return customFetch<requestFreemiusPayResponse>(getRequestFreemiusPayUrl(), {
+export const requestFreemiusPay = async (freemiusPayRequest: FreemiusPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestFreemiusPayResponse> => {
+
+  return customFetch<requestFreemiusPayResponse>(getRequestFreemiusPayUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", freemiusPayRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', freemiusPayRequest, options?.headers)
+  }
+);}
+
+
 
 export type getUserGroupsResponse200ApplicationJson = {
-  data: ResponseMapStringDtoUserGroupInfo;
-  status: 200;
-};
+  data: ResponseMapStringDtoUserGroupInfo
+  status: 200
+}
 
 export type getUserGroupsResponse200ApplicationXml = {
-  data: ResponseMapStringDtoUserGroupInfo;
-  status: 200;
-};
+  data: ResponseMapStringDtoUserGroupInfo
+  status: 200
+}
 
-export type getUserGroupsResponseSuccess = (
-  | getUserGroupsResponse200ApplicationJson
-  | getUserGroupsResponse200ApplicationXml
-) & {
+export type getUserGroupsResponseSuccess = (getUserGroupsResponse200ApplicationJson | getUserGroupsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getUserGroupsResponse = getUserGroupsResponseSuccess;
+;
+
+export type getUserGroupsResponse = (getUserGroupsResponseSuccess)
 
 export const getGetUserGroupsUrl = () => {
-  return `/api/user/groups`;
-};
+
+
+
+
+  return `/api/user/groups`
+}
 
 /**
  * @summary Get User Groups
  */
-export const getUserGroups = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getUserGroupsResponse> => {
-  return customFetch<getUserGroupsResponse>(getGetUserGroupsUrl(), {
+export const getUserGroups = async ( options?: Parameters<typeof customFetch>[1]): Promise<getUserGroupsResponse> => {
+
+  return customFetch<getUserGroupsResponse>(getGetUserGroupsUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getGuestOwnPurposeObjectionResponse200ApplicationJson = {
-  data: ResponseDtoOwnPurposeObjectionData;
-  status: 200;
-};
+  data: ResponseDtoOwnPurposeObjectionData
+  status: 200
+}
 
 export type getGuestOwnPurposeObjectionResponse200ApplicationXml = {
-  data: ResponseDtoOwnPurposeObjectionData;
-  status: 200;
-};
+  data: ResponseDtoOwnPurposeObjectionData
+  status: 200
+}
 
-export type getGuestOwnPurposeObjectionResponseSuccess = (
-  | getGuestOwnPurposeObjectionResponse200ApplicationJson
-  | getGuestOwnPurposeObjectionResponse200ApplicationXml
-) & {
+export type getGuestOwnPurposeObjectionResponseSuccess = (getGuestOwnPurposeObjectionResponse200ApplicationJson | getGuestOwnPurposeObjectionResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getGuestOwnPurposeObjectionResponse =
-  getGuestOwnPurposeObjectionResponseSuccess;
+;
+
+export type getGuestOwnPurposeObjectionResponse = (getGuestOwnPurposeObjectionResponseSuccess)
 
 export const getGetGuestOwnPurposeObjectionUrl = () => {
-  return `/api/user/guest/own-purpose-objection`;
-};
+
+
+
+
+  return `/api/user/guest/own-purpose-objection`
+}
 
 /**
  * @summary Get Guest Own Purpose Objection
  */
-export const getGuestOwnPurposeObjection = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getGuestOwnPurposeObjectionResponse> => {
-  return customFetch<getGuestOwnPurposeObjectionResponse>(
-    getGetGuestOwnPurposeObjectionUrl(),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getGuestOwnPurposeObjection = async ( options?: Parameters<typeof customFetch>[1]): Promise<getGuestOwnPurposeObjectionResponse> => {
+
+  return customFetch<getGuestOwnPurposeObjectionResponse>(getGetGuestOwnPurposeObjectionUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type setGuestOwnPurposeObjectionResponse200ApplicationJson = {
-  data: ResponseDtoOwnPurposeObjectionData;
-  status: 200;
-};
+  data: ResponseDtoOwnPurposeObjectionData
+  status: 200
+}
 
 export type setGuestOwnPurposeObjectionResponse200ApplicationXml = {
-  data: ResponseDtoOwnPurposeObjectionData;
-  status: 200;
-};
+  data: ResponseDtoOwnPurposeObjectionData
+  status: 200
+}
 
-export type setGuestOwnPurposeObjectionResponseSuccess = (
-  | setGuestOwnPurposeObjectionResponse200ApplicationJson
-  | setGuestOwnPurposeObjectionResponse200ApplicationXml
-) & {
+export type setGuestOwnPurposeObjectionResponseSuccess = (setGuestOwnPurposeObjectionResponse200ApplicationJson | setGuestOwnPurposeObjectionResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type setGuestOwnPurposeObjectionResponse =
-  setGuestOwnPurposeObjectionResponseSuccess;
+;
+
+export type setGuestOwnPurposeObjectionResponse = (setGuestOwnPurposeObjectionResponseSuccess)
 
 export const getSetGuestOwnPurposeObjectionUrl = () => {
-  return `/api/user/guest/own-purpose-objection`;
-};
+
+
+
+
+  return `/api/user/guest/own-purpose-objection`
+}
 
 /**
  * @summary Set Guest Own Purpose Objection
  */
-export const setGuestOwnPurposeObjection = async (
-  ownPurposeObjectionRequest: OwnPurposeObjectionRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<setGuestOwnPurposeObjectionResponse> => {
-  return customFetch<setGuestOwnPurposeObjectionResponse>(
-    getSetGuestOwnPurposeObjectionUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "PUT",
-        ownPurposeObjectionRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const setGuestOwnPurposeObjection = async (ownPurposeObjectionRequest: OwnPurposeObjectionRequest, options?: Parameters<typeof customFetch>[1]): Promise<setGuestOwnPurposeObjectionResponse> => {
+
+  return customFetch<setGuestOwnPurposeObjectionResponse>(getSetGuestOwnPurposeObjectionUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', ownPurposeObjectionRequest, options?.headers)
+  }
+);}
+
+
 
 export type revokeGuestProviderConsentResponse200ApplicationJson = {
-  data: ResponseDtoMessageResponse;
-  status: 200;
-};
+  data: ResponseDtoMessageResponse
+  status: 200
+}
 
 export type revokeGuestProviderConsentResponse200ApplicationXml = {
-  data: ResponseDtoMessageResponse;
-  status: 200;
-};
+  data: ResponseDtoMessageResponse
+  status: 200
+}
 
-export type revokeGuestProviderConsentResponseSuccess = (
-  | revokeGuestProviderConsentResponse200ApplicationJson
-  | revokeGuestProviderConsentResponse200ApplicationXml
-) & {
+export type revokeGuestProviderConsentResponseSuccess = (revokeGuestProviderConsentResponse200ApplicationJson | revokeGuestProviderConsentResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type revokeGuestProviderConsentResponse =
-  revokeGuestProviderConsentResponseSuccess;
+;
+
+export type revokeGuestProviderConsentResponse = (revokeGuestProviderConsentResponseSuccess)
 
 export const getRevokeGuestProviderConsentUrl = () => {
-  return `/api/user/guest/provider-consents`;
-};
+
+
+
+
+  return `/api/user/guest/provider-consents`
+}
 
 /**
  * @summary Revoke Guest Provider Consent
  */
-export const revokeGuestProviderConsent = async (
-  providerConsentRevokeRequest: ProviderConsentRevokeRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<revokeGuestProviderConsentResponse> => {
-  return customFetch<revokeGuestProviderConsentResponse>(
-    getRevokeGuestProviderConsentUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "DELETE",
-        providerConsentRevokeRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const revokeGuestProviderConsent = async (providerConsentRevokeRequest: ProviderConsentRevokeRequest, options?: Parameters<typeof customFetch>[1]): Promise<revokeGuestProviderConsentResponse> => {
+
+  return customFetch<revokeGuestProviderConsentResponse>(getRevokeGuestProviderConsentUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('DELETE', providerConsentRevokeRequest, options?.headers)
+  }
+);}
+
+
 
 export type getGuestProviderConsentsResponse200ApplicationJson = {
-  data: ResponseDtoProviderConsentListData;
-  status: 200;
-};
+  data: ResponseDtoProviderConsentListData
+  status: 200
+}
 
 export type getGuestProviderConsentsResponse200ApplicationXml = {
-  data: ResponseDtoProviderConsentListData;
-  status: 200;
-};
+  data: ResponseDtoProviderConsentListData
+  status: 200
+}
 
-export type getGuestProviderConsentsResponseSuccess = (
-  | getGuestProviderConsentsResponse200ApplicationJson
-  | getGuestProviderConsentsResponse200ApplicationXml
-) & {
+export type getGuestProviderConsentsResponseSuccess = (getGuestProviderConsentsResponse200ApplicationJson | getGuestProviderConsentsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getGuestProviderConsentsResponse =
-  getGuestProviderConsentsResponseSuccess;
+;
+
+export type getGuestProviderConsentsResponse = (getGuestProviderConsentsResponseSuccess)
 
 export const getGetGuestProviderConsentsUrl = () => {
-  return `/api/user/guest/provider-consents`;
-};
+
+
+
+
+  return `/api/user/guest/provider-consents`
+}
 
 /**
  * @summary Get Guest Provider Consents
  */
-export const getGuestProviderConsents = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getGuestProviderConsentsResponse> => {
-  return customFetch<getGuestProviderConsentsResponse>(
-    getGetGuestProviderConsentsUrl(),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getGuestProviderConsents = async ( options?: Parameters<typeof customFetch>[1]): Promise<getGuestProviderConsentsResponse> => {
+
+  return customFetch<getGuestProviderConsentsResponse>(getGetGuestProviderConsentsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type grantGuestProviderConsentsResponse200ApplicationJson = {
-  data: ResponseDtoProviderConsentGrantData;
-  status: 200;
-};
+  data: ResponseDtoProviderConsentGrantData
+  status: 200
+}
 
 export type grantGuestProviderConsentsResponse200ApplicationXml = {
-  data: ResponseDtoProviderConsentGrantData;
-  status: 200;
-};
+  data: ResponseDtoProviderConsentGrantData
+  status: 200
+}
 
-export type grantGuestProviderConsentsResponseSuccess = (
-  | grantGuestProviderConsentsResponse200ApplicationJson
-  | grantGuestProviderConsentsResponse200ApplicationXml
-) & {
+export type grantGuestProviderConsentsResponseSuccess = (grantGuestProviderConsentsResponse200ApplicationJson | grantGuestProviderConsentsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type grantGuestProviderConsentsResponse =
-  grantGuestProviderConsentsResponseSuccess;
+;
+
+export type grantGuestProviderConsentsResponse = (grantGuestProviderConsentsResponseSuccess)
 
 export const getGrantGuestProviderConsentsUrl = () => {
-  return `/api/user/guest/provider-consents`;
-};
+
+
+
+
+  return `/api/user/guest/provider-consents`
+}
 
 /**
  * @summary Grant Guest Provider Consents
  */
-export const grantGuestProviderConsents = async (
-  providerConsentGrantRequest: ProviderConsentGrantRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<grantGuestProviderConsentsResponse> => {
-  return customFetch<grantGuestProviderConsentsResponse>(
-    getGrantGuestProviderConsentsUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "POST",
-        providerConsentGrantRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const grantGuestProviderConsents = async (providerConsentGrantRequest: ProviderConsentGrantRequest, options?: Parameters<typeof customFetch>[1]): Promise<grantGuestProviderConsentsResponse> => {
+
+  return customFetch<grantGuestProviderConsentsResponse>(getGrantGuestProviderConsentsUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', providerConsentGrantRequest, options?.headers)
+  }
+);}
+
+
 
 export type loginResponse200ApplicationJson = {
-  data: ResponseDtoLoginData;
-  status: 200;
-};
+  data: ResponseDtoLoginData
+  status: 200
+}
 
 export type loginResponse200ApplicationXml = {
-  data: ResponseDtoLoginData;
-  status: 200;
-};
+  data: ResponseDtoLoginData
+  status: 200
+}
 
-export type loginResponseSuccess = (
-  loginResponse200ApplicationJson | loginResponse200ApplicationXml
-) & {
+export type loginResponseSuccess = (loginResponse200ApplicationJson | loginResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type loginResponse = loginResponseSuccess;
+;
 
-export const getLoginUrl = (params?: LoginParams) => {
+export type loginResponse = (loginResponseSuccess)
+
+export const getLoginUrl = (params?: LoginParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/user/login?${stringifiedParams}`
-    : `/api/user/login`;
-};
+  return stringifiedParams.length > 0 ? `/api/user/login?${stringifiedParams}` : `/api/user/login`
+}
 
 /**
  * @summary Login
  */
-export const login = async (
-  loginRequest: LoginRequest,
-  params?: LoginParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<loginResponse> => {
-  return customFetch<loginResponse>(getLoginUrl(params), {
+export const login = async (loginRequest: LoginRequest,
+    params?: LoginParams, options?: Parameters<typeof customFetch>[1]): Promise<loginResponse> => {
+
+  return customFetch<loginResponse>(getLoginUrl(params),
+  {
     ...options,
-    ...jsonRequestOptions("POST", loginRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', loginRequest, options?.headers)
+  }
+);}
+
+
 
 export type verify2FALoginResponse200ApplicationJson = {
-  data: ResponseDtoLoginData;
-  status: 200;
-};
+  data: ResponseDtoLoginData
+  status: 200
+}
 
 export type verify2FALoginResponse200ApplicationXml = {
-  data: ResponseDtoLoginData;
-  status: 200;
-};
+  data: ResponseDtoLoginData
+  status: 200
+}
 
-export type verify2FALoginResponseSuccess = (
-  | verify2FALoginResponse200ApplicationJson
-  | verify2FALoginResponse200ApplicationXml
-) & {
+export type verify2FALoginResponseSuccess = (verify2FALoginResponse200ApplicationJson | verify2FALoginResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type verify2FALoginResponse = verify2FALoginResponseSuccess;
+;
+
+export type verify2FALoginResponse = (verify2FALoginResponseSuccess)
 
 export const getVerify2FALoginUrl = () => {
-  return `/api/user/login/2fa`;
-};
+
+
+
+
+  return `/api/user/login/2fa`
+}
 
 /**
  * @summary Verify2 F A Login
  */
-export const verify2FALogin = async (
-  verify2FARequest: Verify2FARequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<verify2FALoginResponse> => {
-  return customFetch<verify2FALoginResponse>(getVerify2FALoginUrl(), {
+export const verify2FALogin = async (verify2FARequest: Verify2FARequest, options?: Parameters<typeof customFetch>[1]): Promise<verify2FALoginResponse> => {
+
+  return customFetch<verify2FALoginResponse>(getVerify2FALoginUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", verify2FARequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', verify2FARequest, options?.headers)
+  }
+);}
 
-export type logoutResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type logoutResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type logoutResponseSuccess = (
-  logoutResponse200ApplicationJson | logoutResponse200ApplicationXml
-) & {
+export type loginPasskeyBeginResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type loginPasskeyBeginResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type loginPasskeyBeginResponseSuccess = (loginPasskeyBeginResponse200ApplicationJson | loginPasskeyBeginResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type logoutResponse = logoutResponseSuccess;
+;
+
+export type loginPasskeyBeginResponse = (loginPasskeyBeginResponseSuccess)
+
+export const getLoginPasskeyBeginUrl = () => {
+
+
+
+
+  return `/api/user/login/passkey/begin`
+}
+
+/**
+ * @summary Login Passkey Begin
+ */
+export const loginPasskeyBegin = async ( options?: Parameters<typeof customFetch>[1]): Promise<loginPasskeyBeginResponse> => {
+
+  return customFetch<loginPasskeyBeginResponse>(getLoginPasskeyBeginUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type loginPasskeyFinishResponse200ApplicationJson = {
+  data: ResponseDtoLoginData
+  status: 200
+}
+
+export type loginPasskeyFinishResponse200ApplicationXml = {
+  data: ResponseDtoLoginData
+  status: 200
+}
+
+export type loginPasskeyFinishResponseSuccess = (loginPasskeyFinishResponse200ApplicationJson | loginPasskeyFinishResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type loginPasskeyFinishResponse = (loginPasskeyFinishResponseSuccess)
+
+export const getLoginPasskeyFinishUrl = () => {
+
+
+
+
+  return `/api/user/login/passkey/finish`
+}
+
+/**
+ * @summary Login Passkey Finish
+ */
+export const loginPasskeyFinish = async ( options?: Parameters<typeof customFetch>[1]): Promise<loginPasskeyFinishResponse> => {
+
+  return customFetch<loginPasskeyFinishResponse>(getLoginPasskeyFinishUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type verifyLoginResponse200ApplicationJson = {
+  data: ResponseDtoLoginData
+  status: 200
+}
+
+export type verifyLoginResponse200ApplicationXml = {
+  data: ResponseDtoLoginData
+  status: 200
+}
+
+export type verifyLoginResponseSuccess = (verifyLoginResponse200ApplicationJson | verifyLoginResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type verifyLoginResponse = (verifyLoginResponseSuccess)
+
+export const getVerifyLoginUrl = () => {
+
+
+
+
+  return `/api/user/login/verify`
+}
+
+/**
+ * @summary Verify Login
+ */
+export const verifyLogin = async ( options?: Parameters<typeof customFetch>[1]): Promise<verifyLoginResponse> => {
+
+  return customFetch<verifyLoginResponse>(getVerifyLoginUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type logoutResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type logoutResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type logoutResponseSuccess = (logoutResponse200ApplicationJson | logoutResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type logoutResponse = (logoutResponseSuccess)
 
 export const getLogoutUrl = () => {
-  return `/api/user/logout`;
-};
+
+
+
+
+  return `/api/user/logout`
+}
 
 /**
  * @summary Logout
  */
-export const logout = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<logoutResponse> => {
-  return customFetch<logoutResponse>(getLogoutUrl(), {
+export const logout = async ( options?: Parameters<typeof customFetch>[1]): Promise<logoutResponse> => {
+
+  return customFetch<logoutResponse>(getLogoutUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type requestNowPaymentsPayResponse200ApplicationJson = {
-  data: ResponseDtoNowPaymentsPayData;
-  status: 200;
-};
 
-export type requestNowPaymentsPayResponse200ApplicationXml = {
-  data: ResponseDtoNowPaymentsPayData;
-  status: 200;
-};
+  }
+);}
 
-export type requestNowPaymentsPayResponseSuccess = (
-  | requestNowPaymentsPayResponse200ApplicationJson
-  | requestNowPaymentsPayResponse200ApplicationXml
-) & {
+
+
+export type manageUserResponse200ApplicationJson = {
+  data: ResponseDtoManageUserData
+  status: 200
+}
+
+export type manageUserResponse200ApplicationXml = {
+  data: ResponseDtoManageUserData
+  status: 200
+}
+
+export type manageUserResponseSuccess = (manageUserResponse200ApplicationJson | manageUserResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type requestNowPaymentsPayResponse =
-  requestNowPaymentsPayResponseSuccess;
+;
+
+export type manageUserResponse = (manageUserResponseSuccess)
+
+export const getManageUserUrl = () => {
+
+
+
+
+  return `/api/user/manage`
+}
+
+/**
+ * @summary Manage User
+ */
+export const manageUser = async (manageRequest: ManageRequest, options?: Parameters<typeof customFetch>[1]): Promise<manageUserResponse> => {
+
+  return customFetch<manageUserResponse>(getManageUserUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', manageRequest, options?.headers)
+  }
+);}
+
+
+
+export type getUserModelsResponse200ApplicationJson = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type getUserModelsResponse200ApplicationXml = {
+  data: ResponseArrayString
+  status: 200
+}
+
+export type getUserModelsResponseSuccess = (getUserModelsResponse200ApplicationJson | getUserModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getUserModelsResponse = (getUserModelsResponseSuccess)
+
+export const getGetUserModelsUrl = () => {
+
+
+
+
+  return `/api/user/models`
+}
+
+/**
+ * @summary Get User Models
+ */
+export const getUserModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<getUserModelsResponse> => {
+
+  return customFetch<getUserModelsResponse>(getGetUserModelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type requestNowPaymentsAmountResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestNowPaymentsAmountResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestNowPaymentsAmountResponseSuccess = (requestNowPaymentsAmountResponse200ApplicationJson | requestNowPaymentsAmountResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestNowPaymentsAmountResponse = (requestNowPaymentsAmountResponseSuccess)
+
+export const getRequestNowPaymentsAmountUrl = () => {
+
+
+
+
+  return `/api/user/nowpayments/amount`
+}
+
+/**
+ * @summary Request Now Payments Amount
+ */
+export const requestNowPaymentsAmount = async (nowPaymentsPayRequest: NowPaymentsPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestNowPaymentsAmountResponse> => {
+
+  return customFetch<requestNowPaymentsAmountResponse>(getRequestNowPaymentsAmountUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', nowPaymentsPayRequest, options?.headers)
+  }
+);}
+
+
+
+export type requestNowPaymentsPayResponse200ApplicationJson = {
+  data: ResponseDtoNowPaymentsPayData
+  status: 200
+}
+
+export type requestNowPaymentsPayResponse200ApplicationXml = {
+  data: ResponseDtoNowPaymentsPayData
+  status: 200
+}
+
+export type requestNowPaymentsPayResponseSuccess = (requestNowPaymentsPayResponse200ApplicationJson | requestNowPaymentsPayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestNowPaymentsPayResponse = (requestNowPaymentsPayResponseSuccess)
 
 export const getRequestNowPaymentsPayUrl = () => {
-  return `/api/user/nowpayments/pay`;
-};
+
+
+
+
+  return `/api/user/nowpayments/pay`
+}
 
 /**
  * @summary Request Now Payments Pay
  */
-export const requestNowPaymentsPay = async (
-  nowPaymentsPayRequest: NowPaymentsPayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<requestNowPaymentsPayResponse> => {
-  return customFetch<requestNowPaymentsPayResponse>(
-    getRequestNowPaymentsPayUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions("POST", nowPaymentsPayRequest, options?.headers),
-    },
-  );
-};
+export const requestNowPaymentsPay = async (nowPaymentsPayRequest: NowPaymentsPayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestNowPaymentsPayResponse> => {
 
-export type partnerGrantQuotaResponse200ApplicationJson = {
-  data: ResponseDtoPartnerGrantData;
-  status: 200;
-};
+  return customFetch<requestNowPaymentsPayResponse>(getRequestNowPaymentsPayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', nowPaymentsPayRequest, options?.headers)
+  }
+);}
 
-export type partnerGrantQuotaResponse200ApplicationXml = {
-  data: ResponseDtoPartnerGrantData;
-  status: 200;
-};
 
-export type partnerGrantQuotaResponseSuccess = (
-  | partnerGrantQuotaResponse200ApplicationJson
-  | partnerGrantQuotaResponse200ApplicationXml
-) & {
+
+export type getUserOAuthBindingsResponse200ApplicationJson = {
+  data: ResponseArrayDtoUserOAuthBindingResponse
+  status: 200
+}
+
+export type getUserOAuthBindingsResponse200ApplicationXml = {
+  data: ResponseArrayDtoUserOAuthBindingResponse
+  status: 200
+}
+
+export type getUserOAuthBindingsResponseSuccess = (getUserOAuthBindingsResponse200ApplicationJson | getUserOAuthBindingsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type partnerGrantQuotaResponse = partnerGrantQuotaResponseSuccess;
+;
+
+export type getUserOAuthBindingsResponse = (getUserOAuthBindingsResponseSuccess)
+
+export const getGetUserOAuthBindingsUrl = () => {
+
+
+
+
+  return `/api/user/oauth/bindings`
+}
+
+/**
+ * @summary Get User O Auth Bindings
+ */
+export const getUserOAuthBindings = async ( options?: Parameters<typeof customFetch>[1]): Promise<getUserOAuthBindingsResponse> => {
+
+  return customFetch<getUserOAuthBindingsResponse>(getGetUserOAuthBindingsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type unbindCustomOAuthResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type unbindCustomOAuthResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type unbindCustomOAuthResponseSuccess = (unbindCustomOAuthResponse200ApplicationJson | unbindCustomOAuthResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type unbindCustomOAuthResponse = (unbindCustomOAuthResponseSuccess)
+
+export const getUnbindCustomOAuthUrl = (providerId: string,) => {
+
+
+
+
+  return `/api/user/oauth/bindings/${providerId}`
+}
+
+/**
+ * @summary Unbind Custom O Auth
+ */
+export const unbindCustomOAuth = async (providerId: string, options?: Parameters<typeof customFetch>[1]): Promise<unbindCustomOAuthResponse> => {
+
+  return customFetch<unbindCustomOAuthResponse>(getUnbindCustomOAuthUrl(providerId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type partnerGrantQuotaResponse200ApplicationJson = {
+  data: ResponseDtoPartnerGrantData
+  status: 200
+}
+
+export type partnerGrantQuotaResponse200ApplicationXml = {
+  data: ResponseDtoPartnerGrantData
+  status: 200
+}
+
+export type partnerGrantQuotaResponseSuccess = (partnerGrantQuotaResponse200ApplicationJson | partnerGrantQuotaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type partnerGrantQuotaResponse = (partnerGrantQuotaResponseSuccess)
 
 export const getPartnerGrantQuotaUrl = () => {
-  return `/api/user/partner/grant`;
-};
+
+
+
+
+  return `/api/user/partner/grant`
+}
 
 /**
  * @summary Partner Grant Quota
  */
-export const partnerGrantQuota = async (
-  partnerGrantRequest: PartnerGrantRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<partnerGrantQuotaResponse> => {
-  return customFetch<partnerGrantQuotaResponse>(getPartnerGrantQuotaUrl(), {
+export const partnerGrantQuota = async (partnerGrantRequest: PartnerGrantRequest, options?: Parameters<typeof customFetch>[1]): Promise<partnerGrantQuotaResponse> => {
+
+  return customFetch<partnerGrantQuotaResponse>(getPartnerGrantQuotaUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", partnerGrantRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', partnerGrantRequest, options?.headers)
+  }
+);}
+
+
 
 export type partnerListRedemptionsResponse200ApplicationJson = {
-  data: ResponseDtoPageDataModelRedemption;
-  status: 200;
-};
+  data: ResponseDtoPageDataModelRedemption
+  status: 200
+}
 
 export type partnerListRedemptionsResponse200ApplicationXml = {
-  data: ResponseDtoPageDataModelRedemption;
-  status: 200;
-};
+  data: ResponseDtoPageDataModelRedemption
+  status: 200
+}
 
-export type partnerListRedemptionsResponseSuccess = (
-  | partnerListRedemptionsResponse200ApplicationJson
-  | partnerListRedemptionsResponse200ApplicationXml
-) & {
+export type partnerListRedemptionsResponseSuccess = (partnerListRedemptionsResponse200ApplicationJson | partnerListRedemptionsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type partnerListRedemptionsResponse =
-  partnerListRedemptionsResponseSuccess;
+;
 
-export const getPartnerListRedemptionsUrl = (
-  params?: PartnerListRedemptionsParams,
-) => {
+export type partnerListRedemptionsResponse = (partnerListRedemptionsResponseSuccess)
+
+export const getPartnerListRedemptionsUrl = (params?: PartnerListRedemptionsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/user/partner/redemption?${stringifiedParams}`
-    : `/api/user/partner/redemption`;
-};
+  return stringifiedParams.length > 0 ? `/api/user/partner/redemption?${stringifiedParams}` : `/api/user/partner/redemption`
+}
 
 /**
  * @summary Partner List Redemptions
  */
-export const partnerListRedemptions = async (
-  params?: PartnerListRedemptionsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<partnerListRedemptionsResponse> => {
-  return customFetch<partnerListRedemptionsResponse>(
-    getPartnerListRedemptionsUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const partnerListRedemptions = async (params?: PartnerListRedemptionsParams, options?: Parameters<typeof customFetch>[1]): Promise<partnerListRedemptionsResponse> => {
+
+  return customFetch<partnerListRedemptionsResponse>(getPartnerListRedemptionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type partnerCreateRedemptionResponse200ApplicationJson = {
-  data: ResponseDtoPartnerRedemptionData;
-  status: 200;
-};
+  data: ResponseDtoPartnerRedemptionData
+  status: 200
+}
 
 export type partnerCreateRedemptionResponse200ApplicationXml = {
-  data: ResponseDtoPartnerRedemptionData;
-  status: 200;
-};
+  data: ResponseDtoPartnerRedemptionData
+  status: 200
+}
 
-export type partnerCreateRedemptionResponseSuccess = (
-  | partnerCreateRedemptionResponse200ApplicationJson
-  | partnerCreateRedemptionResponse200ApplicationXml
-) & {
+export type partnerCreateRedemptionResponseSuccess = (partnerCreateRedemptionResponse200ApplicationJson | partnerCreateRedemptionResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type partnerCreateRedemptionResponse =
-  partnerCreateRedemptionResponseSuccess;
+;
+
+export type partnerCreateRedemptionResponse = (partnerCreateRedemptionResponseSuccess)
 
 export const getPartnerCreateRedemptionUrl = () => {
-  return `/api/user/partner/redemption`;
-};
+
+
+
+
+  return `/api/user/partner/redemption`
+}
 
 /**
  * @summary Partner Create Redemption
  */
-export const partnerCreateRedemption = async (
-  partnerRedemptionRequest: PartnerRedemptionRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<partnerCreateRedemptionResponse> => {
-  return customFetch<partnerCreateRedemptionResponse>(
-    getPartnerCreateRedemptionUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions("POST", partnerRedemptionRequest, options?.headers),
-    },
-  );
-};
+export const partnerCreateRedemption = async (partnerRedemptionRequest: PartnerRedemptionRequest, options?: Parameters<typeof customFetch>[1]): Promise<partnerCreateRedemptionResponse> => {
+
+  return customFetch<partnerCreateRedemptionResponse>(getPartnerCreateRedemptionUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', partnerRedemptionRequest, options?.headers)
+  }
+);}
+
+
 
 export type partnerVoidRedemptionResponse200ApplicationJson = {
-  data: ResponseDtoPartnerVoidData;
-  status: 200;
-};
+  data: ResponseDtoPartnerVoidData
+  status: 200
+}
 
 export type partnerVoidRedemptionResponse200ApplicationXml = {
-  data: ResponseDtoPartnerVoidData;
-  status: 200;
-};
+  data: ResponseDtoPartnerVoidData
+  status: 200
+}
 
-export type partnerVoidRedemptionResponseSuccess = (
-  | partnerVoidRedemptionResponse200ApplicationJson
-  | partnerVoidRedemptionResponse200ApplicationXml
-) & {
+export type partnerVoidRedemptionResponseSuccess = (partnerVoidRedemptionResponse200ApplicationJson | partnerVoidRedemptionResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type partnerVoidRedemptionResponse =
-  partnerVoidRedemptionResponseSuccess;
+;
 
-export const getPartnerVoidRedemptionUrl = (id: string) => {
-  return `/api/user/partner/redemption/${id}`;
-};
+export type partnerVoidRedemptionResponse = (partnerVoidRedemptionResponseSuccess)
+
+export const getPartnerVoidRedemptionUrl = (id: string,) => {
+
+
+
+
+  return `/api/user/partner/redemption/${id}`
+}
 
 /**
  * @summary Partner Void Redemption
  */
-export const partnerVoidRedemption = async (
-  id: string,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<partnerVoidRedemptionResponse> => {
-  return customFetch<partnerVoidRedemptionResponse>(
-    getPartnerVoidRedemptionUrl(id),
-    {
-      ...options,
-      method: "DELETE",
-    },
-  );
-};
+export const partnerVoidRedemption = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<partnerVoidRedemptionResponse> => {
+
+  return customFetch<partnerVoidRedemptionResponse>(getPartnerVoidRedemptionUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
 
 export type passkeyDeleteResponse200ApplicationJson = {
-  data: ResponseDtoAuthRotationData;
-  status: 200;
-};
+  data: ResponseDtoAuthRotationData
+  status: 200
+}
 
 export type passkeyDeleteResponse200ApplicationXml = {
-  data: ResponseDtoAuthRotationData;
-  status: 200;
-};
+  data: ResponseDtoAuthRotationData
+  status: 200
+}
 
-export type passkeyDeleteResponseSuccess = (
-  | passkeyDeleteResponse200ApplicationJson
-  | passkeyDeleteResponse200ApplicationXml
-) & {
+export type passkeyDeleteResponseSuccess = (passkeyDeleteResponse200ApplicationJson | passkeyDeleteResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type passkeyDeleteResponse = passkeyDeleteResponseSuccess;
+;
+
+export type passkeyDeleteResponse = (passkeyDeleteResponseSuccess)
 
 export const getPasskeyDeleteUrl = () => {
-  return `/api/user/passkey`;
-};
+
+
+
+
+  return `/api/user/passkey`
+}
 
 /**
  * @summary Passkey Delete
  */
-export const passkeyDelete = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<passkeyDeleteResponse> => {
-  return customFetch<passkeyDeleteResponse>(getPasskeyDeleteUrl(), {
+export const passkeyDelete = async ( options?: Parameters<typeof customFetch>[1]): Promise<passkeyDeleteResponse> => {
+
+  return customFetch<passkeyDeleteResponse>(getPasskeyDeleteUrl(),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
+
+
+  }
+);}
+
+
 
 export type passkeyStatusResponse200ApplicationJson = {
-  data: ResponseDtoPasskeyStatusData;
-  status: 200;
-};
+  data: ResponseDtoPasskeyStatusData
+  status: 200
+}
 
 export type passkeyStatusResponse200ApplicationXml = {
-  data: ResponseDtoPasskeyStatusData;
-  status: 200;
-};
+  data: ResponseDtoPasskeyStatusData
+  status: 200
+}
 
-export type passkeyStatusResponseSuccess = (
-  | passkeyStatusResponse200ApplicationJson
-  | passkeyStatusResponse200ApplicationXml
-) & {
+export type passkeyStatusResponseSuccess = (passkeyStatusResponse200ApplicationJson | passkeyStatusResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type passkeyStatusResponse = passkeyStatusResponseSuccess;
+;
+
+export type passkeyStatusResponse = (passkeyStatusResponseSuccess)
 
 export const getPasskeyStatusUrl = () => {
-  return `/api/user/passkey`;
-};
+
+
+
+
+  return `/api/user/passkey`
+}
 
 /**
  * @summary Passkey Status
  */
-export const passkeyStatus = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<passkeyStatusResponse> => {
-  return customFetch<passkeyStatusResponse>(getPasskeyStatusUrl(), {
+export const passkeyStatus = async ( options?: Parameters<typeof customFetch>[1]): Promise<passkeyStatusResponse> => {
+
+  return customFetch<passkeyStatusResponse>(getPasskeyStatusUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type passkeyRegisterBeginResponse200ApplicationJson = {
-  data: ResponseDtoPasskeyOptionsData;
-  status: 200;
-};
 
-export type passkeyRegisterBeginResponse200ApplicationXml = {
-  data: ResponseDtoPasskeyOptionsData;
-  status: 200;
-};
+  }
+);}
 
-export type passkeyRegisterBeginResponseSuccess = (
-  | passkeyRegisterBeginResponse200ApplicationJson
-  | passkeyRegisterBeginResponse200ApplicationXml
-) & {
+
+
+export type passkeyLoginBeginResponse200ApplicationJson = {
+  data: ResponseDtoPasskeyOptionsData
+  status: 200
+}
+
+export type passkeyLoginBeginResponse200ApplicationXml = {
+  data: ResponseDtoPasskeyOptionsData
+  status: 200
+}
+
+export type passkeyLoginBeginResponseSuccess = (passkeyLoginBeginResponse200ApplicationJson | passkeyLoginBeginResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type passkeyRegisterBeginResponse = passkeyRegisterBeginResponseSuccess;
+;
+
+export type passkeyLoginBeginResponse = (passkeyLoginBeginResponseSuccess)
+
+export const getPasskeyLoginBeginUrl = () => {
+
+
+
+
+  return `/api/user/passkey/login/begin`
+}
+
+/**
+ * @summary Passkey Login Begin
+ */
+export const passkeyLoginBegin = async ( options?: Parameters<typeof customFetch>[1]): Promise<passkeyLoginBeginResponse> => {
+
+  return customFetch<passkeyLoginBeginResponse>(getPasskeyLoginBeginUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type passkeyLoginFinishResponse200ApplicationJson = {
+  data: ResponseDtoLoginData
+  status: 200
+}
+
+export type passkeyLoginFinishResponse200ApplicationXml = {
+  data: ResponseDtoLoginData
+  status: 200
+}
+
+export type passkeyLoginFinishResponseSuccess = (passkeyLoginFinishResponse200ApplicationJson | passkeyLoginFinishResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type passkeyLoginFinishResponse = (passkeyLoginFinishResponseSuccess)
+
+export const getPasskeyLoginFinishUrl = () => {
+
+
+
+
+  return `/api/user/passkey/login/finish`
+}
+
+/**
+ * @summary Passkey Login Finish
+ */
+export const passkeyLoginFinish = async ( options?: Parameters<typeof customFetch>[1]): Promise<passkeyLoginFinishResponse> => {
+
+  return customFetch<passkeyLoginFinishResponse>(getPasskeyLoginFinishUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type passkeyRegisterBeginResponse200ApplicationJson = {
+  data: ResponseDtoPasskeyOptionsData
+  status: 200
+}
+
+export type passkeyRegisterBeginResponse200ApplicationXml = {
+  data: ResponseDtoPasskeyOptionsData
+  status: 200
+}
+
+export type passkeyRegisterBeginResponseSuccess = (passkeyRegisterBeginResponse200ApplicationJson | passkeyRegisterBeginResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type passkeyRegisterBeginResponse = (passkeyRegisterBeginResponseSuccess)
 
 export const getPasskeyRegisterBeginUrl = () => {
-  return `/api/user/passkey/register/begin`;
-};
+
+
+
+
+  return `/api/user/passkey/register/begin`
+}
 
 /**
  * @summary Passkey Register Begin
  */
-export const passkeyRegisterBegin = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<passkeyRegisterBeginResponse> => {
-  return customFetch<passkeyRegisterBeginResponse>(
-    getPasskeyRegisterBeginUrl(),
-    {
-      ...options,
-      method: "POST",
-    },
-  );
-};
+export const passkeyRegisterBegin = async ( options?: Parameters<typeof customFetch>[1]): Promise<passkeyRegisterBeginResponse> => {
+
+  return customFetch<passkeyRegisterBeginResponse>(getPasskeyRegisterBeginUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
 
 export type passkeyRegisterFinishResponse200ApplicationJson = {
-  data: ResponseDtoAuthRotationData;
-  status: 200;
-};
+  data: ResponseDtoAuthRotationData
+  status: 200
+}
 
 export type passkeyRegisterFinishResponse200ApplicationXml = {
-  data: ResponseDtoAuthRotationData;
-  status: 200;
-};
+  data: ResponseDtoAuthRotationData
+  status: 200
+}
 
-export type passkeyRegisterFinishResponseSuccess = (
-  | passkeyRegisterFinishResponse200ApplicationJson
-  | passkeyRegisterFinishResponse200ApplicationXml
-) & {
+export type passkeyRegisterFinishResponseSuccess = (passkeyRegisterFinishResponse200ApplicationJson | passkeyRegisterFinishResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type passkeyRegisterFinishResponse =
-  passkeyRegisterFinishResponseSuccess;
+;
+
+export type passkeyRegisterFinishResponse = (passkeyRegisterFinishResponseSuccess)
 
 export const getPasskeyRegisterFinishUrl = () => {
-  return `/api/user/passkey/register/finish`;
-};
+
+
+
+
+  return `/api/user/passkey/register/finish`
+}
 
 /**
  * @summary Passkey Register Finish
  */
-export const passkeyRegisterFinish = async (
-  passkeyFinishRequest: PasskeyFinishRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<passkeyRegisterFinishResponse> => {
-  return customFetch<passkeyRegisterFinishResponse>(
-    getPasskeyRegisterFinishUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions("POST", passkeyFinishRequest, options?.headers),
-    },
-  );
-};
+export const passkeyRegisterFinish = async (passkeyFinishRequest: PasskeyFinishRequest, options?: Parameters<typeof customFetch>[1]): Promise<passkeyRegisterFinishResponse> => {
+
+  return customFetch<passkeyRegisterFinishResponse>(getPasskeyRegisterFinishUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', passkeyFinishRequest, options?.headers)
+  }
+);}
+
+
 
 export type passkeyVerifyBeginResponse200ApplicationJson = {
-  data: ResponseDtoPasskeyOptionsData;
-  status: 200;
-};
+  data: ResponseDtoPasskeyOptionsData
+  status: 200
+}
 
 export type passkeyVerifyBeginResponse200ApplicationXml = {
-  data: ResponseDtoPasskeyOptionsData;
-  status: 200;
-};
+  data: ResponseDtoPasskeyOptionsData
+  status: 200
+}
 
-export type passkeyVerifyBeginResponseSuccess = (
-  | passkeyVerifyBeginResponse200ApplicationJson
-  | passkeyVerifyBeginResponse200ApplicationXml
-) & {
+export type passkeyVerifyBeginResponseSuccess = (passkeyVerifyBeginResponse200ApplicationJson | passkeyVerifyBeginResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type passkeyVerifyBeginResponse = passkeyVerifyBeginResponseSuccess;
+;
+
+export type passkeyVerifyBeginResponse = (passkeyVerifyBeginResponseSuccess)
 
 export const getPasskeyVerifyBeginUrl = () => {
-  return `/api/user/passkey/verify/begin`;
-};
+
+
+
+
+  return `/api/user/passkey/verify/begin`
+}
 
 /**
  * @summary Passkey Verify Begin
  */
-export const passkeyVerifyBegin = async (
-  passkeyVerifyBeginRequest: PasskeyVerifyBeginRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<passkeyVerifyBeginResponse> => {
-  return customFetch<passkeyVerifyBeginResponse>(getPasskeyVerifyBeginUrl(), {
+export const passkeyVerifyBegin = async (passkeyVerifyBeginRequest: PasskeyVerifyBeginRequest, options?: Parameters<typeof customFetch>[1]): Promise<passkeyVerifyBeginResponse> => {
+
+  return customFetch<passkeyVerifyBeginResponse>(getPasskeyVerifyBeginUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", passkeyVerifyBeginRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', passkeyVerifyBeginRequest, options?.headers)
+  }
+);}
+
+
 
 export type passkeyVerifyFinishResponse200ApplicationJson = {
-  data: ResponseDtoSecurityProof;
-  status: 200;
-};
+  data: ResponseDtoSecurityProof
+  status: 200
+}
 
 export type passkeyVerifyFinishResponse200ApplicationXml = {
-  data: ResponseDtoSecurityProof;
-  status: 200;
-};
+  data: ResponseDtoSecurityProof
+  status: 200
+}
 
-export type passkeyVerifyFinishResponseSuccess = (
-  | passkeyVerifyFinishResponse200ApplicationJson
-  | passkeyVerifyFinishResponse200ApplicationXml
-) & {
+export type passkeyVerifyFinishResponseSuccess = (passkeyVerifyFinishResponse200ApplicationJson | passkeyVerifyFinishResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type passkeyVerifyFinishResponse = passkeyVerifyFinishResponseSuccess;
+;
+
+export type passkeyVerifyFinishResponse = (passkeyVerifyFinishResponseSuccess)
 
 export const getPasskeyVerifyFinishUrl = () => {
-  return `/api/user/passkey/verify/finish`;
-};
+
+
+
+
+  return `/api/user/passkey/verify/finish`
+}
 
 /**
  * @summary Passkey Verify Finish
  */
-export const passkeyVerifyFinish = async (
-  passkeyFinishRequest: PasskeyFinishRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<passkeyVerifyFinishResponse> => {
-  return customFetch<passkeyVerifyFinishResponse>(getPasskeyVerifyFinishUrl(), {
+export const passkeyVerifyFinish = async (passkeyFinishRequest: PasskeyFinishRequest, options?: Parameters<typeof customFetch>[1]): Promise<passkeyVerifyFinishResponse> => {
+
+  return customFetch<passkeyVerifyFinishResponse>(getPasskeyVerifyFinishUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", passkeyFinishRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', passkeyFinishRequest, options?.headers)
+  }
+);}
 
-export type registerResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type registerResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type registerResponseSuccess = (
-  registerResponse200ApplicationJson | registerResponse200ApplicationXml
-) & {
+export type requestEpayResponse200ApplicationJson = {
+  data: ResponseDtoEpayPayResponse
+  status: 200
+}
+
+export type requestEpayResponse200ApplicationXml = {
+  data: ResponseDtoEpayPayResponse
+  status: 200
+}
+
+export type requestEpayResponseSuccess = (requestEpayResponse200ApplicationJson | requestEpayResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type registerResponse = registerResponseSuccess;
+;
 
-export const getRegisterUrl = (params?: RegisterParams) => {
+export type requestEpayResponse = (requestEpayResponseSuccess)
+
+export const getRequestEpayUrl = () => {
+
+
+
+
+  return `/api/user/pay`
+}
+
+/**
+ * @summary Request Epay
+ */
+export const requestEpay = async (epayRequest: EpayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestEpayResponse> => {
+
+  return customFetch<requestEpayResponse>(getRequestEpayUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', epayRequest, options?.headers)
+  }
+);}
+
+
+
+export type registerResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type registerResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type registerResponseSuccess = (registerResponse200ApplicationJson | registerResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type registerResponse = (registerResponseSuccess)
+
+export const getRegisterUrl = (params?: RegisterParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/user/register?${stringifiedParams}`
-    : `/api/user/register`;
-};
+  return stringifiedParams.length > 0 ? `/api/user/register?${stringifiedParams}` : `/api/user/register`
+}
 
 /**
  * @summary Register
  */
-export const register = async (
-  registerRequest: RegisterRequest,
-  params?: RegisterParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<registerResponse> => {
-  return customFetch<registerResponse>(getRegisterUrl(params), {
+export const register = async (registerRequest: RegisterRequest,
+    params?: RegisterParams, options?: Parameters<typeof customFetch>[1]): Promise<registerResponse> => {
+
+  return customFetch<registerResponse>(getRegisterUrl(params),
+  {
     ...options,
-    ...jsonRequestOptions("POST", registerRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', registerRequest, options?.headers)
+  }
+);}
+
+
 
 export type resetPasswordResponse200ApplicationJson = {
-  data: ResponseString;
-  status: 200;
-};
+  data: ResponseString
+  status: 200
+}
 
 export type resetPasswordResponse200ApplicationXml = {
-  data: ResponseString;
-  status: 200;
-};
+  data: ResponseString
+  status: 200
+}
 
-export type resetPasswordResponseSuccess = (
-  | resetPasswordResponse200ApplicationJson
-  | resetPasswordResponse200ApplicationXml
-) & {
+export type resetPasswordResponseSuccess = (resetPasswordResponse200ApplicationJson | resetPasswordResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type resetPasswordResponse = resetPasswordResponseSuccess;
+;
+
+export type resetPasswordResponse = (resetPasswordResponseSuccess)
 
 export const getResetPasswordUrl = () => {
-  return `/api/user/reset`;
-};
+
+
+
+
+  return `/api/user/reset`
+}
 
 /**
  * @summary Reset Password
  */
-export const resetPassword = async (
-  passwordResetRequest: PasswordResetRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<resetPasswordResponse> => {
-  return customFetch<resetPasswordResponse>(getResetPasswordUrl(), {
+export const resetPassword = async (passwordResetRequest: PasswordResetRequest, options?: Parameters<typeof customFetch>[1]): Promise<resetPasswordResponse> => {
+
+  return customFetch<resetPasswordResponse>(getResetPasswordUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", passwordResetRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', passwordResetRequest, options?.headers)
+  }
+);}
 
-export type deleteSelfResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type deleteSelfResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type deleteSelfResponseSuccess = (
-  deleteSelfResponse200ApplicationJson | deleteSelfResponse200ApplicationXml
-) & {
+export type searchUsersResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelUser
+  status: 200
+}
+
+export type searchUsersResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelUser
+  status: 200
+}
+
+export type searchUsersResponseSuccess = (searchUsersResponse200ApplicationJson | searchUsersResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type deleteSelfResponse = deleteSelfResponseSuccess;
+;
+
+export type searchUsersResponse = (searchUsersResponseSuccess)
+
+export const getSearchUsersUrl = (params?: SearchUsersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/user/search?${stringifiedParams}` : `/api/user/search`
+}
+
+/**
+ * @summary Search Users
+ */
+export const searchUsers = async (params?: SearchUsersParams, options?: Parameters<typeof customFetch>[1]): Promise<searchUsersResponse> => {
+
+  return customFetch<searchUsersResponse>(getSearchUsersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteSelfResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteSelfResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteSelfResponseSuccess = (deleteSelfResponse200ApplicationJson | deleteSelfResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteSelfResponse = (deleteSelfResponseSuccess)
 
 export const getDeleteSelfUrl = () => {
-  return `/api/user/self`;
-};
+
+
+
+
+  return `/api/user/self`
+}
 
 /**
  * @summary Delete Self
  */
-export const deleteSelf = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<deleteSelfResponse> => {
-  return customFetch<deleteSelfResponse>(getDeleteSelfUrl(), {
+export const deleteSelf = async ( options?: Parameters<typeof customFetch>[1]): Promise<deleteSelfResponse> => {
+
+  return customFetch<deleteSelfResponse>(getDeleteSelfUrl(),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
+
+
+  }
+);}
+
+
 
 export type getSelfResponse200ApplicationJson = {
-  data: ResponseDtoUserSelfData;
-  status: 200;
-};
+  data: ResponseDtoUserSelfData
+  status: 200
+}
 
 export type getSelfResponse200ApplicationXml = {
-  data: ResponseDtoUserSelfData;
-  status: 200;
-};
+  data: ResponseDtoUserSelfData
+  status: 200
+}
 
-export type getSelfResponseSuccess = (
-  getSelfResponse200ApplicationJson | getSelfResponse200ApplicationXml
-) & {
+export type getSelfResponseSuccess = (getSelfResponse200ApplicationJson | getSelfResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getSelfResponse = getSelfResponseSuccess;
+;
+
+export type getSelfResponse = (getSelfResponseSuccess)
 
 export const getGetSelfUrl = () => {
-  return `/api/user/self`;
-};
+
+
+
+
+  return `/api/user/self`
+}
 
 /**
  * @summary Get Self
  */
-export const getSelf = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getSelfResponse> => {
-  return customFetch<getSelfResponse>(getGetSelfUrl(), {
+export const getSelf = async ( options?: Parameters<typeof customFetch>[1]): Promise<getSelfResponse> => {
+
+  return customFetch<getSelfResponse>(getGetSelfUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type updateSelfResponse200ApplicationJson = {
-  data: ApiResponse;
-  status: 200;
-};
+  data: ApiResponse
+  status: 200
+}
 
 export type updateSelfResponse200ApplicationXml = {
-  data: ApiResponse;
-  status: 200;
-};
+  data: ApiResponse
+  status: 200
+}
 
-export type updateSelfResponseSuccess = (
-  updateSelfResponse200ApplicationJson | updateSelfResponse200ApplicationXml
-) & {
+export type updateSelfResponseSuccess = (updateSelfResponse200ApplicationJson | updateSelfResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type updateSelfResponse = updateSelfResponseSuccess;
+;
+
+export type updateSelfResponse = (updateSelfResponseSuccess)
 
 export const getUpdateSelfUrl = () => {
-  return `/api/user/self`;
-};
+
+
+
+
+  return `/api/user/self`
+}
 
 /**
  * @summary Update Self
  */
-export const updateSelf = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<updateSelfResponse> => {
-  return customFetch<updateSelfResponse>(getUpdateSelfUrl(), {
+export const updateSelf = async ( options?: Parameters<typeof customFetch>[1]): Promise<updateSelfResponse> => {
+
+  return customFetch<updateSelfResponse>(getUpdateSelfUrl(),
+  {
     ...options,
-    method: "PUT",
-  });
-};
+    method: 'PUT'
 
-export type getOwnPurposeObjectionResponse200ApplicationJson = {
-  data: ResponseDtoOwnPurposeObjectionData;
-  status: 200;
-};
 
-export type getOwnPurposeObjectionResponse200ApplicationXml = {
-  data: ResponseDtoOwnPurposeObjectionData;
-  status: 200;
-};
+  }
+);}
 
-export type getOwnPurposeObjectionResponseSuccess = (
-  | getOwnPurposeObjectionResponse200ApplicationJson
-  | getOwnPurposeObjectionResponse200ApplicationXml
-) & {
+
+
+export type getApiUserSelfGroupsResponse200ApplicationJson = {
+  data: ResponseMapStringDtoUserGroupInfo
+  status: 200
+}
+
+export type getApiUserSelfGroupsResponse200ApplicationXml = {
+  data: ResponseMapStringDtoUserGroupInfo
+  status: 200
+}
+
+export type getApiUserSelfGroupsResponseSuccess = (getApiUserSelfGroupsResponse200ApplicationJson | getApiUserSelfGroupsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getOwnPurposeObjectionResponse =
-  getOwnPurposeObjectionResponseSuccess;
+;
+
+export type getApiUserSelfGroupsResponse = (getApiUserSelfGroupsResponseSuccess)
+
+export const getGetApiUserSelfGroupsUrl = () => {
+
+
+
+
+  return `/api/user/self/groups`
+}
+
+/**
+ * @summary Get Api User Self Groups
+ */
+export const getApiUserSelfGroups = async ( options?: Parameters<typeof customFetch>[1]): Promise<getApiUserSelfGroupsResponse> => {
+
+  return customFetch<getApiUserSelfGroupsResponse>(getGetApiUserSelfGroupsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getOwnPurposeObjectionResponse200ApplicationJson = {
+  data: ResponseDtoOwnPurposeObjectionData
+  status: 200
+}
+
+export type getOwnPurposeObjectionResponse200ApplicationXml = {
+  data: ResponseDtoOwnPurposeObjectionData
+  status: 200
+}
+
+export type getOwnPurposeObjectionResponseSuccess = (getOwnPurposeObjectionResponse200ApplicationJson | getOwnPurposeObjectionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getOwnPurposeObjectionResponse = (getOwnPurposeObjectionResponseSuccess)
 
 export const getGetOwnPurposeObjectionUrl = () => {
-  return `/api/user/self/own-purpose-objection`;
-};
+
+
+
+
+  return `/api/user/self/own-purpose-objection`
+}
 
 /**
  * @summary Get Own Purpose Objection
  */
-export const getOwnPurposeObjection = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getOwnPurposeObjectionResponse> => {
-  return customFetch<getOwnPurposeObjectionResponse>(
-    getGetOwnPurposeObjectionUrl(),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getOwnPurposeObjection = async ( options?: Parameters<typeof customFetch>[1]): Promise<getOwnPurposeObjectionResponse> => {
+
+  return customFetch<getOwnPurposeObjectionResponse>(getGetOwnPurposeObjectionUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type setOwnPurposeObjectionResponse200ApplicationJson = {
-  data: ResponseDtoOwnPurposeObjectionData;
-  status: 200;
-};
+  data: ResponseDtoOwnPurposeObjectionData
+  status: 200
+}
 
 export type setOwnPurposeObjectionResponse200ApplicationXml = {
-  data: ResponseDtoOwnPurposeObjectionData;
-  status: 200;
-};
+  data: ResponseDtoOwnPurposeObjectionData
+  status: 200
+}
 
-export type setOwnPurposeObjectionResponseSuccess = (
-  | setOwnPurposeObjectionResponse200ApplicationJson
-  | setOwnPurposeObjectionResponse200ApplicationXml
-) & {
+export type setOwnPurposeObjectionResponseSuccess = (setOwnPurposeObjectionResponse200ApplicationJson | setOwnPurposeObjectionResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type setOwnPurposeObjectionResponse =
-  setOwnPurposeObjectionResponseSuccess;
+;
+
+export type setOwnPurposeObjectionResponse = (setOwnPurposeObjectionResponseSuccess)
 
 export const getSetOwnPurposeObjectionUrl = () => {
-  return `/api/user/self/own-purpose-objection`;
-};
+
+
+
+
+  return `/api/user/self/own-purpose-objection`
+}
 
 /**
  * @summary Set Own Purpose Objection
  */
-export const setOwnPurposeObjection = async (
-  ownPurposeObjectionRequest: OwnPurposeObjectionRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<setOwnPurposeObjectionResponse> => {
-  return customFetch<setOwnPurposeObjectionResponse>(
-    getSetOwnPurposeObjectionUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "PUT",
-        ownPurposeObjectionRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const setOwnPurposeObjection = async (ownPurposeObjectionRequest: OwnPurposeObjectionRequest, options?: Parameters<typeof customFetch>[1]): Promise<setOwnPurposeObjectionResponse> => {
+
+  return customFetch<setOwnPurposeObjectionResponse>(getSetOwnPurposeObjectionUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', ownPurposeObjectionRequest, options?.headers)
+  }
+);}
+
+
 
 export type revokeProviderConsentResponse200ApplicationJson = {
-  data: ResponseDtoMessageResponse;
-  status: 200;
-};
+  data: ResponseDtoMessageResponse
+  status: 200
+}
 
 export type revokeProviderConsentResponse200ApplicationXml = {
-  data: ResponseDtoMessageResponse;
-  status: 200;
-};
+  data: ResponseDtoMessageResponse
+  status: 200
+}
 
-export type revokeProviderConsentResponseSuccess = (
-  | revokeProviderConsentResponse200ApplicationJson
-  | revokeProviderConsentResponse200ApplicationXml
-) & {
+export type revokeProviderConsentResponseSuccess = (revokeProviderConsentResponse200ApplicationJson | revokeProviderConsentResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type revokeProviderConsentResponse =
-  revokeProviderConsentResponseSuccess;
+;
+
+export type revokeProviderConsentResponse = (revokeProviderConsentResponseSuccess)
 
 export const getRevokeProviderConsentUrl = () => {
-  return `/api/user/self/provider-consents`;
-};
+
+
+
+
+  return `/api/user/self/provider-consents`
+}
 
 /**
  * @summary Revoke Provider Consent
  */
-export const revokeProviderConsent = async (
-  providerConsentRevokeRequest: ProviderConsentRevokeRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<revokeProviderConsentResponse> => {
-  return customFetch<revokeProviderConsentResponse>(
-    getRevokeProviderConsentUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "DELETE",
-        providerConsentRevokeRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const revokeProviderConsent = async (providerConsentRevokeRequest: ProviderConsentRevokeRequest, options?: Parameters<typeof customFetch>[1]): Promise<revokeProviderConsentResponse> => {
+
+  return customFetch<revokeProviderConsentResponse>(getRevokeProviderConsentUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('DELETE', providerConsentRevokeRequest, options?.headers)
+  }
+);}
+
+
 
 export type getProviderConsentsResponse200ApplicationJson = {
-  data: ResponseDtoProviderConsentListData;
-  status: 200;
-};
+  data: ResponseDtoProviderConsentListData
+  status: 200
+}
 
 export type getProviderConsentsResponse200ApplicationXml = {
-  data: ResponseDtoProviderConsentListData;
-  status: 200;
-};
+  data: ResponseDtoProviderConsentListData
+  status: 200
+}
 
-export type getProviderConsentsResponseSuccess = (
-  | getProviderConsentsResponse200ApplicationJson
-  | getProviderConsentsResponse200ApplicationXml
-) & {
+export type getProviderConsentsResponseSuccess = (getProviderConsentsResponse200ApplicationJson | getProviderConsentsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getProviderConsentsResponse = getProviderConsentsResponseSuccess;
+;
+
+export type getProviderConsentsResponse = (getProviderConsentsResponseSuccess)
 
 export const getGetProviderConsentsUrl = () => {
-  return `/api/user/self/provider-consents`;
-};
+
+
+
+
+  return `/api/user/self/provider-consents`
+}
 
 /**
  * @summary Get Provider Consents
  */
-export const getProviderConsents = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getProviderConsentsResponse> => {
-  return customFetch<getProviderConsentsResponse>(getGetProviderConsentsUrl(), {
+export const getProviderConsents = async ( options?: Parameters<typeof customFetch>[1]): Promise<getProviderConsentsResponse> => {
+
+  return customFetch<getProviderConsentsResponse>(getGetProviderConsentsUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type grantProviderConsentsResponse200ApplicationJson = {
-  data: ResponseDtoProviderConsentGrantData;
-  status: 200;
-};
+  data: ResponseDtoProviderConsentGrantData
+  status: 200
+}
 
 export type grantProviderConsentsResponse200ApplicationXml = {
-  data: ResponseDtoProviderConsentGrantData;
-  status: 200;
-};
+  data: ResponseDtoProviderConsentGrantData
+  status: 200
+}
 
-export type grantProviderConsentsResponseSuccess = (
-  | grantProviderConsentsResponse200ApplicationJson
-  | grantProviderConsentsResponse200ApplicationXml
-) & {
+export type grantProviderConsentsResponseSuccess = (grantProviderConsentsResponse200ApplicationJson | grantProviderConsentsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type grantProviderConsentsResponse =
-  grantProviderConsentsResponseSuccess;
+;
+
+export type grantProviderConsentsResponse = (grantProviderConsentsResponseSuccess)
 
 export const getGrantProviderConsentsUrl = () => {
-  return `/api/user/self/provider-consents`;
-};
+
+
+
+
+  return `/api/user/self/provider-consents`
+}
 
 /**
  * @summary Grant Provider Consents
  */
-export const grantProviderConsents = async (
-  providerConsentGrantRequest: ProviderConsentGrantRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<grantProviderConsentsResponse> => {
-  return customFetch<grantProviderConsentsResponse>(
-    getGrantProviderConsentsUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions(
-        "POST",
-        providerConsentGrantRequest,
-        options?.headers,
-      ),
-    },
-  );
-};
+export const grantProviderConsents = async (providerConsentGrantRequest: ProviderConsentGrantRequest, options?: Parameters<typeof customFetch>[1]): Promise<grantProviderConsentsResponse> => {
+
+  return customFetch<grantProviderConsentsResponse>(getGrantProviderConsentsUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', providerConsentGrantRequest, options?.headers)
+  }
+);}
+
+
 
 export type getTermsAcceptanceResponse200ApplicationJson = {
-  data: ResponseDtoTermsAcceptanceData;
-  status: 200;
-};
+  data: ResponseDtoTermsAcceptanceData
+  status: 200
+}
 
 export type getTermsAcceptanceResponse200ApplicationXml = {
-  data: ResponseDtoTermsAcceptanceData;
-  status: 200;
-};
+  data: ResponseDtoTermsAcceptanceData
+  status: 200
+}
 
-export type getTermsAcceptanceResponseSuccess = (
-  | getTermsAcceptanceResponse200ApplicationJson
-  | getTermsAcceptanceResponse200ApplicationXml
-) & {
+export type getTermsAcceptanceResponseSuccess = (getTermsAcceptanceResponse200ApplicationJson | getTermsAcceptanceResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getTermsAcceptanceResponse = getTermsAcceptanceResponseSuccess;
+;
+
+export type getTermsAcceptanceResponse = (getTermsAcceptanceResponseSuccess)
 
 export const getGetTermsAcceptanceUrl = () => {
-  return `/api/user/self/terms-acceptance`;
-};
+
+
+
+
+  return `/api/user/self/terms-acceptance`
+}
 
 /**
  * @summary Get Terms Acceptance
  */
-export const getTermsAcceptance = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getTermsAcceptanceResponse> => {
-  return customFetch<getTermsAcceptanceResponse>(getGetTermsAcceptanceUrl(), {
+export const getTermsAcceptance = async ( options?: Parameters<typeof customFetch>[1]): Promise<getTermsAcceptanceResponse> => {
+
+  return customFetch<getTermsAcceptanceResponse>(getGetTermsAcceptanceUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type acceptTermsResponse200ApplicationJson = {
-  data: ResponseDtoTermsAcceptanceData;
-  status: 200;
-};
+  data: ResponseDtoTermsAcceptanceData
+  status: 200
+}
 
 export type acceptTermsResponse200ApplicationXml = {
-  data: ResponseDtoTermsAcceptanceData;
-  status: 200;
-};
+  data: ResponseDtoTermsAcceptanceData
+  status: 200
+}
 
-export type acceptTermsResponseSuccess = (
-  acceptTermsResponse200ApplicationJson | acceptTermsResponse200ApplicationXml
-) & {
+export type acceptTermsResponseSuccess = (acceptTermsResponse200ApplicationJson | acceptTermsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type acceptTermsResponse = acceptTermsResponseSuccess;
+;
+
+export type acceptTermsResponse = (acceptTermsResponseSuccess)
 
 export const getAcceptTermsUrl = () => {
-  return `/api/user/self/terms-acceptance`;
-};
+
+
+
+
+  return `/api/user/self/terms-acceptance`
+}
 
 /**
  * @summary Accept Terms
  */
-export const acceptTerms = async (
-  termsAcceptRequest: TermsAcceptRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<acceptTermsResponse> => {
-  return customFetch<acceptTermsResponse>(getAcceptTermsUrl(), {
+export const acceptTerms = async (termsAcceptRequest: TermsAcceptRequest, options?: Parameters<typeof customFetch>[1]): Promise<acceptTermsResponse> => {
+
+  return customFetch<acceptTermsResponse>(getAcceptTermsUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", termsAcceptRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', termsAcceptRequest, options?.headers)
+  }
+);}
+
+
 
 export type updateTimeoutPreferenceResponse200ApplicationJson = {
-  data: ResponseDtoTimeoutPreferenceData;
-  status: 200;
-};
+  data: ResponseDtoTimeoutPreferenceData
+  status: 200
+}
 
 export type updateTimeoutPreferenceResponse200ApplicationXml = {
-  data: ResponseDtoTimeoutPreferenceData;
-  status: 200;
-};
+  data: ResponseDtoTimeoutPreferenceData
+  status: 200
+}
 
-export type updateTimeoutPreferenceResponseSuccess = (
-  | updateTimeoutPreferenceResponse200ApplicationJson
-  | updateTimeoutPreferenceResponse200ApplicationXml
-) & {
+export type updateTimeoutPreferenceResponseSuccess = (updateTimeoutPreferenceResponse200ApplicationJson | updateTimeoutPreferenceResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type updateTimeoutPreferenceResponse =
-  updateTimeoutPreferenceResponseSuccess;
+;
+
+export type updateTimeoutPreferenceResponse = (updateTimeoutPreferenceResponseSuccess)
 
 export const getUpdateTimeoutPreferenceUrl = () => {
-  return `/api/user/self/timeout`;
-};
+
+
+
+
+  return `/api/user/self/timeout`
+}
 
 /**
  * @summary Update Timeout Preference
  */
-export const updateTimeoutPreference = async (
-  timeoutPreferenceRequest: TimeoutPreferenceRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<updateTimeoutPreferenceResponse> => {
-  return customFetch<updateTimeoutPreferenceResponse>(
-    getUpdateTimeoutPreferenceUrl(),
-    {
-      ...options,
-      ...jsonRequestOptions("PUT", timeoutPreferenceRequest, options?.headers),
-    },
-  );
-};
+export const updateTimeoutPreference = async (timeoutPreferenceRequest: TimeoutPreferenceRequest, options?: Parameters<typeof customFetch>[1]): Promise<updateTimeoutPreferenceResponse> => {
 
-export type updateUserSettingResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
+  return customFetch<updateTimeoutPreferenceResponse>(getUpdateTimeoutPreferenceUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', timeoutPreferenceRequest, options?.headers)
+  }
+);}
 
-export type updateUserSettingResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type updateUserSettingResponseSuccess = (
-  | updateUserSettingResponse200ApplicationJson
-  | updateUserSettingResponse200ApplicationXml
-) & {
+
+export type getLoginSessionsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getLoginSessionsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getLoginSessionsResponseSuccess = (getLoginSessionsResponse200ApplicationJson | getLoginSessionsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type updateUserSettingResponse = updateUserSettingResponseSuccess;
+;
+
+export type getLoginSessionsResponse = (getLoginSessionsResponseSuccess)
+
+export const getGetLoginSessionsUrl = () => {
+
+
+
+
+  return `/api/user/sessions`
+}
+
+/**
+ * @summary Get Login Sessions
+ */
+export const getLoginSessions = async ( options?: Parameters<typeof customFetch>[1]): Promise<getLoginSessionsResponse> => {
+
+  return customFetch<getLoginSessionsResponse>(getGetLoginSessionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type revokeOtherLoginSessionsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type revokeOtherLoginSessionsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type revokeOtherLoginSessionsResponseSuccess = (revokeOtherLoginSessionsResponse200ApplicationJson | revokeOtherLoginSessionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type revokeOtherLoginSessionsResponse = (revokeOtherLoginSessionsResponseSuccess)
+
+export const getRevokeOtherLoginSessionsUrl = () => {
+
+
+
+
+  return `/api/user/sessions/revoke-others`
+}
+
+/**
+ * @summary Revoke Other Login Sessions
+ */
+export const revokeOtherLoginSessions = async ( options?: Parameters<typeof customFetch>[1]): Promise<revokeOtherLoginSessionsResponse> => {
+
+  return customFetch<revokeOtherLoginSessionsResponse>(getRevokeOtherLoginSessionsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type deleteLoginSessionResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteLoginSessionResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteLoginSessionResponseSuccess = (deleteLoginSessionResponse200ApplicationJson | deleteLoginSessionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteLoginSessionResponse = (deleteLoginSessionResponseSuccess)
+
+export const getDeleteLoginSessionUrl = (sid: string,) => {
+
+
+
+
+  return `/api/user/sessions/${sid}`
+}
+
+/**
+ * @summary Delete Login Session
+ */
+export const deleteLoginSession = async (sid: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteLoginSessionResponse> => {
+
+  return customFetch<deleteLoginSessionResponse>(getDeleteLoginSessionUrl(sid),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type updateUserSettingResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type updateUserSettingResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type updateUserSettingResponseSuccess = (updateUserSettingResponse200ApplicationJson | updateUserSettingResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateUserSettingResponse = (updateUserSettingResponseSuccess)
 
 export const getUpdateUserSettingUrl = () => {
-  return `/api/user/setting`;
-};
+
+
+
+
+  return `/api/user/setting`
+}
 
 /**
  * @summary Update User Setting
  */
-export const updateUserSetting = async (
-  updateUserSettingRequest: UpdateUserSettingRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<updateUserSettingResponse> => {
-  return customFetch<updateUserSettingResponse>(getUpdateUserSettingUrl(), {
+export const updateUserSetting = async (updateUserSettingRequest: UpdateUserSettingRequest, options?: Parameters<typeof customFetch>[1]): Promise<updateUserSettingResponse> => {
+
+  return customFetch<updateUserSettingResponse>(getUpdateUserSettingUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", updateUserSettingRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', updateUserSettingRequest, options?.headers)
+  }
+);}
 
-export type requestStripePayResponse200ApplicationJson = {
-  data: ResponseDtoStripePayLinkData;
-  status: 200;
-};
 
-export type requestStripePayResponse200ApplicationXml = {
-  data: ResponseDtoStripePayLinkData;
-  status: 200;
-};
 
-export type requestStripePayResponseSuccess = (
-  | requestStripePayResponse200ApplicationJson
-  | requestStripePayResponse200ApplicationXml
-) & {
+export type putApiUserSettingResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type putApiUserSettingResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type putApiUserSettingResponseSuccess = (putApiUserSettingResponse200ApplicationJson | putApiUserSettingResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type requestStripePayResponse = requestStripePayResponseSuccess;
+;
+
+export type putApiUserSettingResponse = (putApiUserSettingResponseSuccess)
+
+export const getPutApiUserSettingUrl = () => {
+
+
+
+
+  return `/api/user/setting`
+}
+
+/**
+ * @summary Put Api User Setting
+ */
+export const putApiUserSetting = async (updateUserSettingRequest: UpdateUserSettingRequest, options?: Parameters<typeof customFetch>[1]): Promise<putApiUserSettingResponse> => {
+
+  return customFetch<putApiUserSettingResponse>(getPutApiUserSettingUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', updateUserSettingRequest, options?.headers)
+  }
+);}
+
+
+
+export type requestStripeAmountResponse200ApplicationJson = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestStripeAmountResponse200ApplicationXml = {
+  data: ResponseString
+  status: 200
+}
+
+export type requestStripeAmountResponseSuccess = (requestStripeAmountResponse200ApplicationJson | requestStripeAmountResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestStripeAmountResponse = (requestStripeAmountResponseSuccess)
+
+export const getRequestStripeAmountUrl = () => {
+
+
+
+
+  return `/api/user/stripe/amount`
+}
+
+/**
+ * @summary Request Stripe Amount
+ */
+export const requestStripeAmount = async (stripePayRequest: StripePayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestStripeAmountResponse> => {
+
+  return customFetch<requestStripeAmountResponse>(getRequestStripeAmountUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', stripePayRequest, options?.headers)
+  }
+);}
+
+
+
+export type requestStripePayResponse200ApplicationJson = {
+  data: ResponseDtoStripePayLinkData
+  status: 200
+}
+
+export type requestStripePayResponse200ApplicationXml = {
+  data: ResponseDtoStripePayLinkData
+  status: 200
+}
+
+export type requestStripePayResponseSuccess = (requestStripePayResponse200ApplicationJson | requestStripePayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestStripePayResponse = (requestStripePayResponseSuccess)
 
 export const getRequestStripePayUrl = () => {
-  return `/api/user/stripe/pay`;
-};
+
+
+
+
+  return `/api/user/stripe/pay`
+}
 
 /**
  * @summary Request Stripe Pay
  */
-export const requestStripePay = async (
-  stripePayRequest: StripePayRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<requestStripePayResponse> => {
-  return customFetch<requestStripePayResponse>(getRequestStripePayUrl(), {
+export const requestStripePay = async (stripePayRequest: StripePayRequest, options?: Parameters<typeof customFetch>[1]): Promise<requestStripePayResponse> => {
+
+  return customFetch<requestStripePayResponse>(getRequestStripePayUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", stripePayRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', stripePayRequest, options?.headers)
+  }
+);}
+
+
 
 export type generateAccessTokenResponse200ApplicationJson = {
-  data: ResponseString;
-  status: 200;
-};
+  data: ResponseString
+  status: 200
+}
 
 export type generateAccessTokenResponse200ApplicationXml = {
-  data: ResponseString;
-  status: 200;
-};
+  data: ResponseString
+  status: 200
+}
 
-export type generateAccessTokenResponseSuccess = (
-  | generateAccessTokenResponse200ApplicationJson
-  | generateAccessTokenResponse200ApplicationXml
-) & {
+export type generateAccessTokenResponseSuccess = (generateAccessTokenResponse200ApplicationJson | generateAccessTokenResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type generateAccessTokenResponse = generateAccessTokenResponseSuccess;
+;
+
+export type generateAccessTokenResponse = (generateAccessTokenResponseSuccess)
 
 export const getGenerateAccessTokenUrl = () => {
-  return `/api/user/token`;
-};
+
+
+
+
+  return `/api/user/token`
+}
 
 /**
  * @summary Generate Access Token
  */
-export const generateAccessToken = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<generateAccessTokenResponse> => {
-  return customFetch<generateAccessTokenResponse>(getGenerateAccessTokenUrl(), {
+export const generateAccessToken = async ( options?: Parameters<typeof customFetch>[1]): Promise<generateAccessTokenResponse> => {
+
+  return customFetch<generateAccessTokenResponse>(getGenerateAccessTokenUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type topUpResponse200ApplicationJson = {
-  data: ResponseInt;
-  status: 200;
-};
 
-export type topUpResponse200ApplicationXml = {
-  data: ResponseInt;
-  status: 200;
-};
+  }
+);}
 
-export type topUpResponseSuccess = (
-  topUpResponse200ApplicationJson | topUpResponse200ApplicationXml
-) & {
+
+
+export type getAllTopUpsResponse200ApplicationJson = {
+  data: ResponseDtoPageDataModelTopUp
+  status: 200
+}
+
+export type getAllTopUpsResponse200ApplicationXml = {
+  data: ResponseDtoPageDataModelTopUp
+  status: 200
+}
+
+export type getAllTopUpsResponseSuccess = (getAllTopUpsResponse200ApplicationJson | getAllTopUpsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type topUpResponse = topUpResponseSuccess;
+;
+
+export type getAllTopUpsResponse = (getAllTopUpsResponseSuccess)
+
+export const getGetAllTopUpsUrl = (params?: GetAllTopUpsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/user/topup?${stringifiedParams}` : `/api/user/topup`
+}
+
+/**
+ * @summary Get All Top Ups
+ */
+export const getAllTopUps = async (params?: GetAllTopUpsParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllTopUpsResponse> => {
+
+  return customFetch<getAllTopUpsResponse>(getGetAllTopUpsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type topUpResponse200ApplicationJson = {
+  data: ResponseInt
+  status: 200
+}
+
+export type topUpResponse200ApplicationXml = {
+  data: ResponseInt
+  status: 200
+}
+
+export type topUpResponseSuccess = (topUpResponse200ApplicationJson | topUpResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type topUpResponse = (topUpResponseSuccess)
 
 export const getTopUpUrl = () => {
-  return `/api/user/topup`;
-};
+
+
+
+
+  return `/api/user/topup`
+}
 
 /**
  * @summary Top Up
  */
-export const topUp = async (
-  topUpRequest: TopUpRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<topUpResponse> => {
-  return customFetch<topUpResponse>(getTopUpUrl(), {
+export const topUp = async (topUpRequest: TopUpRequest, options?: Parameters<typeof customFetch>[1]): Promise<topUpResponse> => {
+
+  return customFetch<topUpResponse>(getTopUpUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", topUpRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', topUpRequest, options?.headers)
+  }
+);}
 
-export type getTopUpInfoResponse200ApplicationJson = {
-  data: ResponseDtoTopUpInfoData;
-  status: 200;
-};
 
-export type getTopUpInfoResponse200ApplicationXml = {
-  data: ResponseDtoTopUpInfoData;
-  status: 200;
-};
 
-export type getTopUpInfoResponseSuccess = (
-  getTopUpInfoResponse200ApplicationJson | getTopUpInfoResponse200ApplicationXml
-) & {
+export type adminCompleteTopUpResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminCompleteTopUpResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminCompleteTopUpResponseSuccess = (adminCompleteTopUpResponse200ApplicationJson | adminCompleteTopUpResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getTopUpInfoResponse = getTopUpInfoResponseSuccess;
+;
+
+export type adminCompleteTopUpResponse = (adminCompleteTopUpResponseSuccess)
+
+export const getAdminCompleteTopUpUrl = () => {
+
+
+
+
+  return `/api/user/topup/complete`
+}
+
+/**
+ * @summary Admin Complete Top Up
+ */
+export const adminCompleteTopUp = async (adminCompleteTopupRequest: AdminCompleteTopupRequest, options?: Parameters<typeof customFetch>[1]): Promise<adminCompleteTopUpResponse> => {
+
+  return customFetch<adminCompleteTopUpResponse>(getAdminCompleteTopUpUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', adminCompleteTopupRequest, options?.headers)
+  }
+);}
+
+
+
+export type getTopUpInfoResponse200ApplicationJson = {
+  data: ResponseDtoTopUpInfoData
+  status: 200
+}
+
+export type getTopUpInfoResponse200ApplicationXml = {
+  data: ResponseDtoTopUpInfoData
+  status: 200
+}
+
+export type getTopUpInfoResponseSuccess = (getTopUpInfoResponse200ApplicationJson | getTopUpInfoResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getTopUpInfoResponse = (getTopUpInfoResponseSuccess)
 
 export const getGetTopUpInfoUrl = () => {
-  return `/api/user/topup/info`;
-};
+
+
+
+
+  return `/api/user/topup/info`
+}
 
 /**
  * @summary Get Top Up Info
  */
-export const getTopUpInfo = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getTopUpInfoResponse> => {
-  return customFetch<getTopUpInfoResponse>(getGetTopUpInfoUrl(), {
+export const getTopUpInfo = async ( options?: Parameters<typeof customFetch>[1]): Promise<getTopUpInfoResponse> => {
+
+  return customFetch<getTopUpInfoResponse>(getGetTopUpInfoUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type getUserTopUpsResponse200ApplicationJson = {
-  data: ResponseDtoPageDataModelTopUp;
-  status: 200;
-};
+  data: ResponseDtoPageDataModelTopUp
+  status: 200
+}
 
 export type getUserTopUpsResponse200ApplicationXml = {
-  data: ResponseDtoPageDataModelTopUp;
-  status: 200;
-};
+  data: ResponseDtoPageDataModelTopUp
+  status: 200
+}
 
-export type getUserTopUpsResponseSuccess = (
-  | getUserTopUpsResponse200ApplicationJson
-  | getUserTopUpsResponse200ApplicationXml
-) & {
+export type getUserTopUpsResponseSuccess = (getUserTopUpsResponse200ApplicationJson | getUserTopUpsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getUserTopUpsResponse = getUserTopUpsResponseSuccess;
+;
 
-export const getGetUserTopUpsUrl = (params?: GetUserTopUpsParams) => {
+export type getUserTopUpsResponse = (getUserTopUpsResponseSuccess)
+
+export const getGetUserTopUpsUrl = (params?: GetUserTopUpsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/user/topup/self?${stringifiedParams}`
-    : `/api/user/topup/self`;
-};
+  return stringifiedParams.length > 0 ? `/api/user/topup/self?${stringifiedParams}` : `/api/user/topup/self`
+}
 
 /**
  * @summary Get User Top Ups
  */
-export const getUserTopUps = async (
-  params?: GetUserTopUpsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getUserTopUpsResponse> => {
-  return customFetch<getUserTopUpsResponse>(getGetUserTopUpsUrl(params), {
+export const getUserTopUps = async (params?: GetUserTopUpsParams, options?: Parameters<typeof customFetch>[1]): Promise<getUserTopUpsResponse> => {
+
+  return customFetch<getUserTopUpsResponse>(getGetUserTopUpsUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type sendEmailVerificationResponse200ApplicationJson = {
-  data: MessageResponse;
-  status: 200;
-};
 
-export type sendEmailVerificationResponse200ApplicationXml = {
-  data: MessageResponse;
-  status: 200;
-};
+  }
+);}
 
-export type sendEmailVerificationResponseSuccess = (
-  | sendEmailVerificationResponse200ApplicationJson
-  | sendEmailVerificationResponse200ApplicationXml
-) & {
+
+
+export type requestWaffoPancakeAmountResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type requestWaffoPancakeAmountResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type requestWaffoPancakeAmountResponseSuccess = (requestWaffoPancakeAmountResponse200ApplicationJson | requestWaffoPancakeAmountResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type sendEmailVerificationResponse =
-  sendEmailVerificationResponseSuccess;
+;
 
-export const getSendEmailVerificationUrl = (
-  params?: SendEmailVerificationParams,
-) => {
+export type requestWaffoPancakeAmountResponse = (requestWaffoPancakeAmountResponseSuccess)
+
+export const getRequestWaffoPancakeAmountUrl = () => {
+
+
+
+
+  return `/api/user/waffo-pancake/amount`
+}
+
+/**
+ * @summary Request Waffo Pancake Amount
+ */
+export const requestWaffoPancakeAmount = async ( options?: Parameters<typeof customFetch>[1]): Promise<requestWaffoPancakeAmountResponse> => {
+
+  return customFetch<requestWaffoPancakeAmountResponse>(getRequestWaffoPancakeAmountUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type requestWaffoPancakePayResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type requestWaffoPancakePayResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type requestWaffoPancakePayResponseSuccess = (requestWaffoPancakePayResponse200ApplicationJson | requestWaffoPancakePayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestWaffoPancakePayResponse = (requestWaffoPancakePayResponseSuccess)
+
+export const getRequestWaffoPancakePayUrl = () => {
+
+
+
+
+  return `/api/user/waffo-pancake/pay`
+}
+
+/**
+ * @summary Request Waffo Pancake Pay
+ */
+export const requestWaffoPancakePay = async ( options?: Parameters<typeof customFetch>[1]): Promise<requestWaffoPancakePayResponse> => {
+
+  return customFetch<requestWaffoPancakePayResponse>(getRequestWaffoPancakePayUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type requestWaffoAmountResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type requestWaffoAmountResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type requestWaffoAmountResponseSuccess = (requestWaffoAmountResponse200ApplicationJson | requestWaffoAmountResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestWaffoAmountResponse = (requestWaffoAmountResponseSuccess)
+
+export const getRequestWaffoAmountUrl = () => {
+
+
+
+
+  return `/api/user/waffo/amount`
+}
+
+/**
+ * @summary Request Waffo Amount
+ */
+export const requestWaffoAmount = async ( options?: Parameters<typeof customFetch>[1]): Promise<requestWaffoAmountResponse> => {
+
+  return customFetch<requestWaffoAmountResponse>(getRequestWaffoAmountUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type requestWaffoPayResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type requestWaffoPayResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type requestWaffoPayResponseSuccess = (requestWaffoPayResponse200ApplicationJson | requestWaffoPayResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type requestWaffoPayResponse = (requestWaffoPayResponseSuccess)
+
+export const getRequestWaffoPayUrl = () => {
+
+
+
+
+  return `/api/user/waffo/pay`
+}
+
+/**
+ * @summary Request Waffo Pay
+ */
+export const requestWaffoPay = async ( options?: Parameters<typeof customFetch>[1]): Promise<requestWaffoPayResponse> => {
+
+  return customFetch<requestWaffoPayResponse>(getRequestWaffoPayUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type deleteUserResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteUserResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type deleteUserResponseSuccess = (deleteUserResponse200ApplicationJson | deleteUserResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteUserResponse = (deleteUserResponseSuccess)
+
+export const getDeleteUserUrl = (id: string,) => {
+
+
+
+
+  return `/api/user/${id}`
+}
+
+/**
+ * @summary Delete User
+ */
+export const deleteUser = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteUserResponse> => {
+
+  return customFetch<deleteUserResponse>(getDeleteUserUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getUserResponse200ApplicationJson = {
+  data: ResponseModelUser
+  status: 200
+}
+
+export type getUserResponse200ApplicationXml = {
+  data: ResponseModelUser
+  status: 200
+}
+
+export type getUserResponseSuccess = (getUserResponse200ApplicationJson | getUserResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getUserResponse = (getUserResponseSuccess)
+
+export const getGetUserUrl = (id: string,) => {
+
+
+
+
+  return `/api/user/${id}`
+}
+
+/**
+ * @summary Get User
+ */
+export const getUser = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getUserResponse> => {
+
+  return customFetch<getUserResponse>(getGetUserUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type adminDisable2FAResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type adminDisable2FAResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type adminDisable2FAResponseSuccess = (adminDisable2FAResponse200ApplicationJson | adminDisable2FAResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminDisable2FAResponse = (adminDisable2FAResponseSuccess)
+
+export const getAdminDisable2FAUrl = (id: string,) => {
+
+
+
+
+  return `/api/user/${id}/2fa`
+}
+
+/**
+ * @summary Admin Disable2 F A
+ */
+export const adminDisable2FA = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<adminDisable2FAResponse> => {
+
+  return customFetch<adminDisable2FAResponse>(getAdminDisable2FAUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type adminClearUserBindingResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminClearUserBindingResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type adminClearUserBindingResponseSuccess = (adminClearUserBindingResponse200ApplicationJson | adminClearUserBindingResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminClearUserBindingResponse = (adminClearUserBindingResponseSuccess)
+
+export const getAdminClearUserBindingUrl = (id: string,
+    bindingType: string,) => {
+
+
+
+
+  return `/api/user/${id}/bindings/${bindingType}`
+}
+
+/**
+ * @summary Admin Clear User Binding
+ */
+export const adminClearUserBinding = async (id: string,
+    bindingType: string, options?: Parameters<typeof customFetch>[1]): Promise<adminClearUserBindingResponse> => {
+
+  return customFetch<adminClearUserBindingResponse>(getAdminClearUserBindingUrl(id,bindingType),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getUserBotViewResponse200ApplicationJson = {
+  data: ResponseDtoUserBotViewData
+  status: 200
+}
+
+export type getUserBotViewResponse200ApplicationXml = {
+  data: ResponseDtoUserBotViewData
+  status: 200
+}
+
+export type getUserBotViewResponseSuccess = (getUserBotViewResponse200ApplicationJson | getUserBotViewResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getUserBotViewResponse = (getUserBotViewResponseSuccess)
+
+export const getGetUserBotViewUrl = (id: string,) => {
+
+
+
+
+  return `/api/user/${id}/bot_view`
+}
+
+/**
+ * @summary Get User Bot View
+ */
+export const getUserBotView = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getUserBotViewResponse> => {
+
+  return customFetch<getUserBotViewResponse>(getGetUserBotViewUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getUserOAuthBindingsByAdminResponse200ApplicationJson = {
+  data: ResponseArrayDtoUserOAuthBindingResponse
+  status: 200
+}
+
+export type getUserOAuthBindingsByAdminResponse200ApplicationXml = {
+  data: ResponseArrayDtoUserOAuthBindingResponse
+  status: 200
+}
+
+export type getUserOAuthBindingsByAdminResponseSuccess = (getUserOAuthBindingsByAdminResponse200ApplicationJson | getUserOAuthBindingsByAdminResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getUserOAuthBindingsByAdminResponse = (getUserOAuthBindingsByAdminResponseSuccess)
+
+export const getGetUserOAuthBindingsByAdminUrl = (id: string,) => {
+
+
+
+
+  return `/api/user/${id}/oauth/bindings`
+}
+
+/**
+ * @summary Get User O Auth Bindings By Admin
+ */
+export const getUserOAuthBindingsByAdmin = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getUserOAuthBindingsByAdminResponse> => {
+
+  return customFetch<getUserOAuthBindingsByAdminResponse>(getGetUserOAuthBindingsByAdminUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type unbindCustomOAuthByAdminResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type unbindCustomOAuthByAdminResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type unbindCustomOAuthByAdminResponseSuccess = (unbindCustomOAuthByAdminResponse200ApplicationJson | unbindCustomOAuthByAdminResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type unbindCustomOAuthByAdminResponse = (unbindCustomOAuthByAdminResponseSuccess)
+
+export const getUnbindCustomOAuthByAdminUrl = (id: string,
+    providerId: string,) => {
+
+
+
+
+  return `/api/user/${id}/oauth/bindings/${providerId}`
+}
+
+/**
+ * @summary Unbind Custom O Auth By Admin
+ */
+export const unbindCustomOAuthByAdmin = async (id: string,
+    providerId: string, options?: Parameters<typeof customFetch>[1]): Promise<unbindCustomOAuthByAdminResponse> => {
+
+  return customFetch<unbindCustomOAuthByAdminResponse>(getUnbindCustomOAuthByAdminUrl(id,providerId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type adminResetPasskeyResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type adminResetPasskeyResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type adminResetPasskeyResponseSuccess = (adminResetPasskeyResponse200ApplicationJson | adminResetPasskeyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type adminResetPasskeyResponse = (adminResetPasskeyResponseSuccess)
+
+export const getAdminResetPasskeyUrl = (id: string,) => {
+
+
+
+
+  return `/api/user/${id}/reset_passkey`
+}
+
+/**
+ * @summary Admin Reset Passkey
+ */
+export const adminResetPasskey = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<adminResetPasskeyResponse> => {
+
+  return customFetch<adminResetPasskeyResponse>(getAdminResetPasskeyUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getAllVendorsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getAllVendorsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getAllVendorsResponseSuccess = (getAllVendorsResponse200ApplicationJson | getAllVendorsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getAllVendorsResponse = (getAllVendorsResponseSuccess)
+
+export const getGetAllVendorsUrl = (params?: GetAllVendorsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/verification?${stringifiedParams}`
-    : `/api/verification`;
+  return stringifiedParams.length > 0 ? `/api/vendors/?${stringifiedParams}` : `/api/vendors/`
+}
+
+/**
+ * @summary Get All Vendors
+ */
+export const getAllVendors = async (params?: GetAllVendorsParams, options?: Parameters<typeof customFetch>[1]): Promise<getAllVendorsResponse> => {
+
+  return customFetch<getAllVendorsResponse>(getGetAllVendorsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type createVendorMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createVendorMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type createVendorMetaResponseSuccess = (createVendorMetaResponse200ApplicationJson | createVendorMetaResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type createVendorMetaResponse = (createVendorMetaResponseSuccess)
+
+export const getCreateVendorMetaUrl = () => {
+
+
+
+
+  return `/api/vendors/`
+}
+
+/**
+ * @summary Create Vendor Meta
+ */
+export const createVendorMeta = async ( options?: Parameters<typeof customFetch>[1]): Promise<createVendorMetaResponse> => {
+
+  return customFetch<createVendorMetaResponse>(getCreateVendorMetaUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type updateVendorMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type updateVendorMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type updateVendorMetaResponseSuccess = (updateVendorMetaResponse200ApplicationJson | updateVendorMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type updateVendorMetaResponse = (updateVendorMetaResponseSuccess)
+
+export const getUpdateVendorMetaUrl = () => {
+
+
+
+
+  return `/api/vendors/`
+}
+
+/**
+ * @summary Update Vendor Meta
+ */
+export const updateVendorMeta = async ( options?: Parameters<typeof customFetch>[1]): Promise<updateVendorMetaResponse> => {
+
+  return customFetch<updateVendorMetaResponse>(getUpdateVendorMetaUrl(),
+  {
+    ...options,
+    method: 'PUT'
+
+
+  }
+);}
+
+
+
+export type applyVendorOperationResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type applyVendorOperationResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type applyVendorOperationResponseSuccess = (applyVendorOperationResponse200ApplicationJson | applyVendorOperationResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type applyVendorOperationResponse = (applyVendorOperationResponseSuccess)
+
+export const getApplyVendorOperationUrl = () => {
+
+
+
+
+  return `/api/vendors/operations`
+}
+
+/**
+ * @summary Apply Vendor Operation
+ */
+export const applyVendorOperation = async ( options?: Parameters<typeof customFetch>[1]): Promise<applyVendorOperationResponse> => {
+
+  return customFetch<applyVendorOperationResponse>(getApplyVendorOperationUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type previewVendorOperationResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type previewVendorOperationResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type previewVendorOperationResponseSuccess = (previewVendorOperationResponse200ApplicationJson | previewVendorOperationResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type previewVendorOperationResponse = (previewVendorOperationResponseSuccess)
+
+export const getPreviewVendorOperationUrl = () => {
+
+
+
+
+  return `/api/vendors/operations/preview`
+}
+
+/**
+ * @summary Preview Vendor Operation
+ */
+export const previewVendorOperation = async ( options?: Parameters<typeof customFetch>[1]): Promise<previewVendorOperationResponse> => {
+
+  return customFetch<previewVendorOperationResponse>(getPreviewVendorOperationUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type searchVendorsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type searchVendorsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type searchVendorsResponseSuccess = (searchVendorsResponse200ApplicationJson | searchVendorsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type searchVendorsResponse = (searchVendorsResponseSuccess)
+
+export const getSearchVendorsUrl = (params?: SearchVendorsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/vendors/search?${stringifiedParams}` : `/api/vendors/search`
+}
+
+/**
+ * @summary Search Vendors
+ */
+export const searchVendors = async (params?: SearchVendorsParams, options?: Parameters<typeof customFetch>[1]): Promise<searchVendorsResponse> => {
+
+  return customFetch<searchVendorsResponse>(getSearchVendorsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type deleteVendorMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteVendorMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type deleteVendorMetaResponseSuccess = (deleteVendorMetaResponse200ApplicationJson | deleteVendorMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteVendorMetaResponse = (deleteVendorMetaResponseSuccess)
+
+export const getDeleteVendorMetaUrl = (id: string,) => {
+
+
+
+
+  return `/api/vendors/${id}`
+}
+
+/**
+ * @summary Delete Vendor Meta
+ */
+export const deleteVendorMeta = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteVendorMetaResponse> => {
+
+  return customFetch<deleteVendorMetaResponse>(getDeleteVendorMetaUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getVendorMetaResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getVendorMetaResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type getVendorMetaResponseSuccess = (getVendorMetaResponse200ApplicationJson | getVendorMetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getVendorMetaResponse = (getVendorMetaResponseSuccess)
+
+export const getGetVendorMetaUrl = (id: string,) => {
+
+
+
+
+  return `/api/vendors/${id}`
+}
+
+/**
+ * @summary Get Vendor Meta
+ */
+export const getVendorMeta = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getVendorMetaResponse> => {
+
+  return customFetch<getVendorMetaResponse>(getGetVendorMetaUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type sendEmailVerificationResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type sendEmailVerificationResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type sendEmailVerificationResponseSuccess = (sendEmailVerificationResponse200ApplicationJson | sendEmailVerificationResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type sendEmailVerificationResponse = (sendEmailVerificationResponseSuccess)
+
+export const getSendEmailVerificationUrl = (params?: SendEmailVerificationParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/verification?${stringifiedParams}` : `/api/verification`
+}
 
 /**
  * @summary Send Email Verification
  */
-export const sendEmailVerification = async (
-  params?: SendEmailVerificationParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<sendEmailVerificationResponse> => {
-  return customFetch<sendEmailVerificationResponse>(
-    getSendEmailVerificationUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const sendEmailVerification = async (params?: SendEmailVerificationParams, options?: Parameters<typeof customFetch>[1]): Promise<sendEmailVerificationResponse> => {
+
+  return customFetch<sendEmailVerificationResponse>(getSendEmailVerificationUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
 
 export type universalVerifyResponse200ApplicationJson = {
-  data: ResponseDtoSecurityProof;
-  status: 200;
-};
+  data: ResponseDtoSecurityProof
+  status: 200
+}
 
 export type universalVerifyResponse200ApplicationXml = {
-  data: ResponseDtoSecurityProof;
-  status: 200;
-};
+  data: ResponseDtoSecurityProof
+  status: 200
+}
 
-export type universalVerifyResponseSuccess = (
-  | universalVerifyResponse200ApplicationJson
-  | universalVerifyResponse200ApplicationXml
-) & {
+export type universalVerifyResponseSuccess = (universalVerifyResponse200ApplicationJson | universalVerifyResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type universalVerifyResponse = universalVerifyResponseSuccess;
+;
+
+export type universalVerifyResponse = (universalVerifyResponseSuccess)
 
 export const getUniversalVerifyUrl = () => {
-  return `/api/verify`;
-};
+
+
+
+
+  return `/api/verify`
+}
 
 /**
  * @summary Universal Verify
  */
-export const universalVerify = async (
-  universalVerifyRequest: UniversalVerifyRequest,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<universalVerifyResponse> => {
-  return customFetch<universalVerifyResponse>(getUniversalVerifyUrl(), {
+export const universalVerify = async (universalVerifyRequest: UniversalVerifyRequest, options?: Parameters<typeof customFetch>[1]): Promise<universalVerifyResponse> => {
+
+  return customFetch<universalVerifyResponse>(getUniversalVerifyUrl(),
+  {
     ...options,
-    ...jsonRequestOptions("POST", universalVerifyRequest, options?.headers),
-  });
-};
+    ...jsonRequestOptions('POST', universalVerifyRequest, options?.headers)
+  }
+);}
+
+
 
 export type getVerificationMethodsResponse200ApplicationJson = {
-  data: ResponseDtoVerificationRequirements;
-  status: 200;
-};
+  data: ResponseDtoVerificationRequirements
+  status: 200
+}
 
 export type getVerificationMethodsResponse200ApplicationXml = {
-  data: ResponseDtoVerificationRequirements;
-  status: 200;
-};
+  data: ResponseDtoVerificationRequirements
+  status: 200
+}
 
-export type getVerificationMethodsResponseSuccess = (
-  | getVerificationMethodsResponse200ApplicationJson
-  | getVerificationMethodsResponse200ApplicationXml
-) & {
+export type getVerificationMethodsResponseSuccess = (getVerificationMethodsResponse200ApplicationJson | getVerificationMethodsResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getVerificationMethodsResponse =
-  getVerificationMethodsResponseSuccess;
+;
 
-export const getGetVerificationMethodsUrl = (
-  params: GetVerificationMethodsParams,
-) => {
+export type getVerificationMethodsResponse = (getVerificationMethodsResponseSuccess)
+
+export const getGetVerificationMethodsUrl = (params: GetVerificationMethodsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/verify/methods?${stringifiedParams}`
-    : `/api/verify/methods`;
-};
+  return stringifiedParams.length > 0 ? `/api/verify/methods?${stringifiedParams}` : `/api/verify/methods`
+}
 
 /**
  * @summary Get Verification Methods
  */
-export const getVerificationMethods = async (
-  params: GetVerificationMethodsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getVerificationMethodsResponse> => {
-  return customFetch<getVerificationMethodsResponse>(
-    getGetVerificationMethodsUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
+export const getVerificationMethods = async (params: GetVerificationMethodsParams, options?: Parameters<typeof customFetch>[1]): Promise<getVerificationMethodsResponse> => {
 
-export type getSubscriptionResponse200ApplicationJson = {
-  data: OpenAISubscriptionResponse;
-  status: 200;
-};
+  return customFetch<getVerificationMethodsResponse>(getGetVerificationMethodsUrl(params),
+  {
+    ...options,
+    method: 'GET'
 
-export type getSubscriptionResponse200ApplicationXml = {
-  data: OpenAISubscriptionResponse;
-  status: 200;
-};
 
-export type getSubscriptionResponseSuccess = (
-  | getSubscriptionResponse200ApplicationJson
-  | getSubscriptionResponse200ApplicationXml
-) & {
+  }
+);}
+
+
+
+export type waffoPancakeWebhookResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type waffoPancakeWebhookResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type waffoPancakeWebhookResponseSuccess = (waffoPancakeWebhookResponse200ApplicationJson | waffoPancakeWebhookResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getSubscriptionResponse = getSubscriptionResponseSuccess;
+;
+
+export type waffoPancakeWebhookResponse = (waffoPancakeWebhookResponseSuccess)
+
+export const getWaffoPancakeWebhookUrl = (env: string,) => {
+
+
+
+
+  return `/api/waffo-pancake/webhook/${env}`
+}
+
+/**
+ * @summary Waffo Pancake Webhook
+ */
+export const waffoPancakeWebhook = async (env: string, options?: Parameters<typeof customFetch>[1]): Promise<waffoPancakeWebhookResponse> => {
+
+  return customFetch<waffoPancakeWebhookResponse>(getWaffoPancakeWebhookUrl(env),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type waffoWebhookResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type waffoWebhookResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type waffoWebhookResponseSuccess = (waffoWebhookResponse200ApplicationJson | waffoWebhookResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type waffoWebhookResponse = (waffoWebhookResponseSuccess)
+
+export const getWaffoWebhookUrl = () => {
+
+
+
+
+  return `/api/waffo/webhook`
+}
+
+/**
+ * @summary Waffo Webhook
+ */
+export const waffoWebhook = async ( options?: Parameters<typeof customFetch>[1]): Promise<waffoWebhookResponse> => {
+
+  return customFetch<waffoWebhookResponse>(getWaffoWebhookUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getSubscriptionResponse200ApplicationJson = {
+  data: OpenAISubscriptionResponse
+  status: 200
+}
+
+export type getSubscriptionResponse200ApplicationXml = {
+  data: OpenAISubscriptionResponse
+  status: 200
+}
+
+export type getSubscriptionResponseSuccess = (getSubscriptionResponse200ApplicationJson | getSubscriptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getSubscriptionResponse = (getSubscriptionResponseSuccess)
 
 export const getGetSubscriptionUrl = () => {
-  return `/dashboard/billing/subscription`;
-};
+
+
+
+
+  return `/dashboard/billing/subscription`
+}
 
 /**
  * @summary Get Subscription
  */
-export const getSubscription = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getSubscriptionResponse> => {
-  return customFetch<getSubscriptionResponse>(getGetSubscriptionUrl(), {
+export const getSubscription = async ( options?: Parameters<typeof customFetch>[1]): Promise<getSubscriptionResponse> => {
+
+  return customFetch<getSubscriptionResponse>(getGetSubscriptionUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export type playgroundResponse200ApplicationJson = {
-  data: ChatCompletionResponse;
-  status: 200;
-};
 
-export type playgroundResponse200ApplicationXml = {
-  data: ChatCompletionResponse;
-  status: 200;
-};
+  }
+);}
 
-export type playgroundResponseSuccess = (
-  playgroundResponse200ApplicationJson | playgroundResponse200ApplicationXml
-) & {
+
+
+export type getUsageResponse200ApplicationJson = {
+  data: OpenAIUsageResponse
+  status: 200
+}
+
+export type getUsageResponse200ApplicationXml = {
+  data: OpenAIUsageResponse
+  status: 200
+}
+
+export type getUsageResponseSuccess = (getUsageResponse200ApplicationJson | getUsageResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type playgroundResponse = playgroundResponseSuccess;
+;
+
+export type getUsageResponse = (getUsageResponseSuccess)
+
+export const getGetUsageUrl = () => {
+
+
+
+
+  return `/dashboard/billing/usage`
+}
+
+/**
+ * @summary Get Usage
+ */
+export const getUsage = async ( options?: Parameters<typeof customFetch>[1]): Promise<getUsageResponse> => {
+
+  return customFetch<getUsageResponse>(getGetUsageUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type postMjInsightFaceSwapResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjInsightFaceSwapResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjInsightFaceSwapResponseSuccess = (postMjInsightFaceSwapResponse200ApplicationJson | postMjInsightFaceSwapResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjInsightFaceSwapResponse = (postMjInsightFaceSwapResponseSuccess)
+
+export const getPostMjInsightFaceSwapUrl = () => {
+
+
+
+
+  return `/mj/insight-face/swap`
+}
+
+/**
+ * @summary Post Mj Insight Face Swap
+ */
+export const postMjInsightFaceSwap = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjInsightFaceSwapResponse> => {
+
+  return customFetch<postMjInsightFaceSwapResponse>(getPostMjInsightFaceSwapUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjNotifyResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjNotifyResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjNotifyResponseSuccess = (postMjNotifyResponse200ApplicationJson | postMjNotifyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjNotifyResponse = (postMjNotifyResponseSuccess)
+
+export const getPostMjNotifyUrl = () => {
+
+
+
+
+  return `/mj/notify`
+}
+
+/**
+ * @summary Post Mj Notify
+ */
+export const postMjNotify = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjNotifyResponse> => {
+
+  return customFetch<postMjNotifyResponse>(getPostMjNotifyUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayMidjourneyResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type relayMidjourneyResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type relayMidjourneyResponseSuccess = (relayMidjourneyResponse200ApplicationJson | relayMidjourneyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayMidjourneyResponse = (relayMidjourneyResponseSuccess)
+
+export const getRelayMidjourneyUrl = () => {
+
+
+
+
+  return `/mj/submit/action`
+}
+
+/**
+ * @summary Relay Midjourney
+ */
+export const relayMidjourney = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayMidjourneyResponse> => {
+
+  return customFetch<relayMidjourneyResponse>(getRelayMidjourneyUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitBlendResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitBlendResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitBlendResponseSuccess = (postMjSubmitBlendResponse200ApplicationJson | postMjSubmitBlendResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitBlendResponse = (postMjSubmitBlendResponseSuccess)
+
+export const getPostMjSubmitBlendUrl = () => {
+
+
+
+
+  return `/mj/submit/blend`
+}
+
+/**
+ * @summary Post Mj Submit Blend
+ */
+export const postMjSubmitBlend = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitBlendResponse> => {
+
+  return customFetch<postMjSubmitBlendResponse>(getPostMjSubmitBlendUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitChangeResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitChangeResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitChangeResponseSuccess = (postMjSubmitChangeResponse200ApplicationJson | postMjSubmitChangeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitChangeResponse = (postMjSubmitChangeResponseSuccess)
+
+export const getPostMjSubmitChangeUrl = () => {
+
+
+
+
+  return `/mj/submit/change`
+}
+
+/**
+ * @summary Post Mj Submit Change
+ */
+export const postMjSubmitChange = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitChangeResponse> => {
+
+  return customFetch<postMjSubmitChangeResponse>(getPostMjSubmitChangeUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitDescribeResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitDescribeResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitDescribeResponseSuccess = (postMjSubmitDescribeResponse200ApplicationJson | postMjSubmitDescribeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitDescribeResponse = (postMjSubmitDescribeResponseSuccess)
+
+export const getPostMjSubmitDescribeUrl = () => {
+
+
+
+
+  return `/mj/submit/describe`
+}
+
+/**
+ * @summary Post Mj Submit Describe
+ */
+export const postMjSubmitDescribe = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitDescribeResponse> => {
+
+  return customFetch<postMjSubmitDescribeResponse>(getPostMjSubmitDescribeUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitEditsResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitEditsResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitEditsResponseSuccess = (postMjSubmitEditsResponse200ApplicationJson | postMjSubmitEditsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitEditsResponse = (postMjSubmitEditsResponseSuccess)
+
+export const getPostMjSubmitEditsUrl = () => {
+
+
+
+
+  return `/mj/submit/edits`
+}
+
+/**
+ * @summary Post Mj Submit Edits
+ */
+export const postMjSubmitEdits = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitEditsResponse> => {
+
+  return customFetch<postMjSubmitEditsResponse>(getPostMjSubmitEditsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitImagineResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitImagineResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitImagineResponseSuccess = (postMjSubmitImagineResponse200ApplicationJson | postMjSubmitImagineResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitImagineResponse = (postMjSubmitImagineResponseSuccess)
+
+export const getPostMjSubmitImagineUrl = () => {
+
+
+
+
+  return `/mj/submit/imagine`
+}
+
+/**
+ * @summary Post Mj Submit Imagine
+ */
+export const postMjSubmitImagine = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitImagineResponse> => {
+
+  return customFetch<postMjSubmitImagineResponse>(getPostMjSubmitImagineUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitModalResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitModalResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitModalResponseSuccess = (postMjSubmitModalResponse200ApplicationJson | postMjSubmitModalResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitModalResponse = (postMjSubmitModalResponseSuccess)
+
+export const getPostMjSubmitModalUrl = () => {
+
+
+
+
+  return `/mj/submit/modal`
+}
+
+/**
+ * @summary Post Mj Submit Modal
+ */
+export const postMjSubmitModal = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitModalResponse> => {
+
+  return customFetch<postMjSubmitModalResponse>(getPostMjSubmitModalUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitShortenResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitShortenResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitShortenResponseSuccess = (postMjSubmitShortenResponse200ApplicationJson | postMjSubmitShortenResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitShortenResponse = (postMjSubmitShortenResponseSuccess)
+
+export const getPostMjSubmitShortenUrl = () => {
+
+
+
+
+  return `/mj/submit/shorten`
+}
+
+/**
+ * @summary Post Mj Submit Shorten
+ */
+export const postMjSubmitShorten = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitShortenResponse> => {
+
+  return customFetch<postMjSubmitShortenResponse>(getPostMjSubmitShortenUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitSimpleChangeResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitSimpleChangeResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitSimpleChangeResponseSuccess = (postMjSubmitSimpleChangeResponse200ApplicationJson | postMjSubmitSimpleChangeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitSimpleChangeResponse = (postMjSubmitSimpleChangeResponseSuccess)
+
+export const getPostMjSubmitSimpleChangeUrl = () => {
+
+
+
+
+  return `/mj/submit/simple-change`
+}
+
+/**
+ * @summary Post Mj Submit Simple Change
+ */
+export const postMjSubmitSimpleChange = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitSimpleChangeResponse> => {
+
+  return customFetch<postMjSubmitSimpleChangeResponse>(getPostMjSubmitSimpleChangeUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitUploadDiscordImagesResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitUploadDiscordImagesResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitUploadDiscordImagesResponseSuccess = (postMjSubmitUploadDiscordImagesResponse200ApplicationJson | postMjSubmitUploadDiscordImagesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitUploadDiscordImagesResponse = (postMjSubmitUploadDiscordImagesResponseSuccess)
+
+export const getPostMjSubmitUploadDiscordImagesUrl = () => {
+
+
+
+
+  return `/mj/submit/upload-discord-images`
+}
+
+/**
+ * @summary Post Mj Submit Upload Discord Images
+ */
+export const postMjSubmitUploadDiscordImages = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitUploadDiscordImagesResponse> => {
+
+  return customFetch<postMjSubmitUploadDiscordImagesResponse>(getPostMjSubmitUploadDiscordImagesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjSubmitVideoResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitVideoResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjSubmitVideoResponseSuccess = (postMjSubmitVideoResponse200ApplicationJson | postMjSubmitVideoResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjSubmitVideoResponse = (postMjSubmitVideoResponseSuccess)
+
+export const getPostMjSubmitVideoUrl = () => {
+
+
+
+
+  return `/mj/submit/video`
+}
+
+/**
+ * @summary Post Mj Submit Video
+ */
+export const postMjSubmitVideo = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjSubmitVideoResponse> => {
+
+  return customFetch<postMjSubmitVideoResponse>(getPostMjSubmitVideoUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postMjTaskListByConditionResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjTaskListByConditionResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postMjTaskListByConditionResponseSuccess = (postMjTaskListByConditionResponse200ApplicationJson | postMjTaskListByConditionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postMjTaskListByConditionResponse = (postMjTaskListByConditionResponseSuccess)
+
+export const getPostMjTaskListByConditionUrl = () => {
+
+
+
+
+  return `/mj/task/list-by-condition`
+}
+
+/**
+ * @summary Post Mj Task List By Condition
+ */
+export const postMjTaskListByCondition = async ( options?: Parameters<typeof customFetch>[1]): Promise<postMjTaskListByConditionResponse> => {
+
+  return customFetch<postMjTaskListByConditionResponse>(getPostMjTaskListByConditionUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getMjTaskIdFetchResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type getMjTaskIdFetchResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type getMjTaskIdFetchResponseSuccess = (getMjTaskIdFetchResponse200ApplicationJson | getMjTaskIdFetchResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getMjTaskIdFetchResponse = (getMjTaskIdFetchResponseSuccess)
+
+export const getGetMjTaskIdFetchUrl = (id: string,) => {
+
+
+
+
+  return `/mj/task/${id}/fetch`
+}
+
+/**
+ * @summary Get Mj Task Id Fetch
+ */
+export const getMjTaskIdFetch = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getMjTaskIdFetchResponse> => {
+
+  return customFetch<getMjTaskIdFetchResponse>(getGetMjTaskIdFetchUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getMjTaskIdImageSeedResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type getMjTaskIdImageSeedResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type getMjTaskIdImageSeedResponseSuccess = (getMjTaskIdImageSeedResponse200ApplicationJson | getMjTaskIdImageSeedResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getMjTaskIdImageSeedResponse = (getMjTaskIdImageSeedResponseSuccess)
+
+export const getGetMjTaskIdImageSeedUrl = (id: string,) => {
+
+
+
+
+  return `/mj/task/${id}/image-seed`
+}
+
+/**
+ * @summary Get Mj Task Id Image Seed
+ */
+export const getMjTaskIdImageSeed = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getMjTaskIdImageSeedResponse> => {
+
+  return customFetch<getMjTaskIdImageSeedResponse>(getGetMjTaskIdImageSeedUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type playgroundResponse200ApplicationJson = {
+  data: ChatCompletionResponse
+  status: 200
+}
+
+export type playgroundResponse200ApplicationXml = {
+  data: ChatCompletionResponse
+  status: 200
+}
+
+export type playgroundResponseSuccess = (playgroundResponse200ApplicationJson | playgroundResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type playgroundResponse = (playgroundResponseSuccess)
 
 export const getPlaygroundUrl = () => {
-  return `/pg/chat/completions`;
-};
+
+
+
+
+  return `/pg/chat/completions`
+}
 
 /**
  * @summary Playground
  */
-export const playground = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<playgroundResponse> => {
-  return customFetch<playgroundResponse>(getPlaygroundUrl(), {
+export const playground = async ( options?: Parameters<typeof customFetch>[1]): Promise<playgroundResponse> => {
+
+  return customFetch<playgroundResponse>(getPlaygroundUrl(),
+  {
     ...options,
-    method: "POST",
-  });
-};
+    method: 'POST'
 
-export type postV1VideoGenerationsResponse200ApplicationJson = {
-  data: TaskResponseDoc;
-  status: 200;
-};
 
-export type postV1VideoGenerationsResponse200ApplicationXml = {
-  data: TaskResponseDoc;
-  status: 200;
-};
+  }
+);}
 
-export type postV1VideoGenerationsResponseSuccess = (
-  | postV1VideoGenerationsResponse200ApplicationJson
-  | postV1VideoGenerationsResponse200ApplicationXml
-) & {
+
+
+export type relayAlphaSearchResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type relayAlphaSearchResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type relayAlphaSearchResponseSuccess = (relayAlphaSearchResponse200ApplicationJson | relayAlphaSearchResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type postV1VideoGenerationsResponse =
-  postV1VideoGenerationsResponseSuccess;
+;
+
+export type relayAlphaSearchResponse = (relayAlphaSearchResponseSuccess)
+
+export const getRelayAlphaSearchUrl = () => {
+
+
+
+
+  return `/v1/alpha/search`
+}
+
+/**
+ * @summary Relay Alpha Search
+ */
+export const relayAlphaSearch = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayAlphaSearchResponse> => {
+
+  return customFetch<relayAlphaSearchResponse>(getRelayAlphaSearchUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayAudioSpeechResponse200ApplicationJson = {
+  data: MessageResponse
+  status: 200
+}
+
+export type relayAudioSpeechResponse200ApplicationXml = {
+  data: MessageResponse
+  status: 200
+}
+
+export type relayAudioSpeechResponseSuccess = (relayAudioSpeechResponse200ApplicationJson | relayAudioSpeechResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayAudioSpeechResponse = (relayAudioSpeechResponseSuccess)
+
+export const getRelayAudioSpeechUrl = () => {
+
+
+
+
+  return `/v1/audio/speech`
+}
+
+/**
+ * @summary Relay Audio Speech
+ */
+export const relayAudioSpeech = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayAudioSpeechResponse> => {
+
+  return customFetch<relayAudioSpeechResponse>(getRelayAudioSpeechUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayAudioTranscriptionsResponse200ApplicationJson = {
+  data: AudioTranscriptionResponse
+  status: 200
+}
+
+export type relayAudioTranscriptionsResponse200ApplicationXml = {
+  data: AudioTranscriptionResponse
+  status: 200
+}
+
+export type relayAudioTranscriptionsResponseSuccess = (relayAudioTranscriptionsResponse200ApplicationJson | relayAudioTranscriptionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayAudioTranscriptionsResponse = (relayAudioTranscriptionsResponseSuccess)
+
+export const getRelayAudioTranscriptionsUrl = () => {
+
+
+
+
+  return `/v1/audio/transcriptions`
+}
+
+/**
+ * @summary Relay Audio Transcriptions
+ */
+export const relayAudioTranscriptions = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayAudioTranscriptionsResponse> => {
+
+  return customFetch<relayAudioTranscriptionsResponse>(getRelayAudioTranscriptionsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayAudioTranslationsResponse200ApplicationJson = {
+  data: AudioTranscriptionResponse
+  status: 200
+}
+
+export type relayAudioTranslationsResponse200ApplicationXml = {
+  data: AudioTranscriptionResponse
+  status: 200
+}
+
+export type relayAudioTranslationsResponseSuccess = (relayAudioTranslationsResponse200ApplicationJson | relayAudioTranslationsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayAudioTranslationsResponse = (relayAudioTranslationsResponseSuccess)
+
+export const getRelayAudioTranslationsUrl = () => {
+
+
+
+
+  return `/v1/audio/translations`
+}
+
+/**
+ * @summary Relay Audio Translations
+ */
+export const relayAudioTranslations = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayAudioTranslationsResponse> => {
+
+  return customFetch<relayAudioTranslationsResponse>(getRelayAudioTranslationsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayChatCompletionsResponse200ApplicationJson = {
+  data: ChatCompletionResponse
+  status: 200
+}
+
+export type relayChatCompletionsResponse200ApplicationXml = {
+  data: ChatCompletionResponse
+  status: 200
+}
+
+export type relayChatCompletionsResponseSuccess = (relayChatCompletionsResponse200ApplicationJson | relayChatCompletionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayChatCompletionsResponse = (relayChatCompletionsResponseSuccess)
+
+export const getRelayChatCompletionsUrl = () => {
+
+
+
+
+  return `/v1/chat/completions`
+}
+
+/**
+ * @summary Relay Chat Completions
+ */
+export const relayChatCompletions = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayChatCompletionsResponse> => {
+
+  return customFetch<relayChatCompletionsResponse>(getRelayChatCompletionsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayCompletionsResponse200ApplicationJson = {
+  data: CompletionResponse
+  status: 200
+}
+
+export type relayCompletionsResponse200ApplicationXml = {
+  data: CompletionResponse
+  status: 200
+}
+
+export type relayCompletionsResponseSuccess = (relayCompletionsResponse200ApplicationJson | relayCompletionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayCompletionsResponse = (relayCompletionsResponseSuccess)
+
+export const getRelayCompletionsUrl = () => {
+
+
+
+
+  return `/v1/completions`
+}
+
+/**
+ * @summary Relay Completions
+ */
+export const relayCompletions = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayCompletionsResponse> => {
+
+  return customFetch<relayCompletionsResponse>(getRelayCompletionsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getV1DashboardBillingSubscriptionResponse200ApplicationJson = {
+  data: OpenAISubscriptionResponse
+  status: 200
+}
+
+export type getV1DashboardBillingSubscriptionResponse200ApplicationXml = {
+  data: OpenAISubscriptionResponse
+  status: 200
+}
+
+export type getV1DashboardBillingSubscriptionResponseSuccess = (getV1DashboardBillingSubscriptionResponse200ApplicationJson | getV1DashboardBillingSubscriptionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getV1DashboardBillingSubscriptionResponse = (getV1DashboardBillingSubscriptionResponseSuccess)
+
+export const getGetV1DashboardBillingSubscriptionUrl = () => {
+
+
+
+
+  return `/v1/dashboard/billing/subscription`
+}
+
+/**
+ * @summary Get V1 Dashboard Billing Subscription
+ */
+export const getV1DashboardBillingSubscription = async ( options?: Parameters<typeof customFetch>[1]): Promise<getV1DashboardBillingSubscriptionResponse> => {
+
+  return customFetch<getV1DashboardBillingSubscriptionResponse>(getGetV1DashboardBillingSubscriptionUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getV1DashboardBillingUsageResponse200ApplicationJson = {
+  data: OpenAIUsageResponse
+  status: 200
+}
+
+export type getV1DashboardBillingUsageResponse200ApplicationXml = {
+  data: OpenAIUsageResponse
+  status: 200
+}
+
+export type getV1DashboardBillingUsageResponseSuccess = (getV1DashboardBillingUsageResponse200ApplicationJson | getV1DashboardBillingUsageResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getV1DashboardBillingUsageResponse = (getV1DashboardBillingUsageResponseSuccess)
+
+export const getGetV1DashboardBillingUsageUrl = () => {
+
+
+
+
+  return `/v1/dashboard/billing/usage`
+}
+
+/**
+ * @summary Get V1 Dashboard Billing Usage
+ */
+export const getV1DashboardBillingUsage = async ( options?: Parameters<typeof customFetch>[1]): Promise<getV1DashboardBillingUsageResponse> => {
+
+  return customFetch<getV1DashboardBillingUsageResponse>(getGetV1DashboardBillingUsageUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type relayDecisionsResponse200ApplicationJson = {
+  data: DecisionsResponse
+  status: 200
+}
+
+export type relayDecisionsResponse200ApplicationXml = {
+  data: DecisionsResponse
+  status: 200
+}
+
+export type relayDecisionsResponseSuccess = (relayDecisionsResponse200ApplicationJson | relayDecisionsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayDecisionsResponse = (relayDecisionsResponseSuccess)
+
+export const getRelayDecisionsUrl = () => {
+
+
+
+
+  return `/v1/decisions`
+}
+
+/**
+ * @summary Relay Decisions
+ */
+export const relayDecisions = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayDecisionsResponse> => {
+
+  return customFetch<relayDecisionsResponse>(getRelayDecisionsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayEditsResponse200ApplicationJson = {
+  data: ImageGenerationResponse
+  status: 200
+}
+
+export type relayEditsResponse200ApplicationXml = {
+  data: ImageGenerationResponse
+  status: 200
+}
+
+export type relayEditsResponseSuccess = (relayEditsResponse200ApplicationJson | relayEditsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayEditsResponse = (relayEditsResponseSuccess)
+
+export const getRelayEditsUrl = () => {
+
+
+
+
+  return `/v1/edits`
+}
+
+/**
+ * @summary Relay Edits
+ */
+export const relayEdits = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayEditsResponse> => {
+
+  return customFetch<relayEditsResponse>(getRelayEditsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayEmbeddingsResponse200ApplicationJson = {
+  data: EmbeddingResponse
+  status: 200
+}
+
+export type relayEmbeddingsResponse200ApplicationXml = {
+  data: EmbeddingResponse
+  status: 200
+}
+
+export type relayEmbeddingsResponseSuccess = (relayEmbeddingsResponse200ApplicationJson | relayEmbeddingsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayEmbeddingsResponse = (relayEmbeddingsResponseSuccess)
+
+export const getRelayEmbeddingsUrl = () => {
+
+
+
+
+  return `/v1/embeddings`
+}
+
+/**
+ * @summary Relay Embeddings
+ */
+export const relayEmbeddings = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayEmbeddingsResponse> => {
+
+  return customFetch<relayEmbeddingsResponse>(getRelayEmbeddingsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayEngineEmbeddingsResponse200ApplicationJson = {
+  data: EmbeddingResponse
+  status: 200
+}
+
+export type relayEngineEmbeddingsResponse200ApplicationXml = {
+  data: EmbeddingResponse
+  status: 200
+}
+
+export type relayEngineEmbeddingsResponseSuccess = (relayEngineEmbeddingsResponse200ApplicationJson | relayEngineEmbeddingsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayEngineEmbeddingsResponse = (relayEngineEmbeddingsResponseSuccess)
+
+export const getRelayEngineEmbeddingsUrl = (model: string,) => {
+
+
+
+
+  return `/v1/engines/${model}/embeddings`
+}
+
+/**
+ * @summary Relay Engine Embeddings
+ */
+export const relayEngineEmbeddings = async (model: string, options?: Parameters<typeof customFetch>[1]): Promise<relayEngineEmbeddingsResponse> => {
+
+  return customFetch<relayEngineEmbeddingsResponse>(getRelayEngineEmbeddingsUrl(model),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getV1FilesResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FilesResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FilesResponseSuccess = (getV1FilesResponse200ApplicationJson | getV1FilesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getV1FilesResponse = (getV1FilesResponseSuccess)
+
+export const getGetV1FilesUrl = () => {
+
+
+
+
+  return `/v1/files`
+}
+
+/**
+ * @summary Get V1 Files
+ */
+export const getV1Files = async ( options?: Parameters<typeof customFetch>[1]): Promise<getV1FilesResponse> => {
+
+  return customFetch<getV1FilesResponse>(getGetV1FilesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type postV1FilesResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type postV1FilesResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type postV1FilesResponseSuccess = (postV1FilesResponse200ApplicationJson | postV1FilesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postV1FilesResponse = (postV1FilesResponseSuccess)
+
+export const getPostV1FilesUrl = () => {
+
+
+
+
+  return `/v1/files`
+}
+
+/**
+ * @summary Post V1 Files
+ */
+export const postV1Files = async ( options?: Parameters<typeof customFetch>[1]): Promise<postV1FilesResponse> => {
+
+  return customFetch<postV1FilesResponse>(getPostV1FilesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type deleteV1FilesIdResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type deleteV1FilesIdResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type deleteV1FilesIdResponseSuccess = (deleteV1FilesIdResponse200ApplicationJson | deleteV1FilesIdResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteV1FilesIdResponse = (deleteV1FilesIdResponseSuccess)
+
+export const getDeleteV1FilesIdUrl = (id: string,) => {
+
+
+
+
+  return `/v1/files/${id}`
+}
+
+/**
+ * @summary Delete V1 Files Id
+ */
+export const deleteV1FilesId = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteV1FilesIdResponse> => {
+
+  return customFetch<deleteV1FilesIdResponse>(getDeleteV1FilesIdUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getV1FilesIdContentResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FilesIdContentResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FilesIdContentResponseSuccess = (getV1FilesIdContentResponse200ApplicationJson | getV1FilesIdContentResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getV1FilesIdContentResponse = (getV1FilesIdContentResponseSuccess)
+
+export const getGetV1FilesIdContentUrl = (id: string,) => {
+
+
+
+
+  return `/v1/files/${id}/content`
+}
+
+/**
+ * @summary Get V1 Files Id Content
+ */
+export const getV1FilesIdContent = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getV1FilesIdContentResponse> => {
+
+  return customFetch<getV1FilesIdContentResponse>(getGetV1FilesIdContentUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getV1FineTunesResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FineTunesResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FineTunesResponseSuccess = (getV1FineTunesResponse200ApplicationJson | getV1FineTunesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getV1FineTunesResponse = (getV1FineTunesResponseSuccess)
+
+export const getGetV1FineTunesUrl = () => {
+
+
+
+
+  return `/v1/fine-tunes`
+}
+
+/**
+ * @summary Get V1 Fine Tunes
+ */
+export const getV1FineTunes = async ( options?: Parameters<typeof customFetch>[1]): Promise<getV1FineTunesResponse> => {
+
+  return customFetch<getV1FineTunesResponse>(getGetV1FineTunesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type postV1FineTunesResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type postV1FineTunesResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type postV1FineTunesResponseSuccess = (postV1FineTunesResponse200ApplicationJson | postV1FineTunesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postV1FineTunesResponse = (postV1FineTunesResponseSuccess)
+
+export const getPostV1FineTunesUrl = () => {
+
+
+
+
+  return `/v1/fine-tunes`
+}
+
+/**
+ * @summary Post V1 Fine Tunes
+ */
+export const postV1FineTunes = async ( options?: Parameters<typeof customFetch>[1]): Promise<postV1FineTunesResponse> => {
+
+  return customFetch<postV1FineTunesResponse>(getPostV1FineTunesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getV1FineTunesIdResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FineTunesIdResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FineTunesIdResponseSuccess = (getV1FineTunesIdResponse200ApplicationJson | getV1FineTunesIdResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getV1FineTunesIdResponse = (getV1FineTunesIdResponseSuccess)
+
+export const getGetV1FineTunesIdUrl = (id: string,) => {
+
+
+
+
+  return `/v1/fine-tunes/${id}`
+}
+
+/**
+ * @summary Get V1 Fine Tunes Id
+ */
+export const getV1FineTunesId = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getV1FineTunesIdResponse> => {
+
+  return customFetch<getV1FineTunesIdResponse>(getGetV1FineTunesIdUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type postV1FineTunesIdCancelResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type postV1FineTunesIdCancelResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type postV1FineTunesIdCancelResponseSuccess = (postV1FineTunesIdCancelResponse200ApplicationJson | postV1FineTunesIdCancelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postV1FineTunesIdCancelResponse = (postV1FineTunesIdCancelResponseSuccess)
+
+export const getPostV1FineTunesIdCancelUrl = (id: string,) => {
+
+
+
+
+  return `/v1/fine-tunes/${id}/cancel`
+}
+
+/**
+ * @summary Post V1 Fine Tunes Id Cancel
+ */
+export const postV1FineTunesIdCancel = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<postV1FineTunesIdCancelResponse> => {
+
+  return customFetch<postV1FineTunesIdCancelResponse>(getPostV1FineTunesIdCancelUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getV1FineTunesIdEventsResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FineTunesIdEventsResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type getV1FineTunesIdEventsResponseSuccess = (getV1FineTunesIdEventsResponse200ApplicationJson | getV1FineTunesIdEventsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getV1FineTunesIdEventsResponse = (getV1FineTunesIdEventsResponseSuccess)
+
+export const getGetV1FineTunesIdEventsUrl = (id: string,) => {
+
+
+
+
+  return `/v1/fine-tunes/${id}/events`
+}
+
+/**
+ * @summary Get V1 Fine Tunes Id Events
+ */
+export const getV1FineTunesIdEvents = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<getV1FineTunesIdEventsResponse> => {
+
+  return customFetch<getV1FineTunesIdEventsResponse>(getGetV1FineTunesIdEventsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type relayNotImplementedResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type relayNotImplementedResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type relayNotImplementedResponseSuccess = (relayNotImplementedResponse200ApplicationJson | relayNotImplementedResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayNotImplementedResponse = (relayNotImplementedResponseSuccess)
+
+export const getRelayNotImplementedUrl = () => {
+
+
+
+
+  return `/v1/images/variations`
+}
+
+/**
+ * @summary Relay Not Implemented
+ */
+export const relayNotImplemented = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayNotImplementedResponse> => {
+
+  return customFetch<relayNotImplementedResponse>(getRelayNotImplementedUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayMessagesResponse200ApplicationJson = {
+  data: ClaudeMessageResponse
+  status: 200
+}
+
+export type relayMessagesResponse200ApplicationXml = {
+  data: ClaudeMessageResponse
+  status: 200
+}
+
+export type relayMessagesResponseSuccess = (relayMessagesResponse200ApplicationJson | relayMessagesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayMessagesResponse = (relayMessagesResponseSuccess)
+
+export const getRelayMessagesUrl = () => {
+
+
+
+
+  return `/v1/messages`
+}
+
+/**
+ * @summary Relay Messages
+ */
+export const relayMessages = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayMessagesResponse> => {
+
+  return customFetch<relayMessagesResponse>(getRelayMessagesUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type countClaudeTokensResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type countClaudeTokensResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type countClaudeTokensResponseSuccess = (countClaudeTokensResponse200ApplicationJson | countClaudeTokensResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type countClaudeTokensResponse = (countClaudeTokensResponseSuccess)
+
+export const getCountClaudeTokensUrl = () => {
+
+
+
+
+  return `/v1/messages/count_tokens`
+}
+
+/**
+ * @summary Count Claude Tokens
+ */
+export const countClaudeTokens = async ( options?: Parameters<typeof customFetch>[1]): Promise<countClaudeTokensResponse> => {
+
+  return customFetch<countClaudeTokensResponse>(getCountClaudeTokensUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type listModelInfoResponse200ApplicationJson = {
+  data: LiteLLMModelInfoList
+  status: 200
+}
+
+export type listModelInfoResponse200ApplicationXml = {
+  data: LiteLLMModelInfoList
+  status: 200
+}
+
+export type listModelInfoResponseSuccess = (listModelInfoResponse200ApplicationJson | listModelInfoResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type listModelInfoResponse = (listModelInfoResponseSuccess)
+
+export const getListModelInfoUrl = () => {
+
+
+
+
+  return `/v1/model/info`
+}
+
+/**
+ * @summary List Model Info
+ */
+export const listModelInfo = async ( options?: Parameters<typeof customFetch>[1]): Promise<listModelInfoResponse> => {
+
+  return customFetch<listModelInfoResponse>(getListModelInfoUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type relayListModelsResponse200ApplicationJson = {
+  data: OpenAIModelList
+  status: 200
+}
+
+export type relayListModelsResponse200ApplicationXml = {
+  data: OpenAIModelList
+  status: 200
+}
+
+export type relayListModelsResponseSuccess = (relayListModelsResponse200ApplicationJson | relayListModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayListModelsResponse = (relayListModelsResponseSuccess)
+
+export const getRelayListModelsUrl = () => {
+
+
+
+
+  return `/v1/models`
+}
+
+/**
+ * @summary Relay List Models
+ */
+export const relayListModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayListModelsResponse> => {
+
+  return customFetch<relayListModelsResponse>(getRelayListModelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type relayGeminiModelResponse200ApplicationJson = {
+  data: ChatCompletionResponse
+  status: 200
+}
+
+export type relayGeminiModelResponse200ApplicationXml = {
+  data: ChatCompletionResponse
+  status: 200
+}
+
+export type relayGeminiModelResponseSuccess = (relayGeminiModelResponse200ApplicationJson | relayGeminiModelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayGeminiModelResponse = (relayGeminiModelResponseSuccess)
+
+export const getRelayGeminiModelUrl = () => {
+
+
+
+
+  return `/v1/models/*path`
+}
+
+/**
+ * @summary Relay Gemini Model
+ */
+export const relayGeminiModel = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayGeminiModelResponse> => {
+
+  return customFetch<relayGeminiModelResponse>(getRelayGeminiModelUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type deleteV1ModelsModelResponse200ApplicationJson = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type deleteV1ModelsModelResponse200ApplicationXml = {
+  data: RelayNotImplementedError
+  status: 200
+}
+
+export type deleteV1ModelsModelResponseSuccess = (deleteV1ModelsModelResponse200ApplicationJson | deleteV1ModelsModelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type deleteV1ModelsModelResponse = (deleteV1ModelsModelResponseSuccess)
+
+export const getDeleteV1ModelsModelUrl = (model: string,) => {
+
+
+
+
+  return `/v1/models/${model}`
+}
+
+/**
+ * @summary Delete V1 Models Model
+ */
+export const deleteV1ModelsModel = async (model: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteV1ModelsModelResponse> => {
+
+  return customFetch<deleteV1ModelsModelResponse>(getDeleteV1ModelsModelUrl(model),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type relayRetrieveModelResponse200ApplicationJson = {
+  data: OpenAIModels
+  status: 200
+}
+
+export type relayRetrieveModelResponse200ApplicationXml = {
+  data: OpenAIModels
+  status: 200
+}
+
+export type relayRetrieveModelResponseSuccess = (relayRetrieveModelResponse200ApplicationJson | relayRetrieveModelResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayRetrieveModelResponse = (relayRetrieveModelResponseSuccess)
+
+export const getRelayRetrieveModelUrl = (model: string,) => {
+
+
+
+
+  return `/v1/models/${model}`
+}
+
+/**
+ * @summary Relay Retrieve Model
+ */
+export const relayRetrieveModel = async (model: string, options?: Parameters<typeof customFetch>[1]): Promise<relayRetrieveModelResponse> => {
+
+  return customFetch<relayRetrieveModelResponse>(getRelayRetrieveModelUrl(model),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type relayModerationsResponse200ApplicationJson = {
+  data: ModerationResponse
+  status: 200
+}
+
+export type relayModerationsResponse200ApplicationXml = {
+  data: ModerationResponse
+  status: 200
+}
+
+export type relayModerationsResponseSuccess = (relayModerationsResponse200ApplicationJson | relayModerationsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayModerationsResponse = (relayModerationsResponseSuccess)
+
+export const getRelayModerationsUrl = () => {
+
+
+
+
+  return `/v1/moderations`
+}
+
+/**
+ * @summary Relay Moderations
+ */
+export const relayModerations = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayModerationsResponse> => {
+
+  return customFetch<relayModerationsResponse>(getRelayModerationsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayRerankResponse200ApplicationJson = {
+  data: RerankResponse
+  status: 200
+}
+
+export type relayRerankResponse200ApplicationXml = {
+  data: RerankResponse
+  status: 200
+}
+
+export type relayRerankResponseSuccess = (relayRerankResponse200ApplicationJson | relayRerankResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayRerankResponse = (relayRerankResponseSuccess)
+
+export const getRelayRerankUrl = () => {
+
+
+
+
+  return `/v1/rerank`
+}
+
+/**
+ * @summary Relay Rerank
+ */
+export const relayRerank = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayRerankResponse> => {
+
+  return customFetch<relayRerankResponse>(getRelayRerankUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayResponsesCompactResponse200ApplicationJson = {
+  data: ResponsesAPIResponse
+  status: 200
+}
+
+export type relayResponsesCompactResponse200ApplicationXml = {
+  data: ResponsesAPIResponse
+  status: 200
+}
+
+export type relayResponsesCompactResponseSuccess = (relayResponsesCompactResponse200ApplicationJson | relayResponsesCompactResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayResponsesCompactResponse = (relayResponsesCompactResponseSuccess)
+
+export const getRelayResponsesCompactUrl = () => {
+
+
+
+
+  return `/v1/responses/compact`
+}
+
+/**
+ * @summary Relay Responses Compact
+ */
+export const relayResponsesCompact = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayResponsesCompactResponse> => {
+
+  return customFetch<relayResponsesCompactResponse>(getRelayResponsesCompactUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postV1VideoGenerationsResponse200ApplicationJson = {
+  data: TaskResponseDoc
+  status: 200
+}
+
+export type postV1VideoGenerationsResponse200ApplicationXml = {
+  data: TaskResponseDoc
+  status: 200
+}
+
+export type postV1VideoGenerationsResponseSuccess = (postV1VideoGenerationsResponse200ApplicationJson | postV1VideoGenerationsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postV1VideoGenerationsResponse = (postV1VideoGenerationsResponseSuccess)
 
 export const getPostV1VideoGenerationsUrl = () => {
-  return `/v1/video/generations`;
-};
+
+
+
+
+  return `/v1/video/generations`
+}
 
 /**
  * @summary Post V1 Video Generations
  */
-export const postV1VideoGenerations = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<postV1VideoGenerationsResponse> => {
-  return customFetch<postV1VideoGenerationsResponse>(
-    getPostV1VideoGenerationsUrl(),
-    {
-      ...options,
-      method: "POST",
-    },
-  );
-};
+export const postV1VideoGenerations = async ( options?: Parameters<typeof customFetch>[1]): Promise<postV1VideoGenerationsResponse> => {
+
+  return customFetch<postV1VideoGenerationsResponse>(getPostV1VideoGenerationsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
 
 export type getV1VideoGenerationsTaskIdResponse200ApplicationJson = {
-  data: TaskResponseDoc;
-  status: 200;
-};
+  data: TaskResponseDoc
+  status: 200
+}
 
 export type getV1VideoGenerationsTaskIdResponse200ApplicationXml = {
-  data: TaskResponseDoc;
-  status: 200;
-};
+  data: TaskResponseDoc
+  status: 200
+}
 
-export type getV1VideoGenerationsTaskIdResponseSuccess = (
-  | getV1VideoGenerationsTaskIdResponse200ApplicationJson
-  | getV1VideoGenerationsTaskIdResponse200ApplicationXml
-) & {
+export type getV1VideoGenerationsTaskIdResponseSuccess = (getV1VideoGenerationsTaskIdResponse200ApplicationJson | getV1VideoGenerationsTaskIdResponse200ApplicationXml) & {
   headers: Headers;
 };
-export type getV1VideoGenerationsTaskIdResponse =
-  getV1VideoGenerationsTaskIdResponseSuccess;
+;
 
-export const getGetV1VideoGenerationsTaskIdUrl = (taskId: string) => {
-  return `/v1/video/generations/${taskId}`;
-};
+export type getV1VideoGenerationsTaskIdResponse = (getV1VideoGenerationsTaskIdResponseSuccess)
+
+export const getGetV1VideoGenerationsTaskIdUrl = (taskId: string,) => {
+
+
+
+
+  return `/v1/video/generations/${taskId}`
+}
 
 /**
  * @summary Relay Task Fetch
  */
-export const getV1VideoGenerationsTaskId = async (
-  taskId: string,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getV1VideoGenerationsTaskIdResponse> => {
-  return customFetch<getV1VideoGenerationsTaskIdResponse>(
-    getGetV1VideoGenerationsTaskIdUrl(taskId),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
+export const getV1VideoGenerationsTaskId = async (taskId: string, options?: Parameters<typeof customFetch>[1]): Promise<getV1VideoGenerationsTaskIdResponse> => {
+
+  return customFetch<getV1VideoGenerationsTaskIdResponse>(getGetV1VideoGenerationsTaskIdUrl(taskId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type postV1VideosVideoIdRemixResponse200ApplicationJson = {
+  data: TaskResponseDoc
+  status: 200
+}
+
+export type postV1VideosVideoIdRemixResponse200ApplicationXml = {
+  data: TaskResponseDoc
+  status: 200
+}
+
+export type postV1VideosVideoIdRemixResponseSuccess = (postV1VideosVideoIdRemixResponse200ApplicationJson | postV1VideosVideoIdRemixResponse200ApplicationXml) & {
+  headers: Headers;
 };
+;
+
+export type postV1VideosVideoIdRemixResponse = (postV1VideosVideoIdRemixResponseSuccess)
+
+export const getPostV1VideosVideoIdRemixUrl = (videoId: string,) => {
+
+
+
+
+  return `/v1/videos/${videoId}/remix`
+}
+
+/**
+ * @summary Relay Task
+ */
+export const postV1VideosVideoIdRemix = async (videoId: string, options?: Parameters<typeof customFetch>[1]): Promise<postV1VideosVideoIdRemixResponse> => {
+
+  return customFetch<postV1VideosVideoIdRemixResponse>(getPostV1VideosVideoIdRemixUrl(videoId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayListGeminiModelsResponse200ApplicationJson = {
+  data: GeminiModelList
+  status: 200
+}
+
+export type relayListGeminiModelsResponse200ApplicationXml = {
+  data: GeminiModelList
+  status: 200
+}
+
+export type relayListGeminiModelsResponseSuccess = (relayListGeminiModelsResponse200ApplicationJson | relayListGeminiModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayListGeminiModelsResponse = (relayListGeminiModelsResponseSuccess)
+
+export const getRelayListGeminiModelsUrl = () => {
+
+
+
+
+  return `/v1beta/models`
+}
+
+/**
+ * @summary Relay List Gemini Models
+ */
+export const relayListGeminiModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayListGeminiModelsResponse> => {
+
+  return customFetch<relayListGeminiModelsResponse>(getRelayListGeminiModelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type relayGeminiBetaResponse200ApplicationJson = {
+  data: ChatCompletionResponse
+  status: 200
+}
+
+export type relayGeminiBetaResponse200ApplicationXml = {
+  data: ChatCompletionResponse
+  status: 200
+}
+
+export type relayGeminiBetaResponseSuccess = (relayGeminiBetaResponse200ApplicationJson | relayGeminiBetaResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayGeminiBetaResponse = (relayGeminiBetaResponseSuccess)
+
+export const getRelayGeminiBetaUrl = () => {
+
+
+
+
+  return `/v1beta/models/*path`
+}
+
+/**
+ * @summary Relay Gemini Beta
+ */
+export const relayGeminiBeta = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayGeminiBetaResponse> => {
+
+  return customFetch<relayGeminiBetaResponse>(getRelayGeminiBetaUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type relayListGeminiCompatModelsResponse200ApplicationJson = {
+  data: ApiResponse
+  status: 200
+}
+
+export type relayListGeminiCompatModelsResponse200ApplicationXml = {
+  data: ApiResponse
+  status: 200
+}
+
+export type relayListGeminiCompatModelsResponseSuccess = (relayListGeminiCompatModelsResponse200ApplicationJson | relayListGeminiCompatModelsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type relayListGeminiCompatModelsResponse = (relayListGeminiCompatModelsResponseSuccess)
+
+export const getRelayListGeminiCompatModelsUrl = () => {
+
+
+
+
+  return `/v1beta/openai/models`
+}
+
+/**
+ * @summary Relay List Gemini Compat Models
+ */
+export const relayListGeminiCompatModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<relayListGeminiCompatModelsResponse> => {
+
+  return customFetch<relayListGeminiCompatModelsResponse>(getRelayListGeminiCompatModelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type postModeMjInsightFaceSwapResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjInsightFaceSwapResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjInsightFaceSwapResponseSuccess = (postModeMjInsightFaceSwapResponse200ApplicationJson | postModeMjInsightFaceSwapResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjInsightFaceSwapResponse = (postModeMjInsightFaceSwapResponseSuccess)
+
+export const getPostModeMjInsightFaceSwapUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/insight-face/swap`
+}
+
+/**
+ * @summary Post Mode Mj Insight Face Swap
+ */
+export const postModeMjInsightFaceSwap = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjInsightFaceSwapResponse> => {
+
+  return customFetch<postModeMjInsightFaceSwapResponse>(getPostModeMjInsightFaceSwapUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjNotifyResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjNotifyResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjNotifyResponseSuccess = (postModeMjNotifyResponse200ApplicationJson | postModeMjNotifyResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjNotifyResponse = (postModeMjNotifyResponseSuccess)
+
+export const getPostModeMjNotifyUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/notify`
+}
+
+/**
+ * @summary Post Mode Mj Notify
+ */
+export const postModeMjNotify = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjNotifyResponse> => {
+
+  return customFetch<postModeMjNotifyResponse>(getPostModeMjNotifyUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitActionResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitActionResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitActionResponseSuccess = (postModeMjSubmitActionResponse200ApplicationJson | postModeMjSubmitActionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitActionResponse = (postModeMjSubmitActionResponseSuccess)
+
+export const getPostModeMjSubmitActionUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/action`
+}
+
+/**
+ * @summary Post Mode Mj Submit Action
+ */
+export const postModeMjSubmitAction = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitActionResponse> => {
+
+  return customFetch<postModeMjSubmitActionResponse>(getPostModeMjSubmitActionUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitBlendResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitBlendResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitBlendResponseSuccess = (postModeMjSubmitBlendResponse200ApplicationJson | postModeMjSubmitBlendResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitBlendResponse = (postModeMjSubmitBlendResponseSuccess)
+
+export const getPostModeMjSubmitBlendUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/blend`
+}
+
+/**
+ * @summary Post Mode Mj Submit Blend
+ */
+export const postModeMjSubmitBlend = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitBlendResponse> => {
+
+  return customFetch<postModeMjSubmitBlendResponse>(getPostModeMjSubmitBlendUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitChangeResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitChangeResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitChangeResponseSuccess = (postModeMjSubmitChangeResponse200ApplicationJson | postModeMjSubmitChangeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitChangeResponse = (postModeMjSubmitChangeResponseSuccess)
+
+export const getPostModeMjSubmitChangeUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/change`
+}
+
+/**
+ * @summary Post Mode Mj Submit Change
+ */
+export const postModeMjSubmitChange = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitChangeResponse> => {
+
+  return customFetch<postModeMjSubmitChangeResponse>(getPostModeMjSubmitChangeUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitDescribeResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitDescribeResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitDescribeResponseSuccess = (postModeMjSubmitDescribeResponse200ApplicationJson | postModeMjSubmitDescribeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitDescribeResponse = (postModeMjSubmitDescribeResponseSuccess)
+
+export const getPostModeMjSubmitDescribeUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/describe`
+}
+
+/**
+ * @summary Post Mode Mj Submit Describe
+ */
+export const postModeMjSubmitDescribe = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitDescribeResponse> => {
+
+  return customFetch<postModeMjSubmitDescribeResponse>(getPostModeMjSubmitDescribeUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitEditsResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitEditsResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitEditsResponseSuccess = (postModeMjSubmitEditsResponse200ApplicationJson | postModeMjSubmitEditsResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitEditsResponse = (postModeMjSubmitEditsResponseSuccess)
+
+export const getPostModeMjSubmitEditsUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/edits`
+}
+
+/**
+ * @summary Post Mode Mj Submit Edits
+ */
+export const postModeMjSubmitEdits = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitEditsResponse> => {
+
+  return customFetch<postModeMjSubmitEditsResponse>(getPostModeMjSubmitEditsUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitImagineResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitImagineResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitImagineResponseSuccess = (postModeMjSubmitImagineResponse200ApplicationJson | postModeMjSubmitImagineResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitImagineResponse = (postModeMjSubmitImagineResponseSuccess)
+
+export const getPostModeMjSubmitImagineUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/imagine`
+}
+
+/**
+ * @summary Post Mode Mj Submit Imagine
+ */
+export const postModeMjSubmitImagine = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitImagineResponse> => {
+
+  return customFetch<postModeMjSubmitImagineResponse>(getPostModeMjSubmitImagineUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitModalResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitModalResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitModalResponseSuccess = (postModeMjSubmitModalResponse200ApplicationJson | postModeMjSubmitModalResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitModalResponse = (postModeMjSubmitModalResponseSuccess)
+
+export const getPostModeMjSubmitModalUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/modal`
+}
+
+/**
+ * @summary Post Mode Mj Submit Modal
+ */
+export const postModeMjSubmitModal = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitModalResponse> => {
+
+  return customFetch<postModeMjSubmitModalResponse>(getPostModeMjSubmitModalUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitShortenResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitShortenResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitShortenResponseSuccess = (postModeMjSubmitShortenResponse200ApplicationJson | postModeMjSubmitShortenResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitShortenResponse = (postModeMjSubmitShortenResponseSuccess)
+
+export const getPostModeMjSubmitShortenUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/shorten`
+}
+
+/**
+ * @summary Post Mode Mj Submit Shorten
+ */
+export const postModeMjSubmitShorten = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitShortenResponse> => {
+
+  return customFetch<postModeMjSubmitShortenResponse>(getPostModeMjSubmitShortenUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitSimpleChangeResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitSimpleChangeResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitSimpleChangeResponseSuccess = (postModeMjSubmitSimpleChangeResponse200ApplicationJson | postModeMjSubmitSimpleChangeResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitSimpleChangeResponse = (postModeMjSubmitSimpleChangeResponseSuccess)
+
+export const getPostModeMjSubmitSimpleChangeUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/simple-change`
+}
+
+/**
+ * @summary Post Mode Mj Submit Simple Change
+ */
+export const postModeMjSubmitSimpleChange = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitSimpleChangeResponse> => {
+
+  return customFetch<postModeMjSubmitSimpleChangeResponse>(getPostModeMjSubmitSimpleChangeUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitUploadDiscordImagesResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitUploadDiscordImagesResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitUploadDiscordImagesResponseSuccess = (postModeMjSubmitUploadDiscordImagesResponse200ApplicationJson | postModeMjSubmitUploadDiscordImagesResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitUploadDiscordImagesResponse = (postModeMjSubmitUploadDiscordImagesResponseSuccess)
+
+export const getPostModeMjSubmitUploadDiscordImagesUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/upload-discord-images`
+}
+
+/**
+ * @summary Post Mode Mj Submit Upload Discord Images
+ */
+export const postModeMjSubmitUploadDiscordImages = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitUploadDiscordImagesResponse> => {
+
+  return customFetch<postModeMjSubmitUploadDiscordImagesResponse>(getPostModeMjSubmitUploadDiscordImagesUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjSubmitVideoResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitVideoResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjSubmitVideoResponseSuccess = (postModeMjSubmitVideoResponse200ApplicationJson | postModeMjSubmitVideoResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjSubmitVideoResponse = (postModeMjSubmitVideoResponseSuccess)
+
+export const getPostModeMjSubmitVideoUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/submit/video`
+}
+
+/**
+ * @summary Post Mode Mj Submit Video
+ */
+export const postModeMjSubmitVideo = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjSubmitVideoResponse> => {
+
+  return customFetch<postModeMjSubmitVideoResponse>(getPostModeMjSubmitVideoUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type postModeMjTaskListByConditionResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjTaskListByConditionResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type postModeMjTaskListByConditionResponseSuccess = (postModeMjTaskListByConditionResponse200ApplicationJson | postModeMjTaskListByConditionResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type postModeMjTaskListByConditionResponse = (postModeMjTaskListByConditionResponseSuccess)
+
+export const getPostModeMjTaskListByConditionUrl = (mode: string,) => {
+
+
+
+
+  return `/${mode}/mj/task/list-by-condition`
+}
+
+/**
+ * @summary Post Mode Mj Task List By Condition
+ */
+export const postModeMjTaskListByCondition = async (mode: string, options?: Parameters<typeof customFetch>[1]): Promise<postModeMjTaskListByConditionResponse> => {
+
+  return customFetch<postModeMjTaskListByConditionResponse>(getPostModeMjTaskListByConditionUrl(mode),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type getModeMjTaskIdFetchResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type getModeMjTaskIdFetchResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type getModeMjTaskIdFetchResponseSuccess = (getModeMjTaskIdFetchResponse200ApplicationJson | getModeMjTaskIdFetchResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getModeMjTaskIdFetchResponse = (getModeMjTaskIdFetchResponseSuccess)
+
+export const getGetModeMjTaskIdFetchUrl = (mode: string,
+    id: string,) => {
+
+
+
+
+  return `/${mode}/mj/task/${id}/fetch`
+}
+
+/**
+ * @summary Get Mode Mj Task Id Fetch
+ */
+export const getModeMjTaskIdFetch = async (mode: string,
+    id: string, options?: Parameters<typeof customFetch>[1]): Promise<getModeMjTaskIdFetchResponse> => {
+
+  return customFetch<getModeMjTaskIdFetchResponse>(getGetModeMjTaskIdFetchUrl(mode,id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getModeMjTaskIdImageSeedResponse200ApplicationJson = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type getModeMjTaskIdImageSeedResponse200ApplicationXml = {
+  data: MidjourneyResponse
+  status: 200
+}
+
+export type getModeMjTaskIdImageSeedResponseSuccess = (getModeMjTaskIdImageSeedResponse200ApplicationJson | getModeMjTaskIdImageSeedResponse200ApplicationXml) & {
+  headers: Headers;
+};
+;
+
+export type getModeMjTaskIdImageSeedResponse = (getModeMjTaskIdImageSeedResponseSuccess)
+
+export const getGetModeMjTaskIdImageSeedUrl = (mode: string,
+    id: string,) => {
+
+
+
+
+  return `/${mode}/mj/task/${id}/image-seed`
+}
+
+/**
+ * @summary Get Mode Mj Task Id Image Seed
+ */
+export const getModeMjTaskIdImageSeed = async (mode: string,
+    id: string, options?: Parameters<typeof customFetch>[1]): Promise<getModeMjTaskIdImageSeedResponse> => {
+
+  return customFetch<getModeMjTaskIdImageSeedResponse>(getGetModeMjTaskIdImageSeedUrl(mode,id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
