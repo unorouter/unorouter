@@ -21,7 +21,9 @@ export const serverEnv = {
     "http://glitchtip.glitchtip.svc.cluster.local:8000",
   tursoUrl: process.env.TURSO_DATABASE_URL,
   tursoToken: process.env.TURSO_AUTH_TOKEN,
+  // Comma separated pools, rotated as each key hits its limit.
   tavilyApiKey: process.env.TAVILY_API_KEY,
+  exaApiKeys: process.env.EXA_API_KEYS,
   standalone: process.env.STANDALONE,
   // Optional: with Sentinels set, chat replies are mirrored to Redis so any replica can resume
   // them; without, they live only in the writing process (dev).
@@ -48,8 +50,8 @@ if (typeof globalThis !== "undefined" && !process.env.NEXT_PHASE) {
     warnings.push(
       "EDGE_SESSION_SECRET (logged-in users get no edge exemption)",
     );
-  if (!serverEnv.tavilyApiKey)
-    warnings.push("TAVILY_API_KEY (web search disabled)");
+  if (!serverEnv.tavilyApiKey && !serverEnv.exaApiKeys)
+    warnings.push("TAVILY_API_KEY or EXA_API_KEYS (web search disabled)");
   if (!serverEnv.tursoUrl)
     warnings.push("TURSO_DATABASE_URL (database disabled)");
   if (warnings.length > 0)

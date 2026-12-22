@@ -196,7 +196,7 @@ export const MAX_CONTEXT_TOKENS = 2_000_000;
 
 export const DEFAULT_AUTHOR_NOTE_DEPTH = 4;
 
-export const TAVILY_TIMEOUT_MS = 12_000;
+export const WEB_SEARCH_TIMEOUT_MS = 12_000;
 export const MAX_RECURSIVE_LOREBOOK_PASSES = 3;
 
 export const TITLE_SYSTEM_PROMPT = `Generate a concise title (max 8 words) for this conversation based on the user's message.

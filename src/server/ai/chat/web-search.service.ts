@@ -1,5 +1,6 @@
 import type { WebSearchOutcome } from "@/lib/ai/chat/pipeline/deps";
-import { GUEST_USER_ID, TAVILY_TIMEOUT_MS } from "@/lib/config/constants";
+import { GUEST_USER_ID, WEB_SEARCH_TIMEOUT_MS } from "@/lib/config/constants";
+import { rec, recArr } from "@/lib/utils/base";
 import { dayjs } from "@/lib/utils/format/date";
 import { logger } from "@/lib/utils/logger";
 import { serverEnv } from "@/server/env";
@@ -8,17 +9,30 @@ import { connectRedis } from "@/server/redis";
 const MAX_RESULTS = 5;
 // Tavily rejects long queries, and a whole roleplay turn makes a poor one.
 const MAX_QUERY_CHARS = 400;
-// A general search for "today's news" returns months old pages; Tavily's news
-// topic with a day window returns current ones.
+// A general search for "today's news" returns months old pages; both providers
+// have a news mode with a date window that returns current ones.
 const NEWS_QUERY =
   /\b(news|headlines?|today'?s?|tonight|yesterday|this (week|morning)|latest|breaking|current events?)\b/i;
 const NEWS_DAYS = 3;
-// Tavily answers these once the plan's monthly searches are spent.
-const QUOTA_SPENT_STATUSES = [432, 433];
-const QUOTA_SPENT_KEY = "uno:web-search:quota-spent";
-// Search comes back within this time after the quota resets.
+const EXA_TEXT_CHARS = 1000;
+// Out of credit or revoked keys rest a day, rate limited ones a minute.
+const LIMIT_STATUSES = new Set([401, 402, 403, 432, 433]);
+const LIMIT_PARK_MS = 24 * 60 * 60 * 1000;
+const RATE_PARK_MS = 60_000;
+// Set when every key of every pool is out; renamed from the single-key flag so
+// a flag left by the old Tavily-only build cannot hold the new pool back.
+const QUOTA_SPENT_KEY = "uno:web-search:pool-spent";
+// Search comes back within this time after a quota resets.
 const QUOTA_RETRY_SECONDS = 60 * 60;
 
+type Provider = "exa" | "tavily";
+type SearchKey = { provider: Provider; key: string };
+
+type SearchResult = { title: string; url: string; content: string };
+type SearchResponse = { query: string; results: SearchResult[] };
+
+const parked = new Map<string, { until: number; limit: boolean }>();
+let current = 0;
 let redis: ReturnType<typeof connectRedis> | undefined;
 let quotaSpentUntil = 0;
 
@@ -37,81 +51,149 @@ async function markQuotaSpent(): Promise<void> {
     .catch(() => null);
 }
 
-type TavilyResult = {
-  title: string;
-  url: string;
-  content: string;
-};
+function pool(value: string | undefined): string[] {
+  return (value ?? "")
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean);
+}
 
-type TavilySearchResponse = {
-  query: string;
-  results: TavilyResult[];
-};
+// Exa first: its news results are current where Tavily's are often days old.
+function searchKeys(): SearchKey[] {
+  return [
+    ...pool(serverEnv.exaApiKeys).map((key) => ({
+      provider: "exa" as const,
+      key,
+    })),
+    ...pool(serverEnv.tavilyApiKey).map((key) => ({
+      provider: "tavily" as const,
+      key,
+    })),
+  ];
+}
 
-async function searchTavily(
-  query: string,
-): Promise<TavilySearchResponse | null> {
-  const apiKey = serverEnv.tavilyApiKey;
-  if (!apiKey) return null;
-
-  try {
-    const res = await fetch("https://api.tavily.com/search", {
+function buildRequest(k: SearchKey, query: string): [string, RequestInit] {
+  const news = NEWS_QUERY.test(query);
+  const signal = AbortSignal.timeout(WEB_SEARCH_TIMEOUT_MS);
+  if (k.provider === "exa") {
+    return [
+      "https://api.exa.ai/search",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-api-key": k.key },
+        signal,
+        body: JSON.stringify({
+          query,
+          type: "auto",
+          numResults: MAX_RESULTS,
+          contents: { text: { maxCharacters: EXA_TEXT_CHARS } },
+          ...(news
+            ? {
+                category: "news",
+                startPublishedDate: dayjs()
+                  .subtract(NEWS_DAYS, "day")
+                  .toISOString(),
+              }
+            : {}),
+        }),
+      },
+    ];
+  }
+  return [
+    "https://api.tavily.com/search",
+    {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(TAVILY_TIMEOUT_MS),
+      signal,
       body: JSON.stringify({
-        api_key: apiKey,
+        api_key: k.key,
         query,
         max_results: MAX_RESULTS,
         include_answer: false,
-        ...(NEWS_QUERY.test(query) ? { topic: "news", days: NEWS_DAYS } : {}),
+        ...(news ? { topic: "news", days: NEWS_DAYS } : {}),
       }),
-    });
+    },
+  ];
+}
 
-    if (!res.ok) {
-      if (QUOTA_SPENT_STATUSES.includes(res.status)) await markQuotaSpent();
-      logger.warn("Tavily search request failed", {
-        context: "tavily.search",
+function parseResults(provider: Provider, data: unknown): SearchResult[] {
+  return recArr(rec(data)?.results)
+    .slice(0, MAX_RESULTS)
+    .map((r) => {
+      const text = provider === "exa" ? r.text : r.content;
+      const published =
+        typeof r.publishedDate === "string" ? r.publishedDate.slice(0, 10) : "";
+      return {
+        title: typeof r.title === "string" ? r.title : "",
+        url: typeof r.url === "string" ? r.url : "",
+        content: `${published ? `Published ${published}. ` : ""}${typeof text === "string" ? text : ""}`,
+      };
+    });
+}
+
+// Stays on the key that last worked and moves on only when it hits a limit.
+async function search(query: string): Promise<SearchResponse | null> {
+  const keys = searchKeys();
+  for (let i = 0; i < keys.length; i++) {
+    const index = (current + i) % keys.length;
+    const k = keys[index];
+    if (!k || (parked.get(k.key)?.until ?? 0) > Date.now()) continue;
+    const tag = { provider: k.provider, key: k.key.slice(-4) };
+    try {
+      const res = await fetch(...buildRequest(k, query));
+      if (res.ok) {
+        current = index;
+        return { query, results: parseResults(k.provider, await res.json()) };
+      }
+      if (res.status === 429 || LIMIT_STATUSES.has(res.status)) {
+        const limit = res.status !== 429;
+        parked.set(k.key, {
+          until: Date.now() + (limit ? LIMIT_PARK_MS : RATE_PARK_MS),
+          limit,
+        });
+        logger.warn("Web search key hit its limit, rotating", {
+          context: "web-search",
+          ...tag,
+          status: res.status,
+        });
+        continue;
+      }
+      logger.warn("Web search request failed", {
+        context: "web-search",
+        ...tag,
         status: res.status,
-        query: query.slice(0, 100),
       });
-      return null;
+    } catch (err) {
+      logger.warn("Web search failed", {
+        context: "web-search",
+        ...tag,
+        error: String(err),
+      });
     }
-
-    const data = await res.json();
-    return {
-      query: data.query ?? query,
-      results: (data.results ?? [])
-        .slice(0, MAX_RESULTS)
-        .map((r: { title?: string; url?: string; content?: string }) => ({
-          title: r.title ?? "",
-          url: r.url ?? "",
-          content: r.content ?? "",
-        })),
-    };
-  } catch (err) {
-    logger.warn("Tavily search failed", {
-      context: "tavily.search",
-      error: String(err),
-    });
-    return null;
   }
+  const now = Date.now();
+  const allSpent = keys.every((k) => {
+    const p = parked.get(k.key);
+    return p !== undefined && p.limit && p.until > now;
+  });
+  if (keys.length > 0 && allSpent) await markQuotaSpent();
+  return null;
 }
 
 export async function resolveWebSearch(
   userId: number,
   text: string,
 ): Promise<WebSearchOutcome> {
-  if (userId === GUEST_USER_ID || !text || !serverEnv.tavilyApiKey)
+  if (userId === GUEST_USER_ID || !text || searchKeys().length === 0)
     return { block: null, quotaSpent: false };
   if (await isWebSearchQuotaSpent()) return { block: null, quotaSpent: true };
-  const result = await searchTavily(text.trim().slice(0, MAX_QUERY_CHARS));
+  const result = await search(text.trim().slice(0, MAX_QUERY_CHARS));
   if (!result || result.results.length === 0)
     return { block: null, quotaSpent: await isWebSearchQuotaSpent() };
   return { block: formatSearchContext(result), quotaSpent: false };
 }
 
-function formatSearchContext(search: TavilySearchResponse): string {
+function formatSearchContext(search: SearchResponse): string {
   const entries = search.results
     .map((r, i) => `[${i + 1}] ${r.title}\nURL: ${r.url}\n${r.content}`)
     .join("\n\n");
