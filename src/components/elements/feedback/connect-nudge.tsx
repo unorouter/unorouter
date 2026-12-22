@@ -8,7 +8,7 @@ import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { cn } from "@/lib/utils";
 import { dayjs } from "@/lib/utils/format/date";
 import {
-  CONNECT_NUDGE_SNOOZE_SECONDS,
+  NUDGE_SNOOZE_SECONDS,
   connectNudgeSnoozedAtom,
   snoozeConnectNudgeAtom,
 } from "@/store/client-store";
@@ -30,7 +30,7 @@ export function ConnectNudge(props: ConnectNudgeProps) {
   // An older gateway omits free_verified, which keeps the banner hidden.
   if (!hydrated || !user || user.free_verified !== false) return null;
   const snoozedAt = snoozed[String(user.id)] ?? 0;
-  if (dayjs().unix() - snoozedAt < CONNECT_NUDGE_SNOOZE_SECONDS) return null;
+  if (dayjs().unix() - snoozedAt < NUDGE_SNOOZE_SECONDS) return null;
 
   const status = oauthBind.status;
   const showDiscord = !!status?.discord_oauth && !user.discord_id;

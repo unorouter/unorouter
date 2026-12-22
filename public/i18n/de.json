@@ -4101,6 +4101,21 @@
       "PLACEHOLDER": "Geschenkkarte oder Gutscheincode eingeben",
       "SUBMIT": "Einlösen",
       "SUCCESS": "{amount} deinem Guthaben gutgeschrieben"
+    },
+    "UNFINISHED": {
+      "TITLE": "Deine Aufladung über {amount} $ ist noch offen",
+      "DESCRIPTION": "Bisher wurde nichts gutgeschrieben. Wenn du gerade bezahlt hast, kann es bis zu 20 Minuten dauern, dann verschwindet der Hinweis von selbst. Sonst kannst du es unten noch einmal versuchen.",
+      "OTHER_METHOD": "Anders bezahlen:",
+      "QUESTION": "Woran lag es?",
+      "REASON": {
+        "METHOD_MISSING": "Meine Zahlungsart fehlt",
+        "PAYMENT_FAILED": "Die Zahlung schlug fehl",
+        "FEES": "Die Gebühren",
+        "NOT_READY": "Ich überlege noch",
+        "OTHER": "Etwas anderes"
+      },
+      "THANKS": "Danke, das hilft uns. Wenn du Hilfe beim Bezahlen brauchst, schreib uns an die Adresse unten.",
+      "CLOSE": "Schließen"
     }
   },
   "FORM": {
@@ -7704,5 +7719,10 @@
     "LINK_GITHUB": "GitHub verknüpfen",
     "LATER": "Später",
     "LINK_FAILED": "Verknüpfen konnte nicht gestartet werden. Bitte versuche es erneut."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "Dein Key kann noch nicht alle Modelle nutzen",
+    "DESCRIPTION": "{count, plural, one {# Anbieter braucht} other {# Anbieter brauchen}} vorher deine Einwilligung, wegen ihres Standorts oder weil sie deine Eingaben selbst nutzen könnten. Bis dahin werden Anfragen an Modelle abgelehnt, die nur dort laufen. Du entscheidest frei und kannst jederzeit widerrufen.",
+    "REVIEW": "Ansehen und entscheiden"
   }
 }

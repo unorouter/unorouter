@@ -15,6 +15,7 @@ import { AccountStats } from "./account-stats";
 import { RedeemSection } from "./redeem-section";
 import { SubscriptionSection } from "./subscription-section";
 import { TopUpSection } from "./topup-section";
+import { UnfinishedCheckout } from "./unfinished-checkout";
 import {
   SubscriptionTransactions,
   TopUpTransactions,
@@ -37,6 +38,8 @@ export function Billing() {
         </SectionBoundary>
       </div>
 
+      <UnfinishedCheckout className="mb-6" />
+
       <Tabs defaultValue="buy" className="mb-6">
         <TabsList>
           <TabsTrigger value="buy">{t("BILLING.TABS.BUY")}</TabsTrigger>
@@ -56,6 +59,7 @@ export function Billing() {
             <SubscriptionSection />
           </BuySection>
           <BuySection
+            id="topup"
             title={t("BILLING.SECTIONS.QUOTA_TOPUP")}
             hint={t("BILLING.SECTIONS.QUOTA_TOPUP_HINT")}
             action={<PaymentMethodToggle compact />}
@@ -100,13 +104,14 @@ export function Billing() {
 }
 
 function BuySection(props: {
+  id?: string;
   title: string;
   hint: string;
   action?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section className="border border-border">
+    <section id={props.id} className="scroll-mt-20 border border-border">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div className="flex items-baseline gap-3">
           <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">

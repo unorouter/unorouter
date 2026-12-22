@@ -46,6 +46,8 @@ import { dollarsToQuota, quotaToDollars } from "@/lib/config/constants";
 import { safeJsonParse, isOneOf } from "@/lib/utils/base";
 import { tokenFormSchema, type TokenFormSchema } from "@/lib/validation/token";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
+import { consentPromptAtom } from "@/store/client-store";
+import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -95,6 +97,7 @@ const QUOTA_PRESETS = [1, 10, 50, 100, 500, 1000].map((dollars) => ({
 export function TokenDialog(props: TokenDialogProps) {
   const t = useTranslations();
   const createMutation = useCreateTokenMutation();
+  const askConsent = useSetAtom(consentPromptAtom);
   const updateMutation = useUpdateTokenMutation();
   const toggleMutation = useToggleTokenStatusMutation();
   const deleteMutation = useDeleteTokenMutation();
@@ -232,6 +235,7 @@ export function TokenDialog(props: TokenDialogProps) {
           onSuccess: () => {
             toast.success(t("TOKEN.SUCCESS.CREATED"));
             props.onOpenChange(false);
+            askConsent(true);
           },
         },
       );

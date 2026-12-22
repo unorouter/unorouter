@@ -4193,6 +4193,21 @@
       "PLACEHOLDER": "Enter your gift card or redemption code",
       "SUBMIT": "Redeem",
       "SUCCESS": "{amount} added to your balance"
+    },
+    "UNFINISHED": {
+      "TITLE": "Your ${amount} top-up isn't finished",
+      "DESCRIPTION": "Nothing has been credited yet. If you just paid, this can take up to 20 minutes and the notice disappears by itself. Otherwise you can try again below.",
+      "OTHER_METHOD": "Pay another way:",
+      "QUESTION": "What stopped you?",
+      "REASON": {
+        "METHOD_MISSING": "My payment method is missing",
+        "PAYMENT_FAILED": "The payment failed",
+        "FEES": "The fees",
+        "NOT_READY": "I'm still deciding",
+        "OTHER": "Something else"
+      },
+      "THANKS": "Thanks, that helps. If you need help with the payment, write to us at the address below.",
+      "CLOSE": "Close"
     }
   },
   "FORM": {
@@ -7796,5 +7811,10 @@
     "LINK_GITHUB": "Link GitHub",
     "LATER": "Later",
     "LINK_FAILED": "Could not start linking. Please try again."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "Your key can't use every model yet",
+    "DESCRIPTION": "{count, plural, one {# provider needs} other {# providers need}} your consent first, because of where they are based or what they may do with your inputs. Until then, requests to models that only run there are refused. It's your choice, and you can withdraw it at any time.",
+    "REVIEW": "Review and decide"
   }
 }

@@ -3,6 +3,7 @@
 import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { ConnectNudge } from "@/components/elements/feedback/connect-nudge";
+import { ConsentNudge } from "@/components/elements/feedback/consent-nudge";
 import { Icon } from "@/components/ui/icon";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useUserDisplay } from "@/hooks/ui/user-display-hook";
@@ -77,6 +78,7 @@ export function Dashboard(props: DashboardProps) {
         </div>
       </div>
 
+      <ConsentNudge className="mb-6" />
       <ConnectNudge className="mb-6" />
       <CheckinCard className="mb-6" />
 

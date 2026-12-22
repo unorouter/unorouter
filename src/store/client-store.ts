@@ -1,4 +1,7 @@
-import { jotaiCookieStorage, storeFieldAtom } from "@/lib/config/table/table-storage";
+import {
+  jotaiCookieStorage,
+  storeFieldAtom,
+} from "@/lib/config/table/table-storage";
 import { OS } from "@/lib/types/enums";
 import { dayjs } from "@/lib/utils/format/date";
 import { atom } from "jotai";
@@ -24,6 +27,9 @@ type ClientState = {
   expanded: Record<string, boolean>;
   // Unix seconds of the last "Later" per user id, so a shared browser keeps each account's choice.
   connectNudgeSnoozed: Record<string, number>;
+  consentNudgeSnoozed: Record<string, number>;
+  // The last unfinished top-up whose notice was closed.
+  checkoutNoticeClosed: number;
 };
 
 const INITIAL_CLIENT_STATE: ClientState = {
@@ -35,6 +41,8 @@ const INITIAL_CLIENT_STATE: ClientState = {
   sidebarOpen: true,
   expanded: {},
   connectNudgeSnoozed: {},
+  consentNudgeSnoozed: {},
+  checkoutNoticeClosed: 0,
 };
 
 const clientStoreAtom = atomWithStorage<ClientState>(
@@ -64,23 +72,31 @@ export const choosePaymentMethodAtom = atom(
 );
 export const sidebarOpenAtom = field("sidebarOpen");
 export const connectNudgeSnoozedAtom = field("connectNudgeSnoozed");
+export const consentNudgeSnoozedAtom = field("consentNudgeSnoozed");
+export const checkoutNoticeClosedAtom = field("checkoutNoticeClosed");
+// Set after a key was created, so the consent question follows right away.
+export const consentPromptAtom = atom(false);
 
-export const CONNECT_NUDGE_SNOOZE_SECONDS = 14 * 86400;
+export const NUDGE_SNOOZE_SECONDS = 14 * 86400;
 
 // Expired entries are dropped on every write so the cookie stays small.
-export const snoozeConnectNudgeAtom = atom(null, (get, set, userId: number) => {
-  const now = dayjs().unix();
-  const state = get(clientStoreAtom);
-  const kept = Object.fromEntries(
-    Object.entries(state.connectNudgeSnoozed ?? {}).filter(
-      (entry) => now - entry[1] < CONNECT_NUDGE_SNOOZE_SECONDS,
-    ),
-  );
-  set(clientStoreAtom, {
-    ...state,
-    connectNudgeSnoozed: { ...kept, [String(userId)]: now },
+const snoozeAtom = (key: "connectNudgeSnoozed" | "consentNudgeSnoozed") =>
+  atom(null, (get, set, userId: number) => {
+    const now = dayjs().unix();
+    const state = get(clientStoreAtom);
+    const kept = Object.fromEntries(
+      Object.entries(state[key] ?? {}).filter(
+        (entry) => now - entry[1] < NUDGE_SNOOZE_SECONDS,
+      ),
+    );
+    set(clientStoreAtom, {
+      ...state,
+      [key]: { ...kept, [String(userId)]: now },
+    });
   });
-});
+
+export const snoozeConnectNudgeAtom = snoozeAtom("connectNudgeSnoozed");
+export const snoozeConsentNudgeAtom = snoozeAtom("consentNudgeSnoozed");
 
 export function obfuscateApiKey(key: string) {
   const prefix = key.slice(0, 6);

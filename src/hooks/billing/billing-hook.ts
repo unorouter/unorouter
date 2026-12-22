@@ -74,13 +74,22 @@ export function useBillingPortalMutation() {
 
 export function useTopUpHistoryQuery(
   query?: EdenQuery<typeof rpc.api.billing.core.transactions.topups>,
+  options?: { refetchInterval?: number },
 ) {
   const isLoggedIn = !!useAuthQuery().data;
   return useElysiaQuery(
     queryKeys.topUpHistory(query),
     () => rpc.api.billing.core.transactions.topups.get({ query }),
-    { enabled: isLoggedIn },
+    { enabled: isLoggedIn, ...options },
   );
+}
+
+export function useCheckoutFeedbackMutation() {
+  return useApiMutation({
+    mutationFn: async (
+      args: EdenArgs<(typeof rpc.api.ops)["checkout-feedback"], "post">,
+    ) => handleElysia(await rpc.api.ops["checkout-feedback"].post(args.body)),
+  });
 }
 
 export function useSubscriptionOrdersQuery(
