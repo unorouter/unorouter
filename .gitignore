@@ -56,7 +56,6 @@ public/search-index.*.json
 PRICING-ANALYSIS.md
 LEGAL-PLAN.md
 38890bebfdf8f953287e01f2788521c966d72cda.png
-bun.lock*
 package-lock.json
 yarn.lock
 pnpm-lock.yaml

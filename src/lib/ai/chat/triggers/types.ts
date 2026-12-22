@@ -138,6 +138,8 @@ export type TriggerOps = {
   runLLM?: (prompt: string, aux?: boolean) => Promise<string>;
   similarity?: (source: string, values: string[]) => Promise<string[]>;
   imgGen?: (prompt: string, negative: string) => Promise<string>;
+  // Asks the reader before a card's script contacts a website for the first time.
+  allowNetwork?: (host: string) => Promise<boolean>;
   alert?: (
     kind: "normal" | "error" | "input" | "select",
     text: string,

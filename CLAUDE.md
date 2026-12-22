@@ -88,6 +88,12 @@ Four guards in `src/lib/db/client/`, each commented at the site with its data-lo
 - Point a stuck user at `unorouter.com/en/recover` (inline script, precached, works while the worker is wedged).
 - `/en/offline` is in `additionalPrecacheEntries`. The serwist glob never covers rendered HTML.
 
+## Script sandbox and dependencies
+
+- `frame-src 'self'` in `next.config.ts` is what keeps sandboxed card scripts from leaving, the sandbox itself cannot. A new third-party frame gets its host added there, never a wildcard.
+- A card's Lua `request()` goes out only after the reader allowed that website (`allowNetwork`). `lowLevelAccess` is set by the author and grants nothing by itself.
+- `bun.lock` is committed and the image installs with `--frozen-lockfile`. After changing `package.json` run `bun install` and commit both.
+
 ## i18n and routing
 
 - 18 locales in `public/i18n/`. Messages precompile, so `t.raw` is unsupported, bad ICU fails the build, a missing key throws in dev.

@@ -1,0 +1,4 @@
+# No package version younger than 3 days. Major npm compromises were pulled within hours.
+# An urgent fix: bun add pkg --minimum-release-age=0.
+[install]
+minimumReleaseAge = 259200

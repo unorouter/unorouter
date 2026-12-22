@@ -1,9 +1,9 @@
-FROM oven/bun:1.5 AS builder
+FROM oven/bun:1.5@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS builder
 WORKDIR /app
-COPY package.json ./
+COPY package.json bun.lock ./
 # patchedDependencies in package.json point here; bun install fails without it.
 COPY patches ./patches
-RUN bun install
+RUN bun install --frozen-lockfile
 COPY . .
 # The Docker context excludes all private env files.
 RUN cp .env.public .env

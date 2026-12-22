@@ -1,12 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Workflow actions only, pinned by commit SHA. Never a PR: minor, patch and digest bumps merge straight to main on Mondays; a major waits in the Dependency dashboard issue until its box is ticked. App dependencies are not managed here.",
+  "description": "Workflow actions and Docker base images only, pinned by commit SHA and digest. Never a PR: minor, patch and digest bumps merge straight to main on Mondays; a major waits in the Dependency dashboard issue until its box is ticked. App dependencies are not managed here.",
   "extends": [
     "config:recommended",
     ":semanticCommitsDisabled",
     "helpers:pinGitHubActionDigests"
   ],
-  "enabledManagers": ["github-actions"],
+  "enabledManagers": ["github-actions",
+    "dockerfile"],
   "timezone": "Europe/Berlin",
   "schedule": ["on monday"],
   "ignoreTests": true,

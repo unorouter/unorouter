@@ -6,6 +6,10 @@ import { LOCALES } from "./src/lib/config/constants";
 
 const localePattern = `/:locale(${LOCALES.join("|")})`;
 
+// Every frame we make is inline. A sandboxed one cannot send a request, but without this
+// it can navigate itself to any website with the chat in the address.
+const FRAME_SRC = "frame-src 'self'";
+
 const statusHost = [{ type: "host", value: "status\\..*" }] as const;
 
 const nextConfig: NextConfig = {
@@ -165,7 +169,10 @@ const nextConfig: NextConfig = {
       {
         source: `/:path((?!(?:${LOCALES.join("|")})?$).*)`,
         headers: [
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          {
+            key: "Content-Security-Policy",
+            value: `frame-ancestors 'self'; ${FRAME_SRC}`,
+          },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
@@ -175,8 +182,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value:
-              "frame-ancestors 'self' https://buildhop.io https://*.buildhop.io",
+            value: `frame-ancestors 'self' https://buildhop.io https://*.buildhop.io; ${FRAME_SRC}`,
           },
         ],
       })),

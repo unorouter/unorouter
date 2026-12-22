@@ -148,6 +148,13 @@ export function buildLuaApi(ctx: TriggerContext): Record<string, LuaFn> {
     },
     request: async (id: string, url: string) => {
       if (!low(id)) return;
+      // The author sets lowLevelAccess, so it says nothing about what the reader wants.
+      const host = URL.canParse(url) ? new URL(url).host : "";
+      if (!host || !(await ctx.ops?.allowNetwork?.(host)))
+        return JSON.stringify({
+          status: 403,
+          data: "The reader did not allow requests to this website",
+        });
       return JSON.stringify(await request(url));
     },
     generateImage: async (id: string, value: string, negValue = "") => {

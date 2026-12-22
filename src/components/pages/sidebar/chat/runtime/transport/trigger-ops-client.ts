@@ -1,6 +1,6 @@
 "use client";
 
-import { triggerAlert } from "@/components/ui/trigger-alert";
+import { askScriptNetwork, triggerAlert } from "@/components/ui/trigger-alert";
 import type { TriggerOps } from "@/lib/ai/chat/triggers/types";
 import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
@@ -53,6 +53,7 @@ export function makeClientTriggerOps(): TriggerOps {
       });
       return `{{inlay::${img.id}}}`;
     },
+    allowNetwork: askScriptNetwork,
     alert: (kind, text, options) => triggerAlert(kind, text, options),
   };
 }

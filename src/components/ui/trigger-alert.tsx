@@ -19,7 +19,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 type AlertRequest = {
-  kind: "input" | "select";
+  // network: text is the host, "allow" is the only answer that lets the request out
+  kind: "input" | "select" | "network";
   text: string;
   options?: string[];
   resolve: (value: string) => void;
@@ -46,6 +47,39 @@ export function triggerAlert(
   });
 }
 
+const NETWORK_KEY = "script-network:";
+const networkAnswers = new Map<string, Promise<boolean>>();
+
+function rememberedNetwork(host: string): boolean {
+  try {
+    return localStorage.getItem(NETWORK_KEY + host) === "allow";
+  } catch {
+    return false;
+  }
+}
+
+// An allowed website stays allowed, a refused one is not asked about again until the
+// page reloads, so a script cannot nag its way through.
+export function askScriptNetwork(host: string): Promise<boolean> {
+  if (rememberedNetwork(host)) return Promise.resolve(true);
+  const known = networkAnswers.get(host);
+  if (known) return known;
+  chatStore.get(alertRequestAtom)?.resolve("");
+  const answer = new Promise<string>((resolve) => {
+    chatStore.set(alertRequestAtom, { kind: "network", text: host, resolve });
+  }).then((value) => {
+    if (value !== "allow") return false;
+    try {
+      localStorage.setItem(NETWORK_KEY + host, "allow");
+    } catch {
+      // storage blocked: the answer lasts until the reload
+    }
+    return true;
+  });
+  networkAnswers.set(host, answer);
+  return answer;
+}
+
 function settle(value: string) {
   const request = chatStore.get(alertRequestAtom);
   if (!request) return;
@@ -70,7 +104,16 @@ export function TriggerAlertProvider() {
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{request?.text}</AlertDialogTitle>
+          <AlertDialogTitle>
+            {request?.kind === "network"
+              ? t("CHAT.SCRIPT_NETWORK_TITLE", { host: request.text })
+              : request?.text}
+          </AlertDialogTitle>
+          {request?.kind === "network" && (
+            <AlertDialogDescription>
+              {t("CHAT.SCRIPT_NETWORK_DESC")}
+            </AlertDialogDescription>
+          )}
           {request?.kind === "select" && (
             <AlertDialogDescription>
               {t("CHAT.TRIGGER_ALERT_SELECT_DESC")}
@@ -110,8 +153,15 @@ export function TriggerAlertProvider() {
               setValue("");
             }}
           >
-            {t("COMMON.CANCEL")}
+            {request?.kind === "network"
+              ? t("CHAT.SCRIPT_NETWORK_BLOCK")
+              : t("COMMON.CANCEL")}
           </AlertDialogCancel>
+          {request?.kind === "network" && (
+            <AlertDialogAction onClick={() => settle("allow")}>
+              {t("CHAT.SCRIPT_NETWORK_ALLOW")}
+            </AlertDialogAction>
+          )}
           {request?.kind === "input" && (
             <AlertDialogAction
               onClick={() => {
