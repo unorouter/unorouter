@@ -9,7 +9,7 @@ import {
   addToken,
   deleteToken,
   getTokenKey,
-  getUserGroups,
+  getApiUserSelfGroups,
   searchTokens,
   updateToken,
 } from "@/openapi";
@@ -105,7 +105,7 @@ export const tokenRoute = new Elysia({ prefix: "/token" })
   })
 
   .get("/groups", async ({ upstream }): Promise<Record<string, UserGroup>> => {
-    const res = await getUserGroups(upstream);
+    const res = await getApiUserSelfGroups(upstream);
     const body = unwrap(res);
     return body.data ?? {};
   })
