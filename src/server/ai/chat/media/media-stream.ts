@@ -441,6 +441,27 @@ export async function handleAudioStream(
   }, body.model);
 }
 
+// One request for many inputs, in input order.
+export async function generateEmbeddings(
+  apiKey: string,
+  model: string,
+  input: string[],
+): Promise<number[][]> {
+  const res = await upstreamPost(
+    apiKey,
+    API_ENDPOINTS.embeddings,
+    { model, input },
+    "ERRORS.EMBEDDING_FAILED",
+    "stream.embedding",
+  );
+  const json: { data?: { embedding?: number[]; index?: number }[] } =
+    await res.json();
+  const rows = [...(json.data ?? [])].sort(
+    (x, y) => (x.index ?? 0) - (y.index ?? 0),
+  );
+  return rows.map((r) => r.embedding ?? []);
+}
+
 export async function generateEmbedding(
   apiKey: string,
   model: string,

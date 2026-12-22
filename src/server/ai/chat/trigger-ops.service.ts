@@ -1,5 +1,5 @@
 import { parseChatML } from "@/lib/ai/chat/chatml";
-import { generateEmbedding } from "./media/media-stream";
+import { generateEmbeddings } from "./media/media-stream";
 import { cosineSimilarity, errMessage } from "@/lib/utils/base";
 import { logger } from "@/lib/utils/logger";
 import { getProvider } from "@/server/constants";
@@ -31,7 +31,26 @@ export async function runTriggerLLM(
   return result.text;
 }
 
-const EMBED_MODEL = "text-embedding-3-small";
+// Tried in order: one model per call, since vectors of two models never compare.
+const EMBED_MODELS = [
+  "text-embedding-3-small",
+  "text-embedding-3-large",
+  "jina-embeddings-v5-text-small:free",
+];
+
+async function embedAll(apiKey: string, inputs: string[]) {
+  let lastError: unknown;
+  for (const model of EMBED_MODELS) {
+    try {
+      const vectors = await generateEmbeddings(apiKey, model, inputs);
+      if (vectors.length === inputs.length) return vectors;
+      lastError = new Error(`${model} returned ${vectors.length} vectors`);
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw lastError;
+}
 
 // Values ordered by similarity to the source, most similar first.
 export async function runTriggerSimilarity(
@@ -42,15 +61,12 @@ export async function runTriggerSimilarity(
   const texts = values.filter((v) => v.length > 0);
   if (texts.length === 0 || !source.trim()) return [];
   try {
-    const [query, embeddings] = await Promise.all([
-      generateEmbedding(apiKey, EMBED_MODEL, source),
-      Promise.all(texts.map((t) => generateEmbedding(apiKey, EMBED_MODEL, t))),
-    ]);
-    if (query.vector.length === 0) return [];
+    const [query, ...embeddings] = await embedAll(apiKey, [source, ...texts]);
+    if (!query || query.length === 0) return [];
     return texts
       .map((text, i) => ({
         text,
-        score: cosineSimilarity(query.vector, embeddings[i].vector),
+        score: cosineSimilarity(query, embeddings[i] ?? []),
       }))
       .sort((a, b) => b.score - a.score)
       .map((x) => x.text);
