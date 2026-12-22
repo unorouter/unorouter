@@ -6,9 +6,10 @@ import { LOCALES } from "./src/lib/config/constants";
 
 const localePattern = `/:locale(${LOCALES.join("|")})`;
 
-// Every frame we make is inline. A sandboxed one cannot send a request, but without this
+// Every frame of ours is inline. A sandboxed one cannot send a request, but without this
 // it can navigate itself to any website with the chat in the address.
-const FRAME_SRC = "frame-src 'self'";
+// The Turnstile captcha on login and signup is the one outside frame.
+const FRAME_SRC = "frame-src 'self' https://challenges.cloudflare.com";
 
 const statusHost = [{ type: "host", value: "status\\..*" }] as const;
 

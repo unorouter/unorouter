@@ -90,7 +90,7 @@ Four guards in `src/lib/db/client/`, each commented at the site with its data-lo
 
 ## Script sandbox and dependencies
 
-- `frame-src 'self'` in `next.config.ts` is what keeps sandboxed card scripts from leaving, the sandbox itself cannot. A new third-party frame gets its host added there, never a wildcard.
+- `frame-src` in `next.config.ts` ('self' plus Turnstile's host, without which nobody can log in) is what keeps sandboxed card scripts from leaving, the sandbox itself cannot. A new third-party frame gets its host added there, never a wildcard.
 - A card's Lua `request()` goes out only after the reader allowed that website (`allowNetwork`). `lowLevelAccess` is set by the author and grants nothing by itself.
 - `bun.lock` is committed and the image installs with `--frozen-lockfile`. After changing `package.json` run `bun install` and commit both.
 
