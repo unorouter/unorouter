@@ -201,12 +201,14 @@ export function SubscriptionSection() {
                       </Badge>
                     )}
                   </div>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    ${used.toFixed(2)} {t("BILLING.USED_OF")} $
-                    {total.toFixed(2)}
-                  </span>
+                  {isActive && (
+                    <span className="font-mono text-xs text-muted-foreground">
+                      ${used.toFixed(2)} {t("BILLING.USED_OF")} $
+                      {total.toFixed(2)}
+                    </span>
+                  )}
                 </div>
-                <Progress value={percentage} className="h-2" />
+                {isActive && <Progress value={percentage} className="h-2" />}
                 <span className="block text-right font-mono text-[10px] text-muted-foreground">
                   {endDate}
                 </span>
