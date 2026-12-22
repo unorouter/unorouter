@@ -4101,6 +4101,21 @@
       "PLACEHOLDER": "Nhập thẻ quà tặng hoặc mã nạp của bạn",
       "SUBMIT": "Sử dụng",
       "SUCCESS": "Đã cộng {amount} vào số dư của bạn"
+    },
+    "UNFINISHED": {
+      "TITLE": "Lần nạp ${amount} của bạn chưa hoàn tất",
+      "DESCRIPTION": "Chưa có khoản nào được cộng. Nếu bạn vừa thanh toán, việc này có thể mất đến 20 phút và thông báo sẽ tự biến mất. Nếu không, bạn có thể thử lại bên dưới.",
+      "OTHER_METHOD": "Thanh toán cách khác:",
+      "QUESTION": "Điều gì khiến bạn dừng lại?",
+      "REASON": {
+        "METHOD_MISSING": "Không có phương thức thanh toán của tôi",
+        "PAYMENT_FAILED": "Thanh toán thất bại",
+        "FEES": "Phí giao dịch",
+        "NOT_READY": "Tôi vẫn đang cân nhắc",
+        "OTHER": "Lý do khác"
+      },
+      "THANKS": "Cảm ơn bạn, điều này giúp ích cho chúng tôi. Nếu cần hỗ trợ thanh toán, hãy viết cho chúng tôi theo địa chỉ bên dưới.",
+      "CLOSE": "Đóng"
     }
   },
   "FORM": {
@@ -7704,5 +7719,10 @@
     "LINK_GITHUB": "Liên kết GitHub",
     "LATER": "Để sau",
     "LINK_FAILED": "Không thể bắt đầu liên kết. Vui lòng thử lại."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "Khóa của bạn chưa dùng được mọi mô hình",
+    "DESCRIPTION": "{count, plural, other {# nhà cung cấp}} cần sự đồng ý của bạn trước, do quốc gia nơi họ đặt trụ sở hoặc cách họ có thể sử dụng dữ liệu bạn nhập. Cho đến lúc đó, các yêu cầu tới mô hình chỉ chạy ở đó sẽ bị từ chối. Bạn tự quyết định và có thể rút lại bất cứ lúc nào.",
+    "REVIEW": "Xem và quyết định"
   }
 }

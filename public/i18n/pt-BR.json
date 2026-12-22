@@ -4153,6 +4153,21 @@
       "PLACEHOLDER": "Digite seu cartão-presente ou código de resgate",
       "SUBMIT": "Resgatar",
       "SUCCESS": "{amount} adicionados ao seu saldo"
+    },
+    "UNFINISHED": {
+      "TITLE": "Sua recarga de ${amount} não foi concluída",
+      "DESCRIPTION": "Nada foi creditado ainda. Se você acabou de pagar, pode levar até 20 minutos e o aviso some sozinho. Caso contrário, você pode tentar de novo abaixo.",
+      "OTHER_METHOD": "Pagar de outra forma:",
+      "QUESTION": "O que fez você parar?",
+      "REASON": {
+        "METHOD_MISSING": "Falta meu método de pagamento",
+        "PAYMENT_FAILED": "O pagamento falhou",
+        "FEES": "As taxas",
+        "NOT_READY": "Ainda estou decidindo",
+        "OTHER": "Outra coisa"
+      },
+      "THANKS": "Obrigado, isso nos ajuda. Se precisar de ajuda com o pagamento, escreva para o endereço abaixo.",
+      "CLOSE": "Fechar"
     }
   },
   "FORM": {
@@ -7756,5 +7771,10 @@
     "LINK_GITHUB": "Vincular GitHub",
     "LATER": "Mais tarde",
     "LINK_FAILED": "Não foi possível iniciar a vinculação. Tente novamente."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "Sua chave ainda não pode usar todos os modelos",
+    "DESCRIPTION": "{count, plural, one {# provedor precisa} other {# provedores precisam}} antes do seu consentimento, por causa do país em que estão ou do que podem fazer com suas entradas. Até lá, solicitações a modelos que só rodam neles são recusadas. A escolha é sua, e você pode revogar a qualquer momento.",
+    "REVIEW": "Revisar e decidir"
   }
 }

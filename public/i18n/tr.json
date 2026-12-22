@@ -4101,6 +4101,21 @@
       "PLACEHOLDER": "Hediye kartınızı veya kullanım kodunuzu girin",
       "SUBMIT": "Kullan",
       "SUCCESS": "Bakiyenize {amount} eklendi"
+    },
+    "UNFINISHED": {
+      "TITLE": "${amount} tutarındaki yüklemen tamamlanmadı",
+      "DESCRIPTION": "Henüz bir bakiye eklenmedi. Az önce ödeme yaptıysan bu 20 dakika kadar sürebilir ve bildirim kendiliğinden kaybolur. Yapmadıysan aşağıdan yeniden deneyebilirsin.",
+      "OTHER_METHOD": "Başka bir yolla öde:",
+      "QUESTION": "Seni ne durdurdu?",
+      "REASON": {
+        "METHOD_MISSING": "Ödeme yöntemim yok",
+        "PAYMENT_FAILED": "Ödeme başarısız oldu",
+        "FEES": "Ücretler",
+        "NOT_READY": "Hâlâ düşünüyorum",
+        "OTHER": "Başka bir şey"
+      },
+      "THANKS": "Teşekkürler, bu bize yardımcı oluyor. Ödemeyle ilgili yardıma ihtiyacın varsa aşağıdaki adrese yaz.",
+      "CLOSE": "Kapat"
     }
   },
   "FORM": {
@@ -7704,5 +7719,10 @@
     "LINK_GITHUB": "GitHub bağla",
     "LATER": "Sonra",
     "LINK_FAILED": "Bağlama başlatılamadı. Lütfen tekrar dene."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "Anahtarın henüz her modeli kullanamıyor",
+    "DESCRIPTION": "{count, plural, other {# sağlayıcı}}, bulunduğu ülke veya girdilerinle yapabilecekleri nedeniyle önce onayını istiyor. O zamana kadar yalnızca orada çalışan modellere giden istekler reddedilir. Karar senin ve onayını istediğin zaman geri alabilirsin.",
+    "REVIEW": "İncele ve karar ver"
   }
 }

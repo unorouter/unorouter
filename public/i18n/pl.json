@@ -4101,6 +4101,21 @@
       "PLACEHOLDER": "Wpisz kartę podarunkową lub kod doładowania",
       "SUBMIT": "Zrealizuj",
       "SUCCESS": "Dodano {amount} do Twojego salda"
+    },
+    "UNFINISHED": {
+      "TITLE": "Twoje doładowanie na {amount} $ nie zostało dokończone",
+      "DESCRIPTION": "Nic jeszcze nie zostało zaksięgowane. Jeśli właśnie zapłacono, może to potrwać do 20 minut, a powiadomienie zniknie samo. W przeciwnym razie możesz spróbować ponownie poniżej.",
+      "OTHER_METHOD": "Zapłać inaczej:",
+      "QUESTION": "Co Cię powstrzymało?",
+      "REASON": {
+        "METHOD_MISSING": "Brakuje mojej metody płatności",
+        "PAYMENT_FAILED": "Płatność się nie powiodła",
+        "FEES": "Opłaty",
+        "NOT_READY": "Jeszcze się zastanawiam",
+        "OTHER": "Coś innego"
+      },
+      "THANKS": "Dziękujemy, to nam pomaga. Jeśli potrzebujesz pomocy z płatnością, napisz na adres poniżej.",
+      "CLOSE": "Zamknij"
     }
   },
   "FORM": {
@@ -7704,5 +7719,10 @@
     "LINK_GITHUB": "Połącz GitHub",
     "LATER": "Później",
     "LINK_FAILED": "Nie udało się rozpocząć łączenia. Spróbuj ponownie."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "Twój klucz nie działa jeszcze ze wszystkimi modelami",
+    "DESCRIPTION": "{count, plural, one {# dostawca potrzebuje} few {# dostawcy potrzebują} many {# dostawców potrzebuje} other {# dostawcy potrzebuje}} najpierw Twojej zgody ze względu na kraj siedziby lub możliwe wykorzystanie Twoich danych wejściowych. Do tego czasu zapytania do modeli dostępnych tylko tam są odrzucane. Decyzja należy do Ciebie i możesz ją wycofać w każdej chwili.",
+    "REVIEW": "Sprawdź i zdecyduj"
   }
 }

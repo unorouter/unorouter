@@ -4101,6 +4101,21 @@
       "PLACEHOLDER": "输入礼品卡或兑换码",
       "SUBMIT": "兑换",
       "SUCCESS": "已向你的余额充值 {amount}"
+    },
+    "UNFINISHED": {
+      "TITLE": "你的 ${amount} 充值尚未完成",
+      "DESCRIPTION": "目前还没有到账。如果你刚刚付款，最多可能需要 20 分钟，到账后此提示会自动消失。否则可以在下方重新尝试。",
+      "OTHER_METHOD": "换一种方式支付：",
+      "QUESTION": "是什么让你停下来的？",
+      "REASON": {
+        "METHOD_MISSING": "没有我用的支付方式",
+        "PAYMENT_FAILED": "支付失败",
+        "FEES": "手续费",
+        "NOT_READY": "还在考虑",
+        "OTHER": "其他原因"
+      },
+      "THANKS": "谢谢，这对我们很有帮助。如需支付方面的帮助，请写信到下方地址。",
+      "CLOSE": "关闭"
     }
   },
   "FORM": {
@@ -7704,5 +7719,10 @@
     "LINK_GITHUB": "绑定 GitHub",
     "LATER": "稍后",
     "LINK_FAILED": "无法开始绑定，请重试。"
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "你的密钥还不能使用全部模型",
+    "DESCRIPTION": "有 {count, plural, other {# 家提供商}}因所在国家或可能对你输入内容的使用方式，需要先取得你的同意。在此之前，只在这些提供商运行的模型会拒绝请求。是否同意由你决定，并可随时撤回。",
+    "REVIEW": "查看并决定"
   }
 }

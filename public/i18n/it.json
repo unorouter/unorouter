@@ -4101,6 +4101,21 @@
       "PLACEHOLDER": "Inserisci la tua carta regalo o codice di ricarica",
       "SUBMIT": "Riscatta",
       "SUCCESS": "{amount} aggiunti al tuo credito"
+    },
+    "UNFINISHED": {
+      "TITLE": "La tua ricarica di {amount} $ non è completata",
+      "DESCRIPTION": "Non è ancora stato accreditato nulla. Se hai appena pagato possono volerci fino a 20 minuti e l’avviso sparisce da solo. Altrimenti puoi riprovare qui sotto.",
+      "OTHER_METHOD": "Paga in un altro modo:",
+      "QUESTION": "Cosa ti ha fermato?",
+      "REASON": {
+        "METHOD_MISSING": "Manca il mio metodo di pagamento",
+        "PAYMENT_FAILED": "Il pagamento non è riuscito",
+        "FEES": "Le commissioni",
+        "NOT_READY": "Ci sto ancora pensando",
+        "OTHER": "Altro"
+      },
+      "THANKS": "Grazie, ci è utile. Se ti serve aiuto con il pagamento, scrivici all’indirizzo qui sotto.",
+      "CLOSE": "Chiudi"
     }
   },
   "FORM": {
@@ -7704,5 +7719,10 @@
     "LINK_GITHUB": "Collega GitHub",
     "LATER": "Più tardi",
     "LINK_FAILED": "Impossibile avviare il collegamento. Riprova."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "La tua chiave non può ancora usare tutti i modelli",
+    "DESCRIPTION": "{count, plural, one {# fornitore ha} other {# fornitori hanno}} prima bisogno del tuo consenso, per il paese in cui si trovano o per ciò che possono fare con i tuoi input. Fino ad allora le richieste ai modelli disponibili solo lì vengono rifiutate. Scegli tu, e puoi revocarlo in qualsiasi momento.",
+    "REVIEW": "Rivedi e decidi"
   }
 }

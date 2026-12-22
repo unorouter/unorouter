@@ -4101,6 +4101,21 @@
       "PLACEHOLDER": "Masukkan kartu hadiah atau kode penukaran Anda",
       "SUBMIT": "Tukarkan",
       "SUCCESS": "{amount} ditambahkan ke saldo Anda"
+    },
+    "UNFINISHED": {
+      "TITLE": "Isi ulang ${amount} kamu belum selesai",
+      "DESCRIPTION": "Belum ada saldo yang masuk. Kalau kamu baru saja membayar, prosesnya bisa sampai 20 menit dan pemberitahuan ini hilang sendiri. Kalau tidak, kamu bisa mencoba lagi di bawah.",
+      "OTHER_METHOD": "Bayar dengan cara lain:",
+      "QUESTION": "Apa yang menghentikanmu?",
+      "REASON": {
+        "METHOD_MISSING": "Metode pembayaranku tidak ada",
+        "PAYMENT_FAILED": "Pembayaran gagal",
+        "FEES": "Biayanya",
+        "NOT_READY": "Aku masih mempertimbangkan",
+        "OTHER": "Hal lain"
+      },
+      "THANKS": "Terima kasih, ini membantu kami. Kalau butuh bantuan soal pembayaran, tulis ke alamat di bawah.",
+      "CLOSE": "Tutup"
     }
   },
   "FORM": {
@@ -7704,5 +7719,10 @@
     "LINK_GITHUB": "Tautkan GitHub",
     "LATER": "Nanti",
     "LINK_FAILED": "Gagal memulai penautan. Silakan coba lagi."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "Key-mu belum bisa memakai semua model",
+    "DESCRIPTION": "{count, plural, other {# penyedia}} memerlukan persetujuanmu lebih dulu, karena lokasi mereka atau apa yang mungkin mereka lakukan dengan masukanmu. Sampai saat itu, permintaan ke model yang hanya berjalan di sana ditolak. Pilihan ada padamu, dan kamu bisa menariknya kapan saja.",
+    "REVIEW": "Tinjau dan putuskan"
   }
 }

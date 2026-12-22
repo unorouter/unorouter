@@ -4101,6 +4101,21 @@
       "PLACEHOLDER": "Introduce tu tarjeta de regalo o código de canje",
       "SUBMIT": "Canjear",
       "SUCCESS": "Se añadieron {amount} a tu saldo"
+    },
+    "UNFINISHED": {
+      "TITLE": "Tu recarga de ${amount} no se ha completado",
+      "DESCRIPTION": "Todavía no se ha abonado nada. Si acabas de pagar, puede tardar hasta 20 minutos y el aviso desaparece solo. Si no, puedes volver a intentarlo más abajo.",
+      "OTHER_METHOD": "Pagar de otra forma:",
+      "QUESTION": "¿Qué te detuvo?",
+      "REASON": {
+        "METHOD_MISSING": "Falta mi método de pago",
+        "PAYMENT_FAILED": "El pago falló",
+        "FEES": "Las comisiones",
+        "NOT_READY": "Todavía lo estoy pensando",
+        "OTHER": "Otra cosa"
+      },
+      "THANKS": "Gracias, nos ayuda. Si necesitas ayuda con el pago, escríbenos a la dirección de abajo.",
+      "CLOSE": "Cerrar"
     }
   },
   "FORM": {
@@ -7704,5 +7719,10 @@
     "LINK_GITHUB": "Vincular GitHub",
     "LATER": "Más tarde",
     "LINK_FAILED": "No se pudo iniciar la vinculación. Inténtalo de nuevo."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "Tu clave aún no puede usar todos los modelos",
+    "DESCRIPTION": "{count, plural, one {# proveedor necesita} other {# proveedores necesitan}} antes tu consentimiento, por el país en el que están o por lo que pueden hacer con tus entradas. Hasta entonces se rechazan las solicitudes a modelos que solo funcionan allí. Tú decides y puedes retirarlo en cualquier momento.",
+    "REVIEW": "Revisar y decidir"
   }
 }

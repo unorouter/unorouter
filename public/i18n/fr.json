@@ -4101,6 +4101,21 @@
       "PLACEHOLDER": "Saisissez votre carte cadeau ou code de recharge",
       "SUBMIT": "Utiliser",
       "SUCCESS": "{amount} ajoutés à votre solde"
+    },
+    "UNFINISHED": {
+      "TITLE": "Ta recharge de {amount} $ n’est pas terminée",
+      "DESCRIPTION": "Rien n’a encore été crédité. Si tu viens de payer, cela peut prendre jusqu’à 20 minutes et ce message disparaît tout seul. Sinon, tu peux réessayer ci-dessous.",
+      "OTHER_METHOD": "Payer autrement :",
+      "QUESTION": "Qu’est-ce qui t’a arrêté ?",
+      "REASON": {
+        "METHOD_MISSING": "Mon moyen de paiement n’est pas proposé",
+        "PAYMENT_FAILED": "Le paiement a échoué",
+        "FEES": "Les frais",
+        "NOT_READY": "J’hésite encore",
+        "OTHER": "Autre chose"
+      },
+      "THANKS": "Merci, ça nous aide. Si tu as besoin d’aide pour payer, écris-nous à l’adresse ci-dessous.",
+      "CLOSE": "Fermer"
     }
   },
   "FORM": {
@@ -7704,5 +7719,10 @@
     "LINK_GITHUB": "Associer GitHub",
     "LATER": "Plus tard",
     "LINK_FAILED": "Impossible de lancer l’association. Réessaie."
+  },
+  "CONSENT_NUDGE": {
+    "TITLE": "Ta clé ne peut pas encore utiliser tous les modèles",
+    "DESCRIPTION": "{count, plural, one {# fournisseur a} other {# fournisseurs ont}} d’abord besoin de ton consentement, en raison de leur pays ou de ce qu’ils peuvent faire de tes saisies. D’ici là, les requêtes vers les modèles qui ne tournent que chez eux sont refusées. C’est toi qui choisis, et tu peux le retirer à tout moment.",
+    "REVIEW": "Voir et décider"
   }
 }
