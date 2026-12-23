@@ -1,19 +1,26 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Workflow actions and Docker base images only, pinned by commit SHA and digest. Never a PR: minor, patch and digest bumps merge straight to main on Mondays; a major waits in the Dependency dashboard issue until its box is ticked. App dependencies are not managed here.",
+  "description": "Never a PR. Workflow actions, pinned by commit SHA and digest: minor, patch and digest bumps merge straight to main on Mondays, a major waits. Docker base images and npm packages only wait in the Dependency dashboard issue, ticking the box merges them to main: npm gets security fixes and a lockfile refresh (indirect packages), no other bump.",
   "extends": [
     "config:recommended",
     ":semanticCommitsDisabled",
     "helpers:pinGitHubActionDigests"
   ],
-  "enabledManagers": ["github-actions",
-    "dockerfile"],
+  "enabledManagers": [
+    "github-actions",
+    "dockerfile",
+    "bun"
+  ],
   "timezone": "Europe/Berlin",
-  "schedule": ["on monday"],
+  "schedule": [
+    "* * * * 1"
+  ],
   "ignoreTests": true,
   "automerge": true,
   "automergeType": "branch",
-  "automergeSchedule": ["at any time"],
+  "automergeSchedule": [
+    "at any time"
+  ],
   "minimumReleaseAge": "7 days",
   "dependencyDashboard": true,
   "dependencyDashboardTitle": "Dependency dashboard",
@@ -22,8 +29,45 @@
   "commitMessageExtra": "to {{newVersion}}",
   "packageRules": [
     {
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Website base images wait for a tick, a bad one takes the site down",
+      "matchManagers": [
+        "dockerfile"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "npm: security fixes only, from vulnerabilityAlerts above",
+      "matchManagers": [
+        "bun"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest",
+        "rollback",
+        "replacement"
+      ],
+      "enabled": false
     }
-  ]
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "dependencyDashboardApproval": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "dependencyDashboardApproval": true,
+    "schedule": [
+      "* * * * 1"
+    ]
+  }
 }

@@ -93,7 +93,7 @@ Four guards in `src/lib/db/client/`, each commented at the site with its data-lo
 
 - `frame-src` in `next.config.ts` ('self' plus Turnstile's host, without which nobody can log in) is what keeps sandboxed card scripts from leaving, the sandbox itself cannot. A new third-party frame gets its host added there, never a wildcard.
 - A card's Lua `request()` goes out only after the reader allowed that website (`allowNetwork`). `lowLevelAccess` is set by the author and grants nothing by itself.
-- `bun.lock` is committed and the image installs with `--frozen-lockfile`. After changing `package.json` run `bun install` and commit both.
+- `bun.lock` is committed and the image installs with `--frozen-lockfile`. After changing `package.json` run `bun install` and commit both. npm packages never update by themselves: security fixes and a lockfile refresh wait in the Dependency dashboard issue until its box is ticked, then merge to main and deploy.
 
 ## i18n and routing
 
