@@ -31,6 +31,7 @@ import { typeboxResolver } from "@hookform/resolvers/typebox";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { deleteCookie, getCookie } from "cookies-next/client";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
+import { signupOrigin } from "@/lib/utils/signup-origin";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -98,6 +99,7 @@ export function RegisterForm() {
           aff_code: affCode,
           customer_type: "consumer",
           turnstile: turnstileToken,
+          ...signupOrigin(),
           ...termsShown,
         },
       });

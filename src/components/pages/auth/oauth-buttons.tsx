@@ -12,6 +12,7 @@ import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { extractErrorDetail, handleError } from "@/lib/utils/client";
+import { signupOrigin } from "@/lib/utils/signup-origin";
 import type { CustomerType } from "@/lib/validation/auth";
 import type { StatusData } from "@/openapi";
 import { getCookie } from "cookies-next/client";
@@ -120,6 +121,7 @@ export function OAuthButtons(props: OAuthButtonsProps) {
             aff: typeof affCode === "string" ? affCode : undefined,
             customer_type: props.signup?.customerType,
             turnstile: props.turnstileToken,
+            ...signupOrigin(),
             ...termsShown,
           },
         }),

@@ -2873,6 +2873,8 @@ export interface RegisterRequest {
      * @maxLength 72
      */
   password: string;
+  signup_landing?: string;
+  signup_source?: string;
   /** @maxLength 16 */
   terms_locale?: string;
   /** @maxLength 20000 */
@@ -5682,6 +5684,10 @@ export type GenerateOAuthCodeQueryParams = {
   terms_locale?: string;
   /** The terms notice exactly as shown */
   terms_text?: string;
+  /** Website or campaign that brought the visitor, stored on an account this login creates */
+  signup_source?: string;
+  /** Path of the first page the visitor opened, stored on an account this login creates */
+  signup_landing?: string;
 };
 
 export type GenerateOAuthCodeParams = {

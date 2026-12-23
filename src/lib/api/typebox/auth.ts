@@ -15,6 +15,11 @@ const termsShownFields = {
   terms_text: t.Optional(t.String({ maxLength: 20000 })),
 };
 
+const signupOriginFields = {
+  signup_source: t.Optional(t.String({ maxLength: 96 })),
+  signup_landing: t.Optional(t.String({ maxLength: 128 })),
+};
+
 export const registerBody = t.Object({
   username: t.String(),
   password: t.String(),
@@ -24,6 +29,7 @@ export const registerBody = t.Object({
   customer_type: customerTypeSchema,
   turnstile: t.Optional(t.String()),
   ...termsShownFields,
+  ...signupOriginFields,
 });
 
 export const oauthStateQuery = t.Object({
@@ -34,6 +40,7 @@ export const oauthStateQuery = t.Object({
   customer_type: t.Optional(customerTypeSchema),
   turnstile: t.Optional(t.String()),
   ...termsShownFields,
+  ...signupOriginFields,
 });
 
 export const termsAcceptBody = t.Object({

@@ -8,6 +8,7 @@ import {
   PARTNER_COOKIE_MAX_AGE,
   PARTNER_PAID_CLICK_KEY,
 } from "@/lib/config/constants";
+import { captureSignupOrigin } from "@/lib/utils/signup-origin";
 import { setCookie } from "cookies-next/client";
 import { useQueryState } from "nuqs";
 import { useEffect } from "react";
@@ -15,6 +16,9 @@ import { useEffect } from "react";
 export function AffiliateCapture() {
   const [affCode, setAffCode] = useQueryState(AFF_CODE_KEY);
   const [partnerCode, setPartnerCode] = useQueryState(PARTNER_CODE_KEY);
+
+  // Before the effects below strip their codes from the address.
+  useEffect(captureSignupOrigin, []);
 
   useEffect(() => {
     if (!affCode) return;
