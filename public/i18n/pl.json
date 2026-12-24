@@ -2467,23 +2467,25 @@
     "CLINE": {
       "META": {
         "TITLE": "Przewodnik konfiguracji Cline | {appName}",
-        "DESCRIPTION": "Podłącz Cline w VSCode do {appName} jako dostawcę OpenAI Compatible. Pełna pętla agenta czyta, edytuje i uruchamia kod z dowolnym modelem, także darmowym.",
+        "DESCRIPTION": "{appName} jest wbudowany w Cline. Wybierz go jako dostawcę w VSCode, wklej klucz i uruchom pełną pętlę agenta z dowolnym modelem, także darmowym.",
         "KEYWORDS": "Cline, konfiguracja Cline, autonomiczny agent VSCode, {appName} Cline, zgodny z OpenAI, agent kodowania"
       },
       "BADGE": "Cline",
       "TITLE": "Przewodnik konfiguracji Cline",
-      "SUBTITLE": "Dodaj {appName} jako dostawcę OpenAI Compatible w Cline i uruchom pełną pętlę agenta w VSCode.",
-      "OVERVIEW_DESC": "Cline uruchamia pełną pętlę agenta w VSCode. Dodaj {appName} jako dostawcę OpenAI Compatible, aby czytać, edytować i uruchamiać kod z dowolnym modelem.",
+      "SUBTITLE": "Wybierz {appName} na liście dostawców w Cline i uruchom pełną pętlę agenta w VSCode.",
+      "OVERVIEW_DESC": "Cline uruchamia pełną pętlę agenta w VSCode. {appName} to jeden z wbudowanych dostawców, więc do czytania, edytowania i uruchamiania kodu wystarczą klucz i model.",
       "STEP_1_TITLE": "Zainstaluj Cline",
       "STEP_1_DESC": "Zainstaluj rozszerzenie Cline z marketplace VSCode i otwórz jego panel.",
       "STEP_2_TITLE": "Otwórz ustawienia Cline",
-      "STEP_2_DESC": "Kliknij ikonę zębatki w panelu Cline, aby otworzyć API Configuration. Przy pierwszej instalacji zamiast tego pojawia się ekran powitalny. Jeśli pokazuje listę opcji, wybierz Bring my own API key i kliknij Continue.",
-      "STEP_3_TITLE": "Wybierz OpenAI Compatible",
-      "STEP_3_DESC": "W sekcji API Provider wybierz OpenAI Compatible.",
+      "STEP_2_DESC": "Kliknij ikonę zębatki w panelu Cline, aby otworzyć API Configuration. Przy pierwszej instalacji zamiast tego pojawia się ekran powitalny. Jeśli pokazuje listę opcji, wybierz Bring my own API key i kliknij Continue. Pomiń opcje, które wymagają konta Cline, bo nowe rejestracje są zamknięte.",
+      "STEP_3_TITLE": "Wybierz {appName}",
+      "STEP_3_DESC": "Kliknij pole API Provider, wpisz {appName} i wybierz tę pozycję. Jeśli jej brakuje, zaktualizuj Cline albo wybierz OpenAI Compatible, które przyjmuje te same wartości.",
       "STEP_4_TITLE": "Wypełnij połączenie",
-      "STEP_4_DESC": "Użyj tych wartości. Model ID przyjmuje dowolny model {appName}.",
-      "GOTCHA_1": "Dostawca OpenAI Compatible w Cline wywołuje wyłącznie chat completions. Nie ma opcji Responses API do wybrania.",
-      "GOTCHA_2": "Wybierz model z natywnym wywoływaniem narzędzi, aby Cline mógł niezawodnie uruchamiać powłokę i edycje plików."
+      "STEP_4_DESC": "Użyj tych wartości. Cline nazywa pole klucza OpenAI Compatible API Key także dla {appName}. Po wypełnieniu Base URL Cline wczytuje listę modeli. Model ID przyjmuje dowolny model {appName}.",
+      "GOTCHA_1": "Dostawca {appName} w Cline wywołuje wyłącznie chat completions. Nie ma opcji Responses API do wybrania.",
+      "GOTCHA_2": "Wybierz model z natywnym wywoływaniem narzędzi, aby Cline mógł niezawodnie uruchamiać powłokę i edycje plików.",
+      "GOTCHA_3": "Zawsze podaj Model ID. Jeśli pole zostanie puste, Cline użyje claude-sonnet-5, a to płatny model.",
+      "GOTCHA_4": "Własne środki Cline i ClinePass wygasają 15 stycznia 2027. Twojego klucza {appName} to nie dotyczy."
     },
     "ROO_CODE": {
       "META": {

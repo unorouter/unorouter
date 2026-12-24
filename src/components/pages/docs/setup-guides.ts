@@ -2252,13 +2252,19 @@ Model Name: YOUR_MODEL_ID`,
         bodyKey: "DOCS.CLINE.STEP_4_DESC",
         code: {
           lang: "text",
-          value: `Base URL: ${env.apiUrl}/v1
-API Key: YOUR_API_KEY
+          value: `API Provider: ${env.appName}
+Base URL: ${env.apiUrl}/v1
+OpenAI Compatible API Key: YOUR_API_KEY
 Model ID: YOUR_MODEL_ID`,
         },
       },
     ],
-    gotchaKeys: ["DOCS.CLINE.GOTCHA_1", "DOCS.CLINE.GOTCHA_2"],
+    gotchaKeys: [
+      "DOCS.CLINE.GOTCHA_1",
+      "DOCS.CLINE.GOTCHA_2",
+      "DOCS.CLINE.GOTCHA_3",
+      "DOCS.CLINE.GOTCHA_4",
+    ],
   },
   {
     slug: "roo-code",

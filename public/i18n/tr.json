@@ -2467,23 +2467,25 @@
     "CLINE": {
       "META": {
         "TITLE": "Cline Kurulum Kılavuzu | {appName}",
-        "DESCRIPTION": "VSCode'daki Cline'ı OpenAI Compatible sağlayıcısı olarak {appName} ile bağlayın. Tam ajan döngüsüyle her modelle kod okuyun, düzenleyin, çalıştırın, ücretsizler de.",
+        "DESCRIPTION": "{appName} Cline içinde hazır gelir. VSCode içinde sağlayıcı olarak seçin, anahtarınızı yapıştırın ve ajan döngüsünü her modelle çalıştırın, ücretsizler de dahil.",
         "KEYWORDS": "Cline, Cline kurulumu, VSCode otonom ajan, {appName} Cline, OpenAI Uyumlu, kodlama ajanı"
       },
       "BADGE": "Cline",
       "TITLE": "Cline Kurulum Kılavuzu",
-      "SUBTITLE": "{appName}''i Cline''a OpenAI Compatible sağlayıcı olarak ekleyin ve VSCode''da tam bir ajan döngüsü çalıştırın.",
-      "OVERVIEW_DESC": "Cline VSCode''da tam bir ajan döngüsü çalıştırır. Her modelle kod okumak, düzenlemek ve çalıştırmak için {appName}''i OpenAI Compatible sağlayıcı olarak ekleyin.",
+      "SUBTITLE": "Cline sağlayıcı listesinden {appName} seçin ve VSCode içinde tam bir ajan döngüsü çalıştırın.",
+      "OVERVIEW_DESC": "Cline, VSCode içinde tam bir ajan döngüsü çalıştırır. {appName} yerleşik sağlayıcılardan biridir. Kod okumak, düzenlemek ve çalıştırmak için bir anahtar ve bir model yeterlidir.",
       "STEP_1_TITLE": "Cline'i yükleyin",
       "STEP_1_DESC": "Cline uzantısını VSCode marketplace'ten kurun ve panelini açın.",
       "STEP_2_TITLE": "Cline ayarlarını açın",
-      "STEP_2_DESC": "API Configuration'i açmak için Cline panelindeki dişli simgesine tıklayın. İlk kurulumda bunun yerine karşılama ekranı açılır. Ekranda bir seçenek listesi varsa Bring my own API key seçeneğini seçin ve Continue düğmesine tıklayın.",
-      "STEP_3_TITLE": "OpenAI Compatible seçin",
-      "STEP_3_DESC": "API Provider altında OpenAI Compatible seçeneğini seçin.",
+      "STEP_2_DESC": "API Configuration'i açmak için Cline panelindeki dişli simgesine tıklayın. İlk kurulumda bunun yerine karşılama ekranı açılır. Ekranda bir seçenek listesi varsa Bring my own API key seçeneğini seçin ve Continue düğmesine tıklayın. Cline hesabı isteyen seçenekleri atlayın, çünkü yeni kayıtlar kapalı.",
+      "STEP_3_TITLE": "{appName} seçin",
+      "STEP_3_DESC": "API Provider alanına tıklayın, {appName} yazın ve listeden seçin. Listede yoksa Cline uygulamasını güncelleyin veya aynı değerleri kabul eden OpenAI Compatible seçeneğini kullanın.",
       "STEP_4_TITLE": "Bağlantıyı doldurun",
-      "STEP_4_DESC": "Bu değerleri kullanın. Model ID her {appName} modelini kabul eder.",
-      "GOTCHA_1": "Cline'ın OpenAI Compatible sağlayıcısı yalnızca chat completions çağırır. Seçilebilecek bir Responses API seçeneği yoktur.",
-      "GOTCHA_2": "Cline'in kabuk ve dosya düzenlemelerini güvenilir şekilde çalıştırabilmesi için yerleşik araç çağrısı olan bir model seçin."
+      "STEP_4_DESC": "Bu değerleri kullanın. Cline, {appName} için de anahtar alanını OpenAI Compatible API Key olarak adlandırır. Base URL doluysa Cline model listesini yükler. Model ID her {appName} modelini kabul eder.",
+      "GOTCHA_1": "Cline içindeki {appName} sağlayıcısı yalnızca chat completions çağırır. Seçilebilecek bir Responses API seçeneği yoktur.",
+      "GOTCHA_2": "Cline'in kabuk ve dosya düzenlemelerini güvenilir şekilde çalıştırabilmesi için yerleşik araç çağrısı olan bir model seçin.",
+      "GOTCHA_3": "Model ID alanını her zaman doldurun. Boş bırakırsanız Cline ücretli bir model olan claude-sonnet-5 modelini kullanır.",
+      "GOTCHA_4": "Cline kredileri ve ClinePass 15 Ocak 2027 tarihinde sona eriyor. {appName} anahtarınız bundan etkilenmez."
     },
     "ROO_CODE": {
       "META": {

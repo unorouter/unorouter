@@ -2467,23 +2467,25 @@
     "CLINE": {
       "META": {
         "TITLE": "Cline 설정 가이드 | {appName}",
-        "DESCRIPTION": "VSCode의 Cline을 OpenAI Compatible 제공자로 {appName}에 연결. 에이전트 루프로 어떤 모델로든 코드를 읽고 수정하고 실행. 무료 모델 포함.",
+        "DESCRIPTION": "{appName}는 Cline에 내장되어 있습니다. VSCode에서 제공자로 선택하고 키를 붙여넣으면 어떤 모델로든 에이전트 루프를 실행할 수 있습니다. 무료 모델 포함.",
         "KEYWORDS": "Cline, Cline 설정, VSCode 자율 에이전트, {appName} Cline, OpenAI Compatible, 코딩 에이전트"
       },
       "BADGE": "Cline",
       "TITLE": "Cline 설정 가이드",
-      "SUBTITLE": "{appName}을 Cline의 OpenAI Compatible 제공자로 추가하고 VSCode에서 완전한 에이전트 루프를 돌리세요.",
-      "OVERVIEW_DESC": "Cline은 VSCode에서 완전한 에이전트 루프를 실행합니다. {appName}을 OpenAI Compatible 제공자로 추가하면 아무 모델로나 코드를 읽고 수정하고 실행할 수 있습니다.",
+      "SUBTITLE": "Cline의 제공자 목록에서 {appName}를 선택하고 VSCode에서 완전한 에이전트 루프를 돌리세요.",
+      "OVERVIEW_DESC": "Cline은 VSCode에서 완전한 에이전트 루프를 실행합니다. {appName}는 내장 제공자 중 하나이므로 키와 모델만 있으면 코드를 읽고 수정하고 실행할 수 있습니다.",
       "STEP_1_TITLE": "Cline 설치",
       "STEP_1_DESC": "VSCode 마켓플레이스에서 Cline 확장을 설치하고 패널을 여세요.",
       "STEP_2_TITLE": "Cline 설정 열기",
-      "STEP_2_DESC": "Cline 패널의 톱니바퀴 아이콘을 클릭하여 API Configuration을 여세요. 새로 설치한 경우에는 대신 시작 화면이 열립니다. 옵션 목록이 표시되면 Bring my own API key를 선택하고 Continue를 클릭하세요.",
-      "STEP_3_TITLE": "OpenAI Compatible 선택",
-      "STEP_3_DESC": "API Provider에서 OpenAI Compatible을 선택하세요.",
+      "STEP_2_DESC": "Cline 패널의 톱니바퀴 아이콘을 클릭하여 API Configuration을 여세요. 새로 설치한 경우에는 대신 시작 화면이 열립니다. 옵션 목록이 표시되면 Bring my own API key를 선택하고 Continue를 클릭하세요. 신규 가입이 종료되었으므로 Cline 계정이 필요한 옵션은 건너뛰세요.",
+      "STEP_3_TITLE": "{appName} 선택",
+      "STEP_3_DESC": "API Provider 입력란을 클릭하고 {appName}를 입력한 뒤 선택하세요. 목록에 없으면 Cline을 업데이트하거나 같은 값을 쓰는 OpenAI Compatible을 선택하세요.",
       "STEP_4_TITLE": "연결 정보 입력",
-      "STEP_4_DESC": "이 값들을 쓰세요. Model ID는 아무 {appName} 모델이나 받습니다.",
-      "GOTCHA_1": "Cline의 OpenAI Compatible 공급자는 chat completions만 호출합니다. 선택할 수 있는 Responses API 옵션은 없습니다.",
-      "GOTCHA_2": "Cline이 셸과 파일 편집을 안정적으로 실행할 수 있도록 네이티브 도구 호출을 지원하는 모델을 선택하세요."
+      "STEP_4_DESC": "이 값들을 쓰세요. {appName}를 선택해도 키 입력란 이름은 OpenAI Compatible API Key로 표시됩니다. Base URL을 입력하면 Cline이 모델 목록을 불러옵니다. Model ID는 아무 {appName} 모델이나 받습니다.",
+      "GOTCHA_1": "Cline의 {appName} 제공자는 chat completions만 호출합니다. 선택할 수 있는 Responses API 옵션은 없습니다.",
+      "GOTCHA_2": "Cline이 셸과 파일 편집을 안정적으로 실행할 수 있도록 네이티브 도구 호출을 지원하는 모델을 선택하세요.",
+      "GOTCHA_3": "Model ID를 항상 입력하세요. 비워 두면 Cline이 유료 모델인 claude-sonnet-5를 사용합니다.",
+      "GOTCHA_4": "Cline 자체 크레딧과 ClinePass는 2027년 1월 15일에 종료됩니다. {appName} 키에는 영향이 없습니다."
     },
     "ROO_CODE": {
       "META": {

@@ -2467,23 +2467,25 @@
     "CLINE": {
       "META": {
         "TITLE": "Panduan Pengaturan Cline | {appName}",
-        "DESCRIPTION": "Hubungkan Cline di VSCode ke {appName} sebagai penyedia OpenAI Compatible. Loop agen penuh membaca, mengedit, dan menjalankan kode dengan model apa pun, juga gratis.",
+        "DESCRIPTION": "{appName} sudah tersedia di Cline. Pilih sebagai penyedia di VSCode, tempel kunci Anda, lalu jalankan loop agen penuh dengan model apa pun, juga gratis.",
         "KEYWORDS": "Cline, pengaturan Cline, agen otonom VSCode, {appName} Cline, OpenAI Compatible, agen koding"
       },
       "BADGE": "Cline",
       "TITLE": "Panduan Pengaturan Cline",
-      "SUBTITLE": "Tambahkan {appName} sebagai penyedia OpenAI Compatible di Cline dan jalankan loop agen penuh di VSCode.",
-      "OVERVIEW_DESC": "Cline menjalankan loop agen penuh di VSCode. Tambahkan {appName} sebagai penyedia OpenAI Compatible untuk membaca, menyunting, dan menjalankan kode dengan model apa pun.",
+      "SUBTITLE": "Pilih {appName} di daftar penyedia Cline dan jalankan loop agen penuh di VSCode.",
+      "OVERVIEW_DESC": "Cline menjalankan loop agen penuh di VSCode. {appName} adalah salah satu penyedia bawaannya, jadi Anda hanya perlu kunci dan model untuk membaca, menyunting, dan menjalankan kode.",
       "STEP_1_TITLE": "Pasang Cline",
       "STEP_1_DESC": "Instal ekstensi Cline dari marketplace VSCode lalu buka panelnya.",
       "STEP_2_TITLE": "Buka pengaturan Cline",
-      "STEP_2_DESC": "Klik ikon roda gigi di panel Cline untuk membuka API Configuration. Pada instalasi baru, yang terbuka adalah layar selamat datang. Jika layar itu menampilkan daftar opsi, pilih Bring my own API key lalu klik Continue.",
-      "STEP_3_TITLE": "Pilih OpenAI Compatible",
-      "STEP_3_DESC": "Di bawah API Provider, pilih OpenAI Compatible.",
+      "STEP_2_DESC": "Klik ikon roda gigi di panel Cline untuk membuka API Configuration. Pada instalasi baru, yang terbuka adalah layar selamat datang. Jika layar itu menampilkan daftar opsi, pilih Bring my own API key lalu klik Continue. Lewati opsi yang memerlukan akun Cline, karena pendaftaran baru sudah ditutup.",
+      "STEP_3_TITLE": "Pilih {appName}",
+      "STEP_3_DESC": "Klik kolom API Provider, ketik {appName}, lalu pilih. Jika tidak ada, perbarui Cline atau pilih OpenAI Compatible yang menerima nilai yang sama.",
       "STEP_4_TITLE": "Isi koneksi",
-      "STEP_4_DESC": "Gunakan nilai berikut. Model ID menerima model {appName} apa pun.",
-      "GOTCHA_1": "Penyedia OpenAI Compatible pada Cline hanya memanggil chat completions. Tidak ada pilihan Responses API yang bisa dipilih.",
-      "GOTCHA_2": "Pilih model dengan pemanggilan alat bawaan agar Cline dapat menjalankan shell dan penyuntingan file dengan andal."
+      "STEP_4_DESC": "Gunakan nilai berikut. Cline tetap menamai kolom kunci OpenAI Compatible API Key untuk {appName}. Jika Base URL diisi, Cline memuat daftar model. Model ID menerima model {appName} apa pun.",
+      "GOTCHA_1": "Penyedia {appName} pada Cline hanya memanggil chat completions. Tidak ada pilihan Responses API yang bisa dipilih.",
+      "GOTCHA_2": "Pilih model dengan pemanggilan alat bawaan agar Cline dapat menjalankan shell dan penyuntingan file dengan andal.",
+      "GOTCHA_3": "Selalu isi Model ID. Jika dibiarkan kosong, Cline memakai claude-sonnet-5, yaitu model berbayar.",
+      "GOTCHA_4": "Kredit milik Cline dan ClinePass berakhir pada 15 Januari 2027. Kunci {appName} Anda tidak terpengaruh."
     },
     "ROO_CODE": {
       "META": {

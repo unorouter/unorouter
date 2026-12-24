@@ -2467,23 +2467,25 @@
     "CLINE": {
       "META": {
         "TITLE": "Cline 设置指南 | {appName}",
-        "DESCRIPTION": "在 VSCode 中把 Cline 作为 OpenAI Compatible 提供商连接到 {appName}。运行完整的智能体循环，用任意模型读取、编辑并运行代码，含免费模型。",
+        "DESCRIPTION": "Cline 已内置 {appName}。在 VSCode 中选择它作为提供商，粘贴密钥，即可用任意模型运行完整的智能体循环，含免费模型。",
         "KEYWORDS": "Cline，Cline 设置，VSCode 自主代理，{appName} Cline，OpenAI Compatible，编码代理"
       },
       "BADGE": "Cline",
       "TITLE": "Cline 设置指南",
-      "SUBTITLE": "把 {appName} 添加为 Cline 的 OpenAI Compatible 提供商，在 VSCode 中跑完整的智能体循环。",
-      "OVERVIEW_DESC": "Cline 在 VSCode 中运行完整的智能体循环。把 {appName} 添加为 OpenAI Compatible 提供商，即可用任意模型读取、编辑并运行代码。",
+      "SUBTITLE": "在 Cline 的提供商列表中选择 {appName}，在 VSCode 中跑完整的智能体循环。",
+      "OVERVIEW_DESC": "Cline 在 VSCode 中运行完整的智能体循环。{appName} 是内置提供商之一，只需一个密钥和一个模型即可读取、编辑并运行代码。",
       "STEP_1_TITLE": "安装 Cline",
       "STEP_1_DESC": "从 VSCode 应用市场安装 Cline 扩展并打开它的面板。",
       "STEP_2_TITLE": "打开 Cline 设置",
-      "STEP_2_DESC": "点击 Cline 面板中的齿轮图标以打开 API Configuration。首次安装时会改为显示欢迎界面。如果界面上列出多个选项，请选择 Bring my own API key，然后点击 Continue。",
-      "STEP_3_TITLE": "选择 OpenAI Compatible",
-      "STEP_3_DESC": "在 API Provider 下选择 OpenAI Compatible。",
+      "STEP_2_DESC": "点击 Cline 面板中的齿轮图标以打开 API Configuration。首次安装时会改为显示欢迎界面。如果界面上列出多个选项，请选择 Bring my own API key，然后点击 Continue。请跳过需要 Cline 账户的选项，因为新用户注册已关闭。",
+      "STEP_3_TITLE": "选择 {appName}",
+      "STEP_3_DESC": "点击 API Provider 输入框，输入 {appName} 并选中它。如果列表中没有，请更新 Cline，或选择 OpenAI Compatible 并填写相同的值。",
       "STEP_4_TITLE": "填写连接信息",
-      "STEP_4_DESC": "使用这些值。Model ID 接受任意 {appName} 模型。",
-      "GOTCHA_1": "Cline 的 OpenAI Compatible 提供方只会调用 chat completions，没有 Responses API 选项可选。",
-      "GOTCHA_2": "请选择支持原生工具调用的模型，以便 Cline 能可靠地运行 shell 和文件编辑。"
+      "STEP_4_DESC": "使用这些值。选择 {appName} 时，Cline 的密钥输入框仍显示为 OpenAI Compatible API Key。填写 Base URL 后，Cline 会加载模型列表。Model ID 接受任意 {appName} 模型。",
+      "GOTCHA_1": "Cline 的 {appName} 提供商只会调用 chat completions，没有 Responses API 选项可选。",
+      "GOTCHA_2": "请选择支持原生工具调用的模型，以便 Cline 能可靠地运行 shell 和文件编辑。",
+      "GOTCHA_3": "请务必填写 Model ID。如果留空，Cline 会使用付费模型 claude-sonnet-5。",
+      "GOTCHA_4": "Cline 自有额度和 ClinePass 将于 2027 年 1 月 15 日终止。你的 {appName} 密钥不受影响。"
     },
     "ROO_CODE": {
       "META": {

@@ -2467,23 +2467,25 @@
     "CLINE": {
       "META": {
         "TITLE": "Hướng dẫn cài đặt Cline | {appName}",
-        "DESCRIPTION": "Kết nối Cline trong VSCode với {appName} làm nhà cung cấp OpenAI Compatible. Chạy vòng lặp agent đầy đủ để đọc, sửa và chạy code với mọi mô hình, kể cả miễn phí.",
+        "DESCRIPTION": "{appName} có sẵn trong Cline. Chọn làm nhà cung cấp trong VSCode, dán khóa và chạy vòng lặp agent đầy đủ với mọi mô hình, kể cả miễn phí.",
         "KEYWORDS": "Cline, cài đặt Cline, tác nhân tự động VSCode, {appName} Cline, Tương thích OpenAI, tác nhân lập trình"
       },
       "BADGE": "Cline",
       "TITLE": "Hướng dẫn cài đặt Cline",
-      "SUBTITLE": "Thêm {appName} làm nhà cung cấp OpenAI Compatible trong Cline và chạy trọn vòng lặp tác nhân trong VSCode.",
-      "OVERVIEW_DESC": "Cline chạy trọn vòng lặp tác nhân trong VSCode. Thêm {appName} làm nhà cung cấp OpenAI Compatible để đọc, sửa và chạy mã với mọi mô hình.",
+      "SUBTITLE": "Chọn {appName} trong danh sách nhà cung cấp của Cline và chạy trọn vòng lặp tác nhân trong VSCode.",
+      "OVERVIEW_DESC": "Cline chạy trọn vòng lặp tác nhân trong VSCode. {appName} là một trong các nhà cung cấp có sẵn, nên bạn chỉ cần khóa và mô hình để đọc, sửa và chạy mã.",
       "STEP_1_TITLE": "Cài đặt Cline",
       "STEP_1_DESC": "Cài tiện ích Cline từ chợ tiện ích VSCode và mở bảng của nó.",
       "STEP_2_TITLE": "Mở cài đặt Cline",
-      "STEP_2_DESC": "Nhấp vào biểu tượng bánh răng trong bảng Cline để mở API Configuration. Khi cài lần đầu, màn hình chào mừng sẽ hiện ra thay thế. Nếu có danh sách tùy chọn, hãy chọn Bring my own API key rồi nhấp Continue.",
-      "STEP_3_TITLE": "Chọn OpenAI Compatible",
-      "STEP_3_DESC": "Trong mục API Provider, chọn OpenAI Compatible.",
+      "STEP_2_DESC": "Nhấp vào biểu tượng bánh răng trong bảng Cline để mở API Configuration. Khi cài lần đầu, màn hình chào mừng sẽ hiện ra thay thế. Nếu có danh sách tùy chọn, hãy chọn Bring my own API key rồi nhấp Continue. Bỏ qua các tùy chọn cần tài khoản Cline vì Cline đã ngừng nhận đăng ký mới.",
+      "STEP_3_TITLE": "Chọn {appName}",
+      "STEP_3_DESC": "Nhấp vào ô API Provider, gõ {appName} rồi chọn mục đó. Nếu không thấy, hãy cập nhật Cline hoặc chọn OpenAI Compatible với cùng các giá trị.",
       "STEP_4_TITLE": "Điền thông tin kết nối",
-      "STEP_4_DESC": "Dùng các giá trị này. Model ID nhận mọi mô hình {appName}.",
-      "GOTCHA_1": "Nhà cung cấp OpenAI Compatible của Cline chỉ gọi chat completions. Không có tuỳ chọn Responses API để chọn.",
-      "GOTCHA_2": "Chọn một mô hình có gọi công cụ gắn liền để Cline có thể chạy shell và chỉnh sửa tệp một cách đáng tin cậy."
+      "STEP_4_DESC": "Dùng các giá trị này. Với {appName}, Cline vẫn ghi tên ô khóa là OpenAI Compatible API Key. Khi đã điền Base URL, Cline sẽ tải danh sách mô hình. Model ID nhận mọi mô hình {appName}.",
+      "GOTCHA_1": "Nhà cung cấp {appName} của Cline chỉ gọi chat completions. Không có tùy chọn Responses API để chọn.",
+      "GOTCHA_2": "Chọn một mô hình có gọi công cụ gắn liền để Cline có thể chạy shell và chỉnh sửa tệp một cách đáng tin cậy.",
+      "GOTCHA_3": "Luôn điền Model ID. Nếu để trống, Cline sẽ dùng claude-sonnet-5, một mô hình trả phí.",
+      "GOTCHA_4": "Tín dụng riêng của Cline và ClinePass kết thúc vào ngày 15 tháng 1 năm 2027. Khóa {appName} của bạn không bị ảnh hưởng."
     },
     "ROO_CODE": {
       "META": {

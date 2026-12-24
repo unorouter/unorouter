@@ -2467,23 +2467,25 @@
     "CLINE": {
       "META": {
         "TITLE": "دليل إعداد Cline | {appName}",
-        "DESCRIPTION": "اربط Cline في VSCode بـ {appName} كمزوّد OpenAI Compatible. شغّل حلقة الوكيل الكاملة لقراءة الكود وتحريره وتشغيله بأي نموذج، بما فيها النماذج المجانية.",
+        "DESCRIPTION": "يأتي {appName} مدمجا في Cline. اختره كمزوّد في VSCode والصق مفتاحك وشغّل حلقة الوكيل الكاملة بأي نموذج، بما فيها النماذج المجانية.",
         "KEYWORDS": "Cline, إعداد Cline, وكيل VSCode مستقل, {appName} Cline, OpenAI Compatible, وكيل برمجة"
       },
       "BADGE": "Cline",
       "TITLE": "دليل إعداد Cline",
-      "SUBTITLE": "أضف {appName} كمزوّد OpenAI Compatible في Cline وشغّل حلقة وكيل كاملة داخل VSCode.",
-      "OVERVIEW_DESC": "يشغّل Cline حلقة وكيل كاملة داخل VSCode. أضف {appName} كمزوّد OpenAI Compatible لقراءة الكود وتحريره وتشغيله بأي نموذج.",
+      "SUBTITLE": "اختر {appName} من قائمة المزوّدين في Cline وشغّل حلقة وكيل كاملة داخل VSCode.",
+      "OVERVIEW_DESC": "يشغّل Cline حلقة وكيل كاملة داخل VSCode. {appName} أحد المزوّدين المدمجين فيه، لذلك تحتاج فقط إلى مفتاح ونموذج لقراءة الكود وتحريره وتشغيله.",
       "STEP_1_TITLE": "ثبّت Cline",
       "STEP_1_DESC": "ثبّت إضافة Cline من متجر VSCode وافتح لوحتها.",
       "STEP_2_TITLE": "افتح إعدادات Cline",
-      "STEP_2_DESC": "انقر أيقونة الترس في لوحة Cline لفتح API Configuration. عند التثبيت لأول مرة تظهر شاشة الترحيب بدلا من ذلك. إذا عرضت قائمة خيارات، فاختر Bring my own API key وانقر Continue.",
-      "STEP_3_TITLE": "اختر OpenAI Compatible",
-      "STEP_3_DESC": "ضمن API Provider، اختر OpenAI Compatible.",
+      "STEP_2_DESC": "انقر أيقونة الترس في لوحة Cline لفتح API Configuration. عند التثبيت لأول مرة تظهر شاشة الترحيب بدلا من ذلك. إذا عرضت قائمة خيارات، فاختر Bring my own API key وانقر Continue. تجاوز الخيارات التي تتطلب حساب Cline، لأن التسجيل الجديد مغلق.",
+      "STEP_3_TITLE": "اختر {appName}",
+      "STEP_3_DESC": "انقر حقل API Provider واكتب {appName} ثم اختره. إذا لم يظهر، فحدّث Cline أو اختر OpenAI Compatible الذي يقبل القيم نفسها.",
       "STEP_4_TITLE": "املأ الاتصال",
-      "STEP_4_DESC": "استخدم هذه القيم. يقبل Model ID أي نموذج من {appName}.",
-      "GOTCHA_1": "يستدعي مزوّد OpenAI Compatible في Cline نقطة chat completions فقط. ولا يوجد خيار Responses API لاختياره.",
-      "GOTCHA_2": "اختر نموذجا يدعم استدعاء الأدوات أصليا حتى يتمكن Cline من تشغيل الصدفة وتحرير الملفات بموثوقية."
+      "STEP_4_DESC": "استخدم هذه القيم. يسمّي Cline حقل المفتاح OpenAI Compatible API Key مع {appName} أيضا. عند ملء Base URL يحمّل Cline قائمة النماذج. يقبل Model ID أي نموذج من {appName}.",
+      "GOTCHA_1": "يستدعي مزوّد {appName} في Cline نقطة chat completions فقط. ولا يوجد خيار Responses API لاختياره.",
+      "GOTCHA_2": "اختر نموذجا يدعم استدعاء الأدوات أصليا حتى يتمكن Cline من تشغيل الصدفة وتحرير الملفات بموثوقية.",
+      "GOTCHA_3": "املأ Model ID دائما. إذا تركته فارغا يستخدم Cline النموذج claude-sonnet-5، وهو نموذج مدفوع.",
+      "GOTCHA_4": "ينتهي رصيد Cline الخاص وخدمة ClinePass في 15 يناير 2027. لا يتأثر مفتاحك من {appName}."
     },
     "ROO_CODE": {
       "META": {

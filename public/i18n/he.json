@@ -2467,23 +2467,25 @@
     "CLINE": {
       "META": {
         "TITLE": "מדריך הגדרת Cline | {appName}",
-        "DESCRIPTION": "חברו את Cline ב-VSCode אל {appName} כספק OpenAI Compatible. הריצו את לולאת הסוכן המלאה שלו כדי לקרוא, לערוך ולהריץ קוד עם כל מודל, כולל מודלים חינמיים.",
+        "DESCRIPTION": "{appName} מובנה ב-Cline. בחרו אותו כספק ב-VSCode, הדביקו את המפתח והריצו את לולאת הסוכן המלאה עם כל מודל, כולל מודלים חינמיים.",
         "KEYWORDS": "Cline, הגדרת Cline, סוכן אוטונומי ל-VSCode, {appName} Cline, OpenAI Compatible, סוכן קוד"
       },
       "BADGE": "Cline",
       "TITLE": "מדריך הגדרת Cline",
-      "SUBTITLE": "הוסיפו את {appName} כספק OpenAI Compatible ב-Cline והריצו לולאת סוכן מלאה ב-VSCode.",
-      "OVERVIEW_DESC": "Cline מריץ לולאת סוכן מלאה ב-VSCode. הוסיפו את {appName} כספק OpenAI Compatible כדי לקרוא, לערוך ולהריץ קוד עם כל מודל.",
+      "SUBTITLE": "בחרו את {appName} ברשימת הספקים של Cline והריצו לולאת סוכן מלאה ב-VSCode.",
+      "OVERVIEW_DESC": "Cline מריץ לולאת סוכן מלאה ב-VSCode. {appName} הוא אחד הספקים המובנים, ולכן צריך רק מפתח ומודל כדי לקרוא, לערוך ולהריץ קוד.",
       "STEP_1_TITLE": "התקינו את Cline",
       "STEP_1_DESC": "התקינו את הרחבת Cline מחנות ההרחבות של VSCode ופתחו את הפאנל שלה.",
       "STEP_2_TITLE": "פתחו הגדרות Cline",
-      "STEP_2_DESC": "לחצו על סמל גלגל השיניים בלוח Cline כדי לפתוח את API Configuration. בהתקנה חדשה ייפתח במקום זאת מסך הפתיחה. אם מוצגת בו רשימת אפשרויות, בחרו Bring my own API key ולחצו על Continue.",
-      "STEP_3_TITLE": "בחרו OpenAI Compatible",
-      "STEP_3_DESC": "תחת API Provider בחרו OpenAI Compatible.",
+      "STEP_2_DESC": "לחצו על סמל גלגל השיניים בלוח Cline כדי לפתוח את API Configuration. בהתקנה חדשה ייפתח במקום זאת מסך הפתיחה. אם מוצגת בו רשימת אפשרויות, בחרו Bring my own API key ולחצו על Continue. דלגו על האפשרויות שדורשות חשבון Cline, כי ההרשמה לחשבונות חדשים נסגרה.",
+      "STEP_3_TITLE": "בחרו {appName}",
+      "STEP_3_DESC": "לחצו על השדה API Provider, הקלידו {appName} ובחרו בו. אם הוא חסר, עדכנו את Cline או בחרו OpenAI Compatible, שמקבל את אותם ערכים.",
       "STEP_4_TITLE": "מלאו את החיבור",
-      "STEP_4_DESC": "השתמשו בערכים האלה. השדה Model ID מקבל כל מודל של {appName}.",
-      "GOTCHA_1": "הספק OpenAI Compatible של Cline קורא רק ל-chat completions. אין אפשרות של Responses API לבחירה.",
-      "GOTCHA_2": "בחרו מודל עם קריאת כלים מובנית כדי ש-Cline יוכל להריץ shell ועריכת קבצים באמינות."
+      "STEP_4_DESC": "השתמשו בערכים האלה. גם עבור {appName} שדה המפתח ב-Cline נקרא OpenAI Compatible API Key. אחרי מילוי Base URL טוען Cline את רשימת המודלים. השדה Model ID מקבל כל מודל של {appName}.",
+      "GOTCHA_1": "הספק {appName} של Cline קורא רק ל-chat completions. אין אפשרות של Responses API לבחירה.",
+      "GOTCHA_2": "בחרו מודל עם קריאת כלים מובנית כדי ש-Cline יוכל להריץ shell ועריכת קבצים באמינות.",
+      "GOTCHA_3": "מלאו תמיד את Model ID. אם השדה ריק, Cline משתמש ב-claude-sonnet-5, שהוא מודל בתשלום.",
+      "GOTCHA_4": "הקרדיטים של Cline עצמו ו-ClinePass מסתיימים ב-15 בינואר 2027. המפתח שלכם מ-{appName} לא מושפע."
     },
     "ROO_CODE": {
       "META": {

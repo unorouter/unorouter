@@ -2559,23 +2559,25 @@
     "CLINE": {
       "META": {
         "TITLE": "Cline Setup Guide | {appName}",
-        "DESCRIPTION": "Connect Cline in VSCode to {appName} as an OpenAI Compatible provider. Run its full agent loop to read, edit and run code with any model, free models included.",
+        "DESCRIPTION": "{appName} is built into Cline. Pick it as the provider in VSCode, paste your key and run the full agent loop with any model, free models included.",
         "KEYWORDS": "Cline, Cline setup, VSCode autonomous agent, {appName} Cline, OpenAI Compatible, coding agent"
       },
       "BADGE": "Cline",
       "TITLE": "Cline Setup Guide",
-      "SUBTITLE": "Add {appName} as an OpenAI Compatible provider in Cline and run a full agent loop in VSCode.",
-      "OVERVIEW_DESC": "Cline runs a full agent loop in VSCode. Add {appName} as an OpenAI Compatible provider to read, edit, and run code with any model.",
+      "SUBTITLE": "Pick {appName} in the provider list of Cline and run a full agent loop in VSCode.",
+      "OVERVIEW_DESC": "Cline runs a full agent loop in VSCode. {appName} is one of its built in providers, so you only need a key and a model to read, edit, and run code.",
       "STEP_1_TITLE": "Install Cline",
       "STEP_1_DESC": "Install the Cline extension from the VSCode marketplace and open its panel.",
       "STEP_2_TITLE": "Open Cline settings",
-      "STEP_2_DESC": "Click the gear icon in the Cline panel to open API Configuration. On a new install the welcome screen opens instead. If it shows a list of options, pick Bring my own API key and click Continue.",
-      "STEP_3_TITLE": "Pick OpenAI Compatible",
-      "STEP_3_DESC": "Under API Provider, choose OpenAI Compatible.",
+      "STEP_2_DESC": "Click the gear icon in the Cline panel to open API Configuration. On a new install the welcome screen opens instead. If it shows a list of options, pick Bring my own API key and click Continue. Skip the options that need a Cline account, because new sign-ups are closed.",
+      "STEP_3_TITLE": "Pick {appName}",
+      "STEP_3_DESC": "Click the API Provider field, type {appName} and select it. If it is missing, update Cline or pick OpenAI Compatible, which takes the same values.",
       "STEP_4_TITLE": "Fill the connection",
-      "STEP_4_DESC": "Use these values. Model ID accepts any {appName} model.",
-      "GOTCHA_1": "Cline's OpenAI Compatible provider calls chat completions only. There is no Responses API option to pick.",
-      "GOTCHA_2": "Pick a model with native tool calling so Cline can run shell and file edits reliably."
+      "STEP_4_DESC": "Use these values. Cline labels the key field OpenAI Compatible API Key for {appName} too. With the Base URL filled in, Cline loads the list of models. Model ID accepts any {appName} model.",
+      "GOTCHA_1": "Cline's {appName} provider calls chat completions only. There is no Responses API option to pick.",
+      "GOTCHA_2": "Pick a model with native tool calling so Cline can run shell and file edits reliably.",
+      "GOTCHA_3": "Always set a Model ID. If you leave it empty, Cline uses claude-sonnet-5, which is a paid model.",
+      "GOTCHA_4": "Cline's own credits and ClinePass end on January 15, 2027. Your {appName} key is not affected."
     },
     "ROO_CODE": {
       "META": {
