@@ -2,7 +2,9 @@ import { risuUnescape } from "@/lib/ai/chat/macros";
 import { hasJsHandlers, runJsEditTrigger } from "@/lib/ai/chat/plugins/engine";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { runLuaEditTrigger } from "@/lib/ai/chat/triggers/lua/engine";
-import { makeTriggerContext } from "@/lib/ai/chat/triggers/vm";
+import { convTriggerContext } from "@/lib/ai/chat/triggers/run-triggers";
+import type { TriggerContext } from "@/lib/ai/chat/triggers/types";
+import type { LoadedConvContext } from "@/lib/types";
 import type { AssembledSystem } from "../../prompt/assembler.service";
 import { resolveChatRange } from "../../prompt/template";
 import { resolveAdapter } from "@/lib/ai/providers/registry";
@@ -11,6 +13,7 @@ import {
   appendPrefill,
   appendReasoningPrefill,
   appendUserStub,
+  collectHistory,
   demoteLateSystem,
   dropEmptyMessages,
   dropFailedAssistantTurns,
@@ -37,6 +40,7 @@ export async function transformRoles(
   assembled: AssembledSystem,
   historyMessages: StreamMessages,
   luaCodes: string[],
+  convCtx: LoadedConvContext | null,
 ): Promise<RoleTransformed> {
   const autoFlags = resolveAdapter(model).roleFlags;
   const keepSystem = assembled.flags.keepSystemRoles;
@@ -109,14 +113,25 @@ export async function transformRoles(
       reasoningPrefill,
     );
 
+  const requestContext = () =>
+    convTriggerContext(convCtx, {
+      mode: "request",
+      vars: assembled.vars.vars,
+      globalVars: assembled.vars.globalVars ?? {},
+      history: collectHistory(historyMessages),
+    });
   if (luaCodes.length > 0) {
-    processedMessages = await applyRequestEdit(processedMessages, (ctx, f) =>
-      runLuaEditTrigger(luaCodes, "editrequest", ctx, f),
+    processedMessages = await applyRequestEdit(
+      processedMessages,
+      requestContext(),
+      (ctx, f) => runLuaEditTrigger(luaCodes, "editrequest", ctx, f),
     );
   }
   if (hasJsHandlers("request")) {
-    processedMessages = await applyRequestEdit(processedMessages, (ctx, f) =>
-      runJsEditTrigger("request", ctx, f),
+    processedMessages = await applyRequestEdit(
+      processedMessages,
+      requestContext(),
+      (ctx, f) => runJsEditTrigger("request", ctx, f),
     );
   }
 
@@ -249,8 +264,9 @@ type FormatedMessage = { role: string; content: string };
 
 async function applyRequestEdit(
   messages: StreamMessages,
+  editCtx: TriggerContext,
   run: (
-    ctx: ReturnType<typeof makeTriggerContext>,
+    ctx: TriggerContext,
     formated: FormatedMessage[],
   ) => Promise<FormatedMessage[]>,
 ): Promise<StreamMessages> {
@@ -259,9 +275,6 @@ async function applyRequestEdit(
     content: textOf(m.parts),
   }));
   const before = formated.map((f) => f.content);
-  const editCtx = makeTriggerContext({
-    mode: "request",
-  });
   const edited = await run(editCtx, formated);
   if (!Array.isArray(edited) || edited.length !== formated.length)
     return messages;

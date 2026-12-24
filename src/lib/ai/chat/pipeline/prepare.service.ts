@@ -10,6 +10,7 @@ import {
   tokenizerRefForModel,
   type TokenizerRef,
 } from "@/lib/ai/chat/tokenizer";
+import { parseStringMap } from "@/lib/utils/base";
 import { resolveContext } from "./stages/resolve-context";
 import { preprocessMessages } from "./stages/preprocess";
 import { assemblePrompt } from "./stages/assemble-prompt";
@@ -79,10 +80,13 @@ export async function prepareChatRequest(
 
   const modelInfo = await deps.getModelInfo(body.model);
   throwIfAborted(abortSignal);
+  const vars = parseStringMap(convCtx?.settings.vars);
   const { messages, luaCodes } = await preprocessMessages(
     body.messages,
     convCtx,
     deps.inlinePdfText,
+    vars,
+    parseStringMap(body.globalVars),
   );
 
   throwIfAborted(abortSignal);
@@ -94,6 +98,7 @@ export async function prepareChatRequest(
     searchSystemMessage,
     modelInfo,
     deps,
+    vars,
   );
 
   throwIfAborted(abortSignal);
@@ -108,6 +113,7 @@ export async function prepareChatRequest(
     prompt.assembled,
     prompt.historyMessages,
     luaCodes,
+    convCtx,
   );
 
   const { varsWriteback, globalVarsWriteback } = buildWritebacks(

@@ -4,14 +4,16 @@ import {
   extractLuaCodes,
   runLuaEditTrigger,
 } from "@/lib/ai/chat/triggers/lua/engine";
-import {
-  makeTriggerContext,
-  parseTriggerScripts,
-} from "@/lib/ai/chat/triggers/vm";
+import { convTriggerContext } from "@/lib/ai/chat/triggers/run-triggers";
+import { parseTriggerScripts } from "@/lib/ai/chat/triggers/vm";
 import type { TriggerContext } from "@/lib/ai/chat/triggers/types";
 import type { LoadedConvContext } from "@/lib/types";
 import type { AssemblerDeps } from "../deps";
-import { applyRegexScripts, type StreamMessages } from "../transforms";
+import {
+  applyRegexScripts,
+  collectHistory,
+  type StreamMessages,
+} from "../transforms";
 import { inlineLinkText } from "../link-read";
 
 type Preprocessed = {
@@ -23,6 +25,8 @@ export async function preprocessMessages(
   messages: StreamMessages,
   convCtx: LoadedConvContext | null,
   inlinePdfText: AssemblerDeps["inlinePdfText"],
+  vars: Record<string, string>,
+  globalVars: Record<string, string>,
 ): Promise<Preprocessed> {
   const primaryChar = convCtx?.boundCharacters[0]?.character;
 
@@ -41,13 +45,20 @@ export async function preprocessMessages(
     ...parseTriggerScripts(preset?.triggers),
     ...parseTriggerScripts(primaryChar?.triggers),
   ]);
+  const inputContext = (history: StreamMessages) =>
+    convTriggerContext(convCtx, {
+      mode: "input",
+      vars,
+      globalVars,
+      history: collectHistory(history),
+    });
   if (luaCodes.length > 0) {
-    out = await applyEditInput(out, (ctx, text) =>
+    out = await applyEditInput(out, inputContext(out), (ctx, text) =>
       runLuaEditTrigger(luaCodes, "editinput", ctx, text),
     );
   }
   if (hasJsHandlers("input")) {
-    out = await applyEditInput(out, (ctx, text) =>
+    out = await applyEditInput(out, inputContext(out), (ctx, text) =>
       runJsEditTrigger("input", ctx, text),
     );
   }
@@ -58,6 +69,7 @@ export async function preprocessMessages(
 // Only the last user message's text parts are editable.
 async function applyEditInput(
   messages: StreamMessages,
+  editCtx: TriggerContext,
   edit: (ctx: TriggerContext, text: string) => Promise<string>,
 ): Promise<StreamMessages> {
   const lastUserIdx = messages.findLastIndex((m) => m.role === "user");
@@ -65,9 +77,6 @@ async function applyEditInput(
 
   const m = messages[lastUserIdx];
 
-  const editCtx = makeTriggerContext({
-    mode: "input",
-  });
   const parts = await Promise.all(
     m.parts.map(async (p) =>
       p.type === "text" ? { ...p, text: await edit(editCtx, p.text) } : p,

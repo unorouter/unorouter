@@ -66,6 +66,7 @@ export async function assemblePrompt(
   searchSystemMessage: string | undefined,
   modelInfo: PricingCatalogDetail | undefined,
   deps: AssemblerDeps,
+  triggerVars: Record<string, string>,
 ): Promise<AssembledPrompt> {
   const recentUserTexts = collectRecentUserTexts(messages);
   const bound = convCtx?.boundCharacters ?? [];
@@ -83,9 +84,6 @@ export async function assemblePrompt(
   );
   const globalVarsIn = body.globalVars ?? null;
 
-  const triggerVars: Record<string, string> = convCtx
-    ? parseStringMap(convCtx.settings.vars)
-    : {};
   const startTrig = convCtx
     ? await runStartTriggers(
         convCtx,
@@ -200,11 +198,11 @@ export async function assemblePrompt(
         convCtx.personaNames,
       )
     : slicedMessages;
-  const splicedMessages = spliceDepthInjections(
-    labelledMessages,
+  // The author's note is expanded already, a second pass would undo its pure blocks.
+  const historyMessages = spliceDepthInjections(
+    expandMessageMacros(labelledMessages, assembled.vars),
     assembled.authorNote ? [assembled.authorNote] : [],
   );
-  const historyMessages = expandMessageMacros(splicedMessages, assembled.vars);
 
   const historyStats = {
     total: messages.length,

@@ -16,7 +16,7 @@ export function makeRequestLimiter() {
       count = 0;
       resetAt = Date.now();
     }
-    if (count > 5) {
+    if (count >= 5) {
       return {
         status: 429,
         data: "Too many requests. you can request 5 times per minute",

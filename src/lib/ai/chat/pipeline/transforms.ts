@@ -110,7 +110,11 @@ export function expandMessageMacros(
   let h = 0;
   return messages.map((m) => {
     const chatIndex = textOf(m.parts) !== "" ? h++ : undefined;
-    return mapTextParts(m, (t) => expandMacros(t, { ...scope, chatIndex }));
+    // Seeded by the message, so a roll typed in it keeps its result later on.
+    const seed = "id" in m && typeof m.id === "string" ? m.id : scope.seed;
+    return mapTextParts(m, (t) =>
+      expandMacros(t, { ...scope, chatIndex, seed }),
+    );
   });
 }
 

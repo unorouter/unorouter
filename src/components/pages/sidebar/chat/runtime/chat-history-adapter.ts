@@ -10,6 +10,8 @@ import {
 import { upsertLocalMedia } from "@/lib/db/client/data/media/media";
 import { invalidateInlay } from "@/lib/db/client/data/media/inlay-render";
 import {
+  messageStore,
+  readConvHistoryForSend,
   readConvRegexScripts,
   readConvTriggers,
   conversationStore,
@@ -27,7 +29,10 @@ import {
 import { runRegexScripts } from "@/lib/ai/chat/regex-scripts";
 import type { IllustratorConvSettings } from "@/components/pages/sidebar/chat/illustrator/run";
 import { requestImagePromptReview } from "@/components/pages/sidebar/chat/illustrator/prompt-dialog-store";
+import { collectHistory } from "@/lib/ai/chat/pipeline/transforms";
+import { convTriggerContext } from "@/lib/ai/chat/triggers/run-triggers";
 import { makeTriggerContext, runTriggers } from "@/lib/ai/chat/triggers/vm";
+import { buildChatContextFromLocalDb } from "@/lib/db/client/data/chat/chat-context";
 import { makeClientTriggerOps } from "@/components/pages/sidebar/chat/runtime/transport/trigger-ops-client";
 import { hasJsHandlers, runJsEditTrigger } from "@/lib/ai/chat/plugins/engine";
 import { autoplayReply } from "@/components/pages/sidebar/chat/rp/voice/voice-run";
@@ -230,10 +235,12 @@ function mapText(
   );
 }
 
+// `vars` is set when a hook changed one, and then is the whole map.
 async function applyAssistantOutputTransforms(
   convId: string,
   parts: MessagePart[],
-): Promise<MessagePart[]> {
+  turn: { messageId: string; parentId: string | null; vars: string | null },
+): Promise<{ parts: MessagePart[]; vars: string | null }> {
   let out = parts;
   const scripts = await readConvRegexScripts(convId);
   if (scripts.length > 0) {
@@ -241,26 +248,51 @@ async function applyAssistantOutputTransforms(
       runRegexScripts(text, scripts, "editoutput"),
     );
   }
-  const editCtx = makeTriggerContext({
-    mode: "output",
-  });
   const triggers = await readConvTriggers(convId);
-  if (triggers.length > 0) {
-    const { extractLuaCodes, runLuaEditTrigger } =
-      await import("@/lib/ai/chat/triggers/lua/engine");
-    const luaCodes = extractLuaCodes(triggers);
-    if (luaCodes.length > 0) {
-      out = await mapText(out, (text) =>
-        runLuaEditTrigger(luaCodes, "editoutput", editCtx, text),
-      );
-    }
+  const lua =
+    triggers.length > 0
+      ? await import("@/lib/ai/chat/triggers/lua/engine")
+      : null;
+  const luaCodes = lua?.extractLuaCodes(triggers) ?? [];
+  const hasJs = hasJsHandlers("output");
+  if (luaCodes.length === 0 && !hasJs) return { parts: out, vars: null };
+
+  const branch = (await readConvHistoryForSend(convId)).branch;
+  const own = branch.findIndex((m) => m.id === turn.messageId);
+  const parent = branch.findIndex((m) => m.id === turn.parentId);
+  const before =
+    own >= 0
+      ? branch.slice(0, own)
+      : parent >= 0
+        ? branch.slice(0, parent + 1)
+        : branch;
+  const convCtx = await buildChatContextFromLocalDb(convId, turn.vars);
+  const vars = parseStringMap(convCtx?.settings.vars);
+  const varsBefore = JSON.stringify(vars);
+  const editCtx = convTriggerContext(convCtx, {
+    mode: "output",
+    vars,
+    globalVars: parseStringMap(chatStore.get(globalVarsAtom)),
+    history: [
+      ...collectHistory(before),
+      {
+        role: "assistant",
+        text: assistantTextOf({ role: "assistant", parts: out }),
+      },
+    ],
+  });
+  if (lua && luaCodes.length > 0) {
+    out = await mapText(out, (text) =>
+      lua.runLuaEditTrigger(luaCodes, "editoutput", editCtx, text),
+    );
   }
-  if (hasJsHandlers("output")) {
+  if (hasJs) {
     out = await mapText(out, (text) =>
       runJsEditTrigger("output", editCtx, text),
     );
   }
-  return out;
+  const varsAfter = JSON.stringify(vars);
+  return { parts: out, vars: varsAfter === varsBefore ? null : varsAfter };
 }
 
 function appendStreamErrorItem(
@@ -484,6 +516,7 @@ async function persistRequestLog(
 async function bumpConversationTotals(
   convId: string,
   metadata: ChatMessageMetadata | null,
+  vars: string | null,
   now: Date,
 ): Promise<void> {
   const usage = metadata?.usage;
@@ -496,7 +529,7 @@ async function bumpConversationTotals(
   }
   await updateLocalConversationSettings({
     convId,
-    ...(metadata?.vars != null ? { vars: metadata.vars } : {}),
+    ...(vars != null ? { vars } : {}),
     ...(metadata?.summary
       ? {
           summaryMemory: metadata.summary.summary,
@@ -677,11 +710,23 @@ export function createChatHistoryAdapter(
         const isAssistant = content.role === "assistant";
         const originalAssistantText = assistantTextOf(content);
 
-        const parts = isAssistant
-          ? await storeInlineMedia(
-              id,
-              await applyAssistantOutputTransforms(id, content.parts),
-            )
+        const metadata =
+          (item.message as { metadata?: ChatMessageMetadata }).metadata ?? null;
+        const edited = isAssistant
+          ? await applyAssistantOutputTransforms(id, content.parts, {
+              messageId,
+              parentId: item.parentId ?? null,
+              vars:
+                metadata?.vars ??
+                existingRow?.branchVars ??
+                (item.parentId
+                  ? ((await messageStore.get(item.parentId))?.branchVars ??
+                    null)
+                  : null),
+            })
+          : null;
+        const parts = edited
+          ? await storeInlineMedia(id, edited.parts)
           : content.parts;
         const items = partsToItems(parts);
         const resolvedModel = isAssistant ? chatStore.get(chatModelAtom) : null;
@@ -697,10 +742,8 @@ export function createChatHistoryAdapter(
             : null;
 
         const now = dayjs().toDate();
-        const metadata =
-          (item.message as { metadata?: ChatMessageMetadata }).metadata ?? null;
         const usage = metadata?.usage ?? null;
-        const varsWriteback = metadata?.vars ?? null;
+        const varsWriteback = edited?.vars ?? metadata?.vars ?? null;
         await persistInlayMedia(id, metadata);
         if (metadata?.globalVars != null) {
           chatStore.set(globalVarsAtom, metadata.globalVars);
@@ -809,7 +852,12 @@ export function createChatHistoryAdapter(
           resolvedModel,
           now,
         );
-        await bumpConversationTotals(id, metadata, now);
+        await bumpConversationTotals(
+          id,
+          metadata,
+          output?.vars ?? varsWriteback,
+          now,
+        );
         invalidateAndBroadcast(queryClient, [
           queryKeys.chatMeta(id),
           queryKeys.chatMessages(id),
