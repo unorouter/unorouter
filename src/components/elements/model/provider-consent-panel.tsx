@@ -110,9 +110,7 @@ export function ProviderConsentPanel(props: {
   const named = (p: ProviderConsentItem) =>
     `${providerName(p)} (${country(p.country)})`;
   const unsafeCodes = new Set(
-    targets
-      .filter((p) => p.unsafe && !p.onward_unvetted)
-      .map((p) => p.country),
+    targets.filter((p) => p.unsafe && !p.onward_unvetted).map((p) => p.country),
   );
   const unsafe = [...unsafeCodes]
     .sort((a, b) => Number(!a) - Number(!b))
