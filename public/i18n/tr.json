@@ -853,8 +853,8 @@
         "INTRO": "Ucuz yapay zeka API pazarının iki temel sorunu var:",
         "H_UPTIME": "Sağlayıcılar çevrimdışıyken bile çevrimiçi kalın",
         "P_UPTIME": "Bir sağlayıcı çöktüğünde LLM uygulamanız ya da CLI betiğiniz durur. Ucuz bir sağlayıcı ya da model olsa bile bazen ihtiyacınız olan tam odur. {appName} uygulamanızı ya da betiğinizi otomatik olarak sağlıklı bir sağlayıcıya geçirir ve fark ettirmeden aynı modele sahip başka bir sağlayıcıya geçer. İstemci tarafında özel bir gereksinim yok, OpenAI Codex CLI ya da <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> ile bile çalışır!",
-        "H_AUTHENTIC": "Her model gerçek modeldir",
-        "P_AUTHENTIC": "Bazı ağ geçitleri isteğinizi daha ucuz bir modele gönderip yine de size premium modelin fiyatını faturalandırır. Bazı ağ geçitlerinde ayrıca bazı modellerde araç API'leri ya da akış bozuktur, bu da oturumun ortasında \"streaming not supported\" hatalarına yol açar. {appName} tüm modelleri HTTP tamamlama, akış ve araç çağırma ile test eder. Üstelik bize ödeme yapıyorsunuz, yani neyi çağırdığınız konusunda yalan söylememize gerek yok.",
+        "H_AUTHENTIC": "Modelin değiştirilip değiştirilmediğini test ediyoruz",
+        "P_AUTHENTIC": "Bazı ağ geçitleri isteğinizi daha ucuz bir modele gönderip yine de size premium modelin fiyatını faturalandırır. Bazı ağ geçitlerinde ayrıca bazı modellerde araç API'leri ya da akış bozuktur, bu da oturumun ortasında \"streaming not supported\" hatalarına yol açar. {appName} tüm modelleri HTTP tamamlama, akış ve araç çağırma ile test eder. Sağlayıcılarımızı değiştirilmiş modellere karşı test ediyoruz. Bir tane bulduğumuzda onu kapatıyor ve etkilenen isteklerin ücretini iade ediyoruz.",
         "H_NEXT": "Sırada ne var",
         "P_NEXT": "Bir model ancak var olduğunu bilirseniz işinize yarar. Bu yüzden sevdiğiniz modellerin en ucuz sürümlerini ve güvenilirliklerini takip etmeyi kolaylaştırmayı planlıyoruz.",
         "P_SHIP": "Her hafta yenilik çıkarıyoruz. Umarız {appName} uygulamasına olabildiğince sık uğrarsınız.",
@@ -1857,7 +1857,7 @@
       "STEP_2_TITLE": "Sağlayıcıyı {appName}''e yönlendirin",
       "STEP_2_DESC": "`~/.openclaw/openclaw.json` dosyasını düzenleyin. openai sağlayıcısını {appName}''in temel URL''sine yönlendirin, anahtarı `OPENAI_API_KEY` üzerinden okuyun ve varsayılan modelinizi agents altında belirleyin.",
       "STEP_3_TITLE": "OpenClaw'u başlatın",
-      "STEP_3_DESC": "Ajanı {appName}''e karşı başlatmak için `openclaw start` çalıştırın.",
+      "STEP_3_DESC": "Ajanı {appName}''e karşı başlatmak için `openclaw gateway start` çalıştırın.",
       "TS_1_DESC": "~/.openclaw/openclaw.json dosyasındaki models.providers.openai.baseUrl değerini denetleyin. En üst düzeydeki bir providers bloğu yok sayılır.",
       "TS_2_DESC": "Model reddedilirse `agents.defaults.model.primary` değerini {appName}''in modeller sayfasından kopyalanmış, `openai/` önekli geçerli bir id olarak ayarlayın."
     },
@@ -1887,11 +1887,11 @@
       "STEP_2_TITLE": "Sağlayıcıyı {appName}''e yönlendirin",
       "STEP_2_DESC": "`~/.hermes/config.yaml` içinde `model.provider` değerini `custom`, `model.base_url` değerini {appName}''in temel URL''si yapın. En az 64k bağlamlı bir varsayılan model seçin.",
       "STEP_3_TITLE": "API anahtarınızı ekleyin",
-      "STEP_3_DESC": "{appName} API anahtarınızı `~/.hermes/.env` içinde `OPENAI_API_KEY` olarak saklayın.",
+      "STEP_3_DESC": "{appName} API anahtarınızı `~/.hermes/.env` içinde `UNOROUTER_API_KEY` olarak saklayın.",
       "STEP_4_TITLE": "Hermes'i çalıştırın",
       "STEP_4_DESC": "TUI'yi `hermes --tui` ile başlatın.",
       "TS_1_DESC": "Özetleme için ayrı bir model belirlerseniz, ona en az ana model kadar geniş bir bağlam penceresi verin.",
-      "TS_2_DESC": "Başlangıçtaki `/v1/models` kontrolü başarısız olursa `model.base_url` değerinin `/v1` ile bittiğini ve `OPENAI_API_KEY` değerinin `~/.hermes/.env` içinde tanımlı olduğunu doğrulayın."
+      "TS_2_DESC": "Başlangıçtaki `/v1/models` kontrolü başarısız olursa `model.base_url` değerinin `/v1` ile bittiğini ve `UNOROUTER_API_KEY` değerinin `~/.hermes/.env` içinde tanımlı olduğunu doğrulayın."
     },
     "MCP": {
       "META": {
@@ -5684,7 +5684,7 @@
       "STAT_PASS_RATE": "Ortalama gecme orani",
       "META_TITLE": "Model Gercekligi Siralamasi | {appName}",
       "META_DESCRIPTION": "Hangi AI API sağlayıcıları iddia ettiği gerçek modeli sunuyor? {appName} onları deterministik parmak izi geçme oranına göre sıralar, her karar için kanıt bağlantılı.",
-      "DISCLAIMER": "Yayınlanan her sonuç sayılmadan önce sunucumuzda yeniden çalıştırılır ve her karar, onu üreten tam kanıta bağlanır. Yanlış olduğunu düşündüğünüz bir sonuca itiraz edilebilir.",
+      "DISCLAIMER": "Yayınlanan her sonuç sayılmadan önce sunucumuzda yeniden çalıştırılır ve her karar, onu üreten tam kanıta bağlanır. Yanlış olduğunu düşündüğünüz bir sonuca itiraz edilebilir. Sağlayıcılar en az 5 testten sonra burada görünür.",
       "REPORT_DISCORD": "Discord'da bildir",
       "REPORT_GITHUB": "GitHub'da bir sorun aç",
       "LOW_CONFIDENCE": "Düşük güven ({count} test)",

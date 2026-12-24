@@ -9,6 +9,7 @@ import { createTOC } from "@/components/layout/docs/toc-utils";
 import { OSTabs } from "@/components/pages/docs/os/os-tabs";
 import { OSCodeBlock } from "@/components/pages/docs/os/os-code-block";
 import { buildOSVariants } from "@/components/pages/docs/os/os-code-helpers";
+import { DocImage } from "@/components/pages/docs/doc-parts";
 import { GuideIcon } from "@/components/pages/docs/guide-icon";
 import { Icon } from "@/components/ui/icon";
 import {
@@ -186,6 +187,17 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
               {t(step.titleKey, APP_VALUES)}
             </strong>
             <p className="mt-1">{t(step.bodyKey, APP_VALUES)}</p>
+            {step.image ? (
+              <div className="mt-3">
+                <DocImage
+                  src={step.image.src}
+                  alt={t(step.image.altKey, APP_VALUES)}
+                  width={step.image.width}
+                  height={step.image.height}
+                  natural
+                />
+              </div>
+            ) : null}
             {step.code && codeHtml[idx] ? (
               <div className="mt-3">
                 <ApiKeyCodeBlock
@@ -359,6 +371,17 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                       {t(step.titleKey, APP_VALUES)}
                     </strong>
                     <p className="mt-1">{t(step.bodyKey, APP_VALUES)}</p>
+                    {step.image ? (
+                      <div className="mt-3">
+                        <DocImage
+                          src={step.image.src}
+                          alt={t(step.image.altKey, APP_VALUES)}
+                          width={step.image.width}
+                          height={step.image.height}
+                          natural
+                        />
+                      </div>
+                    ) : null}
                     {step.code && stepCodeHtml[idx] ? (
                       <div className="mt-3">
                         <ApiKeyCodeBlock

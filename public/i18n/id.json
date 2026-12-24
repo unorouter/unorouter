@@ -853,8 +853,8 @@
         "INTRO": "Pasar API AI murah punya dua masalah dasar:",
         "H_UPTIME": "Tetap online saat penyedia tidak",
         "P_UPTIME": "Saat penyedia down, aplikasi LLM atau skrip CLI kamu berhenti. Meskipun itu penyedia atau model murah, kadang justru itu yang kamu butuhkan. {appName} otomatis memindahkan aplikasi atau skrip kamu ke penyedia yang sehat, dan beralih secara transparan ke penyedia lain dengan model yang sama. Tidak ada syarat khusus di sisi klien, bahkan bisa dipakai dengan Codex CLI dari OpenAI atau <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>!",
-        "H_AUTHENTIC": "Setiap model adalah model nyata",
-        "P_AUTHENTIC": "Beberapa gateway mengirim permintaan kamu ke model yang lebih murah tapi tetap menagih harga model premium. Beberapa gateway juga punya API tool atau streaming yang rusak di beberapa model, sehingga muncul error \"streaming not supported\" di tengah sesi. {appName} menguji semua model, dengan completion HTTP, streaming, dan tool calling. Lagi pula, kamu membayar kami, jadi kami tidak perlu berbohong soal apa yang kamu panggil.",
+        "H_AUTHENTIC": "Kami menguji apakah modelnya ditukar",
+        "P_AUTHENTIC": "Beberapa gateway mengirim permintaan kamu ke model yang lebih murah tapi tetap menagih harga model premium. Beberapa gateway juga punya API tool atau streaming yang rusak di beberapa model, sehingga muncul error \"streaming not supported\" di tengah sesi. {appName} menguji semua model, dengan completion HTTP, streaming, dan tool calling. Kami menguji penyedia kami untuk menemukan model yang ditukar. Kalau menemukannya, kami mematikannya dan mengembalikan biaya permintaan yang terdampak.",
         "H_NEXT": "Apa selanjutnya",
         "P_NEXT": "Sebuah model hanya berguna kalau kamu tahu model itu ada. Karena itu, kami berencana mempermudah kamu memantau versi termurah dari model favoritmu, sekaligus keandalannya.",
         "P_SHIP": "Kami merilis pembaruan setiap minggu. Semoga kamu sesering mungkin melihat {appName}.",
@@ -1857,7 +1857,7 @@
       "STEP_2_TITLE": "Arahkan penyedia ke {appName}",
       "STEP_2_DESC": "Sunting `~/.openclaw/openclaw.json`. Arahkan penyedia openai ke base URL {appName}, baca kuncinya dari `OPENAI_API_KEY`, dan tetapkan model default Anda di bawah agents.",
       "STEP_3_TITLE": "Mulai OpenClaw",
-      "STEP_3_DESC": "Jalankan `openclaw start` untuk meluncurkan agen terhadap {appName}.",
+      "STEP_3_DESC": "Jalankan `openclaw gateway start` untuk meluncurkan agen terhadap {appName}.",
       "TS_1_DESC": "Periksa models.providers.openai.baseUrl di ~/.openclaw/openclaw.json. Blok providers di tingkat teratas akan diabaikan.",
       "TS_2_DESC": "Jika model ditolak, setel `agents.defaults.model.primary` ke id valid berawalan `openai/`, disalin dari halaman model {appName}."
     },
@@ -1887,11 +1887,11 @@
       "STEP_2_TITLE": "Arahkan penyedia ke {appName}",
       "STEP_2_DESC": "Di `~/.hermes/config.yaml`, setel `model.provider` ke `custom` dan `model.base_url` ke base URL {appName}. Pilih model default dengan konteks minimal 64k.",
       "STEP_3_TITLE": "Tambahkan kunci API Anda",
-      "STEP_3_DESC": "Simpan kunci API {appName} Anda sebagai `OPENAI_API_KEY` di `~/.hermes/.env`.",
+      "STEP_3_DESC": "Simpan kunci API {appName} Anda sebagai `UNOROUTER_API_KEY` di `~/.hermes/.env`.",
       "STEP_4_TITLE": "Jalankan Hermes",
       "STEP_4_DESC": "Jalankan TUI dengan `hermes --tui`.",
       "TS_1_DESC": "Jika Anda menetapkan model ringkasan terpisah, beri model itu jendela konteks minimal sebesar milik model utama.",
-      "TS_2_DESC": "Jika pemeriksaan `/v1/models` saat mulai gagal, pastikan `model.base_url` diakhiri `/v1` dan `OPENAI_API_KEY` sudah diatur di `~/.hermes/.env`."
+      "TS_2_DESC": "Jika pemeriksaan `/v1/models` saat mulai gagal, pastikan `model.base_url` diakhiri `/v1` dan `UNOROUTER_API_KEY` sudah diatur di `~/.hermes/.env`."
     },
     "MCP": {
       "META": {
@@ -5684,7 +5684,7 @@
       "STAT_PASS_RATE": "Rata-rata tingkat lulus",
       "META_TITLE": "Peringkat Keaslian Model | {appName}",
       "META_DESCRIPTION": "Lihat penyedia API AI mana yang melayani model asli yang diklaim. {appName} mengurutkannya menurut tingkat lulus sidik jari deterministik, dengan bukti tiap putusan.",
-      "DISCLAIMER": "Setiap hasil yang dipublikasikan dijalankan ulang di server kami sebelum dihitung, dan setiap putusan menautkan bukti persis yang menghasilkannya. Hasil yang Anda yakini keliru dapat disanggah.",
+      "DISCLAIMER": "Setiap hasil yang dipublikasikan dijalankan ulang di server kami sebelum dihitung, dan setiap putusan menautkan bukti persis yang menghasilkannya. Hasil yang Anda yakini keliru dapat disanggah. Penyedia muncul di sini setelah memiliki setidaknya 5 pengujian.",
       "REPORT_DISCORD": "Laporkan di Discord",
       "REPORT_GITHUB": "Buka issue di GitHub",
       "LOW_CONFIDENCE": "Keyakinan rendah ({count} pengujian)",

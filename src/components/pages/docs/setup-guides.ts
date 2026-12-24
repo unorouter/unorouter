@@ -23,6 +23,12 @@ export interface SetupStep {
   code?: { lang: string; value: string };
   /** Per-OS command for this step, rendered as OS tabs in place. */
   osCode?: Record<OS, { lang: string; value: string }>;
+  image?: {
+    src: string;
+    width: number;
+    height: number;
+    altKey: TranslationKey;
+  };
 }
 
 export interface SetupGuide {
@@ -2535,7 +2541,7 @@ openclaw onboard`,
       {
         titleKey: "DOCS.OPENCLAW.STEP_3_TITLE",
         bodyKey: "DOCS.OPENCLAW.STEP_3_DESC",
-        code: { lang: "bash", value: "openclaw start" },
+        code: { lang: "bash", value: "openclaw gateway start" },
       },
     ],
     gotchaKeys: ["DOCS.OPENCLAW.TS_1_DESC", "DOCS.OPENCLAW.TS_2_DESC"],
@@ -2602,7 +2608,7 @@ model:
         code: {
           lang: "bash",
           value: `# ~/.hermes/.env
-OPENAI_API_KEY=YOUR_API_KEY`,
+UNOROUTER_API_KEY=YOUR_API_KEY`,
         },
       },
       {
@@ -2616,21 +2622,21 @@ OPENAI_API_KEY=YOUR_API_KEY`,
       windows: `# Hermes runs under WSL2 on Windows.
 # In ~/.hermes/config.yaml set model.provider: "custom"
 # and model.base_url: "${env.apiUrl}/v1"
-export OPENAI_API_KEY="YOUR_API_KEY"
+export UNOROUTER_API_KEY="YOUR_API_KEY"
 
 hermes --tui`,
       macos: `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 
 # In ~/.hermes/config.yaml set model.provider: "custom"
 # and model.base_url: "${env.apiUrl}/v1"
-export OPENAI_API_KEY="YOUR_API_KEY"
+export UNOROUTER_API_KEY="YOUR_API_KEY"
 
 hermes --tui`,
       linux: `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 
 # In ~/.hermes/config.yaml set model.provider: "custom"
 # and model.base_url: "${env.apiUrl}/v1"
-export OPENAI_API_KEY="YOUR_API_KEY"
+export UNOROUTER_API_KEY="YOUR_API_KEY"
 
 hermes --tui`,
     },

@@ -17,7 +17,7 @@ import {
   storedReports,
   toTestResultProbe,
 } from "@/lib/api/model-tester-rows";
-import { and, desc, eq, gt, isNotNull, ne, sql } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import type {
   ProviderAggregateRow,
   RankingAggregateRow,
@@ -30,6 +30,9 @@ import type {
 } from "@/lib/validation/model-tester";
 
 const DEDUPE_WINDOW_MS = 60_000;
+
+// One bad run must not brand a named host, so nothing is shown below this.
+const MIN_PUBLIC_TESTS = 5;
 
 async function findOrCreateProvider(
   kind: VerifyProviderValue,
@@ -213,6 +216,20 @@ async function persistPublishedTest(opts: {
   );
 }
 
+const rankedHosts = () =>
+  getDb()
+    .select({ host: testerTests.baseUrlHost })
+    .from(testerTests)
+    .where(isNotNull(testerTests.verifiedAt))
+    .groupBy(testerTests.baseUrlHost)
+    .having(sql`count(*) >= ${MIN_PUBLIC_TESTS}`);
+
+const isRanked = () =>
+  and(
+    isNotNull(testerTests.verifiedAt),
+    inArray(testerTests.baseUrlHost, rankedHosts()),
+  );
+
 async function p95ByGroup(where: ReturnType<typeof and>) {
   const rows = await getDb()
     .select({
@@ -283,7 +300,7 @@ export async function getProviders(
     db
       .select(PROVIDER_SELECT)
       .from(testerTests)
-      .where(isNotNull(testerTests.verifiedAt))
+      .where(isRanked())
       .groupBy(testerTests.baseUrlHost)
       .orderBy(desc(LAST_TESTED_SQL), desc(PASS_RATE_SQL))
       .limit(pageSize)
@@ -291,8 +308,8 @@ export async function getProviders(
     db
       .select({ c: sql<number>`count(distinct ${testerTests.baseUrlHost})` })
       .from(testerTests)
-      .where(isNotNull(testerTests.verifiedAt)),
-    p95ByGroup(isNotNull(testerTests.verifiedAt)),
+      .where(isRanked()),
+    p95ByGroup(isRanked()),
   ]);
 
   return {
@@ -312,10 +329,7 @@ export async function getProviderDetail(host: string): Promise<{
   models: RankingAggregateRow[];
 }> {
   const db = getDb();
-  const where = and(
-    eq(testerTests.baseUrlHost, host),
-    isNotNull(testerTests.verifiedAt),
-  );
+  const where = and(eq(testerTests.baseUrlHost, host), isRanked());
 
   const [provider, models, p95] = await Promise.all([
     db
@@ -363,7 +377,7 @@ export async function getRankingsStats(): Promise<{
       passRate: PASS_RATE_SQL.mapWith(Number),
     })
     .from(testerTests)
-    .where(isNotNull(testerTests.verifiedAt));
+    .where(isRanked());
   const r = rows[0];
   return {
     totalDetections: r?.total ?? 0,
@@ -377,7 +391,7 @@ export async function getRankingDetail(host: string, model: string) {
   const where = and(
     eq(testerTests.baseUrlHost, host),
     eq(testerTests.requestedModel, model),
-    isNotNull(testerTests.verifiedAt),
+    isRanked(),
   );
 
   const [agg, recent, p95] = await Promise.all([

@@ -853,8 +853,8 @@
         "INTRO": "Le marché des API d'IA bon marché a deux problèmes de base :",
         "H_UPTIME": "Rester en ligne quand les fournisseurs ne le sont pas",
         "P_UPTIME": "Quand un fournisseur tombe, votre application LLM ou votre script CLI s'arrête. Même si c'est un fournisseur ou un modèle bon marché, c'est parfois exactement ce qu'il vous faut. {appName} bascule automatiquement votre application ou votre script vers un fournisseur fonctionnel, et passe de manière transparente à un autre fournisseur avec le même modèle. Aucune exigence particulière côté client, ça marche même avec Codex CLI d'OpenAI ou <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> !",
-        "H_AUTHENTIC": "Chaque modèle est le vrai modèle",
-        "P_AUTHENTIC": "Certaines passerelles envoient votre requête à un modèle moins cher et vous facturent quand même le prix d'un modèle premium. Certaines ont aussi des API d'outils ou un streaming cassés sur certains modèles, ce qui provoque des erreurs « streaming not supported » en pleine session. {appName} teste tous les modèles, avec la complétion HTTP, le streaming et l'appel d'outils. En plus, c'est vous qui nous payez, donc nous n'avons pas besoin de mentir sur ce que vous appelez.",
+        "H_AUTHENTIC": "Nous vérifions si un modèle a été remplacé",
+        "P_AUTHENTIC": "Certaines passerelles envoient votre requête à un modèle moins cher et vous facturent quand même le prix d'un modèle premium. Certaines ont aussi des API d'outils ou un streaming cassés sur certains modèles, ce qui provoque des erreurs « streaming not supported » en pleine session. {appName} teste tous les modèles, avec la complétion HTTP, le streaming et l'appel d'outils. Nous testons nos fournisseurs pour repérer les modèles remplacés. Quand nous en trouvons un, nous le désactivons et remboursons les requêtes concernées.",
         "H_NEXT": "Et ensuite",
         "P_NEXT": "Un modèle ne vous aide que si vous savez qu'il existe. Pour cela, nous prévoyons de rendre plus simple le suivi des versions les moins chères de vos modèles préférés, ainsi que de leur fiabilité.",
         "P_SHIP": "Nous livrons chaque semaine. On espère que vous verrez {appName} aussi souvent que possible.",
@@ -1857,7 +1857,7 @@
       "STEP_2_TITLE": "Pointer le fournisseur vers {appName}",
       "STEP_2_DESC": "Modifiez `~/.openclaw/openclaw.json`. Pointez le fournisseur openai vers l''URL de base de {appName}, lisez la clé depuis `OPENAI_API_KEY` et définissez votre modèle par défaut sous agents.",
       "STEP_3_TITLE": "Démarrer OpenClaw",
-      "STEP_3_DESC": "Lancez `openclaw start` pour démarrer l''agent avec {appName}.",
+      "STEP_3_DESC": "Lancez `openclaw gateway start` pour démarrer l''agent avec {appName}.",
       "TS_1_DESC": "Vérifiez models.providers.openai.baseUrl dans ~/.openclaw/openclaw.json. Un bloc providers placé au niveau racine est ignoré.",
       "TS_2_DESC": "Si le modèle est refusé, définissez `agents.defaults.model.primary` sur un id valide préfixé par `openai/`, copié depuis la page des modèles de {appName}."
     },
@@ -1887,11 +1887,11 @@
       "STEP_2_TITLE": "Pointer le fournisseur vers {appName}",
       "STEP_2_DESC": "Dans `~/.hermes/config.yaml`, réglez `model.provider` sur `custom` et `model.base_url` sur l''URL de base de {appName}. Choisissez un modèle par défaut avec au moins 64k de contexte.",
       "STEP_3_TITLE": "Ajouter votre clé API",
-      "STEP_3_DESC": "Stockez votre clé API {appName} sous `OPENAI_API_KEY` dans `~/.hermes/.env`.",
+      "STEP_3_DESC": "Stockez votre clé API {appName} sous `UNOROUTER_API_KEY` dans `~/.hermes/.env`.",
       "STEP_4_TITLE": "Lancer Hermes",
       "STEP_4_DESC": "Démarrez la TUI avec `hermes --tui`.",
       "TS_1_DESC": "Si vous définissez un modèle distinct pour les résumés, donnez-lui une fenêtre de contexte au moins aussi grande que celle du modèle principal.",
-      "TS_2_DESC": "Si la vérification `/v1/models` au démarrage échoue, vérifiez que `model.base_url` se termine par `/v1` et que `OPENAI_API_KEY` est définie dans `~/.hermes/.env`."
+      "TS_2_DESC": "Si la vérification `/v1/models` au démarrage échoue, vérifiez que `model.base_url` se termine par `/v1` et que `UNOROUTER_API_KEY` est définie dans `~/.hermes/.env`."
     },
     "MCP": {
       "META": {
@@ -5684,7 +5684,7 @@
       "STAT_PASS_RATE": "Taux de reussite moyen",
       "META_TITLE": "Classement d'authenticite des modeles | {appName}",
       "META_DESCRIPTION": "Découvrez quels fournisseurs d'API IA servent vraiment le modèle annoncé. {appName} les classe par taux de réussite d'empreinte déterministe, preuves à l'appui.",
-      "DISCLAIMER": "Chaque résultat publié est réexécuté sur notre serveur avant d'être comptabilisé, et chaque verdict renvoie aux preuves exactes qui l'ont produit. Un résultat que vous estimez erroné peut être contesté.",
+      "DISCLAIMER": "Chaque résultat publié est réexécuté sur notre serveur avant d'être comptabilisé, et chaque verdict renvoie aux preuves exactes qui l'ont produit. Un résultat que vous estimez erroné peut être contesté. Les fournisseurs apparaissent ici à partir de 5 tests.",
       "REPORT_DISCORD": "Signaler sur Discord",
       "REPORT_GITHUB": "Ouvrir un ticket GitHub",
       "LOW_CONFIDENCE": "Faible fiabilité ({count} tests)",

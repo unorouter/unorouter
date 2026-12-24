@@ -853,8 +853,8 @@
         "INTRO": "Thị trường API AI giá rẻ có hai vấn đề cơ bản:",
         "H_UPTIME": "Luôn trực tuyến kể cả khi nhà cung cấp gặp sự cố",
         "P_UPTIME": "Khi một nhà cung cấp sập, ứng dụng LLM hoặc script CLI của bạn dừng lại. Dù là nhà cung cấp hay mô hình giá rẻ, đôi khi đó lại là thứ bạn cần. {appName} tự động chuyển ứng dụng hoặc script của bạn sang một nhà cung cấp đang hoạt động tốt, và chuyển một cách trong suốt sang nhà cung cấp khác có cùng mô hình. Không có yêu cầu đặc biệt nào ở phía client, nó còn chạy được với Codex CLI của OpenAI hay <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>!",
-        "H_AUTHENTIC": "Mọi mô hình đều là mô hình thật",
-        "P_AUTHENTIC": "Một số gateway gửi yêu cầu của bạn đến mô hình rẻ hơn nhưng vẫn tính bạn giá của mô hình cao cấp. Một số gateway còn có API công cụ hoặc streaming bị lỗi trên vài mô hình, dẫn đến lỗi \"streaming not supported\" giữa phiên. {appName} kiểm tra tất cả mô hình, với HTTP completion, streaming và gọi công cụ. Thêm nữa, bạn đang trả tiền cho chúng tôi, nên chúng tôi không cần nói dối về thứ bạn đang gọi.",
+        "H_AUTHENTIC": "Chúng tôi kiểm tra xem mô hình có bị tráo không",
+        "P_AUTHENTIC": "Một số gateway gửi yêu cầu của bạn đến mô hình rẻ hơn nhưng vẫn tính bạn giá của mô hình cao cấp. Một số gateway còn có API công cụ hoặc streaming bị lỗi trên vài mô hình, dẫn đến lỗi \"streaming not supported\" giữa phiên. {appName} kiểm tra tất cả mô hình, với HTTP completion, streaming và gọi công cụ. Chúng tôi kiểm tra các nhà cung cấp để phát hiện mô hình bị tráo. Khi phát hiện, chúng tôi tắt mô hình đó và hoàn tiền cho các yêu cầu bị ảnh hưởng.",
         "H_NEXT": "Tiếp theo là gì",
         "P_NEXT": "Một mô hình chỉ giúp được bạn nếu bạn biết nó tồn tại. Vì vậy, chúng tôi có kế hoạch giúp bạn dễ dàng theo dõi các phiên bản rẻ nhất của mô hình yêu thích, cũng như độ ổn định của chúng.",
         "P_SHIP": "Chúng tôi ra bản mới mỗi tuần. Mong bạn ghé {appName} thường xuyên nhất có thể.",
@@ -1857,7 +1857,7 @@
       "STEP_2_TITLE": "Trỏ nhà cung cấp đến {appName}",
       "STEP_2_DESC": "Sửa `~/.openclaw/openclaw.json`. Trỏ nhà cung cấp openai tới URL cơ sở của {appName}, đọc khóa từ `OPENAI_API_KEY`, và đặt mô hình mặc định dưới mục agents.",
       "STEP_3_TITLE": "Khởi động OpenClaw",
-      "STEP_3_DESC": "Chạy `openclaw start` để khởi chạy tác nhân với {appName}.",
+      "STEP_3_DESC": "Chạy `openclaw gateway start` để khởi chạy tác nhân với {appName}.",
       "TS_1_DESC": "Hãy kiểm tra models.providers.openai.baseUrl trong ~/.openclaw/openclaw.json. Khối providers đặt ở cấp cao nhất sẽ bị bỏ qua.",
       "TS_2_DESC": "Nếu mô hình bị từ chối, hãy đặt `agents.defaults.model.primary` thành một id hợp lệ có tiền tố `openai/`, sao chép từ trang mô hình của {appName}."
     },
@@ -1887,11 +1887,11 @@
       "STEP_2_TITLE": "Trỏ nhà cung cấp đến {appName}",
       "STEP_2_DESC": "Trong `~/.hermes/config.yaml`, đặt `model.provider` thành `custom` và `model.base_url` thành URL cơ sở của {appName}. Chọn một mô hình mặc định có ngữ cảnh ít nhất 64k.",
       "STEP_3_TITLE": "Thêm khoá API của bạn",
-      "STEP_3_DESC": "Lưu khóa API {appName} của bạn dưới tên `OPENAI_API_KEY` trong `~/.hermes/.env`.",
+      "STEP_3_DESC": "Lưu khóa API {appName} của bạn dưới tên `UNOROUTER_API_KEY` trong `~/.hermes/.env`.",
       "STEP_4_TITLE": "Chạy Hermes",
       "STEP_4_DESC": "Khởi động TUI bằng `hermes --tui`.",
       "TS_1_DESC": "Nếu bạn đặt một model riêng để tóm tắt, hãy cho nó cửa sổ ngữ cảnh ít nhất bằng của model chính.",
-      "TS_2_DESC": "Nếu bước kiểm tra `/v1/models` lúc khởi động thất bại, hãy xác nhận `model.base_url` kết thúc bằng `/v1` và `OPENAI_API_KEY` đã được đặt trong `~/.hermes/.env`."
+      "TS_2_DESC": "Nếu bước kiểm tra `/v1/models` lúc khởi động thất bại, hãy xác nhận `model.base_url` kết thúc bằng `/v1` và `UNOROUTER_API_KEY` đã được đặt trong `~/.hermes/.env`."
     },
     "MCP": {
       "META": {
@@ -5684,7 +5684,7 @@
       "STAT_PASS_RATE": "Ty le dat trung binh",
       "META_TITLE": "Xep hang tinh xac thuc mo hinh | {appName}",
       "META_DESCRIPTION": "Xem nhà cung cấp API AI nào phục vụ đúng mô hình thật mà họ tuyên bố. {appName} xếp hạng theo tỷ lệ đạt dấu vân tay tất định, kèm bằng chứng cho từng kết luận.",
-      "DISCLAIMER": "Mọi kết quả đã công bố đều được chạy lại trên máy chủ của chúng tôi trước khi được tính, và mỗi phán quyết đều liên kết tới bằng chứng chính xác đã tạo ra nó. Một kết quả mà bạn cho là sai có thể được khiếu nại.",
+      "DISCLAIMER": "Mọi kết quả đã công bố đều được chạy lại trên máy chủ của chúng tôi trước khi được tính, và mỗi phán quyết đều liên kết tới bằng chứng chính xác đã tạo ra nó. Một kết quả mà bạn cho là sai có thể được khiếu nại. Nhà cung cấp chỉ hiển thị ở đây khi có ít nhất 5 lượt kiểm tra.",
       "REPORT_DISCORD": "Báo cáo trên Discord",
       "REPORT_GITHUB": "Mở một issue trên GitHub",
       "LOW_CONFIDENCE": "Độ tin cậy thấp ({count} lần kiểm tra)",

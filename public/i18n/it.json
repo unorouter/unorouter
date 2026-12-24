@@ -853,8 +853,8 @@
         "INTRO": "Il mercato delle API di IA economiche ha due problemi di base:",
         "H_UPTIME": "Rimani online quando i provider non lo sono",
         "P_UPTIME": "Quando un provider va giù, la tua app LLM o il tuo script CLI si fermano. Anche se è un provider o un modello economico, a volte è proprio quello che ti serve. {appName} sposta automaticamente la tua app o il tuo script su un provider funzionante, e passa in modo trasparente a un altro provider con lo stesso modello. Nessun requisito particolare lato client, funziona perfino con Codex CLI di OpenAI o con <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>!",
-        "H_AUTHENTIC": "Ogni modello è il modello vero",
-        "P_AUTHENTIC": "Alcuni gateway mandano la tua richiesta a un modello più economico e ti fanno pagare comunque il prezzo di un modello premium. Alcuni gateway hanno anche API dei tool o streaming rotti su certi modelli, con errori \"streaming not supported\" a metà sessione. {appName} testa tutti i modelli, con completion HTTP, streaming e tool calling. In più, sei tu a pagarci, quindi non abbiamo bisogno di mentire su cosa stai chiamando.",
+        "H_AUTHENTIC": "Controlliamo che il modello non sia stato sostituito",
+        "P_AUTHENTIC": "Alcuni gateway mandano la tua richiesta a un modello più economico e ti fanno pagare comunque il prezzo di un modello premium. Alcuni gateway hanno anche API dei tool o streaming rotti su certi modelli, con errori \"streaming not supported\" a metà sessione. {appName} testa tutti i modelli, con completion HTTP, streaming e tool calling. Testiamo i nostri fornitori per scoprire modelli sostituiti. Quando ne troviamo uno, lo disattiviamo e rimborsiamo le richieste interessate.",
         "H_NEXT": "Cosa c'è dopo",
         "P_NEXT": "Un modello ti aiuta solo se sai che esiste. Per questo abbiamo in programma di rendere più facile seguire le versioni più economiche dei tuoi modelli preferiti e la loro affidabilità.",
         "P_SHIP": "Rilasciamo ogni settimana. Speriamo che tu veda {appName} il più spesso possibile.",
@@ -1857,7 +1857,7 @@
       "STEP_2_TITLE": "Puntare il provider a {appName}",
       "STEP_2_DESC": "Modifica `~/.openclaw/openclaw.json`. Punta il provider openai sull''URL base di {appName}, leggi la chiave da `OPENAI_API_KEY` e imposta il modello predefinito sotto agents.",
       "STEP_3_TITLE": "Avviare OpenClaw",
-      "STEP_3_DESC": "Esegui `openclaw start` per avviare l''agente verso {appName}.",
+      "STEP_3_DESC": "Esegui `openclaw gateway start` per avviare l''agente verso {appName}.",
       "TS_1_DESC": "Controlla models.providers.openai.baseUrl in ~/.openclaw/openclaw.json. Un blocco providers al livello principale viene ignorato.",
       "TS_2_DESC": "Se il modello viene rifiutato, imposta `agents.defaults.model.primary` su un id valido con prefisso `openai/`, copiato dalla pagina dei modelli di {appName}."
     },
@@ -1887,11 +1887,11 @@
       "STEP_2_TITLE": "Puntare il provider a {appName}",
       "STEP_2_DESC": "In `~/.hermes/config.yaml`, imposta `model.provider` su `custom` e `model.base_url` sull''URL base di {appName}. Scegli un modello predefinito con almeno 64k di contesto.",
       "STEP_3_TITLE": "Aggiungere la tua chiave API",
-      "STEP_3_DESC": "Conserva la tua chiave API {appName} come `OPENAI_API_KEY` in `~/.hermes/.env`.",
+      "STEP_3_DESC": "Conserva la tua chiave API {appName} come `UNOROUTER_API_KEY` in `~/.hermes/.env`.",
       "STEP_4_TITLE": "Eseguire Hermes",
       "STEP_4_DESC": "Avvia la TUI con `hermes --tui`.",
       "TS_1_DESC": "Se imposti un modello separato per i riassunti, dagli una finestra di contesto almeno pari a quella del modello principale.",
-      "TS_2_DESC": "Se il controllo `/v1/models` all'avvio fallisce, verifica che `model.base_url` termini con `/v1` e che `OPENAI_API_KEY` sia impostata in `~/.hermes/.env`."
+      "TS_2_DESC": "Se il controllo `/v1/models` all'avvio fallisce, verifica che `model.base_url` termini con `/v1` e che `UNOROUTER_API_KEY` sia impostata in `~/.hermes/.env`."
     },
     "MCP": {
       "META": {
@@ -5684,7 +5684,7 @@
       "STAT_PASS_RATE": "Tasso medio di successo",
       "META_TITLE": "Classifica di autenticita dei modelli | {appName}",
       "META_DESCRIPTION": "Scopri quali provider di API IA servono davvero il modello dichiarato. {appName} li ordina per tasso di successo del fingerprint deterministico, con prove linkate.",
-      "DISCLAIMER": "Ogni risultato pubblicato viene rieseguito sul nostro server prima di essere conteggiato, e ogni verdetto rimanda alle prove esatte che lo hanno prodotto. Un risultato che ritieni errato può essere contestato.",
+      "DISCLAIMER": "Ogni risultato pubblicato viene rieseguito sul nostro server prima di essere conteggiato, e ogni verdetto rimanda alle prove esatte che lo hanno prodotto. Un risultato che ritieni errato può essere contestato. I fornitori compaiono qui a partire da 5 test.",
       "REPORT_DISCORD": "Segnala su Discord",
       "REPORT_GITHUB": "Apri una issue su GitHub",
       "LOW_CONFIDENCE": "Bassa affidabilità ({count} test)",

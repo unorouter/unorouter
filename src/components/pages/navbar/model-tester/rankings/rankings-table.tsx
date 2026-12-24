@@ -103,7 +103,6 @@ export function RankingsTable() {
         <>
           <div className="flex flex-col divide-y overflow-hidden rounded-lg border bg-card">
             {rows.map((row) => {
-              const lowN = row.sampleCount < 5;
               return (
                 <Link
                   key={row.baseUrlHost}
@@ -118,7 +117,6 @@ export function RankingsTable() {
                     name={row.baseUrlHost}
                     lastTestedAt={row.lastTestedAt}
                     passRate={row.avgPassRate}
-                    lowN={lowN}
                     latencyMs={row.avgLatencyMs}
                     meta={[
                       t("MODEL_TESTER.RANKINGS.MODELS_TRACKED", {
@@ -127,13 +125,6 @@ export function RankingsTable() {
                       t("MODEL_TESTER.RANKINGS.SAMPLES", {
                         count: row.sampleCount,
                       }),
-                      ...(lowN
-                        ? [
-                            t("MODEL_TESTER.RANKINGS.LOW_CONFIDENCE", {
-                              count: row.sampleCount,
-                            }),
-                          ]
-                        : []),
                     ].join(" · ")}
                   />
                 </Link>

@@ -945,8 +945,8 @@
         "INTRO": "The cheap AI API market has two basic problems:",
         "H_UPTIME": "Stay online when providers don't",
         "P_UPTIME": "When a provider goes down, your LLM app or CLI script stops. Even if it's a cheap provider or model, sometimes it's what you need. {appName} automatically switches your app or script to a healthy provider, and transparently switches to another provider with the same model. No special requirements on the client side, it even works with OpenAI's Codex CLI or <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>!",
-        "H_AUTHENTIC": "Every model is the real model",
-        "P_AUTHENTIC": "Some gateways send your request to a cheaper model and bill you the price of a premium model anyway. Some gateways also have broken tool APIs or streaming on some models, leading to \"streaming not supported\" errors mid session. {appName} tests all models, with HTTP completion, streaming, and tool calling. Plus, you're paying us, so we don't need to lie about what you're calling.",
+        "H_AUTHENTIC": "We test for swapped models",
+        "P_AUTHENTIC": "Some gateways send your request to a cheaper model and bill you the price of a premium model anyway. Some gateways also have broken tool APIs or streaming on some models, leading to \"streaming not supported\" errors mid session. {appName} tests all models, with HTTP completion, streaming, and tool calling. We test our providers for swapped models. When we find one, we switch it off and refund the affected requests.",
         "H_NEXT": "What's next",
         "P_NEXT": "A model only helps you if you know it's there. To that end, we have plans to make it easier to track the cheapest versions of your preferred models, and to track their reliability.",
         "P_SHIP": "We ship every week. Hope you see {appName} as often as possible.",
@@ -1949,7 +1949,7 @@
       "STEP_2_TITLE": "Point the provider at {appName}",
       "STEP_2_DESC": "Edit `~/.openclaw/openclaw.json`. Point the openai provider at {appName}''s base URL, read the key from `OPENAI_API_KEY`, and set your default model under agents.",
       "STEP_3_TITLE": "Start OpenClaw",
-      "STEP_3_DESC": "Run `openclaw start` to launch the agent against {appName}.",
+      "STEP_3_DESC": "Run `openclaw gateway start` to launch the agent against {appName}.",
       "TS_1_DESC": "Check models.providers.openai.baseUrl in ~/.openclaw/openclaw.json. A providers block at the top level is ignored.",
       "TS_2_DESC": "If the model is rejected, set `agents.defaults.model.primary` to a valid id prefixed with `openai/`, copied from {appName}''s models page."
     },
@@ -1979,11 +1979,11 @@
       "STEP_2_TITLE": "Point the provider at {appName}",
       "STEP_2_DESC": "In `~/.hermes/config.yaml`, set `model.provider` to `custom` and `model.base_url` to {appName}''s base URL. Pick a default model with at least 64k context.",
       "STEP_3_TITLE": "Add your API key",
-      "STEP_3_DESC": "Store your {appName} API key as `OPENAI_API_KEY` in `~/.hermes/.env`.",
+      "STEP_3_DESC": "Store your {appName} API key as `UNOROUTER_API_KEY` in `~/.hermes/.env`.",
       "STEP_4_TITLE": "Run Hermes",
       "STEP_4_DESC": "Start the TUI with `hermes --tui`.",
       "TS_1_DESC": "If you set a separate summary model, give it a context window at least as large as the main model's.",
-      "TS_2_DESC": "If the startup `/v1/models` check fails, confirm `model.base_url` ends in `/v1` and `OPENAI_API_KEY` is set in `~/.hermes/.env`."
+      "TS_2_DESC": "If the startup `/v1/models` check fails, confirm `model.base_url` ends in `/v1` and `UNOROUTER_API_KEY` is set in `~/.hermes/.env`."
     },
     "MCP": {
       "META": {
@@ -5776,7 +5776,7 @@
       "STAT_PASS_RATE": "Avg pass rate",
       "META_TITLE": "Model Authenticity Rankings | {appName}",
       "META_DESCRIPTION": "See which AI API providers serve the real model they claim. {appName} ranks them by deterministic fingerprint pass rate, with linked evidence for every verdict.",
-      "DISCLAIMER": "Every published result is re-run on our server before it counts, and each verdict links the exact evidence that produced it. A result you believe is wrong can be disputed.",
+      "DISCLAIMER": "Every published result is re-run on our server before it counts, and each verdict links the exact evidence that produced it. A result you believe is wrong can be disputed. Providers appear here once they have at least 5 tests.",
       "REPORT_DISCORD": "Report on Discord",
       "REPORT_GITHUB": "Open a GitHub issue",
       "LOW_CONFIDENCE": "Low confidence ({count} tests)",

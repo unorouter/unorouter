@@ -853,8 +853,8 @@
         "INTRO": "廉价 AI API 市场有两个基本问题：",
         "H_UPTIME": "提供方崩了，您依然在线",
         "P_UPTIME": "服务商一宕机，你的 LLM 应用或 CLI 脚本就停了。哪怕是便宜的服务商或模型，有时也正是你需要的。{appName} 会自动把你的应用或脚本切换到健康的服务商，无感地切到提供同一模型的另一家服务商。客户端不需要任何特殊配置，连 OpenAI 的 Codex CLI 或 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> 都能用！",
-        "H_AUTHENTIC": "每个模型都是真实模型",
-        "P_AUTHENTIC": "有些网关会把你的请求发给更便宜的模型，却照样按高端模型的价格收费。有些网关在部分模型上的工具调用 API 或流式输出是坏的，会话中途就报 “streaming not supported” 错误。{appName} 会测试所有模型的 HTTP 补全、流式输出和工具调用。再说，你是在付钱给我们，我们没必要在你调用的模型上撒谎。",
+        "H_AUTHENTIC": "我们会检测模型是否被掉包",
+        "P_AUTHENTIC": "有些网关会把你的请求发给更便宜的模型，却照样按高端模型的价格收费。有些网关在部分模型上的工具调用 API 或流式输出是坏的，会话中途就报 “streaming not supported” 错误。{appName} 会测试所有模型的 HTTP 补全、流式输出和工具调用。我们会检测供应商是否掉包模型。一旦发现，就将其下线，并退还受影响请求的费用。",
         "H_NEXT": "接下来",
         "P_NEXT": "模型只有在你知道它存在时才有用。为此，我们计划让你更容易追踪自己常用模型的最便宜版本，以及它们的可靠性。",
         "P_SHIP": "我们每周都在更新。希望你能常常想起 {appName}。",
@@ -1857,7 +1857,7 @@
       "STEP_2_TITLE": "将提供商指向 {appName}",
       "STEP_2_DESC": "编辑 `~/.openclaw/openclaw.json`。把 openai 提供商指向 {appName} 的基础 URL，从 `OPENAI_API_KEY` 读取密钥，并在 agents 下设置默认模型。",
       "STEP_3_TITLE": "启动 OpenClaw",
-      "STEP_3_DESC": "运行 `openclaw start` 以针对 {appName} 启动代理。",
+      "STEP_3_DESC": "运行 `openclaw gateway start` 以针对 {appName} 启动代理。",
       "TS_1_DESC": "检查 ~/.openclaw/openclaw.json 中的 models.providers.openai.baseUrl。写在顶层的 providers 配置块会被忽略。",
       "TS_2_DESC": "若模型被拒绝，请把 `agents.defaults.model.primary` 设为从 {appName} 模型页复制的有效 id，并加上 `openai/` 前缀。"
     },
@@ -1887,11 +1887,11 @@
       "STEP_2_TITLE": "将提供商指向 {appName}",
       "STEP_2_DESC": "在 `~/.hermes/config.yaml` 中，把 `model.provider` 设为 `custom`，把 `model.base_url` 设为 {appName} 的基础 URL。选择上下文至少 64k 的默认模型。",
       "STEP_3_TITLE": "添加 API 密钥",
-      "STEP_3_DESC": "把 {appName} 的 API 密钥以 `OPENAI_API_KEY` 存入 `~/.hermes/.env`。",
+      "STEP_3_DESC": "把 {appName} 的 API 密钥以 `UNOROUTER_API_KEY` 存入 `~/.hermes/.env`。",
       "STEP_4_TITLE": "运行 Hermes",
       "STEP_4_DESC": "用 `hermes --tui` 启动 TUI。",
       "TS_1_DESC": "如果你另外指定了用于摘要的模型，请给它至少与主模型同样大的上下文窗口。",
-      "TS_2_DESC": "若启动时的 `/v1/models` 校验失败，请确认 `model.base_url` 以 `/v1` 结尾，且 `~/.hermes/.env` 中设置了 `OPENAI_API_KEY`。"
+      "TS_2_DESC": "若启动时的 `/v1/models` 校验失败，请确认 `model.base_url` 以 `/v1` 结尾，且 `~/.hermes/.env` 中设置了 `UNOROUTER_API_KEY`。"
     },
     "MCP": {
       "META": {
@@ -5684,7 +5684,7 @@
       "STAT_PASS_RATE": "平均通过率",
       "META_TITLE": "模型真实性排行榜｜{appName}",
       "META_DESCRIPTION": "查看哪些 AI API 提供商真正提供了其声称的模型。{appName} 根据确定性指纹检测的通过率为它们排名，并为每一项判定附上可查看的证据链接。",
-      "DISCLAIMER": "每条已发布的结果在计入之前都会在我们的服务器上重新运行，且每条判定都会链接到产生它的确切证据。你认为有误的结果可以申诉。",
+      "DISCLAIMER": "每条已发布的结果在计入之前都会在我们的服务器上重新运行，且每条判定都会链接到产生它的确切证据。你认为有误的结果可以申诉。供应商至少有 5 次测试后才会显示在这里。",
       "REPORT_DISCORD": "在 Discord 上报告",
       "REPORT_GITHUB": "提交一个 GitHub issue",
       "LOW_CONFIDENCE": "置信度低（{count} 次测试）",

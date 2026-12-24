@@ -853,8 +853,8 @@
         "INTRO": "格安AI API市場には2つの基本的な問題があります。",
         "H_UPTIME": "プロバイダーが落ちてもオンラインを維持",
         "P_UPTIME": "プロバイダーが落ちると、LLMアプリやCLIスクリプトが止まります。安いプロバイダーやモデルでも、それが必要なときはあります。{appName}はアプリやスクリプトを自動的に正常なプロバイダーへ切り替え、同じモデルを持つ別のプロバイダーへ透過的に切り替えます。クライアント側に特別な要件はなく、OpenAIのCodex CLIや<post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>でも動きます！",
-        "H_AUTHENTIC": "すべてのモデルが本物のモデル",
-        "P_AUTHENTIC": "ゲートウェイの中には、リクエストを安いモデルに送りながらプレミアムモデルの料金を請求するところがあります。また、一部のモデルでツールAPIやストリーミングが壊れていて、セッションの途中で「streaming not supported」エラーが出るゲートウェイもあります。{appName}はすべてのモデルを、HTTPでの補完、ストリーミング、ツール呼び出しでテストしています。それに、お金を払うのはあなたなので、呼び出しているものについて嘘をつく必要がありません。",
+        "H_AUTHENTIC": "モデルのすり替えがないかテストしています",
+        "P_AUTHENTIC": "ゲートウェイの中には、リクエストを安いモデルに送りながらプレミアムモデルの料金を請求するところがあります。また、一部のモデルでツールAPIやストリーミングが壊れていて、セッションの途中で「streaming not supported」エラーが出るゲートウェイもあります。{appName}はすべてのモデルを、HTTPでの補完、ストリーミング、ツール呼び出しでテストしています。提供元がモデルをすり替えていないかテストしています。見つけた場合は停止し、影響を受けたリクエストの料金を返金します。",
         "H_NEXT": "今後の予定",
         "P_NEXT": "モデルは、そこにあると知っていてこそ役に立ちます。そのため、お気に入りのモデルの最安バージョンや、その信頼性をもっと簡単に追えるようにする計画があります。",
         "P_SHIP": "毎週リリースしています。{appName}をできるだけ頻繁に見てもらえたらうれしいです。",
@@ -1857,7 +1857,7 @@
       "STEP_2_TITLE": "プロバイダーを {appName} に向ける",
       "STEP_2_DESC": "`~/.openclaw/openclaw.json` を編集します。openai プロバイダーを {appName} のベースURLに向け、キーは `OPENAI_API_KEY` から読み込み、既定モデルを agents 配下に設定します。",
       "STEP_3_TITLE": "OpenClaw を起動する",
-      "STEP_3_DESC": "`openclaw start` を実行して {appName} に対してエージェントを起動します。",
+      "STEP_3_DESC": "`openclaw gateway start` を実行して {appName} に対してエージェントを起動します。",
       "TS_1_DESC": "~/.openclaw/openclaw.json の models.providers.openai.baseUrl を確認してください。最上位に置いた providers ブロックは無視されます。",
       "TS_2_DESC": "モデルが拒否される場合は、`agents.defaults.model.primary` に {appName} のモデルページからコピーした有効なIDを `openai/` 接頭辞付きで設定してください。"
     },
@@ -1887,11 +1887,11 @@
       "STEP_2_TITLE": "プロバイダーを {appName} に向ける",
       "STEP_2_DESC": "`~/.hermes/config.yaml` で `model.provider` を `custom` に、`model.base_url` を {appName} のベースURLに設定します。コンテキストが 64k 以上の既定モデルを選んでください。",
       "STEP_3_TITLE": "API キーを追加する",
-      "STEP_3_DESC": "{appName} のAPIキーを `~/.hermes/.env` に `OPENAI_API_KEY` として保存します。",
+      "STEP_3_DESC": "{appName} のAPIキーを `~/.hermes/.env` に `UNOROUTER_API_KEY` として保存します。",
       "STEP_4_TITLE": "Hermes を実行する",
       "STEP_4_DESC": "`hermes --tui` で TUI を起動します。",
       "TS_1_DESC": "要約用に別のモデルを設定する場合は、メインのモデルと同等以上のコンテキストウィンドウを持つモデルにしてください。",
-      "TS_2_DESC": "起動時の `/v1/models` チェックが失敗する場合は、`model.base_url` が `/v1` で終わり、`OPENAI_API_KEY` が `~/.hermes/.env` に設定されていることを確認してください。"
+      "TS_2_DESC": "起動時の `/v1/models` チェックが失敗する場合は、`model.base_url` が `/v1` で終わり、`UNOROUTER_API_KEY` が `~/.hermes/.env` に設定されていることを確認してください。"
     },
     "MCP": {
       "META": {
@@ -5684,7 +5684,7 @@
       "STAT_PASS_RATE": "平均合格率",
       "META_TITLE": "モデル真正性ランキング｜{appName}",
       "META_DESCRIPTION": "どの AI API プロバイダーが表示どおりの本物のモデルを提供しているかを確認。{appName} が決定論的フィンガープリントの合格率で順位付けし、全判定に証拠リンクを付けます。",
-      "DISCLAIMER": "公開されたすべての結果は、集計される前に当社のサーバーで再実行され、各判定はそれを導いた正確な証拠にリンクされます。誤っていると思う結果には異議を申し立てられます。",
+      "DISCLAIMER": "公開されたすべての結果は、集計される前に当社のサーバーで再実行され、各判定はそれを導いた正確な証拠にリンクされます。誤っていると思う結果には異議を申し立てられます。プロバイダーは5件以上のテストがあるとここに表示されます。",
       "REPORT_DISCORD": "Discord で報告",
       "REPORT_GITHUB": "GitHub の issue を開く",
       "LOW_CONFIDENCE": "信頼度が低い（{count} 回のテスト）",

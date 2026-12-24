@@ -853,8 +853,8 @@
         "INTRO": "Rynek tanich API AI ma dwa podstawowe problemy:",
         "H_UPTIME": "Zostań online, gdy dostawcy nie",
         "P_UPTIME": "Gdy dostawca padnie, twoja aplikacja LLM albo skrypt CLI staje. Nawet jeśli to tani dostawca czy model, czasem to właśnie jego potrzebujesz. {appName} automatycznie przełącza twoją aplikację albo skrypt na sprawnego dostawcę i w tle przechodzi na innego dostawcę z tym samym modelem. Żadnych specjalnych wymagań po stronie klienta, działa nawet z Codex CLI od OpenAI albo <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>!",
-        "H_AUTHENTIC": "Każdy model jest prawdziwym modelem",
-        "P_AUTHENTIC": "Niektóre bramki wysyłają twoje zapytanie do tańszego modelu, a i tak naliczają ci cenę modelu premium. Niektóre bramki mają też zepsute API narzędzi albo streaming w części modeli, przez co w środku sesji pojawiają się błędy „streaming not supported”. {appName} testuje wszystkie modele pod kątem odpowiedzi HTTP, streamingu i wywołań narzędzi. Poza tym płacisz nam, więc nie musimy kłamać, co tak naprawdę wywołujesz.",
+        "H_AUTHENTIC": "Sprawdzamy, czy model nie został podmieniony",
+        "P_AUTHENTIC": "Niektóre bramki wysyłają twoje zapytanie do tańszego modelu, a i tak naliczają ci cenę modelu premium. Niektóre bramki mają też zepsute API narzędzi albo streaming w części modeli, przez co w środku sesji pojawiają się błędy „streaming not supported”. {appName} testuje wszystkie modele pod kątem odpowiedzi HTTP, streamingu i wywołań narzędzi. Testujemy naszych dostawców pod kątem podmienionych modeli. Gdy na taki trafimy, wyłączamy go i zwracamy koszt zapytań, których to dotyczyło.",
         "H_NEXT": "Co dalej",
         "P_NEXT": "Model pomoże ci tylko wtedy, gdy wiesz, że istnieje. Dlatego planujemy ułatwić śledzenie najtańszych wersji twoich ulubionych modeli i ich niezawodności.",
         "P_SHIP": "Wypuszczamy nowości co tydzień. Mamy nadzieję, że będziesz zaglądać do {appName} jak najczęściej.",
@@ -1857,7 +1857,7 @@
       "STEP_2_TITLE": "Skieruj dostawcę na {appName}",
       "STEP_2_DESC": "Edytuj `~/.openclaw/openclaw.json`. Skieruj dostawcę openai na bazowy adres URL {appName}, czytaj klucz z `OPENAI_API_KEY` i ustaw domyślny model w sekcji agents.",
       "STEP_3_TITLE": "Uruchom OpenClaw",
-      "STEP_3_DESC": "Uruchom `openclaw start`, aby uruchomić agenta wobec {appName}.",
+      "STEP_3_DESC": "Uruchom `openclaw gateway start`, aby uruchomić agenta wobec {appName}.",
       "TS_1_DESC": "Sprawdź models.providers.openai.baseUrl w pliku ~/.openclaw/openclaw.json. Blok providers na najwyższym poziomie jest ignorowany.",
       "TS_2_DESC": "Jeśli model zostanie odrzucony, ustaw `agents.defaults.model.primary` na prawidłowy identyfikator z przedrostkiem `openai/`, skopiowany ze strony modeli {appName}."
     },
@@ -1887,11 +1887,11 @@
       "STEP_2_TITLE": "Skieruj dostawcę na {appName}",
       "STEP_2_DESC": "W `~/.hermes/config.yaml` ustaw `model.provider` na `custom`, a `model.base_url` na bazowy adres URL {appName}. Wybierz domyślny model z kontekstem co najmniej 64k.",
       "STEP_3_TITLE": "Dodaj swój klucz API",
-      "STEP_3_DESC": "Zapisz swój klucz API {appName} jako `OPENAI_API_KEY` w `~/.hermes/.env`.",
+      "STEP_3_DESC": "Zapisz swój klucz API {appName} jako `UNOROUTER_API_KEY` w `~/.hermes/.env`.",
       "STEP_4_TITLE": "Uruchom Hermes",
       "STEP_4_DESC": "Uruchom TUI poleceniem `hermes --tui`.",
       "TS_1_DESC": "Jeśli ustawisz osobny model do podsumowań, przydziel mu okno kontekstu co najmniej tak duże jak w modelu głównym.",
-      "TS_2_DESC": "Jeśli startowe sprawdzenie `/v1/models` zawodzi, upewnij się, że `model.base_url` kończy się na `/v1`, a `OPENAI_API_KEY` jest ustawiony w `~/.hermes/.env`."
+      "TS_2_DESC": "Jeśli startowe sprawdzenie `/v1/models` zawodzi, upewnij się, że `model.base_url` kończy się na `/v1`, a `UNOROUTER_API_KEY` jest ustawiony w `~/.hermes/.env`."
     },
     "MCP": {
       "META": {
@@ -5684,7 +5684,7 @@
       "STAT_PASS_RATE": "Sredni wskaznik zaliczen",
       "META_TITLE": "Ranking autentycznosci modeli | {appName}",
       "META_DESCRIPTION": "Sprawdź, którzy dostawcy API dają prawdziwy deklarowany model. {appName} szereguje ich według zdawalności deterministycznych odcisków, z dowodem do każdego werdyktu.",
-      "DISCLAIMER": "Każdy opublikowany wynik jest ponownie uruchamiany na naszym serwerze, zanim zostanie zaliczony, a każdy werdykt odsyła do dokładnych dowodów, które go wytworzyły. Wynik, który uważasz za błędny, można zakwestionować.",
+      "DISCLAIMER": "Każdy opublikowany wynik jest ponownie uruchamiany na naszym serwerze, zanim zostanie zaliczony, a każdy werdykt odsyła do dokładnych dowodów, które go wytworzyły. Wynik, który uważasz za błędny, można zakwestionować. Dostawcy pojawiają się tutaj od co najmniej 5 testów.",
       "REPORT_DISCORD": "Zgłoś na Discordzie",
       "REPORT_GITHUB": "Otwórz issue na GitHubie",
       "LOW_CONFIDENCE": "Niska pewność ({count} testów)",

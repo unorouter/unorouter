@@ -853,8 +853,8 @@
         "INTRO": "Der Markt für günstige KI-APIs hat zwei grundlegende Probleme:",
         "H_UPTIME": "Online bleiben, wenn Anbieter es nicht tun",
         "P_UPTIME": "Wenn ein Anbieter ausfällt, steht deine LLM-App oder dein CLI-Skript still. Auch wenn es ein günstiger Anbieter oder ein günstiges Modell ist, manchmal ist es genau das, was du brauchst. {appName} schaltet deine App oder dein Skript automatisch auf einen funktionierenden Anbieter um und wechselt transparent zu einem anderen Anbieter mit demselben Modell. Keine besonderen Anforderungen auf Client-Seite, es funktioniert sogar mit OpenAIs Codex CLI oder <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>!",
-        "H_AUTHENTIC": "Jedes Modell ist das echte Modell",
-        "P_AUTHENTIC": "Manche Gateways schicken deine Anfrage an ein billigeres Modell und berechnen dir trotzdem den Preis eines Premium-Modells. Manche Gateways haben außerdem bei einigen Modellen kaputte Tool-APIs oder kaputtes Streaming, was mitten in der Sitzung zu Fehlern wie „streaming not supported“ führt. {appName} testet alle Modelle mit HTTP-Completion, Streaming und Tool Calling. Und du bezahlst uns, also müssen wir nicht lügen, was du eigentlich aufrufst.",
+        "H_AUTHENTIC": "Wir testen auf vertauschte Modelle",
+        "P_AUTHENTIC": "Manche Gateways schicken deine Anfrage an ein billigeres Modell und berechnen dir trotzdem den Preis eines Premium-Modells. Manche Gateways haben außerdem bei einigen Modellen kaputte Tool-APIs oder kaputtes Streaming, was mitten in der Sitzung zu Fehlern wie „streaming not supported“ führt. {appName} testet alle Modelle mit HTTP-Completion, Streaming und Tool Calling. Wir testen unsere Anbieter auf vertauschte Modelle. Finden wir eines, schalten wir es ab und erstatten die betroffenen Anfragen.",
         "H_NEXT": "Was kommt als Nächstes",
         "P_NEXT": "Ein Modell hilft dir nur, wenn du weißt, dass es es gibt. Deshalb planen wir, es einfacher zu machen, die günstigsten Varianten deiner bevorzugten Modelle und ihre Zuverlässigkeit im Blick zu behalten.",
         "P_SHIP": "Wir liefern jede Woche. Wir hoffen, du siehst {appName} so oft wie möglich.",
@@ -1857,7 +1857,7 @@
       "STEP_2_TITLE": "Den Anbieter auf {appName} ausrichten",
       "STEP_2_DESC": "`~/.openclaw/openclaw.json` bearbeiten. Den openai-Provider auf die Basis-URL von {appName} richten, den Schlüssel aus `OPENAI_API_KEY` lesen und das Standardmodell unter agents setzen.",
       "STEP_3_TITLE": "OpenClaw starten",
-      "STEP_3_DESC": "Führe `openclaw start` aus, um den Agenten gegen {appName} zu starten.",
+      "STEP_3_DESC": "Führe `openclaw gateway start` aus, um den Agenten gegen {appName} zu starten.",
       "TS_1_DESC": "Prüfen Sie models.providers.openai.baseUrl in ~/.openclaw/openclaw.json. Ein providers-Block auf oberster Ebene wird ignoriert.",
       "TS_2_DESC": "Wird das Modell abgelehnt, `agents.defaults.model.primary` auf eine gültige ID mit Präfix `openai/` setzen, kopiert von der Modellseite von {appName}."
     },
@@ -1887,11 +1887,11 @@
       "STEP_2_TITLE": "Den Anbieter auf {appName} ausrichten",
       "STEP_2_DESC": "In `~/.hermes/config.yaml` `model.provider` auf `custom` und `model.base_url` auf die Basis-URL von {appName} setzen. Ein Standardmodell mit mindestens 64k Kontext wählen.",
       "STEP_3_TITLE": "Deinen API-Schlüssel hinzufügen",
-      "STEP_3_DESC": "Den API-Schlüssel von {appName} als `OPENAI_API_KEY` in `~/.hermes/.env` hinterlegen.",
+      "STEP_3_DESC": "Den API-Schlüssel von {appName} als `UNOROUTER_API_KEY` in `~/.hermes/.env` hinterlegen.",
       "STEP_4_TITLE": "Hermes ausführen",
       "STEP_4_DESC": "TUI mit `hermes --tui` starten.",
       "TS_1_DESC": "Wenn Sie ein separates Modell für Zusammenfassungen festlegen, geben Sie ihm ein mindestens so großes Kontextfenster wie dem Hauptmodell.",
-      "TS_2_DESC": "Schlägt die `/v1/models`-Prüfung beim Start fehl, prüfen, ob `model.base_url` auf `/v1` endet und `OPENAI_API_KEY` in `~/.hermes/.env` gesetzt ist."
+      "TS_2_DESC": "Schlägt die `/v1/models`-Prüfung beim Start fehl, prüfen, ob `model.base_url` auf `/v1` endet und `UNOROUTER_API_KEY` in `~/.hermes/.env` gesetzt ist."
     },
     "MCP": {
       "META": {
@@ -5684,7 +5684,7 @@
       "STAT_PASS_RATE": "Durchschnittliche Erfolgsquote",
       "META_TITLE": "Rangliste der Modell-Echtheit | {appName}",
       "META_DESCRIPTION": "Welche KI-API-Anbieter liefern wirklich das angegebene Modell? {appName} sortiert sie nach deterministischer Fingerprint-Quote, mit Belegen zu jedem Urteil.",
-      "DISCLAIMER": "Jedes veröffentlichte Ergebnis wird vor der Wertung auf unserem Server erneut ausgeführt, und jedes Urteil verweist auf genau die Belege, die es hervorgebracht haben. Ein Ergebnis, das Sie für falsch halten, kann angefochten werden.",
+      "DISCLAIMER": "Jedes veröffentlichte Ergebnis wird vor der Wertung auf unserem Server erneut ausgeführt, und jedes Urteil verweist auf genau die Belege, die es hervorgebracht haben. Ein Ergebnis, das Sie für falsch halten, kann angefochten werden. Anbieter erscheinen hier ab mindestens 5 Tests.",
       "REPORT_DISCORD": "Auf Discord melden",
       "REPORT_GITHUB": "Ein GitHub-Issue eröffnen",
       "LOW_CONFIDENCE": "Geringe Zuverlässigkeit ({count} Tests)",
