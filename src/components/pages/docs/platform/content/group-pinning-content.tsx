@@ -14,7 +14,7 @@ const P = "DOCS_PLATFORM.GROUP_PINNING";
 const HEADER_OVERRIDE_CURL = `curl https://api.${APP_VALUES.appDomain}/v1/chat/completions \\
   -H "Authorization: Bearer $UNOROUTER_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -H "X-Group: glm-new-relay-glm-5.2" \\
+  -H "X-Group: NAME_FROM_GROUP_PRICING" \\
   -d '{
     "model": "glm-5.2",
     "messages": [{ "role": "user", "content": "Hello" }]
@@ -22,7 +22,7 @@ const HEADER_OVERRIDE_CURL = `curl https://api.${APP_VALUES.appDomain}/v1/chat/c
 
 const PINNED_ERROR = `{
   "error": {
-    "message": "Your pinned provider groups for model \\"glm-5.2\\" are currently unavailable, but the model is still served by other providers. Edit this key's group override, or try again later.",
+    "message": "This API key is pinned to a billing group that currently has no available provider for \\"glm-5.2\\" - the model itself is online and served by other groups. This is a problem with the key, not the model: open your token settings and set its group to \\"auto\\" (or delete the pin), then retry. (request id: ...)",
     "type": "new_api_error",
     "code": "get_channel_failed"
   }

@@ -39,6 +39,7 @@ export async function DiscordRewardsContent() {
       <DocSection id="link" title={k("H_LINK")}>
         <p>{k("P_LINK_1")}</p>
         <p>{k("P_LINK_2")}</p>
+        <p>{k("P_LINK_3")}</p>
       </DocSection>
       <DocSection id="rewards" title={k("H_REWARDS")}>
         <p>{k("P_REWARDS_1")}</p>
@@ -51,6 +52,7 @@ export async function DiscordRewardsContent() {
             [k("R_INVITE_ACTION"), k("R_INVITE_REWARD"), k("F_INVITE")],
             [k("R_LEVEL_ACTION"), k("R_LEVEL_REWARD"), k("F_LEVEL")],
             [k("R_TAG_ACTION"), k("R_TAG_REWARD"), k("F_TAG")],
+            [k("R_GIVEAWAY_ACTION"), k("R_GIVEAWAY_REWARD"), k("F_GIVEAWAY")],
             [k("R_BOUNTY_ACTION"), k("R_BOUNTY_REWARD"), k("F_BOUNTY")],
           ]}
         />

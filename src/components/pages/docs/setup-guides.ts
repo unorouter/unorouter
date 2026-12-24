@@ -2596,7 +2596,8 @@ gemini`,
         bodyKey: "DOCS.OPENCLAW.STEP_1_DESC",
         code: {
           lang: "bash",
-          value: `npm install -g openclaw@latest
+          value: `# npm 11.15 or older: leave out --allow-scripts=openclaw
+npm install -g openclaw@latest --allow-scripts=openclaw
 openclaw onboard`,
         },
       },
@@ -2606,15 +2607,18 @@ openclaw onboard`,
         code: {
           lang: "json",
           value: `// ~/.openclaw/openclaw.json
+// Windows: %USERPROFILE%\\.openclaw\\openclaw.json
 {
   "agents": {
-    "defaults": { "model": { "primary": "openai/YOUR_MODEL_ID" } }
+    "defaults": { "model": { "primary": "unorouter/YOUR_MODEL_ID" } }
   },
   "models": {
     "providers": {
-      "openai": {
+      "unorouter": {
         "baseUrl": "${env.apiUrl}/v1",
-        "apiKey": "\${OPENAI_API_KEY}"
+        "apiKey": "YOUR_API_KEY",
+        "api": "openai-completions",
+        "models": [{ "id": "YOUR_MODEL_ID", "name": "YOUR_MODEL_ID" }]
       }
     }
   }
@@ -2624,25 +2628,32 @@ openclaw onboard`,
       {
         titleKey: "DOCS.OPENCLAW.STEP_3_TITLE",
         bodyKey: "DOCS.OPENCLAW.STEP_3_DESC",
-        code: { lang: "bash", value: "openclaw gateway start" },
+        code: {
+          lang: "bash",
+          value: `openclaw gateway install
+openclaw gateway start`,
+        },
       },
     ],
     gotchaKeys: ["DOCS.OPENCLAW.TS_1_DESC", "DOCS.OPENCLAW.TS_2_DESC"],
     quickStart: {
-      windows: `# In %APPDATA%\\openclaw\\openclaw.json set
-# models.providers.openai.baseUrl to "${env.apiUrl}/v1"
-$env:OPENAI_API_KEY="YOUR_API_KEY"
-
+      windows: `# In the setup choose Custom Provider and enter
+# API Base URL: ${env.apiUrl}/v1
+# API Key: YOUR_API_KEY
+# Endpoint compatibility: OpenAI-compatible
+# Endpoint ID: unorouter
 openclaw onboard`,
-      macos: `# In ~/.openclaw/openclaw.json set
-# models.providers.openai.baseUrl to "${env.apiUrl}/v1"
-export OPENAI_API_KEY="YOUR_API_KEY"
-
+      macos: `# In the setup choose Custom Provider and enter
+# API Base URL: ${env.apiUrl}/v1
+# API Key: YOUR_API_KEY
+# Endpoint compatibility: OpenAI-compatible
+# Endpoint ID: unorouter
 openclaw onboard`,
-      linux: `# In ~/.openclaw/openclaw.json set
-# models.providers.openai.baseUrl to "${env.apiUrl}/v1"
-export OPENAI_API_KEY="YOUR_API_KEY"
-
+      linux: `# In the setup choose Custom Provider and enter
+# API Base URL: ${env.apiUrl}/v1
+# API Key: YOUR_API_KEY
+# Endpoint compatibility: OpenAI-compatible
+# Endpoint ID: unorouter
 openclaw onboard`,
     },
   },

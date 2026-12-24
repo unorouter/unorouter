@@ -30,12 +30,14 @@ export async function AccountAndBillingContent() {
       <DocSection id="topup" title={k("H_TOPUP")}>
         <p>{k("P_TOPUP_1")}</p>
         <DocImage
-          src="/images/docs/billing-topup.webp"
+          src="/images/docs/platform-account-and-billing-payment.webp"
           alt={k("ALT_TOPUP")}
-          width={2151}
-          height={440}
+          width={1384}
+          height={530}
         />
         <p>{k("P_TOPUP_2")}</p>
+        <p>{k("P_TOPUP_FEE")}</p>
+        <p>{k("P_TOPUP_PLANS")}</p>
       </DocSection>
       <DocSection id="earn" title={k("H_EARN")}>
         <p>
@@ -45,6 +47,12 @@ export async function AccountAndBillingContent() {
           </DocPageLink>
         </p>
         <p>{k("P_EARN_AFFILIATE")}</p>
+        <p>
+          {k("P_EARN_PARTNER")}{" "}
+          <DocPageLink slug="partner-program">
+            {t("DOCS_PLATFORM.PARTNER_PROGRAM.TITLE")}
+          </DocPageLink>
+        </p>
         <p>{k("P_EARN_2")}</p>
         <p>{k("P_EARN_3")}</p>
         <p>{k("P_EARN_EXPIRY")}</p>
