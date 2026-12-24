@@ -10,6 +10,7 @@ import {
   personaStore,
   presetStore,
 } from "@/lib/db/client/data/rp/rp";
+import { loadoutId } from "@/lib/ai/rp/default-entity";
 import { NONE_VALUE } from "@/lib/config/constants";
 import { textOf } from "@/lib/ai/chat/pipeline/transforms";
 import { escapeRegex } from "@/lib/utils/base";
@@ -72,7 +73,9 @@ export async function runImpersonate(
   const bound = (id: string | null | undefined) =>
     id && id !== NONE_VALUE ? id : null;
 
-  const personaId = bound(settings?.personaId) ?? bound(loadout.personaId);
+  const personaId = convId
+    ? (bound(settings?.personaId) ?? bound(loadout.personaId))
+    : loadoutId(loadout.personaId, await personaStore.list());
   const persona = personaId ? await personaStore.get(personaId) : null;
   const character = convId
     ? await readPrimaryCharacter(convId)
@@ -80,7 +83,9 @@ export async function runImpersonate(
   const userName = persona?.name || "User";
   const charName = character?.name || "the character";
 
-  const presetId = bound(settings?.presetId) ?? bound(loadout.presetId);
+  const presetId = convId
+    ? (bound(settings?.presetId) ?? bound(loadout.presetId))
+    : loadoutId(loadout.presetId, await presetStore.list());
   const preset = presetId ? await presetStore.get(presetId) : null;
   const custom = preset?.impersonatePrompt?.trim();
   const direction = draft.trim();

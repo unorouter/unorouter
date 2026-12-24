@@ -15,6 +15,7 @@ import {
 } from "@/lib/db/client/data/rp/rp";
 import { resolveGreetingSource } from "@/lib/ai/chat/greeting-source";
 import { expandMacros } from "@/lib/ai/chat/macros";
+import { loadoutId } from "@/lib/ai/rp/default-entity";
 import type { LorebookRow } from "@/lib/db/schema/rows";
 import { DEFAULT_AUTHOR_NOTE_DEPTH } from "@/lib/config/constants";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
@@ -36,6 +37,7 @@ import {
   chatWebSearchAtom,
   setLiveMessages,
   greetingIndexAtom,
+  greetingSeedAtom,
   INITIAL_CHAT_STATE,
 } from "@/store/chat-store";
 import type { QueryClient } from "@tanstack/react-query";
@@ -88,7 +90,12 @@ async function seed(args: SeedArgs): Promise<void> {
     ...(cookieState.defaults ?? {}),
     ...chatStore.get(chatDefaultsAtom),
   };
-  const loadout = chatStore.get(chatLoadoutAtom);
+  const picked = chatStore.get(chatLoadoutAtom);
+  const loadout = {
+    ...picked,
+    presetId: loadoutId(picked.presetId, await presetStore.list()),
+    personaId: loadoutId(picked.personaId, await personaStore.list()),
+  };
   const hasPreset = !!loadout.presetId;
   const seedField = <K extends keyof typeof defaults>(key: K) =>
     hasPreset ? null : (defaults[key] ?? null);
@@ -198,13 +205,20 @@ async function seed(args: SeedArgs): Promise<void> {
   });
   if (source) {
     const greetings = source.greetings;
-    const picked = Math.min(
+    const greetingSeed = chatStore.get(greetingSeedAtom);
+    const opened = Math.min(
       chatStore.get(greetingIndexAtom),
       greetings.length - 1,
     );
     let seededGreeting: { id: string; text: string } | null = null;
     for (let i = 0; i < greetings.length; i++) {
       const msgId = uid();
+      const vars: Record<string, string> = {};
+      const expandedGreeting = expandMacros(greetings[i], {
+        ...source.scope,
+        vars,
+        seed: greetingSeed,
+      });
       await upsertLocalMessage({
         id: msgId,
         convId: id,
@@ -213,12 +227,12 @@ async function seed(args: SeedArgs): Promise<void> {
         role: "assistant",
         model: null,
         branchIndex: i,
-        isActiveBranch: i === picked,
+        isActiveBranch: i === opened,
+        branchVars: Object.keys(vars).length ? JSON.stringify(vars) : null,
         isEdited: false,
         createdAt: now,
         updatedAt: now,
       });
-      const expandedGreeting = expandMacros(greetings[i], source.scope);
       await upsertLocalMessageItem({
         id: uid(),
         messageId: msgId,
@@ -226,18 +240,19 @@ async function seed(args: SeedArgs): Promise<void> {
         type: "text",
         data: { text: expandedGreeting },
       });
-      if (i === picked) {
+      if (i === opened) {
         seededGreeting = { id: msgId, text: expandedGreeting };
       }
     }
-    if (picked > 0) {
+    if (opened > 0) {
       await updateLocalConversationSettings({
         convId: id,
-        firstMsgIndex: picked - 1,
+        firstMsgIndex: opened - 1,
         updatedAt: now,
       });
     }
     chatStore.set(greetingIndexAtom, 0);
+    chatStore.set(greetingSeedAtom, uid());
     if (seededGreeting) {
       const greetingMessage: ChatUIMessage = {
         id: seededGreeting.id,

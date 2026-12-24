@@ -19,6 +19,7 @@ import {
   extraPersonaIds,
   personaIdsColumn,
 } from "@/lib/db/conversation-settings";
+import { loadoutId } from "@/lib/ai/rp/default-entity";
 import { chatLoadoutAtom } from "@/store/chat-store";
 import { useAuiState } from "@assistant-ui/react";
 import { useAtom } from "jotai";
@@ -35,7 +36,9 @@ export function ComposerPersonaSwitcher() {
   const [loadout, setLoadout] = useAtom(chatLoadoutAtom);
   if (personas.length < 2) return null;
 
-  const activeId = convId ? (settings?.personaId ?? null) : loadout.personaId;
+  const activeId = convId
+    ? (settings?.personaId ?? null)
+    : loadoutId(loadout.personaId, personas);
   const inChat = new Set([
     ...(activeId ? [activeId] : []),
     ...(settings ? extraPersonaIds(settings) : []),
@@ -48,7 +51,9 @@ export function ComposerPersonaSwitcher() {
 
   const select = (id: string) => {
     if (id === activeId) return;
-    setLoadout({ ...loadout, personaId: id });
+    // A default persona keeps starting new chats whoever speaks in this one.
+    if (!convId || !personas.some((p) => p.isDefault))
+      setLoadout({ ...loadout, personaId: id });
     if (!convId) return;
     const extras = [...inChat].filter((p) => p !== id);
     updateSettings.mutate({

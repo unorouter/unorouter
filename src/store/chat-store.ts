@@ -1,4 +1,7 @@
-import { splitCookieStorage, storeFieldAtom } from "@/lib/config/table/table-storage";
+import {
+  splitCookieStorage,
+  storeFieldAtom,
+} from "@/lib/config/table/table-storage";
 import type { StreamOverrides } from "@/lib/validation/chat";
 import type { DbExportOptions } from "@/lib/db/client/data/diagnostics/db-export";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
@@ -172,6 +175,8 @@ type ChatRuntimeState = {
   speakingCharacterId: string | null;
   rotatingGroupTurn: boolean;
   greetingIndex: number;
+  // Rolls the greeting macros, so the preview and the sent chat agree.
+  greetingSeed: string;
   running: boolean;
   dirtyForms: number;
 };
@@ -184,6 +189,7 @@ const INITIAL_RUNTIME_STATE: ChatRuntimeState = {
   speakingCharacterId: null,
   rotatingGroupTurn: false,
   greetingIndex: 0,
+  greetingSeed: uid(),
   running: false,
   dirtyForms: 0,
 };
@@ -206,6 +212,7 @@ export const lastStreamErrorAtom = runtimeField("lastStreamError");
 export const speakingCharacterIdAtom = runtimeField("speakingCharacterId");
 export const rotatingGroupTurnAtom = runtimeField("rotatingGroupTurn");
 export const greetingIndexAtom = runtimeField("greetingIndex");
+export const greetingSeedAtom = runtimeField("greetingSeed");
 export const chatRunningAtom = runtimeField("running");
 export const dirtyFormsAtom = runtimeField("dirtyForms");
 

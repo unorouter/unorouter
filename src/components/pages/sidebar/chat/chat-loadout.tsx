@@ -9,6 +9,8 @@ import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { usePresetsQuery } from "@/hooks/ai/rp/presets";
 import { useVoicePresetsQuery } from "@/hooks/ai/voice-hook";
 import { useMediaFocal, useMediaSrc } from "@/hooks/ai/use-media-src";
+import { loadoutId } from "@/lib/ai/rp/default-entity";
+import { NONE_VALUE } from "@/lib/config/constants";
 import { readLocalCard } from "@/lib/db/client/data/rp/rp";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
@@ -196,16 +198,16 @@ export function ChatLoadout() {
         <EntityPicker
           label={t("CHAT.OVERRIDES.PRESET")}
           noneLabel={t("CHAT.OVERRIDES.NONE")}
-          value={loadout.presetId}
+          value={loadoutId(loadout.presetId, presets)}
           options={presets}
-          onChange={(id) => patch({ presetId: id })}
+          onChange={(id) => patch({ presetId: id ?? NONE_VALUE })}
         />
         <EntityPicker
           label={t("CHAT.OVERRIDES.PERSONA")}
           noneLabel={t("CHAT.OVERRIDES.NONE")}
-          value={loadout.personaId}
+          value={loadoutId(loadout.personaId, personas)}
           options={personas}
-          onChange={(id) => patch({ personaId: id })}
+          onChange={(id) => patch({ personaId: id ?? NONE_VALUE })}
         />
         {(voicePresets?.length ?? 0) > 0 && (
           <EntityPicker

@@ -17,6 +17,7 @@ const presets = makeRpEntity<
   listKey: queryKeys.presets,
   itemKey: queryKeys.preset,
   store: presetStore,
+  defaultSlot: "presetId",
 });
 
 export const usePresetsQuery = presets.useList;

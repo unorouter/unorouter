@@ -18,6 +18,7 @@ const personas = makeRpEntity<
   listKey: queryKeys.personas,
   itemKey: queryKeys.persona,
   store: personaStore,
+  defaultSlot: "personaId",
 });
 
 export const usePersonasQuery = personas.useList;

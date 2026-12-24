@@ -5,18 +5,25 @@ import { Icon } from "@/components/ui/icon";
 import { useCharactersQuery } from "@/hooks/ai/rp/characters";
 import { useLorebooksQuery } from "@/hooks/ai/rp/lorebooks";
 import { useMediaSrc } from "@/hooks/ai/use-media-src";
-import { usePersonaQuery } from "@/hooks/ai/rp/personas";
+import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { IMG_TOKEN_RE } from "@/lib/db/client/data/media/img-render";
 import { resolveGreetingSource } from "@/lib/ai/chat/greeting-source";
 import { expandMacros } from "@/lib/ai/chat/macros";
-import { chatLoadoutAtom, greetingIndexAtom } from "@/store/chat-store";
+import { loadoutId } from "@/lib/ai/rp/default-entity";
+import {
+  chatLoadoutAtom,
+  greetingIndexAtom,
+  greetingSeedAtom,
+} from "@/store/chat-store";
 import { useAtom, useAtomValue } from "jotai";
 
 export function GreetingPreview() {
   const loadout = useAtomValue(chatLoadoutAtom);
   const [index, setIndex] = useAtom(greetingIndexAtom);
   const charactersQuery = useCharactersQuery();
-  const personaQuery = usePersonaQuery(loadout.personaId ?? undefined);
+  const personas = usePersonasQuery().data;
+  const personaId = loadoutId(loadout.personaId, personas);
+  const seed = useAtomValue(greetingSeedAtom);
   const lorebooksQuery = useLorebooksQuery();
 
   const char =
@@ -28,13 +35,17 @@ export function GreetingPreview() {
   const source = resolveGreetingSource({
     character: char,
     lorebooks: books,
-    persona: personaQuery.data ?? null,
+    persona: personas?.find((p) => p.id === personaId) ?? null,
   });
   if (!source) return null;
 
   const greetings = source.greetings;
   const safeIndex = Math.min(index, greetings.length - 1);
-  const text = expandMacros(greetings[safeIndex], source.scope);
+  const text = expandMacros(greetings[safeIndex], {
+    ...source.scope,
+    vars: {},
+    seed,
+  });
 
   const assets = source.characterId ? (char?.assets ?? []) : [];
 

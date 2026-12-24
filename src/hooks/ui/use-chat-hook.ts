@@ -9,6 +9,7 @@ import {
 import { useLorebooksQuery } from "@/hooks/ai/rp/lorebooks";
 import { usePresetsQuery } from "@/hooks/ai/rp/presets";
 import type { ApiMessage } from "@/lib/ai/chat/messages";
+import { loadoutId } from "@/lib/ai/rp/default-entity";
 import { chatDefaultsAtom, chatLoadoutAtom } from "@/store/chat-store";
 import { useAuiState } from "@assistant-ui/react";
 import { useAtomValue } from "jotai";
@@ -92,7 +93,9 @@ export function useStreamFlag(
   const settings = settingsQuery.data;
   if (settings?.[key] != null) return settings[key];
 
-  const presetId = settings?.presetId ?? loadout.presetId;
+  const presetId = settings
+    ? settings.presetId
+    : loadoutId(loadout.presetId, presetsQuery.data);
   const preset = presetId
     ? presetsQuery.data?.find((p) => p.id === presetId)
     : undefined;
