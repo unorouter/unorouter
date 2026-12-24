@@ -4666,7 +4666,8 @@
       "SEARCH_PERSONAS": "搜索人物",
       "NO_PERSONAS": "还没有人物。",
       "VOICE_PRESET": "语音预设",
-      "VOICE_PRESET_NONE": "默认语音设置"
+      "VOICE_PRESET_NONE": "默认语音设置",
+      "IMAGE_MODEL_PLACEHOLDER": "自动选择图像模型"
     },
     "SAMPLING": {
       "UNSUPPORTED": "并非该模型的所有提供方都支持。设置后不会生效。",
@@ -4785,7 +4786,7 @@
       "API_KEY": "API 密钥",
       "TOKENIZER": "分词器",
       "PROXY": "通过 UnoRouter 中转",
-      "PROXY_HINT": "仅在提供商拦截来自浏览器的请求时才需要。否则请保持关闭：此时浏览器直接连接提供商。开启后，请求和你的密钥会经过我们的服务器，但服务器从不保存它们。",
+      "PROXY_HINT": "仅在提供商拦截来自浏览器的请求时才需要。否则请保持关闭：此时浏览器直接连接提供商。开启后，请求和你的密钥会经过我们的服务器。密钥绝不会被保存。如果你已登录，回复会缓冲几分钟，以便连接中断后继续接收。",
       "TOKENIZER_AUTO": "自动（按名称匹配）",
       "TOKENIZER_CL100K": "GPT（cl100k）",
       "TOKENIZER_O200K": "GPT-4o/5（o200k）",

@@ -35,7 +35,7 @@ const PRESET_HF_SOURCE: Partial<Record<TokenizerPreset, string>> = {
   gemma: "unsloth/gemma-2-9b",
   qwen: "Qwen/Qwen2.5-7B",
   mistral: "mistralai/Mistral-7B-Instruct-v0.3",
-  cohere: "CohereForAI/c4ai-command-r-v01",
+  cohere: "Xenova/c4ai-command-r-v01-tokenizer",
 };
 
 const APPROXIMATE: Encoder = (text) => Math.ceil(text.length / 4);
@@ -175,7 +175,7 @@ function resolveSource(ref: TokenizerRef): {
   load: () => Promise<Encoder>;
 } {
   if (isHfRef(ref)) {
-    const src = ref.slice(3);
+    const src = ref.replace(/^(hf:\s*)+/, "");
     return { source: src, name: src, load: () => loadHuggingFace(src, src) };
   }
   const preset = ref;

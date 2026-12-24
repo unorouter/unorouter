@@ -1536,7 +1536,7 @@
       "A6": "Ya. Kamu bisa mendapat pengembalian dana dalam 7 hari setelah pembayaran kalau memakai maksimal 20% kredit. Kirim email ke {supportEmail}.",
       "Q7": "Bisakah saya menggunakan ini dengan SillyTavern, RisuAI, atau klien obrolan AI lain yang kompatibel dengan OpenAI?",
       "A7": "Ya. Setiap paket berfungsi sebagai sumber kustom yang kompatibel dengan OpenAI di klien obrolan karakter mana pun yang besar. SillyTavern, Janitor.AI, RisuAI, dan Chub masing-masing memiliki panduan pengaturan di dokumentasi.",
-      "Q8": "Berapa panjang sohbet atau riwayat karakter saya?",
+      "Q8": "Berapa panjang obrolan atau riwayat karakter saya?",
       "A8": "{appName} mendukung jendela konteks penuh setiap model, hingga 1J token di Gemini dan 200rb di Claude. Percakapan karakter yang panjang dan basis kode yang besar sama-sama berfungsi."
     },
     "TIER": {
@@ -4553,11 +4553,11 @@
       "BADGE_REASONING": "penalaran"
     },
     "NEW_CONVERSATION": "Chat Baru",
-    "GENERATION_LOCKED_OTHER_TAB": "Tab lain sudah membuat untuk sohbet ini. Tunggu sampai selesai atau ganti tab.",
+    "GENERATION_LOCKED_OTHER_TAB": "Tab lain sudah membuat untuk obrolan ini. Tunggu sampai selesai atau ganti tab.",
     "QUEUED_OFFLINE": "Anda sedang offline. Pesan Anda tersimpan, kirim lagi setelah kembali online.",
-    "SEARCH_PLACEHOLDER": "Cari sohbet...",
-    "NO_RESULTS": "Tidak ada sohbet cocok",
-    "NO_CONVERSATIONS": "Belum ada sohbet",
+    "SEARCH_PLACEHOLDER": "Cari obrolan...",
+    "NO_RESULTS": "Tidak ada obrolan cocok",
+    "NO_CONVERSATIONS": "Belum ada obrolan",
     "SELECT": "Pilih",
     "SELECT_ALL": "Pilih semua",
     "SELECT_NONE": "Bersihkan",
@@ -4586,9 +4586,9 @@
       "KEYWORDS": "AI chat, chat dengan AI, GPT chat, Claude chat, Gemini chat, AI playground, pengujian model, BYOK, penyedia AI khusus"
     },
     "OVERRIDES": {
-      "OPEN": "Pengaturan sohbet",
-      "TITLE": "Pengaturan sohbet",
-      "DESCRIPTION": "Override per-sohbet untuk karakter, persona, sampling, dan alat.",
+      "OPEN": "Pengaturan percakapan",
+      "TITLE": "Pengaturan percakapan",
+      "DESCRIPTION": "Override per-obrolan untuk karakter, persona, sampling, dan alat.",
       "PERSONA": "Persona",
       "CHARACTERS": "Karakter",
       "LOREBOOKS": "Lorebook",
@@ -4666,7 +4666,8 @@
       "SEARCH_PERSONAS": "Cari persona",
       "NO_PERSONAS": "Belum ada persona.",
       "VOICE_PRESET": "Preset suara",
-      "VOICE_PRESET_NONE": "Pengaturan suara default"
+      "VOICE_PRESET_NONE": "Pengaturan suara default",
+      "IMAGE_MODEL_PLACEHOLDER": "Model gambar dipilih otomatis"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Tidak didukung oleh semua penyedia yang melayani model ini. Mengaturnya tidak berpengaruh.",
@@ -4675,7 +4676,7 @@
     "MORE": {
       "APPEARANCE": "Tampilan",
       "CLEAR": "Bersihkan chat",
-      "CLEAR_CONFIRM_DESC": "Ini menghapus setiap pesan dalam sohbet tetapi mempertahankan pengaturan, pengikatan karakter, dan judul. Ini tidak dapat dibatalkan.",
+      "CLEAR_CONFIRM_DESC": "Ini menghapus setiap pesan dalam obrolan tetapi mempertahankan pengaturan, pengikatan karakter, dan judul. Ini tidak dapat dibatalkan.",
       "CLEAR_SUCCESS": "Chat dibersihkan",
       "DEBUG_CLEAR": "Hapus log debug",
       "DEBUG_CLEARED": "Log debug dihapus",
@@ -4785,7 +4786,7 @@
       "API_KEY": "Kunci API",
       "TOKENIZER": "Tokenizer",
       "PROXY": "Teruskan lewat UnoRouter",
-      "PROXY_HINT": "Hanya perlu jika penyedia memblokir permintaan dari browser. Selain itu biarkan mati: browsermu langsung terhubung ke penyedia. Jika aktif, permintaan dan kuncimu lewat server kami, yang tidak pernah menyimpannya.",
+      "PROXY_HINT": "Hanya perlu jika penyedia memblokir permintaan dari browser. Selain itu biarkan mati: browsermu langsung terhubung ke penyedia. Jika aktif, permintaan dan kuncimu lewat server kami. Kunci tidak pernah disimpan. Jika kamu sudah login, balasan ditahan di buffer beberapa menit agar bisa dilanjutkan setelah koneksi terputus.",
       "TOKENIZER_AUTO": "Otomatis (cocokkan nama)",
       "TOKENIZER_CL100K": "GPT (cl100k)",
       "TOKENIZER_O200K": "GPT-4o/5 (o200k)",
@@ -5155,13 +5156,13 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE": "Suntikkan sebagai peran",
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "User",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "System",
-    "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Peran yang digunakan saat menyuntikkan ke dalam array pesan. Otomatis kembali ke 'user' pada penyedia yang menolak pesan sistem di tengah sohbet (mis. Gemini).",
+    "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Peran yang digunakan saat menyuntikkan ke dalam array pesan. Otomatis kembali ke 'user' pada penyedia yang menolak pesan sistem di tengah obrolan (mis. Gemini).",
     "PRESETS_TITLE": "Preset sampling",
     "PRESETS_NEW": "Preset baru",
     "PRESETS_IMPORT": "Impor",
     "PRESETS_EXPORT": "Ekspor preset",
     "PRESETS_EMPTY": "Belum ada preset.",
-    "PRESETS_PAGE_SUBTITLE": "Simpan pengaturan sampling dan tombol prompt lanjutan yang dapat Anda gunakan kembali di sohbet.",
+    "PRESETS_PAGE_SUBTITLE": "Simpan pengaturan sampling dan tombol prompt lanjutan yang dapat Anda gunakan kembali di obrolan.",
     "PRESETS_BACK": "Kembali ke daftar",
     "STARTER_PRESET_LOAD": "Muat preset pemula",
     "STARTER_PRESET_PLACEHOLDER": "Pilih titik awal...",
@@ -6098,7 +6099,7 @@
       "P_OVERVIEW_2": "Buka obrolan dari navigasi atas. Percakapan baru dimulai di layar beranda obrolan. Apa pun yang dipasang di sana bisa diubah nanti per percakapan.",
       "H_LOADOUT": "Loadout",
       "P_LOADOUT_1": "Loadout adalah preset, persona, karakter, dan lorebook yang terpasang otomatis di setiap obrolan baru. Atur sekali di layar beranda obrolan. Panelnya muncul setelah Anda membuat atau mengimpor setidaknya salah satunya.",
-      "P_LOADOUT_2": "Penggantian per percakapan ada di laci pengaturan di dalam obrolan. Buka menu tiga titik di bagian atas halaman lalu pilih \"Pengaturan sohbet\". Di sana Anda bisa mengganti persona, menambah lorebook, mengubah sampling, atau menyalakan fitur. Saat disimpan, preset, persona, karakter, dan lorebook dari laci itu juga menjadi loadout untuk obrolan baru.",
+      "P_LOADOUT_2": "Penggantian per percakapan ada di laci pengaturan di dalam obrolan. Buka menu tiga titik di bagian atas halaman lalu pilih \"Pengaturan percakapan\". Di sana Anda bisa mengganti persona, menambah lorebook, mengubah sampling, atau menyalakan fitur. Saat disimpan, preset, persona, karakter, dan lorebook dari laci itu juga menjadi loadout untuk obrolan baru.",
       "H_GREETINGS": "Sapaan",
       "P_GREETINGS_1": "Pesan pertama membuka obrolan. Tambahkan sapaan alternatif di bawahnya lewat editor karakter. Kartu yang diimpor membawa sapaannya sendiri. Jika ada lebih dari satu, pemilih muncul sebelum kiriman pertama Anda.",
       "P_GREETINGS_2": "Sapaan diperluas makronya sekali saat disisipkan, jadi {appName} mengisi nama dan nilai acak. Tiap sapaan adalah cabang akar. Swipe pesan pertama untuk berganti.",
@@ -6589,7 +6590,7 @@
       "P_WEBSEARCH_1": "Diaktifkan per percakapan. Selama aktif, setiap pesan yang Anda kirim dicari dulu di web dan hasilnya masuk ke konteks.",
       "P_WEBSEARCH_2": "Semua akun yang sudah masuk bisa memakai pencarian web, tamu tidak. Fitur ini tidak berjalan pada penyedia kustom. Jika jatah pencarian bulan ini habis, tombol bola dunia di kotak pesan menjadi abu-abu. Fitur ini tidak berjalan di chat dengan karakter, jadi tombolnya disembunyikan di sana.",
       "H_SETTINGS": "Di mana sakelarnya",
-      "P_SETTINGS_1": "Buka menu tiga titik lalu pilih \"Pengaturan sohbet\". \"Memori jangka panjang\" dan \"Pencarian web\" adalah sakelar per percakapan di sana. Tombol bola dunia di kotak pesan juga menyalakan pencarian web. Preset membawa nilai bawaan memori untuk obrolan baru. Pengaturan model utilitas menentukan model mana yang mengerjakan tugas latar belakang."
+      "P_SETTINGS_1": "Buka menu tiga titik lalu pilih \"Pengaturan percakapan\". \"Memori jangka panjang\" dan \"Pencarian web\" adalah sakelar per percakapan di sana. Tombol bola dunia di kotak pesan juga menyalakan pencarian web. Preset membawa nilai bawaan memori untuk obrolan baru. Pengaturan model utilitas menentukan model mana yang mengerjakan tugas latar belakang."
     },
     "IMAGES": {
       "META": {
@@ -6600,7 +6601,7 @@
       "TITLE": "Gambar",
       "SUBTITLE": "Ilustrasi yang dihasilkan dari adegan, langsung di obrolan.",
       "H_ENABLE": "Mengaktifkan",
-      "P_ENABLE_1": "Aktifkan \"Gambar dalam obrolan\" per percakapan di laci pengaturan (menu tiga titik, lalu \"Pengaturan sohbet\"), atau sebagai bawaan di preset. Balasan kemudian dapat menghasilkan ilustrasi adegan secara otomatis.",
+      "P_ENABLE_1": "Aktifkan \"Gambar dalam obrolan\" per percakapan di laci pengaturan (menu tiga titik, lalu \"Pengaturan percakapan\"), atau sebagai bawaan di preset. Balasan kemudian dapat menghasilkan ilustrasi adegan secara otomatis.",
       "H_FLOW": "Cara kerjanya",
       "P_FLOW_1": "Setelah balasan masuk, model penulis prompt menyusun prompt gambar dan model gambar merendernya. Balasan tidak pernah tertunda. Gambar muncul saat siap.",
       "P_FLOW_2": "Placeholder menandai tempatnya selama proses pembuatan. Jika gagal, obrolan berlanjut tanpa gambar.",

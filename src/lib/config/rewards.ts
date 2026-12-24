@@ -29,11 +29,11 @@ interface RewardsResponse {
 // NOT the place to change a payout: the bot's env is the source of truth.
 const FALLBACK: RewardsResponse = {
   amounts: {
-    connect: 0.5,
-    vote: 0.025,
-    boost: 0.5,
-    invite: 0.01,
-    serverTag: 0.01,
+    connect: 0.25,
+    vote: 0.0125,
+    boost: 0.25,
+    invite: 0.025,
+    serverTag: 0.005,
   },
   levels: [
     { role: "Prompt Newbie!", messages: 10, dollars: 0.03 },
@@ -51,7 +51,7 @@ const FALLBACK: RewardsResponse = {
 
 function money(value: number, locale: string): string {
   const places = (String(value).split(".")[1] ?? "").length;
-  const decimals = Math.min(3, Math.max(2, places));
+  const decimals = Math.min(4, Math.max(2, places));
   return new Intl.NumberFormat(locale, {
     minimumFractionDigits: Number.isInteger(value) ? 0 : decimals,
     maximumFractionDigits: decimals,

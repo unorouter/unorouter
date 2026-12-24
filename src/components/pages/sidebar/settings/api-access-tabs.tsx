@@ -38,7 +38,6 @@ export function ApiAccessTabs() {
   const userId = authQuery.data?.id;
   const isPartner = (authQuery.data?.topup_bonus_percent ?? 0) > 0;
   const token = accessToken ?? TOKEN_PLACEHOLDER;
-  const userIdValue = userId === undefined ? "YOUR_USER_ID" : String(userId);
 
   function handleGenerateToken() {
     generateTokenMutation.mutate(undefined, {
@@ -53,11 +52,9 @@ export function ApiAccessTabs() {
     void copyText(t, value, message);
   }
 
-  // Every dashboard route takes the same two headers, so the snippets share
-  // them. Creating a key does not return the key: the response is a bare
-  // success, and the secret is revealed by a separate call against its id.
-  const auth = `-H "Authorization: Bearer ${token}" \\
-  -H "New-Api-User: ${userIdValue}"`;
+  // Creating a key does not return the key: the response is a bare success, and
+  // the secret is revealed by a separate call against its id.
+  const auth = `-H "Authorization: Bearer ${token}"`;
 
   const curlExamples = [
     {

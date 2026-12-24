@@ -40,6 +40,19 @@ import {
 import { docKey } from "./doc-template";
 import type { SetupCompatibility, SetupGuide, SetupStep } from "./setup-guides";
 
+// Guide texts mark file names, URLs and commands with backticks.
+function inlineCode(text: string) {
+  return text.split("`").map((part, i) =>
+    i % 2 === 1 ? (
+      <code key={i} className="font-mono text-foreground">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
 type CompatRow = { key: keyof SetupCompatibility; labelKey: TranslationKey };
 
 const COMPAT_ROWS: CompatRow[] = [
@@ -186,7 +199,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             <strong className="text-foreground">
               {t(step.titleKey, APP_VALUES)}
             </strong>
-            <p className="mt-1">{t(step.bodyKey, APP_VALUES)}</p>
+            <p className="mt-1">{inlineCode(t(step.bodyKey, APP_VALUES))}</p>
             {step.image ? (
               <div className="mt-3">
                 <DocImage
@@ -290,7 +303,9 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
               {t("DOCS.SETUP_GUIDE.OVERVIEW")}
             </h2>
             <p className="text-sm text-muted-foreground">
-              {t(docKey(guide.i18nPrefix, "OVERVIEW_DESC"), APP_VALUES)}
+              {inlineCode(
+                t(docKey(guide.i18nPrefix, "OVERVIEW_DESC"), APP_VALUES),
+              )}
             </p>
           </section>
         )}
@@ -370,7 +385,9 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                     <strong className="text-foreground">
                       {t(step.titleKey, APP_VALUES)}
                     </strong>
-                    <p className="mt-1">{t(step.bodyKey, APP_VALUES)}</p>
+                    <p className="mt-1">
+                      {inlineCode(t(step.bodyKey, APP_VALUES))}
+                    </p>
                     {step.image ? (
                       <div className="mt-3">
                         <DocImage
@@ -596,7 +613,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                   <span className="text-foreground" aria-hidden>
                     !
                   </span>
-                  <span>{t(key, APP_VALUES)}</span>
+                  <span>{inlineCode(t(key, APP_VALUES))}</span>
                 </li>
               ))}
             </ul>
@@ -609,7 +626,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
               {t(errors.titleKey, APP_VALUES)}
             </h2>
             <p className="mb-6 text-sm text-muted-foreground">
-              {t(errors.descKey, APP_VALUES)}
+              {inlineCode(t(errors.descKey, APP_VALUES))}
             </p>
             <div className="space-y-6">
               {errors.items.map((item) => (
@@ -651,7 +668,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                     {t(item.questionKey, APP_VALUES)}
                   </dt>
                   <dd className="mt-1 text-muted-foreground">
-                    {t(item.answerKey, APP_VALUES)}
+                    {inlineCode(t(item.answerKey, APP_VALUES))}
                   </dd>
                 </div>
               ))}

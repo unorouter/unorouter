@@ -4666,7 +4666,8 @@
       "SEARCH_PERSONAS": "Buscar personas",
       "NO_PERSONAS": "Aún no hay personas.",
       "VOICE_PRESET": "Preset de voz",
-      "VOICE_PRESET_NONE": "Ajustes de voz predeterminados"
+      "VOICE_PRESET_NONE": "Ajustes de voz predeterminados",
+      "IMAGE_MODEL_PLACEHOLDER": "Elige un modelo de imagen automáticamente"
     },
     "SAMPLING": {
       "UNSUPPORTED": "No soportado por todos los proveedores que sirven este modelo. Configurarlo no tiene efecto.",
@@ -4785,7 +4786,7 @@
       "API_KEY": "Clave de API",
       "TOKENIZER": "Tokenizador",
       "PROXY": "Reenviar a través de UnoRouter",
-      "PROXY_HINT": "Solo hace falta si el proveedor bloquea las solicitudes desde el navegador. Si no, déjalo desactivado: tu navegador habla directamente con el proveedor. Activado, las solicitudes y tu clave pasan por nuestro servidor, que nunca las guarda.",
+      "PROXY_HINT": "Solo hace falta si el proveedor bloquea las solicitudes desde el navegador. Si no, déjalo desactivado: tu navegador habla directamente con el proveedor. Activado, las solicitudes y tu clave pasan por nuestro servidor. La clave nunca se guarda. Si has iniciado sesión, la respuesta se conserva unos minutos para poder reanudarla si se corta la conexión.",
       "TOKENIZER_AUTO": "Automático (según el nombre)",
       "TOKENIZER_CL100K": "GPT (cl100k)",
       "TOKENIZER_O200K": "GPT-4o/5 (o200k)",

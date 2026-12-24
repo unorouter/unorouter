@@ -4666,7 +4666,8 @@
       "SEARCH_PERSONAS": "Tìm persona",
       "NO_PERSONAS": "Chưa có persona nào.",
       "VOICE_PRESET": "Preset giọng nói",
-      "VOICE_PRESET_NONE": "Cài đặt giọng nói mặc định"
+      "VOICE_PRESET_NONE": "Cài đặt giọng nói mặc định",
+      "IMAGE_MODEL_PLACEHOLDER": "Tự động chọn mô hình hình ảnh"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Không phải tất cả nhà cung cấp của mô hình này đều hỗ trợ. Đặt giá trị sẽ không có tác dụng.",
@@ -4785,7 +4786,7 @@
       "API_KEY": "Khóa API",
       "TOKENIZER": "Bộ tách token",
       "PROXY": "Chuyển tiếp qua UnoRouter",
-      "PROXY_HINT": "Chỉ cần khi nhà cung cấp chặn yêu cầu từ trình duyệt. Nếu không, hãy để tắt: trình duyệt của bạn sẽ kết nối thẳng tới nhà cung cấp. Khi bật, yêu cầu và khóa của bạn đi qua máy chủ của chúng tôi, nơi không bao giờ lưu chúng.",
+      "PROXY_HINT": "Chỉ cần khi nhà cung cấp chặn yêu cầu từ trình duyệt. Nếu không, hãy để tắt: trình duyệt của bạn sẽ kết nối thẳng tới nhà cung cấp. Khi bật, yêu cầu và khóa của bạn đi qua máy chủ của chúng tôi. Khóa không bao giờ được lưu. Nếu bạn đã đăng nhập, phản hồi được giữ trong bộ đệm vài phút để có thể tiếp tục khi mất kết nối.",
       "TOKENIZER_AUTO": "Tự động (khớp theo tên)",
       "TOKENIZER_CL100K": "GPT (cl100k)",
       "TOKENIZER_O200K": "GPT-4o/5 (o200k)",

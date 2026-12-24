@@ -155,6 +155,9 @@ function stylesheetVar(cssVar: string, mode: ThemeMode): string | undefined {
   return value || undefined;
 }
 
+const pageMode = (): ThemeMode =>
+  document.documentElement.classList.contains("dark") ? "dark" : "light";
+
 export function useThemeEditor() {
   const [theme, setThemeRaw] = useAtom(userThemeAtom);
   const [editor, setEditor] = useAtom(themeEditorAtom);
@@ -180,6 +183,11 @@ export function useThemeEditor() {
   // theme only exists here until a new edit makes it unreachable.
   const redoStack = useRef<UserTheme[]>([]);
   const [canRedo, setCanRedo] = useState(false);
+
+  // Opens on the mode the page shows, else a new colour seems to do nothing.
+  useEffect(() => {
+    setEditor((prev) => ({ ...prev, mode: pageMode() }));
+  }, [setEditor]);
 
   useEffect(() => {
     void countThemeHistory()
@@ -252,12 +260,7 @@ export function useThemeEditor() {
     const derived = def.cssVar ? effective[def.cssVar.slice(2)] : undefined;
     if (derived !== undefined || typeof document === "undefined")
       return derived;
-    const pageMode: ThemeMode = document.documentElement.classList.contains(
-      "dark",
-    )
-      ? "dark"
-      : "light";
-    if (def.perMode && pageMode !== mode) {
+    if (def.perMode && pageMode() !== mode) {
       return def.cssVar ? stylesheetVar(def.cssVar, mode) : undefined;
     }
     const root =

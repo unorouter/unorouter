@@ -4666,7 +4666,8 @@
       "SEARCH_PERSONAS": "搜尋人物",
       "NO_PERSONAS": "還沒有人物。",
       "VOICE_PRESET": "語音預設",
-      "VOICE_PRESET_NONE": "預設語音設定"
+      "VOICE_PRESET_NONE": "預設語音設定",
+      "IMAGE_MODEL_PLACEHOLDER": "自動選擇圖像模型"
     },
     "SAMPLING": {
       "UNSUPPORTED": "此模型並非所有提供者都支援。設定後不會生效。",
@@ -4785,7 +4786,7 @@
       "API_KEY": "API 金鑰",
       "TOKENIZER": "分詞器",
       "PROXY": "透過 UnoRouter 中轉",
-      "PROXY_HINT": "僅在提供商封鎖來自瀏覽器的請求時才需要。否則請保持關閉：此時瀏覽器直接連線提供商。開啟後，請求和你的金鑰會經過我們的伺服器，但伺服器從不儲存它們。",
+      "PROXY_HINT": "僅在提供商封鎖來自瀏覽器的請求時才需要。否則請保持關閉：此時瀏覽器直接連線提供商。開啟後，請求和你的金鑰會經過我們的伺服器。金鑰絕不會被儲存。如果你已登入，回覆會緩衝幾分鐘，以便連線中斷後繼續接收。",
       "TOKENIZER_AUTO": "自動（依名稱比對）",
       "TOKENIZER_CL100K": "GPT（cl100k）",
       "TOKENIZER_O200K": "GPT-4o/5（o200k）",

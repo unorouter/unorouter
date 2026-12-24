@@ -4666,7 +4666,8 @@
       "SEARCH_PERSONAS": "페르소나 검색",
       "NO_PERSONAS": "아직 페르소나가 없습니다.",
       "VOICE_PRESET": "음성 프리셋",
-      "VOICE_PRESET_NONE": "기본 음성 설정"
+      "VOICE_PRESET_NONE": "기본 음성 설정",
+      "IMAGE_MODEL_PLACEHOLDER": "이미지 모델 자동 선택"
     },
     "SAMPLING": {
       "UNSUPPORTED": "이 모델을 제공하는 모든 공급자가 지원하지 않습니다. 설정해도 효과가 없습니다.",
@@ -4785,7 +4786,7 @@
       "API_KEY": "API 키",
       "TOKENIZER": "토크나이저",
       "PROXY": "UnoRouter를 통해 중계",
-      "PROXY_HINT": "제공자가 브라우저 요청을 차단할 때만 필요합니다. 그 외에는 꺼 두세요. 그러면 브라우저가 제공자와 직접 통신합니다. 켜면 요청과 키가 저희 서버를 거치지만 서버는 이를 저장하지 않습니다.",
+      "PROXY_HINT": "제공자가 브라우저 요청을 차단할 때만 필요합니다. 그 외에는 꺼 두세요. 그러면 브라우저가 제공자와 직접 통신합니다. 켜면 요청과 키가 저희 서버를 거칩니다. 키는 절대 저장되지 않습니다. 로그인한 상태라면 연결이 끊겨도 이어받을 수 있도록 응답이 몇 분 동안 버퍼에 보관됩니다.",
       "TOKENIZER_AUTO": "자동 (이름으로 매칭)",
       "TOKENIZER_CL100K": "GPT (cl100k)",
       "TOKENIZER_O200K": "GPT-4o/5 (o200k)",

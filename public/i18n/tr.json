@@ -4666,7 +4666,8 @@
       "SEARCH_PERSONAS": "Persona ara",
       "NO_PERSONAS": "Henüz persona yok.",
       "VOICE_PRESET": "Ses preset'i",
-      "VOICE_PRESET_NONE": "Varsayılan ses ayarları"
+      "VOICE_PRESET_NONE": "Varsayılan ses ayarları",
+      "IMAGE_MODEL_PLACEHOLDER": "Görsel modeli otomatik seçilir"
     },
     "SAMPLING": {
       "UNSUPPORTED": "Bu modeli sunan tüm sağlayıcılar tarafından desteklenmez. Ayarlamak etkisizdir.",
@@ -4785,7 +4786,7 @@
       "API_KEY": "API anahtarı",
       "TOKENIZER": "Belirteçleyici",
       "PROXY": "UnoRouter üzerinden ilet",
-      "PROXY_HINT": "Yalnızca sağlayıcı tarayıcıdan gelen istekleri engelliyorsa gerekir. Aksi halde kapalı bırak: tarayıcın sağlayıcıyla doğrudan konuşur. Açıkken istekler ve anahtarın, bunları asla saklamayan sunucumuzdan geçer.",
+      "PROXY_HINT": "Yalnızca sağlayıcı tarayıcıdan gelen istekleri engelliyorsa gerekir. Aksi halde kapalı bırak: tarayıcın sağlayıcıyla doğrudan konuşur. Açıkken istekler ve anahtarın, sunucumuzdan geçer. Anahtar asla saklanmaz. Giriş yaptıysan yanıt, kopan bağlantı sonrası devam edebilsin diye birkaç dakika arabellekte tutulur.",
       "TOKENIZER_AUTO": "Otomatik (ada göre eşleştir)",
       "TOKENIZER_CL100K": "GPT (cl100k)",
       "TOKENIZER_O200K": "GPT-4o/5 (o200k)",

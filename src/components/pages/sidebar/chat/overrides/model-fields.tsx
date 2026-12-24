@@ -49,8 +49,14 @@ function ModelIdPicker(props: {
   onPick: (id: string) => void;
   customOptions: ModelOption[];
   catalogModels: { model_name: string; is_free: boolean; vendor: string }[];
+  image?: boolean;
 }) {
   const t = useTranslations();
+  const defaultLabel = t(
+    props.image
+      ? "CHAT.OVERRIDES.IMAGE_MODEL_PLACEHOLDER"
+      : "CHAT.OVERRIDES.UTILITY_MODEL_PLACEHOLDER",
+  );
   const [open, setOpen] = useState(false);
   const customName = props.customOptions.find(
     (o) => o.id === props.value,
@@ -74,7 +80,7 @@ function ModelIdPicker(props: {
           )}
         >
           {props.value === NONE_VALUE
-            ? t("CHAT.OVERRIDES.UTILITY_MODEL_PLACEHOLDER")
+            ? defaultLabel
             : (customName ?? props.value)}
         </span>
         <Icon
@@ -99,7 +105,7 @@ function ModelIdPicker(props: {
                 onSelect={() => pick(NONE_VALUE)}
                 className="text-xs"
               >
-                {t("CHAT.OVERRIDES.UTILITY_MODEL_PLACEHOLDER")}
+                {defaultLabel}
               </CommandItem>
             </CommandGroup>
             {props.customOptions.length > 0 && (
@@ -344,6 +350,7 @@ export function ModelField<TForm extends FieldValues>(props: {
             onPick={field.onChange}
             customOptions={customOptions}
             catalogModels={catalogModels}
+            image={props.image}
           />
           {props.image &&
           (field.value === CUSTOM_CIVITAI_MODEL_ID ||
