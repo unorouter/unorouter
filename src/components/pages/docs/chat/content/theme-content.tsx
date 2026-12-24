@@ -120,6 +120,7 @@ export async function ThemeContent() {
         <DocTable
           headers={[k("TH_SYMPTOM"), k("TH_FIX")]}
           rows={[
+            [k("X_SYM_MODE"), k("X_FIX_MODE")],
             [k("X_SYM_CLEAR"), k("X_FIX_CLEAR")],
             [k("X_SYM_SLIDER"), k("X_FIX_SLIDER")],
             [k("X_SYM_CHAT"), k("X_FIX_CHAT")],

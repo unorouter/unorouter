@@ -19,6 +19,7 @@ export async function CustomProvidersContent() {
       <DocSection id="add" title={k("H_ADD")}>
         <p>{k("P_ADD_1")}</p>
         <p>{k("P_ADD_2")}</p>
+        <p>{k("P_ADD_3")}</p>
         <DocImage
           src="/images/docs/chat-custom-provider.webp"
           alt={k("ALT_EDITOR")}
@@ -45,7 +46,7 @@ export async function CustomProvidersContent() {
         </p>
         <p>{k("P_TOKENIZERS_2")}</p>
         <DocCode
-          code={`hf:openai-community/gpt2\nhf:https://huggingface.co/Qwen/Qwen2.5-7B/resolve/main/tokenizer.json`}
+          code={`openai-community/gpt2\nhttps://huggingface.co/Qwen/Qwen2.5-7B/resolve/main/tokenizer.json`}
         />
         <p>{k("P_TOKENIZERS_3")}</p>
       </DocSection>

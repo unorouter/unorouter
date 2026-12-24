@@ -18,8 +18,8 @@ export const CONSENT_ERROR = `HTTP/1.1 403 Forbidden
 {
   "error": {
     "code": "consent_required",
-    "message": "claude-opus-5.5 needs your consent for these providers: relay-a (China), relay-b (Indonesia), relay-c (Hong Kong). Give it once at https://${APP_VALUES.appDomain}/consents?model=claude-opus-5.5; it covers every model these providers serve. (request id: ...)",
-    "param": "CN-19,ID-01,HK-01",
+    "message": "claude-opus-5.5 needs your consent for relay-a (China), relay-c (Hong Kong), relay-d (Indonesia). Grant all missing providers once at https://${APP_VALUES.appDomain}/consents. It covers every model they serve. This key belongs to the account alice (ID 1234), so grant them while logged in to that account. (request id: ...)",
+    "param": "CN-19,HK-01,ID-01",
     "type": "new_api_error"
   }
 }`;
@@ -76,25 +76,25 @@ export async function ConsentsContent() {
           {k("P_HOW_1_POST")}
         </p>
         <DocImage
-          src="/images/docs/consents-providers.webp"
+          src="/images/docs/platform-consents-providers.webp"
           alt={k("ALT_PROVIDERS")}
           width={1600}
-          height={733}
+          height={821}
           priority
         />
         <p>{k("P_HOW_2")}</p>
         <DocImage
-          src="/images/docs/consents-model.webp"
+          src="/images/docs/platform-consents-model.webp"
           alt={k("ALT_MODEL")}
           width={1600}
-          height={433}
+          height={664}
         />
         <p>{k("P_HOW_3")}</p>
         <DocImage
-          src="/images/docs/consents-dialog.webp"
+          src="/images/docs/platform-consents-dialog.webp"
           alt={k("ALT_DIALOG")}
-          width={560}
-          height={1105}
+          width={576}
+          height={693}
           natural
         />
         <p>{k("P_HOW_GUEST")}</p>
@@ -102,10 +102,10 @@ export async function ConsentsContent() {
       <DocSection id="objection" title={k("H_OBJECTION")}>
         <p>{k("P_OBJECTION_1")}</p>
         <DocImage
-          src="/images/docs/consents-objection.webp"
+          src="/images/docs/platform-consents-objection.webp"
           alt={k("ALT_OBJECTION")}
           width={1600}
-          height={98}
+          height={220}
         />
       </DocSection>
       <DocSection id="api" title={k("H_API")}>

@@ -63,7 +63,7 @@ export async function LorebooksContent() {
 @@scan_depth 8
 @@role assistant
 @@activate_only_after 4
-@@keep`}
+@@keep_activate_after_match`}
         />
         <DocTable
           headers={[k("TH_DECORATOR"), k("TH_EFFECT")]}
@@ -79,7 +79,9 @@ export async function LorebooksContent() {
               k("D_ACTIVATE"),
             ],
             [
-              <DocKbd key="d">@@keep / @@dont_activate_after_match</DocKbd>,
+              <DocKbd key="d">
+                @@keep_activate_after_match / @@dont_activate_after_match
+              </DocKbd>,
               k("D_STICKY"),
             ],
             [<DocKbd key="d">@@is_greeting</DocKbd>, k("D_GREETING")],

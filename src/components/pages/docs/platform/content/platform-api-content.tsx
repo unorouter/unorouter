@@ -19,7 +19,7 @@ const CATALOG_CURL = `curl ${API}/api/pricing/catalog`;
 const CATALOG_JSON = `{
   "counts": { "models": 239, "free": 134, "paid": 105, "vendors": 50 },
   "first_free_model": "glm-5.3:free",
-  "vendors": [{ "vendor_id": 4, "vendor_name": "Zhipu", "icon": "Zhipu.Color" }],
+  "vendors": [{ "id": 4, "name": "Zhipu", "icon": "Zhipu.Color" }],
   "models": [
     {
       "model_name": "glm-5.3",
@@ -31,7 +31,7 @@ const CATALOG_JSON = `{
       "output_price": 0.160382187,
       "original_input_price": 1.26,
       "original_output_price": 3.960054,
-      "tags": "Text,Reasoning,Tools,Cache",
+      "tags": ["Text", "Reasoning", "Tools", "Cache"],
       "supported_endpoint_types": ["openai", "anthropic"],
       "uptime_24h": 99.965,
       "success_rate": 95,
@@ -104,14 +104,20 @@ const USAGE_CURL = `curl ${API}/api/usage/token/ \\
   -H "Authorization: Bearer $UNOROUTER_API_KEY"`;
 
 const USAGE_JSON = `{
-  "object": "token_usage",
-  "name": "SillyTavern",
-  "total_granted": 500000,
-  "total_used": 231900,
-  "total_available": 268100,
-  "unlimited_quota": false,
-  "model_limits_enabled": false,
-  "expires_at": 0
+  "success": true,
+  "message": "",
+  "data": {
+    "object": "token_usage",
+    "name": "SillyTavern",
+    "total_granted": 500000,
+    "total_used": 231900,
+    "total_available": 268100,
+    "unlimited_quota": false,
+    "model_limits": {},
+    "model_limits_enabled": false,
+    "expires_at": 0,
+    "user_quota": { "total_available": 265000, "total_used": 4231900 }
+  }
 }`;
 
 const ENVELOPE_JSON = `{ "success": true, "message": "", "data": { ... } }

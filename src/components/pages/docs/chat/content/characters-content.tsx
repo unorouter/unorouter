@@ -66,7 +66,6 @@ export async function CharactersContent() {
           rows={[
             [<DocKbd key="f">png</DocKbd>, k("X_PNG")],
             [<DocKbd key="f">charx</DocKbd>, k("X_CHARX")],
-            [<DocKbd key="f">voxta</DocKbd>, k("X_VOXTA")],
             [<DocKbd key="f">json</DocKbd>, k("X_JSON")],
           ]}
         />

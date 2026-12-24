@@ -242,6 +242,7 @@ export const CHAT_DOCS: ChatDoc[] = makeDocs(
       headings: [
         ["add", "H_ADD"],
         ["models", "H_MODELS"],
+        ["media", "H_MEDIA"],
         ["tokenizers", "H_TOKENIZERS"],
         ["group", "H_GROUP"],
         ["privacy", "H_PRIVACY"],

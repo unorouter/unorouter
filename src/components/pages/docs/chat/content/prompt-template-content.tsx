@@ -30,6 +30,7 @@ persona
 system prompt
 example messages
 [chat history]
+prefill
 post-history instructions`}
         />
         <p>{k("P_ORDER_2")}</p>
@@ -37,6 +38,7 @@ post-history instructions`}
       <DocSection id="tips" title={k("H_TIPS")}>
         <p>{k("P_TIPS_1")}</p>
         <p>{k("P_TIPS_2")}</p>
+        <p>{k("P_TIPS_3")}</p>
       </DocSection>
     </>
   );

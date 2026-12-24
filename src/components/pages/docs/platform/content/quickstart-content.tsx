@@ -98,6 +98,12 @@ console.log(completion.choices[0].message.content);`;
           placeholder={KEY}
         />
         <p>{k("P_FIRST_REQUEST_2")}</p>
+        <p>
+          {k("P_FIRST_REQUEST_CONSENT")}{" "}
+          <DocPageLink slug="consents">
+            {t("DOCS_PLATFORM.CONSENTS.TITLE")}
+          </DocPageLink>
+        </p>
       </DocSection>
       <DocSection id="sdks" title={k("H_SDKS")}>
         <p>{k("P_SDKS_1")}</p>

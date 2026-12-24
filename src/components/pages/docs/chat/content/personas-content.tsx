@@ -15,10 +15,10 @@ export async function PersonasContent() {
         <p>{k("P_FIELDS_1")}</p>
         <p>{k("P_FIELDS_2")}</p>
         <DocImage
-          src="/images/docs/chat-persona-editor.webp"
+          src="/images/docs/chat-personas-editor.webp"
           alt={k("ALT_EDITOR")}
-          width={960}
-          height={851}
+          width={864}
+          height={1200}
         />
       </DocSection>
       <DocSection id="default" title={k("H_DEFAULT")}>

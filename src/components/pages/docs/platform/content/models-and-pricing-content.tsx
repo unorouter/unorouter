@@ -28,10 +28,10 @@ export async function ModelsAndPricingContent() {
       <DocSection id="catalog" title={k("H_CATALOG")}>
         <p>{kLink("P_CATALOG_1", "/models")}</p>
         <DocImage
-          src="/images/docs/models-catalog.webp"
+          src="/images/docs/platform-models-and-pricing-catalog.webp"
           alt={k("ALT_CATALOG")}
-          width={2149}
-          height={675}
+          width={2250}
+          height={804}
         />
         <p>{kLink("P_CATALOG_2", "/rankings")}</p>
         <p>
@@ -51,6 +51,12 @@ export async function ModelsAndPricingContent() {
           {k("P_FREE_LIMITS_LINK")}{" "}
           <DocPageLink slug="errors-and-rate-limits">
             {t("DOCS_PLATFORM.ERRORS_AND_RATE_LIMITS.TITLE")}
+          </DocPageLink>
+        </p>
+        <p>
+          {k("P_CONSENT")}{" "}
+          <DocPageLink slug="consents">
+            {t("DOCS_PLATFORM.CONSENTS.TITLE")}
           </DocPageLink>
         </p>
         <p>{k("P_FREE_GUIDES")}</p>

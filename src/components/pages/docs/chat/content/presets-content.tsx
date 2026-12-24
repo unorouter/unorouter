@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { docKey } from "../../doc-template";
 import {
   DocImage,
-  DocKbd,
   DocSection,
   DocTable,
 } from "@/components/pages/docs/doc-parts";
@@ -31,24 +30,15 @@ export async function PresetsContent() {
         <DocTable
           headers={[k("TH_TOGGLE"), k("TH_EFFECT")]}
           rows={[
-            [<DocKbd key="b">noSystemRole</DocKbd>, k("B_NO_SYSTEM_ROLE")],
-            [
-              <DocKbd key="b">forceAlternateRoles</DocKbd>,
-              k("B_FORCE_ALTERNATE"),
-            ],
-            [
-              <DocKbd key="b">mustStartWithUserInput</DocKbd>,
-              k("B_USER_FIRST"),
-            ],
-            [<DocKbd key="b">geminiBlockOff</DocKbd>, k("B_GEMINI_BLOCK_OFF")],
-            [<DocKbd key="b">disableCaching</DocKbd>, k("B_DISABLE_CACHING")],
-            [<DocKbd key="b">keepReasoning</DocKbd>, k("B_KEEP_REASONING")],
-            [
-              <DocKbd key="b">keepSystemRoles</DocKbd>,
-              k("B_KEEP_SYSTEM_ROLES"),
-            ],
-            [<DocKbd key="b">streamingEnabled</DocKbd>, k("B_STREAMING")],
-            [<DocKbd key="b">showReasoning</DocKbd>, k("B_SHOW_REASONING")],
+            [t("RP.PRESET_NO_SYSTEM_ROLE"), k("B_NO_SYSTEM_ROLE")],
+            [t("RP.PRESET_FORCE_ALTERNATE_ROLES"), k("B_FORCE_ALTERNATE")],
+            [t("RP.PRESET_MUST_START_WITH_USER"), k("B_USER_FIRST")],
+            [t("RP.PRESET_GEMINI_BLOCK_OFF"), k("B_GEMINI_BLOCK_OFF")],
+            [t("RP.PRESET_DISABLE_CACHING"), k("B_DISABLE_CACHING")],
+            [t("RP.PRESET_KEEP_REASONING"), k("B_KEEP_REASONING")],
+            [t("RP.PRESET_KEEP_SYSTEM_ROLES"), k("B_KEEP_SYSTEM_ROLES")],
+            [t("RP.PRESET_STREAMING"), k("B_STREAMING")],
+            [t("RP.PRESET_SHOW_REASONING"), k("B_SHOW_REASONING")],
           ]}
         />
       </DocSection>

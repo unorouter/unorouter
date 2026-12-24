@@ -46,7 +46,8 @@ export async function MacrosContent() {
       <DocSection id="random" title={k("H_RANDOM")}>
         <p>{k("P_RANDOM_1")}</p>
         <DocCode
-          code={`{{random::a::b::c}}   {{pick::a::b::c}}   {{roll::d20}}`}
+          code={`{{random::a::b::c}}   {{pick::a::b::c}}   {{roll::d20}}
+{{setdefaultvar::weather::{{random::sunny::rainy}}}}{{getvar::weather}}`}
         />
         <p>{k("P_RANDOM_2")}</p>
       </DocSection>
@@ -67,8 +68,14 @@ export async function MacrosContent() {
 {{/if}}
 
 {{#each {{array::red::green::blue}} item}}
-Color: {{slot::item}}
-{{/each}}`}
+Color: {{slot::item}}{{br}}
+{{/each}}
+
+{{#when::{{getvar::mood}}::is::angry}}
+{{char}} scowls.
+{{:else}}
+{{char}} smiles.
+{{/when}}`}
         />
         <p>{k("P_BLOCKS_2")}</p>
       </DocSection>

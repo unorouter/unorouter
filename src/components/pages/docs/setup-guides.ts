@@ -137,12 +137,14 @@ export const SETUP_GUIDES: SetupGuide[] = [
         bodyKey: "DOCS.LIBRECHAT.STEP_1_DESC",
         code: {
           lang: "yaml",
-          value: `endpoints:
+          value: `version: 1.3.19
+endpoints:
   custom:
     - name: '${env.appName}'
       apiKey: '\${UNOROUTER_API_KEY}'
       baseURL: '${env.apiUrl}/v1'
       models:
+        default: ['${FREE_GUIDE_MODEL}']
         fetch: true
       titleConvo: true
       modelDisplayLabel: '${env.appName}'`,
@@ -157,8 +159,26 @@ export const SETUP_GUIDES: SetupGuide[] = [
         },
       },
       {
+        titleKey: "DOCS.LIBRECHAT.STEP_MOUNT_TITLE",
+        bodyKey: "DOCS.LIBRECHAT.STEP_MOUNT_DESC",
+        code: {
+          lang: "yaml",
+          value: `services:
+  api:
+    volumes:
+      - type: bind
+        source: ./librechat.yaml
+        target: /app/librechat.yaml`,
+        },
+      },
+      {
         titleKey: "DOCS.LIBRECHAT.STEP_3_TITLE",
         bodyKey: "DOCS.LIBRECHAT.STEP_3_DESC",
+        code: {
+          lang: "bash",
+          value: `docker compose down
+docker compose up -d`,
+        },
       },
     ],
     gotchaKeys: [
@@ -202,8 +222,8 @@ export const SETUP_GUIDES: SetupGuide[] = [
         bodyKey: "DOCS.OPEN_WEBUI.STEP_3_DESC",
         code: {
           lang: "text",
-          value: `OpenAI API Base URL: ${env.apiUrl}/v1
-OpenAI API Key: YOUR_API_KEY`,
+          value: `API Base URL: ${env.apiUrl}/v1
+API Key: YOUR_API_KEY`,
         },
       },
       {
@@ -211,7 +231,11 @@ OpenAI API Key: YOUR_API_KEY`,
         bodyKey: "DOCS.OPEN_WEBUI.STEP_4_DESC",
       },
     ],
-    gotchaKeys: ["DOCS.OPEN_WEBUI.TS_1_DESC", "DOCS.OPEN_WEBUI.TS_2_DESC"],
+    gotchaKeys: [
+      "DOCS.OPEN_WEBUI.TS_1_DESC",
+      "DOCS.OPEN_WEBUI.TS_2_DESC",
+      "DOCS.OPEN_WEBUI.TS_3_DESC",
+    ],
   },
   {
     slug: "lobechat",
@@ -240,9 +264,9 @@ OpenAI API Key: YOUR_API_KEY`,
         bodyKey: "DOCS.LOBECHAT.STEP_1_DESC",
         code: {
           lang: "text",
-          value: `Provider Name: ${env.appName}
-Provider ID: unorouter
-Request Format (SDK Type): openai
+          value: `Provider ID: unorouter
+Provider name: ${env.appName}
+Request format: OpenAI
 Proxy URL: ${env.apiUrl}/v1
 API Key: YOUR_API_KEY`,
         },
@@ -256,9 +280,21 @@ API Key: YOUR_API_KEY`,
         bodyKey: "DOCS.LOBECHAT.STEP_3_DESC",
         code: {
           lang: "bash",
-          value: `docker run -e OPENAI_API_KEY=YOUR_API_KEY \\
-           -e OPENAI_PROXY_URL=${env.apiUrl}/v1 \\
-           lobehub/lobe-chat`,
+          value: `mkdir lobehub && cd lobehub
+bash <(curl -fsSL https://lobe.li/setup.sh) -l en`,
+        },
+      },
+      {
+        titleKey: "DOCS.LOBECHAT.STEP_4_TITLE",
+        bodyKey: "DOCS.LOBECHAT.STEP_4_DESC",
+        code: {
+          lang: "bash",
+          value: `cat >> .env <<'EOF'
+OPENAI_API_KEY=YOUR_API_KEY
+OPENAI_PROXY_URL=${env.apiUrl}/v1
+OPENAI_MODEL_LIST=-all,+YOUR_MODEL_ID
+EOF
+docker compose up -d`,
         },
       },
     ],
@@ -299,7 +335,7 @@ API Key: YOUR_API_KEY`,
           lang: "text",
           value: `Base URL: ${env.apiUrl}/v1
 API Key: YOUR_API_KEY
-Chat Model Name: YOUR_MODEL_ID
+Selected Model: YOUR_MODEL_ID
 Model context window: 50000
 Max Tokens: 8192`,
         },
@@ -343,9 +379,8 @@ Max Tokens: 8192`,
         code: {
           lang: "text",
           value: `Provider Name: ${env.appName}
-Provider Type: OpenAI
-API Host: ${env.apiUrl}/v1
-API Key: YOUR_API_KEY`,
+API Key: YOUR_API_KEY
+OpenAI: ${env.apiUrl}/v1`,
         },
       },
       {
@@ -393,11 +428,19 @@ API Key: YOUR_API_KEY`,
       {
         titleKey: "DOCS.TYPINGMIND.STEP_3_TITLE",
         bodyKey: "DOCS.TYPINGMIND.STEP_3_DESC",
+        image: {
+          src: "/images/docs/typingmind-custom-model.webp",
+          width: 1476,
+          height: 1176,
+          altKey: "DOCS.TYPINGMIND.ALT_CUSTOM_MODEL",
+        },
         code: {
           lang: "text",
-          value: `Endpoint: ${env.apiUrl}/v1/chat/completions
-Custom header: Authorization: Bearer YOUR_API_KEY
-Model ID: YOUR_MODEL_ID`,
+          value: `API Type: OpenAI Chat Completions API
+Endpoint URL: ${env.apiUrl}/v1/chat/completions
+Authentication Type: API Key via HTTP Header
+Header Key: Authorization
+Header Value: Bearer YOUR_API_KEY`,
         },
       },
       {
@@ -421,7 +464,6 @@ Model ID: YOUR_MODEL_ID`,
     logoMono: true,
     color: guideColor("indigo"),
     baseUrl: `${env.apiUrl}/v1`,
-    apiPath: "/chat/completions",
     compatibility: {
       chatCompletions: true,
       streaming: true,
@@ -438,11 +480,9 @@ Model ID: YOUR_MODEL_ID`,
         bodyKey: "DOCS.BOLTAI.STEP_2_DESC",
         code: {
           lang: "text",
-          value: `Name: ${env.appName}
-Base URL: ${env.apiUrl}/v1
+          value: `Friendly Name: ${env.appName}
 API Key: YOUR_API_KEY
-Model ID: YOUR_MODEL_ID
-Context Length: 80000`,
+Base URL: ${env.apiUrl}/v1`,
         },
       },
       {
@@ -515,8 +555,8 @@ API Key: YOUR_API_KEY`,
     iconKey: "chatbox",
     logoSrc: "/images/icons/chatbox.png",
     color: guideColor("fuchsia"),
-    baseUrl: env.apiUrl,
-    apiPath: "/v1/chat/completions",
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
     compatibility: {
       chatCompletions: true,
       streaming: true,
@@ -538,8 +578,8 @@ API Key: YOUR_API_KEY`,
           lang: "text",
           value: `Name: ${env.appName}
 API Mode: OpenAI API Compatible
-API Host: ${env.apiUrl}
-API Path: /v1/chat/completions
+API Host: ${env.apiUrl}/v1
+API Path: /chat/completions
 API Key: YOUR_API_KEY`,
         },
       },
@@ -583,8 +623,8 @@ API Key: YOUR_API_KEY`,
         bodyKey: "DOCS.BIG_AGI.STEP_2_DESC",
         code: {
           lang: "text",
-          value: `API Key: YOUR_API_KEY
-API Endpoint: ${env.apiUrl}/v1`,
+          value: `API Endpoint: ${env.apiUrl}/v1
+API Key: YOUR_API_KEY`,
         },
       },
       {
@@ -1202,15 +1242,11 @@ Function Call Type: Tool Call`,
         bodyKey: "DOCS.RISUAI.STEP_2_DESC",
       },
       {
-        titleKey: "DOCS.RISUAI.STEP_3_TITLE",
-        bodyKey: "DOCS.RISUAI.STEP_3_DESC",
-      },
-      {
         titleKey: "DOCS.RISUAI.STEP_4_TITLE",
         bodyKey: "DOCS.RISUAI.STEP_4_DESC",
         code: {
           lang: "text",
-          value: `Request URL: ${env.apiUrl}/v1/chat/completions`,
+          value: `${env.apiUrl}/v1/chat/completions`,
         },
       },
       {
@@ -1220,6 +1256,14 @@ Function Call Type: Tool Call`,
       {
         titleKey: "DOCS.RISUAI.STEP_6_TITLE",
         bodyKey: "DOCS.RISUAI.STEP_6_DESC",
+      },
+      {
+        titleKey: "DOCS.RISUAI.STEP_7_TITLE",
+        bodyKey: "DOCS.RISUAI.STEP_7_DESC",
+      },
+      {
+        titleKey: "DOCS.RISUAI.STEP_8_TITLE",
+        bodyKey: "DOCS.RISUAI.STEP_8_DESC",
       },
     ],
     extension: {
@@ -1290,7 +1334,7 @@ Function Call Type: Tool Call`,
         bodyKey: "DOCS.CHUB.STEP_3_DESC",
         code: {
           lang: "text",
-          value: `OpenAI Reverse Proxy: ${env.apiUrl}/v1`,
+          value: `Open AI Reverse Proxy: ${env.apiUrl}/v1`,
         },
       },
       {
@@ -1326,7 +1370,6 @@ Function Call Type: Tool Call`,
     logoSrc: "/images/icons/nevika.png",
     color: guideColor("violet"),
     baseUrl: `${env.apiUrl}/v1`,
-    apiPath: "/chat/completions",
     compatibility: {
       chatCompletions: true,
       streaming: true,
@@ -1346,8 +1389,8 @@ Function Call Type: Tool Call`,
         bodyKey: "DOCS.NEVIKA.STEP_3_DESC",
         code: {
           lang: "text",
-          value: `API Base URL: ${env.apiUrl}/v1
-API Key: YOUR_API_KEY`,
+          value: `Base URL: ${env.apiUrl}/v1
+API-Key: YOUR_API_KEY`,
         },
       },
       {
@@ -1401,7 +1444,7 @@ Request Format: OpenAI Compat (Chat)`,
         code: { lang: "text", value: GUIDE_MODEL_IDS },
       },
     ],
-    gotchaKeys: ["DOCS.AGNAI.GOTCHA_1", "DOCS.AGNAI.GOTCHA_2"],
+    gotchaKeys: ["DOCS.AGNAI.GOTCHA_1"],
   },
   {
     slug: "tavo",
@@ -1850,7 +1893,9 @@ __FREE_MODEL_KEYS__
           value: `{
   "providers": {
     "litellm": {
+      "name": "${env.appName}",
       "settings": {
+        "apiKey": "YOUR_API_KEY",
         "baseURL": "${env.apiUrl}/v1"
       }
     }
@@ -1905,11 +1950,13 @@ __FREE_MODEL_KEYS__
         bodyKey: "DOCS.KILO_CODE.STEP_4_DESC",
         code: {
           lang: "text",
-          value: `Provider Name: ${env.appName}
-API URL: ${env.apiUrl}/v1
-API Key: YOUR_API_KEY
-Model Name: YOUR_MODEL_ID
-Supports tools: enabled`,
+          value: `Provider ID: ${env.appName.toLowerCase()}
+Display name: ${env.appName}
+Provider API: OpenAI Compatible
+Base URL: ${env.apiUrl}/v1
+API key: YOUR_API_KEY
+Model ID: YOUR_MODEL_ID
+Model Name: YOUR_MODEL_ID`,
         },
       },
       {
@@ -1957,10 +2004,10 @@ Supports tools: enabled`,
         bodyKey: "DOCS.ZED.STEP_3_DESC",
         code: {
           lang: "text",
-          value: `Provider ID: ${env.appName.toLowerCase()}
-Display name: ${env.appName}
-Base URL: ${env.apiUrl}/v1
-API key: YOUR_API_KEY`,
+          value: `Provider Name: ${env.appName}
+API URL: ${env.apiUrl}/v1
+API Key: YOUR_API_KEY
+Model Name: YOUR_MODEL_ID`,
         },
       },
       {
@@ -2093,7 +2140,10 @@ Model: YOUR_MODEL_ID`,
         bodyKey: "DOCS.CONTINUE_DEV.STEP_2_DESC",
         code: {
           lang: "yaml",
-          value: `models:
+          value: `name: My Config
+version: 1.0.0
+schema: v1
+models:
   - name: ${env.appName} model
     provider: openai
     model: YOUR_MODEL_ID
@@ -2106,7 +2156,11 @@ Model: YOUR_MODEL_ID`,
         bodyKey: "DOCS.CONTINUE_DEV.STEP_3_DESC",
       },
     ],
-    gotchaKeys: ["DOCS.CONTINUE_DEV.GOTCHA_1", "DOCS.CONTINUE_DEV.GOTCHA_2"],
+    gotchaKeys: [
+      "DOCS.CONTINUE_DEV.GOTCHA_1",
+      "DOCS.CONTINUE_DEV.GOTCHA_2",
+      "DOCS.CONTINUE_DEV.GOTCHA_3",
+    ],
   },
   {
     slug: "aider",
@@ -2124,17 +2178,46 @@ Model: YOUR_MODEL_ID`,
     compatibility: {
       chatCompletions: true,
       streaming: true,
-      toolCalling: true,
     },
     recommendedModels: [],
     steps: [
       {
+        titleKey: "DOCS.AIDER.INSTALL_TITLE",
+        bodyKey: "DOCS.AIDER.INSTALL_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `powershell -ExecutionPolicy ByPass -c "irm https://aider.chat/install.ps1 | iex"`,
+          },
+          macos: {
+            lang: "bash",
+            value: "curl -LsSf https://aider.chat/install.sh | sh",
+          },
+          linux: {
+            lang: "bash",
+            value: "curl -LsSf https://aider.chat/install.sh | sh",
+          },
+        },
+      },
+      {
         titleKey: "DOCS.AIDER.STEP_1_TITLE",
         bodyKey: "DOCS.AIDER.STEP_1_DESC",
-        code: {
-          lang: "bash",
-          value: `export OPENAI_API_BASE=${env.apiUrl}/v1
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:OPENAI_API_BASE="${env.apiUrl}/v1"
+$env:OPENAI_API_KEY="YOUR_API_KEY"`,
+          },
+          macos: {
+            lang: "bash",
+            value: `export OPENAI_API_BASE=${env.apiUrl}/v1
 export OPENAI_API_KEY=YOUR_API_KEY`,
+          },
+          linux: {
+            lang: "bash",
+            value: `export OPENAI_API_BASE=${env.apiUrl}/v1
+export OPENAI_API_KEY=YOUR_API_KEY`,
+          },
         },
       },
       {
@@ -2193,7 +2276,7 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
       {
         titleKey: "DOCS.CURSOR.STEP_3_TITLE",
         bodyKey: "DOCS.CURSOR.STEP_3_DESC",
-        // claude- ids go to the Anthropic slot; gpt-5 ids get a Responses body.
+        // claude- and gemini- ids go to other key slots; GPT ids get a custom ApplyPatch tool.
         code: {
           lang: "text",
           value: `${FREE_GUIDE_MODEL}\ndeepseek-v4.1-flash`,
@@ -2377,9 +2460,19 @@ env_key = "OPENAI_API_KEY"`,
       {
         titleKey: "DOCS.CODEX.STEP_3_TITLE",
         bodyKey: "DOCS.CODEX.STEP_3_DESC",
-        code: {
-          lang: "bash",
-          value: `export OPENAI_API_KEY="YOUR_API_KEY"`,
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:OPENAI_API_KEY="YOUR_API_KEY"`,
+          },
+          macos: {
+            lang: "bash",
+            value: `export OPENAI_API_KEY="YOUR_API_KEY"`,
+          },
+          linux: {
+            lang: "bash",
+            value: `export OPENAI_API_KEY="YOUR_API_KEY"`,
+          },
         },
       },
       {
@@ -2410,20 +2503,6 @@ experimental_bearer_token = "YOUR_API_KEY"`,
       "DOCS.CODEX.TS_3_DESC",
       "DOCS.CODEX.TS_4_DESC",
     ],
-    quickStart: {
-      windows: `$env:OPENAI_BASE_URL="${env.apiUrl}/v1"
-$env:OPENAI_API_KEY="YOUR_API_KEY"
-
-codex`,
-      macos: `export OPENAI_BASE_URL="${env.apiUrl}/v1"
-export OPENAI_API_KEY="YOUR_API_KEY"
-
-codex`,
-      linux: `export OPENAI_BASE_URL="${env.apiUrl}/v1"
-export OPENAI_API_KEY="YOUR_API_KEY"
-
-codex`,
-    },
   },
   {
     slug: "gemini-cli",
@@ -2460,7 +2539,8 @@ codex`,
           lang: "bash",
           value: `# ~/.gemini/.env
 GEMINI_API_KEY=YOUR_API_KEY
-GOOGLE_GEMINI_BASE_URL=${env.apiUrl}`,
+GOOGLE_GEMINI_BASE_URL=${env.apiUrl}
+GEMINI_MODEL=YOUR_MODEL_ID`,
         },
       },
       {
@@ -2473,14 +2553,17 @@ GOOGLE_GEMINI_BASE_URL=${env.apiUrl}`,
     quickStart: {
       windows: `$env:GEMINI_API_KEY="YOUR_API_KEY"
 $env:GOOGLE_GEMINI_BASE_URL="${env.apiUrl}"
+$env:GEMINI_MODEL="YOUR_MODEL_ID"
 
 gemini`,
       macos: `export GEMINI_API_KEY="YOUR_API_KEY"
 export GOOGLE_GEMINI_BASE_URL="${env.apiUrl}"
+export GEMINI_MODEL="YOUR_MODEL_ID"
 
 gemini`,
       linux: `export GEMINI_API_KEY="YOUR_API_KEY"
 export GOOGLE_GEMINI_BASE_URL="${env.apiUrl}"
+export GEMINI_MODEL="YOUR_MODEL_ID"
 
 gemini`,
     },
@@ -2587,7 +2670,11 @@ openclaw onboard`,
         bodyKey: "DOCS.HERMES.STEP_1_DESC",
         code: {
           lang: "bash",
-          value: `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`,
+          value: `# Linux, macOS, WSL2
+curl -fsSL https://hermesagent.com/install.sh | bash
+
+# Windows (PowerShell)
+iex (irm https://hermesagent.com/install.ps1)`,
         },
       },
       {
@@ -2619,23 +2706,30 @@ UNOROUTER_API_KEY=YOUR_API_KEY`,
     ],
     gotchaKeys: ["DOCS.HERMES.TS_1_DESC", "DOCS.HERMES.TS_2_DESC"],
     quickStart: {
-      windows: `# Hermes runs under WSL2 on Windows.
-# In ~/.hermes/config.yaml set model.provider: "custom"
-# and model.base_url: "${env.apiUrl}/v1"
+      windows: `iex (irm https://hermesagent.com/install.ps1)
+
+# Press Esc in the setup menu, then open a new terminal.
+# In $env:LOCALAPPDATA\\hermes\\config.yaml set model.provider: "custom",
+# model.base_url: "${env.apiUrl}/v1"
+# and model.default: "YOUR_MODEL_ID"
+$env:UNOROUTER_API_KEY="YOUR_API_KEY"
+
+hermes --tui`,
+      macos: `curl -fsSL https://hermesagent.com/install.sh | bash
+
+# Press Esc in the setup menu, then open a new terminal.
+# In ~/.hermes/config.yaml set model.provider: "custom",
+# model.base_url: "${env.apiUrl}/v1"
+# and model.default: "YOUR_MODEL_ID"
 export UNOROUTER_API_KEY="YOUR_API_KEY"
 
 hermes --tui`,
-      macos: `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+      linux: `curl -fsSL https://hermesagent.com/install.sh | bash
 
-# In ~/.hermes/config.yaml set model.provider: "custom"
-# and model.base_url: "${env.apiUrl}/v1"
-export UNOROUTER_API_KEY="YOUR_API_KEY"
-
-hermes --tui`,
-      linux: `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-
-# In ~/.hermes/config.yaml set model.provider: "custom"
-# and model.base_url: "${env.apiUrl}/v1"
+# Press Esc in the setup menu, then open a new terminal.
+# In ~/.hermes/config.yaml set model.provider: "custom",
+# model.base_url: "${env.apiUrl}/v1"
+# and model.default: "YOUR_MODEL_ID"
 export UNOROUTER_API_KEY="YOUR_API_KEY"
 
 hermes --tui`,
@@ -2652,7 +2746,7 @@ hermes --tui`,
     badgeKey: "DOCS.MCP.BADGE",
     iconKey: "mcp",
     color: guideColor("purple"),
-    baseUrl: `${env.apiUrl}/v1`,
+    baseUrl: env.apiUrl,
     compatibility: {
       chatCompletions: true,
     },
@@ -2689,7 +2783,7 @@ UNOROUTER_BASE_URL=${env.apiUrl}`,
         code: {
           lang: "bash",
           value:
-            "claude mcp add unorouter -e UNOROUTER_API_KEY=YOUR_API_KEY -- npx -y unorouter-mcp",
+            "claude mcp add unorouter -s user -e UNOROUTER_API_KEY=YOUR_API_KEY -- npx -y unorouter-mcp",
         },
       },
       {

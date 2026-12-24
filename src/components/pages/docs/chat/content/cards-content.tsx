@@ -14,6 +14,7 @@ export async function CardsContent() {
       <DocSection id="concept" title={k("H_CONCEPT")}>
         <p>{k("P_CONCEPT_1")}</p>
         <p>{k("P_CONCEPT_2")}</p>
+        <p>{k("P_CONCEPT_3")}</p>
       </DocSection>
       <DocSection id="apply" title={k("H_APPLY")}>
         <p>{k("P_APPLY_1")}</p>

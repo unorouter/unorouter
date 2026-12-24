@@ -144,8 +144,7 @@ export async function CCSwitchContent() {
               <div className="mt-6">
                 <CodeBlock
                   language="bash"
-                  code={`brew tap farion1231/ccswitch
-brew install --cask cc-switch`}
+                  code={`brew install --cask cc-switch`}
                 />
               </div>
             }
@@ -156,7 +155,7 @@ brew install --cask cc-switch`}
                 </p>
                 <CodeBlock
                   language="bash"
-                  code={`# Available formats: .deb, .AppImage
+                  code={`# Available formats: .deb, .rpm, .AppImage
 # Download from GitHub Releases:
 # https://github.com/farion1231/cc-switch/releases`}
                 />
@@ -169,11 +168,16 @@ brew install --cask cc-switch`}
           </h3>
           <CodeBlock
             language="bash"
-            code={`# Download the Linux tarball from GitHub Releases
-# Extract and run:
-./cc-switch-web
+            code={`# Community fork for Linux servers:
+# https://github.com/Laliet/cc-switch-web
+curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/deploy-web.sh | HOST=127.0.0.1 bash -s -- --prebuilt
 
-# Accessible on port 17666`}
+~/cc-switch-web/scripts/start-web.sh
+
+# On your own computer, open a tunnel and visit http://127.0.0.1:3000
+ssh -L 3000:127.0.0.1:3000 user@your-server
+
+# User: admin, the password is in ~/.cc-switch/web_password on the server`}
           />
         </section>
 
@@ -199,7 +203,17 @@ brew install --cask cc-switch`}
                 { label: "OpenClaw", app: "openclaw", suffix: "/v1" },
               ]}
               cliCodeBlock={
-                <CodeBlock language="bash" code="cc-switch provider add" />
+                <CodeBlock
+                  language="bash"
+                  code={`# Community fork: https://github.com/SaladDay/cc-switch-cli
+brew install cc-switch-cli
+
+# Claude Code, base URL ${docs.apiUrl}
+cc-switch provider add
+
+# Other tools need --app, for Codex the base URL is ${docs.apiUrl}/v1
+cc-switch --app codex provider add`}
+                />
               }
             />
           </div>

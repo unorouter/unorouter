@@ -21,8 +21,8 @@ export async function MultiplayerContent() {
         <DocImage
           src="/images/docs/multiplayer-menu.webp"
           alt={k("IMG_MENU_ALT")}
-          width={280}
-          height={200}
+          width={456}
+          height={428}
           natural
           priority
         />

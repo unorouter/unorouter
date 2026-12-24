@@ -44,9 +44,7 @@ export async function GettingStartedContent() {
       </DocSection>
       <DocSection id="background-models" title={k("H_BACKGROUND_MODELS")}>
         <p>{k("P_BACKGROUND_MODELS_1")}</p>
-        <DocCode
-          code={"gpt-oss-120b:free\ngpt-oss-20b:free\nllama-3.3-70b:free"}
-        />
+        <DocCode code={"gpt-oss-20b:free\ngpt-oss-120b:free\nmercury-3:free"} />
         <p>{k("P_BACKGROUND_MODELS_2")}</p>
         <p>{k("P_BACKGROUND_MODELS_3")}</p>
       </DocSection>

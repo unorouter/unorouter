@@ -24,10 +24,10 @@ export async function NotificationsContent() {
       <DocSection id="watching" title={k("H_WATCHING")}>
         <p>{k("P_WATCHING_1")}</p>
         <DocImage
-          src="/images/docs/notify-watch-button.webp"
+          src="/images/docs/notify-watch-detail.webp"
           alt={k("ALT_WATCH_BUTTON")}
-          width={815}
-          height={172}
+          width={1200}
+          height={166}
         />
         <p>{k("P_WATCHING_2")}</p>
         <DocImage

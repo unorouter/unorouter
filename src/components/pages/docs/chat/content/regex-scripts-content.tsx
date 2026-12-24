@@ -10,6 +10,24 @@ import {
 
 const P = "DOCS_CHAT.REGEX_SCRIPTS";
 
+const META_EXAMPLE = `[
+  {
+    "type": "editoutput",
+    "in": "\\\\[Status:[^\\\\]]*\\\\]",
+    "out": "@@move_bottom",
+    "flag": "g<order 10>",
+    "ableFlag": true
+  }
+]`;
+
+const STRIP_EXAMPLE = `[
+  {
+    "type": "editoutput",
+    "in": "\\\\*+(.+?)\\\\*+",
+    "out": "$1"
+  }
+]`;
+
 export async function RegexScriptsContent() {
   const t = await getTranslations();
   const k = (leaf: string) => t(docKey(P, leaf), APP_VALUES);
@@ -31,17 +49,15 @@ export async function RegexScriptsContent() {
       <DocSection id="fields" title={k("H_FIELDS")}>
         <p>{k("P_FIELDS_1")}</p>
         <p>{k("P_FIELDS_2")}</p>
+        <p>{k("P_FIELDS_3")}</p>
       </DocSection>
       <DocSection id="meta" title={k("H_META")}>
         <p>{k("P_META_1")}</p>
-        <DocCode code={`<order 10>\n@@move_top`} />
+        <DocCode lang="json" code={META_EXAMPLE} />
       </DocSection>
       <DocSection id="examples" title={k("H_EXAMPLES")}>
         <p>{k("P_EXAMPLES_1")}</p>
-        <DocCode
-          code={`IN:  \\*(.+?)\\*
-OUT: <em>$1</em>`}
-        />
+        <DocCode lang="json" code={STRIP_EXAMPLE} />
         <p>{k("P_EXAMPLES_2")}</p>
       </DocSection>
     </>

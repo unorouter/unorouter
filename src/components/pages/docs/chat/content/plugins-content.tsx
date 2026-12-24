@@ -14,6 +14,7 @@ export async function PluginsContent() {
       <DocSection id="overview" title={k("H_OVERVIEW")}>
         <p>{k("P_OVERVIEW_1")}</p>
         <p>{k("P_OVERVIEW_2")}</p>
+        <p>{k("P_OVERVIEW_3")}</p>
       </DocSection>
 
       <DocSection id="hooks" title={k("H_HOOKS")}>
@@ -23,6 +24,7 @@ export async function PluginsContent() {
           <DocKbd>output</DocKbd> <DocKbd>display</DocKbd>
         </p>
         <p>{k("P_HOOKS_2")}</p>
+        <p>{k("P_HOOKS_4")}</p>
         <DocCode
           code={`uno.registerHandler("output", (text) => {\n  return text.replace(/\\bcolour\\b/g, "color");\n});`}
         />
@@ -32,7 +34,7 @@ export async function PluginsContent() {
       <DocSection id="api" title={k("H_API")}>
         <p>{k("P_API_1")}</p>
         <DocCode
-          code={`const name = await uno.getName();\nconst last = await uno.getUserLastMessage();\nawait uno.setChatVar("mood", "curious");\nconst mood = await uno.getChatVar("mood");`}
+          code={`let runs = 0;\nuno.registerHandler("input", async (text) => {\n  runs += 1;\n  const tokens = await uno.getTokens(text);\n  return \`\${text}\\n[Note \${runs}, \${tokens} tokens]\`;\n});`}
         />
         <p>{k("P_API_2")}</p>
       </DocSection>

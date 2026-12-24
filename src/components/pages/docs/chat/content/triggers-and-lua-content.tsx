@@ -176,7 +176,6 @@ const EFFECT_GROUPS: [string, string[]][] = [
       "v2GetFirstMessage",
       "v2QuickSearchChat",
       "v2ModifyChat",
-      "v2UpdateChatAt",
       "v2CutChat",
       "v2Impersonate",
     ],
@@ -218,46 +217,45 @@ const EFFECT_GROUPS: [string, string[]][] = [
     [
       "v2SystemPrompt",
       "v2StopPromptSending",
-      "v2RunTrigger",
+      "v2SendAIprompt",
       "v2StopTrigger",
-      "v2Command",
-      "v2Wait",
+      "triggerlua",
       "v2Header",
       "v2Comment",
-      "v2ConsoleLog",
     ],
-  ],
-  [
-    "EG_UI",
-    ["v2ShowAlert", "v2GetAlertInput", "v2GetAlertSelect", "v2UpdateGUI"],
   ],
   [
     "EG_LOW",
     [
-      "v2RunLLM",
-      "v2SendAIprompt",
-      "v2CheckSimilarity",
-      "v2ImgGen",
-      "triggerlua",
+      "runLLM",
+      "checkSimilarity",
+      "runImgGen",
+      "showAlert",
+      "sendAIprompt",
+      "extractRegex",
     ],
   ],
   [
     "EG_V1",
+    ["setvar", "systemprompt", "impersonate", "stop", "cutchat", "modifychat"],
+  ],
+  [
+    "EG_NOOP",
     [
-      "setvar",
-      "systemprompt",
-      "impersonate",
-      "command",
-      "stop",
+      "v2RunLLM",
+      "v2CheckSimilarity",
+      "v2ImgGen",
+      "v2ShowAlert",
+      "v2GetAlertInput",
+      "v2GetAlertSelect",
+      "v2UpdateGUI",
+      "v2UpdateChatAt",
+      "v2RunTrigger",
+      "v2Command",
+      "v2Wait",
+      "v2ConsoleLog",
       "runtrigger",
-      "cutchat",
-      "modifychat",
-      "extractRegex",
-      "checkSimilarity",
-      "runLLM",
-      "runImgGen",
-      "showAlert",
-      "sendAIprompt",
+      "command",
     ],
   ],
 ];
@@ -269,6 +267,12 @@ const TRIGGER_SHAPE = `{
   "conditions": [],
   "effect": [{ "type": "triggerlua", "code": "onOutput = async(function(id) ... end)" }]
 }`;
+
+const AWAIT_EXAMPLE = `onOutput = async(function(id)
+  local name = alertInput(id, "Your name?"):await()
+  local res = json.decode(simpleLLM(id, "Greet " .. name):await())
+  if res.success then log(res.result) end
+end)`;
 
 const SUMMARY_EXAMPLE = `onOutput = async(function(id)
   local turns = (tonumber(getChatVar(id, "turns")) or 0) + 1
@@ -340,6 +344,7 @@ export async function TriggersAndLuaContent() {
         <p>{k("P_TRIGGER_1")}</p>
         <DocCode lang="json" code={TRIGGER_SHAPE} />
         <p>{k("P_TRIGGER_2")}</p>
+        <p>{k("P_TRIGGER_WHERE")}</p>
       </DocSection>
       <DocSection id="when" title={k("H_WHEN")}>
         <DocTable
@@ -347,13 +352,13 @@ export async function TriggersAndLuaContent() {
           rows={[
             [<DocKbd key="e">start</DocKbd>, k("WHEN_START")],
             [<DocKbd key="e">output</DocKbd>, k("WHEN_OUTPUT")],
-            [<DocKbd key="e">manual</DocKbd>, k("WHEN_MANUAL")],
             [<DocKbd key="e">editInput</DocKbd>, k("WHEN_EDIT_INPUT")],
             [<DocKbd key="e">editRequest</DocKbd>, k("WHEN_EDIT_REQUEST")],
             [<DocKbd key="e">editOutput</DocKbd>, k("WHEN_EDIT_OUTPUT")],
             [<DocKbd key="e">editDisplay</DocKbd>, k("WHEN_EDIT_DISPLAY")],
           ]}
         />
+        <p>{k("P_WHEN_HOOKS")}</p>
         <p>{k("P_WHEN_NOT")}</p>
       </DocSection>
       <DocSection id="changes" title={k("H_CHANGES")}>
@@ -377,6 +382,8 @@ export async function TriggersAndLuaContent() {
       </DocSection>
       <DocSection id="lua" title={k("H_LUA_REF")}>
         <p>{k("P_LUA_REF")}</p>
+        <p>{k("P_LUA_AWAIT")}</p>
+        <DocCode lang="lua" code={AWAIT_EXAMPLE} />
         {LUA_GROUPS.map(([group, fns]) => (
           <div key={group}>
             <h3 className="mt-6 mb-2 font-semibold">{k(group)}</h3>

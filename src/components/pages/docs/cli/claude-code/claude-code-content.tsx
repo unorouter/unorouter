@@ -125,7 +125,7 @@ export async function ClaudeCodeContent() {
         </h4>
         <CodeBlock
           language="bash"
-          code="npm install -g @anthropic-ai/claude-code"
+          code="npm install -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code"
         />
       </div>
     </div>
@@ -153,7 +153,7 @@ export async function ClaudeCodeContent() {
         <CodeBlock
           language="bash"
           code={`brew install node
-npm install -g @anthropic-ai/claude-code`}
+npm install -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code`}
         />
       </div>
 
@@ -185,7 +185,8 @@ source ~/.zshrc`}
         <CodeBlock
           language="bash"
           code={`# Via nvm (recommended)
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+. "$HOME/.nvm/nvm.sh"
 nvm install --lts
 
 # Or via package manager (Ubuntu/Debian)
@@ -193,17 +194,24 @@ curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
 # Install Claude Code
-npm install -g @anthropic-ai/claude-code`}
+npm install -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code`}
         />
       </div>
 
       <Callout
         type="warn"
-        title={t("DOCS.CLAUDE_CODE.LINUX_ISSUE_BUILD_TITLE")}
+        title={t("DOCS.CLAUDE_CODE.MAC_ISSUE_PERMISSION_TITLE")}
       >
-        <p>{t("DOCS.CLAUDE_CODE.LINUX_ISSUE_BUILD_DESC")}</p>
+        <p>
+          {t("DOCS.CLAUDE_CODE.MAC_ISSUE_PERMISSION_DESC", {
+            code: "EACCES",
+          })}
+        </p>
         <pre className="mt-2 overflow-x-auto rounded bg-muted p-2 text-xs">
-          sudo apt-get install -y build-essential
+          {`mkdir -p ~/.npm-global
+npm config set prefix '~/.npm-global'
+echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc`}
         </pre>
       </Callout>
     </div>
@@ -212,8 +220,7 @@ npm install -g @anthropic-ai/claude-code`}
   const configCode = `{
   "env": {
     "ANTHROPIC_BASE_URL": "${docs.apiUrl}",
-    "ANTHROPIC_API_KEY": "${docs.placeholder}",
-    "MAX_THINKING_TOKENS": "0",
+    "ANTHROPIC_AUTH_TOKEN": "${docs.placeholder}",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   }
@@ -221,8 +228,7 @@ npm install -g @anthropic-ai/claude-code`}
 
   const envVars = {
     ANTHROPIC_BASE_URL: docs.apiUrl,
-    ANTHROPIC_API_KEY: docs.placeholder,
-    MAX_THINKING_TOKENS: "0",
+    ANTHROPIC_AUTH_TOKEN: docs.placeholder,
     CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS: "1",
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
   };
@@ -231,7 +237,7 @@ npm install -g @anthropic-ai/claude-code`}
     windows: {
       code: configCode,
       language: "json",
-      label: "%APPDATA%\\claude\\settings.json",
+      label: "%USERPROFILE%\\.claude\\settings.json",
     },
     macos: {
       code: configCode,
@@ -277,7 +283,7 @@ npm install -g @anthropic-ai/claude-code`}
             {t.rich("DOCS.CLAUDE_CODE.ABOUT_DESC", {
               link: (chunks) => (
                 <a
-                  href="https://docs.anthropic.com/en/docs/claude-code/overview"
+                  href="https://code.claude.com/docs/en/overview"
                   target="_blank"
                   className="text-primary underline"
                 >
@@ -338,6 +344,15 @@ npm install -g @anthropic-ai/claude-code`}
           </p>
 
           <h3 className="mb-2 text-lg font-medium">
+            {t("DOCS.CLAUDE_CODE.INSTALLATION_TITLE")}
+          </h3>
+          <OSTabs
+            windowsContent={windowsInstall}
+            macosContent={macosInstall}
+            linuxContent={linuxInstall}
+          />
+
+          <h3 className="mt-10 mb-2 text-lg font-medium">
             {t("DOCS.CONFIG.FILE_LABEL")}
           </h3>
           <p className="mb-3 text-sm text-muted-foreground">
@@ -355,15 +370,6 @@ npm install -g @anthropic-ai/claude-code`}
             {t("DOCS.CONFIG.ENV_DESC")}
           </p>
           <OSCodeBlock variants={envVariants} placeholder={docs.placeholder} />
-
-          <h3 className="mt-10 mb-2 text-lg font-medium">
-            {t("DOCS.CLAUDE_CODE.INSTALLATION_TITLE")}
-          </h3>
-          <OSTabs
-            windowsContent={windowsInstall}
-            macosContent={macosInstall}
-            linuxContent={linuxInstall}
-          />
         </section>
 
         <section className="mt-12">

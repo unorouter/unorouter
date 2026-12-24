@@ -25,7 +25,7 @@ const BUSY_EXAMPLE = `HTTP/1.1 503 Service Unavailable
 
 {
   "error": {
-    "message": "All providers for model \\"kimi-k2.6:free\\" are busy right now (they hit their rate limit). This is not a spelling error. Please try again in a little while, or switch to another model. (request id: 20260705...)",
+    "message": "All providers for model \\"kimi-k2.6\\" are busy right now (they hit their rate limit). This is not a spelling error. Please try again in a little while, or switch to another model. (request id: 20260705...)",
     "type": "new_api_error",
     "code": "get_channel_failed"
   }
@@ -47,6 +47,7 @@ export async function ErrorsAndRateLimitsContent() {
       ["401", "R_401"],
       ["402", "R_402"],
       ["403", "R_403"],
+      ["404", "R_404"],
       ["413", "R_413"],
       ["429", "R_429"],
       ["500", "R_500"],
