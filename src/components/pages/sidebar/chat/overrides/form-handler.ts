@@ -45,7 +45,6 @@ export const REASONING_LEADING_OPTIONS = [
 
 export const WEB_SEARCH_ENGINE_KEY: Record<WebSearchEngine, TranslationKey> = {
   auto: msg("CHAT.OVERRIDES.ENGINE_AUTO"),
-  native: msg("CHAT.OVERRIDES.ENGINE_NATIVE"),
   tavily: msg("CHAT.OVERRIDES.ENGINE_TAVILY"),
   exa: msg("CHAT.OVERRIDES.ENGINE_EXA"),
 };

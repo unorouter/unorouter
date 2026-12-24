@@ -122,7 +122,7 @@ export function OverridesBindingFields(props: {
 export function OverridesGenerationFields(props: {
   control: Control<ConversationOverridesForm>;
   webSearchEnabled: boolean;
-  hasCharacter: boolean;
+  canWebSearch: boolean;
 }) {
   const t = useTranslations();
   const voicePresetsQuery = useVoicePresetsQuery();
@@ -221,7 +221,7 @@ export function OverridesGenerationFields(props: {
           labelKey="CHAT.OVERRIDES.SHOW_REASONING"
           fallback
         />
-        {!props.hasCharacter && (
+        {props.canWebSearch && (
           <SwitchField
             control={props.control}
             name="webSearchEnabled"
@@ -236,7 +236,7 @@ export function OverridesGenerationFields(props: {
         />
       </div>
 
-      {props.webSearchEnabled && !props.hasCharacter && (
+      {props.webSearchEnabled && props.canWebSearch && (
         <div className="grid grid-cols-2 gap-3">
           <MyFormKeyedSelect
             control={props.control}

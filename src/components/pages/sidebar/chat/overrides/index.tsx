@@ -18,9 +18,12 @@ import {
   useUpdateChatBindingsMutation,
   useUpdateChatSettingsMutation,
 } from "@/hooks/ai/rp/conversations";
+import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { usePresetsQuery } from "@/hooks/ai/rp/presets";
 import { useModelDetailQuery } from "@/hooks/models/pricing-hook";
 import { useIsMobile } from "@/hooks/ui/use-mobile";
+import { isCustomModelId } from "@/lib/ai/chat/custom-provider-id";
+import { loadoutId } from "@/lib/ai/rp/default-entity";
 import { NONE_VALUE } from "@/lib/config/constants";
 import {
   conversationOverridesFormSchema,
@@ -30,6 +33,7 @@ import {
   chatDefaultsAtom,
   chatLoadoutAtom,
   chatModelAtom,
+  chatWebSearchAtom,
   samplerMemoryByModelAtom,
 } from "@/store/chat-store";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
@@ -69,6 +73,7 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
     samplerMemoryByModelAtom,
   );
   const activeModelName = useAtomValue(chatModelAtom);
+  const [webSearch, setWebSearch] = useAtom(chatWebSearchAtom);
   const activeModel = useModelDetailQuery(activeModelName ?? null).data;
   const activeModelMetadata = activeModel?.metadata;
   const settingsQuery = useChatSettingsQuery(props.convId ?? undefined);
@@ -81,9 +86,12 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
   const bindings = bindingsQuery.data;
 
   const presetsQuery = usePresetsQuery();
+  const personasQuery = usePersonasQuery();
   const loadout = useAtomValue(chatLoadoutAtom);
   // Before the first send there is no settings row; the loadout is the only record.
-  const effectivePresetId = settings?.presetId ?? loadout.presetId;
+  const effectivePresetId = settings
+    ? settings.presetId
+    : loadoutId(loadout.presetId, presetsQuery.data);
   const boundPreset =
     (effectivePresetId
       ? presetsQuery.data?.find((p) => p.id === effectivePresetId)
@@ -91,7 +99,8 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
 
   const formValues = computeFormValues({
     isDefaultsMode,
-    chatDefaults,
+    // A new chat starts with the globe's state, so the switch shows that one.
+    chatDefaults: { ...chatDefaults, webSearchEnabled: webSearch },
     activeModelName,
     samplerMemoryByModel,
     settings,
@@ -126,6 +135,7 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
 
     if (isDefaultsMode) {
       setChatDefaults(buildDefaultsOverrides(data));
+      setWebSearch(data.webSearchEnabled);
       toast.success(t("COMMON.SAVED"));
       return;
     }
@@ -134,13 +144,23 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
         convId: props.convId!,
         body: buildSettingsBody(data, boundPreset),
       });
+      setWebSearch(data.webSearchEnabled);
       await updateBindings.mutateAsync({
         convId: props.convId!,
         body: buildBindingsBody(data, bindings),
       });
+      // With a default set, new chats keep starting from it.
       setLoadout({
-        presetId: data.presetId === NONE_VALUE ? null : data.presetId,
-        personaId: data.personaId === NONE_VALUE ? null : data.personaId,
+        presetId: presetsQuery.data?.some((p) => p.isDefault)
+          ? loadout.presetId
+          : data.presetId === NONE_VALUE
+            ? null
+            : data.presetId,
+        personaId: personasQuery.data?.some((p) => p.isDefault)
+          ? loadout.personaId
+          : data.personaId === NONE_VALUE
+            ? null
+            : data.personaId,
         characterIds: data.characterIds,
         lorebookIds: data.lorebookIds,
       });
@@ -174,7 +194,10 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
               <OverridesGenerationFields
                 control={form.control}
                 webSearchEnabled={webSearchEnabled}
-                hasCharacter={characterIds.length > 0}
+                canWebSearch={
+                  characterIds.length === 0 &&
+                  !isCustomModelId(activeModelName ?? "")
+                }
               />
 
               {!isDefaultsMode && <ImageRefsField convId={props.convId!} />}

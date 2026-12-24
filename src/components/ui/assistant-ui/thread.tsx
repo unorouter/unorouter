@@ -95,7 +95,6 @@ import {
   reloadLiveThreadFromDb,
   replaceMessageParts,
 } from "@/store/chat-store";
-import { presetStore } from "@/lib/db/client/data/rp/rp";
 import { acceptEmptiedLocalDb, retryLocalDbOpen } from "@/lib/db/client/client";
 import { useMessageError } from "@assistant-ui/core/react";
 import {
@@ -117,8 +116,12 @@ import { useStorageBlocked } from "@/hooks/ai/use-storage-blocked";
 import {
   useChatBindingsQuery,
   useChatSettingsQuery,
+  useUpdateChatSettingsMutation,
 } from "@/hooks/ai/rp/conversations";
-import { updateLocalConversationSettings } from "@/lib/db/client/data/chat/chat";
+import {
+  readConvPresetFor,
+  updateLocalConversationSettings,
+} from "@/lib/db/client/data/chat/chat";
 import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { RpAvatar } from "@/components/pages/sidebar/chat/rp/shared/rp-list-parts";
 import { ComposerPersonaSwitcher } from "@/components/pages/sidebar/chat/persona-switcher";
@@ -642,6 +645,8 @@ const ComposerWebSearchToggle: FC = () => {
   const hydrated = useHydrated();
   const authQuery = useAuthQuery();
   const [webSearch, setWebSearch] = useAtom(chatWebSearchAtom);
+  const model = useAtomValue(chatModelAtom);
+  const updateSettings = useUpdateChatSettingsMutation();
   const convId = useAuiState((s) => s.threadListItem?.remoteId);
   const bindingsQuery = useChatBindingsQuery(convId ?? undefined);
   const loadout = useAtomValue(chatLoadoutAtom);
@@ -655,6 +660,7 @@ const ComposerWebSearchToggle: FC = () => {
   // cache during the hydration render (or vice versa), mismatching this subtree. Render nothing until
   // hydration so server + first client paint agree; the toggle pops in right after for logged-in users.
   if (!hydrated || !authQuery.data || hasCharacter) return null;
+  if (model && isCustomModelId(model)) return null;
   return (
     <TooltipIconButton
       tooltip={
@@ -671,7 +677,13 @@ const ComposerWebSearchToggle: FC = () => {
         spent && "cursor-not-allowed opacity-50",
       )}
       onClick={() => {
-        if (!spent) setWebSearch(!webSearch);
+        if (spent) return;
+        setWebSearch(!webSearch);
+        if (convId)
+          updateSettings.mutate({
+            convId,
+            body: { webSearchEnabled: !webSearch },
+          });
       }}
     >
       {active ? (
@@ -743,13 +755,9 @@ const ComposerContinueButton: FC = () => {
       variant="ghost"
       className="aui-composer-continue size-8 rounded-full"
       onClick={async () => {
-        const presetId = chatStore.get(chatLoadoutAtom).presetId;
-        const custom = presetId
-          ? await presetStore
-              .get(presetId)
-              .then((p) => p?.continuePrompt?.trim())
-              .catch(() => null)
-          : null;
+        const custom = await readConvPresetFor(chatStore.get(convIdAtom))
+          .then((p) => p?.continuePrompt?.trim())
+          .catch(() => null);
         threadRuntime.append(custom || CONTINUE_PROMPT);
       }}
     >

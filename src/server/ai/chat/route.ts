@@ -270,7 +270,10 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
     async ({ body, userId }) => {
       return {
         success: true,
-        data: await resolveWebSearch(userId, body.text),
+        data: await resolveWebSearch(userId, body.text, {
+          engine: body.engine ?? "auto",
+          contextSize: body.contextSize ?? "medium",
+        }),
       };
     },
     // Every call spends a Tavily credit.

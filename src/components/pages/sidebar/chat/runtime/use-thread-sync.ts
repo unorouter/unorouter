@@ -79,8 +79,8 @@ export function useSettingsSync(
         Object.assign(overrides, { [k]: v });
       }
     }
-    // Overrides follow every save; web search only seeds once, since the composer
-    // toggle lives in the atom alone and a refetch would undo it.
+    // Overrides follow every save; web search only seeds once, so a refetch that
+    // started before a click on the globe cannot undo it.
     setActiveOverrides(overrides);
     if (remoteId === lastSyncedIdRef.current) return;
     lastSyncedIdRef.current = remoteId;

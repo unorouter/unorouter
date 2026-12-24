@@ -104,7 +104,6 @@ export type ReasoningEffort = Static<typeof reasoningEffort>;
 
 export const webSearchEngine = t.Union([
   t.Literal("auto"),
-  t.Literal("native"),
   t.Literal("exa"),
   t.Literal("tavily"),
 ]);
@@ -222,9 +221,12 @@ export const triggerLlmBody = t.Object({
   model: t.String({ maxLength: MAX_MODEL_LEN }),
   group: t.Optional(t.String({ maxLength: 128 })),
 });
+export const MAX_SIMILARITY_VALUES = 256;
 export const triggerSimilarityBody = t.Object({
   source: t.String({ maxLength: MAX_TEXT_LEN }),
-  values: t.Array(t.String({ maxLength: MAX_TEXT_LEN }), { maxItems: 256 }),
+  values: t.Array(t.String({ maxLength: MAX_TEXT_LEN }), {
+    maxItems: MAX_SIMILARITY_VALUES,
+  }),
 });
 export const triggerImggenBody = t.Object({
   prompt: t.String({ maxLength: MAX_TEXT_LEN }),
@@ -276,6 +278,8 @@ export type FetchPageBody = Static<typeof fetchPageBody>;
 
 export const webSearchBody = t.Object({
   text: t.String({ maxLength: MAX_TEXT_LEN }),
+  engine: t.Optional(webSearchEngine),
+  contextSize: t.Optional(webSearchContextSize),
 });
 
 export const finalizeTaskBody = t.Object({

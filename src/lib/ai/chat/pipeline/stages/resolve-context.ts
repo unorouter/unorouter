@@ -33,9 +33,9 @@ export async function resolveContext(
   const effectiveWebSearch =
     userId !== GUEST_USER_ID &&
     !convCtx?.boundCharacters.length &&
-    (!!body.webSearch || (convCtx?.settings.webSearchEnabled ?? false));
+    (body.webSearch ?? convCtx?.settings.webSearchEnabled ?? false);
 
-  if (!effectiveWebSearch)
+  if (!effectiveWebSearch || !deps.webSearch)
     return { convCtx, searchSystemMessage: undefined, webSearch: null };
   const search = await deps.webSearch({
     apiKey,

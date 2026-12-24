@@ -66,7 +66,6 @@ export function buildClientDeps(provider: CustomProviderRow): AssemblerDeps {
     },
     inlinePdfText,
     readContextLinks,
-    webSearch: async () => ({ block: null, quotaSpent: false }),
     runUtilityLLM: generate,
     retrieveSemantic: async (_apiKey, query, candidates, opts) => {
       if (!firstModel || candidates.length === 0) return [];

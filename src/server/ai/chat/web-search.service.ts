@@ -1,12 +1,25 @@
 import type { WebSearchOutcome } from "@/lib/ai/chat/pipeline/deps";
 import { GUEST_USER_ID, WEB_SEARCH_TIMEOUT_MS } from "@/lib/config/constants";
+import type {
+  WebSearchContextSize,
+  WebSearchEngine,
+} from "@/lib/validation/chat";
 import { rec, recArr } from "@/lib/utils/base";
 import { dayjs } from "@/lib/utils/format/date";
 import { logger } from "@/lib/utils/logger";
 import { serverEnv } from "@/server/env";
 import { connectRedis } from "@/server/redis";
 
-const MAX_RESULTS = 5;
+// Exa bills per page and never per character, Tavily per search, so no size
+// costs more than another.
+const CONTEXT_SIZES: Record<
+  WebSearchContextSize,
+  { exaResults: number; exaChars: number; tavilyResults: number }
+> = {
+  low: { exaResults: 3, exaChars: 600, tavilyResults: 3 },
+  medium: { exaResults: 5, exaChars: 1000, tavilyResults: 5 },
+  high: { exaResults: 5, exaChars: 2500, tavilyResults: 10 },
+};
 // Tavily rejects long queries, and a whole roleplay turn makes a poor one.
 const MAX_QUERY_CHARS = 400;
 // A general search for "today's news" returns months old pages; both providers
@@ -14,7 +27,6 @@ const MAX_QUERY_CHARS = 400;
 const NEWS_QUERY =
   /\b(news|headlines?|today'?s?|tonight|yesterday|this (week|morning)|latest|breaking|current events?)\b/i;
 const NEWS_DAYS = 3;
-const EXA_TEXT_CHARS = 1000;
 // Out of credit or revoked keys rest a day, rate limited ones a minute. Exa
 // also answers 403 for a single refused query, so a 403 only counts as a limit
 // when its body says so.
@@ -35,6 +47,10 @@ const QUOTA_RETRY_SECONDS = 60 * 60;
 
 type Provider = "exa" | "tavily";
 type SearchKey = { provider: Provider; key: string };
+type SearchOpts = {
+  engine: WebSearchEngine;
+  contextSize: WebSearchContextSize;
+};
 
 type SearchResult = { title: string; url: string; content: string };
 type SearchResponse = { query: string; results: SearchResult[] };
@@ -80,7 +96,12 @@ function searchKeys(): SearchKey[] {
   ];
 }
 
-function buildRequest(k: SearchKey, query: string): [string, RequestInit] {
+function buildRequest(
+  k: SearchKey,
+  query: string,
+  contextSize: WebSearchContextSize,
+): [string, RequestInit] {
+  const size = CONTEXT_SIZES[contextSize];
   const news = NEWS_QUERY.test(query);
   const signal = AbortSignal.timeout(WEB_SEARCH_TIMEOUT_MS);
   if (k.provider === "exa") {
@@ -93,8 +114,8 @@ function buildRequest(k: SearchKey, query: string): [string, RequestInit] {
         body: JSON.stringify({
           query,
           type: "auto",
-          numResults: MAX_RESULTS,
-          contents: { text: { maxCharacters: EXA_TEXT_CHARS } },
+          numResults: size.exaResults,
+          contents: { text: { maxCharacters: size.exaChars } },
           ...(news
             ? {
                 category: "news",
@@ -116,7 +137,7 @@ function buildRequest(k: SearchKey, query: string): [string, RequestInit] {
       body: JSON.stringify({
         api_key: k.key,
         query,
-        max_results: MAX_RESULTS,
+        max_results: size.tavilyResults,
         include_answer: false,
         ...(news ? { topic: "news", days: NEWS_DAYS } : {}),
       }),
@@ -125,35 +146,42 @@ function buildRequest(k: SearchKey, query: string): [string, RequestInit] {
 }
 
 function parseResults(provider: Provider, data: unknown): SearchResult[] {
-  return recArr(rec(data)?.results)
-    .slice(0, MAX_RESULTS)
-    .map((r) => {
-      const text = provider === "exa" ? r.text : r.content;
-      const published =
-        typeof r.publishedDate === "string" ? r.publishedDate.slice(0, 10) : "";
-      return {
-        title: typeof r.title === "string" ? r.title : "",
-        url: typeof r.url === "string" ? r.url : "",
-        content: `${published ? `Published ${published}. ` : ""}${typeof text === "string" ? text : ""}`,
-      };
-    });
+  return recArr(rec(data)?.results).map((r) => {
+    const text = provider === "exa" ? r.text : r.content;
+    const published =
+      typeof r.publishedDate === "string" ? r.publishedDate.slice(0, 10) : "";
+    return {
+      title: typeof r.title === "string" ? r.title : "",
+      url: typeof r.url === "string" ? r.url : "",
+      content: `${published ? `Published ${published}. ` : ""}${typeof text === "string" ? text : ""}`,
+    };
+  });
 }
 
-// Stays on the key that last worked and moves on only when it hits a limit.
+// Stays on the key that last worked and moves on only when it hits a limit. A
+// chosen engine goes first, the other one only steps in when it is out.
 async function search(
   userId: number,
   query: string,
+  opts: SearchOpts,
 ): Promise<SearchResponse | null> {
   const keys = searchKeys();
-  for (let i = 0; i < keys.length; i++) {
-    const index = (current + i) % keys.length;
+  const rotation = keys.map((_, i) => (current + i) % keys.length);
+  const order =
+    opts.engine === "auto"
+      ? rotation
+      : [
+          ...rotation.filter((i) => keys[i]?.provider === opts.engine),
+          ...rotation.filter((i) => keys[i]?.provider !== opts.engine),
+        ];
+  for (const index of order) {
     const k = keys[index];
     if (!k || (parked.get(k.key)?.until ?? 0) > Date.now()) continue;
     const tag = { provider: k.provider, key: k.key.slice(-4) };
     try {
-      const res = await fetch(...buildRequest(k, query));
+      const res = await fetch(...buildRequest(k, query, opts.contextSize));
       if (res.ok) {
-        current = index;
+        if (opts.engine === "auto") current = index;
         return { query, results: parseResults(k.provider, await res.json()) };
       }
       const text = await res.text().catch(() => "");
@@ -210,11 +238,16 @@ async function search(
 export async function resolveWebSearch(
   userId: number,
   text: string,
+  opts: SearchOpts,
 ): Promise<WebSearchOutcome> {
   if (userId === GUEST_USER_ID || !text || searchKeys().length === 0)
     return { block: null, quotaSpent: false };
   if (await isWebSearchQuotaSpent()) return { block: null, quotaSpent: true };
-  const result = await search(userId, text.trim().slice(0, MAX_QUERY_CHARS));
+  const result = await search(
+    userId,
+    text.trim().slice(0, MAX_QUERY_CHARS),
+    opts,
+  );
   if (!result || result.results.length === 0)
     return { block: null, quotaSpent: await isWebSearchQuotaSpent() };
   return { block: formatSearchContext(result), quotaSpent: false };

@@ -28,7 +28,8 @@ export type AssemblerDeps = {
   // Appends the text of the pages linked in a character card or author's note.
   readContextLinks: (text: string) => Promise<string>;
 
-  webSearch: (args: {
+  // Absent where search never runs, such as a custom provider.
+  webSearch?: (args: {
     apiKey: string;
     lastUserText: string | null;
     settings: ConvSettings | undefined;

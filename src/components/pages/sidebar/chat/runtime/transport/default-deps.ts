@@ -8,6 +8,7 @@ import { API_ENDPOINTS } from "@/lib/ai/endpoints";
 import { inlinePdfText } from "@/lib/ai/chat/pipeline/pdf-extract";
 import { readContextLinks } from "@/components/pages/sidebar/chat/runtime/tools/link-read";
 import { handleElysia } from "@/lib/utils/base";
+import { MAX_SIMILARITY_VALUES } from "@/lib/validation/chat";
 import { toChatML } from "@/lib/ai/chat/chatml";
 import { rpc } from "@/lib/rpc";
 import getQueryClient from "@/lib/react-query/client";
@@ -69,7 +70,11 @@ export function buildDefaultClientDeps(): AssemblerDeps {
     webSearch: async (args) => {
       if (!args.lastUserText) return { block: null, quotaSpent: false };
       const data = handleElysia(
-        await rpc.api.ai.chat["web-search"].post({ text: args.lastUserText }),
+        await rpc.api.ai.chat["web-search"].post({
+          text: args.lastUserText,
+          engine: args.settings?.webSearchEngine,
+          contextSize: args.settings?.webSearchContextSize,
+        }),
       );
       if (data.quotaSpent)
         void getQueryClient().invalidateQueries({
@@ -81,12 +86,28 @@ export function buildDefaultClientDeps(): AssemblerDeps {
     retrieveSemantic: async (_apiKey, query, candidates, opts) => {
       if (candidates.length === 0) return [];
       try {
-        const ranked = handleElysia(
-          await rpc.api.ai.chat["trigger-op"].similarity.post({
-            source: query,
-            values: candidates.map((c) => c.text),
-          }),
-        );
+        const rank = async (values: string[]) =>
+          handleElysia(
+            await rpc.api.ai.chat["trigger-op"].similarity.post({
+              source: query,
+              values,
+            }),
+          );
+        // Scores of two calls never compare, so each batch sends its best
+        // entries into one last ranking.
+        let pool = candidates.map((c) => c.text);
+        while (pool.length > MAX_SIMILARITY_VALUES) {
+          const best: string[] = [];
+          for (let i = 0; i < pool.length; i += MAX_SIMILARITY_VALUES)
+            best.push(
+              ...(await rank(pool.slice(i, i + MAX_SIMILARITY_VALUES))).slice(
+                0,
+                opts.topK,
+              ),
+            );
+          pool = best;
+        }
+        const ranked = await rank(pool);
         const idsByText = new Map<string, string[]>();
         for (const c of candidates) {
           const list = idsByText.get(c.text);
