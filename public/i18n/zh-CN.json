@@ -1579,7 +1579,7 @@
     "PATH_ROLEPLAY_TITLE": "角色与虚构客户端",
     "PATH_ROLEPLAY_DESC": "SillyTavern、Janitor.AI、Chub 和 RisuAI。",
     "PATH_CODING_TITLE": "编程智能体",
-    "PATH_CODING_DESC": "OpenCode、Cline、Roo Code、Kilo Code、Zed 等。",
+    "PATH_CODING_DESC": "OpenCode、Cline、Kilo Code、Zed、GitHub Copilot 等。",
     "PATH_GENERAL_TITLE": "聊天客户端",
     "PATH_GENERAL_DESC": "桌面应用、网页界面以及通用的 OpenAI 兼容客户端。",
     "GUIDE_COUNT_ONE": "{count} 篇指南",
@@ -1590,7 +1590,7 @@
     "FALLBACK_MODELS": "浏览模型",
     "FALLBACK_DISCORD": "在 Discord 提问",
     "PATH_CLI_TITLE": "CLI 工具",
-    "PATH_CLI_DESC": "Aider、Codex、Gemini CLI、OpenClaw 和终端代理。"
+    "PATH_CLI_DESC": "Claude Code、Codex、Gemini CLI、OpenClaw 和终端代理。"
   },
   "DOCS_SIDEBAR": {
     "TITLE": "文档",
@@ -1626,7 +1626,7 @@
       "API_KEY_LABEL": "API 密钥",
       "STEPS": "逐步设置",
       "COMPATIBILITY": "兼容性",
-      "RECOMMENDED_MODELS_DESC": "在这里可用的免费模型。把任意模型 id 粘贴到客户端即可。",
+      "RECOMMENDED_MODELS_DESC": "在这里可用的免费模型。大多数模型每分钟只允许一次请求，编码智能体会立刻达到这个上限。把任意模型 id 粘贴到客户端即可。",
       "GOTCHAS": "注意事项",
       "TOC_OVERVIEW": "概览",
       "TOC_QUICK_CONFIG": "快速配置",
@@ -1707,11 +1707,11 @@
       "META": {
         "TITLE": "Claude Code 集成：{appName}",
         "DESCRIPTION": "在 Windows、macOS、Linux 上用 {appName} 运行 Claude Code：设置 Anthropic Base URL 与密钥，用 /model 换模型，含桌面应用。",
-        "KEYWORDS": "Claude Code, Anthropic API, Claude Code 配置, Cursor AI, {appName} Claude, Anthropic 替代方案"
+        "KEYWORDS": "Claude Code, Anthropic API, Claude Code 配置, {appName} Claude, Anthropic 替代方案"
       },
       "BADGE": "Claude Code",
       "TITLE": "Claude Code 集成",
-      "SUBTITLE": "把 Claude Code、Cursor、VS Code 扩展或任何 Anthropic 兼容客户端指向 {appName}，即可访问全部模型。",
+      "SUBTITLE": "把 Claude Code 或其他 Anthropic 兼容客户端指向 {appName}，即可访问全部模型。",
       "CTA_TITLE": "开始使用",
       "CTA_DESC": "获取 API 密钥，在 Claude Code 中使用 {appName}。",
       "CTA_SIGNUP": "注册获取 API 密钥",
@@ -1942,7 +1942,6 @@
       "STEP_6_TITLE": "连接并选择模型",
       "STEP_6_DESC": "点击 Connect，然后在 Available Models 下选择模型。列表来自 {appName}。",
       "TS_1_DESC": "你在 URL 后加了 `/chat/completions`。请删掉。基础 URL 必须以 `/v1` 结尾。",
-      "TS_2_DESC": "连接失败。请重新检查基础 URL，然后启用 Bypass API Status Check。",
       "TS_3_DESC": "密钥已过期或输入有误。请在 {appName} 控制台生成新密钥，粘贴时不要带前后空格。",
       "CTA_TITLE": "准备好开始聊天了吗？",
       "CTA_DESC": "获取 {appName} 的 API 密钥，用 SillyTavern 访问全部模型。",
@@ -2010,11 +2009,9 @@
       "TITLE": "Janitor AI 代理设置：免费 URL 与模型",
       "SUBTITLE": "将 {appName} 作为免费自定义代理接入 Janitor.AI，提供免费模型以及 Settings 面板所需的准确 URL 格式。",
       "INTRO_TITLE": "什么是 Janitor.AI？",
-      "INTRO_DESC": "Janitor.AI 是一个基于浏览器的角色聊天平台，支持任何兼容 OpenAI 的代理。在 API Settings 面板中添加 {appName}，即可使用免费模型，付费模型也能用同一个密钥。",
       "OVERVIEW": "概览",
       "OVERVIEW_DESC": "Janitor.AI 会用完整的 `/v1/chat/completions` URL 调用你的代理。粘贴该 URL、API 密钥和模型名称，点击 Save，然后强制刷新浏览器以使配置生效。",
       "QUICK_CONFIG": "快速配置",
-      "QUICK_CONFIG_DESC": "把这三个值复制到 Add Configuration 面板。",
       "STEPS": "逐步配置",
       "STEP_1_TITLE": "打开 Settings 面板",
       "STEP_1_DESC": "打开任意一段对话，点击右上角的菜单按钮（三条横线），然后选择 Settings。",
@@ -2028,7 +2025,6 @@
       "STEP_5_DESC": "提交配置。",
       "STEP_6_TITLE": "对浏览器执行强制刷新",
       "STEP_6_DESC": "按 Ctrl+Shift+R 或 Cmd+Shift+R。只有完整重新加载后代理才会生效。",
-      "TS_1_DESC": "那条横幅来自 Janitor 自带的套餐，而不是 {appName}。请在模型下拉框中把该对话切换到你的代理配置。",
       "TS_2_DESC": "你没有执行强制刷新。请按 Ctrl+Shift+R 或 Cmd+Shift+R 后重试。",
       "TS_3_DESC": "代理 URL 缺少 `/v1/chat/completions` 后缀。请重新打开配置并粘贴完整 URL。",
       "CTA_TITLE": "准备好开始聊天了吗？",
@@ -2091,8 +2087,8 @@
     "RISUAI": {
       "META": {
         "TITLE": "RisuAI 集成指南 | {appName}",
-        "DESCRIPTION": "通过 Custom Models 把 RisuAI 连接到 {appName}，含最常见问题的解法：取消勾选 Autofill Request URL。",
-        "KEYWORDS": "RisuAI, RisuAI 代理, RisuAI 自定义端点, {appName} RisuAI, AI 角色聊天, Autofill Request URL, RisuAI OpenAI 兼容"
+        "DESCRIPTION": "通过插件或自己的 Custom Models 条目把 RisuAI 连接到 {appName}，含完整 URL、密钥、模型名称以及需要开启的两个标志。",
+        "KEYWORDS": "RisuAI, RisuAI 代理, RisuAI 自定义端点, {appName} RisuAI, AI 角色聊天, RisuAI OpenAI 兼容"
       },
       "BADGE": "RisuAI",
       "TITLE": "RisuAI 集成指南",
@@ -2114,8 +2110,6 @@
       "STEP_5_DESC": "把你的 {appName} API 密钥粘贴到 Key/Password 字段。",
       "STEP_6_TITLE": "填写 Request Model",
       "STEP_6_DESC": "把 {appName} 模型页面上的准确模型名称填入 Request Model。",
-      "TS_1_DESC": "粘贴时 Autofill Request URL 处于开启状态，所以 RisuAI 改写了 URL。取消勾选后重新粘贴。",
-      "TS_2_DESC": "RisuAI 的更新可能会悄悄重新启用 Autofill Request URL。请打开 Custom Models 确认它是关闭的。",
       "TS_3_DESC": "确认密钥填在 Key/Password 中，并且首尾没有多余的空格。",
       "CTA_TITLE": "准备好开始聊天了吗？",
       "CTA_DESC": "获取 {appName} 的 API 密钥，用 RisuAI 访问全部模型。",
@@ -2176,7 +2170,6 @@
       "STEP_6_DESC": "回到汉堡菜单，选择 Configuration，然后进入 Prompt Structure。",
       "TS_1_DESC": "URL 不对。它必须是以 `/v1` 结尾的基础地址。Chub 会自行追加 `/models`，所以完整的 `/v1/chat/completions` URL 会变成 `/v1/chat/completions/models` 并失败。",
       "TS_2_DESC": "代理检查尚未通过。请重做第 5 步，等待变成绿色状态。",
-      "TS_3_DESC": "Prompt Structure 中选错了 API。请打开 Configuration、Prompt Structure，把 API 下拉框设为 OpenAI。",
       "CTA_TITLE": "准备好开始聊天了吗？",
       "CTA_DESC": "获取 {appName} 的 API 密钥，用 Chub / Venus 访问全部模型。",
       "CTA_SIGNUP": "注册",
@@ -2238,13 +2231,13 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChat 配置：免费 OpenAI 兼容 API | {appName}",
-        "DESCRIPTION": "通过 Add Custom Provider 或自托管用的 Docker 环境变量把 LobeChat 连接到 {appName}。一个 OpenAI 兼容密钥用遍所有模型，含免费模型。",
-        "KEYWORDS": "LobeChat，LobeChat 自定义提供商，{appName} LobeChat，开源 Web 聊天"
+        "TITLE": "LobeChat (LobeHub) 配置：免费 OpenAI 兼容 API | {appName}",
+        "DESCRIPTION": "通过 Add custom provider 或自托管用的 Docker 环境变量把 LobeHub (LobeChat) 连接到 {appName}。一个 OpenAI 兼容密钥用遍所有模型，含免费模型。",
+        "KEYWORDS": "LobeChat，LobeHub，LobeChat 自定义提供商，{appName} LobeChat，开源 Web 聊天"
       },
-      "BADGE": "LobeChat",
-      "TITLE": "LobeChat 集成指南",
-      "SUBTITLE": "通过自定义提供商或 Docker 环境变量将 {appName} 连接到 LobeChat。",
+      "BADGE": "LobeHub",
+      "TITLE": "LobeChat (LobeHub) 集成指南",
+      "SUBTITLE": "通过自定义提供商或 Docker 环境变量将 {appName} 连接到 LobeHub（原 LobeChat）。",
       "OVERVIEW_DESC": "LobeChat 现已更名为 LobeHub。LobeHub 通过环境变量或 Add custom provider 支持任意 OpenAI 兼容主机。配合 {appName} 就是一个本地网页客户端。",
       "STEP_1_TITLE": "打开 Settings，然后 Provider",
       "STEP_1_DESC": "点击提供商搜索框旁的加号图标（Add custom provider）并填写表单。Request format 选择 OpenAI。",
@@ -2260,7 +2253,7 @@
     "ANYTHINGLLM": {
       "META": {
         "TITLE": "AnythingLLM 配置：免费 OpenAI 兼容 API | {appName}",
-        "DESCRIPTION": "将 AnythingLLM 作为 Generic OpenAI 提供商连接到 {appName}。输入模型，设置上下文窗口，保存。含免费模型。",
+        "DESCRIPTION": "将 AnythingLLM 作为 Generic OpenAI 提供商连接到 {appName}。选择模型，设置上下文窗口，保存。含免费模型。",
         "KEYWORDS": "AnythingLLM，AnythingLLM Generic OpenAI，{appName} AnythingLLM，自托管 RAG"
       },
       "BADGE": "AnythingLLM",
@@ -2320,7 +2313,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAI 配置：免费 OpenAI 兼容 API | {appName}",
-        "DESCRIPTION": "把 macOS 上的 BoltAI 作为自定义 OpenAI 兼容服务器连接到 {appName}。填入 URL、密钥、模型 ID 和上下文长度即可开聊，含免费模型。",
+        "DESCRIPTION": "把 Mac 或 Windows 上的 BoltAI 作为自定义 OpenAI 兼容服务器连接到 {appName}。填入 URL 和密钥，选择模型即可开聊，含免费模型。",
         "KEYWORDS": "BoltAI，BoltAI OpenAI 兼容，{appName} BoltAI，macOS AI 助手"
       },
       "BADGE": "BoltAI",
@@ -2425,7 +2418,7 @@
     "KILO_CODE": {
       "META": {
         "TITLE": "Kilo Code 设置指南 | {appName}",
-        "DESCRIPTION": "在 VSCode 中用自定义 OpenAI 兼容提供商把 Kilo Code 连接到 {appName}。粘贴配置值，保持工具支持开启，用任意免费或付费模型写代码。",
+        "DESCRIPTION": "在 VSCode 中用自定义 OpenAI 兼容提供商把 Kilo Code 连接到 {appName}。粘贴配置值，选好模型，用免费或付费模型写代码。",
         "KEYWORDS": "Kilo Code，Kilo Code 设置，VSCode 编码代理，{appName} Kilo Code，自定义提供商，OpenAI 兼容"
       },
       "BADGE": "Kilo Code",
@@ -2490,13 +2483,13 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code 接入 {appName}：免费 API 配置",
-        "DESCRIPTION": "用免费 API 密钥使用 Roo Code。把 {appName} 添加为 OpenAI Compatible 提供方，粘贴基础 URL 和密钥，即可为每种模式选择免费或付费模型。",
-        "KEYWORDS": "Roo Code，Roo Code 设置，多代理 VSCode，{appName} Roo Code，OpenAI Compatible，编码代理"
+        "TITLE": "Roo Code (Zoo Code) 接入 {appName}：免费 API 配置",
+        "DESCRIPTION": "Roo Code 已停止运营。在其后继者 Zoo Code 中把 {appName} 添加为 OpenAI Compatible 提供方，粘贴基础 URL 和密钥，即可选择免费或付费模型。",
+        "KEYWORDS": "Roo Code，Zoo Code，Roo Code 设置，多代理 VSCode，{appName} Roo Code，OpenAI Compatible，编码代理"
       },
-      "BADGE": "Roo Code",
-      "TITLE": "Roo Code 设置指南",
-      "SUBTITLE": "把 {appName} 添加为 OpenAI Compatible 提供商，Roo Code 的各个智能体角色就会共用一个基础 URL。",
+      "BADGE": "Zoo Code",
+      "TITLE": "Roo Code (Zoo Code) 设置指南",
+      "SUBTITLE": "Roo Code 已于 2026 年 5 月停止运营。在其后继者 Zoo Code 中把 {appName} 添加为 OpenAI Compatible 提供商。",
       "OVERVIEW_DESC": "Roo Code 已于 2026 年 5 月 15 日停止运营，并已从 VSCode 扩展市场下架。社区分支 Zoo Code 的设置与它相同，因此本指南使用 Zoo Code。把 {appName} 添加为 OpenAI Compatible 提供商后，所有模式共用一个基础 URL。",
       "STEP_1_TITLE": "安装 Zoo Code",
       "STEP_1_DESC": "在 VSCode 中安装 Zoo Code 扩展并打开面板。如果你还装着 Roo Code，请先在其中导出设置，再在 Zoo Code 的起始界面点击 Import Settings。",
@@ -2517,7 +2510,7 @@
       },
       "BADGE": "Continue.dev",
       "TITLE": "Continue.dev 设置指南",
-      "SUBTITLE": "在 Continue 的 config.yaml 中添加一条 {appName} 模型条目。它会在 VSCode 和 JetBrains 中热加载。",
+      "SUBTITLE": "在 Continue 的 config.yaml 中添加一条 {appName} 模型条目。它会在 VSCode 和 JetBrains 中热加载。Continue 已停止维护。",
       "OVERVIEW_DESC": "Continue 使用可纳入版本控制的 yaml 配置。添加一条 {appName} 模型条目，Continue 会热加载它。",
       "STEP_1_TITLE": "打开 Continue 配置",
       "STEP_1_DESC": "编辑 ~/.continue/config.yaml（macOS/Linux）或 %USERPROFILE%\\.continue\\config.yaml（Windows）。若文件不存在就新建。",
@@ -2555,7 +2548,7 @@
     "NEVIKA": {
       "META": {
         "TITLE": "Nevika 集成指南 | {appName}",
-        "DESCRIPTION": "把 Nevika 作为自定义代理连接到 {appName}，用于 AI 角色扮演。在预填好的设置页粘贴密钥，再从列表中选择模型，含免费模型。",
+        "DESCRIPTION": "把 Nevika 作为自定义代理连接到 {appName}，用于 AI 角色扮演。在聊天设置中填入基础 URL、密钥和模型名称，含免费模型。",
         "KEYWORDS": "Nevika, Nevika 自定义代理, Nevika API 密钥, {appName} Nevika, AI 角色扮演, 角色聊天"
       },
       "BADGE": "Nevika",
@@ -2570,7 +2563,6 @@
       "STEP_3_DESC": "把以下内容填入 Base URL 和 API-Key 字段。nevika.eu/tutorial/custom-proxy/unorouter 页面只是示例，不能在那里输入密钥。",
       "STEP_4_TITLE": "填写模型并测试",
       "STEP_4_DESC": "从 unorouter.com/models 复制一个模型名称到 Model 字段并保存。然后在聊天中发条消息测试。",
-      "TS_1_DESC": "如果模型列表一直为空，请检查基础 URL 是否以 /v1 结尾，以及密钥有没有多余空格。",
       "TS_2_DESC": "401 说明密钥错了或已被吊销。重新生成一把密钥再粘贴一次。",
       "GOTCHA_1": "404 通常表示模型名称有拼写错误，请直接复制，不要手打。",
       "GOTCHA_2": "免费模型是共享的且有速率限制，更适合测试而非长时间会话。故事重要时请切换到付费模型。",
@@ -2625,7 +2617,7 @@
     "N8N": {
       "META": {
         "TITLE": "n8n 设置指南 | {appName}",
-        "DESCRIPTION": "在 n8n 的 AI Agent 与 Basic LLM Chain 中用 {appName}：在 OpenAI 凭据中设置 Base URL，关闭 Responses API 即可运行。",
+        "DESCRIPTION": "在 n8n 的 AI Agent 与 Basic LLM Chain 中用 {appName}：在 OpenAI 凭据中设置 Base URL，关闭 Responses API，再选择模型。",
         "KEYWORDS": "n8n，n8n OpenAI 基础 URL，n8n 自定义 LLM，n8n AI Agent，n8n OpenAI 兼容，{appName} n8n"
       },
       "BADGE": "n8n",
@@ -6032,7 +6024,7 @@
       "META": {
         "TITLE": "开始使用 {appName} 聊天",
         "DESCRIPTION": "开启你的第一次角色扮演：装配套装，挑选开场白，发送消息，滑动切换备选，为对话分支。",
-        "KEYWORDS": "开始角色扮演聊天，开场白选择器，滑动，消息分支，自动续写"
+        "KEYWORDS": "开始角色扮演聊天，开场白选择器，滑动，消息分支，继续场景"
       },
       "TITLE": "入门",
       "SUBTITLE": "配装、开场白、滑动和分支。",
@@ -6063,7 +6055,7 @@
       "ALT_EDITOR": "角色编辑器，包含名称、描述、性格、场景和首条消息字段",
       "META": {
         "TITLE": "{appName} 中的角色卡",
-        "DESCRIPTION": "创建、导入与导出角色卡：字段、头像、提示词覆盖、PNG 与 CHARX 导入，以及四种导出格式。",
+        "DESCRIPTION": "创建、导入与导出角色卡：字段、头像、附加提示词、PNG 与 CHARX 导入，以及三种导出格式。",
         "KEYWORDS": "角色卡，导入 png 卡，charx，角色编辑器，sillytavern 卡，导出角色"
       },
       "TITLE": "角色",
@@ -6086,7 +6078,7 @@
       "F_EXAMPLES_DESC": "示例对白，会被解析成教模型模仿角色语气的少样本轮次。",
       "F_AVATAR": "头像与背景",
       "F_AVATAR_DESC": "用于聊天界面的图像。头像也可作为参考图喂给图像生成。",
-      "H_PROMPT_FIELDS": "提示词覆盖",
+      "H_PROMPT_FIELDS": "附加提示词",
       "P_PROMPT_FIELDS_1": "两个高级字段只为该角色添加提示词。系统提示词会与预设的主提示词一起发送。如果在聊天设置中填写了“覆盖系统提示词”，则以那里的内容为准。历史后指令位于历史之后，作用最强。从 SillyTavern 或 RisuAI 导入的预设如果自带提示词顺序，会忽略这两个字段，除非你在该预设的提示词模板中添加对应的块。",
       "P_PROMPT_FIELDS_2": "除非这张卡需要特殊引导，否则两个都留空。通常预设级别的提示词就够了。",
       "H_BEHAVIOR": "行为设置",
@@ -6108,7 +6100,7 @@
       "ALT_EDITOR": "人物编辑器，包含显示标题、名称、描述、性格、头像和默认人物开关",
       "META": {
         "TITLE": "{appName} 中的人设",
-        "DESCRIPTION": "在 {appName} 中创建你所扮演的人设：设置名称、描述、头像和称号，为新对话指定默认人设，还可以从其他角色扮演前端导入你已有的各种人设。",
+        "DESCRIPTION": "在 {appName} 中创建你所扮演的人设：设置名称、描述、头像和称号，在同一对话中使用多个人设，还可以用 JSON 导入和导出。",
         "KEYWORDS": "人设，用户身份，角色扮演人设，默认人设"
       },
       "TITLE": "人设",
@@ -6243,7 +6235,7 @@
     "GROUP_CHATS": {
       "META": {
         "TITLE": "{appName} 中的群聊",
-        "DESCRIPTION": "在同一个 {appName} 对话中运行多个角色：根据名字提及和话痨程度轮换发言者，按角色门控提示词以节省 token，并附有设置旁白的实用技巧。",
+        "DESCRIPTION": "在同一个 {appName} 对话中运行多个角色：根据名字提及或概率决定由谁回答，每次请求只携带一张角色卡以节省 token，并附有设置旁白的实用技巧。",
         "KEYWORDS": "群聊，多角色，发言者轮换，回合顺序"
       },
       "TITLE": "群聊",
@@ -6262,8 +6254,8 @@
     "MULTIPLAYER": {
       "META": {
         "TITLE": "{appName}中的多人房间",
-        "DESCRIPTION": "在 {appName} 中和朋友一起玩同一个角色扮演对话：开启点对点房间，分享邀请链接，批准访客加入并轮流发言。访客无需注册账号，也无需 API 密钥。",
-        "KEYWORDS": "多人角色扮演, 共享AI对话, 点对点RP, 团队角色扮演房间, 协作AI聊天"
+        "DESCRIPTION": "在 {appName} 中和朋友一起玩同一个角色扮演对话：开启房间，分享邀请链接，批准访客加入并轮流发言。访客无需注册账号，也无需 API 密钥。",
+        "KEYWORDS": "多人角色扮演, 共享AI对话, 团队角色扮演房间, 协作AI聊天"
       },
       "TITLE": "多人房间",
       "SUBTITLE": "同一个场景，多个人一起写。",
@@ -6296,7 +6288,7 @@
         "KEYWORDS": "CBS 宏，curly braced syntax，setvar getvar，random pick roll，宏块"
       },
       "TITLE": "宏（CBS）",
-      "SUBTITLE": "在任意提示词文本中的花括号脚本。",
+      "SUBTITLE": "在角色、世界书、预设和聊天文本中使用的花括号脚本。",
       "H_SYNTAX": "语法",
       "P_SYNTAX_1": "宏是用双花括号包裹的标记，会在请求时展开。它们可用于角色字段、世界书条目、预设、开场白和聊天文本，并且可以嵌套。",
       "P_SYNTAX_2": "参数之间用双冒号分隔。未知的宏会原样留在文本里而不是报错，因此打错字不会让请求失败，但模型会看到它。",
@@ -6325,8 +6317,8 @@
     "REGEX_SCRIPTS": {
       "META": {
         "TITLE": "{appName} 中的正则脚本",
-        "DESCRIPTION": "{appName} 聊天中的正则脚本：对输入、输出、提示词和显示文本进行查找替换，支持顺序标签、动作指令，并可导入 SillyTavern 脚本。",
-        "KEYWORDS": "正则脚本，customscript，editdisplay，editoutput，文本变换"
+        "DESCRIPTION": "{appName} 聊天中的正则脚本：对输入、输出和提示词文本进行查找替换，支持顺序标签、动作指令，并可导入 SillyTavern 脚本。",
+        "KEYWORDS": "正则脚本，customscript，editinput，editoutput，文本变换"
       },
       "TITLE": "正则脚本",
       "SUBTITLE": "对消息和回复自动查找替换。",
@@ -6491,7 +6483,7 @@
     "PLUGINS": {
       "META": {
         "TITLE": "{appName} 中的 JavaScript 插件",
-        "DESCRIPTION": "为 {appName} 聊天编写沙箱化的 JavaScript 插件：围绕每条消息的钩子处理器、读写对话的 uno API，并支持 JanitorAI 脚本。",
+        "DESCRIPTION": "为 {appName} 聊天编写沙箱化的 JavaScript 插件：围绕每条消息的钩子处理器、用于统计 token、计算哈希和发起网络请求的 uno API，并支持 JanitorAI 脚本。",
         "KEYWORDS": "javascript 插件, janitorai 脚本, 聊天自动化, 沙箱"
       },
       "TITLE": "插件",
@@ -6518,7 +6510,7 @@
     "MEMORY_AND_CONTEXT": {
       "META": {
         "TITLE": "{appName} 中的记忆、检索与网络搜索",
-        "DESCRIPTION": "了解 {appName} 如何让长篇角色扮演故事始终前后连贯：超出上下文窗口后的滚动摘要、对早期剧情片段的检索，以及可为每个对话单独开启的网络搜索。",
+        "DESCRIPTION": "了解 {appName} 如何让长篇角色扮演故事始终前后连贯：超出上下文窗口后的滚动摘要、对相关世界书条目的检索，以及可为每个对话单独开启的网络搜索。",
         "KEYWORDS": "聊天记忆，滚动摘要，语义检索，嵌入，网络搜索"
       },
       "TITLE": "记忆与上下文",
@@ -6592,8 +6584,8 @@
     "DATA": {
       "META": {
         "TITLE": "{appName} 中的数据、导出与检查",
-        "DESCRIPTION": "以常用格式导出 {appName} 中的对话和角色，借助请求日志和免费试运行逐一检查发出的每个请求，并在内置的工作室中浏览本地的聊天数据库。",
-        "KEYWORDS": "导出聊天，SillyTavern JSONL，请求日志，试运行，本地数据库，数据可移植性"
+        "DESCRIPTION": "以常用格式导出 {appName} 中的对话和角色，在请求日志中逐一检查发出的每个请求，并可将本地聊天数据库作为单个文件下载或恢复。",
+        "KEYWORDS": "导出聊天，SillyTavern JSONL，请求日志，本地数据库，数据可移植性"
       },
       "TITLE": "你的数据",
       "SUBTITLE": "一切都在本地。随身带走，随时查看。",
@@ -6666,7 +6658,7 @@
         "KEYWORDS": "对话备份，恢复备份，本地数据库，导出图片，更换设备，sqlite 备份"
       },
       "TITLE": "备份与恢复",
-      "SUBTITLE": "一个文件装下全部内容，图片也在内。",
+      "SUBTITLE": "一个文件装下全部聊天数据，图片也在内。",
       "H_BACKUP": "创建备份",
       "P_WHY": "你的对话只存在这个浏览器里。我们不保留任何副本，所以存储被清空或设备损坏时，没有东西可以帮你恢复。",
       "P_BACKUP_1": "在对话页面打开右上角的操作菜单，依次选择工具、数据库。",
@@ -7035,7 +7027,7 @@
       "R_400_MEANING": "无效请求：参数有误，或提示词被审核拦截。",
       "R_400_ACTION": "请修正请求。原样重试仍会失败。",
       "R_401_MEANING": "密钥缺失、无效、已过期或已停用。",
-      "R_401_ACTION": "请检查 Authorization 请求头和 Tokens 页面。",
+      "R_401_ACTION": "请检查 Authorization 请求头和 API 密钥页面。",
       "R_402_MEANING": "此密钥自身的支出上限已用尽，或其价格上限低于所有可用提供商的价格。",
       "R_402_ACTION": "提高该密钥的上限，或创建一个新密钥。",
       "R_403_MEANING": "余额为零、该密钥不允许使用此模型、IP 不在白名单中，或某个提供商需要你的同意。",

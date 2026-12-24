@@ -1567,7 +1567,7 @@
     },
     "BADGE": "Entegrasyonlar",
     "TITLE": "Entegrasyonlar",
-    "SUBTITLE": "{appName} uygulamasını favori yapay zeka araçlarınızla kullanın. Aşağıdaki {count} kurulum kilavuzuna göz atın ve istemciniz için olanı seçin.",
+    "SUBTITLE": "{appName} uygulamasını favori yapay zeka araçlarınızla kullanın. Aşağıdaki {count} kurulum kılavuzuna göz atın ve istemciniz için olanı seçin.",
     "VIEW_GUIDE": "Tam Kılavuzu Görüntüle",
     "CTA_TITLE": "Başlamaya hazır mısınız?",
     "CTA_DESC": "API anahtarınızı alın ve {appName}'i bu araçlardan herhangi biriyle kullanmaya başlayın.",
@@ -1575,22 +1575,22 @@
     "CTA_DASHBOARD": "Dashboard'a Git",
     "CTA_MODELS": "Tüm Modelleri Görüntüle",
     "PATHS_TITLE": "Popüler yollar",
-    "PATHS_DESC": "Bağlamak istediğiniz seyden başlayın. Doğru temel URL, rota ve model kurulumuna doğrudan gidin.",
+    "PATHS_DESC": "Bağlamak istediğiniz şeyden başlayın. Doğru temel URL, rota ve model kurulumuna doğrudan gidin.",
     "PATH_ROLEPLAY_TITLE": "Karakter ve kurgu istemcileri",
     "PATH_ROLEPLAY_DESC": "SillyTavern, Janitor.AI, Chub ve RisuAI.",
     "PATH_CODING_TITLE": "Kodlama ajanları",
-    "PATH_CODING_DESC": "OpenCode, Cline, Roo Code, Kilo Code, Zed ve daha fazlası.",
+    "PATH_CODING_DESC": "OpenCode, Cline, Kilo Code, Zed, GitHub Copilot ve daha fazlası.",
     "PATH_GENERAL_TITLE": "Sohbet istemcileri",
     "PATH_GENERAL_DESC": "Masaüstü uygulamalar, web arayüzleri ve genel OpenAI uyumlu istemciler.",
     "GUIDE_COUNT_ONE": "{count} kılavuz",
     "GUIDE_COUNT_OTHER": "{count} kılavuz",
     "FALLBACK_EYEBROW": "İstemcinizi göremiyor musunuz?",
     "FALLBACK_TITLE": "OpenAI uyumlu istemcilerin çoğu hiçbir ayar gerektirmeden çalışır.",
-    "FALLBACK_DESC": "{appName}, OpenAI Chat Completions, Anthropic Messages ve OpenAI Responses biçimlerini destekler. Özel bir temel URL ve API anahtarı ayarlamaniza izin veren her şey çalışır. Temel URL'yi kullanın ve katalogdan herhangi bir modeli seçin.",
+    "FALLBACK_DESC": "{appName}, OpenAI Chat Completions, Anthropic Messages ve OpenAI Responses biçimlerini destekler. Özel bir temel URL ve API anahtarı ayarlamanıza izin veren her şey çalışır. Temel URL'yi kullanın ve katalogdan herhangi bir modeli seçin.",
     "FALLBACK_MODELS": "Modellere göz at",
     "FALLBACK_DISCORD": "Discord'da sor",
     "PATH_CLI_TITLE": "CLI araçları",
-    "PATH_CLI_DESC": "Aider, Codex, Gemini CLI, OpenClaw ve terminal ajanları."
+    "PATH_CLI_DESC": "Claude Code, Codex, Gemini CLI, OpenClaw ve terminal ajanları."
   },
   "DOCS_SIDEBAR": {
     "TITLE": "Dokümantasyon",
@@ -1626,7 +1626,7 @@
       "API_KEY_LABEL": "API Anahtarı",
       "STEPS": "Adım adım kurulum",
       "COMPATIBILITY": "Uyumluluk",
-      "RECOMMENDED_MODELS_DESC": "Burada çalışan ücretsiz modeller. Herhangi bir model id''sini istemciye yapıştırın.",
+      "RECOMMENDED_MODELS_DESC": "Burada çalışan ücretsiz modeller. Çoğu, model başına dakikada bir isteğe izin verir ve kodlama ajanları bu sınıra hemen ulaşır. Herhangi bir model id''sini istemciye yapıştırın.",
       "GOTCHAS": "Dikkat edilecekler",
       "TOC_OVERVIEW": "Genel bakış",
       "TOC_QUICK_CONFIG": "Hızlı yapılandırma",
@@ -1707,11 +1707,11 @@
       "META": {
         "TITLE": "Claude Code Entegrasyonu - {appName}",
         "DESCRIPTION": "Claude Code'u Windows, macOS ve Linux'ta {appName} ile kullanın: Anthropic base URL ve anahtarı girin, /model ile model değiştirin, masaüstü uygulamasını da kurun.",
-        "KEYWORDS": "Claude Code, Anthropic API, Claude Code kurulum, Cursor AI, {appName} Claude, Anthropic alternatifi"
+        "KEYWORDS": "Claude Code, Anthropic API, Claude Code kurulum, {appName} Claude, Anthropic alternatifi"
       },
       "BADGE": "Claude Code",
       "TITLE": "Claude Code Entegrasyonu",
-      "SUBTITLE": "Claude Code, Cursor, VS Code uzantılarını veya Anthropic uyumlu herhangi bir istemciyi {appName}''e yönlendirin ve tüm modellere erişin.",
+      "SUBTITLE": "Claude Code veya Anthropic uyumlu başka bir istemciyi {appName}''e yönlendirin ve tüm modellere erişin.",
       "CTA_TITLE": "Başlayın",
       "CTA_DESC": "API anahtarı alın ve {appName}''i Claude Code ile kullanın.",
       "CTA_SIGNUP": "API Anahtarı İçin Kaydolun",
@@ -1942,7 +1942,6 @@
       "STEP_6_TITLE": "Bağlan ve model seç",
       "STEP_6_DESC": "Connect''e tıklayın, ardından Available Models altından bir model seçin. Liste {appName} üzerinden gelir.",
       "TS_1_DESC": "URL'ye `/chat/completions` eklemişsiniz. Kaldırın. Temel URL `/v1` ile bitmelidir.",
-      "TS_2_DESC": "Bağlantı başarısız oldu. Temel URL'yi tekrar kontrol edin, ardından Bypass API Status Check seçeneğini etkinleştirin.",
       "TS_3_DESC": "Anahtarın süresi dolmuş veya yanlış yazılmış. {appName} panelinizde yeni bir tane oluşturun ve başında ya da sonunda boşluk olmadan yapıştırın.",
       "CTA_TITLE": "Sohbete hazır mısınız?",
       "CTA_DESC": "Bir {appName} API anahtarı alın ve SillyTavern''i tüm modellerle çalıştırın.",
@@ -2010,11 +2009,9 @@
       "TITLE": "Janitor AI Proxy Kurulumu: Ücretsiz URL ve Modeller",
       "SUBTITLE": "{appName} uygulamasını Janitor.AI’ye ücretsiz özel proxy olarak bağlayın; ücretsiz modeller ve Settings panelinin beklediği tam URL biçimiyle.",
       "INTRO_TITLE": "Janitor.AI nedir?",
-      "INTRO_DESC": "Janitor.AI, OpenAI uyumlu her proxy’yi kabul eden, tarayıcı tabanlı bir karakter sohbet platformudur. {appName}, API Settings panelinden eklenir ve size ücretsiz modeller sunar; ücretli modeller de aynı anahtarla çalışır.",
       "OVERVIEW": "Genel Bakış",
       "OVERVIEW_DESC": "Janitor.AI proxyinizi tam `/v1/chat/completions` URL''si üzerinden çağırır. Bu URL''yi, API anahtarınızı ve model adını yapıştırın, Save''e basın, ardından yapılandırmayı etkinleştirmek için tarayıcıyı zorla yenileyin.",
       "QUICK_CONFIG": "Hızlı Yapılandırma",
-      "QUICK_CONFIG_DESC": "Bu üç değeri Add Configuration paneline kopyalayın.",
       "STEPS": "Adım adım kurulum",
       "STEP_1_TITLE": "Settings panelini aç",
       "STEP_1_DESC": "Herhangi bir sohbeti açın, sağ üstteki menü düğmesine (üç çizgi) tıklayın ve Settings'i seçin.",
@@ -2028,7 +2025,6 @@
       "STEP_5_DESC": "Yapılandırmayı commit edin.",
       "STEP_6_TITLE": "Tarayıcıyı hard-refresh et",
       "STEP_6_DESC": "Ctrl+Shift+R veya Cmd+Shift+R tuşlarına basın. Proxy yalnızca tam yeniden yüklemeden sonra etkinleşir.",
-      "TS_1_DESC": "O afiş Janitor''ın dahili kademesidir, {appName} değil. Model açılır listesinden sohbeti proxy yapılandırmanıza geçirin.",
       "TS_2_DESC": "Hard-refresh yapmadınız. Ctrl+Shift+R veya Cmd+Shift+R tuşlarına basın ve yeniden deneyin.",
       "TS_3_DESC": "Proxy URL `/v1/chat/completions` son ekini kaçırıyor. Yapılandırmayı yeniden açın ve tam URL'yi yapıştırın.",
       "CTA_TITLE": "Sohbete hazır mısınız?",
@@ -2091,8 +2087,8 @@
     "RISUAI": {
       "META": {
         "TITLE": "RisuAI Entegrasyon Kılavuzu | {appName}",
-        "DESCRIPTION": "RisuAI uygulamasını Custom Models üzerinden {appName} hizmetine bağlayın. Autofill Request URL seçeneğini kaldırmayı unutmayın: en sık destek sorunu budur.",
-        "KEYWORDS": "RisuAI, RisuAI proxy, RisuAI özel uç nokta, {appName} RisuAI, yapay zeka karakter sohbeti, Autofill Request URL, RisuAI OpenAI uyumlu"
+        "DESCRIPTION": "RisuAI uygulamasını eklentiyle ya da kendi Custom Models kaydınızla {appName} hizmetine bağlayın. Tam URL, anahtar, model adı ve açılacak iki bayrak anlatılır.",
+        "KEYWORDS": "RisuAI, RisuAI proxy, RisuAI özel uç nokta, {appName} RisuAI, yapay zeka karakter sohbeti, RisuAI OpenAI uyumlu"
       },
       "BADGE": "RisuAI",
       "TITLE": "RisuAI Entegrasyon Kılavuzu",
@@ -2114,8 +2110,6 @@
       "STEP_5_DESC": "{appName} API anahtarınızı Key/Password alanına yapıştırın.",
       "STEP_6_TITLE": "Request Model alanını doldurun",
       "STEP_6_DESC": "{appName} model sayfasındaki tam model adını Request Model alanına yazın.",
-      "TS_1_DESC": "Yapıştırdığınızda Autofill Request URL açıktı, bu yüzden RisuAI URL'yi yeniden yazdı. İşaretini kaldırıp tekrar yapıştırın.",
-      "TS_2_DESC": "Bir RisuAI güncellemesi Autofill Request URL seçeneğini sessizce açabilir. Custom Models bölümünü açın ve kapalı olduğunu doğrulayın.",
       "TS_3_DESC": "Anahtarın Key/Password alanında olduğunu ve başında ya da sonunda boşluk bulunmadığını doğrulayın.",
       "CTA_TITLE": "Sohbete hazır mısınız?",
       "CTA_DESC": "Bir {appName} API anahtarı alın ve RisuAI''yi tüm modellerle çalıştırın.",
@@ -2176,7 +2170,6 @@
       "STEP_6_DESC": "Hamburger menüye dönüp Configuration, ardından Prompt Structure seçin.",
       "TS_1_DESC": "URL yanlış. `/v1` ile biten temel URL olmalıdır. Chub `/models` kısmını kendisi ekler, bu yüzden tam `/v1/chat/completions` URL'si `/v1/chat/completions/models` olur ve başarısız olur.",
       "TS_2_DESC": "Proxy kontrolü geçmedi. 5. adımı tekrarlayın ve yeşil duruma geçmesini bekleyin.",
-      "TS_3_DESC": "Prompt Structure bölümünde yanlış API seçili. Configuration, Prompt Structure bölümünü açın ve API açılır listesini OpenAI yapın.",
       "CTA_TITLE": "Sohbete hazır mısınız?",
       "CTA_DESC": "Bir {appName} API anahtarı alın ve Chub / Venus''u tüm modellerle çalıştırın.",
       "CTA_SIGNUP": "Kaydol",
@@ -2238,13 +2231,13 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChat kurulumu: ücretsiz OpenAI uyumlu API | {appName}",
-        "DESCRIPTION": "LobeChat'i Add Custom Provider ya da kendi sunucunuzda Docker değişkenleriyle {appName} ile bağlayın. Tüm modellere tek OpenAI uyumlu anahtar, ücretsizler dahil.",
-        "KEYWORDS": "LobeChat, LobeChat özel sağlayıcı, {appName} LobeChat, açık kaynak web sohbeti"
+        "TITLE": "LobeChat (LobeHub) kurulumu: ücretsiz OpenAI uyumlu API | {appName}",
+        "DESCRIPTION": "LobeHub (LobeChat) uygulamasını Add custom provider ya da kendi sunucunuzda Docker değişkenleriyle {appName} ile bağlayın. Tüm modellere tek OpenAI uyumlu anahtar, ücretsizler dahil.",
+        "KEYWORDS": "LobeChat, LobeHub, LobeChat özel sağlayıcı, {appName} LobeChat, açık kaynak web sohbeti"
       },
-      "BADGE": "LobeChat",
-      "TITLE": "LobeChat Entegrasyon Kılavuzu",
-      "SUBTITLE": "{appName}''i LobeChat''e özel bir sağlayıcı veya Docker ortam değişkenleri üzerinden bağlayın.",
+      "BADGE": "LobeHub",
+      "TITLE": "LobeChat (LobeHub) Entegrasyon Kılavuzu",
+      "SUBTITLE": "{appName} hizmetini LobeHub''a (eski adıyla LobeChat) özel bir sağlayıcı veya Docker ortam değişkenleri üzerinden bağlayın.",
       "OVERVIEW_DESC": "LobeChat''in yeni adı LobeHub. LobeHub, OpenAI uyumlu her hostu ortam değişkenleri veya Add custom provider üzerinden destekler. Yerel bir web istemcisi için {appName} ile eşleştirin.",
       "STEP_1_TITLE": "Settings, ardından Provider'ı açın",
       "STEP_1_DESC": "Sağlayıcı aramasının yanındaki artı simgesine (Add custom provider) tıklayın ve formu doldurun. Request format için OpenAI seçin.",
@@ -2260,7 +2253,7 @@
     "ANYTHINGLLM": {
       "META": {
         "TITLE": "AnythingLLM kurulumu: ücretsiz OpenAI uyumlu API | {appName}",
-        "DESCRIPTION": "AnythingLLM''i {appName} ile Generic OpenAI sağlayıcısı olarak bağlayın. Modeli yazın, bağlam penceresini ayarlayın, kaydedin. Ücretsiz modeller dahil.",
+        "DESCRIPTION": "AnythingLLM''i {appName} ile Generic OpenAI sağlayıcısı olarak bağlayın. Modeli seçin, bağlam penceresini ayarlayın, kaydedin. Ücretsiz modeller dahil.",
         "KEYWORDS": "AnythingLLM, AnythingLLM Generic OpenAI, {appName} AnythingLLM, kendi sunucunda barındırılan RAG"
       },
       "BADGE": "AnythingLLM",
@@ -2320,7 +2313,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAI kurulumu: ücretsiz OpenAI uyumlu API | {appName}",
-        "DESCRIPTION": "macOS'taki BoltAI'ı OpenAI uyumlu sunucu olarak {appName} ile bağlayın. URL, anahtar, model kimliği ve bağlam uzunluğunu girip sohbet edin. Ücretsiz modeller dahil.",
+        "DESCRIPTION": "Mac veya Windows'taki BoltAI'ı OpenAI uyumlu sunucu olarak {appName} ile bağlayın. URL ve anahtarı girin, modellerinizi seçip sohbet edin. Ücretsiz modeller dahil.",
         "KEYWORDS": "BoltAI, BoltAI OpenAI uyumlu, {appName} BoltAI, macOS yapay zeka asistanı"
       },
       "BADGE": "BoltAI",
@@ -2425,7 +2418,7 @@
     "KILO_CODE": {
       "META": {
         "TITLE": "Kilo Code Kurulum Kılavuzu | {appName}",
-        "DESCRIPTION": "VSCode'daki Kilo Code'u OpenAI uyumlu sağlayıcıyla {appName} ile bağlayın. Değerleri girin, araç desteğini açık tutun, ücretsiz ya da ücretli her modelle kodlayın.",
+        "DESCRIPTION": "VSCode'daki Kilo Code'u OpenAI uyumlu sağlayıcıyla {appName} ile bağlayın. Değerleri girin, modellerinizi seçin ve ücretsiz ya da ücretli modellerle kodlayın.",
         "KEYWORDS": "Kilo Code, Kilo Code kurulumu, VSCode kodlama ajanı, {appName} Kilo Code, özel sağlayıcı, OpenAI uyumlu"
       },
       "BADGE": "Kilo Code",
@@ -2490,13 +2483,13 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "{appName} ile Roo Code: Ücretsiz API Kurulumu",
-        "DESCRIPTION": "Roo Code''u ücretsiz API anahtarıyla kullanın. {appName}''ı OpenAI Compatible sağlayıcı olarak ekleyin, URL ve anahtarı girin, model seçin.",
-        "KEYWORDS": "Roo Code, Roo Code kurulumu, çok ajanli VSCode, {appName} Roo Code, OpenAI Uyumlu, kodlama ajanı"
+        "TITLE": "{appName} ile Roo Code (Zoo Code): Ücretsiz API Kurulumu",
+        "DESCRIPTION": "Roo Code kapatıldı. Devamı olan Zoo Code içinde {appName}''ı OpenAI Compatible sağlayıcı olarak ekleyin, URL ve anahtarı girin, model seçin.",
+        "KEYWORDS": "Roo Code, Zoo Code, Roo Code kurulumu, çok ajanlı VSCode, {appName} Roo Code, OpenAI Uyumlu, kodlama ajanı"
       },
-      "BADGE": "Roo Code",
-      "TITLE": "Roo Code Kurulum Kılavuzu",
-      "SUBTITLE": "{appName}''i OpenAI Compatible sağlayıcı olarak ekleyin, Roo Code''un ajan rolleri tek temel URL''yi paylaşsın.",
+      "BADGE": "Zoo Code",
+      "TITLE": "Roo Code (Zoo Code) Kurulum Kılavuzu",
+      "SUBTITLE": "Roo Code Mayıs 2026''da kapatıldı. Devamı olan Zoo Code içinde {appName} hizmetini OpenAI Compatible sağlayıcı olarak ekleyin.",
       "OVERVIEW_DESC": "Roo Code 15 Mayıs 2026''da kapatıldı ve artık VSCode marketplace''te yok. Topluluk çatalı Zoo Code aynı ayarlara sahip, bu yüzden bu kılavuz Zoo Code kullanır. {appName}''i OpenAI Compatible sağlayıcı olarak ekleyin, tüm modlar tek temel URL''yi paylaşsın.",
       "STEP_1_TITLE": "Zoo Code'u yükleyin",
       "STEP_1_DESC": "Zoo Code eklentisini VSCode'a yükleyin ve paneli açın. Roo Code hâlâ yüklüyse ayarlarınızı oradan dışa aktarın ve Zoo Code başlangıç ekranında Import Settings seçeneğine tıklayın.",
@@ -2517,7 +2510,7 @@
       },
       "BADGE": "Continue.dev",
       "TITLE": "Continue.dev Kurulum Kılavuzu",
-      "SUBTITLE": "Continue''nun config.yaml dosyasına bir {appName} model kaydı ekleyin. VSCode ve JetBrains''te anında yeniden yüklenir.",
+      "SUBTITLE": "Continue''nun config.yaml dosyasına bir {appName} model kaydı ekleyin. VSCode ve JetBrains''te anında yeniden yüklenir. Continue için artık bakım yapılmıyor.",
       "OVERVIEW_DESC": "Continue sürüm kontrol edilebilir bir yaml yapılandırması kullanır. Bir {appName} model kaydı ekleyin, Continue onu anında yeniden yükler.",
       "STEP_1_TITLE": "Continue yapılandırmasını açın",
       "STEP_1_DESC": "~/.continue/config.yaml (macOS/Linux) veya %USERPROFILE%\\.continue\\config.yaml (Windows) dosyasını düzenleyin. Yoksa oluşturun.",
@@ -2555,7 +2548,7 @@
     "NEVIKA": {
       "META": {
         "TITLE": "Nevika Entegrasyon Rehberi | {appName}",
-        "DESCRIPTION": "Nevika'yı AI rol yapma için özel proxy olarak {appName} ile kullanın. Hazır doldurulmuş kurulum sayfasına anahtarınızı yapıştırın, ücretsizler dahil bir model seçin.",
+        "DESCRIPTION": "Nevika'yı AI rol yapma için özel proxy olarak {appName} ile kullanın. Sohbet ayarlarına temel URL'yi, anahtarınızı ve model adını girin, ücretsiz modeller dahil.",
         "KEYWORDS": "Nevika, Nevika özel proxy, Nevika API anahtarı, {appName} Nevika, yapay zeka rol yapma, karakter sohbeti"
       },
       "BADGE": "Nevika",
@@ -2570,7 +2563,6 @@
       "STEP_3_DESC": "Bu değerleri Base URL ve API-Key alanlarına girin. nevika.eu/tutorial/custom-proxy/unorouter sayfası yalnızca bir örnektir, orada anahtar girilemez.",
       "STEP_4_TITLE": "Bir model girip test edin",
       "STEP_4_DESC": "unorouter.com/models adresinden bir model adını Model alanına kopyalayıp kaydedin. Ardından test için sohbette bir mesaj gönderin.",
-      "TS_1_DESC": "Model listesi boş kalıyorsa temel URL'nin /v1 ile bittiğini ve anahtarda fazladan boşluk olmadığını kontrol edin.",
       "TS_2_DESC": "401, anahtarın yanlış ya da iptal edilmiş olduğu anlamına gelir. Yeni bir anahtar oluşturup tekrar yapıştırın.",
       "GOTCHA_1": "404 genellikle model adında yazım hatası demektir, bu yüzden adı yazmak yerine kopyalayın.",
       "GOTCHA_2": "Ücretsiz modeller paylaşımlıdır ve hız sınırlıdır, bu yüzden uzun oturumlardan çok teste uygundur. Bir hikaye önemliyse ücretli bir modele geçin.",
@@ -2625,7 +2617,7 @@
     "N8N": {
       "META": {
         "TITLE": "n8n Kurulum Kılavuzu | {appName}",
-        "DESCRIPTION": "{appName} modellerini n8n AI Agent ve Basic LLM Chain iş akışlarında kullanın. OpenAI kimlik bilgisine Base URL girin, Responses API'yi kapatın, her model çalışsın.",
+        "DESCRIPTION": "{appName} modellerini n8n AI Agent ve Basic LLM Chain iş akışlarında kullanın. OpenAI kimlik bilgisine Base URL girin, Responses API'yi kapatın ve bir model seçin.",
         "KEYWORDS": "n8n, n8n OpenAI base URL, n8n özel LLM, n8n AI Agent, n8n OpenAI uyumlu, {appName} n8n"
       },
       "BADGE": "n8n",
@@ -6032,7 +6024,7 @@
       "META": {
         "TITLE": "{appName} Sohbetine Başlarken",
         "DESCRIPTION": "İlk rol yapma sohbetini başlat: bir loadout kuşan, açılış seç, mesaj gönder, alternatifleri kaydır ve konuşmaları dallandır.",
-        "KEYWORDS": "rol yapma sohbeti başlatma, açılış seçici, kaydırmalar, mesaj dallandırma, otomatik devam"
+        "KEYWORDS": "rol yapma sohbeti başlatma, açılış seçici, kaydırmalar, mesaj dallandırma, sahneye devam et"
       },
       "TITLE": "Başlarken",
       "SUBTITLE": "Donanımlar, karşılamalar, kaydırmalar ve dallar.",
@@ -6063,7 +6055,7 @@
       "ALT_EDITOR": "Ad, açıklama, kişilik, senaryo ve ilk mesaj alanlarına sahip karakter düzenleyici",
       "META": {
         "TITLE": "{appName} İçinde Karakter Kartları",
-        "DESCRIPTION": "Karakter kartları oluştur, içe ve dışa aktar: alanlar, avatarlar, prompt geçersiz kılmaları, PNG ve CHARX içe aktarma ve dört dışa aktarma biçimi.",
+        "DESCRIPTION": "Karakter kartları oluştur, içe ve dışa aktar: alanlar, avatarlar, ek promptlar, PNG ve CHARX içe aktarma ve üç dışa aktarma biçimi.",
         "KEYWORDS": "karakter kartı, png kart içe aktarma, charx, karakter düzenleyici, sillytavern kartı, karakter dışa aktarma"
       },
       "TITLE": "Karakterler",
@@ -6086,7 +6078,7 @@
       "F_EXAMPLES_DESC": "Karakterin sesini öğreten few-shot turlara ayrıştırılan örnek diyalog.",
       "F_AVATAR": "Avatar ve arka plan",
       "F_AVATAR_DESC": "Sohbet arayüzü için görseller. Avatar, görsel üretimine referans olarak da katılabilir.",
-      "H_PROMPT_FIELDS": "Prompt geçersiz kılmaları",
+      "H_PROMPT_FIELDS": "Ek promptlar",
       "P_PROMPT_FIELDS_1": "İki gelişmiş alan yalnızca bu karakter için prompt ekler. Sistem promptu, presetin ana promptuyla birlikte gönderilir. Sohbet ayarlarındaki sistem istemi geçersiz kılma alanı onun yerine geçer. Geçmiş sonrası talimatlar geçmişten sonra, en güçlü etkiyi yaptıkları yere düşer. SillyTavern veya RisuAI'dan içe aktarılan ve kendi prompt sırası olan bir preset, bu alanların bloklarını istem şablonuna ekleyene kadar iki alanı da atlar.",
       "P_PROMPT_FIELDS_2": "Kart özel yönlendirme gerektirmedikçe ikisini de boş bırakın. Preset düzeyindeki promptlar normal durumu karşılar.",
       "H_BEHAVIOR": "Davranış ayarları",
@@ -6108,7 +6100,7 @@
       "ALT_EDITOR": "Görünen başlık, ad, açıklama, kişilik, avatar ve varsayılan persona anahtarına sahip persona düzenleyici",
       "META": {
         "TITLE": "{appName} İçinde Personalar",
-        "DESCRIPTION": "{appName} içinde oynadığın personayı oluştur: ad, açıklama, avatar ve unvan, yeni sohbetler için varsayılan persona ve diğer rol yapma arayüzlerinden içe aktarma.",
+        "DESCRIPTION": "{appName} içinde oynadığın personayı oluştur: ad, açıklama, avatar ve unvan, tek sohbette birden çok persona, JSON olarak içe ve dışa aktarma.",
         "KEYWORDS": "persona, kullanıcı kimliği, rol yapma personası, varsayılan persona"
       },
       "TITLE": "Personalar",
@@ -6243,7 +6235,7 @@
     "GROUP_CHATS": {
       "META": {
         "TITLE": "{appName} İçinde Grup Sohbetleri",
-        "DESCRIPTION": "Tek {appName} sohbetinde birden çok karakter: ad anma ve konuşkanlığa göre konuşmacı sırası, token tasarrufu için karakter bazlı prompt süzme ve anlatıcı ipuçları.",
+        "DESCRIPTION": "Tek {appName} sohbetinde birden çok karakter: ad anmaya veya şansa göre kimin yanıtladığı, token tasarrufu için istek başına tek karakter kartı ve anlatıcı ipuçları.",
         "KEYWORDS": "grup sohbeti, çoklu karakter, konuşmacı rotasyonu, tur sırası"
       },
       "TITLE": "Grup Sohbetleri",
@@ -6262,8 +6254,8 @@
     "MULTIPLAYER": {
       "META": {
         "TITLE": "{appName} içinde çok oyunculu odalar",
-        "DESCRIPTION": "{appName} içinde bir rol yapma sohbetini arkadaşlarınla oyna: eşler arası oda aç, davet linkini paylaş, konukları al, sırayla yaz. Konuğa hesap ve anahtar gerekmez.",
-        "KEYWORDS": "çok oyunculu rol yapma, paylaşılan yapay zeka sohbeti, eşler arası RP, grup rol yapma odası, ortak yapay zeka sohbeti"
+        "DESCRIPTION": "{appName} içinde bir rol yapma sohbetini arkadaşlarınla oyna: oda aç, davet linkini paylaş, konukları al, sırayla yaz. Konuğa hesap ve anahtar gerekmez.",
+        "KEYWORDS": "çok oyunculu rol yapma, paylaşılan yapay zeka sohbeti, grup rol yapma odası, ortak yapay zeka sohbeti"
       },
       "TITLE": "Çok oyunculu odalar",
       "SUBTITLE": "Tek sahne, klavye başında birkaç kişi.",
@@ -6296,7 +6288,7 @@
         "KEYWORDS": "CBS makroları, curly braced syntax, setvar getvar, random pick roll, makro blokları"
       },
       "TITLE": "Makrolar (CBS)",
-      "SUBTITLE": "Her prompt metninde küme parantezli betikleme.",
+      "SUBTITLE": "Karakterlerde, lorebook'larda, ön ayarlarda ve sohbet metninde küme parantezli betikleme.",
       "H_SYNTAX": "Söz dizimi",
       "P_SYNTAX_1": "Makrolar istek anında genişleyen çift süslü parantez ifadeleridir. Karakter alanlarında, lorebook girdilerinde, presetlerde, karşılamalarda ve sohbet metninde çalışır ve iç içe geçebilir.",
       "P_SYNTAX_2": "Argümanlar çift iki nokta ile ayrılır. Bilinmeyen makrolar hata vermek yerine metinde yazıldığı gibi kalır, bu yüzden bir yazım hatası isteği bozmaz ama model onu görür.",
@@ -6325,8 +6317,8 @@
     "REGEX_SCRIPTS": {
       "META": {
         "TITLE": "{appName} İçinde Regex Betikleri",
-        "DESCRIPTION": "{appName} sohbetinde regex betikleri: girdi, çıktı, prompt ve görüntü metninde bul ve değiştir; sıra etiketleri, eylem yönergeleri ve SillyTavern betik aktarımı.",
-        "KEYWORDS": "regex betikleri, customscript, editdisplay, editoutput, metin dönüşümleri"
+        "DESCRIPTION": "{appName} sohbetinde regex betikleri: girdi, çıktı ve prompt metninde bul ve değiştir; sıra etiketleri, eylem yönergeleri ve SillyTavern betik aktarımı.",
+        "KEYWORDS": "regex betikleri, customscript, editinput, editoutput, metin dönüşümleri"
       },
       "TITLE": "Regex Betikleri",
       "SUBTITLE": "Mesajlarda ve yanıtlarda otomatik bul-değiştir.",
@@ -6491,7 +6483,7 @@
     "PLUGINS": {
       "META": {
         "TITLE": "{appName} içinde JavaScript eklentileri",
-        "DESCRIPTION": "{appName} sohbeti için korumalı alanda çalışan JavaScript eklentileri yaz: her mesajı saran kancalar, sohbeti okuyup yazan uno API ve JanitorAI betik desteği.",
+        "DESCRIPTION": "{appName} sohbeti için korumalı alanda çalışan JavaScript eklentileri yaz: her mesajı saran kancalar, token sayımı, hash ve web istekleri için uno API ve JanitorAI betik desteği.",
         "KEYWORDS": "javascript eklentileri, janitorai betikleri, sohbet otomasyonu, korumalı alan"
       },
       "TITLE": "Eklentiler",
@@ -6518,7 +6510,7 @@
     "MEMORY_AND_CONTEXT": {
       "META": {
         "TITLE": "{appName} İçinde Bellek, Getirme ve Web Araması",
-        "DESCRIPTION": "{appName} uzun rol yapma hikayelerini nasıl tutarlı tutar: bağlam penceresini aşan yuvarlanan özetler, eski anları geri çağırma, sohbete özel isteğe bağlı web arama.",
+        "DESCRIPTION": "{appName} uzun rol yapma hikayelerini nasıl tutarlı tutar: bağlam penceresini aşan yuvarlanan özetler, lorebook girdilerini getirme, sohbete özel isteğe bağlı web arama.",
         "KEYWORDS": "sohbet belleği, yuvarlanan özet, anlamsal getirme, gömmeler, web araması"
       },
       "TITLE": "Bellek ve Bağlam",
@@ -6592,10 +6584,10 @@
     "DATA": {
       "META": {
         "TITLE": "{appName} İçinde Veri, Dışa Aktarma ve İnceleme",
-        "DESCRIPTION": "{appName} sohbet ve karakterlerini yaygın biçimlerde dışa aktar, her isteği günlükte ve ücretsiz deneme çalıştırmalarında incele, yerel veritabanını stüdyoda gez.",
-        "KEYWORDS": "sohbet dışa aktarma, SillyTavern JSONL, istek günlüğü, kuru çalıştırma, yerel veritabanı, veri taşınabilirliği"
+        "DESCRIPTION": "{appName} sohbet ve karakterlerini yaygın biçimlerde dışa aktar, her isteği istek günlüğünde incele, yerel sohbet veritabanını tek dosya olarak indir veya geri yükle.",
+        "KEYWORDS": "sohbet dışa aktarma, SillyTavern JSONL, istek günlüğü, yerel veritabanı, veri taşınabilirliği"
       },
-      "TITLE": "Verilerin",
+      "TITLE": "Verileriniz",
       "SUBTITLE": "Her şey yereldir. İstediğiniz yere taşıyın, her şeyi inceleyin.",
       "H_CONVERSATIONS": "Konuşma dışa ve içe aktarma",
       "P_CONVERSATIONS_1": "Sohbette sağ üstteki eylemler menüsünü açın, ardından Araçlar, sonra İçe / Dışa Aktar / Hata Ayıklama. Açık konuşma üç biçimde dışa aktarılır. Aynı menüdeki \"Sohbeti içe aktar\", diğer uygulamaların dosyaları dahil bunları geri okur:",
@@ -6666,7 +6658,7 @@
         "KEYWORDS": "sohbet yedekleme, yedeği geri yükleme, yerel veritabanı, görsel dışa aktarma, cihaz değiştirme, sqlite yedek"
       },
       "TITLE": "Yedekleme ve geri yükleme",
-      "SUBTITLE": "Görseller dahil her şey tek dosyada.",
+      "SUBTITLE": "Görseller dahil tüm sohbet verileri tek dosyada.",
       "H_BACKUP": "Yedek almak",
       "P_WHY": "Sohbetleriniz yalnızca bu tarayıcıda duruyor. Bizde kopyası yok, dolayısıyla depolama silinirse veya cihaz giderse geri getirilecek bir şey olmaz.",
       "P_BACKUP_1": "Sohbette sağ üstteki işlemler menüsünü açın, ardından Araçlar, sonra Veritabanı.",
@@ -7035,7 +7027,7 @@
       "R_400_MEANING": "Geçersiz istek: hatalı parametre veya moderasyonun engellediği bir prompt.",
       "R_400_ACTION": "İsteği düzeltin. Değiştirmeden tekrar denemek yine başarısız olur.",
       "R_401_MEANING": "Eksik, geçersiz, süresi dolmuş veya devre dışı anahtar.",
-      "R_401_ACTION": "Authorization başlığını ve Tokens page bölümünü kontrol edin.",
+      "R_401_ACTION": "Authorization başlığını ve API Anahtarları sayfasını kontrol edin.",
       "R_402_MEANING": "Bu anahtarın kendi harcama limiti tükendi ya da fiyat limiti mevcut tüm sağlayıcıların fiyatının altında.",
       "R_402_ACTION": "Anahtarın limitini yükseltin veya yeni bir anahtar oluşturun.",
       "R_403_MEANING": "Bakiye boş, model bu anahtar için izinli değil, IP izin listesinde değil ya da bir sağlayıcı onayınızı gerektiriyor.",
@@ -7244,7 +7236,7 @@
         "KEYWORDS": "ortaklık programı, affiliate programı, davet, komisyon, Creem, nakit ödeme"
       },
       "TITLE": "Ortaklık programı",
-      "SUBTITLE": "Getirdiğin kişiler bakiye yükledikçe nakit kazan.",
+      "SUBTITLE": "Getirilen kişiler bakiye yükledikçe nakit kazanç.",
       "P_INTRO": "{appName} sitesine getirdiğin kişilerin her yüklemesinden, onlar kaldığı sürece nakit %20 kazan. Programı Creem yürütür ve ödemeni banka hesabına ya da USDC olarak yapar.",
       "H_HOW_TO_JOIN": "Nasıl katılırsın",
       "STEP_1_PRE": "",

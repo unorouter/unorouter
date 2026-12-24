@@ -1579,7 +1579,7 @@
     "PATH_ROLEPLAY_TITLE": "عملاء الشخصيات والقصص",
     "PATH_ROLEPLAY_DESC": "SillyTavern وJanitor.AI وChub وRisuAI.",
     "PATH_CODING_TITLE": "وكلاء البرمجة",
-    "PATH_CODING_DESC": "OpenCode وCline وRoo Code وKilo Code وZed والمزيد.",
+    "PATH_CODING_DESC": "OpenCode وCline وKilo Code وZed وGitHub Copilot والمزيد.",
     "PATH_GENERAL_TITLE": "عملاء الدردشة",
     "PATH_GENERAL_DESC": "تطبيقات سطح المكتب وواجهات الويب والعملاء العامون المتوافقون مع OpenAI.",
     "GUIDE_COUNT_ONE": "دليل واحد",
@@ -1590,7 +1590,7 @@
     "FALLBACK_MODELS": "تصفح النماذج",
     "FALLBACK_DISCORD": "اسأل في Discord",
     "PATH_CLI_TITLE": "أدوات CLI",
-    "PATH_CLI_DESC": "Aider و Codex و Gemini CLI و OpenClaw ووكلاء الطرفية."
+    "PATH_CLI_DESC": "Claude Code وCodex وGemini CLI وOpenClaw ووكلاء الطرفية."
   },
   "DOCS_SIDEBAR": {
     "TITLE": "المستندات",
@@ -1626,7 +1626,7 @@
       "API_KEY_LABEL": "مفتاح API",
       "STEPS": "الإعداد خطوة بخطوة",
       "COMPATIBILITY": "التوافق",
-      "RECOMMENDED_MODELS_DESC": "نماذج مجانية تعمل هنا. الصق أي معرّف نموذج في العميل.",
+      "RECOMMENDED_MODELS_DESC": "نماذج مجانية تعمل هنا. يسمح معظمها بطلب واحد في الدقيقة لكل نموذج، ووكلاء البرمجة يبلغون هذا الحد فورًا. الصق أي معرّف نموذج في العميل.",
       "GOTCHAS": "ملاحظات مهمة",
       "TOC_OVERVIEW": "نظرة عامة",
       "TOC_QUICK_CONFIG": "إعداد سريع",
@@ -1707,11 +1707,11 @@
       "META": {
         "TITLE": "تكامل Claude Code - {appName}",
         "DESCRIPTION": "استخدم Claude Code مع {appName} على Windows وmacOS وLinux: اضبط عنوان Anthropic الأساسي ومفتاحك، وبدّل النماذج بالأمر /model، واضبط تطبيق سطح المكتب أيضًا.",
-        "KEYWORDS": "Claude Code، Anthropic API، إعداد Claude Code، Cursor AI، {appName} Claude، بديل Anthropic"
+        "KEYWORDS": "Claude Code، Anthropic API، إعداد Claude Code، {appName} Claude، بديل Anthropic"
       },
       "BADGE": "Claude Code",
       "TITLE": "تكامل Claude Code",
-      "SUBTITLE": "وجّه Claude Code أو Cursor أو إضافات VS Code أو أي عميل متوافق مع Anthropic إلى {appName} وصل إلى كلّ النماذج.",
+      "SUBTITLE": "وجّه Claude Code أو أي عميل آخر متوافق مع Anthropic إلى {appName} وصل إلى كلّ النماذج.",
       "CTA_TITLE": "ابدأ الآن",
       "CTA_DESC": "احصل على مفتاح API واستخدم {appName} مع Claude Code.",
       "CTA_SIGNUP": "سجّل للحصول على مفتاح API",
@@ -1942,7 +1942,6 @@
       "STEP_6_TITLE": "اتّصل واختر نموذجاً",
       "STEP_6_DESC": "انقر Connect، ثمّ اختر نموذجًا ضمن Available Models. تأتي القائمة من {appName}.",
       "TS_1_DESC": "لقد أضفت `/chat/completions` إلى الرابط. احذفها. يجب أن ينتهي الرابط الأساسي عند `/v1`.",
-      "TS_2_DESC": "فشل الاتّصال. راجع الرابط الأساسي، ثمّ فعّل Bypass API Status Check.",
       "TS_3_DESC": "المفتاح منتهي الصلاحية أو مكتوب خطأً. أنشئ مفتاحًا جديدًا من لوحة تحكّم {appName} والصقه بلا مسافات في أوّله أو آخره.",
       "CTA_TITLE": "جاهز للدردشة؟",
       "CTA_DESC": "احصل على مفتاح API من {appName} وشغّل SillyTavern مع كلّ النماذج.",
@@ -2010,11 +2009,9 @@
       "TITLE": "بروكسي Janitor AI: الإعداد والرابط المجاني والنماذج",
       "SUBTITLE": "اربط {appName} بـ Janitor.AI كبروكسي مخصص مجاني، مع نماذج مجانية وصيغة الرابط الدقيقة التي تتوقعها لوحة Settings.",
       "INTRO_TITLE": "ما Janitor.AI؟",
-      "INTRO_DESC": "Janitor.AI منصة دردشة مع الشخصيات تعمل في المتصفح وتقبل أي بروكسي متوافق مع OpenAI. يُضاف {appName} من لوحة API Settings ويمنحك نماذج مجانية، مع نماذج مدفوعة على المفتاح نفسه.",
       "OVERVIEW": "نظرة عامّة",
       "OVERVIEW_DESC": "يستدعي Janitor.AI بروكسيك عبر الرابط الكامل `/v1/chat/completions`. الصق ذلك الرابط ومفتاح API واسم النموذج، واضغط Save، ثمّ حدّث المتصفّح تحديثًا كاملًا لتفعيل الإعداد.",
       "QUICK_CONFIG": "تهيئة سريعة",
-      "QUICK_CONFIG_DESC": "انسخ هذه القيم الثلاث إلى لوحة Add Configuration.",
       "STEPS": "الإعداد خطوة بخطوة",
       "STEP_1_TITLE": "افتح لوحة Settings",
       "STEP_1_DESC": "افتح أي دردشة وانقر زر القائمة (ثلاثة خطوط) أعلى اليمين ثم اختر Settings.",
@@ -2028,7 +2025,6 @@
       "STEP_5_DESC": "ثبّت التهيئة.",
       "STEP_6_TITLE": "حدّث المتصفّح بالكامل",
       "STEP_6_DESC": "اضغط Ctrl+Shift+R أو Cmd+Shift+R. لا يُفعّل البروكسي إلّا بعد إعادة تحميل كاملة.",
-      "TS_1_DESC": "ذلك الشريط يخصّ الفئة المدمجة في Janitor، لا {appName}. بدّل الدردشة إلى إعداد البروكسي من قائمة النماذج.",
       "TS_2_DESC": "لم تُحدّث بالكامل. اضغط Ctrl+Shift+R أو Cmd+Shift+R وأعد المحاولة.",
       "TS_3_DESC": "رابط البروكسي ينقصه لاحقة `/v1/chat/completions`. أعد فتح التهيئة والصق الرابط الكامل.",
       "CTA_TITLE": "جاهز للدردشة؟",
@@ -2091,8 +2087,8 @@
     "RISUAI": {
       "META": {
         "TITLE": "دليل تكامل RisuAI | {appName}",
-        "DESCRIPTION": "اربط RisuAI بـ {appName} عبر Custom Models، بما في ذلك إلغاء تفعيل Autofill Request URL، وهو أكثر مشكلات الدعم شيوعًا في إعدادات بروكسي RisuAI.",
-        "KEYWORDS": "RisuAI, وكيل RisuAI, نقطة نهاية RisuAI المخصصة, {appName} RisuAI, دردشة شخصيات الذكاء الاصطناعي, Autofill Request URL, RisuAI متوافق مع OpenAI"
+        "DESCRIPTION": "اربط RisuAI بـ {appName} عبر الإضافة أو عبر إدخال خاص بك في Custom Models. يشرح الدليل عنوان URL الكامل والمفتاح واسم النموذج والعلامتين اللتين يجب تفعيلهما.",
+        "KEYWORDS": "RisuAI, وكيل RisuAI, نقطة نهاية RisuAI المخصصة, {appName} RisuAI, دردشة شخصيات الذكاء الاصطناعي, RisuAI متوافق مع OpenAI"
       },
       "BADGE": "RisuAI",
       "TITLE": "دليل تكامل RisuAI",
@@ -2114,8 +2110,6 @@
       "STEP_5_DESC": "الصق مفتاح {appName} الخاص بك في حقل Key/Password.",
       "STEP_6_TITLE": "املأ حقل Request Model",
       "STEP_6_DESC": "ضع في Request Model اسم النموذج تمامًا كما يظهر في صفحة نماذج {appName}.",
-      "TS_1_DESC": "كان Autofill Request URL مفعّلًا عند اللصق، فأعاد RisuAI كتابة الرابط. ألغِ تفعيله وأعد اللصق.",
-      "TS_2_DESC": "قد يعيد تحديث RisuAI تفعيل Autofill Request URL بصمت. افتح Custom Models وتأكّد أنّه معطّل.",
       "TS_3_DESC": "تأكد من أن المفتاح موجود في Key/Password وأنه خالٍ من المسافات في بدايته أو نهايته.",
       "CTA_TITLE": "جاهز للدردشة؟",
       "CTA_DESC": "احصل على مفتاح API من {appName} وشغّل RisuAI مع كلّ النماذج.",
@@ -2176,7 +2170,6 @@
       "STEP_6_DESC": "عد إلى قائمة الهامبرغر واختر Configuration ثمّ Prompt Structure.",
       "TS_1_DESC": "الرابط خاطئ. يجب أن يكون الرابط الأساسي المنتهي بـ `/v1`. يضيف Chub `/models` بنفسه، فالرابط الكامل `/v1/chat/completions` يصير `/v1/chat/completions/models` ويفشل.",
       "TS_2_DESC": "لم ينجح فحص البروكسي. أعد الخطوة 5 وانتظر الحالة الخضراء.",
-      "TS_3_DESC": "واجهة API المختارة في Prompt Structure خاطئة. افتح Configuration ثمّ Prompt Structure واضبط قائمة API على OpenAI.",
       "CTA_TITLE": "جاهز للدردشة؟",
       "CTA_DESC": "احصل على مفتاح API من {appName} وشغّل Chub / Venus مع كلّ النماذج.",
       "CTA_SIGNUP": "سجّل",
@@ -2238,13 +2231,13 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChat: الإعداد مع واجهة API مجانية متوافقة مع OpenAI | {appName}",
-        "DESCRIPTION": "اربط LobeChat بـ {appName} عبر Add Custom Provider أو متغيرات بيئة Docker للاستضافة الذاتية. مفتاح واحد متوافق مع OpenAI لكل النماذج، بما فيها المجانية.",
-        "KEYWORDS": "LobeChat, موفر LobeChat مخصص, {appName} LobeChat, محادثة ويب مفتوحة المصدر"
+        "TITLE": "LobeChat (LobeHub): الإعداد مع واجهة API مجانية متوافقة مع OpenAI | {appName}",
+        "DESCRIPTION": "اربط LobeHub (LobeChat) بـ {appName} عبر Add custom provider أو متغيرات بيئة Docker للاستضافة الذاتية. مفتاح واحد متوافق مع OpenAI لكل النماذج، بما فيها المجانية.",
+        "KEYWORDS": "LobeChat, LobeHub, موفر LobeChat مخصص, {appName} LobeChat, محادثة ويب مفتوحة المصدر"
       },
-      "BADGE": "LobeChat",
-      "TITLE": "دليل دمج LobeChat",
-      "SUBTITLE": "اربط {appName} بـ LobeChat عبر موفر مخصص أو متغيرات بيئة Docker.",
+      "BADGE": "LobeHub",
+      "TITLE": "دليل دمج LobeChat (LobeHub)",
+      "SUBTITLE": "اربط {appName} بـ LobeHub (LobeChat سابقًا) عبر موفر مخصص أو متغيرات بيئة Docker.",
       "OVERVIEW_DESC": "أصبح اسم LobeChat الآن LobeHub. يدعم LobeHub أي مضيف متوافق مع OpenAI عبر متغيّرات البيئة أو Add custom provider. اقرنه بـ {appName} للحصول على عميل ويب محلّي.",
       "STEP_1_TITLE": "افتح Settings ثم Provider",
       "STEP_1_DESC": "انقر أيقونة الزائد بجانب البحث عن المزوّدين (Add custom provider) واملأ النموذج. اختر OpenAI في Request format.",
@@ -2260,7 +2253,7 @@
     "ANYTHINGLLM": {
       "META": {
         "TITLE": "AnythingLLM: الإعداد مع واجهة API مجانية متوافقة مع OpenAI | {appName}",
-        "DESCRIPTION": "اربط AnythingLLM بـ {appName} كموفر Generic OpenAI. اكتب النموذج، اضبط نافذة السياق، احفظ. يشمل نماذج مجانية.",
+        "DESCRIPTION": "اربط AnythingLLM بـ {appName} كموفر Generic OpenAI. اختر النموذج، اضبط نافذة السياق، احفظ. يشمل نماذج مجانية.",
         "KEYWORDS": "AnythingLLM, AnythingLLM Generic OpenAI, {appName} AnythingLLM, RAG ذاتي الاستضافة"
       },
       "BADGE": "AnythingLLM",
@@ -2320,7 +2313,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAI: الإعداد مع واجهة API مجانية متوافقة مع OpenAI | {appName}",
-        "DESCRIPTION": "اربط BoltAI على macOS بـ {appName} كخادم مخصص متوافق مع OpenAI. أدخل عنوان URL والمفتاح ومعرّف النموذج وطول السياق، ثم ابدأ المحادثة. النماذج المجانية متاحة.",
+        "DESCRIPTION": "اربط BoltAI على Mac أو Windows بـ {appName} كخادم مخصص متوافق مع OpenAI. أدخل عنوان URL والمفتاح واختر نماذجك، ثم ابدأ المحادثة. النماذج المجانية متاحة.",
         "KEYWORDS": "BoltAI, BoltAI متوافق مع OpenAI, {appName} BoltAI, مساعد ذكاء اصطناعي macOS"
       },
       "BADGE": "BoltAI",
@@ -2425,7 +2418,7 @@
     "KILO_CODE": {
       "META": {
         "TITLE": "دليل إعداد Kilo Code | {appName}",
-        "DESCRIPTION": "اربط Kilo Code في VSCode بـ {appName} عبر مزوّد مخصص متوافق مع OpenAI. الصق القيم، وأبقِ دعم الأدوات مفعّلًا، وبرمج بأي نموذج، مجاني أو مدفوع.",
+        "DESCRIPTION": "اربط Kilo Code في VSCode بـ {appName} عبر مزوّد مخصص متوافق مع OpenAI. الصق القيم، واختر نماذجك، وبرمج بها، مجانية كانت أو مدفوعة.",
         "KEYWORDS": "Kilo Code, إعداد Kilo Code, وكيل برمجة VSCode, {appName} Kilo Code, موفر مخصص, متوافق مع OpenAI"
       },
       "BADGE": "Kilo Code",
@@ -2490,13 +2483,13 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code مع {appName}: إعداد API مجاني",
-        "DESCRIPTION": "استخدم Roo Code بمفتاح API مجاني. أضف {appName} كمزوّد OpenAI Compatible، والصق الرابط الأساسي والمفتاح، واختر نماذج مجانية أو مدفوعة لكل وضع.",
-        "KEYWORDS": "Roo Code, إعداد Roo Code, وكلاء متعددون في VSCode, {appName} Roo Code, OpenAI Compatible, وكيل برمجة"
+        "TITLE": "Roo Code (Zoo Code) مع {appName}: إعداد API مجاني",
+        "DESCRIPTION": "توقّف Roo Code. اضبط خليفته Zoo Code مع {appName} كمزوّد OpenAI Compatible، والصق الرابط الأساسي والمفتاح، واختر نماذج مجانية أو مدفوعة.",
+        "KEYWORDS": "Roo Code, Zoo Code, إعداد Roo Code, وكلاء متعددون في VSCode, {appName} Roo Code, OpenAI Compatible, وكيل برمجة"
       },
-      "BADGE": "Roo Code",
-      "TITLE": "دليل إعداد Roo Code",
-      "SUBTITLE": "أضف {appName} كمزوّد OpenAI Compatible لتتشارك أدوار وكيل Roo Code رابطًا أساسيًا واحدًا.",
+      "BADGE": "Zoo Code",
+      "TITLE": "دليل إعداد Roo Code (Zoo Code)",
+      "SUBTITLE": "أُوقف Roo Code في مايو 2026. أضف {appName} إلى خليفته Zoo Code كمزوّد OpenAI Compatible.",
       "OVERVIEW_DESC": "أُوقف Roo Code في 15 مايو 2026 ولم يعد متاحًا في متجر VSCode. يوفّر Zoo Code، وهو نسخة متفرّعة يطوّرها المجتمع، الإعدادات نفسها، لذا يستخدم هذا الدليل Zoo Code. أضف {appName} كمزوّد OpenAI Compatible فتتشارك كلّ الأوضاع رابطًا أساسيًا واحدًا.",
       "STEP_1_TITLE": "ثبّت Zoo Code",
       "STEP_1_DESC": "ثبّت امتداد Zoo Code في VSCode وافتح اللوحة. إذا كان Roo Code لا يزال مثبّتًا لديك، فصدّر إعداداتك منه ثمّ انقر Import Settings في شاشة بدء Zoo Code.",
@@ -2517,7 +2510,7 @@
       },
       "BADGE": "Continue.dev",
       "TITLE": "دليل إعداد Continue.dev",
-      "SUBTITLE": "أضف مدخل نموذج {appName} إلى ملفّ config.yaml في Continue. يُعاد تحميله فوريًا في VSCode وJetBrains.",
+      "SUBTITLE": "أضف مدخل نموذج {appName} إلى ملفّ config.yaml في Continue. يُعاد تحميله فوريًا في VSCode وJetBrains. لم يعد Continue قيد الصيانة.",
       "OVERVIEW_DESC": "يستخدم Continue إعداد yaml قابلًا لإدارة الإصدارات. أضف مدخل نموذج {appName} فيعيد Continue تحميله فوريًا.",
       "STEP_1_TITLE": "افتح إعداد Continue",
       "STEP_1_DESC": "حرّر ~/.continue/config.yaml (على macOS/Linux) أو %USERPROFILE%\\.continue\\config.yaml (على Windows). أنشئه إن لم يكن موجودًا.",
@@ -2555,7 +2548,7 @@
     "NEVIKA": {
       "META": {
         "TITLE": "دليل تكامل Nevika | {appName}",
-        "DESCRIPTION": "اربط Nevika بـ {appName} كبروكسي مخصص لتقمص الأدوار بالذكاء الاصطناعي. الصق مفتاحك في صفحة الإعداد المعبأة مسبقًا واختر نموذجًا من القائمة، بما فيها النماذج المجانية.",
+        "DESCRIPTION": "اربط Nevika بـ {appName} كبروكسي مخصص لتقمص الأدوار بالذكاء الاصطناعي. أدخل عنوان URL الأساسي ومفتاحك واسم النموذج في إعدادات المحادثة، بما فيها النماذج المجانية.",
         "KEYWORDS": "Nevika, بروكسي Nevika المخصّص, مفتاح API لـ Nevika, {appName} Nevika, لعب أدوار بالذكاء الاصطناعي, دردشة شخصيات"
       },
       "BADGE": "Nevika",
@@ -2570,7 +2563,6 @@
       "STEP_3_DESC": "أدخل هاتين القيمتين في حقلي Base URL وAPI-Key. الصفحة nevika.eu/tutorial/custom-proxy/unorouter مجرّد مثال، ولا يمكنك إدخال مفتاح فيها.",
       "STEP_4_TITLE": "أدخل نموذجًا واختبر",
       "STEP_4_DESC": "انسخ اسم نموذج من unorouter.com/models إلى حقل Model واحفظ. ثمّ أرسل رسالة في المحادثة للاختبار.",
-      "TS_1_DESC": "إن بقيت قائمة النماذج فارغة، فتحقّق أنّ الرابط الأساسي ينتهي بـ ‎/v1 وأنّ المفتاح خالٍ من مسافات زائدة.",
       "TS_2_DESC": "الخطأ 401 يعني أنّ المفتاح خاطئ أو ملغى. أنشئ مفتاحًا جديدًا والصقه مرّة أخرى.",
       "GOTCHA_1": "الخطأ 404 يعني غالبًا خطأً إملائيًا في اسم النموذج، لذا انسخه بدل كتابته.",
       "GOTCHA_2": "النماذج المجانية مشتركة ومحدودة المعدّل، فهي أنسب للاختبار من الجلسات الطويلة. انتقل إلى نموذج مدفوع حين تهمّك القصّة.",
@@ -2625,7 +2617,7 @@
     "N8N": {
       "META": {
         "TITLE": "دليل إعداد n8n | {appName}",
-        "DESCRIPTION": "استخدم نماذج {appName} في سير عمل AI Agent وBasic LLM Chain في n8n. اضبط Base URL في بيانات اعتماد OpenAI وأوقف Responses API لتشغيل أي نموذج.",
+        "DESCRIPTION": "استخدم نماذج {appName} في سير عمل AI Agent وBasic LLM Chain في n8n. اضبط Base URL في بيانات اعتماد OpenAI وأوقف Responses API ثم اختر نموذجًا.",
         "KEYWORDS": "n8n, n8n OpenAI base URL, نموذج LLM مخصص في n8n, n8n AI Agent, n8n متوافق مع OpenAI, {appName} n8n"
       },
       "BADGE": "n8n",
@@ -6032,7 +6024,7 @@
       "META": {
         "TITLE": "البدء مع دردشة {appName}",
         "DESCRIPTION": "ابدأ أول تقمّص أدوار لك: جهّز عتادًا، واختر تحيةً، وأرسل رسائل، ومرّر بين البدائل، وفرّع المحادثات.",
-        "KEYWORDS": "بدء دردشة تقمص الأدوار, منتقي التحية, التمرير, تفريع الرسائل, المتابعة التلقائية"
+        "KEYWORDS": "بدء دردشة تقمص الأدوار, منتقي التحية, التمرير, تفريع الرسائل, متابعة المشهد"
       },
       "TITLE": "البدء",
       "SUBTITLE": "العتاد والتحيات والتمريرات والفروع.",
@@ -6063,7 +6055,7 @@
       "ALT_EDITOR": "محرر الشخصيات مع حقول الاسم والوصف والشخصية والسيناريو والرسالة الأولى",
       "META": {
         "TITLE": "بطاقات الشخصيات في {appName}",
-        "DESCRIPTION": "أنشئ بطاقات الشخصيات واستوردها وصدّرها: الحقول والصور الرمزية وتجاوزات المطالبات واستيراد PNG وCHARX وأربعة تنسيقات تصدير.",
+        "DESCRIPTION": "أنشئ بطاقات الشخصيات واستوردها وصدّرها: الحقول والصور الرمزية والمطالبات الإضافية واستيراد PNG وCHARX وثلاثة تنسيقات تصدير.",
         "KEYWORDS": "بطاقة شخصية, استيراد بطاقة png, charx, محرر الشخصيات, بطاقة sillytavern, تصدير الشخصية"
       },
       "TITLE": "الشخصيات",
@@ -6086,7 +6078,7 @@
       "F_EXAMPLES_DESC": "حوار نموذجي يُحلَّل إلى أدوار قليلة اللقطات تعلّم صوت الشخصية.",
       "F_AVATAR": "الصورة الرمزية والخلفية",
       "F_AVATAR_DESC": "صور لواجهة الدردشة. يمكن للصورة الرمزية أيضًا أن تغذّي توليد الصور كمرجع.",
-      "H_PROMPT_FIELDS": "تجاوزات المطالبات",
+      "H_PROMPT_FIELDS": "مطالبات إضافية",
       "P_PROMPT_FIELDS_1": "حقلان متقدّمان يضيفان مطالبات لهذه الشخصية فقط. تُرسَل مطالبة النظام مع المطالبة الرئيسية في الإعداد المسبق. ويحلّ محلّها تجاوز مطالبة النظام في إعدادات الدردشة إن وُجد. وتعليمات ما بعد السجلّ تأتي بعد السجلّ، حيث يكون تأثيرها أقوى. وإذا كان الإعداد المسبق مستوردًا من SillyTavern أو RisuAI وله ترتيب مطالبات خاصّ به، فإنه يتجاهل الحقلين إلى أن تضيف كتلتيهما إلى قالب المُوجِّه فيه.",
       "P_PROMPT_FIELDS_2": "اترك الحقلين فارغين ما لم تحتج البطاقة توجيهًا خاصًّا. مطالبات مستوى الإعداد المسبق تكفي في الحالة العادية.",
       "H_BEHAVIOR": "إعدادات السلوك",
@@ -6108,7 +6100,7 @@
       "ALT_EDITOR": "محرر الهوية مع عنوان العرض والاسم والوصف والشخصية والصورة الرمزية ومفتاح الهوية الافتراضية",
       "META": {
         "TITLE": "الهويات في {appName}",
-        "DESCRIPTION": "أنشئ الهوية التي تلعب بها في {appName}: الاسم والوصف والصورة الرمزية واللقب، وهوية افتراضية للمحادثات الجديدة، والاستيراد من واجهات تقمص أدوار أخرى.",
+        "DESCRIPTION": "أنشئ الهوية التي تلعب بها في {appName}: الاسم والوصف والصورة الرمزية واللقب، وعدة هويات في محادثة واحدة، والاستيراد والتصدير بصيغة JSON.",
         "KEYWORDS": "هوية, هوية المستخدم, هوية تقمص الأدوار, هوية افتراضية"
       },
       "TITLE": "الهويات",
@@ -6243,7 +6235,7 @@
     "GROUP_CHATS": {
       "META": {
         "TITLE": "الدردشات الجماعية في {appName}",
-        "DESCRIPTION": "شغّل عدة شخصيات في محادثة واحدة على {appName}: تناوب المتحدثين حسب ذكر الاسم ودرجة الثرثرة، وتقييد المطالبة لكل شخصية لتوفير الرموز، ونصائح للراوي.",
+        "DESCRIPTION": "شغّل عدة شخصيات في محادثة واحدة على {appName}: من يجيب حسب ذكر الاسم أو بالمصادفة، وبطاقة شخصية واحدة لكل طلب لتوفير الرموز، ونصائح للراوي.",
         "KEYWORDS": "دردشة جماعية, شخصيات متعددة, تدوير المتحدثين, ترتيب الأدوار"
       },
       "TITLE": "الدردشات الجماعية",
@@ -6262,8 +6254,8 @@
     "MULTIPLAYER": {
       "META": {
         "TITLE": "الغرف متعددة اللاعبين في {appName}",
-        "DESCRIPTION": "العب محادثة تقمص أدوار واحدة مع أصدقائك في {appName}: افتح غرفة ندٍّ لند، وشارك رابط الدعوة، واقبل الضيوف وتناوبوا الأدوار. لا يحتاج الضيوف إلى حساب أو مفتاح.",
-        "KEYWORDS": "تقمص أدوار متعدد اللاعبين، محادثة ذكاء اصطناعي مشتركة، تقمص ندٍّ لند، غرفة تقمص جماعية، محادثة ذكاء اصطناعي تعاونية"
+        "DESCRIPTION": "العب محادثة تقمص أدوار واحدة مع أصدقائك في {appName}: افتح غرفة، وشارك رابط الدعوة، واقبل الضيوف وتناوبوا الأدوار. لا يحتاج الضيوف إلى حساب أو مفتاح.",
+        "KEYWORDS": "تقمص أدوار متعدد اللاعبين، محادثة ذكاء اصطناعي مشتركة، غرفة تقمص جماعية، محادثة ذكاء اصطناعي تعاونية"
       },
       "TITLE": "الغرف متعددة اللاعبين",
       "SUBTITLE": "مشهد واحد، وعدة أشخاص يكتبون.",
@@ -6296,7 +6288,7 @@
         "KEYWORDS": "ماكرو CBS, curly braced syntax, setvar getvar, random pick roll, كتل الماكرو"
       },
       "TITLE": "الماكرو (CBS)",
-      "SUBTITLE": "برمجة نصية بالأقواس المعقوفة داخل أي نص مطالبة.",
+      "SUBTITLE": "برمجة نصية بالأقواس المعقوفة في الشخصيات وكتب المعرفة والإعدادات المسبقة ونص المحادثة.",
       "H_SYNTAX": "الصيغة",
       "P_SYNTAX_1": "الماكروهات رموز بأقواس معقوفة مزدوجة تُوسَّع وقت الطلب. تعمل في حقول الشخصيات ومدخلات كتب المعرفة والإعدادات المسبقة والتحيات ونصّ الدردشة، وتتداخل.",
       "P_SYNTAX_2": "تُفصل الوسائط بنقطتين رأسيتين مزدوجتين. والماكروهات المجهولة تبقى في النص كما كُتبت بدل أن تُحدث خطأ، فلا يكسر خطأ مطبعي طلبًا أبدًا لكنّ النموذج يراه.",
@@ -6325,8 +6317,8 @@
     "REGEX_SCRIPTS": {
       "META": {
         "TITLE": "سكربتات التعبيرات النمطية في {appName}",
-        "DESCRIPTION": "سكربتات Regex في محادثة {appName}: بحث واستبدال على نص الإدخال والإخراج والمطالبة والعرض، مع وسوم الترتيب وتوجيهات الإجراء واستيراد سكربتات SillyTavern.",
-        "KEYWORDS": "سكربتات التعبيرات النمطية, customscript, editdisplay, editoutput, تحويلات النص"
+        "DESCRIPTION": "سكربتات Regex في محادثة {appName}: بحث واستبدال على نص الإدخال والإخراج والمطالبة، مع وسوم الترتيب وتوجيهات الإجراء واستيراد سكربتات SillyTavern.",
+        "KEYWORDS": "سكربتات التعبيرات النمطية, customscript, editinput, editoutput, تحويلات النص"
       },
       "TITLE": "سكربتات التعبيرات النمطية",
       "SUBTITLE": "بحث واستبدال تلقائي في الرسائل والردود.",
@@ -6491,7 +6483,7 @@
     "PLUGINS": {
       "META": {
         "TITLE": "إضافات JavaScript في {appName}",
-        "DESCRIPTION": "اكتب إضافات JavaScript معزولة لمحادثة {appName}: معالجات حول كل رسالة، وواجهة uno لقراءة المحادثة والكتابة فيها، ودعم سكربتات JanitorAI.",
+        "DESCRIPTION": "اكتب إضافات JavaScript معزولة لمحادثة {appName}: معالجات حول كل رسالة، وواجهة uno لعدّ الرموز والتجزئة وطلبات الويب، ودعم سكربتات JanitorAI.",
         "KEYWORDS": "إضافات javascript، برامج janitorai النصية، أتمتة المحادثة، بيئة معزولة"
       },
       "TITLE": "الإضافات",
@@ -6518,7 +6510,7 @@
     "MEMORY_AND_CONTEXT": {
       "META": {
         "TITLE": "الذاكرة والاسترجاع والبحث على الويب في {appName}",
-        "DESCRIPTION": "كيف يحافظ {appName} على تماسك قصص تقمص الأدوار الطويلة: ملخصات متجددة بعد نافذة السياق، واسترجاع اللحظات السابقة، وبحث اختياري على الويب لكل محادثة.",
+        "DESCRIPTION": "كيف يحافظ {appName} على تماسك قصص تقمص الأدوار الطويلة: ملخصات متجددة بعد نافذة السياق، واسترجاع مدخلات كتب المعرفة المطابقة، وبحث اختياري على الويب لكل محادثة.",
         "KEYWORDS": "ذاكرة الدردشة, ملخص متدحرج, استرجاع دلالي, تضمينات, بحث على الويب"
       },
       "TITLE": "الذاكرة والسياق",
@@ -6592,8 +6584,8 @@
     "DATA": {
       "META": {
         "TITLE": "البيانات والتصدير والفحص في {appName}",
-        "DESCRIPTION": "صدّر محادثات {appName} وشخصياته بصيغ شائعة، وافحص كل طلب عبر السجل والتشغيل التجريبي المجاني، وتصفّح قاعدة بيانات محادثاتك المحلية في واجهة استوديو.",
-        "KEYWORDS": "تصدير الدردشة, SillyTavern JSONL, سجل الطلبات, تشغيل جاف, قاعدة بيانات محلية, قابلية نقل البيانات"
+        "DESCRIPTION": "صدّر محادثات {appName} وشخصياته بصيغ شائعة، وافحص كل طلب في سجل الطلبات، ونزّل قاعدة بيانات محادثاتك المحلية أو استعدها كملف واحد.",
+        "KEYWORDS": "تصدير الدردشة, SillyTavern JSONL, سجل الطلبات, قاعدة بيانات محلية, قابلية نقل البيانات"
       },
       "TITLE": "بياناتك",
       "SUBTITLE": "كلّ شيء محلّي. خذه أينما شئت، وافحص أي شيء.",
@@ -6666,7 +6658,7 @@
         "KEYWORDS": "نسخ احتياطي للمحادثات، استعادة النسخة، قاعدة بيانات محلية، تصدير الصور، تغيير الجهاز، نسخة sqlite"
       },
       "TITLE": "النسخ الاحتياطي والاستعادة",
-      "SUBTITLE": "ملف واحد يضم كل شيء، بما في ذلك الصور.",
+      "SUBTITLE": "ملف واحد يضم كل بيانات محادثاتك، بما في ذلك الصور.",
       "H_BACKUP": "إنشاء نسخة احتياطية",
       "P_WHY": "محادثاتك موجودة في هذا المتصفح فقط. لا نحتفظ بأي نسخة، لذا لن يكون هناك ما يُستعاد إذا مُسح التخزين أو تعطّل الجهاز.",
       "P_BACKUP_1": "في المحادثة، افتح قائمة الإجراءات (أعلى اليمين)، ثم الأدوات، ثم قاعدة البيانات.",
@@ -7035,7 +7027,7 @@
       "R_400_MEANING": "طلب غير صالح: معامل خاطئ، أو مطالبة حظرها الإشراف.",
       "R_400_ACTION": "أصلح الطلب. فإعادة المحاولة دون تغيير تفشل مجدّدًا.",
       "R_401_MEANING": "مفتاح مفقود أو غير صالح أو منتهي الصلاحية أو معطّل.",
-      "R_401_ACTION": "تحقّق من ترويسة Authorization ومن Tokens page.",
+      "R_401_ACTION": "تحقّق من ترويسة Authorization ومن صفحة مفاتيح API.",
       "R_402_MEANING": "حد الإنفاق الخاص بهذا المفتاح قد استُنفد، أو أنّ حد السعر فيه أدنى من أسعار كلّ المزوّدين المتاحين.",
       "R_402_ACTION": "ارفع حد المفتاح أو أنشئ مفتاحًا جديدًا.",
       "R_403_MEANING": "الرصيد فارغ، أو النموذج غير مسموح لهذا المفتاح، أو عنوان IP غير مدرج في قائمة السماح، أو أنّ مزوّدًا يحتاج إلى موافقتك.",

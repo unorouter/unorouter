@@ -1579,7 +1579,7 @@
     "PATH_ROLEPLAY_TITLE": "Charakter- & Fiction-Clients",
     "PATH_ROLEPLAY_DESC": "SillyTavern, Janitor.AI, Chub und RisuAI.",
     "PATH_CODING_TITLE": "Coding-Agenten",
-    "PATH_CODING_DESC": "OpenCode, Cline, Roo Code, Kilo Code, Zed und mehr.",
+    "PATH_CODING_DESC": "OpenCode, Cline, Kilo Code, Zed, GitHub Copilot und mehr.",
     "PATH_GENERAL_TITLE": "Chat-Clients",
     "PATH_GENERAL_DESC": "Desktop-Apps, Web-Oberflächen und generische OpenAI-kompatible Clients.",
     "GUIDE_COUNT_ONE": "{count} Anleitung",
@@ -1590,7 +1590,7 @@
     "FALLBACK_MODELS": "Modelle durchsuchen",
     "FALLBACK_DISCORD": "Im Discord fragen",
     "PATH_CLI_TITLE": "CLI-Tools",
-    "PATH_CLI_DESC": "Aider, Codex, Gemini CLI, OpenClaw und Terminal-Agenten."
+    "PATH_CLI_DESC": "Claude Code, Codex, Gemini CLI, OpenClaw und Terminal-Agenten."
   },
   "DOCS_SIDEBAR": {
     "TITLE": "Dokumentation",
@@ -1626,7 +1626,7 @@
       "API_KEY_LABEL": "API-Schlüssel",
       "STEPS": "Schritt-fur-Schritt-Einrichtung",
       "COMPATIBILITY": "Kompatibilitat",
-      "RECOMMENDED_MODELS_DESC": "Kostenlose Modelle, die hier funktionieren. Beliebige Modell-ID in den Client einfügen.",
+      "RECOMMENDED_MODELS_DESC": "Kostenlose Modelle, die hier funktionieren. Die meisten erlauben eine Anfrage pro Minute und Modell, Coding-Agenten erreichen diese Grenze sofort. Beliebige Modell-ID in den Client einfügen.",
       "GOTCHAS": "Stolperfallen",
       "TOC_OVERVIEW": "Uberblick",
       "TOC_QUICK_CONFIG": "Schnellkonfiguration",
@@ -1707,11 +1707,11 @@
       "META": {
         "TITLE": "Claude Code mit {appName} nutzen",
         "DESCRIPTION": "Claude Code mit {appName} unter Windows, macOS und Linux: Anthropic Base URL und Schlüssel setzen, Modelle per /model wechseln und die Desktop-App einrichten.",
-        "KEYWORDS": "Claude Code, Anthropic API, Claude Code Einrichtung, Cursor KI, {appName} Claude, Anthropic Alternative"
+        "KEYWORDS": "Claude Code, Anthropic API, Claude Code Einrichtung, {appName} Claude, Anthropic Alternative"
       },
       "BADGE": "Claude Code",
       "TITLE": "Claude Code Integration",
-      "SUBTITLE": "Claude Code, Cursor, VS Code-Erweiterungen oder jeden Anthropic-kompatiblen Client auf {appName} richten und alle Modelle erreichen.",
+      "SUBTITLE": "Claude Code oder jeden anderen Anthropic-kompatiblen Client auf {appName} richten und alle Modelle erreichen.",
       "CTA_TITLE": "Erste Schritte",
       "CTA_DESC": "API-Schlüssel holen und {appName} mit Claude Code nutzen.",
       "CTA_SIGNUP": "API-Schlüssel holen",
@@ -1921,7 +1921,7 @@
       },
       "BADGE": "SillyTavern",
       "TITLE": "SillyTavern Integrationsanleitung",
-      "SUBTITLE": "Verbinden Sie {appName} mit SillyTavern über die OpenAI-kompatible Chat-Completion-Quelle (Custom).",
+      "SUBTITLE": "{appName} über die OpenAI-kompatible Chat-Completion-Quelle (Custom) mit SillyTavern verbinden.",
       "INTRO_TITLE": "Was ist SillyTavern?",
       "INTRO_DESC": "SillyTavern ist ein selbst gehostetes Frontend für Charakter-Chats und interaktive Fiktion. Es läuft lokal, speichert Charaktere und Chats auf dem eigenen Rechner und akzeptiert jede OpenAI-kompatible API als Chat-Completion-Quelle.",
       "OVERVIEW": "Überblick",
@@ -1942,7 +1942,6 @@
       "STEP_6_TITLE": "Verbinden und Modell wählen",
       "STEP_6_DESC": "Auf Connect klicken, dann unter Available Models ein Modell wählen. Die Liste kommt von {appName}.",
       "TS_1_DESC": "An die URL wurde `/chat/completions` angehängt. Entfernen. Die Basis-URL muss auf `/v1` enden.",
-      "TS_2_DESC": "Die Verbindung ist fehlgeschlagen. Basis-URL erneut prüfen, dann Bypass API Status Check aktivieren.",
       "TS_3_DESC": "Der Schlüssel ist abgelaufen oder vertippt. Im Dashboard von {appName} einen neuen erzeugen und ohne führende oder abschließende Leerzeichen einfügen.",
       "CTA_TITLE": "Bereit zum Chatten?",
       "CTA_DESC": "API-Schlüssel von {appName} holen und SillyTavern mit allen Modellen betreiben.",
@@ -2010,11 +2009,9 @@
       "TITLE": "Janitor AI Proxy einrichten: Gratis URL und Modelle",
       "SUBTITLE": "Verbinde {appName} mit Janitor.AI als kostenlosen benutzerdefinierten Proxy, mit kostenlosen Modellen und genau dem URL-Format, das das Settings-Fenster erwartet.",
       "INTRO_TITLE": "Was ist Janitor.AI?",
-      "INTRO_DESC": "Janitor.AI ist eine browserbasierte Charakter-Chat-Plattform, die jeden OpenAI-kompatiblen Proxy akzeptiert. {appName} wird im API-Settings-Fenster eingetragen und bietet dir kostenlose Modelle, dazu kostenpflichtige Modelle mit demselben Schlüssel.",
       "OVERVIEW": "Überblick",
       "OVERVIEW_DESC": "Janitor.AI ruft den Proxy unter der vollständigen URL `/v1/chat/completions` auf. Diese URL, den API-Schlüssel und den Modellnamen einfügen, speichern und danach den Browser hart neu laden, um die Konfiguration zu aktivieren.",
       "QUICK_CONFIG": "Quick Config",
-      "QUICK_CONFIG_DESC": "Diese drei Werte in das Panel Add Configuration kopieren.",
       "STEPS": "Schritt-für-Schritt-Einrichtung",
       "STEP_1_TITLE": "Settings öffnen",
       "STEP_1_DESC": "Einen beliebigen Chat öffnen, oben rechts auf das Menüsymbol (drei Striche) klicken und Settings wählen.",
@@ -2028,7 +2025,6 @@
       "STEP_5_DESC": "Übernehmen Sie die Konfiguration.",
       "STEP_6_TITLE": "Browser per Hard-Refresh neu laden",
       "STEP_6_DESC": "Strg+Umschalt+R oder Cmd+Shift+R drücken. Der Proxy wird erst nach einem vollständigen Neuladen aktiv.",
-      "TS_1_DESC": "Dieses Banner stammt von der eingebauten Stufe von Janitor, nicht von {appName}. Den Chat in der Modellliste auf die eigene Proxy-Konfiguration umstellen.",
       "TS_2_DESC": "Sie haben keinen Hard-Refresh durchgeführt. Drücken Sie Ctrl+Shift+R oder Cmd+Shift+R und versuchen Sie es erneut.",
       "TS_3_DESC": "In der Proxy URL fehlt das Suffix `/v1/chat/completions`. Öffnen Sie die Konfiguration erneut und fügen Sie die vollständige URL ein.",
       "CTA_TITLE": "Bereit zum Chatten?",
@@ -2091,12 +2087,12 @@
     "RISUAI": {
       "META": {
         "TITLE": "RisuAI Integrationsanleitung | {appName}",
-        "DESCRIPTION": "RisuAI über Custom Models mit {appName} verbinden, inklusive Abwählen von Autofill Request URL, dem häufigsten Problem bei RisuAI-Proxy-Einrichtungen.",
-        "KEYWORDS": "RisuAI, RisuAI Proxy, RisuAI Custom Endpoint, {appName} RisuAI, KI-Charakter-Chat, Autofill Request URL, RisuAI OpenAI-kompatibel"
+        "DESCRIPTION": "RisuAI über das Plugin oder einen eigenen Eintrag in Custom Models mit {appName} verbinden. Mit vollständiger URL, Schlüssel, Modellname und den zwei nötigen Flags.",
+        "KEYWORDS": "RisuAI, RisuAI Proxy, RisuAI Custom Endpoint, {appName} RisuAI, KI-Charakter-Chat, RisuAI OpenAI-kompatibel"
       },
       "BADGE": "RisuAI",
       "TITLE": "RisuAI Integrationsanleitung",
-      "SUBTITLE": "Verbinden Sie {appName} mit RisuAI über die Option Custom Models in den Advanced Settings.",
+      "SUBTITLE": "{appName} über die Option Custom Models in den Advanced Settings mit RisuAI verbinden.",
       "INTRO_TITLE": "Was ist RisuAI?",
       "INTRO_DESC": "RisuAI ist ein local-first Frontend für Charakter-Chats im Browser oder auf dem Desktop. Es unterstützt jeden OpenAI-kompatiblen Endpunkt und speichert seine Konfiguration im Local Storage des Browsers.",
       "OVERVIEW": "Überblick",
@@ -2114,8 +2110,6 @@
       "STEP_5_DESC": "Fügen Sie Ihren API-Schlüssel von {appName} in das Feld Key/Password ein.",
       "STEP_6_TITLE": "Request Model ausfüllen",
       "STEP_6_DESC": "Tragen Sie den exakten Modellnamen von der Modellseite von {appName} in Request Model ein.",
-      "TS_1_DESC": "Autofill Request URL war beim Einfügen an, also hat RisuAI die URL umgeschrieben. Abwählen und erneut einfügen.",
-      "TS_2_DESC": "Ein RisuAI-Update kann Autofill Request URL stillschweigend wieder einschalten. Custom Models öffnen und prüfen, ob es aus ist.",
       "TS_3_DESC": "Vergewissern Sie sich, dass der Schlüssel in Key/Password steht und keine führenden oder abschließenden Leerzeichen enthält.",
       "CTA_TITLE": "Bereit zum Chatten?",
       "CTA_DESC": "API-Schlüssel von {appName} holen und RisuAI mit allen Modellen betreiben.",
@@ -2154,7 +2148,7 @@
       },
       "BADGE": "Chub / Venus",
       "TITLE": "Chub / Venus Integrationsanleitung",
-      "SUBTITLE": "Verbinden Sie {appName} mit Chub.ai (Venus) über die Option Reverse proxy im Secrets-Panel.",
+      "SUBTITLE": "{appName} über die Option Reverse proxy im Secrets-Panel mit Chub.ai (Venus) verbinden.",
       "INTRO_TITLE": "Was ist Chub / Venus?",
       "INTRO_DESC": "Chub.ai (früher Venus) ist eine browserbasierte Charakter-Chat-Plattform mit einer Bibliothek von 60.000 Charakteren. Sie verbindet sich über ihr Secrets-Panel mit OpenAI-kompatiblen Endpunkten.",
       "OVERVIEW": "Überblick",
@@ -2176,7 +2170,6 @@
       "STEP_6_DESC": "Zurück im Menü Configuration wählen, dann Prompt Structure.",
       "TS_1_DESC": "Die URL ist falsch. Sie muss die auf `/v1` endende Basis sein. Chub hängt `/models` selbst an, eine vollständige URL `/v1/chat/completions` wird also zu `/v1/chat/completions/models` und schlägt fehl.",
       "TS_2_DESC": "Die Proxy-Prüfung war nicht erfolgreich. Schritt 5 wiederholen und den grünen Zustand abwarten.",
-      "TS_3_DESC": "In Prompt Structure ist die falsche API gewählt. Configuration, Prompt Structure öffnen und die API-Auswahl auf OpenAI setzen.",
       "CTA_TITLE": "Bereit zum Chatten?",
       "CTA_DESC": "API-Schlüssel von {appName} holen und Chub / Venus mit allen Modellen betreiben.",
       "CTA_SIGNUP": "Registrieren",
@@ -2238,13 +2231,13 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChat mit kostenloser OpenAI-kompatibler API einrichten | {appName}",
-        "DESCRIPTION": "Verbinde LobeChat mit {appName} per Add Custom Provider oder Docker-Variablen fürs Self-Hosting. Ein OpenAI-kompatibler Schlüssel für alle Modelle, auch kostenlose.",
-        "KEYWORDS": "LobeChat, LobeChat eigener Anbieter, {appName} LobeChat, Open-Source-Web-Chat"
+        "TITLE": "LobeChat (LobeHub) mit kostenloser OpenAI-kompatibler API einrichten | {appName}",
+        "DESCRIPTION": "Verbinde LobeHub (LobeChat) mit {appName} per Add custom provider oder Docker-Variablen fürs Self-Hosting. Ein OpenAI-kompatibler Schlüssel für alle Modelle, auch kostenlose.",
+        "KEYWORDS": "LobeChat, LobeHub, LobeChat eigener Anbieter, {appName} LobeChat, Open-Source-Web-Chat"
       },
-      "BADGE": "LobeChat",
-      "TITLE": "LobeChat Integrationsleitfaden",
-      "SUBTITLE": "Verbinde {appName} mit LobeChat über einen eigenen Anbieter oder Docker-Umgebungsvariablen.",
+      "BADGE": "LobeHub",
+      "TITLE": "LobeChat (LobeHub) Integrationsleitfaden",
+      "SUBTITLE": "Verbinde {appName} mit LobeHub, früher LobeChat, über einen eigenen Anbieter oder Docker-Umgebungsvariablen.",
       "OVERVIEW_DESC": "LobeChat heißt jetzt LobeHub. LobeHub unterstützt jeden OpenAI-kompatiblen Host über Umgebungsvariablen oder Add custom provider. Zusammen mit {appName} ergibt das einen lokalen Web-Client.",
       "STEP_1_TITLE": "Settings, dann Provider öffnen",
       "STEP_1_DESC": "Klicke auf das Plus neben der Provider-Suche (Add custom provider) und fülle das Formular aus. Wähle bei Request format OpenAI.",
@@ -2260,7 +2253,7 @@
     "ANYTHINGLLM": {
       "META": {
         "TITLE": "AnythingLLM mit kostenloser OpenAI-kompatibler API einrichten | {appName}",
-        "DESCRIPTION": "Verbinde AnythingLLM mit {appName} als Generic-OpenAI-Anbieter. Modell eintragen, Kontextfenster setzen, speichern. Kostenlose Modelle inklusive.",
+        "DESCRIPTION": "Verbinde AnythingLLM mit {appName} als Generic-OpenAI-Anbieter. Modell auswählen, Kontextfenster setzen, speichern. Kostenlose Modelle inklusive.",
         "KEYWORDS": "AnythingLLM, AnythingLLM Generic OpenAI, {appName} AnythingLLM, selbst gehostetes RAG"
       },
       "BADGE": "AnythingLLM",
@@ -2320,7 +2313,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAI mit kostenloser OpenAI-kompatibler API einrichten | {appName}",
-        "DESCRIPTION": "Verbinde BoltAI unter macOS als OpenAI-kompatiblen Server mit {appName}. URL, Schlüssel, Modell-ID und Kontextlänge eintragen, chatten. Kostenlose Modelle inklusive.",
+        "DESCRIPTION": "Verbinde BoltAI unter Mac oder Windows als OpenAI-kompatiblen Server mit {appName}. URL und Schlüssel eintragen, Modelle auswählen, chatten. Kostenlose Modelle inklusive.",
         "KEYWORDS": "BoltAI, BoltAI OpenAI kompatibel, {appName} BoltAI, macOS KI-Assistent"
       },
       "BADGE": "BoltAI",
@@ -2425,7 +2418,7 @@
     "KILO_CODE": {
       "META": {
         "TITLE": "Kilo Code Einrichtungsleitfaden | {appName}",
-        "DESCRIPTION": "Verbinde Kilo Code in VSCode als OpenAI-kompatiblen Provider mit {appName}. Werte einfügen, Tool-Support anlassen und mit jedem Modell coden, gratis oder bezahlt.",
+        "DESCRIPTION": "Verbinde Kilo Code in VSCode als OpenAI-kompatiblen Provider mit {appName}. Werte einfügen, Modelle auswählen und damit coden, gratis oder bezahlt.",
         "KEYWORDS": "Kilo Code, Kilo Code Einrichtung, VSCode Coding-Agent, {appName} Kilo Code, benutzerdefinierter Anbieter, OpenAI-kompatibel"
       },
       "BADGE": "Kilo Code",
@@ -2490,13 +2483,13 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code mit {appName}: Gratis API einrichten",
-        "DESCRIPTION": "Roo Code mit kostenlosem API-Schlüssel nutzen. {appName} als OpenAI Compatible Anbieter hinzufügen, URL und Schlüssel einfügen, Modelle je Modus wählen.",
-        "KEYWORDS": "Roo Code, Roo Code Einrichtung, Multi-Agent VSCode, {appName} Roo Code, OpenAI Compatible, Coding-Agent"
+        "TITLE": "Roo Code (Zoo Code) mit {appName}: Gratis API einrichten",
+        "DESCRIPTION": "Roo Code ist eingestellt. Den Nachfolger Zoo Code mit {appName} als OpenAI Compatible Anbieter einrichten, URL und Schlüssel einfügen, Modelle wählen.",
+        "KEYWORDS": "Roo Code, Zoo Code, Roo Code Einrichtung, Multi-Agent VSCode, {appName} Roo Code, OpenAI Compatible, Coding-Agent"
       },
-      "BADGE": "Roo Code",
-      "TITLE": "Roo Code Einrichtungsleitfaden",
-      "SUBTITLE": "{appName} als OpenAI Compatible-Provider eintragen, und die Agentenrollen von Roo Code teilen sich eine Basis-URL.",
+      "BADGE": "Zoo Code",
+      "TITLE": "Roo Code (Zoo Code) Einrichtungsleitfaden",
+      "SUBTITLE": "Roo Code wurde im Mai 2026 eingestellt. {appName} im Nachfolger Zoo Code als OpenAI Compatible-Provider eintragen.",
       "OVERVIEW_DESC": "Roo Code wurde am 15. Mai 2026 eingestellt und ist nicht mehr im VSCode-Marketplace. Der Community-Fork Zoo Code hat dieselben Einstellungen, daher nutzt diese Anleitung Zoo Code. {appName} als OpenAI Compatible-Provider eintragen, und alle Modi teilen sich eine Basis-URL.",
       "STEP_1_TITLE": "Zoo Code installieren",
       "STEP_1_DESC": "Installiere die Zoo-Code-Erweiterung in VSCode und öffne das Panel. Wenn du Roo Code noch hast, exportiere dort deine Einstellungen und klicke auf dem Startbildschirm von Zoo Code auf Import Settings.",
@@ -2517,7 +2510,7 @@
       },
       "BADGE": "Continue.dev",
       "TITLE": "Continue.dev Einrichtungsleitfaden",
-      "SUBTITLE": "Einen Modelleintrag für {appName} in die config.yaml von Continue eintragen. Sie wird in VSCode und JetBrains ohne Neustart neu geladen.",
+      "SUBTITLE": "Einen Modelleintrag für {appName} in die config.yaml von Continue eintragen. Sie wird in VSCode und JetBrains ohne Neustart neu geladen. Continue wird nicht mehr gepflegt.",
       "OVERVIEW_DESC": "Continue nutzt eine versionierbare YAML-Konfiguration. Einen Modelleintrag für {appName} ergänzen, und Continue lädt ihn ohne Neustart neu.",
       "STEP_1_TITLE": "Die Continue-Konfiguration öffnen",
       "STEP_1_DESC": "~/.continue/config.yaml (macOS/Linux) oder %USERPROFILE%\\.continue\\config.yaml (Windows) bearbeiten. Falls nicht vorhanden, anlegen.",
@@ -2555,12 +2548,12 @@
     "NEVIKA": {
       "META": {
         "TITLE": "Nevika-Integrationsleitfaden | {appName}",
-        "DESCRIPTION": "Verbinde Nevika als eigenen Proxy für KI-Rollenspiele mit {appName}. Schlüssel auf der vorausgefüllten Setup-Seite einfügen, Modell wählen, auch kostenlose.",
+        "DESCRIPTION": "Verbinde Nevika als eigenen Proxy für KI-Rollenspiele mit {appName}. Basis-URL, Schlüssel und Modellnamen in den Chat-Einstellungen eintragen, auch kostenlose Modelle.",
         "KEYWORDS": "Nevika, Nevika Custom Proxy, Nevika API-Schlüssel, {appName} Nevika, KI-Rollenspiel, Charakter-Chat"
       },
       "BADGE": "Nevika",
       "TITLE": "Nevika-Integrationsleitfaden",
-      "SUBTITLE": "Verbinden Sie {appName} über die Custom-Proxy-Einstellungen mit Nevika.",
+      "SUBTITLE": "{appName} über die Custom-Proxy-Einstellungen mit Nevika verbinden.",
       "OVERVIEW_DESC": "Nevika ist eine AI-Rollenspielplattform mit Langzeitgedächtnis und tausenden Charakteren aus der Community. Sie akzeptiert jeden OpenAI-kompatiblen Endpunkt als eigenen Proxy. Eingetragen wird er in den Chat-Einstellungen eines beliebigen Chats.",
       "STEP_1_TITLE": "Holen Sie Ihren API-Schlüssel",
       "STEP_1_DESC": "Im Dashboard einen API-Schlüssel für {appName} erstellen und kopieren. Ihn geheim halten; wer den Schlüssel hat, kann das Guthaben ausgeben.",
@@ -2570,7 +2563,6 @@
       "STEP_3_DESC": "Diese Werte in die Felder Base URL und API-Key eintragen. Die Seite nevika.eu/tutorial/custom-proxy/unorouter ist nur ein Beispiel, ein Schlüssel lässt sich dort nicht eingeben.",
       "STEP_4_TITLE": "Modell eintragen und testen",
       "STEP_4_DESC": "Einen Modellnamen von unorouter.com/models in das Feld Modell kopieren und speichern. Dann zum Test eine Nachricht im Chat senden.",
-      "TS_1_DESC": "Bleibt die Modellliste leer, prüfen, ob die Basis-URL auf /v1 endet und der Schlüssel keine überflüssigen Leerzeichen enthält.",
       "TS_2_DESC": "Ein 401 heißt, der Schlüssel ist falsch oder widerrufen. Erzeugen Sie einen neuen Schlüssel und fügen Sie ihn erneut ein.",
       "GOTCHA_1": "Ein 404 bedeutet meist einen Tippfehler im Modellnamen, daher den Namen kopieren statt eintippen.",
       "GOTCHA_2": "Kostenlose Modelle werden geteilt und sind ratenbegrenzt, sie eignen sich also eher zum Testen als für lange Sitzungen. Bei einer wichtigen Geschichte auf ein kostenpflichtiges Modell wechseln.",
@@ -2625,7 +2617,7 @@
     "N8N": {
       "META": {
         "TITLE": "n8n Einrichtungsleitfaden | {appName}",
-        "DESCRIPTION": "Nutze {appName}-Modelle in n8n mit AI Agent und Basic LLM Chain. Base URL im OpenAI-Credential setzen und die Responses API abschalten, dann läuft jedes Modell.",
+        "DESCRIPTION": "Nutze {appName}-Modelle in n8n mit AI Agent und Basic LLM Chain. Base URL im OpenAI-Credential setzen, die Responses API abschalten und ein Modell wählen.",
         "KEYWORDS": "n8n, n8n OpenAI Base URL, n8n eigenes LLM, n8n AI Agent, n8n OpenAI-kompatibel, {appName} n8n"
       },
       "BADGE": "n8n",
@@ -6032,7 +6024,7 @@
       "META": {
         "TITLE": "Erste Schritte mit dem {appName}-Chat",
         "DESCRIPTION": "Starte dein erstes Rollenspiel: Loadout ausrüsten, Begrüßung wählen, Nachrichten senden, Alternativen swipen und Gespräche verzweigen.",
-        "KEYWORDS": "Rollenspiel-Chat starten, Begrüßungsauswahl, Swipes, Nachrichtenverzweigung, automatisch fortsetzen"
+        "KEYWORDS": "Rollenspiel-Chat starten, Begrüßungsauswahl, Swipes, Nachrichtenverzweigung, Szene fortsetzen"
       },
       "TITLE": "Erste Schritte",
       "SUBTITLE": "Loadouts, Begrüßungen, Swipes und Verzweigungen.",
@@ -6063,7 +6055,7 @@
       "ALT_EDITOR": "Charakter-Editor mit Feldern für Name, Beschreibung, Persönlichkeit, Szenario und erste Nachricht",
       "META": {
         "TITLE": "Charakterkarten in {appName}",
-        "DESCRIPTION": "Charakterkarten erstellen, importieren und exportieren: Felder, Avatare, Prompt-Overrides, PNG- und CHARX-Import sowie vier Exportformate.",
+        "DESCRIPTION": "Charakterkarten erstellen, importieren und exportieren: Felder, Avatare, zusätzliche Prompts, PNG- und CHARX-Import sowie drei Exportformate.",
         "KEYWORDS": "Charakterkarte, PNG-Karte importieren, charx, Charakter-Editor, SillyTavern-Karte, Charakter exportieren"
       },
       "TITLE": "Charaktere",
@@ -6086,7 +6078,7 @@
       "F_EXAMPLES_DESC": "Beispieldialoge, die zu Few-Shot-Zügen geparst werden und die Stimme des Charakters vermitteln.",
       "F_AVATAR": "Avatar & Hintergrund",
       "F_AVATAR_DESC": "Bilder für die Chat-Oberfläche. Der Avatar kann auch als Referenz in die Bildgenerierung einfließen.",
-      "H_PROMPT_FIELDS": "Prompt-Overrides",
+      "H_PROMPT_FIELDS": "Zusätzliche Prompts",
       "P_PROMPT_FIELDS_1": "Zwei erweiterte Felder ergänzen Prompts nur für diesen Charakter. Der System-Prompt wird zusätzlich zum Haupt-Prompt des Presets gesendet. Ein Eintrag unter System-Prompt überschreiben in den Konversationseinstellungen ersetzt ihn. Anweisungen nach dem Verlauf landen hinter dem Verlauf, wo sie am stärksten wirken. Ein importiertes Preset aus SillyTavern oder RisuAI mit eigener Prompt-Reihenfolge übergeht beide Felder, bis du ihre Blöcke in seiner Prompt-Vorlage ergänzt.",
       "P_PROMPT_FIELDS_2": "Beide leer lassen, sofern die Karte keine besondere Steuerung braucht. Prompts auf Preset-Ebene decken den Normalfall ab.",
       "H_BEHAVIOR": "Verhaltenseinstellungen",
@@ -6108,7 +6100,7 @@
       "ALT_EDITOR": "Persona-Editor mit Anzeigetitel, Name, Beschreibung, Persönlichkeit, Avatar und Standard-Persona-Schalter",
       "META": {
         "TITLE": "Personas in {appName}",
-        "DESCRIPTION": "Erstelle die Persona, die du in {appName} spielst: Name, Beschreibung, Avatar und Titel, Standard-Persona für neue Chats und Import aus anderen Rollenspiel-Apps.",
+        "DESCRIPTION": "Erstelle die Persona, die du in {appName} spielst: Name, Beschreibung, Avatar und Titel, mehrere Personas in einem Chat sowie Import und Export als JSON.",
         "KEYWORDS": "Persona, Nutzeridentität, Rollenspiel-Persona, Standard-Persona"
       },
       "TITLE": "Personas",
@@ -6243,7 +6235,7 @@
     "GROUP_CHATS": {
       "META": {
         "TITLE": "Gruppenchats in {appName}",
-        "DESCRIPTION": "Mehrere Charaktere in einem {appName}-Chat: Sprecherwechsel nach Namensnennung und Gesprächigkeit, Prompt-Gating pro Charakter spart Tokens, Tipps für Erzähler.",
+        "DESCRIPTION": "Mehrere Charaktere in einem {appName}-Chat: wer nach Namensnennung oder per Zufall antwortet, eine Charakterkarte pro Anfrage spart Tokens, Tipps für Erzähler.",
         "KEYWORDS": "Gruppenchat, mehrere Charaktere, Sprecherrotation, Zugreihenfolge"
       },
       "TITLE": "Gruppenchats",
@@ -6262,8 +6254,8 @@
     "MULTIPLAYER": {
       "META": {
         "TITLE": "Mehrspieler-Räume in {appName}",
-        "DESCRIPTION": "Rollenspiel-Chat mit Freunden in {appName}: Peer-to-Peer-Raum öffnen, Link teilen, Gäste zulassen, abwechselnd spielen. Gäste brauchen weder Konto noch Schlüssel.",
-        "KEYWORDS": "Mehrspieler-Rollenspiel, geteilter KI-Chat, Peer-to-Peer-RP, Gruppen-Rollenspielraum, gemeinsamer KI-Chat"
+        "DESCRIPTION": "Rollenspiel-Chat mit Freunden in {appName}: Raum öffnen, Link teilen, Gäste zulassen, abwechselnd spielen. Gäste brauchen weder Konto noch Schlüssel.",
+        "KEYWORDS": "Mehrspieler-Rollenspiel, geteilter KI-Chat, Gruppen-Rollenspielraum, gemeinsamer KI-Chat"
       },
       "TITLE": "Mehrspieler-Räume",
       "SUBTITLE": "Eine Szene, mehrere Leute an der Tastatur.",
@@ -6296,7 +6288,7 @@
         "KEYWORDS": "CBS-Makros, Curly Braced Syntax, setvar getvar, random pick roll, Makro-Blöcke"
       },
       "TITLE": "Makros (CBS)",
-      "SUBTITLE": "Skripting mit geschweiften Klammern in jedem Prompt-Text.",
+      "SUBTITLE": "Skripting mit geschweiften Klammern in Charakteren, Lorebooks, Presets und Chat-Text.",
       "H_SYNTAX": "Syntax",
       "P_SYNTAX_1": "Makros sind Token in doppelten geschweiften Klammern, die zur Anfragezeit expandiert werden. Sie funktionieren in Charakterfeldern, Lorebook-Einträgen, Presets, Begrüßungen und Chat-Text, und sie lassen sich verschachteln.",
       "P_SYNTAX_2": "Argumente werden mit doppelten Doppelpunkten getrennt. Unbekannte Makros bleiben unverändert im Text stehen, statt einen Fehler zu erzeugen. Ein Tippfehler zerstört also nie eine Anfrage, aber das Modell sieht ihn.",
@@ -6325,8 +6317,8 @@
     "REGEX_SCRIPTS": {
       "META": {
         "TITLE": "Regex-Skripte in {appName}",
-        "DESCRIPTION": "Regex-Skripte im {appName}-Chat: Suchen und Ersetzen in Eingabe, Ausgabe, Prompt und Anzeige, mit Reihenfolge-Tags, Aktionsdirektiven und SillyTavern-Import.",
-        "KEYWORDS": "Regex-Skripte, customscript, editdisplay, editoutput, Texttransformationen"
+        "DESCRIPTION": "Regex-Skripte im {appName}-Chat: Suchen und Ersetzen in Eingabe, Ausgabe und Prompt, mit Reihenfolge-Tags, Aktionsdirektiven und SillyTavern-Import.",
+        "KEYWORDS": "Regex-Skripte, customscript, editinput, editoutput, Texttransformationen"
       },
       "TITLE": "Regex-Skripte",
       "SUBTITLE": "Automatisches Suchen und Ersetzen in Nachrichten und Antworten.",
@@ -6491,7 +6483,7 @@
     "PLUGINS": {
       "META": {
         "TITLE": "JavaScript-Plugins in {appName}",
-        "DESCRIPTION": "Sandbox-Plugins in JavaScript für den {appName}-Chat: Hooks rund um jede Nachricht, die uno API zum Lesen und Schreiben des Chats, Support für JanitorAI-Skripte.",
+        "DESCRIPTION": "Sandbox-Plugins in JavaScript für den {appName}-Chat: Hooks rund um jede Nachricht, die uno API für Tokens, Hashes und Webanfragen, Support für JanitorAI-Skripte.",
         "KEYWORDS": "javascript plugins, janitorai skripte, chat automatisierung, sandbox"
       },
       "TITLE": "Plugins",
@@ -6518,7 +6510,7 @@
     "MEMORY_AND_CONTEXT": {
       "META": {
         "TITLE": "Gedächtnis, Abruf und Websuche in {appName}",
-        "DESCRIPTION": "So bleiben lange Rollenspiele in {appName} stimmig: laufende Zusammenfassungen über das Kontextfenster hinaus, Abruf älterer Momente, optionale Websuche pro Chat.",
+        "DESCRIPTION": "So bleiben lange Rollenspiele in {appName} stimmig: laufende Zusammenfassungen über das Kontextfenster hinaus, Abruf von Lorebook-Einträgen, optionale Websuche pro Chat.",
         "KEYWORDS": "Chat-Gedächtnis, fortlaufende Zusammenfassung, semantischer Abruf, Embeddings, Websuche"
       },
       "TITLE": "Gedächtnis & Kontext",
@@ -6592,8 +6584,8 @@
     "DATA": {
       "META": {
         "TITLE": "Daten, Export und Inspektion in {appName}",
-        "DESCRIPTION": "Exportiere {appName}-Chats und Charaktere in gängigen Formaten, prüfe jede Anfrage per Log und kostenlosem Testlauf, durchsuche die lokale Chat-Datenbank im Studio.",
-        "KEYWORDS": "Chat exportieren, SillyTavern JSONL, Anfrageprotokoll, Probelauf, lokale Datenbank, Datenportabilität"
+        "DESCRIPTION": "Exportiere {appName}-Chats und Charaktere in gängigen Formaten, prüfe jede Anfrage im Anfrageprotokoll und sichere die lokale Chat-Datenbank als eine Datei.",
+        "KEYWORDS": "Chat exportieren, SillyTavern JSONL, Anfrageprotokoll, lokale Datenbank, Datenportabilität"
       },
       "TITLE": "Deine Daten",
       "SUBTITLE": "Alles liegt lokal. Überallhin mitnehmen, alles einsehen.",
@@ -6666,7 +6658,7 @@
         "KEYWORDS": "Chat sichern, Backup wiederherstellen, lokale Datenbank, Bilder exportieren, Gerät wechseln, SQLite Backup"
       },
       "TITLE": "Sichern & Wiederherstellen",
-      "SUBTITLE": "Eine Datei enthält alles, Bilder inklusive.",
+      "SUBTITLE": "Eine Datei enthält alle Chat-Daten, Bilder inklusive.",
       "H_BACKUP": "Backup erstellen",
       "P_WHY": "Deine Chats liegen nur in diesem Browser. Wir haben keine Kopie, also wird nichts wiederhergestellt, wenn der Speicher geleert wird oder das Gerät ausfällt.",
       "P_BACKUP_1": "Öffne im Chat das Aktionsmenü (oben rechts), dann Werkzeuge, dann Datenbank.",
@@ -7035,7 +7027,7 @@
       "R_400_MEANING": "Ungültige Anfrage: falscher Parameter oder ein von der Moderation blockierter Prompt.",
       "R_400_ACTION": "Die Anfrage korrigieren. Unverändert erneut gesendet scheitert sie wieder.",
       "R_401_MEANING": "Fehlender, ungültiger, abgelaufener oder deaktivierter Schlüssel.",
-      "R_401_ACTION": "Den Header Authorization und die Tokens page prüfen.",
+      "R_401_ACTION": "Den Header Authorization und die Seite API-Schlüssel prüfen.",
       "R_402_MEANING": "Das eigene Ausgabenlimit dieses Schlüssels ist erschöpft, oder sein Preislimit liegt unter den Preisen aller verfügbaren Anbieter.",
       "R_402_ACTION": "Erhöhe das Limit des Schlüssels oder erstelle einen neuen Schlüssel.",
       "R_403_MEANING": "Guthaben leer, Modell für diesen Schlüssel nicht erlaubt, IP nicht auf der Freigabeliste oder ein Anbieter braucht deine Einwilligung.",
@@ -7203,7 +7195,7 @@
         "KEYWORDS": "Einwilligung, DSGVO, Drittlandübermittlung, Modelltraining, Widerspruch, consent_required"
       },
       "TITLE": "Einwilligungen für Modellanbieter",
-      "SUBTITLE": "Warum manche Anbieter Ihre Einwilligung brauchen, wie Sie sie erteilen oder widerrufen und wie API-Clients den Einwilligungsfehler behandeln.",
+      "SUBTITLE": "Warum manche Anbieter eine Einwilligung brauchen, wie sie erteilt oder widerrufen wird und wie API-Clients den Einwilligungsfehler behandeln.",
       "H_WHY": "Warum eine Einwilligung nötig ist",
       "P_WHY_1": "Einige Anbieter hinter den Modellen auf {appName} nutzen Ihre Eingaben für eigene Zwecke, etwa um sie zu speichern oder ihre eigenen Modelle damit zu trainieren. Andere haben nicht veröffentlicht, wie sie mit Eingaben umgehen. {appName} behandelt sie genauso, weil eine solche Nutzung nicht ausgeschlossen werden kann.",
       "P_WHY_2": "Sitzt ein solcher Anbieter in einem Land ohne angemessenes Datenschutzniveau, gelangen Ihre Eingaben erst dorthin, nachdem Sie diesem Anbieter einmal eingewilligt haben (Art. 49 Abs. 1 lit. a DSGVO). Die Einwilligung nennt den Anbieter und sein Land und gilt für alle Modelle, die dieser Anbieter bereitstellt.",
@@ -7244,7 +7236,7 @@
         "KEYWORDS": "Partnerprogramm, Affiliate-Programm, Empfehlung, Provision, Creem, Auszahlung"
       },
       "TITLE": "Partnerprogramm",
-      "SUBTITLE": "Verdiene Geld, wenn die Leute, die du mitbringst, aufladen.",
+      "SUBTITLE": "Geld verdienen, wenn mitgebrachte Leute aufladen.",
       "P_INTRO": "Verdiene 20 % in bar an jeder Aufladung von Leuten, die du zu {appName} bringst, und zwar so lange sie bleiben. Creem betreibt das Programm und zahlt dich auf dein Bankkonto oder in USDC aus.",
       "H_HOW_TO_JOIN": "So machst du mit",
       "STEP_1_PRE": "Bewirb dich auf der ",

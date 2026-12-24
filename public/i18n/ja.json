@@ -1579,7 +1579,7 @@
     "PATH_ROLEPLAY_TITLE": "キャラクター＆フィクションクライアント",
     "PATH_ROLEPLAY_DESC": "SillyTavern、Janitor.AI、Chub、RisuAI。",
     "PATH_CODING_TITLE": "コーディングエージェント",
-    "PATH_CODING_DESC": "OpenCode、Cline、Roo Code、Kilo Code、Zed など。",
+    "PATH_CODING_DESC": "OpenCode、Cline、Kilo Code、Zed、GitHub Copilot など。",
     "PATH_GENERAL_TITLE": "チャットクライアント",
     "PATH_GENERAL_DESC": "デスクトップアプリ、Web UI、汎用の OpenAI 互換クライアント。",
     "GUIDE_COUNT_ONE": "{count} 件のガイド",
@@ -1590,7 +1590,7 @@
     "FALLBACK_MODELS": "モデルを見る",
     "FALLBACK_DISCORD": "Discord で質問する",
     "PATH_CLI_TITLE": "CLIツール",
-    "PATH_CLI_DESC": "Aider、Codex、Gemini CLI、OpenClaw、ターミナルエージェント。"
+    "PATH_CLI_DESC": "Claude Code、Codex、Gemini CLI、OpenClaw、ターミナルエージェント。"
   },
   "DOCS_SIDEBAR": {
     "TITLE": "ドキュメント",
@@ -1626,7 +1626,7 @@
       "API_KEY_LABEL": "APIキー",
       "STEPS": "ステップごとの設定",
       "COMPATIBILITY": "互換性",
-      "RECOMMENDED_MODELS_DESC": "ここで動作する無料モデルです。任意のモデルIDをクライアントに貼り付けてください。",
+      "RECOMMENDED_MODELS_DESC": "ここで動作する無料モデルです。ほとんどはモデルごとに1分あたり1リクエストまでで、コーディングエージェントはすぐに上限に達します。任意のモデルIDをクライアントに貼り付けてください。",
       "GOTCHAS": "注意点",
       "TOC_OVERVIEW": "概要",
       "TOC_QUICK_CONFIG": "クイック設定",
@@ -1707,11 +1707,11 @@
       "META": {
         "TITLE": "Claude Code 連携 {appName}",
         "DESCRIPTION": "Windows、macOS、Linux の Claude Code を {appName} に接続。Anthropic のベース URL とキーを設定、/model で切替。デスクトップ版も。",
-        "KEYWORDS": "Claude Code, Anthropic API, Claude Code 設定, Cursor AI, {appName} Claude, Anthropic 代替"
+        "KEYWORDS": "Claude Code, Anthropic API, Claude Code 設定, {appName} Claude, Anthropic 代替"
       },
       "BADGE": "Claude Code",
       "TITLE": "Claude Code 連携",
-      "SUBTITLE": "Claude Code、Cursor、VS Code 拡張機能、その他 Anthropic 互換クライアントを {appName} に向けると、すべてのモデルに到達できます。",
+      "SUBTITLE": "Claude Code やその他の Anthropic 互換クライアントを {appName} に向けると、すべてのモデルに到達できます。",
       "CTA_TITLE": "はじめる",
       "CTA_DESC": "APIキーを取得して、Claude Code で {appName} を使います。",
       "CTA_SIGNUP": "APIキーに登録",
@@ -1942,7 +1942,6 @@
       "STEP_6_TITLE": "接続してモデルを選択",
       "STEP_6_DESC": "Connect をクリックし、Available Models からモデルを選びます。一覧は {appName} から取得されます。",
       "TS_1_DESC": "URL に `/chat/completions` を付けています。削除してください。ベースURLは `/v1` で終わる必要があります。",
-      "TS_2_DESC": "接続に失敗しています。ベースURLを再確認し、Bypass API Status Check を有効にしてください。",
       "TS_3_DESC": "キーが期限切れか入力ミスです。{appName} のダッシュボードで新しいキーを生成し、前後に空白を入れずに貼り付けてください。",
       "CTA_TITLE": "チャットの準備はできましたか",
       "CTA_DESC": "{appName} のAPIキーを取得して、SillyTavern からすべてのモデルを使いましょう。",
@@ -2010,11 +2009,9 @@
       "TITLE": "Janitor AIプロキシ設定：無料のURLとモデル",
       "SUBTITLE": "{appName} を無料のカスタムプロキシとして Janitor.AI に接続します。無料モデルと、Settings パネルが求める正確な URL 形式を紹介します。",
       "INTRO_TITLE": "Janitor.AI とは",
-      "INTRO_DESC": "Janitor.AI は、OpenAI 互換のプロキシなら何でも使えるブラウザ型のキャラクターチャットです。{appName} は API Settings パネルから追加でき、無料モデルに加えて、同じキーで有料モデルも使えます。",
       "OVERVIEW": "概要",
       "OVERVIEW_DESC": "Janitor.AI はプロキシをフルパスの `/v1/chat/completions` URL で呼び出します。そのURL、APIキー、モデル名を貼り付けて Save を押し、ブラウザをハードリロードして設定を有効化します。",
       "QUICK_CONFIG": "クイック設定",
-      "QUICK_CONFIG_DESC": "この3つの値を Add Configuration パネルにコピーします。",
       "STEPS": "手順ごとのセットアップ",
       "STEP_1_TITLE": "Settings パネルを開く",
       "STEP_1_DESC": "任意のチャットを開き、右上のメニューボタン（三本線）をクリックして Settings を選びます。",
@@ -2028,7 +2025,6 @@
       "STEP_5_DESC": "設定を確定します。",
       "STEP_6_TITLE": "ブラウザをハードリロード",
       "STEP_6_DESC": "Ctrl+Shift+R または Cmd+Shift+R を押します。完全な再読み込み後にのみプロキシが有効になります。",
-      "TS_1_DESC": "そのバナーは {appName} ではなく Janitor 組み込みのプランのものです。モデルのドロップダウンでチャットを自分のプロキシ設定に切り替えてください。",
       "TS_2_DESC": "ハードリロードしていません。Ctrl+Shift+R または Cmd+Shift+R を押して再試行してください。",
       "TS_3_DESC": "Proxy URL の末尾に `/v1/chat/completions` が付いていません。設定を再度開き、完全な URL を貼り付けてください。",
       "CTA_TITLE": "チャットの準備はできましたか",
@@ -2091,8 +2087,8 @@
     "RISUAI": {
       "META": {
         "TITLE": "RisuAI 連携ガイド | {appName}",
-        "DESCRIPTION": "RisuAI を Custom Models で {appName} に接続。最も多いつまずき、Autofill Request URL のチェック解除も解説。",
-        "KEYWORDS": "RisuAI, RisuAI プロキシ, RisuAI カスタムエンドポイント, {appName} RisuAI, AIキャラクターチャット, Autofill Request URL, RisuAI OpenAI互換"
+        "DESCRIPTION": "RisuAI をプラグインまたは Custom Models の項目で {appName} に接続。完全な URL、キー、モデル名、オンにする2つのフラグを解説。",
+        "KEYWORDS": "RisuAI, RisuAI プロキシ, RisuAI カスタムエンドポイント, {appName} RisuAI, AIキャラクターチャット, RisuAI OpenAI互換"
       },
       "BADGE": "RisuAI",
       "TITLE": "RisuAI 連携ガイド",
@@ -2114,8 +2110,6 @@
       "STEP_5_DESC": "{appName} の API キーを Key/Password 欄に貼り付けます。",
       "STEP_6_TITLE": "Request Model を入力する",
       "STEP_6_DESC": "{appName} のモデルページに記載されている正確なモデル名を Request Model に入力します。",
-      "TS_1_DESC": "貼り付け時に Autofill Request URL がオンだったため、RisuAI がURLを書き換えました。オフにして貼り付け直してください。",
-      "TS_2_DESC": "RisuAI の更新で Autofill Request URL が黙って再び有効になることがあります。Custom Models を開いてオフであることを確認してください。",
       "TS_3_DESC": "キーが Key/Password に入力されていること、前後に空白が入っていないことを確認してください。",
       "CTA_TITLE": "チャットの準備はできましたか",
       "CTA_DESC": "{appName} のAPIキーを取得して、RisuAI からすべてのモデルを使いましょう。",
@@ -2176,7 +2170,6 @@
       "STEP_6_DESC": "ハンバーガーメニューに戻り、Configuration、続いて Prompt Structure を選びます。",
       "TS_1_DESC": "URL が誤っています。`/v1` で終わるベースである必要があります。Chub が `/models` を自分で付けるため、フルの `/v1/chat/completions` URL は `/v1/chat/completions/models` になり失敗します。",
       "TS_2_DESC": "プロキシチェックが通っていません。手順5をやり直し、緑の状態になるまで待ってください。",
-      "TS_3_DESC": "Prompt Structure で選ばれている API が誤っています。Configuration、Prompt Structure を開き、API のドロップダウンを OpenAI にしてください。",
       "CTA_TITLE": "チャットの準備はできましたか",
       "CTA_DESC": "{appName} のAPIキーを取得して、Chub / Venus からすべてのモデルを使いましょう。",
       "CTA_SIGNUP": "サインアップ",
@@ -2238,13 +2231,13 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChatの設定：無料のOpenAI互換API | {appName}",
-        "DESCRIPTION": "Add Custom Provider かセルフホスト用 Docker 環境変数で LobeChat を {appName} に接続。OpenAI 互換キー1つで全モデル、無料モデルも。",
-        "KEYWORDS": "LobeChat, LobeChat カスタムプロバイダー, {appName} LobeChat, オープンソース Web チャット"
+        "TITLE": "LobeChat (LobeHub)の設定：無料のOpenAI互換API | {appName}",
+        "DESCRIPTION": "Add custom provider かセルフホスト用 Docker 環境変数で LobeHub (LobeChat) を {appName} に接続。OpenAI 互換キー1つで全モデル、無料モデルも。",
+        "KEYWORDS": "LobeChat, LobeHub, LobeChat カスタムプロバイダー, {appName} LobeChat, オープンソース Web チャット"
       },
-      "BADGE": "LobeChat",
-      "TITLE": "LobeChat 連携ガイド",
-      "SUBTITLE": "カスタムプロバイダーまたは Docker 環境変数で {appName} を LobeChat に接続します。",
+      "BADGE": "LobeHub",
+      "TITLE": "LobeChat (LobeHub) 連携ガイド",
+      "SUBTITLE": "カスタムプロバイダーまたは Docker 環境変数で {appName} を LobeHub（旧 LobeChat）に接続します。",
       "OVERVIEW_DESC": "LobeChat は現在 LobeHub という名前です。LobeHub は環境変数または Add custom provider を通じて任意のOpenAI互換ホストに対応します。{appName} と組み合わせてローカルのウェブクライアントとして使えます。",
       "STEP_1_TITLE": "Settings、次に Provider を開く",
       "STEP_1_DESC": "プロバイダー検索の横にあるプラスアイコン（Add custom provider）をクリックしてフォームを入力します。Request format は OpenAI を選びます。",
@@ -2260,7 +2253,7 @@
     "ANYTHINGLLM": {
       "META": {
         "TITLE": "AnythingLLMの設定：無料のOpenAI互換API | {appName}",
-        "DESCRIPTION": "AnythingLLM を Generic OpenAI プロバイダーとして {appName} に接続。モデルとコンテキスト長を設定して保存。無料モデルも使えます。",
+        "DESCRIPTION": "AnythingLLM を Generic OpenAI プロバイダーとして {appName} に接続。モデルを選び、コンテキスト長を設定して保存。無料モデルも使えます。",
         "KEYWORDS": "AnythingLLM, AnythingLLM Generic OpenAI, {appName} AnythingLLM, セルフホスト型 RAG"
       },
       "BADGE": "AnythingLLM",
@@ -2320,7 +2313,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAIの設定：無料のOpenAI互換API | {appName}",
-        "DESCRIPTION": "macOS の BoltAI を OpenAI 互換サーバーとして {appName} に接続。URL、キー、モデル ID、コンテキスト長を入力してチャット。無料モデルも使えます。",
+        "DESCRIPTION": "Mac または Windows の BoltAI を OpenAI 互換サーバーとして {appName} に接続。URL とキーを入力し、モデルを選んでチャット。無料モデルも使えます。",
         "KEYWORDS": "BoltAI, BoltAI OpenAI 互換, {appName} BoltAI, macOS AI アシスタント"
       },
       "BADGE": "BoltAI",
@@ -2425,7 +2418,7 @@
     "KILO_CODE": {
       "META": {
         "TITLE": "Kilo Code セットアップガイド | {appName}",
-        "DESCRIPTION": "VSCode の Kilo Code を OpenAI 互換プロバイダーで {appName} に接続。値を貼り、ツール対応はオンのまま、無料でも有料でも好きなモデルでコーディング。",
+        "DESCRIPTION": "VSCode の Kilo Code を OpenAI 互換プロバイダーで {appName} に接続。値を貼り、モデルを選べば、無料でも有料でも好きなモデルでコーディング。",
         "KEYWORDS": "Kilo Code, Kilo Code セットアップ, VSCode コーディングエージェント, {appName} Kilo Code, カスタムプロバイダー, OpenAI 互換"
       },
       "BADGE": "Kilo Code",
@@ -2490,13 +2483,13 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code×{appName}：無料APIの設定",
-        "DESCRIPTION": "無料のAPIキーでRoo Codeを使えます。{appName}をOpenAI Compatibleプロバイダーとして追加し、ベースURLとキーを貼り付ければ、すべてのモードで無料または有料のモデルを選べます。",
-        "KEYWORDS": "Roo Code, Roo Code セットアップ, マルチエージェント VSCode, {appName} Roo Code, OpenAI Compatible, コーディングエージェント"
+        "TITLE": "Roo Code (Zoo Code)×{appName}：無料APIの設定",
+        "DESCRIPTION": "Roo Codeは提供を終了しました。後継のZoo Codeに{appName}をOpenAI Compatibleプロバイダーとして追加し、ベースURLとキーを貼り付けて、無料または有料のモデルを選べます。",
+        "KEYWORDS": "Roo Code, Zoo Code, Roo Code セットアップ, マルチエージェント VSCode, {appName} Roo Code, OpenAI Compatible, コーディングエージェント"
       },
-      "BADGE": "Roo Code",
-      "TITLE": "Roo Code セットアップガイド",
-      "SUBTITLE": "{appName} を OpenAI Compatible プロバイダーとして追加すると、Roo Code のエージェントロールが1つのベースURLを共有します。",
+      "BADGE": "Zoo Code",
+      "TITLE": "Roo Code (Zoo Code) セットアップガイド",
+      "SUBTITLE": "Roo Code は2026年5月に提供を終了しました。後継の Zoo Code に {appName} を OpenAI Compatible プロバイダーとして追加します。",
       "OVERVIEW_DESC": "Roo Code は2026年5月15日に提供を終了し、VSCode マーケットプレイスにはもうありません。コミュニティによるフォークの Zoo Code は設定項目が同じなので、このガイドでは Zoo Code を使います。{appName} を OpenAI Compatible プロバイダーとして追加すると、すべてのモードが1つのベースURLを共有します。",
       "STEP_1_TITLE": "Zoo Code をインストールする",
       "STEP_1_DESC": "VSCode に Zoo Code 拡張機能をインストールし、パネルを開きます。Roo Code がまだ入っている場合は、そちらで設定をエクスポートし、Zoo Code の開始画面で Import Settings をクリックします。",
@@ -2517,7 +2510,7 @@
       },
       "BADGE": "Continue.dev",
       "TITLE": "Continue.dev セットアップガイド",
-      "SUBTITLE": "Continue の config.yaml に {appName} のモデルエントリを追加します。VSCode と JetBrains の両方でホットリロードされます。",
+      "SUBTITLE": "Continue の config.yaml に {appName} のモデルエントリを追加します。VSCode と JetBrains の両方でホットリロードされます。Continue のメンテナンスは終了しています。",
       "OVERVIEW_DESC": "Continue はバージョン管理可能な yaml 設定を使います。{appName} のモデルエントリを追加すると、Continue がホットリロードします。",
       "STEP_1_TITLE": "Continue の設定を開く",
       "STEP_1_DESC": "~/.continue/config.yaml（macOS/Linux）または %USERPROFILE%\\.continue\\config.yaml（Windows）を編集します。なければ作成してください。",
@@ -2555,7 +2548,7 @@
     "NEVIKA": {
       "META": {
         "TITLE": "Nevika 連携ガイド | {appName}",
-        "DESCRIPTION": "AI ロールプレイ用に Nevika をカスタムプロキシとして {appName} に接続。入力済みの設定ページにキーを貼り付け、一覧からモデルを選ぶだけ。無料モデルも使えます。",
+        "DESCRIPTION": "AI ロールプレイ用に Nevika をカスタムプロキシとして {appName} に接続。チャット設定にベース URL、キー、モデル名を入力するだけ。無料モデルも使えます。",
         "KEYWORDS": "Nevika, Nevika カスタムプロキシ, Nevika APIキー, {appName} Nevika, AIロールプレイ, キャラクターチャット"
       },
       "BADGE": "Nevika",
@@ -2570,7 +2563,6 @@
       "STEP_3_DESC": "次の値を Base URL 欄と API-Key 欄に入力します。nevika.eu/tutorial/custom-proxy/unorouter のページは見本なので、キーは入力できません。",
       "STEP_4_TITLE": "モデルを入力してテストする",
       "STEP_4_DESC": "unorouter.com/models からモデル名をコピーして Model 欄に貼り付け、保存します。その後、チャットでメッセージを送って動作を確認します。",
-      "TS_1_DESC": "モデル一覧が空のままなら、ベースURLが /v1 で終わっているか、キーに余分な空白がないか確認してください。",
       "TS_2_DESC": "401 はキーが誤っているか失効していることを意味します。新しいキーを発行して貼り直してください。",
       "GOTCHA_1": "404 の多くはモデル名の入力ミスです。手入力せずコピーしてください。",
       "GOTCHA_2": "無料モデルは共有かつレート制限があるため、長いセッションよりテスト向きです。物語が大事な場面では有料モデルに切り替えてください。",
@@ -2625,7 +2617,7 @@
     "N8N": {
       "META": {
         "TITLE": "n8n セットアップガイド | {appName}",
-        "DESCRIPTION": "n8n の AI Agent と Basic LLM Chain で {appName} を利用。OpenAI 認証情報に Base URL を設定し、Responses API はオフに。",
+        "DESCRIPTION": "n8n の AI Agent と Basic LLM Chain で {appName} を利用。OpenAI 認証情報に Base URL を設定し、Responses API をオフにしてモデルを選択。",
         "KEYWORDS": "n8n, n8n OpenAI ベース URL, n8n カスタム LLM, n8n AI Agent, n8n OpenAI 互換, {appName} n8n"
       },
       "BADGE": "n8n",
@@ -6032,7 +6024,7 @@
       "META": {
         "TITLE": "{appName} チャットをはじめる",
         "DESCRIPTION": "最初のロールプレイを開始：ロードアウトを装備し、挨拶を選び、メッセージを送り、スワイプで別案を切り替え、会話を分岐させる。",
-        "KEYWORDS": "ロールプレイチャット開始, 挨拶選択, スワイプ, メッセージ分岐, 自動継続"
+        "KEYWORDS": "ロールプレイチャット開始, 挨拶選択, スワイプ, メッセージ分岐, シーンを続ける"
       },
       "TITLE": "はじめに",
       "SUBTITLE": "ロードアウト、あいさつ、スワイプ、ブランチ。",
@@ -6063,7 +6055,7 @@
       "ALT_EDITOR": "名前・説明・性格・シナリオ・最初のメッセージの入力欄があるキャラクターエディター",
       "META": {
         "TITLE": "{appName} のキャラクターカード",
-        "DESCRIPTION": "キャラクターカードの作成・インポート・エクスポート：フィールド、アバター、プロンプト上書き、PNG・CHARXインポート、4つの書き出し形式。",
+        "DESCRIPTION": "キャラクターカードの作成・インポート・エクスポート：フィールド、アバター、追加プロンプト、PNG・CHARXインポート、3つの書き出し形式。",
         "KEYWORDS": "キャラクターカード, pngカードインポート, charx, キャラクターエディター, sillytavernカード, キャラクターエクスポート"
       },
       "TITLE": "キャラクター",
@@ -6086,7 +6078,7 @@
       "F_EXAMPLES_DESC": "キャラクターの口調を教えるフューショットのやり取りとして解析されるサンプル対話。",
       "F_AVATAR": "アバターと背景",
       "F_AVATAR_DESC": "チャットUI用の画像。アバターは画像生成の参照としても使えます。",
-      "H_PROMPT_FIELDS": "プロンプト上書き",
+      "H_PROMPT_FIELDS": "追加プロンプト",
       "P_PROMPT_FIELDS_1": "2つの上級フィールドは、このキャラクターだけにプロンプトを追加します。システムプロンプトはプリセットのメインプロンプトと一緒に送られます。チャット設定の「システムプロンプトの上書き」に入力があれば、そちらに置き換わります。履歴後の指示は履歴の後に置かれ、最も強く効きます。SillyTavern や RisuAI からインポートした、独自のプロンプト順序を持つプリセットでは、プロンプトテンプレートに該当ブロックを追加するまで、どちらのフィールドも送られません。",
       "P_PROMPT_FIELDS_2": "カードに特別な誘導が必要でない限り、両方とも空のままにしてください。通常はプリセット側のプロンプトで足ります。",
       "H_BEHAVIOR": "動作設定",
@@ -6108,7 +6100,7 @@
       "ALT_EDITOR": "表示タイトル・名前・説明・性格・アバター・既定のペルソナの切り替えがあるペルソナエディター",
       "META": {
         "TITLE": "{appName} のペルソナ",
-        "DESCRIPTION": "{appName} で自分が演じるペルソナを作成。名前、説明、アバター、肩書き、新しいチャット用のデフォルトペルソナ、他のロールプレイフロントエンドからのインポートに対応。",
+        "DESCRIPTION": "{appName} で自分が演じるペルソナを作成。名前、説明、アバター、肩書き、1つのチャットでの複数ペルソナ、JSON でのインポートとエクスポートに対応。",
         "KEYWORDS": "ペルソナ, ユーザーアイデンティティ, ロールプレイペルソナ, デフォルトペルソナ"
       },
       "TITLE": "ペルソナ",
@@ -6243,7 +6235,7 @@
     "GROUP_CHATS": {
       "META": {
         "TITLE": "{appName} のグループチャット",
-        "DESCRIPTION": "{appName} の1つのチャットで複数キャラクターを動かす。名前の言及と発言頻度による話者ローテーション、トークンを節約するキャラクター別プロンプトゲート、ナレーターのコツ。",
+        "DESCRIPTION": "{appName} の1つのチャットで複数キャラクターを動かす。名前の言及か確率で決まる返信者、トークンを節約する1リクエスト1キャラクターカード、ナレーターのコツ。",
         "KEYWORDS": "グループチャット, 複数キャラクター, 話者ローテーション, ターン順"
       },
       "TITLE": "グループチャット",
@@ -6262,8 +6254,8 @@
     "MULTIPLAYER": {
       "META": {
         "TITLE": "{appName}のマルチプレイルーム",
-        "DESCRIPTION": "{appName} で友だちと1つのロールプレイチャットを楽しむ。ピアツーピアのルームを開き、招待リンクを共有し、ゲストを承認して交代で発言。ゲストはアカウントもキーも不要です。",
-        "KEYWORDS": "マルチプレイ ロールプレイ, 共有AIチャット, ピアツーピアRP, グループロールプレイ, 共同AIチャット"
+        "DESCRIPTION": "{appName} で友だちと1つのロールプレイチャットを楽しむ。ルームを開き、招待リンクを共有し、ゲストを承認して交代で発言。ゲストはアカウントもキーも不要です。",
+        "KEYWORDS": "マルチプレイ ロールプレイ, 共有AIチャット, グループロールプレイ, 共同AIチャット"
       },
       "TITLE": "マルチプレイルーム",
       "SUBTITLE": "ひとつの場面を、複数人で書く。",
@@ -6296,7 +6288,7 @@
         "KEYWORDS": "CBSマクロ, curly braced syntax, setvar getvar, random pick roll, マクロブロック"
       },
       "TITLE": "マクロ（CBS）",
-      "SUBTITLE": "あらゆるプロンプトテキストで使える波括弧スクリプト。",
+      "SUBTITLE": "キャラクター、ロアブック、プリセット、チャット本文で使える波括弧スクリプト。",
       "H_SYNTAX": "構文",
       "P_SYNTAX_1": "マクロは二重波括弧のトークンで、リクエスト時に展開されます。キャラクターのフィールド、ロアブックのエントリ、プリセット、あいさつ、チャットの文中で使え、入れ子にもできます。",
       "P_SYNTAX_2": "引数は二重コロンで区切ります。未知のマクロはエラーにならず書いたまま本文に残るため、打ち間違いでリクエストが壊れることはありませんが、モデルにはそのまま見えます。",
@@ -6325,8 +6317,8 @@
     "REGEX_SCRIPTS": {
       "META": {
         "TITLE": "{appName} の正規表現スクリプト",
-        "DESCRIPTION": "{appName} チャットの正規表現スクリプト。入力、出力、プロンプト、表示テキストを検索置換し、順序タグ、アクション指示、SillyTavern スクリプトのインポートに対応。",
-        "KEYWORDS": "正規表現スクリプト, customscript, editdisplay, editoutput, テキスト変換"
+        "DESCRIPTION": "{appName} チャットの正規表現スクリプト。入力、出力、プロンプトを検索置換し、順序タグ、アクション指示、SillyTavern スクリプトのインポートに対応。",
+        "KEYWORDS": "正規表現スクリプト, customscript, editinput, editoutput, テキスト変換"
       },
       "TITLE": "正規表現スクリプト",
       "SUBTITLE": "メッセージと返信に対する自動検索置換。",
@@ -6491,7 +6483,7 @@
     "PLUGINS": {
       "META": {
         "TITLE": "{appName} の JavaScript プラグイン",
-        "DESCRIPTION": "{appName} チャット用のサンドボックス JavaScript プラグインを作成。メッセージ前後のフック、チャットを読み書きする uno API、JanitorAI スクリプト対応。",
+        "DESCRIPTION": "{appName} チャット用のサンドボックス JavaScript プラグインを作成。メッセージ前後のフック、トークン数、ハッシュ、Web リクエスト用の uno API、JanitorAI スクリプト対応。",
         "KEYWORDS": "javascript プラグイン, janitorai スクリプト, チャット自動化, サンドボックス"
       },
       "TITLE": "プラグイン",
@@ -6518,7 +6510,7 @@
     "MEMORY_AND_CONTEXT": {
       "META": {
         "TITLE": "{appName} のメモリー、検索、ウェブ検索",
-        "DESCRIPTION": "{appName} が長いロールプレイの物語を一貫させる仕組み。コンテキストウィンドウを超えるローリング要約、過去の場面の検索、チャットごとに選べるウェブ検索。",
+        "DESCRIPTION": "{appName} が長いロールプレイの物語を一貫させる仕組み。コンテキストウィンドウを超えるローリング要約、関連するロアブック項目の検索、チャットごとに選べるウェブ検索。",
         "KEYWORDS": "チャットメモリー, ローリング要約, セマンティック検索, 埋め込み, ウェブ検索"
       },
       "TITLE": "メモリーとコンテキスト",
@@ -6592,8 +6584,8 @@
     "DATA": {
       "META": {
         "TITLE": "{appName} のデータ、エクスポート、検査",
-        "DESCRIPTION": "{appName} のチャットとキャラクターを一般的な形式でエクスポート。ログと無料のドライランで全リクエストを確認し、ローカルのチャットデータベースをスタジオで閲覧できます。",
-        "KEYWORDS": "チャットエクスポート, SillyTavern JSONL, リクエストログ, ドライラン, ローカルデータベース, データ可搬性"
+        "DESCRIPTION": "{appName} のチャットとキャラクターを一般的な形式でエクスポート。リクエストログで全リクエストを確認し、ローカルのチャットデータベースを1つのファイルとして保存、復元できます。",
+        "KEYWORDS": "チャットエクスポート, SillyTavern JSONL, リクエストログ, ローカルデータベース, データ可搬性"
       },
       "TITLE": "あなたのデータ",
       "SUBTITLE": "すべてローカルにあります。どこへでも持ち出せ、何でも確認できます。",
@@ -6666,7 +6658,7 @@
         "KEYWORDS": "チャットのバックアップ, 復元, ローカルデータベース, 画像の書き出し, 端末の移行, sqlite バックアップ"
       },
       "TITLE": "バックアップと復元",
-      "SUBTITLE": "画像も含め、すべてが1つのファイルに入ります。",
+      "SUBTITLE": "画像も含め、チャットのデータがすべて1つのファイルに入ります。",
       "H_BACKUP": "バックアップを作る",
       "P_WHY": "チャットはこのブラウザーの中にしかありません。こちらに控えはないので、ストレージが消去されたり端末が壊れたりしても復元はできません。",
       "P_BACKUP_1": "チャット画面右上の操作メニューを開き、ツール、データベースの順に進みます。",
@@ -7035,7 +7027,7 @@
       "R_400_MEANING": "不正なリクエスト：パラメータの誤り、またはモデレーションでブロックされたプロンプト。",
       "R_400_ACTION": "リクエストを修正してください。そのまま再試行しても再び失敗します。",
       "R_401_MEANING": "キーが未設定、無効、期限切れ、または無効化されています。",
-      "R_401_ACTION": "Authorization ヘッダーと Tokens ページを確認してください。",
+      "R_401_ACTION": "Authorization ヘッダーと APIキーのページを確認してください。",
       "R_402_MEANING": "このキー自身の支出上限が使い切られているか、キーの価格上限が利用可能なすべてのプロバイダーの価格を下回っています。",
       "R_402_ACTION": "キーの上限を引き上げるか、新しいキーを作成してください。",
       "R_403_MEANING": "残高がない、このキーでそのモデルが許可されていない、IPが許可リストにない、またはプロバイダーへの同意が必要です。",

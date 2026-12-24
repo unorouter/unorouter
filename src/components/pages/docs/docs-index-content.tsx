@@ -42,6 +42,11 @@ const POPULAR_PATHS: PopularPath[] = [
     titleKey: "DOCS_INDEX.PATH_GENERAL_TITLE",
     descKey: "DOCS_INDEX.PATH_GENERAL_DESC",
   },
+  {
+    href: "#category-cli",
+    titleKey: "DOCS_INDEX.PATH_CLI_TITLE",
+    descKey: "DOCS_INDEX.PATH_CLI_DESC",
+  },
 ];
 
 export async function DocsIndexContent() {
@@ -98,7 +103,7 @@ export async function DocsIndexContent() {
           <p className="mb-4 text-sm text-muted-foreground">
             {t("DOCS_INDEX.PATHS_DESC")}
           </p>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             {POPULAR_PATHS.map((path) => (
               <a
                 key={path.href}

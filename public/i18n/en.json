@@ -1671,7 +1671,7 @@
     "PATH_ROLEPLAY_TITLE": "Character & fiction clients",
     "PATH_ROLEPLAY_DESC": "SillyTavern, Janitor.AI, Chub, and RisuAI.",
     "PATH_CODING_TITLE": "Coding agents",
-    "PATH_CODING_DESC": "OpenCode, Cline, Roo Code, Kilo Code, Zed, and more.",
+    "PATH_CODING_DESC": "OpenCode, Cline, Kilo Code, Zed, GitHub Copilot, and more.",
     "PATH_GENERAL_TITLE": "Chat clients",
     "PATH_GENERAL_DESC": "Desktop apps, web UIs, and generic OpenAI-compatible clients.",
     "GUIDE_COUNT_ONE": "{count} guide",
@@ -1682,7 +1682,7 @@
     "FALLBACK_MODELS": "Browse models",
     "FALLBACK_DISCORD": "Ask in Discord",
     "PATH_CLI_TITLE": "CLI tools",
-    "PATH_CLI_DESC": "Aider, Codex, Gemini CLI, OpenClaw, and terminal agents."
+    "PATH_CLI_DESC": "Claude Code, Codex, Gemini CLI, OpenClaw, and terminal agents."
   },
   "DOCS_SIDEBAR": {
     "TITLE": "Documentation",
@@ -1718,7 +1718,7 @@
       "API_KEY_LABEL": "API Key",
       "STEPS": "Step-by-step setup",
       "COMPATIBILITY": "Compatibility",
-      "RECOMMENDED_MODELS_DESC": "Free models that work here. Paste any model id into the client.",
+      "RECOMMENDED_MODELS_DESC": "Free models that work here. Most allow one request per minute per model, and coding agents reach that limit at once. Paste any model id into the client.",
       "GOTCHAS": "Gotchas",
       "TOC_OVERVIEW": "Overview",
       "TOC_QUICK_CONFIG": "Quick Config",
@@ -1799,11 +1799,11 @@
       "META": {
         "TITLE": "Claude Code Integration - {appName}",
         "DESCRIPTION": "Use Claude Code with {appName} on Windows, macOS and Linux: set the Anthropic base URL and your key, switch models with /model, and set up the desktop app too.",
-        "KEYWORDS": "Claude Code, Anthropic API, Claude Code setup, Cursor AI, {appName} Claude, Anthropic alternative"
+        "KEYWORDS": "Claude Code, Anthropic API, Claude Code setup, {appName} Claude, Anthropic alternative"
       },
       "BADGE": "Claude Code",
       "TITLE": "Claude Code Integration",
-      "SUBTITLE": "Point Claude Code, Cursor, VS Code extensions, or any Anthropic-compatible client at {appName} and reach every model.",
+      "SUBTITLE": "Point Claude Code or any other Anthropic-compatible client at {appName} and reach every model.",
       "CTA_TITLE": "Get started",
       "CTA_DESC": "Get an API key and use {appName} with Claude Code.",
       "CTA_SIGNUP": "Sign Up for API Key",
@@ -2034,7 +2034,6 @@
       "STEP_6_TITLE": "Connect and pick a model",
       "STEP_6_DESC": "Click Connect, then choose a model under Available Models. The list comes from {appName}.",
       "TS_1_DESC": "You appended `/chat/completions` to the URL. Remove it. The base URL must end at `/v1`.",
-      "TS_2_DESC": "The connection failed. Re-check the base URL, then enable Bypass API Status Check.",
       "TS_3_DESC": "The key is expired or mistyped. Generate a new one in your {appName} dashboard and paste it without leading or trailing spaces.",
       "CTA_TITLE": "Ready to chat?",
       "CTA_DESC": "Get an {appName} API key and run SillyTavern against every model.",
@@ -2102,11 +2101,9 @@
       "TITLE": "Janitor AI Proxy Setup: Free URL and Models",
       "SUBTITLE": "Connect {appName} to Janitor.AI as a free custom proxy, with free models and the exact URL format its Settings panel expects.",
       "INTRO_TITLE": "What is Janitor.AI?",
-      "INTRO_DESC": "Janitor.AI is a browser-based character chat platform that accepts any OpenAI-compatible proxy. {appName} plugs in at the API Settings panel and gives you free models, with paid models on the same key.",
       "OVERVIEW": "Overview",
       "OVERVIEW_DESC": "Janitor.AI calls your proxy at the full `/v1/chat/completions` URL. Paste that URL, your API key, and the model name, hit Save, then hard-refresh the browser to activate the configuration.",
       "QUICK_CONFIG": "Quick Config",
-      "QUICK_CONFIG_DESC": "Copy these three values into the Add Configuration panel.",
       "STEPS": "Step-by-step setup",
       "STEP_1_TITLE": "Open the Settings panel",
       "STEP_1_DESC": "Open any chat, click the menu button (three lines) at the top right and choose Settings.",
@@ -2120,7 +2117,6 @@
       "STEP_5_DESC": "Commit the configuration.",
       "STEP_6_TITLE": "Hard-refresh the browser",
       "STEP_6_DESC": "Press Ctrl+Shift+R or Cmd+Shift+R. The proxy activates only after a full reload.",
-      "TS_1_DESC": "That banner is Janitor''s built-in tier, not {appName}. Switch the chat to your proxy configuration in the model dropdown.",
       "TS_2_DESC": "You did not hard-refresh. Press Ctrl+Shift+R or Cmd+Shift+R and retry.",
       "TS_3_DESC": "The Proxy URL is missing the `/v1/chat/completions` suffix. Re-open the configuration and paste the full URL.",
       "CTA_TITLE": "Ready to chat?",
@@ -2183,8 +2179,8 @@
     "RISUAI": {
       "META": {
         "TITLE": "RisuAI Integration Guide | {appName}",
-        "DESCRIPTION": "Connect RisuAI to {appName} via Custom Models, including unchecking Autofill Request URL, the top support issue for RisuAI proxy setups.",
-        "KEYWORDS": "RisuAI, RisuAI proxy, RisuAI custom endpoint, {appName} RisuAI, AI character chat, Autofill Request URL, RisuAI OpenAI-compatible"
+        "DESCRIPTION": "Connect RisuAI to {appName} with the plugin or with your own Custom Models entry. Shows the full URL, the key, the model name and the two flags to turn on.",
+        "KEYWORDS": "RisuAI, RisuAI proxy, RisuAI custom endpoint, {appName} RisuAI, AI character chat, RisuAI OpenAI-compatible"
       },
       "BADGE": "RisuAI",
       "TITLE": "RisuAI Integration Guide",
@@ -2206,8 +2202,6 @@
       "STEP_5_DESC": "Paste your {appName} API key into the Key/Password field.",
       "STEP_6_TITLE": "Fill in Request Model",
       "STEP_6_DESC": "Put the exact model name from {appName}'s models page into Request Model.",
-      "TS_1_DESC": "Autofill Request URL was on when you pasted, so RisuAI rewrote the URL. Uncheck it and re-paste.",
-      "TS_2_DESC": "A RisuAI update can re-enable Autofill Request URL silently. Open Custom Models and confirm it is off.",
       "TS_3_DESC": "Confirm the key is in Key/Password and has no leading or trailing spaces.",
       "CTA_TITLE": "Ready to chat?",
       "CTA_DESC": "Get an {appName} API key and run RisuAI against every model.",
@@ -2268,7 +2262,6 @@
       "STEP_6_DESC": "Back in the hamburger menu, select Configuration, then Prompt Structure.",
       "TS_1_DESC": "The URL is wrong. It must be the base ending in `/v1`. Chub adds `/models` itself, so a full `/v1/chat/completions` URL becomes `/v1/chat/completions/models` and fails.",
       "TS_2_DESC": "The proxy check has not passed. Re-run step 5 and wait for the green state.",
-      "TS_3_DESC": "Prompt Structure has the wrong API selected. Open Configuration, Prompt Structure, and set the API dropdown to OpenAI.",
       "CTA_TITLE": "Ready to chat?",
       "CTA_DESC": "Get an {appName} API key and run Chub / Venus against every model.",
       "CTA_SIGNUP": "Sign Up",
@@ -2330,13 +2323,13 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChat Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect LobeChat to {appName} with Add Custom Provider or Docker env vars for self hosting. One OpenAI-compatible key for every model, free models included.",
-        "KEYWORDS": "LobeChat, LobeChat custom provider, {appName} LobeChat, open-source web chat UI"
+        "TITLE": "LobeChat (LobeHub) Setup with a Free OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect LobeHub (LobeChat) to {appName} with Add custom provider or Docker env vars for self hosting. One OpenAI-compatible key for every model, free models included.",
+        "KEYWORDS": "LobeChat, LobeHub, LobeChat custom provider, {appName} LobeChat, open-source web chat UI"
       },
-      "BADGE": "LobeChat",
-      "TITLE": "LobeChat Integration Guide",
-      "SUBTITLE": "Connect {appName} to LobeChat through a custom provider or Docker env vars.",
+      "BADGE": "LobeHub",
+      "TITLE": "LobeChat (LobeHub) Integration Guide",
+      "SUBTITLE": "Connect {appName} to LobeHub, formerly LobeChat, through a custom provider or Docker env vars.",
       "OVERVIEW_DESC": "LobeChat is now called LobeHub. LobeHub supports any OpenAI-compatible host through env vars or Add custom provider. Pair it with {appName} for a local web client.",
       "STEP_1_TITLE": "Open Settings, then Provider",
       "STEP_1_DESC": "Click the plus icon next to the provider search (Add custom provider) and fill in the form. Pick OpenAI as the Request format.",
@@ -2352,7 +2345,7 @@
     "ANYTHINGLLM": {
       "META": {
         "TITLE": "AnythingLLM Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect AnythingLLM to {appName} as a Generic OpenAI provider. Type the model, set the context window, save. Free models included.",
+        "DESCRIPTION": "Connect AnythingLLM to {appName} as a Generic OpenAI provider. Pick the model, set the context window, save. Free models included.",
         "KEYWORDS": "AnythingLLM, AnythingLLM Generic OpenAI, {appName} AnythingLLM, self-hosted RAG"
       },
       "BADGE": "AnythingLLM",
@@ -2412,7 +2405,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAI Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect BoltAI on macOS to {appName} as a custom OpenAI-compatible server. Enter the URL, key, model id and context length, then chat. Free models included.",
+        "DESCRIPTION": "Connect BoltAI on Mac or Windows to {appName} as a custom OpenAI-compatible server. Enter the URL and key, pick your models, then chat. Free models included.",
         "KEYWORDS": "BoltAI, BoltAI OpenAI compatible, {appName} BoltAI, macOS AI assistant"
       },
       "BADGE": "BoltAI",
@@ -2517,7 +2510,7 @@
     "KILO_CODE": {
       "META": {
         "TITLE": "Kilo Code Setup Guide | {appName}",
-        "DESCRIPTION": "Connect Kilo Code in VSCode to {appName} with a custom OpenAI-compatible provider. Paste the values, keep tool support on and code with any model, free or paid.",
+        "DESCRIPTION": "Connect Kilo Code in VSCode to {appName} with a custom OpenAI-compatible provider. Paste the values, pick your models and code with them, free or paid.",
         "KEYWORDS": "Kilo Code, Kilo Code setup, VSCode coding agent, {appName} Kilo Code, custom provider, OpenAI-compatible"
       },
       "BADGE": "Kilo Code",
@@ -2582,13 +2575,13 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code with {appName}: Free API Setup",
-        "DESCRIPTION": "Use Roo Code with a free API key. Add {appName} as an OpenAI Compatible provider, paste the base URL and key, and pick free or paid models for every mode.",
-        "KEYWORDS": "Roo Code, Roo Code setup, multi-agent VSCode, {appName} Roo Code, OpenAI Compatible, coding agent"
+        "TITLE": "Roo Code (Zoo Code) with {appName}: Free API Setup",
+        "DESCRIPTION": "Roo Code has shut down. Set up its successor Zoo Code with {appName} as the OpenAI Compatible provider, paste the base URL and key, and pick free or paid models.",
+        "KEYWORDS": "Roo Code, Zoo Code, Roo Code setup, multi-agent VSCode, {appName} Roo Code, OpenAI Compatible, coding agent"
       },
-      "BADGE": "Roo Code",
-      "TITLE": "Roo Code Setup Guide",
-      "SUBTITLE": "Add {appName} as the OpenAI Compatible provider and Roo Code''s agent roles share one base URL.",
+      "BADGE": "Zoo Code",
+      "TITLE": "Roo Code (Zoo Code) Setup Guide",
+      "SUBTITLE": "Roo Code was shut down in May 2026. Add {appName} to its successor Zoo Code as the OpenAI Compatible provider.",
       "OVERVIEW_DESC": "Roo Code was shut down on May 15, 2026 and is no longer in the VSCode marketplace. Its community fork Zoo Code has the same settings, so this guide uses Zoo Code. Add {appName} as the OpenAI Compatible provider and all modes share one base URL.",
       "STEP_1_TITLE": "Install Zoo Code",
       "STEP_1_DESC": "Install the Zoo Code extension in VSCode and open the panel. If you still have Roo Code, export your settings there and click Import Settings on the Zoo Code start screen.",
@@ -2609,7 +2602,7 @@
       },
       "BADGE": "Continue.dev",
       "TITLE": "Continue.dev Setup Guide",
-      "SUBTITLE": "Add a {appName} model entry to Continue''s config.yaml. It hot-reloads across VSCode and JetBrains.",
+      "SUBTITLE": "Add a {appName} model entry to Continue''s config.yaml. It hot-reloads across VSCode and JetBrains. Continue is no longer maintained.",
       "OVERVIEW_DESC": "Continue uses a version-controllable yaml config. Add a {appName} model entry and Continue hot-reloads it.",
       "STEP_1_TITLE": "Open the Continue config",
       "STEP_1_DESC": "Edit ~/.continue/config.yaml (macOS/Linux) or %USERPROFILE%\\.continue\\config.yaml (Windows). Create it if missing.",
@@ -2647,7 +2640,7 @@
     "NEVIKA": {
       "META": {
         "TITLE": "Nevika Integration Guide | {appName}",
-        "DESCRIPTION": "Connect Nevika to {appName} as a custom proxy for AI roleplay. Paste your key on the prefilled setup page and pick a model from the list, free models included.",
+        "DESCRIPTION": "Connect Nevika to {appName} as a custom proxy for AI roleplay. Enter the base URL, your key and a model name in the Chat Settings, free models included.",
         "KEYWORDS": "Nevika, Nevika custom proxy, Nevika API key, {appName} Nevika, AI roleplay, character chat"
       },
       "BADGE": "Nevika",
@@ -2662,7 +2655,6 @@
       "STEP_3_DESC": "Enter these values in the Base URL and API-Key fields. The page nevika.eu/tutorial/custom-proxy/unorouter is only an example, you cannot enter a key there.",
       "STEP_4_TITLE": "Enter a model and test",
       "STEP_4_DESC": "Copy a model name from unorouter.com/models into the Model field and save. Then send a message in the chat to test.",
-      "TS_1_DESC": "If the model list stays empty, check the base URL ends in /v1 and the key has no stray spaces.",
       "TS_2_DESC": "A 401 means the key is wrong or revoked. Generate a fresh key and paste it again.",
       "GOTCHA_1": "A 404 usually means a typo in the model name, so copy it instead of typing it.",
       "GOTCHA_2": "Free models are shared and rate limited, so they suit testing more than long sessions. Switch to a paid model when a story matters.",
@@ -2717,7 +2709,7 @@
     "N8N": {
       "META": {
         "TITLE": "n8n Setup Guide | {appName}",
-        "DESCRIPTION": "Use {appName} models in n8n AI Agent and Basic LLM Chain workflows. Set the Base URL in the OpenAI credential and turn off the Responses API to run any model.",
+        "DESCRIPTION": "Use {appName} models in n8n AI Agent and Basic LLM Chain workflows. Set the Base URL in the OpenAI credential, turn off the Responses API and choose a model.",
         "KEYWORDS": "n8n, n8n OpenAI base URL, n8n custom LLM, n8n AI Agent, n8n OpenAI-compatible, {appName} n8n"
       },
       "BADGE": "n8n",
@@ -6124,7 +6116,7 @@
       "META": {
         "TITLE": "Getting Started with {appName} Chat",
         "DESCRIPTION": "Start your first roleplay chat: equip a loadout, pick a greeting, send messages, swipe alternatives, and branch conversations.",
-        "KEYWORDS": "start roleplay chat, greeting picker, swipes, message branching, auto continue"
+        "KEYWORDS": "start roleplay chat, greeting picker, swipes, message branching, continue scene"
       },
       "TITLE": "Getting Started",
       "SUBTITLE": "Loadouts, greetings, swipes, and branches.",
@@ -6155,7 +6147,7 @@
       "ALT_EDITOR": "Character editor with fields for name, description, personality, scenario, and first message",
       "META": {
         "TITLE": "Character Cards in {appName}",
-        "DESCRIPTION": "Create, import, and export character cards: fields, avatars, prompt overrides, PNG and CHARX import, and four export formats.",
+        "DESCRIPTION": "Create, import, and export character cards: fields, avatars, extra prompts, PNG and CHARX import, and three export formats.",
         "KEYWORDS": "character card, import png card, charx, character editor, sillytavern card, export character"
       },
       "TITLE": "Characters",
@@ -6178,7 +6170,7 @@
       "F_EXAMPLES_DESC": "Sample dialogue parsed into few-shot turns that teach the character's voice.",
       "F_AVATAR": "Avatar & background",
       "F_AVATAR_DESC": "Images for the chat UI. The avatar can also feed image generation as a reference.",
-      "H_PROMPT_FIELDS": "Prompt overrides",
+      "H_PROMPT_FIELDS": "Extra prompts",
       "P_PROMPT_FIELDS_1": "Two advanced fields add prompts for this character only. The system prompt is sent along with the preset's main prompt. A system prompt override in the chat settings replaces it. Post-history instructions land after the history, where they pull hardest. An imported SillyTavern or RisuAI preset with its own prompt order skips both fields until you add their blocks to its prompt template.",
       "P_PROMPT_FIELDS_2": "Leave both empty unless the card needs special steering. Preset-level prompts cover the normal case.",
       "H_BEHAVIOR": "Behavior settings",
@@ -6200,7 +6192,7 @@
       "ALT_EDITOR": "Persona editor with display title, name, description, personality, avatar, and the default persona toggle",
       "META": {
         "TITLE": "Personas in {appName}",
-        "DESCRIPTION": "Create the persona you play as in {appName}: name, description, avatar and title, a default persona for new chats, and imports from other roleplay frontends.",
+        "DESCRIPTION": "Create the persona you play as in {appName}: name, description, avatar and title, several personas in one chat, and import and export as JSON.",
         "KEYWORDS": "persona, user identity, roleplay persona, default persona"
       },
       "TITLE": "Personas",
@@ -6335,7 +6327,7 @@
     "GROUP_CHATS": {
       "META": {
         "TITLE": "Group Chats in {appName}",
-        "DESCRIPTION": "Run several characters in one {appName} chat: speaker rotation by name mention and talkativeness, per-character prompt gating to cut tokens, and narrator tips.",
+        "DESCRIPTION": "Run several characters in one {appName} chat: who answers by name mention or chance, one character card per request to save tokens, and narrator tips.",
         "KEYWORDS": "group chat, multiple characters, speaker rotation, turn order"
       },
       "TITLE": "Group Chats",
@@ -6354,8 +6346,8 @@
     "MULTIPLAYER": {
       "META": {
         "TITLE": "Multiplayer Rooms in {appName}",
-        "DESCRIPTION": "Play one roleplay chat with friends in {appName}: open a peer-to-peer room, share the invite link, admit guests and take turns. Guests need no account or key.",
-        "KEYWORDS": "multiplayer roleplay, shared AI chat, peer to peer RP, group roleplay room, collaborative AI chat"
+        "DESCRIPTION": "Play one roleplay chat with friends in {appName}: open a room, share the invite link, admit guests and take turns. Guests need no account or key.",
+        "KEYWORDS": "multiplayer roleplay, shared AI chat, group roleplay room, collaborative AI chat"
       },
       "TITLE": "Multiplayer Rooms",
       "SUBTITLE": "One scene, several people at the keyboard.",
@@ -6388,7 +6380,7 @@
         "KEYWORDS": "CBS macros, curly braced syntax, setvar getvar, random pick roll, macro blocks"
       },
       "TITLE": "Macros (CBS)",
-      "SUBTITLE": "Curly-brace scripting inside any prompt text.",
+      "SUBTITLE": "Curly-brace scripting in characters, lorebooks, presets, and chat text.",
       "H_SYNTAX": "Syntax",
       "P_SYNTAX_1": "Macros are double-brace tokens that expand at request time. They work in character fields, lorebook entries, presets, greetings and chat text, and they nest.",
       "P_SYNTAX_2": "Arguments are separated with double colons. Unknown macros stay in the text as written instead of erroring, so a typo never breaks a request but the model sees it.",
@@ -6417,8 +6409,8 @@
     "REGEX_SCRIPTS": {
       "META": {
         "TITLE": "Regex Scripts in {appName}",
-        "DESCRIPTION": "Regex scripts in {appName} chat: find-and-replace on input, output, prompt and display text, with order tags, action directives and SillyTavern script import.",
-        "KEYWORDS": "regex scripts, customscript, editdisplay, editoutput, text transforms"
+        "DESCRIPTION": "Regex scripts in {appName} chat: find-and-replace on input, output and prompt text, with order tags, action directives and SillyTavern script import.",
+        "KEYWORDS": "regex scripts, customscript, editinput, editoutput, text transforms"
       },
       "TITLE": "Regex Scripts",
       "SUBTITLE": "Automatic find-and-replace on messages and replies.",
@@ -6583,7 +6575,7 @@
     "PLUGINS": {
       "META": {
         "TITLE": "JavaScript Plugins in {appName}",
-        "DESCRIPTION": "Write sandboxed JavaScript plugins for {appName} chat: hook handlers around every message, the uno API to read and write the chat, and JanitorAI script support.",
+        "DESCRIPTION": "Write sandboxed JavaScript plugins for {appName} chat: hook handlers around every message, the uno API for tokens, hashes and web requests, and JanitorAI script support.",
         "KEYWORDS": "javascript plugins, janitorai scripts, chat automation, sandbox"
       },
       "TITLE": "Plugins",
@@ -6610,7 +6602,7 @@
     "MEMORY_AND_CONTEXT": {
       "META": {
         "TITLE": "Memory, Retrieval, and Web Search in {appName}",
-        "DESCRIPTION": "How {appName} keeps long roleplay stories coherent: rolling summaries past the context window, retrieval of older moments, and opt-in web search for each chat.",
+        "DESCRIPTION": "How {appName} keeps long roleplay stories coherent: rolling summaries past the context window, retrieval of lorebook entries, and opt-in web search for each chat.",
         "KEYWORDS": "chat memory, rolling summary, semantic retrieval, embeddings, web search"
       },
       "TITLE": "Memory & Context",
@@ -6684,8 +6676,8 @@
     "DATA": {
       "META": {
         "TITLE": "Data, Export, and Inspection in {appName}",
-        "DESCRIPTION": "Export {appName} chats and characters in common formats, inspect every request with the log and free dry runs, and browse your local chat database in a studio.",
-        "KEYWORDS": "export chat, sillytavern jsonl, request log, dry run, local database, data portability"
+        "DESCRIPTION": "Export {appName} chats and characters in common formats, inspect every request in the request log, and download or restore your local chat database as one file.",
+        "KEYWORDS": "export chat, sillytavern jsonl, request log, local database, data portability"
       },
       "TITLE": "Your Data",
       "SUBTITLE": "Everything is local. Take it anywhere, inspect anything.",
@@ -6758,7 +6750,7 @@
         "KEYWORDS": "backup chat, restore backup, local database, export images, move devices, sqlite backup"
       },
       "TITLE": "Backup & Restore",
-      "SUBTITLE": "One file holds everything, images included.",
+      "SUBTITLE": "One file holds all your chat data, images included.",
       "H_BACKUP": "Making a backup",
       "P_WHY": "Your chats live only in this browser. We keep no copy, so nothing is restored for you if storage is cleared or the device dies.",
       "P_BACKUP_1": "In chat, open the actions menu (top right), then Tools, then Database.",
@@ -7127,7 +7119,7 @@
       "R_400_MEANING": "Invalid request: bad parameter, or a prompt blocked by moderation.",
       "R_400_ACTION": "Fix the request. Retrying unchanged fails again.",
       "R_401_MEANING": "Missing, invalid, expired or disabled key.",
-      "R_401_ACTION": "Check the Authorization header and the Tokens page.",
+      "R_401_ACTION": "Check the Authorization header and the API Keys page.",
       "R_402_MEANING": "This key's own spending limit is exhausted, or its price limit is below the price of every available provider.",
       "R_402_ACTION": "Raise the key's limit or create a new key.",
       "R_403_MEANING": "Balance empty, model not allowed for this key, IP not on the allowlist, or a provider needs your consent.",

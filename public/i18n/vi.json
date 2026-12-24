@@ -1579,7 +1579,7 @@
     "PATH_ROLEPLAY_TITLE": "Ứng dụng nhân vật và hư cấu",
     "PATH_ROLEPLAY_DESC": "SillyTavern, Janitor.AI, Chub và RisuAI.",
     "PATH_CODING_TITLE": "Tác tử lập trình",
-    "PATH_CODING_DESC": "OpenCode, Cline, Roo Code, Kilo Code, Zed và nhiều hơn.",
+    "PATH_CODING_DESC": "OpenCode, Cline, Kilo Code, Zed, GitHub Copilot và nhiều hơn.",
     "PATH_GENERAL_TITLE": "Ứng dụng trò chuyện",
     "PATH_GENERAL_DESC": "Ứng dụng máy tính, giao diện web và các ứng dụng tương thích OpenAI thông dụng.",
     "GUIDE_COUNT_ONE": "{count} hướng dẫn",
@@ -1590,7 +1590,7 @@
     "FALLBACK_MODELS": "Xem mô hình",
     "FALLBACK_DISCORD": "Hỏi trên Discord",
     "PATH_CLI_TITLE": "Công cụ CLI",
-    "PATH_CLI_DESC": "Aider, Codex, Gemini CLI, OpenClaw và các tác nhân terminal."
+    "PATH_CLI_DESC": "Claude Code, Codex, Gemini CLI, OpenClaw và các tác nhân terminal."
   },
   "DOCS_SIDEBAR": {
     "TITLE": "Tài liệu",
@@ -1626,7 +1626,7 @@
       "API_KEY_LABEL": "Khoá API",
       "STEPS": "Thiết lập từng bước",
       "COMPATIBILITY": "Tương thích",
-      "RECOMMENDED_MODELS_DESC": "Các mô hình miễn phí hoạt động ở đây. Dán bất kỳ model id nào vào ứng dụng khách.",
+      "RECOMMENDED_MODELS_DESC": "Các mô hình miễn phí hoạt động ở đây. Phần lớn cho phép một yêu cầu mỗi phút cho mỗi mô hình, và các tác nhân lập trình chạm giới hạn này ngay lập tức. Dán bất kỳ model id nào vào ứng dụng khách.",
       "GOTCHAS": "Lưu ý",
       "TOC_OVERVIEW": "Tổng quan",
       "TOC_QUICK_CONFIG": "Cấu hình nhanh",
@@ -1707,11 +1707,11 @@
       "META": {
         "TITLE": "Tích hợp Claude Code - {appName}",
         "DESCRIPTION": "Dùng Claude Code với {appName} trên Windows, macOS và Linux: đặt base URL Anthropic và khóa, đổi mô hình bằng /model, và thiết lập cả ứng dụng desktop.",
-        "KEYWORDS": "Claude Code, Anthropic API, thiết lập Claude Code, Cursor AI, {appName} Claude, Anthropic thay thế"
+        "KEYWORDS": "Claude Code, Anthropic API, thiết lập Claude Code, {appName} Claude, Anthropic thay thế"
       },
       "BADGE": "Claude Code",
       "TITLE": "Tích hợp Claude Code",
-      "SUBTITLE": "Trỏ Claude Code, Cursor, tiện ích VS Code hoặc bất kỳ ứng dụng khách tương thích Anthropic nào tới {appName} để dùng được mọi mô hình.",
+      "SUBTITLE": "Trỏ Claude Code hoặc bất kỳ ứng dụng khách tương thích Anthropic nào khác tới {appName} để dùng được mọi mô hình.",
       "CTA_TITLE": "Bắt đầu",
       "CTA_DESC": "Lấy khóa API và dùng {appName} với Claude Code.",
       "CTA_SIGNUP": "Đăng ký lấy API key",
@@ -1942,7 +1942,6 @@
       "STEP_6_TITLE": "Kết nối và chọn mô hình",
       "STEP_6_DESC": "Nhấp Connect, rồi chọn một mô hình trong Available Models. Danh sách này lấy từ {appName}.",
       "TS_1_DESC": "Bạn đã thêm `/chat/completions` vào URL. Hãy xóa nó đi. URL cơ sở phải kết thúc ở `/v1`.",
-      "TS_2_DESC": "Kết nối thất bại. Kiểm tra lại URL cơ sở, rồi bật Bypass API Status Check.",
       "TS_3_DESC": "Khóa đã hết hạn hoặc bị gõ sai. Tạo khóa mới trong bảng điều khiển {appName} của bạn và dán nó vào, không để khoảng trắng thừa ở đầu hay cuối.",
       "CTA_TITLE": "Sẵn sàng trò chuyện?",
       "CTA_DESC": "Lấy khóa API {appName} và chạy SillyTavern với mọi mô hình.",
@@ -2010,11 +2009,9 @@
       "TITLE": "Proxy Janitor AI: Cài đặt, URL miễn phí và mô hình",
       "SUBTITLE": "Kết nối {appName} với Janitor.AI như một proxy tùy chỉnh miễn phí, với các mô hình miễn phí và đúng định dạng URL mà bảng Settings yêu cầu.",
       "INTRO_TITLE": "Janitor.AI là gì?",
-      "INTRO_DESC": "Janitor.AI là nền tảng trò chuyện với nhân vật trên trình duyệt, chấp nhận mọi proxy tương thích OpenAI. {appName} được thêm vào bảng API Settings và cho bạn các mô hình miễn phí, cùng các mô hình trả phí dùng chung một khóa.",
       "OVERVIEW": "Tổng quan",
       "OVERVIEW_DESC": "Janitor.AI gọi proxy của bạn bằng URL đầy đủ `/v1/chat/completions`. Dán URL đó, khóa API và tên mô hình, nhấn Save, rồi làm mới cứng trình duyệt để kích hoạt cấu hình.",
       "QUICK_CONFIG": "Cấu hình nhanh",
-      "QUICK_CONFIG_DESC": "Sao chép ba giá trị này vào bảng Add Configuration.",
       "STEPS": "Thiết lập từng bước",
       "STEP_1_TITLE": "Mở bảng Settings",
       "STEP_1_DESC": "Mở một cuộc trò chuyện bất kỳ, nhấp nút menu (ba gạch) ở góc trên bên phải rồi chọn Settings.",
@@ -2028,7 +2025,6 @@
       "STEP_5_DESC": "Xác nhận cấu hình.",
       "STEP_6_TITLE": "Làm mới cứng trình duyệt",
       "STEP_6_DESC": "Nhấn Ctrl+Shift+R hoặc Cmd+Shift+R. Proxy chỉ được kích hoạt sau khi tải lại hoàn toàn.",
-      "TS_1_DESC": "Biểu ngữ đó thuộc gói có sẵn của Janitor, không phải của {appName}. Hãy chuyển cuộc trò chuyện sang cấu hình proxy của bạn trong danh sách mô hình.",
       "TS_2_DESC": "Bạn chưa làm mới cứng. Nhấn Ctrl+Shift+R hoặc Cmd+Shift+R rồi thử lại.",
       "TS_3_DESC": "URL proxy thiếu hậu tố `/v1/chat/completions`. Mở lại cấu hình và dán URL đầy đủ.",
       "CTA_TITLE": "Sẵn sàng trò chuyện?",
@@ -2091,8 +2087,8 @@
     "RISUAI": {
       "META": {
         "TITLE": "Hướng dẫn tích hợp RisuAI | {appName}",
-        "DESCRIPTION": "Kết nối RisuAI với {appName} qua Custom Models, gồm cả việc bỏ chọn Autofill Request URL, vấn đề hỗ trợ hàng đầu khi thiết lập proxy cho RisuAI.",
-        "KEYWORDS": "RisuAI, proxy RisuAI, endpoint tùy chỉnh RisuAI, {appName} RisuAI, chat nhân vật AI, Autofill Request URL, RisuAI tương thích OpenAI"
+        "DESCRIPTION": "Kết nối RisuAI với {appName} bằng plugin hoặc mục Custom Models của riêng bạn. Có URL đầy đủ, khóa, tên mô hình và hai cờ cần bật.",
+        "KEYWORDS": "RisuAI, proxy RisuAI, endpoint tùy chỉnh RisuAI, {appName} RisuAI, chat nhân vật AI, RisuAI tương thích OpenAI"
       },
       "BADGE": "RisuAI",
       "TITLE": "Hướng dẫn tích hợp RisuAI",
@@ -2114,8 +2110,6 @@
       "STEP_5_DESC": "Dán khoá API {appName} của bạn vào ô Key/Password.",
       "STEP_6_TITLE": "Điền Request Model",
       "STEP_6_DESC": "Hãy điền vào Request Model đúng tên model như trên trang model của {appName}.",
-      "TS_1_DESC": "Autofill Request URL đang bật khi bạn dán, nên RisuAI đã viết lại URL. Hãy bỏ chọn nó và dán lại.",
-      "TS_2_DESC": "Một bản cập nhật RisuAI có thể âm thầm bật lại Autofill Request URL. Mở Custom Models và xác nhận nó đang tắt.",
       "TS_3_DESC": "Hãy xác nhận khoá nằm trong Key/Password và không có dấu cách thừa ở đầu hay cuối.",
       "CTA_TITLE": "Sẵn sàng trò chuyện?",
       "CTA_DESC": "Lấy khóa API {appName} và chạy RisuAI với mọi mô hình.",
@@ -2176,7 +2170,6 @@
       "STEP_6_DESC": "Quay lại menu ba gạch, chọn Configuration, rồi Prompt Structure.",
       "TS_1_DESC": "URL sai. Nó phải là phần cơ sở kết thúc bằng `/v1`. Chub tự thêm `/models`, nên một URL đầy đủ `/v1/chat/completions` sẽ thành `/v1/chat/completions/models` và thất bại.",
       "TS_2_DESC": "Bước kiểm tra proxy chưa qua. Hãy làm lại bước 5 và chờ đến trạng thái màu xanh.",
-      "TS_3_DESC": "Prompt Structure đang chọn sai API. Mở Configuration, Prompt Structure và đặt danh sách API thành OpenAI.",
       "CTA_TITLE": "Sẵn sàng trò chuyện?",
       "CTA_DESC": "Lấy khóa API {appName} và chạy Chub / Venus với mọi mô hình.",
       "CTA_SIGNUP": "Đăng ký",
@@ -2238,13 +2231,13 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChat: cài đặt với API tương thích OpenAI miễn phí | {appName}",
-        "DESCRIPTION": "Kết nối LobeChat với {appName} qua Add Custom Provider hoặc biến môi trường Docker khi tự host. Một khóa tương thích OpenAI cho mọi mô hình, có cả mô hình miễn phí.",
-        "KEYWORDS": "LobeChat, nhà cung cấp tùy chỉnh LobeChat, {appName} LobeChat, chat web mã nguồn mở"
+        "TITLE": "LobeChat (LobeHub): cài đặt với API tương thích OpenAI miễn phí | {appName}",
+        "DESCRIPTION": "Kết nối LobeHub (LobeChat) với {appName} qua Add custom provider hoặc biến môi trường Docker khi tự host. Một khóa tương thích OpenAI cho mọi mô hình, có cả mô hình miễn phí.",
+        "KEYWORDS": "LobeChat, LobeHub, nhà cung cấp tùy chỉnh LobeChat, {appName} LobeChat, chat web mã nguồn mở"
       },
-      "BADGE": "LobeChat",
-      "TITLE": "Hướng dẫn tích hợp LobeChat",
-      "SUBTITLE": "Kết nối {appName} với LobeChat qua một nhà cung cấp tùy chỉnh hoặc biến môi trường Docker.",
+      "BADGE": "LobeHub",
+      "TITLE": "Hướng dẫn tích hợp LobeChat (LobeHub)",
+      "SUBTITLE": "Kết nối {appName} với LobeHub, trước đây là LobeChat, qua một nhà cung cấp tùy chỉnh hoặc biến môi trường Docker.",
       "OVERVIEW_DESC": "LobeChat nay có tên là LobeHub. LobeHub hỗ trợ mọi máy chủ tương thích OpenAI qua biến môi trường hoặc Add custom provider. Ghép nó với {appName} để có một ứng dụng web cục bộ.",
       "STEP_1_TITLE": "Mở Settings rồi Provider",
       "STEP_1_DESC": "Nhấn biểu tượng dấu cộng cạnh ô tìm nhà cung cấp (Add custom provider) và điền biểu mẫu. Ở Request format, chọn OpenAI.",
@@ -2260,7 +2253,7 @@
     "ANYTHINGLLM": {
       "META": {
         "TITLE": "AnythingLLM: cài đặt với API tương thích OpenAI miễn phí | {appName}",
-        "DESCRIPTION": "Kết nối AnythingLLM với {appName} như nhà cung cấp Generic OpenAI. Gõ tên mô hình, đặt cửa sổ ngữ cảnh, lưu. Có sẵn mô hình miễn phí.",
+        "DESCRIPTION": "Kết nối AnythingLLM với {appName} như nhà cung cấp Generic OpenAI. Chọn mô hình, đặt cửa sổ ngữ cảnh, lưu. Có sẵn mô hình miễn phí.",
         "KEYWORDS": "AnythingLLM, AnythingLLM Generic OpenAI, {appName} AnythingLLM, RAG tự lưu trữ"
       },
       "BADGE": "AnythingLLM",
@@ -2320,7 +2313,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAI: cài đặt với API tương thích OpenAI miễn phí | {appName}",
-        "DESCRIPTION": "Kết nối BoltAI trên macOS với {appName} làm máy chủ tùy chỉnh tương thích OpenAI. Nhập URL, khóa, ID mô hình và độ dài ngữ cảnh rồi trò chuyện. Có mô hình miễn phí.",
+        "DESCRIPTION": "Kết nối BoltAI trên Mac hoặc Windows với {appName} làm máy chủ tùy chỉnh tương thích OpenAI. Nhập URL và khóa, chọn mô hình rồi trò chuyện. Có mô hình miễn phí.",
         "KEYWORDS": "BoltAI, BoltAI tương thích OpenAI, {appName} BoltAI, trợ lý AI macOS"
       },
       "BADGE": "BoltAI",
@@ -2425,7 +2418,7 @@
     "KILO_CODE": {
       "META": {
         "TITLE": "Hướng dẫn cài đặt Kilo Code | {appName}",
-        "DESCRIPTION": "Kết nối Kilo Code trong VSCode với {appName} qua nhà cung cấp tương thích OpenAI. Dán giá trị, giữ bật công cụ và lập trình với mọi mô hình, miễn phí hay trả phí.",
+        "DESCRIPTION": "Kết nối Kilo Code trong VSCode với {appName} qua nhà cung cấp tương thích OpenAI. Dán giá trị, chọn mô hình và lập trình với chúng, miễn phí hay trả phí.",
         "KEYWORDS": "Kilo Code, cài đặt Kilo Code, tác nhân lập trình VSCode, {appName} Kilo Code, nhà cung cấp tùy chỉnh, tương thích OpenAI"
       },
       "BADGE": "Kilo Code",
@@ -2490,13 +2483,13 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code với {appName}: Cài đặt API miễn phí",
-        "DESCRIPTION": "Dùng Roo Code với khóa API miễn phí. Thêm {appName} làm nhà cung cấp OpenAI Compatible, dán base URL và khóa, rồi chọn mô hình cho từng chế độ.",
-        "KEYWORDS": "Roo Code, cài đặt Roo Code, đa tác nhân VSCode, {appName} Roo Code, Tương thích OpenAI, tác nhân lập trình"
+        "TITLE": "Roo Code (Zoo Code) với {appName}: Cài đặt API miễn phí",
+        "DESCRIPTION": "Roo Code đã ngừng hoạt động. Thiết lập bản kế nhiệm Zoo Code với {appName} làm nhà cung cấp OpenAI Compatible, dán base URL và khóa, rồi chọn mô hình.",
+        "KEYWORDS": "Roo Code, Zoo Code, cài đặt Roo Code, đa tác nhân VSCode, {appName} Roo Code, Tương thích OpenAI, tác nhân lập trình"
       },
-      "BADGE": "Roo Code",
-      "TITLE": "Hướng dẫn cài đặt Roo Code",
-      "SUBTITLE": "Thêm {appName} làm nhà cung cấp OpenAI Compatible và các vai tác nhân của Roo Code sẽ dùng chung một URL cơ sở.",
+      "BADGE": "Zoo Code",
+      "TITLE": "Hướng dẫn cài đặt Roo Code (Zoo Code)",
+      "SUBTITLE": "Roo Code đã ngừng hoạt động từ tháng 5 năm 2026. Thêm {appName} vào bản kế nhiệm là Zoo Code làm nhà cung cấp OpenAI Compatible.",
       "OVERVIEW_DESC": "Roo Code đã ngừng hoạt động từ ngày 15 tháng 5 năm 2026 và không còn trên marketplace của VSCode. Zoo Code, bản fork của cộng đồng, có cùng các cài đặt, nên hướng dẫn này dùng Zoo Code. Thêm {appName} làm nhà cung cấp OpenAI Compatible và mọi chế độ đều dùng chung một URL cơ sở.",
       "STEP_1_TITLE": "Cài đặt Zoo Code",
       "STEP_1_DESC": "Cài đặt tiện ích mở rộng Zoo Code trong VSCode và mở bảng. Nếu vẫn còn Roo Code, hãy xuất cài đặt từ đó rồi nhấp Import Settings trên màn hình bắt đầu của Zoo Code.",
@@ -2517,7 +2510,7 @@
       },
       "BADGE": "Continue.dev",
       "TITLE": "Hướng dẫn cài đặt Continue.dev",
-      "SUBTITLE": "Thêm một mục mô hình {appName} vào config.yaml của Continue. Nó được nạp lại ngay trên cả VSCode lẫn JetBrains.",
+      "SUBTITLE": "Thêm một mục mô hình {appName} vào config.yaml của Continue. Nó được nạp lại ngay trên cả VSCode lẫn JetBrains. Continue không còn được bảo trì.",
       "OVERVIEW_DESC": "Continue dùng tệp cấu hình yaml có thể đưa vào quản lý phiên bản. Thêm một mục mô hình {appName} và Continue sẽ nạp lại ngay.",
       "STEP_1_TITLE": "Mở cấu hình Continue",
       "STEP_1_DESC": "Sửa ~/.continue/config.yaml (macOS/Linux) hoặc %USERPROFILE%\\.continue\\config.yaml (Windows). Tạo tệp nếu chưa có.",
@@ -2555,7 +2548,7 @@
     "NEVIKA": {
       "META": {
         "TITLE": "Hướng dẫn tích hợp Nevika | {appName}",
-        "DESCRIPTION": "Kết nối Nevika với {appName} dưới dạng proxy tùy chỉnh cho nhập vai AI. Dán khóa vào trang thiết lập đã điền sẵn và chọn mô hình, có cả mô hình miễn phí.",
+        "DESCRIPTION": "Kết nối Nevika với {appName} dưới dạng proxy tùy chỉnh cho nhập vai AI. Nhập URL cơ sở, khóa và tên mô hình trong cài đặt trò chuyện, có cả mô hình miễn phí.",
         "KEYWORDS": "Nevika, custom proxy Nevika, API key Nevika, {appName} Nevika, nhập vai AI, chat nhân vật"
       },
       "BADGE": "Nevika",
@@ -2570,7 +2563,6 @@
       "STEP_3_DESC": "Nhập các giá trị này vào ô Base URL và API-Key. Trang nevika.eu/tutorial/custom-proxy/unorouter chỉ là ví dụ, bạn không thể nhập khóa ở đó.",
       "STEP_4_TITLE": "Nhập mô hình và thử",
       "STEP_4_DESC": "Sao chép tên một mô hình từ unorouter.com/models vào ô Model rồi lưu lại. Sau đó gửi một tin nhắn trong cuộc trò chuyện để thử.",
-      "TS_1_DESC": "Nếu danh sách mô hình vẫn trống, hãy kiểm tra URL cơ sở có kết thúc bằng /v1 và khóa không dính khoảng trắng thừa.",
       "TS_2_DESC": "Lỗi 401 nghĩa là key sai hoặc đã bị thu hồi. Tạo một key mới và dán lại.",
       "GOTCHA_1": "Lỗi 404 thường là do gõ sai tên mô hình, vì vậy hãy sao chép thay vì tự gõ.",
       "GOTCHA_2": "Các mô hình miễn phí dùng chung và bị giới hạn tần suất, nên hợp với việc thử nghiệm hơn là các phiên dài. Khi câu chuyện quan trọng, hãy chuyển sang mô hình trả phí.",
@@ -2625,7 +2617,7 @@
     "N8N": {
       "META": {
         "TITLE": "Hướng dẫn cài đặt n8n | {appName}",
-        "DESCRIPTION": "Dùng mô hình {appName} trong workflow n8n với AI Agent và Basic LLM Chain. Đặt Base URL trong thông tin xác thực OpenAI và tắt Responses API để chạy mọi mô hình.",
+        "DESCRIPTION": "Dùng mô hình {appName} trong workflow n8n với AI Agent và Basic LLM Chain. Đặt Base URL trong thông tin xác thực OpenAI, tắt Responses API và chọn mô hình.",
         "KEYWORDS": "n8n, n8n OpenAI base URL, LLM tùy chỉnh n8n, n8n AI Agent, n8n tương thích OpenAI, {appName} n8n"
       },
       "BADGE": "n8n",
@@ -6032,7 +6024,7 @@
       "META": {
         "TITLE": "Bắt đầu với Chat {appName}",
         "DESCRIPTION": "Bắt đầu buổi nhập vai đầu tiên: trang bị loadout, chọn lời chào, gửi tin nhắn, vuốt giữa các phương án và phân nhánh cuộc trò chuyện.",
-        "KEYWORDS": "bắt đầu chat nhập vai, bộ chọn lời chào, vuốt, phân nhánh tin nhắn, tiếp tục tự động"
+        "KEYWORDS": "bắt đầu chat nhập vai, bộ chọn lời chào, vuốt, phân nhánh tin nhắn, tiếp tục cảnh"
       },
       "TITLE": "Bắt đầu",
       "SUBTITLE": "Bộ trang bị, lời chào, vuốt chuyển và nhánh.",
@@ -6063,7 +6055,7 @@
       "ALT_EDITOR": "Trình soạn nhân vật với các trường tên, mô tả, tính cách, bối cảnh và tin nhắn đầu tiên",
       "META": {
         "TITLE": "Thẻ Nhân vật trong {appName}",
-        "DESCRIPTION": "Tạo, nhập và xuất thẻ nhân vật: trường, hình đại diện, ghi đè prompt, nhập PNG và CHARX, cùng bốn định dạng xuất.",
+        "DESCRIPTION": "Tạo, nhập và xuất thẻ nhân vật: trường, hình đại diện, prompt bổ sung, nhập PNG và CHARX, cùng ba định dạng xuất.",
         "KEYWORDS": "thẻ nhân vật, nhập thẻ png, charx, trình biên tập nhân vật, thẻ sillytavern, xuất nhân vật"
       },
       "TITLE": "Nhân vật",
@@ -6086,7 +6078,7 @@
       "F_EXAMPLES_DESC": "Hội thoại mẫu, được phân tích thành các lượt mẫu ít ví dụ để dạy giọng điệu của nhân vật.",
       "F_AVATAR": "Hình đại diện & nền",
       "F_AVATAR_DESC": "Hình cho giao diện chat. Hình đại diện cũng có thể làm tham chiếu cho việc tạo ảnh.",
-      "H_PROMPT_FIELDS": "Ghi đè prompt",
+      "H_PROMPT_FIELDS": "Prompt bổ sung",
       "P_PROMPT_FIELDS_1": "Hai ô nâng cao bổ sung câu lệnh chỉ cho nhân vật này. Câu lệnh hệ thống được gửi cùng câu lệnh chính của cấu hình dựng sẵn. Mục ghi đè prompt hệ thống trong cài đặt trò chuyện sẽ thay thế nó. Chỉ dẫn sau lịch sử nằm sau phần lịch sử, nơi chúng có sức nặng lớn nhất. Cấu hình dựng sẵn nhập từ SillyTavern hoặc RisuAI có thứ tự câu lệnh riêng sẽ bỏ qua cả hai ô cho đến khi bạn thêm khối của chúng vào mẫu prompt của cấu hình đó.",
       "P_PROMPT_FIELDS_2": "Hãy để trống cả hai trừ khi thẻ này cần điều hướng đặc biệt. Câu lệnh ở mức cấu hình dựng sẵn là đủ cho trường hợp thông thường.",
       "H_BEHAVIOR": "Cài đặt hành vi",
@@ -6108,7 +6100,7 @@
       "ALT_EDITOR": "Trình soạn persona với tiêu đề hiển thị, tên, mô tả, tính cách, ảnh đại diện và công tắc persona mặc định",
       "META": {
         "TITLE": "Persona trong {appName}",
-        "DESCRIPTION": "Tạo persona bạn nhập vai trong {appName}: tên, mô tả, ảnh đại diện và danh hiệu, persona mặc định cho chat mới, và nhập từ các frontend nhập vai khác.",
+        "DESCRIPTION": "Tạo persona bạn nhập vai trong {appName}: tên, mô tả, ảnh đại diện và danh hiệu, nhiều persona trong một chat, nhập và xuất dạng JSON.",
         "KEYWORDS": "persona, danh tính người dùng, persona nhập vai, persona mặc định"
       },
       "TITLE": "Persona",
@@ -6243,7 +6235,7 @@
     "GROUP_CHATS": {
       "META": {
         "TITLE": "Chat nhóm trong {appName}",
-        "DESCRIPTION": "Nhiều nhân vật trong một chat {appName}: xoay vòng người nói theo nhắc tên và độ hoạt ngôn, lọc prompt theo nhân vật để tiết kiệm token, mẹo về người dẫn truyện.",
+        "DESCRIPTION": "Nhiều nhân vật trong một chat {appName}: ai trả lời theo nhắc tên hoặc ngẫu nhiên, một thẻ nhân vật cho mỗi yêu cầu để tiết kiệm token, mẹo về người dẫn truyện.",
         "KEYWORDS": "chat nhóm, nhiều nhân vật, xoay vòng người nói, thứ tự lượt"
       },
       "TITLE": "Chat nhóm",
@@ -6262,8 +6254,8 @@
     "MULTIPLAYER": {
       "META": {
         "TITLE": "Phòng nhiều người trong {appName}",
-        "DESCRIPTION": "Chơi chung một chat nhập vai với bạn bè trong {appName}: mở phòng ngang hàng, chia sẻ link mời, cho khách vào và chơi lần lượt. Khách không cần tài khoản hay khóa.",
-        "KEYWORDS": "nhập vai nhiều người, chat AI chia sẻ, RP ngang hàng, phòng nhập vai nhóm, chat AI cộng tác"
+        "DESCRIPTION": "Chơi chung một chat nhập vai với bạn bè trong {appName}: mở phòng, chia sẻ link mời, cho khách vào và chơi lần lượt. Khách không cần tài khoản hay khóa.",
+        "KEYWORDS": "nhập vai nhiều người, chat AI chia sẻ, phòng nhập vai nhóm, chat AI cộng tác"
       },
       "TITLE": "Phòng nhiều người",
       "SUBTITLE": "Một cảnh, nhiều người cùng viết.",
@@ -6296,7 +6288,7 @@
         "KEYWORDS": "macro CBS, curly braced syntax, setvar getvar, random pick roll, khối macro"
       },
       "TITLE": "Macro (CBS)",
-      "SUBTITLE": "Kịch bản dấu ngoặc nhọn trong bất kỳ văn bản prompt nào.",
+      "SUBTITLE": "Kịch bản dấu ngoặc nhọn trong nhân vật, sổ tri thức, preset và nội dung trò chuyện.",
       "H_SYNTAX": "Cú pháp",
       "P_SYNTAX_1": "Macro là các thẻ đặt trong ngoặc nhọn đôi, được mở rộng lúc gửi yêu cầu. Chúng dùng được trong các ô nhân vật, mục sổ tri thức, cấu hình dựng sẵn, lời chào và văn bản trò chuyện, và có thể lồng nhau.",
       "P_SYNTAX_2": "Các đối số được phân cách bằng dấu hai chấm đôi. Macro lạ được giữ nguyên trong văn bản thay vì báo lỗi, nên một lỗi gõ sai không bao giờ làm hỏng yêu cầu, nhưng mô hình sẽ thấy nó.",
@@ -6325,8 +6317,8 @@
     "REGEX_SCRIPTS": {
       "META": {
         "TITLE": "Kịch bản Regex trong {appName}",
-        "DESCRIPTION": "Script regex trong chat {appName}: tìm và thay thế trên văn bản đầu vào, đầu ra, prompt và hiển thị, với thẻ thứ tự, chỉ thị hành động và nhập script SillyTavern.",
-        "KEYWORDS": "kịch bản regex, customscript, editdisplay, editoutput, biến đổi văn bản"
+        "DESCRIPTION": "Script regex trong chat {appName}: tìm và thay thế trên văn bản đầu vào, đầu ra và prompt, với thẻ thứ tự, chỉ thị hành động và nhập script SillyTavern.",
+        "KEYWORDS": "kịch bản regex, customscript, editinput, editoutput, biến đổi văn bản"
       },
       "TITLE": "Kịch bản Regex",
       "SUBTITLE": "Tìm và thay thế tự động trên tin nhắn và phản hồi.",
@@ -6491,7 +6483,7 @@
     "PLUGINS": {
       "META": {
         "TITLE": "Tiện ích JavaScript trong {appName}",
-        "DESCRIPTION": "Viết plugin JavaScript chạy trong sandbox cho chat {appName}: trình xử lý hook quanh mỗi tin nhắn, API uno để đọc và ghi chat, cùng hỗ trợ script JanitorAI.",
+        "DESCRIPTION": "Viết plugin JavaScript chạy trong sandbox cho chat {appName}: trình xử lý hook quanh mỗi tin nhắn, API uno để đếm token, băm và gửi yêu cầu web, cùng hỗ trợ script JanitorAI.",
         "KEYWORDS": "tiện ích javascript, kịch bản janitorai, tự động hóa trò chuyện, môi trường cách ly"
       },
       "TITLE": "Tiện ích",
@@ -6518,7 +6510,7 @@
     "MEMORY_AND_CONTEXT": {
       "META": {
         "TITLE": "Bộ nhớ, Truy hồi và Tìm kiếm web trong {appName}",
-        "DESCRIPTION": "Cách {appName} giữ mạch truyện nhập vai dài: tóm tắt cuộn vượt quá cửa sổ ngữ cảnh, truy hồi các khoảnh khắc cũ và tìm kiếm web tùy chọn cho từng cuộc chat.",
+        "DESCRIPTION": "Cách {appName} giữ mạch truyện nhập vai dài: tóm tắt cuộn vượt quá cửa sổ ngữ cảnh, truy hồi các mục sổ tri thức phù hợp và tìm kiếm web tùy chọn cho từng cuộc chat.",
         "KEYWORDS": "bộ nhớ chat, tóm tắt cuộn, truy hồi ngữ nghĩa, embedding, tìm kiếm web"
       },
       "TITLE": "Bộ nhớ & Ngữ cảnh",
@@ -6592,8 +6584,8 @@
     "DATA": {
       "META": {
         "TITLE": "Dữ liệu, Xuất và Kiểm tra trong {appName}",
-        "DESCRIPTION": "Xuất chat và nhân vật {appName} ở các định dạng phổ biến, kiểm tra mọi yêu cầu qua nhật ký và chạy thử miễn phí, duyệt cơ sở dữ liệu chat cục bộ trong studio.",
-        "KEYWORDS": "xuất chat, SillyTavern JSONL, nhật ký yêu cầu, chạy khan, cơ sở dữ liệu cục bộ, khả năng chuyển dữ liệu"
+        "DESCRIPTION": "Xuất chat và nhân vật {appName} ở các định dạng phổ biến, kiểm tra mọi yêu cầu trong nhật ký, tải xuống hoặc khôi phục cơ sở dữ liệu chat cục bộ bằng một tệp.",
+        "KEYWORDS": "xuất chat, SillyTavern JSONL, nhật ký yêu cầu, cơ sở dữ liệu cục bộ, khả năng chuyển dữ liệu"
       },
       "TITLE": "Dữ liệu của bạn",
       "SUBTITLE": "Mọi thứ đều nằm cục bộ. Mang đi đâu cũng được, xem gì cũng được.",
@@ -6622,9 +6614,9 @@
         "KEYWORDS": "xuất janitorai, nhập janitorai, chuyển chat janitorai, sao lưu janitorai, tampermonkey"
       },
       "TITLE": "Nhập từ JanitorAI",
-      "SUBTITLE": "Mọi cuộc trò chuyện, nhân vật và lorebook trong một tệp. Máy tính và Android.",
+      "SUBTITLE": "Mọi cuộc trò chuyện, nhân vật và sổ tri thức trong một tệp. Máy tính và Android.",
       "H_HOW": "Cách hoạt động",
-      "P_HOW_1": "JanitorAI không có chức năng xuất riêng. Một script trình duyệt miễn phí, mã nguồn mở có tên JanitorAI Full Export sẽ gom mọi thứ tài khoản đã đăng nhập của bạn có thể thấy vào một tệp JSON: từng cuộc trò chuyện với từng tin nhắn, các thẻ nhân vật tương ứng và các lorebook đi kèm. {appName} nhập trực tiếp tệp đó.",
+      "P_HOW_1": "JanitorAI không có chức năng xuất riêng. Một script trình duyệt miễn phí, mã nguồn mở có tên JanitorAI Full Export sẽ gom mọi thứ tài khoản đã đăng nhập của bạn có thể thấy vào một tệp JSON: từng cuộc trò chuyện với từng tin nhắn, các thẻ nhân vật tương ứng và các sổ tri thức đi kèm. {appName} nhập trực tiếp tệp đó.",
       "P_HOW_2": "Mọi thứ đều nằm trên thiết bị của bạn. Script chạy trong chính trình duyệt của bạn và chỉ liên lạc với janitorai.com. Tệp được lưu vào ổ đĩa của bạn. Việc nhập ghi vào cơ sở dữ liệu cục bộ trong trình duyệt. Không có gì được tải lên {appName}, và không ai khác thấy được cuộc trò chuyện của bạn.",
       "LINKS_LEAD": "Các liên kết cần thiết:",
       "LINK_SCRIPT": "JanitorAI Full Export trên Greasy Fork",
@@ -6644,7 +6636,7 @@
       "W_ANDROID": "Android tạm dừng các thẻ chạy nền. Nếu bạn chuyển ứng dụng hoặc màn hình tắt trong lúc xuất, quá trình có thể dừng giữa chừng. Quay lại Firefox và chạm lại nút, quá trình sẽ tiếp tục từ chỗ đã dừng.",
       "H_IMPORT": "Nhập vào {appName}",
       "P_IMPORT_1": "Mở trò chuyện, chạm menu ba chấm ở góc trên bên phải, rồi {tools}, rồi {importExport}, rồi {importChat}, và chọn tệp đã tải. Hãy dùng trình duyệt bạn vẫn dùng để trò chuyện, vì dữ liệu nhập chỉ được lưu ở đó.",
-      "P_IMPORT_2": "Một tệp, một lần nhập: mọi cuộc trò chuyện, mọi nhân vật và mọi lorebook vào cùng lúc. Hàng trăm cuộc trò chuyện không thành vấn đề, việc nhập xử lý cả tài khoản một lần.",
+      "P_IMPORT_2": "Một tệp, một lần nhập: mọi cuộc trò chuyện, mọi nhân vật và mọi sổ tri thức vào cùng lúc. Hàng trăm cuộc trò chuyện không thành vấn đề, việc nhập xử lý cả tài khoản một lần.",
       "H_RESULT": "Những gì được chuyển",
       "TH_ITEM": "Mục",
       "TH_DETAILS": "Chi tiết",
@@ -6652,11 +6644,11 @@
       "X_CHATS_D": "Mọi cuộc trò chuyện với các câu trả lời bạn đã giữ. Các lượt swipe bị bỏ và persona của bạn vẫn nằm trong tệp nhưng không được nhập. Bộ nhớ trò chuyện của JanitorAI trở thành ghi chú của tác giả.",
       "X_CHARS": "Nhân vật",
       "X_CHARS_D": "Tên, mô tả, tính cách, bối cảnh, hội thoại mẫu, tin nhắn đầu, lời chào thay thế, thẻ và ảnh đại diện. Nếu tác giả ẩn định nghĩa nhưng vẫn bật quyền truy cập proxy, định nghĩa sẽ vào prompt hệ thống thành một khối.",
-      "X_LORE": "Lorebook",
-      "X_LORE_D": "Mọi lorebook có mục cố định gắn với các nhân vật đó. Lorebook riêng tư có thể khôi phục nếu tác giả vẫn bật quyền truy cập proxy. Chúng được nhập thành các mục luôn hoạt động, không có từ khóa.",
+      "X_LORE": "Sổ tri thức",
+      "X_LORE_D": "Mọi sổ tri thức có mục cố định gắn với các nhân vật đó. Sổ tri thức riêng tư có thể khôi phục nếu tác giả vẫn bật quyền truy cập proxy. Chúng được nhập thành các mục luôn hoạt động, không có từ khóa.",
       "X_SKIPPED_D": "Danh sách mọi thứ script không lấy được, kèm lý do cho từng mục.",
       "H_LIMITS": "Những gì không lấy được",
-      "P_LIMITS_1": "Nếu tác giả nhân vật đã ẩn định nghĩa và đồng thời tắt quyền truy cập proxy, định nghĩa của thẻ đó không bao giờ được gửi tới trình duyệt của bạn, nên không công cụ nào đọc được. Lịch sử trò chuyện với nhân vật đó vẫn được chuyển đầy đủ, luôn luôn. Lorebook riêng tư của nhân vật như vậy cũng không lấy được. Lorebook chạy dưới dạng script không có mục cố định và không bao giờ được xuất.",
+      "P_LIMITS_1": "Nếu tác giả nhân vật đã ẩn định nghĩa và đồng thời tắt quyền truy cập proxy, định nghĩa của thẻ đó không bao giờ được gửi tới trình duyệt của bạn, nên không công cụ nào đọc được. Lịch sử trò chuyện với nhân vật đó vẫn được chuyển đầy đủ, luôn luôn. Sổ tri thức riêng tư của nhân vật như vậy cũng không lấy được. Sổ tri thức chạy dưới dạng script không có mục cố định và không bao giờ được xuất.",
       "P_LIMITS_2": "Script ghi mọi thứ không lấy được, kèm lý do, vào danh sách skipped ở cuối tệp. Bảng điều khiển của trình duyệt hiển thị cùng danh sách đó."
     },
     "BACKUPS": {
@@ -6666,7 +6658,7 @@
         "KEYWORDS": "sao lưu trò chuyện, khôi phục sao lưu, cơ sở dữ liệu cục bộ, xuất ảnh, đổi thiết bị, sao lưu sqlite"
       },
       "TITLE": "Sao lưu và khôi phục",
-      "SUBTITLE": "Một tệp chứa tất cả, kể cả hình ảnh.",
+      "SUBTITLE": "Một tệp chứa toàn bộ dữ liệu trò chuyện, kể cả hình ảnh.",
       "H_BACKUP": "Tạo bản sao lưu",
       "P_WHY": "Các cuộc trò chuyện của bạn chỉ nằm trong trình duyệt này. Chúng tôi không giữ bản sao nào, nên sẽ không khôi phục được gì nếu bộ nhớ bị xóa hoặc thiết bị hỏng.",
       "P_BACKUP_1": "Trong cuộc trò chuyện, mở menu thao tác (góc trên bên phải), chọn Công cụ, rồi Cơ sở dữ liệu.",
@@ -7035,7 +7027,7 @@
       "R_400_MEANING": "Yêu cầu không hợp lệ: tham số sai, hoặc câu lệnh bị chặn bởi bộ kiểm duyệt.",
       "R_400_ACTION": "Hãy sửa yêu cầu. Thử lại y nguyên sẽ lại thất bại.",
       "R_401_MEANING": "Khóa bị thiếu, không hợp lệ, đã hết hạn hoặc đã bị vô hiệu hóa.",
-      "R_401_ACTION": "Kiểm tra header Authorization và trang Tokens.",
+      "R_401_ACTION": "Kiểm tra header Authorization và trang API Key.",
       "R_402_MEANING": "Giới hạn chi tiêu riêng của khóa này đã cạn, hoặc giới hạn giá của khóa thấp hơn giá của mọi nhà cung cấp hiện có.",
       "R_402_ACTION": "Nâng giới hạn của khóa hoặc tạo một khóa mới.",
       "R_403_MEANING": "Số dư đã hết, mô hình không được phép với khóa này, IP không nằm trong danh sách cho phép, hoặc một nhà cung cấp cần sự đồng ý của bạn.",

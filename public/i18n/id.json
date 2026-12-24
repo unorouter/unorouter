@@ -1579,7 +1579,7 @@
     "PATH_ROLEPLAY_TITLE": "Klien karakter dan fiksi",
     "PATH_ROLEPLAY_DESC": "SillyTavern, Janitor.AI, Chub, dan RisuAI.",
     "PATH_CODING_TITLE": "Agen koding",
-    "PATH_CODING_DESC": "OpenCode, Cline, Roo Code, Kilo Code, Zed, dan lainnya.",
+    "PATH_CODING_DESC": "OpenCode, Cline, Kilo Code, Zed, GitHub Copilot, dan lainnya.",
     "PATH_GENERAL_TITLE": "Klien chat",
     "PATH_GENERAL_DESC": "Aplikasi desktop, antarmuka web, dan klien generik yang kompatibel dengan OpenAI.",
     "GUIDE_COUNT_ONE": "{count} panduan",
@@ -1590,7 +1590,7 @@
     "FALLBACK_MODELS": "Telusuri model",
     "FALLBACK_DISCORD": "Tanya di Discord",
     "PATH_CLI_TITLE": "Alat CLI",
-    "PATH_CLI_DESC": "Aider, Codex, Gemini CLI, OpenClaw, dan agen terminal."
+    "PATH_CLI_DESC": "Claude Code, Codex, Gemini CLI, OpenClaw, dan agen terminal."
   },
   "DOCS_SIDEBAR": {
     "TITLE": "Dokumentasi",
@@ -1626,7 +1626,7 @@
       "API_KEY_LABEL": "Kunci API",
       "STEPS": "Penyiapan langkah demi langkah",
       "COMPATIBILITY": "Kompatibilitas",
-      "RECOMMENDED_MODELS_DESC": "Model gratis yang berfungsi di sini. Tempel id model apa pun ke klien.",
+      "RECOMMENDED_MODELS_DESC": "Model gratis yang berfungsi di sini. Sebagian besar mengizinkan satu permintaan per menit per model, dan agen koding langsung mencapai batas itu. Tempel id model apa pun ke klien.",
       "GOTCHAS": "Hal yang perlu diperhatikan",
       "TOC_OVERVIEW": "Ikhtisar",
       "TOC_QUICK_CONFIG": "Konfigurasi cepat",
@@ -1707,11 +1707,11 @@
       "META": {
         "TITLE": "Integrasi Claude Code - {appName}",
         "DESCRIPTION": "Gunakan Claude Code dengan {appName} di Windows, macOS, dan Linux: atur base URL Anthropic dan kunci, ganti model dengan /model, dan siapkan juga aplikasi desktop.",
-        "KEYWORDS": "Claude Code, Anthropic API, setup Claude Code, Cursor AI, {appName} Claude, alternatif Anthropic"
+        "KEYWORDS": "Claude Code, Anthropic API, setup Claude Code, {appName} Claude, alternatif Anthropic"
       },
       "BADGE": "Claude Code",
       "TITLE": "Integrasi Claude Code",
-      "SUBTITLE": "Arahkan Claude Code, Cursor, ekstensi VS Code, atau klien apa pun yang kompatibel dengan Anthropic ke {appName} dan jangkau semua model.",
+      "SUBTITLE": "Arahkan Claude Code atau klien lain yang kompatibel dengan Anthropic ke {appName} dan jangkau semua model.",
       "CTA_TITLE": "Mulai sekarang",
       "CTA_DESC": "Dapatkan kunci API dan gunakan {appName} dengan Claude Code.",
       "CTA_SIGNUP": "Daftar untuk Kunci API",
@@ -1942,7 +1942,6 @@
       "STEP_6_TITLE": "Hubungkan dan pilih model",
       "STEP_6_DESC": "Klik Connect, lalu pilih model di bawah Available Models. Daftarnya berasal dari {appName}.",
       "TS_1_DESC": "Anda menambahkan `/chat/completions` ke URL. Hapus bagian itu. Base URL harus berakhir di `/v1`.",
-      "TS_2_DESC": "Koneksi gagal. Periksa ulang base URL, lalu aktifkan Bypass API Status Check.",
       "TS_3_DESC": "Kunci sudah kedaluwarsa atau salah ketik. Buat kunci baru di dasbor {appName} Anda dan tempel tanpa spasi di awal atau akhir.",
       "CTA_TITLE": "Siap untuk chat?",
       "CTA_DESC": "Dapatkan kunci API {appName} dan jalankan SillyTavern dengan semua model.",
@@ -2010,11 +2009,9 @@
       "TITLE": "Proxy Janitor AI, fungsi dan cara pakai gratis",
       "SUBTITLE": "Penjelasan singkat apa itu proxy di Janitor AI, cara memasang {appName} sebagai proxy gratis dalam dua menit, dan solusi kalau muncul error.",
       "INTRO_TITLE": "Apa itu Janitor.AI?",
-      "INTRO_DESC": "Janitor.AI adalah platform chat karakter berbasis browser yang menerima proxy apa pun yang kompatibel dengan OpenAI. {appName} dipasang di panel API Settings dan memberi kamu model gratis, ditambah model berbayar dengan key yang sama.",
       "OVERVIEW": "Gambaran Umum",
       "OVERVIEW_DESC": "Janitor.AI memanggil proxy Anda pada URL lengkap `/v1/chat/completions`. Tempel URL itu, kunci API Anda, dan nama model, tekan Save, lalu muat ulang paksa browser agar konfigurasinya aktif.",
       "QUICK_CONFIG": "Konfigurasi Cepat",
-      "QUICK_CONFIG_DESC": "Salin tiga nilai ini ke panel Add Configuration.",
       "STEPS": "Setup langkah demi langkah",
       "STEP_1_TITLE": "Buka panel Settings",
       "STEP_1_DESC": "Buka obrolan apa saja, klik tombol menu (tiga garis) di kanan atas, lalu pilih Settings.",
@@ -2028,7 +2025,6 @@
       "STEP_5_DESC": "Commit konfigurasi.",
       "STEP_6_TITLE": "Hard-refresh browser",
       "STEP_6_DESC": "Tekan Ctrl+Shift+R atau Cmd+Shift+R. Proxy hanya aktif setelah pemuatan ulang penuh.",
-      "TS_1_DESC": "Spanduk itu berasal dari tier bawaan Janitor, bukan {appName}. Alihkan obrolan ke konfigurasi proxy Anda di dropdown model.",
       "TS_2_DESC": "Anda tidak melakukan hard-refresh. Tekan Ctrl+Shift+R atau Cmd+Shift+R dan coba lagi.",
       "TS_3_DESC": "URL Proxy kehilangan akhiran `/v1/chat/completions`. Buka kembali konfigurasi dan tempel URL lengkap.",
       "CTA_TITLE": "Siap untuk chat?",
@@ -2091,8 +2087,8 @@
     "RISUAI": {
       "META": {
         "TITLE": "Panduan Integrasi RisuAI | {appName}",
-        "DESCRIPTION": "Hubungkan RisuAI ke {appName} lewat Custom Models, termasuk mematikan Autofill Request URL, masalah dukungan nomor satu pada penyiapan proxy RisuAI.",
-        "KEYWORDS": "RisuAI, proxy RisuAI, endpoint kustom RisuAI, {appName} RisuAI, obrolan karakter AI, Autofill Request URL, RisuAI kompatibel OpenAI"
+        "DESCRIPTION": "Hubungkan RisuAI ke {appName} lewat plugin atau entri Custom Models Anda sendiri. Berisi URL lengkap, kunci, nama model, dan dua flag yang perlu diaktifkan.",
+        "KEYWORDS": "RisuAI, proxy RisuAI, endpoint kustom RisuAI, {appName} RisuAI, obrolan karakter AI, RisuAI kompatibel OpenAI"
       },
       "BADGE": "RisuAI",
       "TITLE": "Panduan Integrasi RisuAI",
@@ -2114,8 +2110,6 @@
       "STEP_5_DESC": "Tempelkan kunci API {appName} Anda ke kolom Key/Password.",
       "STEP_6_TITLE": "Isi Request Model",
       "STEP_6_DESC": "Masukkan nama model persis seperti di halaman model {appName} ke dalam Request Model.",
-      "TS_1_DESC": "Autofill Request URL aktif saat Anda menempel, jadi RisuAI menulis ulang URL-nya. Matikan lalu tempel ulang.",
-      "TS_2_DESC": "Pembaruan RisuAI bisa mengaktifkan kembali Autofill Request URL tanpa pemberitahuan. Buka Custom Models dan pastikan tombolnya mati.",
       "TS_3_DESC": "Pastikan kuncinya ada di Key/Password dan tidak ada spasi di awal maupun di akhir.",
       "CTA_TITLE": "Siap untuk chat?",
       "CTA_DESC": "Dapatkan kunci API {appName} dan jalankan RisuAI dengan semua model.",
@@ -2176,7 +2170,6 @@
       "STEP_6_DESC": "Kembali ke menu hamburger, pilih Configuration, lalu Prompt Structure.",
       "TS_1_DESC": "URL-nya salah. Harus berupa base yang berakhir di `/v1`. Chub menambahkan `/models` sendiri, jadi URL lengkap `/v1/chat/completions` menjadi `/v1/chat/completions/models` dan gagal.",
       "TS_2_DESC": "Pemeriksaan proxy belum lolos. Ulangi langkah 5 dan tunggu sampai statusnya hijau.",
-      "TS_3_DESC": "API yang dipilih di Prompt Structure salah. Buka Configuration, Prompt Structure, lalu setel dropdown API ke OpenAI.",
       "CTA_TITLE": "Siap untuk chat?",
       "CTA_DESC": "Dapatkan kunci API {appName} dan jalankan Chub / Venus dengan semua model.",
       "CTA_SIGNUP": "Daftar",
@@ -2238,13 +2231,13 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChat: pengaturan dengan API kompatibel OpenAI gratis | {appName}",
-        "DESCRIPTION": "Hubungkan LobeChat ke {appName} lewat Add Custom Provider atau env Docker untuk self-hosting. Satu kunci kompatibel OpenAI untuk semua model, termasuk yang gratis.",
-        "KEYWORDS": "LobeChat, penyedia kustom LobeChat, {appName} LobeChat, chat web sumber terbuka"
+        "TITLE": "LobeChat (LobeHub): pengaturan dengan API kompatibel OpenAI gratis | {appName}",
+        "DESCRIPTION": "Hubungkan LobeHub (LobeChat) ke {appName} lewat Add custom provider atau env Docker untuk self-hosting. Satu kunci kompatibel OpenAI untuk semua model, termasuk yang gratis.",
+        "KEYWORDS": "LobeChat, LobeHub, penyedia kustom LobeChat, {appName} LobeChat, chat web sumber terbuka"
       },
-      "BADGE": "LobeChat",
-      "TITLE": "Panduan Integrasi LobeChat",
-      "SUBTITLE": "Hubungkan {appName} ke LobeChat melalui penyedia kustom atau variabel lingkungan Docker.",
+      "BADGE": "LobeHub",
+      "TITLE": "Panduan Integrasi LobeChat (LobeHub)",
+      "SUBTITLE": "Hubungkan {appName} ke LobeHub, dulu LobeChat, melalui penyedia kustom atau variabel lingkungan Docker.",
       "OVERVIEW_DESC": "LobeChat sekarang bernama LobeHub. LobeHub mendukung host apa pun yang kompatibel dengan OpenAI lewat variabel lingkungan atau Add custom provider. Padukan dengan {appName} untuk klien web lokal.",
       "STEP_1_TITLE": "Buka Settings, lalu Provider",
       "STEP_1_DESC": "Klik ikon plus di samping pencarian penyedia (Add custom provider) dan isi formulir. Pilih OpenAI pada Request format.",
@@ -2260,7 +2253,7 @@
     "ANYTHINGLLM": {
       "META": {
         "TITLE": "AnythingLLM: pengaturan dengan API kompatibel OpenAI gratis | {appName}",
-        "DESCRIPTION": "Hubungkan AnythingLLM ke {appName} sebagai penyedia Generic OpenAI. Ketik model, atur jendela konteks, simpan. Termasuk model gratis.",
+        "DESCRIPTION": "Hubungkan AnythingLLM ke {appName} sebagai penyedia Generic OpenAI. Pilih model, atur jendela konteks, simpan. Termasuk model gratis.",
         "KEYWORDS": "AnythingLLM, AnythingLLM Generic OpenAI, {appName} AnythingLLM, RAG swakelola"
       },
       "BADGE": "AnythingLLM",
@@ -2320,7 +2313,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAI: pengaturan dengan API kompatibel OpenAI gratis | {appName}",
-        "DESCRIPTION": "Hubungkan BoltAI di macOS ke {appName} sebagai server kustom kompatibel OpenAI. Isi URL, kunci, ID model, dan panjang konteks, lalu chat. Termasuk model gratis.",
+        "DESCRIPTION": "Hubungkan BoltAI di Mac atau Windows ke {appName} sebagai server kustom kompatibel OpenAI. Isi URL dan kunci, pilih model Anda, lalu chat. Termasuk model gratis.",
         "KEYWORDS": "BoltAI, BoltAI kompatibel OpenAI, {appName} BoltAI, asisten AI macOS"
       },
       "BADGE": "BoltAI",
@@ -2425,7 +2418,7 @@
     "KILO_CODE": {
       "META": {
         "TITLE": "Panduan Pengaturan Kilo Code | {appName}",
-        "DESCRIPTION": "Hubungkan Kilo Code di VSCode ke {appName} lewat penyedia kustom kompatibel OpenAI. Tempel nilainya, aktifkan tools, dan coding pakai model gratis atau berbayar.",
+        "DESCRIPTION": "Hubungkan Kilo Code di VSCode ke {appName} lewat penyedia kustom kompatibel OpenAI. Tempel nilainya, pilih model Anda, dan coding pakai model gratis atau berbayar.",
         "KEYWORDS": "Kilo Code, pengaturan Kilo Code, agen koding VSCode, {appName} Kilo Code, penyedia kustom, kompatibel dengan OpenAI"
       },
       "BADGE": "Kilo Code",
@@ -2490,13 +2483,13 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code dengan {appName}: Setup API Gratis",
-        "DESCRIPTION": "Pakai Roo Code dengan API key gratis. Tambahkan {appName} sebagai penyedia OpenAI Compatible, tempel base URL dan key, lalu pilih model untuk setiap mode.",
-        "KEYWORDS": "Roo Code, pengaturan Roo Code, multi-agen VSCode, {appName} Roo Code, OpenAI Compatible, agen koding"
+        "TITLE": "Roo Code (Zoo Code) dengan {appName}: Setup API Gratis",
+        "DESCRIPTION": "Roo Code sudah dihentikan. Siapkan penerusnya, Zoo Code, dengan {appName} sebagai penyedia OpenAI Compatible, tempel base URL dan key, lalu pilih model.",
+        "KEYWORDS": "Roo Code, Zoo Code, pengaturan Roo Code, multi-agen VSCode, {appName} Roo Code, OpenAI Compatible, agen koding"
       },
-      "BADGE": "Roo Code",
-      "TITLE": "Panduan Pengaturan Roo Code",
-      "SUBTITLE": "Tambahkan {appName} sebagai penyedia OpenAI Compatible dan semua peran agen Roo Code memakai satu base URL.",
+      "BADGE": "Zoo Code",
+      "TITLE": "Panduan Pengaturan Roo Code (Zoo Code)",
+      "SUBTITLE": "Roo Code dihentikan pada Mei 2026. Tambahkan {appName} ke penerusnya, Zoo Code, sebagai penyedia OpenAI Compatible.",
       "OVERVIEW_DESC": "Roo Code dihentikan pada 15 Mei 2026 dan tidak lagi tersedia di marketplace VSCode. Fork komunitasnya, Zoo Code, punya pengaturan yang sama, jadi panduan ini memakai Zoo Code. Tambahkan {appName} sebagai penyedia OpenAI Compatible dan semua mode memakai satu base URL.",
       "STEP_1_TITLE": "Pasang Zoo Code",
       "STEP_1_DESC": "Pasang ekstensi Zoo Code di VSCode dan buka panelnya. Jika Anda masih punya Roo Code, ekspor pengaturan Anda dari sana lalu klik Import Settings di layar awal Zoo Code.",
@@ -2517,7 +2510,7 @@
       },
       "BADGE": "Continue.dev",
       "TITLE": "Panduan Pengaturan Continue.dev",
-      "SUBTITLE": "Tambahkan entri model {appName} ke config.yaml milik Continue. Entri itu dimuat ulang langsung di VSCode dan JetBrains.",
+      "SUBTITLE": "Tambahkan entri model {appName} ke config.yaml milik Continue. Entri itu dimuat ulang langsung di VSCode dan JetBrains. Continue tidak lagi dipelihara.",
       "OVERVIEW_DESC": "Continue memakai konfigurasi yaml yang bisa dikelola versinya. Tambahkan entri model {appName} dan Continue memuatnya ulang secara langsung.",
       "STEP_1_TITLE": "Buka konfigurasi Continue",
       "STEP_1_DESC": "Sunting ~/.continue/config.yaml (macOS/Linux) atau %USERPROFILE%\\.continue\\config.yaml (Windows). Buat file itu jika belum ada.",
@@ -2555,7 +2548,7 @@
     "NEVIKA": {
       "META": {
         "TITLE": "Panduan Integrasi Nevika | {appName}",
-        "DESCRIPTION": "Hubungkan Nevika ke {appName} sebagai proxy kustom untuk roleplay AI. Tempel kunci Anda di halaman pengaturan yang sudah terisi, lalu pilih model, termasuk gratis.",
+        "DESCRIPTION": "Hubungkan Nevika ke {appName} sebagai proxy kustom untuk roleplay AI. Isi URL dasar, kunci Anda, dan nama model di pengaturan chat, termasuk model gratis.",
         "KEYWORDS": "Nevika, custom proxy Nevika, API key Nevika, {appName} Nevika, roleplay AI, chat character"
       },
       "BADGE": "Nevika",
@@ -2570,7 +2563,6 @@
       "STEP_3_DESC": "Masukkan nilai ini ke kolom Base URL dan API-Key. Halaman nevika.eu/tutorial/custom-proxy/unorouter hanya contoh, jadi Anda tidak bisa memasukkan kunci di sana.",
       "STEP_4_TITLE": "Masukkan model dan uji",
       "STEP_4_DESC": "Salin nama model dari unorouter.com/models ke kolom Model lalu simpan. Setelah itu kirim pesan di chat untuk mengujinya.",
-      "TS_1_DESC": "Jika daftar model tetap kosong, pastikan base URL berakhir di /v1 dan kuncinya tidak mengandung spasi tersisa.",
       "TS_2_DESC": "401 berarti key salah atau sudah dicabut. Buat key baru lalu tempel lagi.",
       "GOTCHA_1": "404 biasanya berarti ada salah ketik pada nama model, jadi salin saja namanya.",
       "GOTCHA_2": "Model gratis dipakai bersama dan dibatasi lajunya, jadi lebih cocok untuk pengujian daripada sesi panjang. Beralihlah ke model berbayar saat cerita Anda penting.",
@@ -2625,7 +2617,7 @@
     "N8N": {
       "META": {
         "TITLE": "Panduan Pengaturan n8n | {appName}",
-        "DESCRIPTION": "Gunakan model {appName} di workflow n8n AI Agent dan Basic LLM Chain. Atur Base URL di kredensial OpenAI dan matikan Responses API agar model apa pun bisa berjalan.",
+        "DESCRIPTION": "Gunakan model {appName} di workflow n8n AI Agent dan Basic LLM Chain. Atur Base URL di kredensial OpenAI, matikan Responses API, lalu pilih model.",
         "KEYWORDS": "n8n, n8n OpenAI base URL, LLM kustom n8n, n8n AI Agent, n8n kompatibel OpenAI, {appName} n8n"
       },
       "BADGE": "n8n",
@@ -6032,7 +6024,7 @@
       "META": {
         "TITLE": "Memulai dengan Chat {appName}",
         "DESCRIPTION": "Mulai roleplay pertama Anda: pasang loadout, pilih sapaan, kirim pesan, geser antaralternatif, dan cabangkan percakapan.",
-        "KEYWORDS": "memulai chat roleplay, pemilih sapaan, geser, percabangan pesan, lanjut otomatis"
+        "KEYWORDS": "memulai chat roleplay, pemilih sapaan, geser, percabangan pesan, lanjutkan adegan"
       },
       "TITLE": "Memulai",
       "SUBTITLE": "Loadout, sapaan, swipe, dan cabang.",
@@ -6063,7 +6055,7 @@
       "ALT_EDITOR": "Editor karakter dengan kolom nama, deskripsi, kepribadian, skenario, dan pesan pertama",
       "META": {
         "TITLE": "Kartu Karakter di {appName}",
-        "DESCRIPTION": "Buat, impor, dan ekspor kartu karakter: bidang, avatar, penimpaan prompt, impor PNG dan CHARX, serta empat format ekspor.",
+        "DESCRIPTION": "Buat, impor, dan ekspor kartu karakter: bidang, avatar, prompt tambahan, impor PNG dan CHARX, serta tiga format ekspor.",
         "KEYWORDS": "kartu karakter, impor kartu png, charx, editor karakter, kartu sillytavern, ekspor karakter"
       },
       "TITLE": "Karakter",
@@ -6086,7 +6078,7 @@
       "F_EXAMPLES_DESC": "Contoh dialog yang diurai menjadi giliran few-shot untuk mengajarkan gaya bicara karakter.",
       "F_AVATAR": "Avatar & latar",
       "F_AVATAR_DESC": "Gambar untuk antarmuka chat. Avatar juga bisa memberi masukan ke pembuatan gambar sebagai rujukan.",
-      "H_PROMPT_FIELDS": "Penimpaan prompt",
+      "H_PROMPT_FIELDS": "Prompt tambahan",
       "P_PROMPT_FIELDS_1": "Dua kolom lanjutan menambahkan prompt khusus untuk karakter ini. System prompt dikirim bersama prompt utama preset. Override prompt sistem di pengaturan obrolan menggantikannya. Instruksi pascariwayat ditempatkan setelah riwayat, tempat pengaruhnya paling kuat. Preset impor dari SillyTavern atau RisuAI yang punya urutan prompt sendiri melewati kedua kolom ini sampai Anda menambahkan bloknya ke templat prompt preset itu.",
       "P_PROMPT_FIELDS_2": "Biarkan keduanya kosong kecuali kartunya butuh pengarahan khusus. Prompt di tingkat preset sudah cukup untuk kasus normal.",
       "H_BEHAVIOR": "Pengaturan perilaku",
@@ -6108,7 +6100,7 @@
       "ALT_EDITOR": "Editor persona dengan judul tampilan, nama, deskripsi, kepribadian, avatar, dan sakelar persona default",
       "META": {
         "TITLE": "Persona di {appName}",
-        "DESCRIPTION": "Buat persona yang Anda mainkan di {appName}: nama, deskripsi, avatar, dan gelar, persona bawaan untuk chat baru, serta impor dari frontend roleplay lain.",
+        "DESCRIPTION": "Buat persona yang Anda mainkan di {appName}: nama, deskripsi, avatar, dan gelar, beberapa persona dalam satu chat, serta impor dan ekspor sebagai JSON.",
         "KEYWORDS": "persona, identitas pengguna, persona roleplay, persona bawaan"
       },
       "TITLE": "Persona",
@@ -6243,7 +6235,7 @@
     "GROUP_CHATS": {
       "META": {
         "TITLE": "Chat Grup di {appName}",
-        "DESCRIPTION": "Beberapa karakter dalam satu chat {appName}: giliran bicara lewat sebutan nama dan keaktifan, penggerbangan prompt per karakter agar hemat token, dan tips narator.",
+        "DESCRIPTION": "Beberapa karakter dalam satu chat {appName}: siapa yang menjawab lewat sebutan nama atau acak, satu kartu karakter per permintaan agar hemat token, dan tips narator.",
         "KEYWORDS": "chat grup, banyak karakter, rotasi pembicara, urutan giliran"
       },
       "TITLE": "Chat Grup",
@@ -6262,8 +6254,8 @@
     "MULTIPLAYER": {
       "META": {
         "TITLE": "Ruang multipemain di {appName}",
-        "DESCRIPTION": "Mainkan satu chat roleplay bersama teman di {appName}: buka ruang peer-to-peer, bagikan tautan undangan, terima tamu, dan bergiliran. Tamu tak butuh akun atau kunci.",
-        "KEYWORDS": "roleplay multipemain, obrolan AI bersama, RP peer to peer, ruang roleplay grup, obrolan AI kolaboratif"
+        "DESCRIPTION": "Mainkan satu chat roleplay bersama teman di {appName}: buka ruang, bagikan tautan undangan, terima tamu, dan bergiliran. Tamu tak butuh akun atau kunci.",
+        "KEYWORDS": "roleplay multipemain, obrolan AI bersama, ruang roleplay grup, obrolan AI kolaboratif"
       },
       "TITLE": "Ruang multipemain",
       "SUBTITLE": "Satu adegan, beberapa orang mengetik.",
@@ -6296,7 +6288,7 @@
         "KEYWORDS": "makro CBS, curly braced syntax, setvar getvar, random pick roll, blok makro"
       },
       "TITLE": "Makro (CBS)",
-      "SUBTITLE": "Skrip kurung kurawal di dalam teks prompt mana pun.",
+      "SUBTITLE": "Skrip kurung kurawal di karakter, lorebook, preset, dan teks obrolan.",
       "H_SYNTAX": "Sintaks",
       "P_SYNTAX_1": "Makro adalah token berkurung kurawal ganda yang diperluas saat permintaan dibuat. Makro berfungsi di kolom karakter, entri lorebook, preset, sapaan, dan teks obrolan, serta bisa bersarang.",
       "P_SYNTAX_2": "Argumen dipisahkan dengan titik dua ganda. Makro tak dikenal tetap ada di teks apa adanya alih-alih memunculkan error, jadi salah ketik tidak pernah merusak permintaan, tetapi model melihatnya.",
@@ -6325,8 +6317,8 @@
     "REGEX_SCRIPTS": {
       "META": {
         "TITLE": "Skrip Regex di {appName}",
-        "DESCRIPTION": "Skrip regex di chat {appName}: cari dan ganti pada teks masukan, keluaran, prompt, dan tampilan, dengan tag urutan, arahan tindakan, dan impor skrip SillyTavern.",
-        "KEYWORDS": "skrip regex, customscript, editdisplay, editoutput, transformasi teks"
+        "DESCRIPTION": "Skrip regex di chat {appName}: cari dan ganti pada teks masukan, keluaran, dan prompt, dengan tag urutan, arahan tindakan, dan impor skrip SillyTavern.",
+        "KEYWORDS": "skrip regex, customscript, editinput, editoutput, transformasi teks"
       },
       "TITLE": "Skrip Regex",
       "SUBTITLE": "Cari-ganti otomatis pada pesan dan balasan.",
@@ -6491,7 +6483,7 @@
     "PLUGINS": {
       "META": {
         "TITLE": "Plugin JavaScript di {appName}",
-        "DESCRIPTION": "Tulis plugin JavaScript tersandbox untuk chat {appName}: handler hook di setiap pesan, API uno untuk membaca dan menulis chat, serta dukungan skrip JanitorAI.",
+        "DESCRIPTION": "Tulis plugin JavaScript tersandbox untuk chat {appName}: handler hook di setiap pesan, API uno untuk token, hash, dan permintaan web, serta dukungan skrip JanitorAI.",
         "KEYWORDS": "plugin javascript, skrip janitorai, otomatisasi obrolan, lingkungan terisolasi"
       },
       "TITLE": "Plugin",
@@ -6518,7 +6510,7 @@
     "MEMORY_AND_CONTEXT": {
       "META": {
         "TITLE": "Memori, Pengambilan, dan Pencarian Web di {appName}",
-        "DESCRIPTION": "Cara {appName} menjaga cerita roleplay panjang tetap koheren: ringkasan bergulir di luar jendela konteks, pengambilan momen lama, pencarian web opsional per chat.",
+        "DESCRIPTION": "Cara {appName} menjaga cerita roleplay panjang tetap koheren: ringkasan bergulir di luar jendela konteks, pengambilan entri lorebook, pencarian web opsional per chat.",
         "KEYWORDS": "memori chat, ringkasan bergulir, pengambilan semantik, embedding, pencarian web"
       },
       "TITLE": "Memori & Konteks",
@@ -6592,8 +6584,8 @@
     "DATA": {
       "META": {
         "TITLE": "Data, Ekspor, dan Pemeriksaan di {appName}",
-        "DESCRIPTION": "Ekspor chat dan karakter {appName} dalam format umum, periksa setiap permintaan lewat log dan dry run gratis, serta jelajahi database chat lokal Anda di studio.",
-        "KEYWORDS": "ekspor chat, SillyTavern JSONL, log permintaan, dry run, basis data lokal, portabilitas data"
+        "DESCRIPTION": "Ekspor chat dan karakter {appName} dalam format umum, periksa setiap permintaan di log permintaan, serta unduh atau pulihkan database chat lokal Anda sebagai satu file.",
+        "KEYWORDS": "ekspor chat, SillyTavern JSONL, log permintaan, basis data lokal, portabilitas data"
       },
       "TITLE": "Data Anda",
       "SUBTITLE": "Semuanya lokal. Bawa ke mana pun, periksa apa pun.",
@@ -6666,7 +6658,7 @@
         "KEYWORDS": "cadangan obrolan, memulihkan cadangan, basis data lokal, ekspor gambar, pindah perangkat, cadangan sqlite"
       },
       "TITLE": "Cadangan dan pemulihan",
-      "SUBTITLE": "Satu berkas memuat semuanya, gambar sekalian.",
+      "SUBTITLE": "Satu berkas memuat semua data obrolan, gambar sekalian.",
       "H_BACKUP": "Membuat cadangan",
       "P_WHY": "Obrolan Anda hanya ada di peramban ini. Kami tidak menyimpan salinan apa pun, jadi tidak ada yang bisa dipulihkan kalau penyimpanan dibersihkan atau perangkatnya rusak.",
       "P_BACKUP_1": "Di obrolan, buka menu tindakan (kanan atas), lalu Alat, lalu Basis data.",
@@ -7035,7 +7027,7 @@
       "R_400_MEANING": "Permintaan tidak valid: parameter salah, atau prompt diblokir moderasi.",
       "R_400_ACTION": "Perbaiki permintaannya. Mengulang tanpa perubahan akan gagal lagi.",
       "R_401_MEANING": "Kunci hilang, tidak valid, kedaluwarsa, atau dinonaktifkan.",
-      "R_401_ACTION": "Periksa header Authorization dan Tokens page.",
+      "R_401_ACTION": "Periksa header Authorization dan halaman Kunci API.",
       "R_402_MEANING": "Batas pengeluaran kunci ini sendiri sudah habis, atau batas harganya di bawah harga semua penyedia yang tersedia.",
       "R_402_ACTION": "Naikkan batas kunci atau buat kunci baru.",
       "R_403_MEANING": "Saldo habis, model tidak diizinkan untuk kunci ini, IP tidak ada di daftar izin, atau penyedia memerlukan persetujuan Anda.",
@@ -7244,7 +7236,7 @@
         "KEYWORDS": "program partner, program afiliasi, referral, komisi, Creem, pembayaran tunai"
       },
       "TITLE": "Program partner",
-      "SUBTITLE": "Dapatkan uang tunai saat orang yang kamu ajak mengisi saldo.",
+      "SUBTITLE": "Uang tunai setiap kali orang yang diajak mengisi saldo.",
       "P_INTRO": "Dapatkan 20% tunai dari setiap isi ulang orang yang kamu ajak ke {appName}, selama mereka tetap di sini. Creem menjalankan program ini dan membayarmu ke rekening bank atau dalam USDC.",
       "H_HOW_TO_JOIN": "Cara bergabung",
       "STEP_1_PRE": "Daftar di ",

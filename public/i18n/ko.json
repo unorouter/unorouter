@@ -1579,7 +1579,7 @@
     "PATH_ROLEPLAY_TITLE": "캐릭터 및 픽션 클라이언트",
     "PATH_ROLEPLAY_DESC": "SillyTavern, Janitor.AI, Chub, RisuAI.",
     "PATH_CODING_TITLE": "코딩 에이전트",
-    "PATH_CODING_DESC": "OpenCode, Cline, Roo Code, Kilo Code, Zed 등.",
+    "PATH_CODING_DESC": "OpenCode, Cline, Kilo Code, Zed, GitHub Copilot 등.",
     "PATH_GENERAL_TITLE": "채팅 클라이언트",
     "PATH_GENERAL_DESC": "데스크톱 앱, 웹 UI, 범용 OpenAI 호환 클라이언트.",
     "GUIDE_COUNT_ONE": "가이드 {count}개",
@@ -1590,7 +1590,7 @@
     "FALLBACK_MODELS": "모델 둘러보기",
     "FALLBACK_DISCORD": "Discord에서 질문하기",
     "PATH_CLI_TITLE": "CLI 도구",
-    "PATH_CLI_DESC": "Aider, Codex, Gemini CLI, OpenClaw 및 터미널 에이전트。"
+    "PATH_CLI_DESC": "Claude Code, Codex, Gemini CLI, OpenClaw 및 터미널 에이전트."
   },
   "DOCS_SIDEBAR": {
     "TITLE": "문서",
@@ -1626,7 +1626,7 @@
       "API_KEY_LABEL": "API 키",
       "STEPS": "단계별 설정",
       "COMPATIBILITY": "호환성",
-      "RECOMMENDED_MODELS_DESC": "여기서 동작하는 무료 모델입니다. 아무 모델 id나 클라이언트에 붙여 넣으세요.",
+      "RECOMMENDED_MODELS_DESC": "여기서 동작하는 무료 모델입니다. 대부분 모델당 분당 요청 1회까지 허용되며, 코딩 에이전트는 이 한도에 바로 도달합니다. 아무 모델 id나 클라이언트에 붙여 넣으세요.",
       "GOTCHAS": "주의사항",
       "TOC_OVERVIEW": "개요",
       "TOC_QUICK_CONFIG": "빠른 설정",
@@ -1707,11 +1707,11 @@
       "META": {
         "TITLE": "Claude Code 통합 - {appName}",
         "DESCRIPTION": "Windows, macOS, Linux의 Claude Code를 {appName}에 연결: Anthropic Base URL과 키, /model 모델 전환, 데스크톱 앱까지.",
-        "KEYWORDS": "Claude Code, Anthropic API, Claude Code 설정, Cursor AI, {appName} Claude, Anthropic 대안"
+        "KEYWORDS": "Claude Code, Anthropic API, Claude Code 설정, {appName} Claude, Anthropic 대안"
       },
       "BADGE": "Claude Code",
       "TITLE": "Claude Code 통합",
-      "SUBTITLE": "Claude Code, Cursor, VS Code 확장, 그 밖의 Anthropic 호환 클라이언트를 {appName}으로 향하게 하면 모든 모델에 닿습니다.",
+      "SUBTITLE": "Claude Code나 그 밖의 Anthropic 호환 클라이언트를 {appName}으로 향하게 하면 모든 모델에 닿습니다.",
       "CTA_TITLE": "시작하기",
       "CTA_DESC": "API 키를 받아 Claude Code에서 {appName}을 사용하세요.",
       "CTA_SIGNUP": "API 키 받기",
@@ -1942,7 +1942,6 @@
       "STEP_6_TITLE": "연결 및 모델 선택",
       "STEP_6_DESC": "Connect를 누른 뒤 Available Models에서 모델을 고르세요. 목록은 {appName}에서 가져옵니다.",
       "TS_1_DESC": "URL에 `/chat/completions`를 붙였습니다. 지우세요. 기본 URL은 `/v1`로 끝나야 합니다.",
-      "TS_2_DESC": "연결에 실패했습니다. 기본 URL을 다시 확인한 뒤 Bypass API Status Check를 켜세요.",
       "TS_3_DESC": "키가 만료되었거나 잘못 입력되었습니다. {appName} 대시보드에서 새 키를 만들고 앞뒤 공백 없이 붙여 넣으세요.",
       "CTA_TITLE": "채팅할 준비가 되셨나요?",
       "CTA_DESC": "{appName} API 키를 받아 SillyTavern에서 모든 모델을 사용하세요.",
@@ -2010,11 +2009,9 @@
       "TITLE": "Janitor AI 프록시 설정: 무료 URL과 모델",
       "SUBTITLE": "{appName}을 Janitor.AI에 무료 사용자 지정 프록시로 연결하세요. 무료 모델과 Settings 패널이 요구하는 정확한 URL 형식을 안내합니다.",
       "INTRO_TITLE": "Janitor.AI란?",
-      "INTRO_DESC": "Janitor.AI는 OpenAI 호환 프록시라면 무엇이든 사용할 수 있는 브라우저 기반 캐릭터 채팅 플랫폼입니다. {appName}은 API Settings 패널에서 추가하며, 무료 모델과 함께 같은 키로 유료 모델도 쓸 수 있습니다.",
       "OVERVIEW": "개요",
       "OVERVIEW_DESC": "Janitor.AI는 프록시를 전체 경로인 `/v1/chat/completions` URL로 호출합니다. 그 URL과 API 키, 모델 이름을 붙여 넣고 Save를 누른 뒤, 브라우저를 강력 새로고침해 설정을 적용하세요.",
       "QUICK_CONFIG": "빠른 설정",
-      "QUICK_CONFIG_DESC": "이 세 값을 Add Configuration 패널에 복사하세요.",
       "STEPS": "단계별 설정",
       "STEP_1_TITLE": "Settings 패널 열기",
       "STEP_1_DESC": "아무 대화나 열고 오른쪽 위 메뉴 버튼(세 줄)을 누른 다음 Settings를 선택하세요.",
@@ -2028,7 +2025,6 @@
       "STEP_5_DESC": "설정을 커밋하세요.",
       "STEP_6_TITLE": "브라우저 강제 새로고침",
       "STEP_6_DESC": "Ctrl+Shift+R 또는 Cmd+Shift+R을 누르세요. 완전히 새로고침한 뒤에만 프록시가 적용됩니다.",
-      "TS_1_DESC": "그 배너는 {appName}이 아니라 Janitor 자체 등급의 것입니다. 모델 드롭다운에서 대화를 사용자의 프록시 설정으로 바꾸세요.",
       "TS_2_DESC": "강제 새로고침을 하지 않았습니다. Ctrl+Shift+R 또는 Cmd+Shift+R를 누르고 다시 시도하세요.",
       "TS_3_DESC": "Proxy URL에 `/v1/chat/completions` 접미사가 누락되었습니다. 설정을 다시 열고 전체 URL을 붙여넣으세요.",
       "CTA_TITLE": "채팅할 준비가 되셨나요?",
@@ -2091,8 +2087,8 @@
     "RISUAI": {
       "META": {
         "TITLE": "RisuAI 통합 가이드 | {appName}",
-        "DESCRIPTION": "Custom Models로 RisuAI를 {appName}에 연결합니다. RisuAI 프록시 설정에서 가장 많은 문의를 일으키는 Autofill Request URL 해제도 포함합니다.",
-        "KEYWORDS": "RisuAI, RisuAI 프록시, RisuAI 커스텀 엔드포인트, {appName} RisuAI, AI 캐릭터 채팅, Autofill Request URL, RisuAI OpenAI 호환"
+        "DESCRIPTION": "플러그인 또는 Custom Models 항목으로 RisuAI를 {appName}에 연결합니다. 전체 URL, 키, 모델 이름, 켜야 할 플래그 두 개를 안내합니다.",
+        "KEYWORDS": "RisuAI, RisuAI 프록시, RisuAI 커스텀 엔드포인트, {appName} RisuAI, AI 캐릭터 채팅, RisuAI OpenAI 호환"
       },
       "BADGE": "RisuAI",
       "TITLE": "RisuAI 통합 가이드",
@@ -2114,8 +2110,6 @@
       "STEP_5_DESC": "{appName} API 키를 Key/Password 항목에 붙여넣으세요.",
       "STEP_6_TITLE": "Request Model 입력",
       "STEP_6_DESC": "{appName}의 모델 페이지에 나온 정확한 모델 이름을 Request Model에 입력하세요.",
-      "TS_1_DESC": "붙여 넣을 때 Autofill Request URL이 켜져 있어서 RisuAI가 URL을 고쳐 썼습니다. 끄고 다시 붙여 넣으세요.",
-      "TS_2_DESC": "RisuAI 업데이트가 Autofill Request URL을 조용히 다시 켤 수 있습니다. Custom Models를 열어 꺼져 있는지 확인하세요.",
       "TS_3_DESC": "키가 Key/Password에 들어 있고 앞뒤에 공백이 없는지 확인하세요.",
       "CTA_TITLE": "채팅할 준비가 되셨나요?",
       "CTA_DESC": "{appName} API 키를 받아 RisuAI에서 모든 모델을 사용하세요.",
@@ -2176,7 +2170,6 @@
       "STEP_6_DESC": "다시 햄버거 메뉴에서 Configuration을 고르고 이어서 Prompt Structure를 여세요.",
       "TS_1_DESC": "URL이 잘못되었습니다. `/v1`로 끝나는 기본 주소여야 합니다. Chub이 `/models`를 직접 붙이므로, 전체 `/v1/chat/completions` URL은 `/v1/chat/completions/models`가 되어 실패합니다.",
       "TS_2_DESC": "프록시 확인이 통과하지 않았습니다. 5단계를 다시 하고 초록 상태가 될 때까지 기다리세요.",
-      "TS_3_DESC": "Prompt Structure에서 잘못된 API가 선택되어 있습니다. Configuration, Prompt Structure를 열고 API 드롭다운을 OpenAI로 두세요.",
       "CTA_TITLE": "채팅할 준비가 되셨나요?",
       "CTA_DESC": "{appName} API 키를 받아 Chub / Venus에서 모든 모델을 사용하세요.",
       "CTA_SIGNUP": "회원가입",
@@ -2238,13 +2231,13 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChat 설정: 무료 OpenAI 호환 API | {appName}",
-        "DESCRIPTION": "Add Custom Provider 또는 셀프 호스팅용 Docker 환경 변수로 LobeChat을 {appName}에 연결. OpenAI 호환 키 하나로 모든 모델.",
-        "KEYWORDS": "LobeChat, LobeChat 사용자 지정 공급자, {appName} LobeChat, 오픈 소스 웹 채팅"
+        "TITLE": "LobeChat (LobeHub) 설정: 무료 OpenAI 호환 API | {appName}",
+        "DESCRIPTION": "Add custom provider 또는 셀프 호스팅용 Docker 환경 변수로 LobeHub(LobeChat)을 {appName}에 연결. OpenAI 호환 키 하나로 모든 모델.",
+        "KEYWORDS": "LobeChat, LobeHub, LobeChat 사용자 지정 공급자, {appName} LobeChat, 오픈 소스 웹 채팅"
       },
-      "BADGE": "LobeChat",
-      "TITLE": "LobeChat 통합 가이드",
-      "SUBTITLE": "사용자 지정 공급자 또는 Docker 환경 변수로 {appName}을 LobeChat에 연결하세요.",
+      "BADGE": "LobeHub",
+      "TITLE": "LobeChat (LobeHub) 통합 가이드",
+      "SUBTITLE": "사용자 지정 공급자 또는 Docker 환경 변수로 {appName}을 LobeHub(이전 이름 LobeChat)에 연결하세요.",
       "OVERVIEW_DESC": "LobeChat의 새 이름은 LobeHub입니다. LobeHub는 환경 변수나 Add custom provider로 OpenAI 호환 호스트를 지원합니다. {appName}과 함께 쓰면 로컬 웹 클라이언트가 됩니다.",
       "STEP_1_TITLE": "Settings, 그다음 Provider 열기",
       "STEP_1_DESC": "제공자 검색창 옆의 더하기 아이콘(Add custom provider)을 클릭하고 양식을 작성하세요. Request format은 OpenAI를 선택하세요.",
@@ -2260,7 +2253,7 @@
     "ANYTHINGLLM": {
       "META": {
         "TITLE": "AnythingLLM 설정: 무료 OpenAI 호환 API | {appName}",
-        "DESCRIPTION": "AnythingLLM을 {appName}에 Generic OpenAI 공급자로 연결하세요. 모델을 입력하고 컨텍스트 창을 설정한 뒤 저장하세요. 무료 모델 포함.",
+        "DESCRIPTION": "AnythingLLM을 {appName}에 Generic OpenAI 공급자로 연결하세요. 모델을 고르고 컨텍스트 창을 설정한 뒤 저장하세요. 무료 모델 포함.",
         "KEYWORDS": "AnythingLLM, AnythingLLM Generic OpenAI, {appName} AnythingLLM, 자체 호스팅 RAG"
       },
       "BADGE": "AnythingLLM",
@@ -2320,7 +2313,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAI 설정: 무료 OpenAI 호환 API | {appName}",
-        "DESCRIPTION": "macOS용 BoltAI를 커스텀 OpenAI 호환 서버로 {appName}에 연결. URL, 키, 모델 ID, 컨텍스트 길이만 넣으면 채팅 시작. 무료 모델 포함.",
+        "DESCRIPTION": "Mac 또는 Windows용 BoltAI를 커스텀 OpenAI 호환 서버로 {appName}에 연결. URL과 키를 넣고 모델만 고르면 채팅 시작. 무료 모델 포함.",
         "KEYWORDS": "BoltAI, BoltAI OpenAI 호환, {appName} BoltAI, macOS AI 어시스턴트"
       },
       "BADGE": "BoltAI",
@@ -2425,7 +2418,7 @@
     "KILO_CODE": {
       "META": {
         "TITLE": "Kilo Code 설정 가이드 | {appName}",
-        "DESCRIPTION": "VSCode의 Kilo Code를 커스텀 OpenAI 호환 제공자로 {appName}에 연결. 값을 붙여 넣고 도구 지원을 켠 채 무료, 유료 모델로 코딩하세요.",
+        "DESCRIPTION": "VSCode의 Kilo Code를 커스텀 OpenAI 호환 제공자로 {appName}에 연결. 값을 붙여 넣고 모델을 고른 뒤 무료, 유료 모델로 코딩하세요.",
         "KEYWORDS": "Kilo Code, Kilo Code 설정, VSCode 코딩 에이전트, {appName} Kilo Code, 사용자 지정 프로바이더, OpenAI 호환"
       },
       "BADGE": "Kilo Code",
@@ -2490,13 +2483,13 @@
     },
     "ROO_CODE": {
       "META": {
-        "TITLE": "Roo Code와 {appName}: 무료 API 설정",
-        "DESCRIPTION": "무료 API 키로 Roo Code를 쓰세요. {appName}을 OpenAI Compatible 제공자로 추가하고 기본 URL과 키를 붙여 넣으면 모든 모드에서 무료 또는 유료 모델을 고를 수 있습니다.",
-        "KEYWORDS": "Roo Code, Roo Code 설정, 멀티 에이전트 VSCode, {appName} Roo Code, OpenAI Compatible, 코딩 에이전트"
+        "TITLE": "Roo Code (Zoo Code)와 {appName}: 무료 API 설정",
+        "DESCRIPTION": "Roo Code는 종료되었습니다. 후속 확장인 Zoo Code에 {appName}을 OpenAI Compatible 제공자로 추가하고 기본 URL과 키를 붙여 넣은 뒤 무료 또는 유료 모델을 고르세요.",
+        "KEYWORDS": "Roo Code, Zoo Code, Roo Code 설정, 멀티 에이전트 VSCode, {appName} Roo Code, OpenAI Compatible, 코딩 에이전트"
       },
-      "BADGE": "Roo Code",
-      "TITLE": "Roo Code 설정 가이드",
-      "SUBTITLE": "{appName}을 OpenAI Compatible 제공자로 추가하면 Roo Code의 에이전트 역할들이 하나의 기본 URL을 공유합니다.",
+      "BADGE": "Zoo Code",
+      "TITLE": "Roo Code (Zoo Code) 설정 가이드",
+      "SUBTITLE": "Roo Code는 2026년 5월에 종료되었습니다. 후속 확장인 Zoo Code에 {appName}을 OpenAI Compatible 제공자로 추가하세요.",
       "OVERVIEW_DESC": "Roo Code는 2026년 5월 15일에 종료되었고 VSCode 마켓플레이스에서도 내려갔습니다. 커뮤니티 포크인 Zoo Code의 설정이 동일하므로 이 가이드는 Zoo Code를 사용합니다. {appName}을 OpenAI Compatible 제공자로 추가하면 모든 모드가 하나의 기본 URL을 공유합니다.",
       "STEP_1_TITLE": "Zoo Code 설치",
       "STEP_1_DESC": "VSCode에 Zoo Code 확장을 설치하고 패널을 여세요. 아직 Roo Code가 있다면 거기서 설정을 내보낸 뒤 Zoo Code 시작 화면에서 Import Settings를 누르세요.",
@@ -2517,7 +2510,7 @@
       },
       "BADGE": "Continue.dev",
       "TITLE": "Continue.dev 설정 가이드",
-      "SUBTITLE": "Continue의 config.yaml에 {appName} 모델 항목을 추가하세요. VSCode와 JetBrains 양쪽에서 즉시 반영됩니다.",
+      "SUBTITLE": "Continue의 config.yaml에 {appName} 모델 항목을 추가하세요. VSCode와 JetBrains 양쪽에서 즉시 반영됩니다. Continue는 더 이상 유지 관리되지 않습니다.",
       "OVERVIEW_DESC": "Continue는 버전 관리가 가능한 yaml 설정을 씁니다. {appName} 모델 항목을 추가하면 Continue가 즉시 다시 불러옵니다.",
       "STEP_1_TITLE": "Continue 설정 열기",
       "STEP_1_DESC": "~/.continue/config.yaml(macOS/Linux) 또는 %USERPROFILE%\\.continue\\config.yaml(Windows)을 편집하세요. 없으면 만드세요.",
@@ -2555,7 +2548,7 @@
     "NEVIKA": {
       "META": {
         "TITLE": "Nevika 연동 가이드 | {appName}",
-        "DESCRIPTION": "AI 롤플레이용으로 Nevika를 커스텀 프록시로 {appName}에 연결하세요. 미리 채워진 설정 페이지에 키를 넣고 모델만 고르면 됩니다. 무료 모델 포함.",
+        "DESCRIPTION": "AI 롤플레이용으로 Nevika를 커스텀 프록시로 {appName}에 연결하세요. 채팅 설정에 기본 URL, 키, 모델 이름만 넣으면 됩니다. 무료 모델 포함.",
         "KEYWORDS": "Nevika, Nevika 커스텀 프록시, Nevika API 키, {appName} Nevika, AI 롤플레이, 캐릭터 채팅"
       },
       "BADGE": "Nevika",
@@ -2570,7 +2563,6 @@
       "STEP_3_DESC": "아래 값을 Base URL과 API-Key 항목에 입력하세요. nevika.eu/tutorial/custom-proxy/unorouter 페이지는 예시일 뿐이라 키를 입력할 수 없습니다.",
       "STEP_4_TITLE": "모델을 입력하고 테스트하기",
       "STEP_4_DESC": "unorouter.com/models에서 모델 이름을 복사해 Model 항목에 넣고 저장하세요. 그런 다음 채팅에서 메시지를 보내 시험해 보세요.",
-      "TS_1_DESC": "모델 목록이 계속 비어 있으면 기본 URL이 /v1로 끝나는지, 키에 불필요한 공백이 없는지 확인하세요.",
       "TS_2_DESC": "401은 키가 틀렸거나 폐기됐다는 뜻입니다. 새 키를 발급해 다시 붙여넣으세요.",
       "GOTCHA_1": "404는 대개 모델 이름의 오타 때문이니 직접 입력하지 말고 복사하세요.",
       "GOTCHA_2": "무료 모델은 공유되고 속도 제한이 있어 긴 세션보다 시험에 적합합니다. 이야기가 중요할 때는 유료 모델로 바꾸세요.",
@@ -2625,7 +2617,7 @@
     "N8N": {
       "META": {
         "TITLE": "n8n 설정 가이드 | {appName}",
-        "DESCRIPTION": "n8n AI Agent와 Basic LLM Chain에서 {appName} 사용. OpenAI 자격 증명에 Base URL을 넣고 Responses API를 끄면 됩니다.",
+        "DESCRIPTION": "n8n AI Agent와 Basic LLM Chain에서 {appName} 사용. OpenAI 자격 증명에 Base URL을 넣고 Responses API를 끈 뒤 모델을 고르세요.",
         "KEYWORDS": "n8n, n8n OpenAI 베이스 URL, n8n 커스텀 LLM, n8n AI Agent, n8n OpenAI 호환, {appName} n8n"
       },
       "BADGE": "n8n",
@@ -6032,7 +6024,7 @@
       "META": {
         "TITLE": "{appName} 채팅 시작하기",
         "DESCRIPTION": "첫 롤플레이 시작: 로드아웃 장착, 인사말 선택, 메시지 전송, 스와이프로 대안 전환, 대화 분기.",
-        "KEYWORDS": "롤플레이 채팅 시작, 인사말 선택, 스와이프, 메시지 분기, 자동 이어쓰기"
+        "KEYWORDS": "롤플레이 채팅 시작, 인사말 선택, 스와이프, 메시지 분기, 장면 계속하기"
       },
       "TITLE": "시작하기",
       "SUBTITLE": "로드아웃, 인사말, 스와이프, 분기.",
@@ -6063,7 +6055,7 @@
       "ALT_EDITOR": "이름, 설명, 성격, 시나리오, 첫 메시지 필드가 있는 캐릭터 편집기",
       "META": {
         "TITLE": "{appName}의 캐릭터 카드",
-        "DESCRIPTION": "캐릭터 카드 생성·가져오기·내보내기: 필드, 아바타, 프롬프트 재정의, PNG와 CHARX 가져오기, 4가지 내보내기 형식.",
+        "DESCRIPTION": "캐릭터 카드 생성·가져오기·내보내기: 필드, 아바타, 추가 프롬프트, PNG와 CHARX 가져오기, 3가지 내보내기 형식.",
         "KEYWORDS": "캐릭터 카드, png 카드 가져오기, charx, 캐릭터 편집기, sillytavern 카드, 캐릭터 내보내기"
       },
       "TITLE": "캐릭터",
@@ -6086,7 +6078,7 @@
       "F_EXAMPLES_DESC": "캐릭터의 말투를 가르치는 퓨샷 대화로 해석되는 예시 대사.",
       "F_AVATAR": "아바타와 배경",
       "F_AVATAR_DESC": "채팅 UI용 이미지. 아바타는 이미지 생성의 참조로도 쓸 수 있습니다.",
-      "H_PROMPT_FIELDS": "프롬프트 재정의",
+      "H_PROMPT_FIELDS": "추가 프롬프트",
       "P_PROMPT_FIELDS_1": "고급 항목 두 개가 이 캐릭터에만 프롬프트를 추가합니다. 시스템 프롬프트는 프리셋의 메인 프롬프트와 함께 전송됩니다. 채팅 설정의 시스템 프롬프트 재정의를 입력하면 그 내용이 대신 쓰입니다. 히스토리 이후 지시는 기록 뒤에 놓여 가장 강하게 작용합니다. SillyTavern이나 RisuAI에서 가져온 프리셋에 자체 프롬프트 순서가 있으면, 그 프리셋의 프롬프트 템플릿에 해당 블록을 추가할 때까지 두 항목 모두 무시됩니다.",
       "P_PROMPT_FIELDS_2": "카드에 특별한 조정이 필요하지 않다면 둘 다 비워 두세요. 보통은 프리셋 수준의 프롬프트로 충분합니다.",
       "H_BEHAVIOR": "동작 설정",
@@ -6108,7 +6100,7 @@
       "ALT_EDITOR": "표시 제목, 이름, 설명, 성격, 아바타, 기본 페르소나 토글이 있는 페르소나 편집기",
       "META": {
         "TITLE": "{appName}의 페르소나",
-        "DESCRIPTION": "{appName}에서 내가 연기할 페르소나 만들기: 이름, 설명, 아바타, 칭호, 새 채팅용 기본 페르소나, 다른 롤플레이 프론트엔드에서 가져오기.",
+        "DESCRIPTION": "{appName}에서 내가 연기할 페르소나 만들기: 이름, 설명, 아바타, 칭호, 한 채팅에서 여러 페르소나 사용, JSON 가져오기와 내보내기.",
         "KEYWORDS": "페르소나, 사용자 정체성, 롤플레이 페르소나, 기본 페르소나"
       },
       "TITLE": "페르소나",
@@ -6243,7 +6235,7 @@
     "GROUP_CHATS": {
       "META": {
         "TITLE": "{appName}의 그룹 채팅",
-        "DESCRIPTION": "{appName} 채팅 하나에 여러 캐릭터를: 이름 언급과 수다 정도에 따른 화자 로테이션, 토큰을 줄이는 캐릭터별 프롬프트 게이트, 내레이터 팁.",
+        "DESCRIPTION": "{appName} 채팅 하나에 여러 캐릭터를: 이름 언급이나 확률로 정해지는 답변자, 토큰을 줄이는 요청당 캐릭터 카드 하나, 내레이터 팁.",
         "KEYWORDS": "그룹 채팅, 다중 캐릭터, 화자 로테이션, 턴 순서"
       },
       "TITLE": "그룹 채팅",
@@ -6262,8 +6254,8 @@
     "MULTIPLAYER": {
       "META": {
         "TITLE": "{appName}의 멀티플레이 방",
-        "DESCRIPTION": "{appName}에서 친구와 하나의 롤플레이 채팅을 즐기세요. P2P 방을 열고 초대 링크를 공유해 게스트를 승인하고 차례로 진행. 게스트는 계정, 키 불필요.",
-        "KEYWORDS": "멀티플레이 롤플레이, 공유 AI 채팅, P2P RP, 그룹 롤플레이 방, 협업 AI 채팅"
+        "DESCRIPTION": "{appName}에서 친구와 하나의 롤플레이 채팅을 즐기세요. 방을 열고 초대 링크를 공유해 게스트를 승인하고 차례로 진행. 게스트는 계정, 키 불필요.",
+        "KEYWORDS": "멀티플레이 롤플레이, 공유 AI 채팅, 그룹 롤플레이 방, 협업 AI 채팅"
       },
       "TITLE": "멀티플레이 방",
       "SUBTITLE": "하나의 장면을 여러 사람이 함께 씁니다.",
@@ -6296,7 +6288,7 @@
         "KEYWORDS": "CBS 매크로, curly braced syntax, setvar getvar, random pick roll, 매크로 블록"
       },
       "TITLE": "매크로(CBS)",
-      "SUBTITLE": "어떤 프롬프트 텍스트에서든 쓰는 중괄호 스크립팅.",
+      "SUBTITLE": "캐릭터, 로어북, 프리셋, 채팅 텍스트에서 쓰는 중괄호 스크립팅.",
       "H_SYNTAX": "문법",
       "P_SYNTAX_1": "매크로는 요청 시점에 확장되는 이중 중괄호 토큰입니다. 캐릭터 항목, 로어북 항목, 프리셋, 인사말, 채팅 텍스트에서 쓸 수 있고 중첩도 됩니다.",
       "P_SYNTAX_2": "인자는 이중 콜론으로 구분합니다. 알 수 없는 매크로는 오류 없이 적힌 그대로 텍스트에 남으므로 오타가 요청을 망가뜨리지는 않지만 모델에는 그대로 보입니다.",
@@ -6325,8 +6317,8 @@
     "REGEX_SCRIPTS": {
       "META": {
         "TITLE": "{appName}의 정규식 스크립트",
-        "DESCRIPTION": "{appName} 채팅의 정규식 스크립트: 입력, 출력, 프롬프트, 표시 텍스트 찾기 및 바꾸기, 순서 태그, 액션 지시어, SillyTavern 스크립트 가져오기.",
-        "KEYWORDS": "정규식 스크립트, customscript, editdisplay, editoutput, 텍스트 변환"
+        "DESCRIPTION": "{appName} 채팅의 정규식 스크립트: 입력, 출력, 프롬프트 텍스트 찾기 및 바꾸기, 순서 태그, 액션 지시어, SillyTavern 스크립트 가져오기.",
+        "KEYWORDS": "정규식 스크립트, customscript, editinput, editoutput, 텍스트 변환"
       },
       "TITLE": "정규식 스크립트",
       "SUBTITLE": "메시지와 답변에 적용되는 자동 찾기·바꾸기.",
@@ -6491,7 +6483,7 @@
     "PLUGINS": {
       "META": {
         "TITLE": "{appName}의 JavaScript 플러그인",
-        "DESCRIPTION": "{appName} 채팅용 샌드박스 JavaScript 플러그인 만들기: 메시지마다 동작하는 훅 핸들러, 채팅을 읽고 쓰는 uno API, JanitorAI 스크립트 지원.",
+        "DESCRIPTION": "{appName} 채팅용 샌드박스 JavaScript 플러그인 만들기: 메시지마다 동작하는 훅 핸들러, 토큰 계산, 해시, 웹 요청용 uno API, JanitorAI 스크립트 지원.",
         "KEYWORDS": "javascript 플러그인, janitorai 스크립트, 채팅 자동화, 샌드박스"
       },
       "TITLE": "플러그인",
@@ -6518,7 +6510,7 @@
     "MEMORY_AND_CONTEXT": {
       "META": {
         "TITLE": "{appName}의 메모리, 검색, 웹 검색",
-        "DESCRIPTION": "{appName}이 긴 롤플레이 스토리를 일관되게 유지하는 방법: 컨텍스트 창을 넘는 롤링 요약, 지난 장면 검색, 채팅별로 켜는 웹 검색.",
+        "DESCRIPTION": "{appName}이 긴 롤플레이 스토리를 일관되게 유지하는 방법: 컨텍스트 창을 넘는 롤링 요약, 관련 로어북 항목 검색, 채팅별로 켜는 웹 검색.",
         "KEYWORDS": "채팅 메모리, 롤링 요약, 시맨틱 검색, 임베딩, 웹 검색"
       },
       "TITLE": "메모리와 컨텍스트",
@@ -6592,8 +6584,8 @@
     "DATA": {
       "META": {
         "TITLE": "{appName}의 데이터, 내보내기, 검사",
-        "DESCRIPTION": "{appName} 채팅과 캐릭터를 일반 형식으로 내보내고, 로그와 무료 드라이런으로 모든 요청을 확인하고, 로컬 채팅 데이터베이스를 스튜디오에서 탐색.",
-        "KEYWORDS": "채팅 내보내기, SillyTavern JSONL, 요청 로그, 드라이런, 로컬 데이터베이스, 데이터 이동성"
+        "DESCRIPTION": "{appName} 채팅과 캐릭터를 일반 형식으로 내보내고, 요청 로그에서 모든 요청을 확인하고, 로컬 채팅 데이터베이스를 파일 하나로 내려받거나 복원하세요.",
+        "KEYWORDS": "채팅 내보내기, SillyTavern JSONL, 요청 로그, 로컬 데이터베이스, 데이터 이동성"
       },
       "TITLE": "내 데이터",
       "SUBTITLE": "모든 것이 로컬에 있습니다. 어디로든 가져가고 무엇이든 살펴보세요.",
@@ -6666,7 +6658,7 @@
         "KEYWORDS": "대화 백업, 백업 복원, 로컬 데이터베이스, 이미지 내보내기, 기기 이전, sqlite 백업"
       },
       "TITLE": "백업 및 복원",
-      "SUBTITLE": "이미지까지 포함해 파일 하나에 전부 담깁니다.",
+      "SUBTITLE": "이미지까지 포함해 채팅 데이터가 파일 하나에 전부 담깁니다.",
       "H_BACKUP": "백업 만들기",
       "P_WHY": "대화는 이 브라우저에만 있습니다. 저희는 사본을 두지 않으므로 저장소가 지워지거나 기기가 고장 나면 복구해 드릴 수 없습니다.",
       "P_BACKUP_1": "대화 화면 오른쪽 위의 추가 작업 메뉴를 열고 도구, 데이터베이스 순으로 들어갑니다.",
@@ -7035,7 +7027,7 @@
       "R_400_MEANING": "잘못된 요청: 매개변수 오류이거나 모더레이션에 막힌 프롬프트.",
       "R_400_ACTION": "요청을 고치세요. 그대로 다시 보내면 또 실패합니다.",
       "R_401_MEANING": "키가 없거나, 잘못되었거나, 만료되었거나, 비활성화되었습니다.",
-      "R_401_ACTION": "Authorization 헤더와 Tokens 페이지를 확인하세요.",
+      "R_401_ACTION": "Authorization 헤더와 API 키 페이지를 확인하세요.",
       "R_402_MEANING": "이 키 자체의 지출 한도가 소진되었거나, 키의 가격 한도가 이용 가능한 모든 제공자의 가격보다 낮습니다.",
       "R_402_ACTION": "키의 한도를 높이거나 새 키를 만드세요.",
       "R_403_MEANING": "잔액이 없거나, 이 키로 그 모델이 허용되지 않거나, IP가 허용 목록에 없거나, 제공자에 대한 동의가 필요합니다.",
