@@ -7569,6 +7569,7 @@
     "CONFIRM": "确认",
     "DECLINE": "拒绝",
     "DECLINED": "未经你同意，无法使用此模型。请在上方选择其他模型。",
+    "DECLINED_SWITCHED": "未经你同意，无法使用此模型。对话现已改用 {model}。",
     "BUSINESS": "需要同意的模型不适用于企业账户。",
     "REQUIRED_ERROR": "此模型在使用前需要你的同意，例如因为新增了提供商。请在聊天中显示的面板里确认。",
     "SETTINGS_TITLE": "用于训练的模型",

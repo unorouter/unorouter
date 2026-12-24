@@ -7569,6 +7569,7 @@
     "CONFIRM": "Konfirmasi",
     "DECLINE": "Tolak",
     "DECLINED": "Tanpa persetujuanmu, kamu tidak dapat menggunakan model ini. Pilih model lain di atas.",
+    "DECLINED_SWITCHED": "Tanpa persetujuanmu, kamu tidak dapat menggunakan model ini. Obrolan sekarang memakai {model}.",
     "BUSINESS": "Model yang memerlukan persetujuan tidak tersedia untuk akun bisnis.",
     "REQUIRED_ERROR": "Model ini memerlukan persetujuanmu sebelum digunakan, misalnya karena ada penyedia yang ditambahkan. Konfirmasikan di panel yang ditampilkan di chat.",
     "SETTINGS_TITLE": "Model dengan penggunaan untuk pelatihan",

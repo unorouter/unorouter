@@ -14,6 +14,7 @@ import { useAuiState } from "@assistant-ui/react";
 import { useSetAtom } from "jotai";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
+import { toast } from "sonner";
 import {
   ActiveConfigBadge,
   CharacterBackground,
@@ -43,6 +44,11 @@ export function Chat(props: ChatProps) {
   const locale = useLocale();
   const gate = useChatGate();
   useModelFromUrl();
+  const chooseModel = useSetAtom(chooseChatModelAtom);
+  const lastUsableModel = useRef<string | null>(null);
+  useEffect(() => {
+    if (gate.usable) lastUsableModel.current = gate.selectedModel;
+  }, [gate.usable, gate.selectedModel]);
   const threadId = useAuiState((s) => s.threadListItem?.remoteId);
   const effectiveId = props.convId ?? threadId;
   const convQuery = useConversationQuery(effectiveId);
@@ -83,6 +89,17 @@ export function Chat(props: ChatProps) {
       </div>
     );
 
+  const declineConsent = () => {
+    // The last one can be this very model, when a new provider made it need consent.
+    const model =
+      lastUsableModel.current === gate.selectedModel
+        ? gate.consentFreeModel
+        : (lastUsableModel.current ?? gate.consentFreeModel);
+    if (!model) return;
+    chooseModel(model);
+    toast.info(t("CONSENT.DECLINED_SWITCHED", { model }));
+  };
+
   if (gate.needsConsent && gate.selectedModel)
     return (
       <div className="chat-shell-reveal flex min-h-0 flex-1 flex-col">
@@ -90,7 +107,10 @@ export function Chat(props: ChatProps) {
         <div className="flex justify-center px-4 pt-4 empty:hidden">
           <StorageBlockedNotice />
         </div>
-        <ProviderConsentPanel model={gate.selectedModel} />
+        <ProviderConsentPanel
+          model={gate.selectedModel}
+          onDecline={gate.consentFreeModel ? declineConsent : undefined}
+        />
       </div>
     );
 

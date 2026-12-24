@@ -7661,6 +7661,7 @@
     "CONFIRM": "Confirm",
     "DECLINE": "Decline",
     "DECLINED": "Without your consent you cannot use this model. Choose a different model above.",
+    "DECLINED_SWITCHED": "Without your consent you cannot use this model. The chat now uses {model}.",
     "BUSINESS": "Models that need a consent are not available for business accounts.",
     "REQUIRED_ERROR": "This model needs your consent before use, for example because a provider was added. Please confirm it in the panel shown in the chat.",
     "SETTINGS_TITLE": "Models with training use",

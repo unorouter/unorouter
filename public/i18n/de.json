@@ -7569,6 +7569,7 @@
     "CONFIRM": "Bestätigen",
     "DECLINE": "Ablehnen",
     "DECLINED": "Ohne Einwilligung kannst du dieses Modell nicht nutzen. Wähle oben ein anderes Modell.",
+    "DECLINED_SWITCHED": "Ohne Einwilligung kannst du dieses Modell nicht nutzen. Der Chat verwendet jetzt {model}.",
     "BUSINESS": "Modelle, die eine Einwilligung erfordern, sind für Geschäftskonten nicht verfügbar.",
     "REQUIRED_ERROR": "Dieses Modell erfordert vor der Nutzung deine Einwilligung, etwa weil ein Anbieter hinzugekommen ist. Bitte bestätige sie im angezeigten Feld im Chat.",
     "SETTINGS_TITLE": "Modelle mit Trainingsnutzung",

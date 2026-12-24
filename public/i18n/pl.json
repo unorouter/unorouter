@@ -7569,6 +7569,7 @@
     "CONFIRM": "Potwierdź",
     "DECLINE": "Odrzuć",
     "DECLINED": "Bez Twojej zgody nie możesz korzystać z tego modelu. Wybierz powyżej inny model.",
+    "DECLINED_SWITCHED": "Bez Twojej zgody nie możesz korzystać z tego modelu. Czat korzysta teraz z {model}.",
     "BUSINESS": "Modele wymagające zgody nie są dostępne dla kont firmowych.",
     "REQUIRED_ERROR": "Ten model wymaga Twojej zgody przed użyciem, na przykład dlatego, że dodano dostawcę. Potwierdź ją w panelu wyświetlonym w czacie.",
     "SETTINGS_TITLE": "Modele wykorzystywane do trenowania",

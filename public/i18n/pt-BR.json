@@ -7621,6 +7621,7 @@
     "CONFIRM": "Confirmar",
     "DECLINE": "Recusar",
     "DECLINED": "Sem o seu consentimento você não pode usar este modelo. Escolha outro modelo acima.",
+    "DECLINED_SWITCHED": "Sem o seu consentimento você não pode usar este modelo. O chat agora usa {model}.",
     "BUSINESS": "Modelos que exigem consentimento não estão disponíveis para contas empresariais.",
     "REQUIRED_ERROR": "Este modelo exige seu consentimento antes do uso, por exemplo porque um provedor foi adicionado. Confirme-o no painel exibido no chat.",
     "SETTINGS_TITLE": "Modelos com uso para treinamento",

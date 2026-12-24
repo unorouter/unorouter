@@ -30,6 +30,22 @@ export function useChatGate() {
   const business =
     consentGate.consentModel && authQuery.data?.customer_type === "business";
   const needsConsent = !business && consentGate.needsConsent;
+  const usable = selected != null && !needsToken && consentGate.cleared;
+  const consentFreeModel = pricingData?.find(
+    (m) =>
+      m.chat &&
+      m.is_free &&
+      m.online &&
+      !m.own_purpose?.consent_required &&
+      !demanded.includes(m.model_name),
+  )?.model_name;
 
-  return { needsToken, needsConsent, business, selectedModel };
+  return {
+    needsToken,
+    needsConsent,
+    business,
+    selectedModel,
+    usable,
+    consentFreeModel,
+  };
 }

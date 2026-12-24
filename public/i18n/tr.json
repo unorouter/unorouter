@@ -7569,6 +7569,7 @@
     "CONFIRM": "Onayla",
     "DECLINE": "Reddet",
     "DECLINED": "Onayın olmadan bu modeli kullanamazsın. Yukarıdan başka bir model seç.",
+    "DECLINED_SWITCHED": "Onayın olmadan bu modeli kullanamazsın. Sohbet artık {model} kullanıyor.",
     "BUSINESS": "Onay gerektiren modeller kurumsal hesaplarda kullanılamaz.",
     "REQUIRED_ERROR": "Bu model kullanılmadan önce onayını gerektiriyor, örneğin yeni bir sağlayıcı eklendiği için. Lütfen sohbette gösterilen panelde onayla.",
     "SETTINGS_TITLE": "Eğitim amaçlı kullanılan modeller",

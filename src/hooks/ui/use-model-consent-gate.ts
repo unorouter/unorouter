@@ -24,5 +24,7 @@ export function useModelConsentGate(
       (p) => p.status === ProviderConsentItemStatus.missing,
     );
 
-  return { consentModel, needsConsent };
+  const cleared = !consentModel || query.data?.covered === true;
+
+  return { consentModel, needsConsent, cleared };
 }

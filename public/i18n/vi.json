@@ -7569,6 +7569,7 @@
     "CONFIRM": "Xác nhận",
     "DECLINE": "Từ chối",
     "DECLINED": "Nếu không có sự đồng ý của bạn, bạn không thể dùng mô hình này. Hãy chọn mô hình khác ở trên.",
+    "DECLINED_SWITCHED": "Nếu không có sự đồng ý của bạn, bạn không thể dùng mô hình này. Cuộc trò chuyện hiện dùng {model}.",
     "BUSINESS": "Các mô hình cần sự đồng ý không khả dụng cho tài khoản doanh nghiệp.",
     "REQUIRED_ERROR": "Mô hình này cần sự đồng ý của bạn trước khi sử dụng, chẳng hạn vì có nhà cung cấp mới được thêm vào. Vui lòng xác nhận trong bảng hiển thị trong chat.",
     "SETTINGS_TITLE": "Mô hình có sử dụng để huấn luyện",

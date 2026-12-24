@@ -72,6 +72,8 @@ export function ProviderConsentPanel(props: {
   aliases?: string[];
   onDone?: () => void;
   onGranted?: () => void;
+  // Where declining leads when there is no dialog to close.
+  onDecline?: () => void;
   // The dialog already frames the text, so the page padding and card border go.
   inDialog?: boolean;
 }) {
@@ -234,7 +236,9 @@ export function ProviderConsentPanel(props: {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => (props.onDone ? props.onDone() : setDeclined(true))}
+            onClick={
+              props.onDecline ?? props.onDone ?? (() => setDeclined(true))
+            }
             disabled={grantMutation.isPending}
           >
             {t("CONSENT.DECLINE")}
