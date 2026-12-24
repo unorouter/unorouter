@@ -157,14 +157,11 @@ print(res.choices[0].message.content)`;
 
   const released = m.release_ts;
   const releaseDateLabel = released ? formatMsDate(released) : "";
-  const lastUpdatedMs = m.created_time ? m.created_time * 1000 : released;
-  const lastUpdatedLabel = lastUpdatedMs ? formatMsDate(lastUpdatedMs) : "";
   const knowledgeCutoff = formatYearMonth(m.metadata?.knowledgeCutoff) ?? "";
   const releaseRow = (
     [
       ["calendar", t("MODEL_PAGE.RELEASE_DATE"), releaseDateLabel],
       ["clock", t("MODEL_PAGE.KNOWLEDGE_CUTOFF"), knowledgeCutoff],
-      ["refresh-cw", t("MODEL_PAGE.LAST_UPDATED"), lastUpdatedLabel],
     ] as const
   )
     .filter((row) => row[2])
