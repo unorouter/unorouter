@@ -105,7 +105,9 @@ function guideColor(c: string): IntegrationColor {
   };
 }
 
-const FREE_GUIDE_MODEL = "glm-5.3-flash:free";
+// Answers on chat completions only and may pick a model without tools.
+const FREE_GUIDE_MODEL = "free-auto";
+const FREE_AGENT_MODEL = "nemotron-3.5-lightning-30b-a3b:free";
 const PAID_GUIDE_MODEL = "claude-sonnet-5-5";
 const HARNESS_GUIDE_MODEL = "deepseek-v4.1-flash";
 const GUIDE_MODEL_IDS = `${FREE_GUIDE_MODEL}
@@ -858,7 +860,7 @@ Base URL: ${env.apiUrl}/v1`,
         bodyKey: "DOCS.DIFY.STEP_3_DESC",
         code: {
           lang: "text",
-          value: `Model Name: ${FREE_GUIDE_MODEL}
+          value: `Model Name: ${FREE_AGENT_MODEL}
 API Key: YOUR_API_KEY
 API Base URL: ${env.apiUrl}/v1
 Model context size: 128000
@@ -2029,7 +2031,7 @@ API key: YOUR_API_KEY`,
         code: {
           lang: "text",
           value: `${HARNESS_GUIDE_MODEL}
-${FREE_GUIDE_MODEL}`,
+${FREE_AGENT_MODEL}`,
         },
       },
       {
@@ -2484,7 +2486,7 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
         // claude- and gemini- ids go to other key slots; GPT ids get a custom ApplyPatch tool.
         code: {
           lang: "text",
-          value: `${FREE_GUIDE_MODEL}\ndeepseek-v4.1-flash`,
+          value: `${FREE_AGENT_MODEL}\ndeepseek-v4.1-flash`,
         },
       },
       {
@@ -2538,8 +2540,8 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
           lang: "json",
           value: `"models": [
   {
-    "id": "${FREE_GUIDE_MODEL}",
-    "name": "GLM 5.3 Flash (free)",
+    "id": "${FREE_AGENT_MODEL}",
+    "name": "Nemotron 3.5 Lightning (free)",
     "url": "${env.apiUrl}/v1/chat/completions",
     "toolCalling": true,
     "vision": false,
