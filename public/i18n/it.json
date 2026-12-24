@@ -1218,7 +1218,7 @@
         "H_WHEN": "Quando inizia il blocco",
         "P_WHEN": "Il rifiuto delle richieste senza consenso viene attivato per fasi. È già attivo per gli account creati dal 26 ottobre 2026 e per alcuni più vecchi. Gli altri account seguiranno più avanti, e questo sarà annunciato in anticipo. Fino ad allora le loro richieste non vengono rifiutate, ma puoi già dare i tuoi consensi.",
         "H_TERMS": "Condizioni d'uso e informativa sulla privacy aggiornate",
-        "P_TERMS": "I nostri <terms>Termini di servizio</terms> hanno una nuova sezione 6 sui fornitori in paesi terzi: le loro offerte sono contrassegnate con il paese in cui ha sede il fornitore, e non devi inserirvi dati personali di altre persone. L'<privacy>informativa sulla privacy</privacy> descrive in dettaglio il consenso e l'opposizione. Se hai un account, accetti le condizioni aggiornate una sola volta, la prossima volta che usi il sito da utente connesso. Le tue chiavi API non sono interessate.",
+        "P_TERMS": "I nostri <terms>Termini di servizio</terms> hanno una nuova sezione 6 sui fornitori in paesi terzi: le loro offerte sono contrassegnate con il paese in cui ha sede il fornitore, e non devi inserirvi dati personali di altre persone. L''<privacy>informativa sulla privacy</privacy> descrive in dettaglio il consenso e l'opposizione. Se hai un account, accetti le condizioni aggiornate una sola volta, la prossima volta che usi il sito da utente connesso. Le tue chiavi API non sono interessate.",
         "CTA": "Apri ora la <consents>pagina dei consensi</consents> e dai il consenso ai fornitori che usi. Tutti i dettagli sono nella <docs>documentazione</docs>.",
         "META_DESCRIPTION": "Su {appName} il consenso ora vale per fornitore e copre tutti i suoi modelli, gratuiti o a pagamento. Chi lo chiede, come darlo o opporsi e cosa cambia."
       },
@@ -3427,7 +3427,7 @@
       "TITLE": "I nostri Termini di servizio sono cambiati",
       "INTRO": "Abbiamo aggiornato i nostri Termini di servizio e la nostra Informativa sulla privacy. Per continuare a usare il tuo account, accetta i Termini di servizio aggiornati.",
       "CHANGES": "Principali modifiche: la nuova sezione 6 disciplina i fornitori in paesi terzi; le loro offerte sono contrassegnate con il paese di sede del fornitore e non devi inserirvi dati personali di terzi. Il consenso ai fornitori che utilizzano gli input per scopi propri si dà ora per singolo fornitore.",
-      "LINKS": "Leggi i <terms>Termini di servizio</terms> e l'<privacy>Informativa sulla privacy</privacy> aggiornati.",
+      "LINKS": "Leggi i <terms>Termini di servizio</terms> e l''<privacy>Informativa sulla privacy</privacy> aggiornati.",
       "ACCEPT": "Accetta",
       "LOG_OUT": "Esci"
     }
@@ -6970,7 +6970,7 @@
       "P_OVERVIEW_1": "Ogni modello è servito da uno o più gruppi di provider, ciascuno con un prezzo proprio. Per impostazione predefinita una chiave usa auto: ogni richiesta va al gruppo attivo più economico.",
       "P_OVERVIEW_2": "Il fissaggio sostituisce questo comportamento per modello. Scegli quali gruppi può usare e in che ordine vengono provati, e la fatturazione segue le loro tariffe.",
       "H_PRICES": "Vedere i prezzi dei gruppi",
-      "P_PRICES_1": "Ogni pagina di modello elenca sotto Group Pricing tutti i gruppi con prezzo di input e output. Il badge di sconto nell'elenco modelli riflette il gruppo più economico.",
+      "P_PRICES_1": "Ogni pagina di modello elenca sotto Prezzi per gruppo tutti i gruppi con prezzo di input e output. Il badge di sconto nell'elenco modelli riflette il gruppo più economico.",
       "ALT_GROUP_PRICES": "Tabella dei prezzi per gruppo nella pagina di dettaglio di un modello",
       "H_PINNING": "Bloccare gruppi su una chiave",
       "ALT_MAPPING": "Selettore dei gruppi per modello nell'editor della chiave",
@@ -6983,7 +6983,7 @@
       "P_SUFFIX_PREFIX": "significa che il provider aggiunge una piccola istruzione nascosta a ogni richiesta, come la riga di Claude Code o Antigravity richiesta dai suoi account. Il modello è autentico e quei token in più non ti vengono addebitati. L’istruzione può cambiare leggermente le risposte, quindi scegli un gruppo senza il suffisso se vuoi una richiesta intatta.",
       "P_SUFFIXES_2": "I provider che aggiungono prompt nascosti di grandi dimensioni vengono rimossi, non contrassegnati.",
       "H_HEADER_OVERRIDE": "Sovrascrivere il blocco per singola richiesta",
-      "P_HEADER_1": "Per bloccare una sola richiesta senza cambiare la chiave, invia un header X-Group con il nome esatto del gruppo. Sovrascrive il blocco della chiave e il routing auto. Copia i nomi da Group Pricing.",
+      "P_HEADER_1": "Per bloccare una sola richiesta senza cambiare la chiave, invia un header X-Group con il nome esatto del gruppo. Sovrascrive il blocco della chiave e il routing auto. Copia i nomi da Prezzi per gruppo.",
       "P_HEADER_2": "L'header deve indicare un gruppo che la chiave può usare, altrimenti la richiesta viene rifiutata. I modelli non bloccati restano sul routing più economico.",
       "H_ERRORS": "Quando i gruppi bloccati sono giù",
       "P_ERRORS_1": "Se tutti i gruppi bloccati sono fuori uso mentre altri provider servono ancora il modello, le richieste falliscono con un errore specifico invece di un generico messaggio di sovraccarico:",
