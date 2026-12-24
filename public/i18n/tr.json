@@ -1499,7 +1499,8 @@
       "CREDIT": "Ödediğinizin iki katı API kredisi",
       "FREE_WAIT": "Ucretsiz modellerde %{percent} daha az bekleme",
       "NO_FREE_WAIT": "Ucretsiz model istekleri arasinda bekleme yok",
-      "FREE_WAIT_NOTE": "Bu, saglayicinin degil bizim limitimizi kaldirir. Ucretsiz modeller paylasimli ucretsiz kotalarda calisir; yine yogun olabilir, yavaslayabilir veya hata verebilir. Guvenilirlik icin ucretli bir model kullanin."
+      "FREE_WAIT_NOTE": "Bu, saglayicinin degil bizim limitimizi kaldirir. Ucretsiz modeller paylasimli ucretsiz kotalarda calisir; yine yogun olabilir, yavaslayabilir veya hata verebilir. Guvenilirlik icin ucretli bir model kullanin.",
+      "CREDIT_AMOUNT": "{paid} karşılığında {credit} API kredisi"
     },
     "CARD": {
       "POPULAR": "Popüler",
@@ -1542,7 +1543,8 @@
       "1": "Başlangıç",
       "2": "Pro",
       "3": "Ölçek",
-      "4": "Maks"
+      "4": "Maks",
+      "0": "Lite"
     },
     "TOPUP": {
       "STEP": "Buradan başla",
@@ -1555,7 +1557,8 @@
       "DESC": "Esneklik için bakiye yükle. Kullanımın öngörülebilir olduğunda abone ol ve ödediğin tutarın üstüne ekstra kredi kazan."
     },
     "PLANS": {
-      "STEP": "En iyi değer"
+      "STEP": "En iyi değer",
+      "FALLBACK": "Planının haftalık kredisi bittiğinde ön ödemeli bakiyen kullanılır."
     },
     "DISCORD": "Özel bir plana mı ihtiyacın var? Discord'da sor"
   },
@@ -1955,8 +1958,8 @@
       "GOTCHA_2": "Boş bir model açılır listesi bağlantının başarısız olduğu anlamına gelir. Temel URL'yi ve anahtarı yeniden denetleyin, ardından Connect düğmesine tekrar tıklayın.",
       "GOTCHA_3": "401 hatası, anahtarın süresi dolmuş veya yanlış yazılmış demektir. {appName} panonuzda yeni bir anahtar oluşturun ve başta veya sonda boşluk olmadan yapıştırın.",
       "GOTCHA_4": "Akış cümle ortasında kesiliyorsa nedeni doğrulamak için Streaming'i kapatın, sonra tekrar açın. `data:` önekini kaldıran kurumsal proxyler de bunu bozar.",
-      "TERMUX_TITLE": "Android''de çalıştır (Termux)",
-      "TERMUX_DESC": "SillyTavern''ın Android uygulaması yok, ama telefonda Termux içinde çalışır. Bu adımlarla bir kez kurun, telefonunuzun tarayıcısında açın, sonra {appName} bağlantısını yukarıdaki adımlarla yapın.",
+      "TERMUX_TITLE": "Telefonda kullanın (TauriTavern veya Termux)",
+      "TERMUX_DESC": "SillyTavern'in kendi Android uygulaması yok. Daha kolay yol, aynı arayüze sahip olan ve Termux gerektirmeyen bağımsız uygulama <guide>TauriTavern</guide>. Android'de özgün SillyTavern'i istiyorsanız bu adımlarla Termux içinde bir kez kurun, telefonunuzun tarayıcısında açın, sonra {appName} bağlantısını yukarıdaki adımlarla yapın.",
       "TERMUX_STEP_1_TITLE": "Termux''u kurun",
       "TERMUX_STEP_1_DESC": "Termux''u F-Droid''den veya GitHub sürümler sayfasından indirin. Play Store sürümü deneyseldir, eksik özellikleri ve hataları vardır.",
       "TERMUX_STEP_2_TITLE": "Bir mirror seçin ve güncelleyin",
@@ -1995,7 +1998,7 @@
         "USE_FREE_FAST": "Ücretsiz, en hızlısı",
         "START": "glm-5.3-flash ile başlayın. Neredeyse bedava ve neredeyse hiç hata vermiyor, ama bir yanıt yaklaşık 40 saniye sürüyor. Bu sizi rahatsız ediyorsa glm-5.4 yaklaşık 12 saniyede yanıt veriyor.",
         "SCENES": "Önem verdiğiniz sahneler için gemini-4-argon modelini deneyin. Mesaj başına kabaca 3 sent tutuyor ve yaklaşık on üç istekten biri başarısız oluyor, bu yüzden ikinci bir modeli hazırda tutun. Gemini 4 Hydrogen bunun yarısından azına mal oluyor ve çok daha istikrarlı.",
-        "CONTEXT": "SillyTavern her mesajda sohbetin tamamını yeniden gönderir, yani ne ödeyeceğinizi bağlam boyutu kaydırıcısı belirler. Modeli suçlamadan önce onu 20.000 civarına ayarlayın.",
+        "CONTEXT": "SillyTavern her mesajda sohbetin tamamını yeniden gönderir, bu yüzden istem önbelleği çalışmayan bir modelde daha düşük bir bağlam boyutu daha ucuzdur, örneğin 20.000. Önbellek kullanan bir modelde bağlam boyutunu sohbetinizin uzunluğunun üzerinde tutun, çünkü sınırda her turda en eski mesajlar düşer ve önbelleğin çoğu kaybolur. Oraya varmadan eski mesajları özetleyip gizleyin.",
         "FREE_LIMIT": "Ücretsiz modellerin her biri dakikada yaklaşık bir istek kabul eder. Swipe de istek sayılır. 429 hatası alırsanız biraz bekleyin veya başka bir ücretsiz modele geçin."
       }
     },
@@ -2918,6 +2921,34 @@
         "EMPTY_TITLE": "Boş veya yarıda kesilen yanıtlar",
         "EMPTY_DESC": "Cümlenin ortasında duran bir yanıt Max Output sınırına takılmıştır, bu yüzden Settings içinde bu değeri artırın. Akıl yürüten modeller bu bütçenin bir kısmını düşünmeye harcar, onlara daha fazlasını verin ya da akıl yürütmesiz bir model seçin. Hikâye çok uzunsa Context Size değerini düşürün. Ücretsiz bir model sürekli boş dönüyorsa başka bir modele geçin."
       }
+    },
+    "TAURITAVERN": {
+      "BADGE": "TauriTavern",
+      "META": {
+        "TITLE": "TauriTavern Kurulum Kılavuzu | {appName}",
+        "DESCRIPTION": "Android, iPhone veya bilgisayardaki TauriTavern uygulamasını Custom (OpenAI-compatible) kaynağı, API anahtarınız ve ücretsiz bir modelle {appName} hizmetine bağlayın.",
+        "KEYWORDS": "TauriTavern, TauriTavern API, TauriTavern kurulumu, TauriTavern Android, SillyTavern Android uygulaması, SillyTavern mobil, TauriTavern ücretsiz modeller, {appName} TauriTavern"
+      },
+      "TITLE": "TauriTavern Kurulum Kılavuzu",
+      "SUBTITLE": "{appName} modellerini, SillyTavern arayüzünü telefon ve bilgisayar uygulaması olarak sunan TauriTavern içinde kullanın.",
+      "OVERVIEW_DESC": "TauriTavern, SillyTavern arayüzünü Node.js ve Termux olmadan çalıştıran ücretsiz ve açık kaynaklı bir uygulamadır. Android, iPhone, iPad, Windows, macOS ve Linux üzerinde çalışır. Bağımsız bir projedir, resmi bir SillyTavern uygulaması değildir. Custom (OpenAI-compatible) kaynağı /v1 ile biten temel URL ile anahtarınızı alır, ardından model listesini {appName} üzerinden yükler.",
+      "STEP_1_TITLE": "Bir API anahtarı oluşturun",
+      "STEP_1_DESC": "{appName} hesabınıza giriş yapın, API Keys sayfasını açın ve bir anahtar oluşturun. Anahtar sk- ile başlar.",
+      "STEP_2_TITLE": "TauriTavern uygulamasını yükleyin",
+      "STEP_2_DESC": "Bu sayfayı cihazınızda açın ve önerilen sürümü indirin. Android için bu bir APK dosyasıdır. iPhone ve iPad için uygulama Apple TestFlight üzerinden gelir. Orada yer sınırlıdır, bu yüzden beta dolu olabilir.",
+      "STEP_3_TITLE": "API Connections panelini açın",
+      "STEP_3_DESC": "API Connections panelini açmak için üstteki fiş simgesine dokunun. API ayarını Chat Completion yapın.",
+      "STEP_4_TITLE": "Custom (OpenAI-compatible) seçin",
+      "STEP_4_DESC": "Chat Completion Source açılır listesinde Custom (OpenAI-compatible) seçeneğini seçin. Diğer Custom seçenekleri farklı istek biçimleri kullanır, onları seçmeyin.",
+      "STEP_5_TITLE": "URL ve anahtarı girin",
+      "STEP_5_DESC": "Aşağıdaki temel URL'yi Custom Endpoint (Base URL) alanına, anahtarınızı Custom API Key alanına girin.",
+      "STEP_6_TITLE": "Bağlanın ve bir model seçin",
+      "STEP_6_DESC": "Connect düğmesine dokunun. İlk seferde bir pencere özel uç noktaya izin verip vermediğinizi sorar. Pencerede https://api.unorouter.com yazdığını kontrol edin ve Trust & Connect düğmesine dokunun. Ardından Available Models altından bir model seçin, örneğin free-auto ya da :free ile biten bir model.",
+      "GOTCHA_1": "Temel URL /v1 ile biter. TauriTavern /chat/completions kısmını kendisi ekler. Bu yüzden alanın altındaki Custom endpoint preview satırında https://api.unorouter.com/v1/chat/completions yazmalıdır.",
+      "GOTCHA_2": "Pencerede Cancel düğmesine dokunduysanız TauriTavern {appName} ile bağlantı kurmaz. Connect düğmesine tekrar dokunun ve izin verin. Model listesi hâlâ boşsa URL'yi ve anahtarı kontrol edin.",
+      "GOTCHA_3": "SillyTavern için {appName} eklentisi TauriTavern 2.5.1 içinde çalışmaz. SillyTavern 1.20 ile gelen bir özelliğe ihtiyaç duyar, bu sürüm ise 1.19.1 tabanlıdır. Bunun yerine yukarıdaki adımları kullanın.",
+      "GOTCHA_4": "Yeni bir kurulum her mesajda 128.000 tokena kadar gönderebilir. Bunu değiştirmek için üstteki kaydırıcı simgesine (AI Response Configuration) dokunun ve Context Size (tokens) değerini ayarlayın. Hangi sınırın tasarruf sağladığını SillyTavern kılavuzumuz açıklıyor.",
+      "GOTCHA_5": "SillyTavern'den mi geçiyorsunuz? Önce Extensions, sonra Data Migration bölümünü açın ve SillyTavern verilerinizin arşivini yüklemek için Import Data Archive düğmesine dokunun. Aynı adlı dosyaların üzerine yazılır."
     }
   },
   "FOOTER": {
@@ -3829,9 +3860,10 @@
       "LINK_COPIED": "Ortak bağlantısı panoya kopyalandı",
       "HOW_TITLE": "Nasıl çalışır",
       "HOW": {
-        "ELIGIBILITY": "Komisyon, yönlendirilen hesap 14 günlük olduğunda ve bağlı bir Discord, GitHub veya Google hesabı olduğunda başlar.",
+        "ELIGIBILITY": "Komisyon, yönlendirilen hesap 3 günlük olduğunda ve bağlı bir Discord, GitHub veya Google hesabı olduğunda başlar.",
         "PAYOUT": "Creem her komisyonu 7 ila 12 gün bekletir ve ayın 1'inde ve 15'inde öder. Bunun için en az 50 $ bakiyen olmalı ve kimlik doğrulamasını tamamlamış olmalısın.",
-        "INVITE_PRIORITY": "Daha önce bir kredi davet bağlantısıyla katılan hesap o davete bağlı kalır."
+        "INVITE_PRIORITY": "Daha önce bir kredi davet bağlantısıyla katılan hesap o davete bağlı kalır.",
+        "CAP": "Her iş ortağı, davet ettiği kişilerin ayda en fazla $300 tutarındaki yüklemelerinden kazanır. Daha fazlasını bekliyorsan bize yaz."
       },
       "RULES_TITLE": "Kurallar",
       "RULES": {
@@ -7251,7 +7283,7 @@
       "P_COUNTS_2": "Bağlantının açıldığı tarayıcıda kişiler yalnızca önerilen olarak işaretli Creem sekmesini ve kripto için NOWPayments sekmesini görür.",
       "W_COUNTS": "Davet ettiğin kişilere Creem sekmesiyle ödemelerini söyle. Diğer ödeme yöntemleri sana hiçbir şey kazandırmaz.",
       "H_WHEN_COMMISSION_STARTS": "Komisyon ne zaman başlar",
-      "L_START_1": "Davet ettiğin bir hesap 14 günlük olduğunda ve bağlı bir Discord, GitHub ya da Google hesabı olduğunda sana komisyon kazandırır.",
+      "L_START_1": "Davet ettiğin bir hesap 3 günlük olduğunda ve bağlı bir Discord, GitHub ya da Google hesabı olduğunda sana komisyon kazandırır.",
       "L_START_2": "Daha önce bakiyeli bir davet bağlantısıyla katılan kişi o davette kalır.",
       "L_START_3": "Kendi hesapların asla sayılmaz. E-postaları, ağları ve ödeme bilgilerini kontrol ediyoruz.",
       "H_PAYOUTS": "Ödemeler",
@@ -7266,7 +7298,8 @@
       "L_RULE_4": "Sitenin vermediği vaatler yok, örneğin sınırsız ya da sansürsüz modeller.",
       "L_RULE_5": "Bu kurallara uymamak ortaklığı bitirir ve ödenmemiş komisyon yanar.",
       "H_PARTNER_OR_INVITE": "Ortaklık programı mı davet bağlantısı mı",
-      "P_PARTNER_OR_INVITE": "Affiliate sayfanda bir davet bağlantısı da var. Davet ettiklerinin yüklemelerinin %20'sini nakit yerine {appName} bakiyesi olarak öder. Yeni bir hesap, iki bağlantıdan hangisiyle önce geldiyse ona sayılır."
+      "P_PARTNER_OR_INVITE": "Affiliate sayfanda bir davet bağlantısı da var. Davet ettiklerinin yüklemelerinin %20'sini nakit yerine {appName} bakiyesi olarak öder. Yeni bir hesap, iki bağlantıdan hangisiyle önce geldiyse ona sayılır.",
+      "L_START_4": "Her iş ortağı, davet ettiği kişilerin ayda en fazla $300 tutarındaki yüklemelerinden kazanır. Daha fazlasını bekliyorsan bize yaz."
     }
   },
   "NOTIFY": {

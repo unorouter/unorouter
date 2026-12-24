@@ -1499,7 +1499,8 @@
       "CREDIT": "支付金額兩倍的 API 額度",
       "FREE_WAIT": "免費模型等待時間減少 {percent}%",
       "NO_FREE_WAIT": "免費模型請求之間無需等待",
-      "FREE_WAIT_NOTE": "這解除的是我們這邊的限制，而非上游供應商的限制。免費模型執行在共享的上游免費額度上，仍可能繁忙、變慢或失敗；需要穩定性請使用付費模型。"
+      "FREE_WAIT_NOTE": "這解除的是我們這邊的限制，而非上游供應商的限制。免費模型執行在共享的上游免費額度上，仍可能繁忙、變慢或失敗；需要穩定性請使用付費模型。",
+      "CREDIT_AMOUNT": "支付 {paid}，獲得 {credit} API 額度"
     },
     "CARD": {
       "POPULAR": "熱門",
@@ -1542,7 +1543,8 @@
       "1": "入門版",
       "2": "專業版",
       "3": "規模版",
-      "4": "旗艦版"
+      "4": "旗艦版",
+      "0": "輕量版"
     },
     "TOPUP": {
       "STEP": "從這裡開始",
@@ -1555,7 +1557,8 @@
       "DESC": "想要彈性就儲值。用量穩定後訂閱，在支付金額之外額外獲得額度。"
     },
     "PLANS": {
-      "STEP": "最超值"
+      "STEP": "最超值",
+      "FALLBACK": "方案的每週額度用完後，會改用你的預付餘額。"
     },
     "DISCORD": "需要客製方案？在 Discord 上詢問"
   },
@@ -1955,8 +1958,8 @@
       "GOTCHA_2": "模型下拉選單為空表示連線失敗。請重新核對基礎網址與金鑰，然後再次點選 Connect。",
       "GOTCHA_3": "401 表示金鑰已過期或輸入有誤。請在 {appName} 儀表板產生新金鑰，貼上時不要帶前後空白。",
       "GOTCHA_4": "如果串流輸出在句子中途中斷，先關閉 Streaming 確認原因，再重新開啟。會移除 `data:` 前綴的公司代理同樣會破壞它。",
-      "TERMUX_TITLE": "在 Android 上執行（Termux）",
-      "TERMUX_DESC": "SillyTavern 沒有 Android 應用程式，但可以在手機的 Termux 中執行。依照以下步驟安裝一次，在手機瀏覽器中開啟，再依照上方步驟連接 {appName}。",
+      "TERMUX_TITLE": "在手機上使用（TauriTavern 或 Termux）",
+      "TERMUX_DESC": "SillyTavern 本身沒有 Android 應用程式。更簡單的方法是使用 <guide>TauriTavern</guide>，這是一款介面相同的獨立應用程式，不需要 Termux。如果想在 Android 上使用原版 SillyTavern，請依照以下步驟在 Termux 中安裝一次，在手機瀏覽器中開啟，然後依照上面的步驟連接 {appName}。",
       "TERMUX_STEP_1_TITLE": "安裝 Termux",
       "TERMUX_STEP_1_DESC": "請從 F-Droid 或其 GitHub 發布頁面取得 Termux。Play 商店版本仍是實驗性版本，缺少部分功能，也有 bug。",
       "TERMUX_STEP_2_TITLE": "選擇鏡像並更新",
@@ -1995,7 +1998,7 @@
         "USE_FREE_FAST": "免費，速度最快",
         "START": "先從 glm-5.3-flash 開始。它幾乎不花錢，也很少出錯，但一則回覆大約要等 40 秒。如果嫌慢，glm-5.4 大約 12 秒就能回覆。",
         "SCENES": "遇到你在意的場景，可以試試 gemini-4-argon。每則訊息大約 3 美分，差不多每十三次請求會失敗一次，所以最好備一個替補模型。Gemini 4 Hydrogen 的費用不到它的一半，而且穩定得多。",
-        "CONTEXT": "SillyTavern 每傳一則訊息都會把整段聊天重新傳送一次，所以花多少錢取決於上下文長度滑桿。先把它調到 20,000 左右，再去怪模型。",
+        "CONTEXT": "SillyTavern 每傳送一則訊息都會把整段聊天重新傳送一次，所以在提示詞快取沒有作用的模型上，調低上下文長度比較便宜，例如 20,000。在有快取的模型上，請讓上下文長度大於聊天長度，因為一旦達到上限，每一輪都會捨棄最舊的訊息，大部分快取也跟著失效。在那之前，先摘要舊訊息並將其隱藏。",
         "FREE_LIMIT": "每個免費模型大約每分鐘接受一次請求。滑動換回覆也算一次請求，所以遇到 429 時，稍等片刻或換一個免費模型。"
       }
     },
@@ -2918,6 +2921,34 @@
         "EMPTY_TITLE": "回覆為空或被截斷",
         "EMPTY_DESC": "回覆在句子中間停下，代表碰到了 Max Output，請在 Settings 中調高它。推理模型會把一部分額度用於思考，所以請給它們更多額度，或選擇不帶推理的模型。如果故事很長，請調低 Context Size。如果某個免費模型一直沒有任何回傳，請改用其他模型。"
       }
+    },
+    "TAURITAVERN": {
+      "BADGE": "TauriTavern",
+      "META": {
+        "TITLE": "TauriTavern 設定指南 | {appName}",
+        "DESCRIPTION": "在 Android、iPhone 或電腦上將 TauriTavern 連接到 {appName}，使用 Custom (OpenAI-compatible) 來源、你的 API 金鑰和免費模型。",
+        "KEYWORDS": "TauriTavern, TauriTavern API, TauriTavern 設定, TauriTavern Android, SillyTavern Android 應用程式, SillyTavern 手機, TauriTavern 免費模型, {appName} TauriTavern"
+      },
+      "TITLE": "TauriTavern 設定指南",
+      "SUBTITLE": "在 TauriTavern 中使用 {appName} 的模型。它把 SillyTavern 介面做成了手機和電腦應用程式。",
+      "OVERVIEW_DESC": "TauriTavern 是一款免費的開源應用程式，不需要 Node.js 或 Termux 就能執行 SillyTavern 介面，支援 Android、iPhone、iPad、Windows、macOS 和 Linux。它是獨立專案，並非 SillyTavern 官方應用程式。在 Custom (OpenAI-compatible) 來源中填入以 /v1 結尾的基礎 URL 和金鑰後，它會從 {appName} 載入模型清單。",
+      "STEP_1_TITLE": "建立 API 金鑰",
+      "STEP_1_DESC": "登入 {appName}，開啟 API Keys 並建立一個金鑰。金鑰以 sk- 開頭。",
+      "STEP_2_TITLE": "安裝 TauriTavern",
+      "STEP_2_DESC": "在你的裝置上開啟這個頁面，下載它建議的版本。Android 上是 APK 檔案。iPhone 和 iPad 透過 Apple 的 TestFlight 安裝，名額有限，測試版可能已額滿。",
+      "STEP_3_TITLE": "開啟 API Connections",
+      "STEP_3_DESC": "點選頂部的插頭圖示，開啟 API Connections / API 連線。將 API 設為 Chat Completion / 聊天補全。",
+      "STEP_4_TITLE": "選擇 Custom (OpenAI-compatible)",
+      "STEP_4_DESC": "在 Chat Completion Source / 聊天補全來源 下拉選單中選擇 Custom (OpenAI-compatible) / 自定義（相容 OpenAI）。其他自訂選項使用不同的請求格式，請不要選。",
+      "STEP_5_TITLE": "填寫 URL 和金鑰",
+      "STEP_5_DESC": "將下方的基礎 URL 填入 Custom Endpoint (Base URL) / 自訂端點（Base URL），將金鑰填入 Custom API Key / 自訂 API 金鑰。",
+      "STEP_6_TITLE": "連線並選擇模型",
+      "STEP_6_DESC": "點選 Connect / 連線。首次連線時會跳出對話框，詢問是否允許連線到自訂端點。確認顯示的是 https://api.unorouter.com，然後點選 Trust & Connect / 信任並連線。接著在 Available Models / 可用模型 中選擇模型，例如 free-auto 或以 :free 結尾的模型。",
+      "GOTCHA_1": "基礎 URL 到 /v1 為止。TauriTavern 會自行加上 /chat/completions，所以輸入框下方的 Custom endpoint preview / 自定義端點預覽 應顯示 https://api.unorouter.com/v1/chat/completions。",
+      "GOTCHA_2": "如果在對話框中點了 Cancel / 取消，TauriTavern 就不會連線到 {appName}。再次點選 Connect / 連線 並允許即可。如果模型清單仍然是空的，請檢查 URL 和金鑰。",
+      "GOTCHA_3": "SillyTavern 的 {appName} 擴充功能在 TauriTavern 2.5.1 中無法使用。它需要 SillyTavern 1.20 新增的功能，而這個版本以 1.19.1 為基礎。請改用上面的步驟。",
+      "GOTCHA_4": "新安裝的應用程式每則訊息最多可能傳送 128,000 個 token。要修改，請點選頂部的滑桿圖示（AI Response Configuration / AI 回應設定），然後調整 Context Size (tokens) / 上下文長度（符元數）。哪種上限比較省錢，請看我們的 SillyTavern 指南。",
+      "GOTCHA_5": "從 SillyTavern 移轉過來？開啟 Extensions / 擴充功能，進入 Data Migration / 資料遷移，點選 Import Data Archive / 匯入資料封存檔，即可載入 SillyTavern 資料的壓縮檔。同名檔案會被覆寫。"
     }
   },
   "FOOTER": {
@@ -3829,9 +3860,10 @@
       "LINK_COPIED": "合作夥伴連結已複製到剪貼簿",
       "HOW_TITLE": "運作方式",
       "HOW": {
-        "ELIGIBILITY": "被推薦帳戶註冊滿 14 天並綁定 Discord、GitHub 或 Google 帳戶後，開始計算佣金。",
+        "ELIGIBILITY": "被推薦帳戶註冊滿 3 天並綁定 Discord、GitHub 或 Google 帳戶後，開始計算佣金。",
         "PAYOUT": "Creem 會將每筆佣金保留 7 至 12 天，並在每月 1 日和 15 日付款，前提是你的餘額至少 50 美元且已完成其身分驗證。",
-        "INVITE_PRIORITY": "已透過額度邀請連結加入的帳戶，仍歸屬於該邀請。"
+        "INVITE_PRIORITY": "已透過額度邀請連結加入的帳戶，仍歸屬於該邀請。",
+        "CAP": "每位合作夥伴每月最多按 $300 的推薦儲值計算佣金。如果預計會超過，請聯絡我們。"
       },
       "RULES_TITLE": "規則",
       "RULES": {
@@ -7251,7 +7283,7 @@
       "P_COUNTS_2": "在開啟過你連結的瀏覽器中，使用者只會看到標示為推薦的 Creem 分頁，以及用於加密貨幣的 NOWPayments 分頁。",
       "W_COUNTS": "請告訴你推薦的人使用 Creem 分頁付款。其他付款方式不會為你帶來任何收益。",
       "H_WHEN_COMMISSION_STARTS": "佣金何時開始",
-      "L_START_1": "被推薦的帳戶註冊滿 14 天，並連結了 Discord、GitHub 或 Google 帳戶後，才會為你帶來佣金。",
+      "L_START_1": "被推薦的帳戶註冊滿 3 天，並連結了 Discord、GitHub 或 Google 帳戶後，才會為你帶來佣金。",
       "L_START_2": "已經透過額度邀請連結加入的使用者，仍歸屬於那個邀請。",
       "L_START_3": "你自己的帳戶永遠不會計入。我們會核查電子郵件、網路和付款資料。",
       "H_PAYOUTS": "撥款",
@@ -7266,7 +7298,8 @@
       "L_RULE_4": "不得做出網站本身沒有的承諾，例如無限量或無審查的模型。",
       "L_RULE_5": "違反這些規則將終止合作，未支付的佣金作廢。",
       "H_PARTNER_OR_INVITE": "合作夥伴計畫還是邀請連結",
-      "P_PARTNER_OR_INVITE": "你的聯盟推廣頁面還有一個邀請連結。它把受邀者儲值的 20% 以 {appName} 額度而非現金發給你。新帳戶只會計入它最先經過的那個連結。"
+      "P_PARTNER_OR_INVITE": "你的聯盟推廣頁面還有一個邀請連結。它把受邀者儲值的 20% 以 {appName} 額度而非現金發給你。新帳戶只會計入它最先經過的那個連結。",
+      "L_START_4": "每位合作夥伴每月最多按 $300 的推薦儲值計算佣金。如果預計會超過，請聯絡我們。"
     }
   },
   "NOTIFY": {

@@ -468,7 +468,23 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
               {t(guide.install.titleKey, APP_VALUES)}
             </h2>
             <p className="mb-6 text-sm text-muted-foreground">
-              {t(guide.install.descKey, APP_VALUES)}
+              {t.rich(guide.install.descKey, {
+                ...APP_VALUES,
+                guide: (chunks) =>
+                  guide.install?.guideSlug ? (
+                    <Link
+                      href={{
+                        pathname: "/docs/integrations/[slug]",
+                        params: { slug: guide.install.guideSlug },
+                      }}
+                      className="underline underline-offset-4"
+                    >
+                      {chunks}
+                    </Link>
+                  ) : (
+                    chunks
+                  ),
+              })}
             </p>
             {stepList(guide.install.steps, installCodeHtml)}
           </section>

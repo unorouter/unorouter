@@ -1499,7 +1499,8 @@
       "CREDIT": "Dwukrotność kredytu API za zapłaconą kwotę",
       "FREE_WAIT": "{percent}% krotszy czas oczekiwania w darmowych modelach",
       "NO_FREE_WAIT": "Brak oczekiwania miedzy zapytaniami do darmowych modeli",
-      "FREE_WAIT_NOTE": "To usuwa nasz limit, a nie limit dostawcy. Darmowe modele działają na współdzielonych darmowych pulach dostawców, więc nadal mogą być przeciążone, wolne lub zawodzić; jeśli potrzebujesz niezawodności, wybierz model płatny."
+      "FREE_WAIT_NOTE": "To usuwa nasz limit, a nie limit dostawcy. Darmowe modele działają na współdzielonych darmowych pulach dostawców, więc nadal mogą być przeciążone, wolne lub zawodzić; jeśli potrzebujesz niezawodności, wybierz model płatny.",
+      "CREDIT_AMOUNT": "{credit} kredytu API za {paid}"
     },
     "CARD": {
       "POPULAR": "Popularne",
@@ -1542,7 +1543,8 @@
       "1": "Początkowy",
       "2": "Pro",
       "3": "Skala",
-      "4": "Maks"
+      "4": "Maks",
+      "0": "Lite"
     },
     "TOPUP": {
       "STEP": "Zacznij tutaj",
@@ -1555,7 +1557,8 @@
       "DESC": "Doładowuj dla elastyczności. Wykup subskrypcję przy przewidywalnym zużyciu i zyskaj dodatkowy kredyt ponad to, co płacisz."
     },
     "PLANS": {
-      "STEP": "Najlepsza wartość"
+      "STEP": "Najlepsza wartość",
+      "FALLBACK": "Gdy tygodniowy kredyt z planu się skończy, korzystasz ze swojego salda przedpłaconego."
     },
     "DISCORD": "Potrzebujesz planu na miarę? Zapytaj na Discordzie"
   },
@@ -1955,8 +1958,8 @@
       "GOTCHA_2": "Pusta lista modeli oznacza, że połączenie się nie powiodło. Sprawdź ponownie bazowy adres URL i klucz, a następnie jeszcze raz kliknij Connect.",
       "GOTCHA_3": "Błąd 401 oznacza, że klucz wygasł lub został błędnie wpisany. Wygeneruj świeży klucz w panelu {appName} i wklej go bez początkowych i końcowych spacji.",
       "GOTCHA_4": "Jeśli strumień urywa się w połowie zdania, wyłącz Streaming, aby potwierdzić przyczynę, potem włącz je z powrotem. Psują to też firmowe proxy usuwające przedrostek `data:`.",
-      "TERMUX_TITLE": "Uruchom na Androidzie (Termux)",
-      "TERMUX_DESC": "SillyTavern nie ma aplikacji na Androida, ale działa na telefonie w Termuxie. Zainstaluj go raz według tych kroków, otwórz w przeglądarce telefonu, a potem połącz {appName} według kroków powyżej.",
+      "TERMUX_TITLE": "Używaj na telefonie (TauriTavern lub Termux)",
+      "TERMUX_DESC": "Sam SillyTavern nie ma aplikacji na Androida. Prostszy sposób to <guide>TauriTavern</guide>, niezależna aplikacja z tym samym interfejsem, która nie wymaga Termuxa. Jeśli chcesz mieć oryginalny SillyTavern na Androidzie, zainstaluj go raz w Termuxie według tych kroków, otwórz w przeglądarce telefonu, a potem połącz {appName} według kroków powyżej.",
       "TERMUX_STEP_1_TITLE": "Zainstaluj Termux",
       "TERMUX_STEP_1_DESC": "Pobierz Termux z F-Droid albo ze strony wydań na GitHubie. Wersja ze Sklepu Play jest eksperymentalna, brakuje w niej funkcji i ma błędy.",
       "TERMUX_STEP_2_TITLE": "Wybierz mirror i zaktualizuj",
@@ -1995,7 +1998,7 @@
         "USE_FREE_FAST": "Za darmo, najszybszy",
         "START": "Zacznij od glm-5.3-flash. Kosztuje tyle co nic i prawie nigdy nie zawodzi, ale na odpowiedź czeka się około 40 sekund. Jeśli cię to drażni, glm-5.4 odpowiada w jakieś 12.",
         "SCENES": "Do scen, na których ci zależy, wypróbuj gemini-4-argon. Kosztuje mniej więcej 3 centy za wiadomość i nie udaje się około jedno zapytanie na trzynaście, więc miej w zanadrzu drugi model. Gemini 4 Hydrogen kosztuje mniej niż połowę tego i jest znacznie stabilniejszy.",
-        "CONTEXT": "SillyTavern z każdą wiadomością wysyła cały czat od nowa, więc o kosztach decyduje suwak rozmiaru kontekstu. Ustaw go na jakieś 20 000, zanim zaczniesz winić model.",
+        "CONTEXT": "SillyTavern z każdą wiadomością wysyła cały czat od nowa, więc przy modelu bez działającego cache promptu taniej wychodzi mniejszy rozmiar kontekstu, na przykład 20 000. Przy modelu z cache ustaw rozmiar kontekstu powyżej długości czatu, bo na limicie z każdą turą wypadają najstarsze wiadomości i większość cache przepada. Zanim do tego dojdzie, streść stare wiadomości i je ukryj.",
         "FREE_LIMIT": "Każdy darmowy model przyjmuje mniej więcej jedno zapytanie na minutę. Swipe też liczy się jako zapytanie, więc gdy pojawi się błąd 429, odczekaj chwilę albo przełącz się na inny darmowy model."
       }
     },
@@ -2918,6 +2921,34 @@
         "EMPTY_TITLE": "Puste lub urwane odpowiedzi",
         "EMPTY_DESC": "Odpowiedź, która urywa się w połowie zdania, dobiła do Max Output, więc zwiększ tę wartość w Settings. Modele rozumujące zużywają część tego budżetu na myślenie, więc daj im więcej albo wybierz model bez rozumowania. Jeśli historia jest bardzo długa, zmniejsz Context Size. Jeśli darmowy model ciągle nic nie zwraca, przełącz się na inny."
       }
+    },
+    "TAURITAVERN": {
+      "BADGE": "TauriTavern",
+      "META": {
+        "TITLE": "Przewodnik konfiguracji TauriTavern | {appName}",
+        "DESCRIPTION": "Połącz TauriTavern na Androidzie, iPhonie lub komputerze z {appName} przez źródło Custom (OpenAI-compatible), swój klucz API i darmowy model.",
+        "KEYWORDS": "TauriTavern, TauriTavern API, konfiguracja TauriTavern, TauriTavern Android, aplikacja SillyTavern Android, SillyTavern na telefon, TauriTavern darmowe modele, {appName} TauriTavern"
+      },
+      "TITLE": "Przewodnik konfiguracji TauriTavern",
+      "SUBTITLE": "Korzystaj z modeli {appName} w TauriTavern, czyli w interfejsie SillyTavern jako aplikacji na telefon lub komputer.",
+      "OVERVIEW_DESC": "TauriTavern to darmowa aplikacja open source, która uruchamia interfejs SillyTavern bez Node.js i Termuxa. Działa na Androidzie, iPhonie, iPadzie, Windowsie, macOS i Linuksie i jest niezależnym projektem, a nie oficjalną aplikacją SillyTavern. Jej źródło Custom (OpenAI-compatible) przyjmuje bazowy URL kończący się na /v1 i twój klucz, a potem wczytuje listę modeli z {appName}.",
+      "STEP_1_TITLE": "Utwórz klucz API",
+      "STEP_1_DESC": "Zaloguj się do {appName}, otwórz API Keys i utwórz klucz. Zaczyna się od sk-.",
+      "STEP_2_TITLE": "Zainstaluj TauriTavern",
+      "STEP_2_DESC": "Otwórz tę stronę na swoim urządzeniu i pobierz proponowaną wersję. Na Androidzie jest to plik APK. Na iPhonie i iPadzie aplikacja jest dostępna przez TestFlight od Apple, gdzie liczba miejsc jest ograniczona, więc beta może być pełna.",
+      "STEP_3_TITLE": "Otwórz API Connections",
+      "STEP_3_DESC": "Dotknij ikony wtyczki u góry, aby otworzyć API Connections. Ustaw API na Chat Completion.",
+      "STEP_4_TITLE": "Wybierz Custom (OpenAI-compatible)",
+      "STEP_4_DESC": "Na liście Chat Completion Source wybierz Custom (OpenAI-compatible). Pozostałe pozycje Custom używają innych formatów zapytań, więc ich nie wybieraj.",
+      "STEP_5_TITLE": "Wpisz URL i klucz",
+      "STEP_5_DESC": "Wpisz bazowy URL podany niżej w pole Custom Endpoint (Base URL), a swój klucz w pole Custom API Key.",
+      "STEP_6_TITLE": "Połącz i wybierz model",
+      "STEP_6_DESC": "Dotknij Connect. Za pierwszym razem okno zapyta, czy zezwolić na własny endpoint. Sprawdź, czy pokazuje https://api.unorouter.com, i dotknij Trust & Connect. Potem wybierz model w Available Models, na przykład free-auto albo model z końcówką :free.",
+      "GOTCHA_1": "Bazowy URL kończy się na /v1. TauriTavern sam dokleja /chat/completions, więc wiersz Custom endpoint preview pod polem powinien pokazywać https://api.unorouter.com/v1/chat/completions.",
+      "GOTCHA_2": "Jeśli w oknie dotknięto Cancel, TauriTavern nie łączy się z {appName}. Dotknij Connect jeszcze raz i zezwól. Jeśli lista modeli nadal jest pusta, sprawdź URL i klucz.",
+      "GOTCHA_3": "Rozszerzenie {appName} dla SillyTavern nie działa w TauriTavern 2.5.1. Potrzebuje funkcji, która pojawiła się w SillyTavern 1.20, a ta wersja opiera się na 1.19.1. Zamiast tego użyj kroków powyżej.",
+      "GOTCHA_4": "Nowa instalacja może wysyłać do 128 000 tokenów z każdą wiadomością. Aby to zmienić, dotknij ikony suwaków u góry (AI Response Configuration) i ustaw Context Size (tokens). Nasz przewodnik po SillyTavern wyjaśnia, jaki limit pozwala oszczędzić.",
+      "GOTCHA_5": "Przechodzisz z SillyTavern? Otwórz Extensions, potem Data Migration i dotknij Import Data Archive, aby wczytać archiwum swoich danych z SillyTavern. Pliki o tej samej nazwie zostaną nadpisane."
     }
   },
   "FOOTER": {
@@ -3829,9 +3860,10 @@
       "LINK_COPIED": "Link partnerski skopiowany do schowka",
       "HOW_TITLE": "Jak to działa",
       "HOW": {
-        "ELIGIBILITY": "Prowizja zaczyna się, gdy polecone konto ma 14 dni i połączone konto Discord, GitHub lub Google.",
+        "ELIGIBILITY": "Prowizja zaczyna się, gdy polecone konto ma 3 dni i połączone konto Discord, GitHub lub Google.",
         "PAYOUT": "Creem wstrzymuje każdą prowizję na 7 do 12 dni i wypłaca 1. i 15. dnia miesiąca, gdy masz co najmniej 50 $ i ukończysz ich weryfikację tożsamości.",
-        "INVITE_PRIORITY": "Konto, które dołączyło już przez link zaproszenia za kredyty, pozostaje przy tym zaproszeniu."
+        "INVITE_PRIORITY": "Konto, które dołączyło już przez link zaproszenia za kredyty, pozostaje przy tym zaproszeniu.",
+        "CAP": "Każdy partner zarabia na doładowaniach poleconych osób do $300 miesięcznie. Napisz do nas, jeśli spodziewasz się więcej."
       },
       "RULES_TITLE": "Zasady",
       "RULES": {
@@ -7251,7 +7283,7 @@
       "P_COUNTS_2": "W przeglądarce, w której otwarto Twój link, widać tylko kartę Creem, oznaczoną jako polecana, i kartę NOWPayments do płatności kryptowalutami.",
       "W_COUNTS": "Powiedz poleconym osobom, żeby płaciły przez kartę Creem. Inne metody płatności nic Ci nie dają.",
       "H_WHEN_COMMISSION_STARTS": "Kiedy zaczyna się prowizja",
-      "L_START_1": "Polecone konto daje Ci prowizję, gdy ma 14 dni i połączone konto Discord, GitHub lub Google.",
+      "L_START_1": "Polecone konto daje Ci prowizję, gdy ma 3 dni i połączone konto Discord, GitHub lub Google.",
       "L_START_2": "Kto dołączył już przez link zaproszenia z kredytem, zostaje przy tym zaproszeniu.",
       "L_START_3": "Twoje własne konta nigdy się nie liczą. Sprawdzamy adresy e-mail, sieci i dane płatności.",
       "H_PAYOUTS": "Wypłaty",
@@ -7266,7 +7298,8 @@
       "L_RULE_4": "Żadnych obietnic, których strona nie składa, na przykład nielimitowanych albo nieocenzurowanych modeli.",
       "L_RULE_5": "Złamanie tych zasad kończy współpracę i przepada niewypłacona prowizja.",
       "H_PARTNER_OR_INVITE": "Program partnerski Creem czy link zaproszenia",
-      "P_PARTNER_OR_INVITE": "Na stronie Program partnerski jest też link zaproszenia. Daje 20% doładowań zaproszonych osób jako kredyt {appName} zamiast gotówki. Nowe konto liczy się dla tego linku, przez który przyszło najpierw."
+      "P_PARTNER_OR_INVITE": "Na stronie Program partnerski jest też link zaproszenia. Daje 20% doładowań zaproszonych osób jako kredyt {appName} zamiast gotówki. Nowe konto liczy się dla tego linku, przez który przyszło najpierw.",
+      "L_START_4": "Każdy partner zarabia na doładowaniach poleconych osób do $300 miesięcznie. Napisz do nas, jeśli spodziewasz się więcej."
     }
   },
   "NOTIFY": {

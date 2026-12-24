@@ -23,15 +23,18 @@ import { useTranslations } from "next-intl";
 type TopUpOption = {
   key: string;
   amount: number;
+  charged?: number;
   handler: () => void;
 };
 
-const TIER_KEYS = [
-  "PRICING.TIER.1",
-  "PRICING.TIER.2",
-  "PRICING.TIER.3",
-  "PRICING.TIER.4",
-] as const satisfies TranslationKey[];
+const TIER_KEYS: Partial<Record<number, TranslationKey>> = {
+  10: "PRICING.TIER.0",
+  20: "PRICING.TIER.1",
+  50: "PRICING.TIER.2",
+  100: "PRICING.TIER.3",
+  200: "PRICING.TIER.4",
+};
+const POPULAR_PRICE = 50;
 
 const CUSTOM_MIN = 1;
 const CUSTOM_MAX = 100000;
@@ -77,6 +80,10 @@ export function Pricing() {
     parsedCustom >= CUSTOM_MIN &&
     parsedCustom <= CUSTOM_MAX;
 
+  const customCharged = cryptoCustomEnabled
+    ? parsedCustom
+    : billing.creemChargedAmount(parsedCustom);
+
   const handleSubscribe = (plan: SubscriptionPlanDTO) =>
     authed(() =>
       billing.subscribe(plan, {
@@ -115,6 +122,7 @@ export function Pricing() {
       return topUpInfo.creemProducts.map((product) => ({
         key: product.productId,
         amount: product.price,
+        charged: billing.creemChargedAmount(product.price),
         handler: authed(() =>
           billing.payCreem(product.productId, product.price),
         ),
@@ -134,9 +142,18 @@ export function Pricing() {
 
   function buildFeatures(plan: SubscriptionPlanDTO): PricingFeature[] {
     const pct = plan.plan.free_rate_limit_window_pct;
-    if (pct <= 0) return [{ label: t("PRICING.FEATURE.CREDIT") }];
+    const credit = {
+      label:
+        plan.estimated_total_usd === plan.plan.price_amount * 2
+          ? t("PRICING.FEATURE.CREDIT")
+          : t("PRICING.FEATURE.CREDIT_AMOUNT", {
+              paid: `$${plan.plan.price_amount}`,
+              credit: `$${plan.estimated_total_usd}`,
+            }),
+    };
+    if (pct <= 0) return [credit];
     return [
-      { label: t("PRICING.FEATURE.CREDIT") },
+      credit,
       {
         label:
           pct >= 100
@@ -198,9 +215,15 @@ export function Pricing() {
                   type="button"
                   onClick={option.handler}
                   disabled={billing.isTopUpMutating}
-                  className="flex min-w-20 cursor-pointer items-center justify-center border border-border px-4 py-2.5 font-mono text-sm font-bold text-foreground tabular-nums transition-colors hover:border-foreground/50 disabled:opacity-50"
+                  className="flex min-w-20 cursor-pointer flex-col items-center justify-center border border-border px-4 py-2.5 font-mono text-sm font-bold text-foreground tabular-nums transition-colors hover:border-foreground/50 disabled:opacity-50"
                 >
                   ${option.amount}
+                  {option.charged && option.charged > option.amount ? (
+                    <span className="text-[10px] font-normal text-muted-foreground">
+                      {t("BILLING.TOPUP.ACTUAL_PAYMENT")} $
+                      {option.charged.toFixed(2)}
+                    </span>
+                  ) : null}
                 </button>
               ))}
             </div>
@@ -237,6 +260,11 @@ export function Pricing() {
                   {t("BILLING.TOPUP.PAY")}
                 </button>
               </div>
+            )}
+            {showCustomField && customValid && customCharged > parsedCustom && (
+              <p className="mt-2 text-center font-mono text-[10px] text-muted-foreground">
+                {t("BILLING.TOPUP.ACTUAL_PAYMENT")} ${customCharged.toFixed(2)}
+              </p>
             )}
             <p className="mt-3 text-center font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
               {t("PRICING.TOPUP.FOOTNOTE")}
@@ -276,9 +304,9 @@ export function Pricing() {
           </p>
         )}
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {plans.map((plan, i) => {
-            const tierKey = TIER_KEYS[i];
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {plans.map((plan) => {
+            const tierKey = TIER_KEYS[plan.plan.price_amount];
             const name = tierKey ? t(tierKey) : plan.plan.title;
 
             return (
@@ -289,7 +317,7 @@ export function Pricing() {
                 value={plan.estimated_total_usd}
                 deliveryLabel={deliveryLabelFor(plan)}
                 resetNote={resetNoteFor(plan)}
-                popular={i === 1}
+                popular={plan.plan.price_amount === POPULAR_PRICE}
                 features={buildFeatures(plan)}
                 cta={t("PRICING.CTA")}
                 onSubscribe={handleSubscribe(plan)}
@@ -298,6 +326,11 @@ export function Pricing() {
             );
           })}
         </div>
+        {plans.length > 0 && (
+          <p className="mt-6 text-center font-mono text-xs text-muted-foreground">
+            {t("PRICING.PLANS.FALLBACK")}
+          </p>
+        )}
       </div>
     </section>
   );

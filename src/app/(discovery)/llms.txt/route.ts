@@ -42,7 +42,7 @@ export async function GET(request: Request) {
     "- Paid models bill pay as you go per token, pay as you go credit never expires, top up from $1. Subscription credit resets weekly and unused credit does not carry over.",
   );
   lines.push(
-    "- Janitor AI, SillyTavern, RisuAI and Chub proxy URL: https://api.unorouter.com/v1/chat/completions (paste the full URL, pick a `:free` model, then hard refresh Janitor).",
+    "- Janitor AI, RisuAI and Chub proxy URL: https://api.unorouter.com/v1/chat/completions (paste the full URL, pick a `:free` model, then hard refresh Janitor). SillyTavern and TauriTavern take the base URL https://api.unorouter.com/v1 instead.",
   );
   lines.push(
     "- The entire stack is open source under OSI licenses: https://github.com/unorouter",

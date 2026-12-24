@@ -55,6 +55,7 @@ export async function PartnerProgramContent() {
           <li>{k("L_START_1")}</li>
           <li>{k("L_START_2")}</li>
           <li>{k("L_START_3")}</li>
+          <li>{k("L_START_4")}</li>
         </ul>
       </DocSection>
       <DocSection id="payouts" title={k("H_PAYOUTS")}>

@@ -1499,7 +1499,8 @@
       "CREDIT": "Kredit API dua kali lipat dari yang dibayar",
       "FREE_WAIT": "Waktu tunggu model gratis berkurang {percent}%",
       "NO_FREE_WAIT": "Tanpa jeda antar permintaan model gratis",
-      "FREE_WAIT_NOTE": "Ini menghapus batas dari kami, bukan dari penyedia. Model gratis berjalan di kuota gratis bersama, jadi tetap bisa sibuk, lambat, atau gagal; untuk keandalan gunakan model berbayar."
+      "FREE_WAIT_NOTE": "Ini menghapus batas dari kami, bukan dari penyedia. Model gratis berjalan di kuota gratis bersama, jadi tetap bisa sibuk, lambat, atau gagal; untuk keandalan gunakan model berbayar.",
+      "CREDIT_AMOUNT": "Kredit API {credit} seharga {paid}"
     },
     "CARD": {
       "POPULAR": "Populer",
@@ -1542,7 +1543,8 @@
       "1": "Pemula",
       "2": "Pro",
       "3": "Skala",
-      "4": "Maks"
+      "4": "Maks",
+      "0": "Lite"
     },
     "TOPUP": {
       "STEP": "Mulai di sini",
@@ -1555,7 +1557,8 @@
       "DESC": "Isi ulang untuk fleksibilitas. Berlangganan saat pemakaian bisa diprediksi dan dapatkan kredit ekstra di atas yang kamu bayar."
     },
     "PLANS": {
-      "STEP": "Nilai terbaik"
+      "STEP": "Nilai terbaik",
+      "FALLBACK": "Saat kredit mingguan paketmu habis, saldo prabayarmu yang dipakai."
     },
     "DISCORD": "Butuh paket khusus? Tanya di Discord"
   },
@@ -1955,8 +1958,8 @@
       "GOTCHA_2": "Daftar model yang kosong berarti koneksinya gagal. Periksa lagi URL dasar dan kuncinya, lalu klik Connect sekali lagi.",
       "GOTCHA_3": "Error 401 berarti kunci kedaluwarsa atau salah ketik. Buat kunci baru di dasbor {appName} Anda dan tempel tanpa spasi di awal atau akhir.",
       "GOTCHA_4": "Jika streaming terputus di tengah kalimat, nonaktifkan Streaming untuk memastikan penyebabnya, lalu aktifkan kembali. Proxy perusahaan yang membuang awalan `data:` juga merusaknya.",
-      "TERMUX_TITLE": "Jalankan di Android (Termux)",
-      "TERMUX_DESC": "SillyTavern tidak punya aplikasi Android, tapi bisa berjalan di ponsel lewat Termux. Instal sekali dengan langkah ini, buka di browser ponsel, lalu hubungkan {appName} dengan langkah di atas.",
+      "TERMUX_TITLE": "Pakai di ponsel (TauriTavern atau Termux)",
+      "TERMUX_DESC": "SillyTavern sendiri tidak punya aplikasi Android. Cara yang lebih mudah adalah <guide>TauriTavern</guide>, aplikasi independen dengan antarmuka yang sama dan tanpa Termux. Kalau Anda ingin SillyTavern asli di Android, instal sekali di Termux dengan langkah ini, buka di browser ponsel, lalu hubungkan {appName} dengan langkah di atas.",
       "TERMUX_STEP_1_TITLE": "Instal Termux",
       "TERMUX_STEP_1_DESC": "Unduh Termux dari F-Droid atau halaman rilis GitHub-nya. Versi Play Store masih eksperimental, fiturnya belum lengkap dan ada bug.",
       "TERMUX_STEP_2_TITLE": "Pilih mirror dan perbarui",
@@ -1995,7 +1998,7 @@
         "USE_FREE_FAST": "Gratis, tercepat",
         "START": "Mulailah dengan glm-5.3-flash. Biayanya hampir nol dan hampir tidak pernah gagal, tetapi satu balasan butuh sekitar 40 detik. Kalau itu mengganggu, glm-5.4 menjawab dalam sekitar 12 detik.",
         "SCENES": "Untuk adegan yang penting bagimu, coba gemini-4-argon. Biayanya kira-kira 3 sen dolar per pesan dan sekitar satu dari tiga belas permintaan gagal, jadi siapkan model kedua. Gemini 4 Hydrogen biayanya kurang dari separuhnya dan jauh lebih stabil.",
-        "CONTEXT": "SillyTavern mengirim ulang seluruh obrolan di setiap pesan, jadi penggeser ukuran konteks yang menentukan berapa yang kamu bayar. Atur ke sekitar 20.000 sebelum menyalahkan modelnya.",
+        "CONTEXT": "SillyTavern mengirim ulang seluruh obrolan di setiap pesan, jadi pada model tanpa cache prompt yang berfungsi, ukuran konteks yang lebih kecil lebih murah, misalnya 20.000. Pada model yang memakai cache, jaga ukuran konteks di atas panjang obrolanmu, karena begitu batas tercapai pesan terlama terbuang di setiap giliran dan sebagian besar cache hilang. Ringkas dan sembunyikan pesan lama sebelum sampai ke sana.",
         "FREE_LIMIT": "Setiap model gratis menerima sekitar satu permintaan per menit. Swipe juga dihitung sebagai permintaan, jadi kalau muncul 429, tunggu sebentar atau pindah ke model gratis lain."
       }
     },
@@ -2918,6 +2921,34 @@
         "EMPTY_TITLE": "Balasan kosong atau terpotong",
         "EMPTY_DESC": "Balasan yang berhenti di tengah kalimat terkena Max Output, jadi naikkan nilainya di Settings. Model reasoning memakai sebagian jatah itu untuk berpikir, jadi beri lebih banyak atau pilih model tanpa reasoning. Kalau ceritanya sangat panjang, turunkan Context Size. Kalau satu model gratis terus tidak membalas apa pun, pindah ke model lain."
       }
+    },
+    "TAURITAVERN": {
+      "BADGE": "TauriTavern",
+      "META": {
+        "TITLE": "Panduan Penyiapan TauriTavern | {appName}",
+        "DESCRIPTION": "Hubungkan TauriTavern di Android, iPhone, atau komputer ke {appName} lewat sumber Custom (OpenAI-compatible), API key Anda, dan model gratis.",
+        "KEYWORDS": "TauriTavern, TauriTavern API, cara setting TauriTavern, TauriTavern Android, aplikasi SillyTavern Android, SillyTavern HP, TauriTavern model gratis, {appName} TauriTavern"
+      },
+      "TITLE": "Panduan Penyiapan TauriTavern",
+      "SUBTITLE": "Pakai model {appName} di TauriTavern, antarmuka SillyTavern dalam bentuk aplikasi untuk ponsel atau komputer.",
+      "OVERVIEW_DESC": "TauriTavern adalah aplikasi gratis dan open source yang menjalankan antarmuka SillyTavern tanpa Node.js atau Termux. Aplikasi ini berjalan di Android, iPhone, iPad, Windows, macOS, dan Linux, dan merupakan proyek independen, bukan aplikasi resmi SillyTavern. Sumber Custom (OpenAI-compatible) menerima base URL yang berakhiran /v1 dan key Anda, lalu memuat daftar model dari {appName}.",
+      "STEP_1_TITLE": "Buat API key",
+      "STEP_1_DESC": "Masuk ke {appName}, buka API Keys, lalu buat key. Key diawali sk-.",
+      "STEP_2_TITLE": "Instal TauriTavern",
+      "STEP_2_DESC": "Buka halaman ini di perangkat Anda dan unduh versi yang disarankan. Di Android berupa file APK. Di iPhone dan iPad, aplikasinya lewat TestFlight dari Apple. Tempat di sana terbatas, jadi betanya bisa saja penuh.",
+      "STEP_3_TITLE": "Buka API Connections",
+      "STEP_3_DESC": "Ketuk ikon colokan di bagian atas untuk membuka API Connections. Atur API ke Chat Completion.",
+      "STEP_4_TITLE": "Pilih Custom (OpenAI-compatible)",
+      "STEP_4_DESC": "Di dropdown Chat Completion Source, pilih Custom (OpenAI-compatible). Pilihan Custom lainnya memakai format permintaan yang berbeda, jadi abaikan saja.",
+      "STEP_5_TITLE": "Masukkan URL dan key",
+      "STEP_5_DESC": "Isi Custom Endpoint (Base URL) dengan base URL di bawah dan Custom API Key dengan key Anda.",
+      "STEP_6_TITLE": "Hubungkan dan pilih model",
+      "STEP_6_DESC": "Ketuk Connect. Saat pertama kali, sebuah dialog menanyakan apakah endpoint kustom diizinkan. Pastikan tertulis https://api.unorouter.com, lalu ketuk Trust & Connect. Setelah itu pilih model di Available Models, misalnya free-auto atau model yang berakhiran :free.",
+      "GOTCHA_1": "Base URL berakhir di /v1. TauriTavern menambahkan /chat/completions sendiri, jadi baris Custom endpoint preview di bawah kolom itu harus menampilkan https://api.unorouter.com/v1/chat/completions.",
+      "GOTCHA_2": "Kalau Anda mengetuk Cancel di dialog, TauriTavern tidak menghubungi {appName}. Ketuk Connect lagi dan izinkan. Kalau daftar model masih kosong, periksa URL dan key.",
+      "GOTCHA_3": "Ekstensi {appName} untuk SillyTavern tidak berfungsi di TauriTavern 2.5.1. Ekstensi itu butuh fitur yang baru ada di SillyTavern 1.20, sedangkan versi ini berbasis 1.19.1. Gunakan langkah di atas.",
+      "GOTCHA_4": "Instalasi baru bisa mengirim hingga 128.000 token di setiap pesan. Untuk mengubahnya, ketuk ikon penggeser di bagian atas (AI Response Configuration) dan atur Context Size (tokens). Panduan SillyTavern kami menjelaskan batas mana yang lebih hemat.",
+      "GOTCHA_5": "Pindah dari SillyTavern? Buka Extensions, lalu Data Migration, dan ketuk Import Data Archive untuk memuat arsip data SillyTavern Anda. File dengan nama yang sama akan ditimpa."
     }
   },
   "FOOTER": {
@@ -3829,9 +3860,10 @@
       "LINK_COPIED": "Tautan mitra disalin ke papan klip",
       "HOW_TITLE": "Cara kerjanya",
       "HOW": {
-        "ELIGIBILITY": "Komisi dimulai saat akun yang dirujuk berumur 14 hari dan sudah menautkan akun Discord, GitHub, atau Google.",
+        "ELIGIBILITY": "Komisi dimulai saat akun yang dirujuk berumur 3 hari dan sudah menautkan akun Discord, GitHub, atau Google.",
         "PAYOUT": "Creem menahan setiap komisi selama 7 sampai 12 hari dan membayar setiap tanggal 1 dan 15, saat saldomu minimal $50 dan verifikasi identitas mereka sudah selesai.",
-        "INVITE_PRIORITY": "Akun yang sudah bergabung lewat tautan undangan kredit tetap terikat pada undangan itu."
+        "INVITE_PRIORITY": "Akun yang sudah bergabung lewat tautan undangan kredit tetap terikat pada undangan itu.",
+        "CAP": "Setiap mitra mendapat komisi dari isi ulang akun yang diajak hingga $300 per bulan. Hubungi kami kalau kamu memperkirakan lebih."
       },
       "RULES_TITLE": "Aturan",
       "RULES": {
@@ -4074,7 +4106,7 @@
     "USED_OF": "terpakai dari",
     "PAYMENT_METHOD": {
       "LABEL": "Metode pembayaran",
-      "CARD": "Kartu / Google & Apple Pay / Alipay",
+      "CARD": "Kartu / DANA / Google & Apple Pay / Alipay",
       "STRIPE": "Pix, UPI atau kartu",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / kartu lain",
@@ -7251,7 +7283,7 @@
       "P_COUNTS_2": "Di browser tempat mereka membuka link kamu, orang hanya melihat tab Creem yang ditandai sebagai rekomendasi dan tab NOWPayments untuk kripto.",
       "W_COUNTS": "Minta orang yang kamu ajak untuk membayar lewat tab Creem. Metode pembayaran lain tidak memberimu apa pun.",
       "H_WHEN_COMMISSION_STARTS": "Kapan komisi dimulai",
-      "L_START_1": "Akun yang kamu ajak menghasilkan komisi setelah berumur 14 hari dan punya akun Discord, GitHub atau Google yang tertaut.",
+      "L_START_1": "Akun yang kamu ajak menghasilkan komisi setelah berumur 3 hari dan punya akun Discord, GitHub atau Google yang tertaut.",
       "L_START_2": "Orang yang sudah bergabung lewat link undangan kredit tetap terikat pada undangan itu.",
       "L_START_3": "Akun milikmu sendiri tidak pernah dihitung. Kami memeriksa email, jaringan dan data pembayaran.",
       "H_PAYOUTS": "Pembayaran",
@@ -7266,7 +7298,8 @@
       "L_RULE_4": "Dilarang membuat klaim yang tidak dibuat situs, seperti model tanpa batas atau tanpa sensor.",
       "L_RULE_5": "Melanggar aturan ini mengakhiri kemitraan dan komisi yang belum dibayar hangus.",
       "H_PARTNER_OR_INVITE": "Program partner atau link undangan",
-      "P_PARTNER_OR_INVITE": "Halaman Afiliasi kamu juga punya link undangan. Link itu membayar 20% dari isi ulang orang yang kamu undang sebagai kredit {appName}, bukan tunai. Akun baru dihitung untuk link mana pun yang pertama kali ia pakai."
+      "P_PARTNER_OR_INVITE": "Halaman Afiliasi kamu juga punya link undangan. Link itu membayar 20% dari isi ulang orang yang kamu undang sebagai kredit {appName}, bukan tunai. Akun baru dihitung untuk link mana pun yang pertama kali ia pakai.",
+      "L_START_4": "Setiap mitra mendapat komisi dari isi ulang akun yang diajak hingga $300 per bulan. Hubungi kami kalau kamu memperkirakan lebih."
     }
   },
   "NOTIFY": {

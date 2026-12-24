@@ -199,6 +199,7 @@ const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
     "free-deepseek-api-key",
   ],
   sillytavern: ["how-to-connect-any-llm-to-sillytavern"],
+  tauritavern: ["how-to-connect-any-llm-to-sillytavern"],
   chub: ["chutes-ficou-pago-deepseek-gratis", "best-janitor-ai-proxy"],
   nevika: ["how-to-connect-unorouter-to-nevika"],
   librechat: ["free-ai-api"],

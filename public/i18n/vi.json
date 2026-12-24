@@ -1499,7 +1499,8 @@
       "CREDIT": "Gấp đôi tín dụng API so với số tiền bạn trả",
       "FREE_WAIT": "Giảm {percent}% thời gian chờ với mô hình miễn phí",
       "NO_FREE_WAIT": "Không phải chờ giữa các yêu cầu mô hình miễn phí",
-      "FREE_WAIT_NOTE": "Điều này gỡ giới hạn của chúng tôi, không phải của nhà cung cấp. Mô hình miễn phí chạy trên hạn mức miễn phí dùng chung nên vẫn có thể quá tải, chậm hoặc lỗi; cần ổn định thì hãy dùng mô hình trả phí."
+      "FREE_WAIT_NOTE": "Điều này gỡ giới hạn của chúng tôi, không phải của nhà cung cấp. Mô hình miễn phí chạy trên hạn mức miễn phí dùng chung nên vẫn có thể quá tải, chậm hoặc lỗi; cần ổn định thì hãy dùng mô hình trả phí.",
+      "CREDIT_AMOUNT": "{credit} tín dụng API với giá {paid}"
     },
     "CARD": {
       "POPULAR": "Phổ biến",
@@ -1542,7 +1543,8 @@
       "1": "Khởi đầu",
       "2": "Pro",
       "3": "Mở rộng",
-      "4": "Tối đa"
+      "4": "Tối đa",
+      "0": "Lite"
     },
     "TOPUP": {
       "STEP": "Bắt đầu ở đây",
@@ -1555,7 +1557,8 @@
       "DESC": "Nạp thêm để linh hoạt. Đăng ký khi mức dùng có thể dự đoán và nhận tín dụng bổ sung ngoài số tiền bạn trả."
     },
     "PLANS": {
-      "STEP": "Giá trị tốt nhất"
+      "STEP": "Giá trị tốt nhất",
+      "FALLBACK": "Khi tín dụng hằng tuần của gói hết, số dư trả trước của bạn sẽ được dùng tiếp."
     },
     "DISCORD": "Cần gói tùy chỉnh? Hỏi trên Discord"
   },
@@ -1955,8 +1958,8 @@
       "GOTCHA_2": "Danh sách model trống nghĩa là kết nối đã thất bại. Hãy kiểm tra lại URL gốc và khóa, rồi nhấp Connect lần nữa.",
       "GOTCHA_3": "Lỗi 401 nghĩa là khoá đã hết hạn hoặc gõ sai. Hãy tạo một khoá mới trong bảng điều khiển {appName} và dán nó mà không có khoảng trắng ở đầu hoặc cuối.",
       "GOTCHA_4": "Nếu luồng bị cắt giữa câu, hãy tắt Streaming để xác nhận nguyên nhân, rồi bật lại. Các proxy doanh nghiệp cắt bỏ tiền tố `data:` cũng làm hỏng nó.",
-      "TERMUX_TITLE": "Chạy trên Android (Termux)",
-      "TERMUX_DESC": "SillyTavern không có ứng dụng Android, nhưng chạy được trên điện thoại trong Termux. Cài một lần theo các bước này, mở trong trình duyệt điện thoại, rồi kết nối {appName} theo các bước ở trên.",
+      "TERMUX_TITLE": "Dùng trên điện thoại (TauriTavern hoặc Termux)",
+      "TERMUX_DESC": "Bản thân SillyTavern không có ứng dụng Android. Cách dễ hơn là <guide>TauriTavern</guide>, một ứng dụng độc lập có cùng giao diện và không cần Termux. Nếu bạn muốn dùng SillyTavern gốc trên Android, hãy cài một lần trong Termux theo các bước này, mở trong trình duyệt điện thoại, rồi kết nối {appName} theo các bước ở trên.",
       "TERMUX_STEP_1_TITLE": "Cài Termux",
       "TERMUX_STEP_1_DESC": "Tải Termux từ F-Droid hoặc trang phát hành trên GitHub. Bản trên Play Store là bản thử nghiệm, còn thiếu tính năng và có lỗi.",
       "TERMUX_STEP_2_TITLE": "Chọn mirror và cập nhật",
@@ -1995,7 +1998,7 @@
         "USE_FREE_FAST": "Miễn phí, nhanh nhất",
         "START": "Hãy bắt đầu với glm-5.3-flash. Nó gần như không tốn tiền và hầu như không bao giờ lỗi, nhưng mỗi câu trả lời mất khoảng 40 giây. Nếu bạn thấy lâu quá, glm-5.4 trả lời trong khoảng 12 giây.",
         "SCENES": "Với những cảnh bạn tâm đắc, hãy thử gemini-4-argon. Mỗi tin nhắn tốn khoảng 3 xu Mỹ và cứ khoảng mười ba yêu cầu thì có một yêu cầu lỗi, nên hãy chuẩn bị sẵn một mô hình thứ hai. Gemini 4 Hydrogen rẻ hơn một nửa và ổn định hơn nhiều.",
-        "CONTEXT": "SillyTavern gửi lại toàn bộ cuộc trò chuyện với mỗi tin nhắn, nên thanh trượt kích thước ngữ cảnh quyết định số tiền bạn trả. Hãy đặt khoảng 20.000 trước khi đổ lỗi cho mô hình.",
+        "CONTEXT": "SillyTavern gửi lại toàn bộ cuộc trò chuyện với mỗi tin nhắn, nên với mô hình không có bộ nhớ đệm prompt hoạt động, kích thước ngữ cảnh thấp hơn sẽ rẻ hơn, ví dụ 20.000. Với mô hình có bộ nhớ đệm, hãy giữ kích thước ngữ cảnh lớn hơn độ dài cuộc trò chuyện, vì khi chạm giới hạn, các tin nhắn cũ nhất bị loại ở mỗi lượt và phần lớn bộ nhớ đệm bị mất. Hãy tóm tắt và ẩn các tin nhắn cũ trước khi tới mức đó.",
         "FREE_LIMIT": "Mỗi mô hình miễn phí nhận khoảng một yêu cầu mỗi phút. Một lần swipe cũng tính là một yêu cầu, nên nếu gặp lỗi 429, hãy đợi một lát hoặc chuyển sang mô hình miễn phí khác."
       }
     },
@@ -2918,6 +2921,34 @@
         "EMPTY_TITLE": "Câu trả lời trống hoặc bị cắt",
         "EMPTY_DESC": "Câu trả lời dừng giữa chừng đã chạm Max Output, vì vậy hãy tăng nó trong Settings. Mô hình suy luận dùng một phần ngân sách đó để suy nghĩ, nên hãy cho chúng nhiều hơn hoặc chọn mô hình không suy luận. Nếu câu chuyện rất dài, hãy giảm Context Size. Nếu một mô hình miễn phí liên tục không trả về gì, hãy chuyển sang mô hình khác."
       }
+    },
+    "TAURITAVERN": {
+      "BADGE": "TauriTavern",
+      "META": {
+        "TITLE": "Hướng dẫn thiết lập TauriTavern | {appName}",
+        "DESCRIPTION": "Kết nối TauriTavern trên Android, iPhone hoặc máy tính với {appName} qua nguồn Custom (OpenAI-compatible), khóa API của bạn và một mô hình miễn phí.",
+        "KEYWORDS": "TauriTavern, TauriTavern API, cài đặt TauriTavern, TauriTavern Android, ứng dụng SillyTavern Android, SillyTavern điện thoại, TauriTavern mô hình miễn phí, {appName} TauriTavern"
+      },
+      "TITLE": "Hướng dẫn thiết lập TauriTavern",
+      "SUBTITLE": "Dùng các mô hình của {appName} trong TauriTavern, giao diện SillyTavern dưới dạng ứng dụng cho điện thoại hoặc máy tính.",
+      "OVERVIEW_DESC": "TauriTavern là ứng dụng mã nguồn mở miễn phí, chạy giao diện SillyTavern mà không cần Node.js hay Termux. Ứng dụng chạy trên Android, iPhone, iPad, Windows, macOS và Linux. Đây là dự án độc lập, không phải ứng dụng chính thức của SillyTavern. Nguồn Custom (OpenAI-compatible) nhận URL cơ sở kết thúc bằng /v1 và khóa của bạn, rồi tải danh sách mô hình từ {appName}.",
+      "STEP_1_TITLE": "Tạo khóa API",
+      "STEP_1_DESC": "Đăng nhập {appName}, mở API Keys và tạo một khóa. Khóa bắt đầu bằng sk-.",
+      "STEP_2_TITLE": "Cài đặt TauriTavern",
+      "STEP_2_DESC": "Mở trang này trên thiết bị của bạn và tải phiên bản được đề xuất. Trên Android đó là tệp APK. Trên iPhone và iPad, ứng dụng được phát hành qua TestFlight của Apple. Số chỗ ở đó có hạn nên bản beta có thể đã đầy.",
+      "STEP_3_TITLE": "Mở API Connections",
+      "STEP_3_DESC": "Chạm biểu tượng phích cắm ở trên cùng để mở API Connections / Kết nối API. Đặt API thành Chat Completion.",
+      "STEP_4_TITLE": "Chọn Custom (OpenAI-compatible)",
+      "STEP_4_DESC": "Trong danh sách thả xuống Chat Completion Source / Nguồn cho Chat Completion, chọn Custom (OpenAI-compatible). Các mục Custom khác dùng định dạng yêu cầu khác nên bạn đừng chọn.",
+      "STEP_5_TITLE": "Nhập URL và khóa",
+      "STEP_5_DESC": "Điền URL cơ sở bên dưới vào Custom Endpoint (Base URL) / Đường link custom (Base URL) và khóa của bạn vào Custom API Key / Key API tùy chỉnh.",
+      "STEP_6_TITLE": "Kết nối và chọn mô hình",
+      "STEP_6_DESC": "Chạm Connect / Kết nối. Lần đầu tiên, một hộp thoại hỏi có cho phép endpoint tùy chỉnh không. Kiểm tra xem hộp thoại có ghi https://api.unorouter.com không rồi chạm Trust & Connect. Sau đó chọn một mô hình trong Available Models / Các Model hiện có, ví dụ free-auto hoặc mô hình có đuôi :free.",
+      "GOTCHA_1": "URL cơ sở kết thúc ở /v1. TauriTavern tự thêm /chat/completions, nên dòng Custom endpoint preview dưới ô nhập phải hiện https://api.unorouter.com/v1/chat/completions.",
+      "GOTCHA_2": "Nếu bạn đã chạm Cancel trong hộp thoại, TauriTavern sẽ không kết nối tới {appName}. Chạm Connect / Kết nối lần nữa và cho phép. Nếu danh sách mô hình vẫn trống, hãy kiểm tra URL và khóa.",
+      "GOTCHA_3": "Tiện ích {appName} dành cho SillyTavern không hoạt động trong TauriTavern 2.5.1. Tiện ích cần một tính năng có từ SillyTavern 1.20, còn phiên bản này dựa trên 1.19.1. Hãy dùng các bước ở trên.",
+      "GOTCHA_4": "Bản cài mới có thể gửi tới 128.000 token với mỗi tin nhắn. Để thay đổi, chạm biểu tượng thanh trượt ở trên cùng (AI Response Configuration / Setting Phản hồi của AI) và chỉnh Context Size (tokens) / Kích thước context (token). Hướng dẫn SillyTavern của chúng tôi giải thích giới hạn nào giúp tiết kiệm.",
+      "GOTCHA_5": "Bạn chuyển từ SillyTavern sang? Mở Extensions / Tiện ích, rồi Data Migration, và chạm Import Data Archive để nạp tệp nén chứa dữ liệu SillyTavern của bạn. Các tệp trùng tên sẽ bị ghi đè."
     }
   },
   "FOOTER": {
@@ -3829,9 +3860,10 @@
       "LINK_COPIED": "Đã sao chép liên kết đối tác",
       "HOW_TITLE": "Cách hoạt động",
       "HOW": {
-        "ELIGIBILITY": "Hoa hồng bắt đầu khi tài khoản được giới thiệu đủ 14 ngày tuổi và đã liên kết Discord, GitHub hoặc Google.",
+        "ELIGIBILITY": "Hoa hồng bắt đầu khi tài khoản được giới thiệu đủ 3 ngày tuổi và đã liên kết Discord, GitHub hoặc Google.",
         "PAYOUT": "Creem giữ mỗi khoản hoa hồng từ 7 đến 12 ngày và thanh toán vào ngày 1 và ngày 15 hằng tháng, khi bạn có ít nhất 50 $ và đã hoàn tất xác minh danh tính của họ.",
-        "INVITE_PRIORITY": "Tài khoản đã tham gia qua liên kết mời nhận tín dụng sẽ vẫn thuộc về lời mời đó."
+        "INVITE_PRIORITY": "Tài khoản đã tham gia qua liên kết mời nhận tín dụng sẽ vẫn thuộc về lời mời đó.",
+        "CAP": "Mỗi đối tác hưởng hoa hồng trên tối đa $300 tiền nạp được giới thiệu mỗi tháng. Hãy viết cho chúng tôi nếu bạn dự kiến nhiều hơn."
       },
       "RULES_TITLE": "Quy tắc",
       "RULES": {
@@ -7251,7 +7283,7 @@
       "P_COUNTS_2": "Trong trình duyệt đã mở liên kết của bạn, mọi người chỉ thấy tab Creem được đánh dấu là đề xuất và tab NOWPayments dành cho tiền mã hóa.",
       "W_COUNTS": "Hãy dặn người bạn giới thiệu thanh toán bằng tab Creem. Các phương thức thanh toán khác không mang lại gì cho bạn.",
       "H_WHEN_COMMISSION_STARTS": "Khi nào bắt đầu có hoa hồng",
-      "L_START_1": "Một tài khoản được giới thiệu mang lại hoa hồng cho bạn khi đã được 14 ngày và có liên kết tài khoản Discord, GitHub hoặc Google.",
+      "L_START_1": "Một tài khoản được giới thiệu mang lại hoa hồng cho bạn khi đã được 3 ngày và có liên kết tài khoản Discord, GitHub hoặc Google.",
       "L_START_2": "Người đã tham gia qua liên kết mời nhận tín dụng sẽ vẫn thuộc lời mời đó.",
       "L_START_3": "Tài khoản của chính bạn không bao giờ được tính. Chúng tôi kiểm tra email, mạng và thông tin thanh toán.",
       "H_PAYOUTS": "Chi trả",
@@ -7266,7 +7298,8 @@
       "L_RULE_4": "Không đưa ra lời hứa mà trang web không đưa ra, như mô hình không giới hạn hoặc không kiểm duyệt.",
       "L_RULE_5": "Vi phạm các quy định này sẽ chấm dứt quan hệ đối tác và mất hoa hồng chưa được trả.",
       "H_PARTNER_OR_INVITE": "Chương trình đối tác hay liên kết mời",
-      "P_PARTNER_OR_INVITE": "Trang Tiếp thị liên kết của bạn cũng có một liên kết mời. Liên kết này trả 20% số tiền nạp của người được mời dưới dạng tín dụng {appName} thay vì tiền mặt. Tài khoản mới được tính cho liên kết mà nó dùng đầu tiên."
+      "P_PARTNER_OR_INVITE": "Trang Tiếp thị liên kết của bạn cũng có một liên kết mời. Liên kết này trả 20% số tiền nạp của người được mời dưới dạng tín dụng {appName} thay vì tiền mặt. Tài khoản mới được tính cho liên kết mà nó dùng đầu tiên.",
+      "L_START_4": "Mỗi đối tác hưởng hoa hồng trên tối đa $300 tiền nạp được giới thiệu mỗi tháng. Hãy viết cho chúng tôi nếu bạn dự kiến nhiều hơn."
     }
   },
   "NOTIFY": {

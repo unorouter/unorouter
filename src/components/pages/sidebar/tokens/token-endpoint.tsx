@@ -8,36 +8,38 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { usePricingVendorsQuery } from "@/hooks/models/pricing-hook";
+import { ApiKeyActions } from "@/components/elements/code/api-key-actions";
+import { useApiKey } from "@/hooks/ui/use-api-key";
 import { env } from "@/lib/config/env";
 import { copyText } from "@/lib/utils/client";
+import { apiKeyRevealedAtom, obfuscateApiKey } from "@/store/client-store";
+import { useAtomValue } from "jotai";
 import { useTranslations } from "next-intl";
 import ShikiHighlighter from "react-shiki";
 
-const FALLBACK_MODEL = "claude-opus-4-8";
+const KEY_PLACEHOLDER = "YOUR_API_KEY";
 
 export function TokenEndpoint() {
   const t = useTranslations();
-  const pricing = usePricingVendorsQuery();
+  const apiKey = useApiKey().apiKey;
+  const revealed = useAtomValue(apiKeyRevealedAtom);
   const endpoint = `${env.apiUrl}/v1/chat/completions`;
-  const exampleModel =
-    pricing.data?.model_vendors?.find(
-      (m) => m.chat && m.model_name.startsWith("claude-"),
-    )?.model_name ?? FALLBACK_MODEL;
+  const shownKey = apiKey
+    ? revealed
+      ? apiKey
+      : obfuscateApiKey(apiKey)
+    : KEY_PLACEHOLDER;
   const curlExample = `curl ${endpoint} \\
-  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -H "Authorization: Bearer ${KEY_PLACEHOLDER}" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "model": "${exampleModel}",
+    "model": "free-auto",
     "messages": [{"role": "user", "content": "Hello!"}],
     "stream": true
   }'`;
 
   const handleCopy = () => {
     void copyText(t, endpoint, t("TOKEN.ENDPOINT.COPIED"));
-  };
-  const handleCopyCurl = () => {
-    void copyText(t, curlExample, t("TOKEN.ENDPOINT.CURL_COPIED"));
   };
 
   return (
@@ -74,14 +76,15 @@ export function TokenEndpoint() {
           <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {t("TOKEN.ENDPOINT.CURL_EXAMPLE")}
           </span>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={handleCopyCurl}
-            aria-label={t("TOKEN.ENDPOINT.CURL_COPY")}
-          >
-            <Icon name="copy" className="h-3.5 w-3.5" />
-          </Button>
+          <div className="flex items-center gap-1">
+            <ApiKeyActions
+              copyText={curlExample.replace(
+                KEY_PLACEHOLDER,
+                apiKey ?? KEY_PLACEHOLDER,
+              )}
+              showReveal={!!apiKey}
+            />
+          </div>
         </div>
         <ShikiHighlighter
           engine="javascript"
@@ -92,7 +95,7 @@ export function TokenEndpoint() {
           defaultColor="light-dark()"
           className="[&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:border [&_pre]:border-border/50 [&_pre]:bg-background [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:whitespace-pre"
         >
-          {curlExample}
+          {curlExample.replace(KEY_PLACEHOLDER, shownKey)}
         </ShikiHighlighter>
       </div>
     </div>

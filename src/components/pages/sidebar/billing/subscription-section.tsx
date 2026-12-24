@@ -223,7 +223,7 @@ export function SubscriptionSection() {
           <span className="block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             {t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")}
           </span>
-          <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @4xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-3 @6xl:grid-cols-5">
             {plans.map((plan, i) => {
               const recommended = i === Math.floor((plans.length - 1) / 2);
               const multiplier =

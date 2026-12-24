@@ -19,6 +19,8 @@ type DeepLinkApp = {
   label: string;
   app: string;
   suffix: string;
+  /** Without it CC Switch picks an id we do not sell. Claude Code keeps its own list. */
+  model?: string;
 };
 
 interface CCSwitchDeepLinksProps {
@@ -46,6 +48,7 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
       name: env.appName,
       endpoint: `${props.apiUrl}${app.suffix}`,
     });
+    if (app.model) params.set("model", app.model);
     if (token.apiKey) {
       params.set("apiKey", token.apiKey);
     }

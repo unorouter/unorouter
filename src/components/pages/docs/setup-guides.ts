@@ -53,6 +53,8 @@ export interface SetupGuide {
   install?: {
     titleKey: TranslationKey;
     descKey: TranslationKey;
+    /** Guide the <guide> tag in descKey links to. */
+    guideSlug?: string;
     steps: SetupStep[];
   };
   extension?: {
@@ -948,6 +950,7 @@ Function Call Type: Tool Call`,
     install: {
       titleKey: "DOCS.SILLYTAVERN.TERMUX_TITLE",
       descKey: "DOCS.SILLYTAVERN.TERMUX_DESC",
+      guideSlug: "tauritavern",
       steps: [
         {
           titleKey: "DOCS.SILLYTAVERN.TERMUX_STEP_1_TITLE",
@@ -1056,6 +1059,70 @@ Function Call Type: Tool Call`,
       "DOCS.SILLYTAVERN.GOTCHA_2",
       "DOCS.SILLYTAVERN.GOTCHA_3",
       "DOCS.SILLYTAVERN.GOTCHA_4",
+    ],
+  },
+  {
+    slug: "tauritavern",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "tauritavern" },
+    },
+    i18nPrefix: "DOCS.TAURITAVERN",
+    kind: "rp",
+    category: "roleplay",
+    titleKey: "DOCS.TAURITAVERN.TITLE",
+    subtitleKey: "DOCS.TAURITAVERN.SUBTITLE",
+    badgeKey: "DOCS.TAURITAVERN.BADGE",
+    iconKey: "tauritavern",
+    logoSrc: "/images/icons/tauritavern.png",
+    color: guideColor("cyan"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_1_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_2_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: "https://tauritavern.github.io/en/downloads/",
+        },
+      },
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_3_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_4_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_4_DESC",
+      },
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_5_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_5_DESC",
+        code: {
+          lang: "text",
+          value: `Custom Endpoint (Base URL): ${env.apiUrl}/v1`,
+        },
+      },
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_6_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_6_DESC",
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.TAURITAVERN.GOTCHA_1",
+      "DOCS.TAURITAVERN.GOTCHA_2",
+      "DOCS.TAURITAVERN.GOTCHA_3",
+      "DOCS.TAURITAVERN.GOTCHA_4",
+      "DOCS.TAURITAVERN.GOTCHA_5",
     ],
   },
   {

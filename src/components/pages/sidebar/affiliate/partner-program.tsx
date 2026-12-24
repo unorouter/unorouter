@@ -121,6 +121,7 @@ export function PartnerProgram() {
             </span>
             <ul className="flex list-disc flex-col gap-1.5 pl-4 text-xs text-muted-foreground">
               <li>{t("AFFILIATE.PARTNER.HOW.ELIGIBILITY")}</li>
+              <li>{t("AFFILIATE.PARTNER.HOW.CAP")}</li>
               <li>{t("AFFILIATE.PARTNER.HOW.PAYOUT")}</li>
               <li>{t("AFFILIATE.PARTNER.HOW.INVITE_PRIORITY")}</li>
             </ul>

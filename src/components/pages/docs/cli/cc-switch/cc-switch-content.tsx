@@ -197,10 +197,36 @@ ssh -L 3000:127.0.0.1:3000 user@your-server
               apiUrl={docs.apiUrl}
               apps={[
                 { label: "Claude Code", app: "claude", suffix: "" },
-                { label: "Codex CLI", app: "codex", suffix: "/v1" },
-                { label: "Gemini CLI", app: "gemini", suffix: "" },
-                { label: "OpenCode", app: "opencode", suffix: "/v1" },
-                { label: "OpenClaw", app: "openclaw", suffix: "/v1" },
+                {
+                  label: "Codex CLI",
+                  app: "codex",
+                  suffix: "/v1",
+                  model: "gpt-6.3-astra",
+                },
+                {
+                  label: "Gemini CLI",
+                  app: "gemini",
+                  suffix: "",
+                  model: "gemini-4-hydrogen",
+                },
+                {
+                  label: "OpenCode",
+                  app: "opencode",
+                  suffix: "/v1",
+                  model: "deepseek-v4.1-flash",
+                },
+                {
+                  label: "OpenClaw",
+                  app: "openclaw",
+                  suffix: "/v1",
+                  model: "deepseek-v4.1-flash",
+                },
+                {
+                  label: "DeepSeek Harness",
+                  app: "dsh",
+                  suffix: "/v1",
+                  model: "deepseek-v4.1-flash",
+                },
               ]}
               cliCodeBlock={
                 <CodeBlock

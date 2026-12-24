@@ -1499,7 +1499,8 @@
       "CREDIT": "Doppeltes API-Guthaben für den gezahlten Betrag",
       "FREE_WAIT": "{percent} % weniger Wartezeit bei kostenlosen Modellen",
       "NO_FREE_WAIT": "Keine Wartezeit zwischen Anfragen an kostenlose Modelle",
-      "FREE_WAIT_NOTE": "Das entfernt unser Limit, nicht das des Anbieters. Kostenlose Modelle laufen auf geteilten Gratis-Kontingenten der Anbieter und können weiterhin ausgelastet, langsam oder fehlerhaft sein. Wer Verlässlichkeit braucht, nimmt ein kostenpflichtiges Modell."
+      "FREE_WAIT_NOTE": "Das entfernt unser Limit, nicht das des Anbieters. Kostenlose Modelle laufen auf geteilten Gratis-Kontingenten der Anbieter und können weiterhin ausgelastet, langsam oder fehlerhaft sein. Wer Verlässlichkeit braucht, nimmt ein kostenpflichtiges Modell.",
+      "CREDIT_AMOUNT": "{credit} API-Guthaben für {paid}"
     },
     "CARD": {
       "POPULAR": "Beliebt",
@@ -1542,7 +1543,8 @@
       "1": "Starter",
       "2": "Pro",
       "3": "Scale",
-      "4": "Max"
+      "4": "Max",
+      "0": "Lite"
     },
     "TOPUP": {
       "STEP": "Hier starten",
@@ -1555,7 +1557,8 @@
       "DESC": "Lade auf für Flexibilität. Abonniere bei absehbarem Verbrauch und erhalte zusätzliches Guthaben obendrauf."
     },
     "PLANS": {
-      "STEP": "Bestes Angebot"
+      "STEP": "Bestes Angebot",
+      "FALLBACK": "Ist dein wöchentliches Abo-Guthaben aufgebraucht, läuft es mit deinem Prepaid-Guthaben weiter."
     },
     "DISCORD": "Brauchst du einen individuellen Plan? Frag auf Discord"
   },
@@ -1955,8 +1958,8 @@
       "GOTCHA_2": "Eine leere Modellauswahl bedeutet, dass die Verbindung fehlgeschlagen ist. Prüfen Sie Basis-URL und Schlüssel erneut und klicken Sie dann noch einmal auf Connect.",
       "GOTCHA_3": "Ein 401 bedeutet, dass der Schlüssel abgelaufen oder falsch eingegeben ist. Erzeugen Sie einen neuen Schlüssel in Ihrem {appName}-Dashboard und fügen Sie ihn ohne führende oder nachgestellte Leerzeichen ein.",
       "GOTCHA_4": "Bricht das Streaming mitten im Satz ab, Streaming zur Bestätigung der Ursache deaktivieren und danach wieder aktivieren. Firmenproxys, die das Präfix `data:` entfernen, brechen es ebenfalls.",
-      "TERMUX_TITLE": "Auf Android ausführen (Termux)",
-      "TERMUX_DESC": "SillyTavern hat keine Android-App, läuft aber auf dem Handy in Termux. Installieren Sie es einmal mit diesen Schritten, öffnen Sie es im Browser Ihres Handys und verbinden Sie dann {appName} mit den Schritten oben.",
+      "TERMUX_TITLE": "Auf dem Handy nutzen (TauriTavern oder Termux)",
+      "TERMUX_DESC": "SillyTavern selbst hat keine Android-App. Einfacher geht es mit <guide>TauriTavern</guide>, einer unabhängigen App mit derselben Oberfläche, die kein Termux braucht. Wenn Sie das originale SillyTavern auf Android möchten, installieren Sie es einmal mit diesen Schritten in Termux, öffnen Sie es im Browser Ihres Handys und verbinden Sie dann {appName} mit den Schritten oben.",
       "TERMUX_STEP_1_TITLE": "Termux installieren",
       "TERMUX_STEP_1_DESC": "Laden Sie Termux von F-Droid oder von der GitHub-Releases-Seite. Die Version aus dem Play Store ist experimentell, es fehlen Funktionen und sie enthält Fehler.",
       "TERMUX_STEP_2_TITLE": "Mirror wählen und aktualisieren",
@@ -1995,7 +1998,7 @@
         "USE_FREE_FAST": "Kostenlos, am schnellsten",
         "START": "Fang mit glm-5.3-flash an. Es kostet fast nichts und schlägt kaum fehl, eine Antwort dauert aber rund 40 Sekunden. Wenn dich das nervt: glm-5.4 antwortet in etwa 12.",
         "SCENES": "Für Szenen, die dir wichtig sind, probier gemini-4-argon. Es kostet etwa 3 Cent pro Nachricht, und ungefähr eine von dreizehn Anfragen schlägt fehl, halte also ein zweites Modell bereit. Gemini 4 Hydrogen kostet weniger als die Hälfte und läuft viel zuverlässiger.",
-        "CONTEXT": "SillyTavern schickt mit jeder Nachricht den ganzen Chat noch einmal mit. Der Regler für die Kontextgröße bestimmt also, was du zahlst. Stell ihn auf etwa 20.000, bevor du dem Modell die Schuld gibst.",
+        "CONTEXT": "SillyTavern schickt mit jeder Nachricht den ganzen Chat noch einmal mit. Bei einem Modell ohne funktionierendes Prompt-Caching ist eine kleinere Kontextgröße deshalb günstiger, zum Beispiel 20.000. Bei einem Modell mit Caching sollte die Kontextgröße über der Länge deines Chats liegen, denn am Limit fallen mit jeder Runde die ältesten Nachrichten weg und der Cache geht größtenteils verloren. Fasse alte Nachrichten vorher zusammen und blende sie aus.",
         "FREE_LIMIT": "Kostenlose Modelle nehmen jeweils etwa eine Anfrage pro Minute an. Ein Swipe zählt als Anfrage. Kommt ein 429, warte kurz oder wechsle zu einem anderen kostenlosen Modell."
       }
     },
@@ -2918,6 +2921,34 @@
         "EMPTY_TITLE": "Leere oder abgeschnittene Antworten",
         "EMPTY_DESC": "Eine Antwort, die mitten im Satz endet, ist an Max Output gestoßen. Erhöhe den Wert also in Settings. Reasoning-Modelle verbrauchen einen Teil dieses Budgets fürs Nachdenken. Gib ihnen daher mehr oder wähle ein Modell ohne Reasoning. Ist die Geschichte sehr lang, senke Context Size. Liefert ein kostenloses Modell immer wieder nichts, wechsle zu einem anderen."
       }
+    },
+    "TAURITAVERN": {
+      "BADGE": "TauriTavern",
+      "META": {
+        "TITLE": "TauriTavern Einrichtungsanleitung | {appName}",
+        "DESCRIPTION": "TauriTavern auf Android, iPhone oder Desktop mit {appName} verbinden, über die Quelle Custom (OpenAI-compatible), deinen API-Schlüssel und ein kostenloses Modell.",
+        "KEYWORDS": "TauriTavern, TauriTavern API, TauriTavern einrichten, TauriTavern Android, SillyTavern Android App, SillyTavern Handy, TauriTavern kostenlose Modelle, {appName} TauriTavern"
+      },
+      "TITLE": "TauriTavern Einrichtungsanleitung",
+      "SUBTITLE": "Nutze Modelle von {appName} in TauriTavern, der SillyTavern-Oberfläche als App für Handy oder Computer.",
+      "OVERVIEW_DESC": "TauriTavern ist eine kostenlose Open-Source-App, die die SillyTavern-Oberfläche ohne Node.js und Termux ausführt. Sie läuft auf Android, iPhone, iPad, Windows, macOS und Linux und ist ein unabhängiges Projekt, keine offizielle SillyTavern-App. Die Quelle Custom (OpenAI-compatible) nimmt die Basis-URL mit der Endung /v1 und deinen Schlüssel und lädt dann die Modellliste von {appName}.",
+      "STEP_1_TITLE": "API-Schlüssel erstellen",
+      "STEP_1_DESC": "Melde dich bei {appName} an, öffne API Keys und erstelle einen Schlüssel. Er beginnt mit sk-.",
+      "STEP_2_TITLE": "TauriTavern installieren",
+      "STEP_2_DESC": "Öffne diese Seite auf deinem Gerät und lade die vorgeschlagene Version herunter. Auf Android ist das eine APK-Datei. Auf iPhone und iPad kommt die App über TestFlight von Apple. Die Plätze dort sind begrenzt, die Beta kann also voll sein.",
+      "STEP_3_TITLE": "API Connections öffnen",
+      "STEP_3_DESC": "Tippe oben auf das Stecker-Symbol, um API Connections / API-Verbindungen zu öffnen. Stelle API auf Chat Completion / Chat-Abschluss.",
+      "STEP_4_TITLE": "Custom (OpenAI-compatible) wählen",
+      "STEP_4_DESC": "Wähle im Dropdown Chat Completion Source / Quelle für Chat-Vervollständigung die Option Custom (OpenAI-compatible). Die anderen Custom-Einträge nutzen andere Anfrageformate, lass sie also weg.",
+      "STEP_5_TITLE": "URL und Schlüssel eintragen",
+      "STEP_5_DESC": "Trag die Basis-URL von unten bei Custom Endpoint (Base URL) / Benutzerdefinierter Endpunkt (Basis-URL) ein und deinen Schlüssel bei Custom API Key / Benutzerdefinierter API-Schlüssel.",
+      "STEP_6_TITLE": "Verbinden und Modell wählen",
+      "STEP_6_DESC": "Tippe auf Connect / Verbinden. Beim ersten Mal fragt ein Dialog, ob der eigene Endpunkt erlaubt ist. Prüfe, ob dort https://api.unorouter.com steht, und tippe auf Trust & Connect. Wähle dann unter Available Models / Verfügbare Modelle ein Modell, zum Beispiel free-auto oder eins mit der Endung :free.",
+      "GOTCHA_1": "Die Basis-URL endet bei /v1. TauriTavern hängt /chat/completions selbst an. In der Zeile Custom endpoint preview unter dem Feld sollte also https://api.unorouter.com/v1/chat/completions stehen.",
+      "GOTCHA_2": "Wenn du im Dialog auf Cancel getippt hast, kontaktiert TauriTavern {appName} nicht. Tippe noch einmal auf Connect / Verbinden und erlaube es. Bleibt die Modellliste leer, prüfe URL und Schlüssel.",
+      "GOTCHA_3": "Die {appName}-Erweiterung für SillyTavern funktioniert in TauriTavern 2.5.1 nicht. Sie braucht eine Funktion aus SillyTavern 1.20, und diese Version basiert auf 1.19.1. Nimm stattdessen die Schritte oben.",
+      "GOTCHA_4": "Eine neue Installation kann bis zu 128.000 Token mit jeder Nachricht senden. Um das zu ändern, tippe oben auf das Schieberegler-Symbol (AI Response Configuration / KI-Antwortkonfiguration) und stelle Context Size (tokens) / Größe des Zusammenhangs (Tokens) ein. Welches Limit Geld spart, steht in unserer SillyTavern-Anleitung.",
+      "GOTCHA_5": "Du kommst von SillyTavern? Öffne Extensions / Erweiterungen, dann Data Migration, und tippe auf Import Data Archive, um ein Archiv deiner SillyTavern-Daten zu laden. Dateien mit gleichem Namen werden überschrieben."
     }
   },
   "FOOTER": {
@@ -3829,9 +3860,10 @@
       "LINK_COPIED": "Partnerlink in die Zwischenablage kopiert",
       "HOW_TITLE": "So funktioniert es",
       "HOW": {
-        "ELIGIBILITY": "Die Provision beginnt, sobald ein geworbenes Konto 14 Tage alt ist und ein verknüpftes Discord, GitHub oder Google Konto hat.",
+        "ELIGIBILITY": "Die Provision beginnt, sobald ein geworbenes Konto 3 Tage alt ist und ein verknüpftes Discord-, GitHub- oder Google-Konto hat.",
         "PAYOUT": "Creem hält jede Provision 7 bis 12 Tage zurück und zahlt am 1. und 15. des Monats aus, sobald du mindestens 50 $ hast und die Identitätsprüfung abgeschlossen ist.",
-        "INVITE_PRIORITY": "Ein Konto, das bereits über einen Guthaben Einladungslink beigetreten ist, bleibt bei dieser Einladung."
+        "INVITE_PRIORITY": "Ein Konto, das bereits über einen Guthaben Einladungslink beigetreten ist, bleibt bei dieser Einladung.",
+        "CAP": "Jeder Partner verdient an bis zu $300 geworbenen Aufladungen im Monat. Schreib uns, wenn du mit mehr rechnest."
       },
       "RULES_TITLE": "Regeln",
       "RULES": {
@@ -7251,7 +7283,7 @@
       "P_COUNTS_2": "In dem Browser, in dem dein Link geöffnet wurde, sehen die Leute nur den als empfohlen markierten Creem-Tab und den NOWPayments-Tab für Krypto.",
       "W_COUNTS": "Sag den Leuten, die du wirbst, dass sie über den Creem-Tab bezahlen sollen. Andere Zahlungsarten bringen dir nichts.",
       "H_WHEN_COMMISSION_STARTS": "Wann die Provision beginnt",
-      "L_START_1": "Ein geworbenes Konto bringt dir Provision, sobald es 14 Tage alt ist und ein verknüpftes Discord-, GitHub- oder Google-Konto hat.",
+      "L_START_1": "Ein geworbenes Konto bringt dir Provision, sobald es 3 Tage alt ist und ein verknüpftes Discord-, GitHub- oder Google-Konto hat.",
       "L_START_2": "Wer schon über einen Guthaben-Einladungslink beigetreten ist, bleibt bei dieser Einladung.",
       "L_START_3": "Deine eigenen Konten zählen nie. Wir prüfen E-Mails, Netzwerke und Zahlungsdaten.",
       "H_PAYOUTS": "Auszahlungen",
@@ -7266,7 +7298,8 @@
       "L_RULE_4": "Keine Versprechen, die die Seite selbst nicht macht, etwa unbegrenzte oder unzensierte Modelle.",
       "L_RULE_5": "Wer gegen diese Regeln verstößt, verliert die Partnerschaft und alle noch nicht ausgezahlten Provisionen.",
       "H_PARTNER_OR_INVITE": "Partnerprogramm oder Einladungslink",
-      "P_PARTNER_OR_INVITE": "Deine Partnerprogramm-Seite hat auch einen Einladungslink. Er zahlt dir 20 % der Aufladungen deiner Eingeladenen als {appName}-Guthaben statt in bar. Ein neues Konto zählt für den der beiden Links, über den es zuerst kam."
+      "P_PARTNER_OR_INVITE": "Deine Partnerprogramm-Seite hat auch einen Einladungslink. Er zahlt dir 20 % der Aufladungen deiner Eingeladenen als {appName}-Guthaben statt in bar. Ein neues Konto zählt für den der beiden Links, über den es zuerst kam.",
+      "L_START_4": "Jeder Partner verdient an bis zu $300 geworbenen Aufladungen im Monat. Schreib uns, wenn du mit mehr rechnest."
     }
   },
   "NOTIFY": {

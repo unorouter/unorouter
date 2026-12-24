@@ -154,7 +154,7 @@ export function TopUpSection() {
               <TopUpTile
                 key={product.productId ?? index}
                 price={product.price}
-                actual={product.price}
+                actual={billing.creemChargedAmount(product.price)}
                 disabled={billing.isTopUpMutating}
                 onPay={() => billing.payCreem(product.productId, product.price)}
               />

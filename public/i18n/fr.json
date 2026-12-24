@@ -1499,7 +1499,8 @@
       "CREDIT": "Deux fois le crédit API que vous payez",
       "FREE_WAIT": "{percent} % d'attente en moins sur les modeles gratuits",
       "NO_FREE_WAIT": "Aucune attente entre les requetes aux modeles gratuits",
-      "FREE_WAIT_NOTE": "Cela supprime notre limite, pas celle du fournisseur. Les modeles gratuits utilisent des quotas gratuits partages en amont : ils peuvent rester satures, lents ou en echec. Pour de la fiabilite, prenez un modele payant."
+      "FREE_WAIT_NOTE": "Cela supprime notre limite, pas celle du fournisseur. Les modeles gratuits utilisent des quotas gratuits partages en amont : ils peuvent rester satures, lents ou en echec. Pour de la fiabilite, prenez un modele payant.",
+      "CREDIT_AMOUNT": "{credit} de crédit API pour {paid}"
     },
     "CARD": {
       "POPULAR": "Populaire",
@@ -1542,7 +1543,8 @@
       "1": "Démarrage",
       "2": "Pro",
       "3": "Échelle",
-      "4": "Max"
+      "4": "Max",
+      "0": "Lite"
     },
     "TOPUP": {
       "STEP": "Commencez ici",
@@ -1555,7 +1557,8 @@
       "DESC": "Rechargez pour plus de flexibilité. Abonnez-vous lorsque votre usage est prévisible et obtenez du crédit supplémentaire en plus de ce que vous payez."
     },
     "PLANS": {
-      "STEP": "Meilleure valeur"
+      "STEP": "Meilleure valeur",
+      "FALLBACK": "Quand le crédit hebdomadaire de votre abonnement est épuisé, votre solde prépayé prend le relais."
     },
     "DISCORD": "Besoin d'un plan sur mesure ? Demandez sur Discord"
   },
@@ -1955,8 +1958,8 @@
       "GOTCHA_2": "Une liste de modèles vide signifie que la connexion a échoué. Revérifiez l'URL de base et la clé, puis cliquez à nouveau sur Connect.",
       "GOTCHA_3": "Un 401 signifie que la clé est expirée ou mal saisie. Générez une nouvelle clé dans votre tableau de bord {appName} et collez-la sans espace en début ni en fin.",
       "GOTCHA_4": "Si le flux se coupe en pleine phrase, désactivez Streaming pour confirmer la cause, puis réactivez-le. Les proxys d'entreprise qui suppriment le préfixe `data:` le cassent aussi.",
-      "TERMUX_TITLE": "L’utiliser sur Android (Termux)",
-      "TERMUX_DESC": "SillyTavern n’a pas d’application Android, mais il fonctionne sur un téléphone dans Termux. Installez-le une fois avec ces étapes, ouvrez-le dans le navigateur du téléphone, puis connectez {appName} avec les étapes ci-dessus.",
+      "TERMUX_TITLE": "L'utiliser sur téléphone (TauriTavern ou Termux)",
+      "TERMUX_DESC": "SillyTavern lui-même n'a pas d'application Android. Le plus simple est <guide>TauriTavern</guide>, une application indépendante avec la même interface, qui se passe de Termux. Si vous voulez le SillyTavern d'origine sur Android, installez-le une fois dans Termux avec ces étapes, ouvrez-le dans le navigateur du téléphone, puis connectez {appName} avec les étapes ci-dessus.",
       "TERMUX_STEP_1_TITLE": "Installer Termux",
       "TERMUX_STEP_1_DESC": "Téléchargez Termux depuis F-Droid ou depuis sa page de versions GitHub. La version du Play Store est expérimentale, incomplète et contient des bugs.",
       "TERMUX_STEP_2_TITLE": "Choisir un miroir et mettre à jour",
@@ -1995,7 +1998,7 @@
         "USE_FREE_FAST": "Gratuit, le plus rapide",
         "START": "Commencez par glm-5.3-flash. Il ne coûte presque rien et n'échoue presque jamais, mais une réponse prend environ 40 secondes. Si cela vous agace, glm-5.4 répond en 12 secondes environ.",
         "SCENES": "Pour les scènes qui comptent, essayez gemini-4-argon. Il coûte environ 3 centimes de dollar par message et à peu près une requête sur treize échoue, alors gardez un second modèle sous la main. Gemini 4 Hydrogen coûte moins de la moitié et se montre bien plus stable.",
-        "CONTEXT": "SillyTavern renvoie tout le chat à chaque message, c'est donc le curseur de taille du contexte qui décide de ce que vous payez. Réglez-le vers 20 000 avant d'accuser le modèle.",
+        "CONTEXT": "SillyTavern renvoie tout le chat à chaque message. Sur un modèle sans cache de prompt fonctionnel, une taille de contexte plus basse coûte donc moins cher, par exemple 20 000. Sur un modèle qui met en cache, gardez la taille du contexte au-dessus de la longueur de votre chat, car à la limite les plus anciens messages disparaissent à chaque tour et presque tout le cache est perdu. Résumez et masquez les anciens messages avant d'en arriver là.",
         "FREE_LIMIT": "Les modèles gratuits acceptent chacun environ une requête par minute. Un swipe compte comme une requête : en cas d'erreur 429, attendez un instant ou passez à un autre modèle gratuit."
       }
     },
@@ -2918,6 +2921,34 @@
         "EMPTY_TITLE": "Réponses vides ou coupées",
         "EMPTY_DESC": "Une réponse qui s'arrête au milieu d'une phrase a atteint Max Output. Augmentez-le donc dans Settings. Les modèles de raisonnement consacrent une partie de ce budget à réfléchir. Donnez-leur davantage ou choisissez un modèle sans raisonnement. Si l'histoire est très longue, réduisez Context Size. Si un modèle gratuit ne renvoie toujours rien, passez à un autre."
       }
+    },
+    "TAURITAVERN": {
+      "BADGE": "TauriTavern",
+      "META": {
+        "TITLE": "Guide de configuration TauriTavern | {appName}",
+        "DESCRIPTION": "Connectez TauriTavern sur Android, iPhone ou ordinateur à {appName} avec la source Custom (OpenAI-compatible), votre clé API et un modèle gratuit.",
+        "KEYWORDS": "TauriTavern, TauriTavern API, configurer TauriTavern, TauriTavern Android, application SillyTavern Android, SillyTavern mobile, TauriTavern modèles gratuits, {appName} TauriTavern"
+      },
+      "TITLE": "Guide de configuration TauriTavern",
+      "SUBTITLE": "Utilisez les modèles de {appName} dans TauriTavern, l'interface de SillyTavern sous forme d'application pour téléphone ou ordinateur.",
+      "OVERVIEW_DESC": "TauriTavern est une application gratuite et open source qui fait tourner l'interface de SillyTavern sans Node.js ni Termux. Elle fonctionne sur Android, iPhone, iPad, Windows, macOS et Linux. C'est un projet indépendant, pas une application officielle de SillyTavern. Sa source Custom (OpenAI-compatible) prend l'URL de base se terminant par /v1 et votre clé, puis charge la liste des modèles depuis {appName}.",
+      "STEP_1_TITLE": "Créer une clé API",
+      "STEP_1_DESC": "Connectez-vous à {appName}, ouvrez API Keys et créez une clé. Elle commence par sk-.",
+      "STEP_2_TITLE": "Installer TauriTavern",
+      "STEP_2_DESC": "Ouvrez cette page sur votre appareil et téléchargez la version proposée. Sur Android, c'est un fichier APK. Sur iPhone et iPad, l'application passe par TestFlight d'Apple, où les places sont limitées. La bêta peut donc être complète.",
+      "STEP_3_TITLE": "Ouvrir API Connections",
+      "STEP_3_DESC": "Touchez l'icône de prise en haut pour ouvrir API Connections / Connexions API. Réglez API sur Chat Completion / Complétion de chat.",
+      "STEP_4_TITLE": "Choisir Custom (OpenAI-compatible)",
+      "STEP_4_DESC": "Dans la liste déroulante Chat Completion Source / Source de complétion de chat, choisissez Custom (OpenAI-compatible) / Personnalisé (OpenAI-compatible). Les autres entrées Custom utilisent d'autres formats de requête, laissez-les de côté.",
+      "STEP_5_TITLE": "Saisir l'URL et la clé",
+      "STEP_5_DESC": "Mettez l'URL de base ci-dessous dans Custom Endpoint (Base URL) / Point de terminaison personnalisé (URL de base) et votre clé dans Custom API Key / Clé API personnalisée.",
+      "STEP_6_TITLE": "Se connecter et choisir un modèle",
+      "STEP_6_DESC": "Touchez Connect / Connection. La première fois, une fenêtre demande si vous autorisez ce point de terminaison. Vérifiez qu'elle affiche https://api.unorouter.com et touchez Trust & Connect. Choisissez ensuite un modèle sous Available Models / Modèles disponibles, par exemple free-auto ou un modèle se terminant par :free.",
+      "GOTCHA_1": "L'URL de base s'arrête à /v1. TauriTavern ajoute /chat/completions lui-même. La ligne Custom endpoint preview sous le champ doit donc afficher https://api.unorouter.com/v1/chat/completions.",
+      "GOTCHA_2": "Si vous avez touché Cancel dans la fenêtre, TauriTavern ne contacte pas {appName}. Touchez à nouveau Connect / Connection et autorisez la connexion. Si la liste des modèles reste vide, vérifiez l'URL et la clé.",
+      "GOTCHA_3": "L'extension {appName} pour SillyTavern ne fonctionne pas dans TauriTavern 2.5.1. Elle a besoin d'une fonction arrivée avec SillyTavern 1.20, et cette version repose sur la 1.19.1. Suivez plutôt les étapes ci-dessus.",
+      "GOTCHA_4": "Une nouvelle installation peut envoyer jusqu'à 128 000 tokens à chaque message. Pour changer cela, touchez l'icône des curseurs en haut (AI Response Configuration / Configuration de la réponse de l'IA) et réglez Context Size (tokens) / Taille du contexte (tokens). Notre guide SillyTavern explique quelle limite fait économiser.",
+      "GOTCHA_5": "Vous venez de SillyTavern ? Ouvrez Extensions, puis Data Migration, et touchez Import Data Archive pour charger une archive de vos données SillyTavern. Les fichiers du même nom sont écrasés."
     }
   },
   "FOOTER": {
@@ -3829,9 +3860,10 @@
       "LINK_COPIED": "Lien partenaire copié dans le presse-papiers",
       "HOW_TITLE": "Comment ça marche",
       "HOW": {
-        "ELIGIBILITY": "La commission commence quand un compte parrainé a 14 jours et un compte Discord, GitHub ou Google associé.",
+        "ELIGIBILITY": "La commission commence quand un compte parrainé a 3 jours et un compte Discord, GitHub ou Google associé.",
         "PAYOUT": "Creem conserve chaque commission 7 à 12 jours et paie le 1er et le 15 du mois, dès que vous avez au moins 50 $ et avez terminé leur vérification d'identité.",
-        "INVITE_PRIORITY": "Un compte déjà inscrit via un lien d'invitation à crédit reste rattaché à cette invitation."
+        "INVITE_PRIORITY": "Un compte déjà inscrit via un lien d'invitation à crédit reste rattaché à cette invitation.",
+        "CAP": "Chaque partenaire gagne une commission sur $300 de recharges parrainées par mois au maximum. Écrivez-nous si vous prévoyez davantage."
       },
       "RULES_TITLE": "Règles",
       "RULES": {
@@ -7251,7 +7283,7 @@
       "P_COUNTS_2": "Dans le navigateur où elles ont ouvert votre lien, les personnes voient seulement l'onglet Creem, marqué comme recommandé, et l'onglet NOWPayments pour les cryptomonnaies.",
       "W_COUNTS": "Dites aux personnes que vous parrainez de payer avec l'onglet Creem. Les autres moyens de paiement ne vous rapportent rien.",
       "H_WHEN_COMMISSION_STARTS": "Quand la commission commence",
-      "L_START_1": "Un compte parrainé vous rapporte une commission dès qu'il a 14 jours et un compte Discord, GitHub ou Google associé.",
+      "L_START_1": "Un compte parrainé vous rapporte une commission dès qu'il a 3 jours et un compte Discord, GitHub ou Google associé.",
       "L_START_2": "Une personne déjà inscrite via un lien d'invitation avec crédit reste liée à cette invitation.",
       "L_START_3": "Vos propres comptes ne comptent jamais. Nous vérifions les e-mails, les réseaux et les données de paiement.",
       "H_PAYOUTS": "Paiements",
@@ -7266,7 +7298,8 @@
       "L_RULE_4": "Pas de promesses que le site ne fait pas, comme des modèles illimités ou non censurés.",
       "L_RULE_5": "Enfreindre ces règles met fin au partenariat et vous fait perdre les commissions non versées.",
       "H_PARTNER_OR_INVITE": "Programme partenaire ou lien d'invitation",
-      "P_PARTNER_OR_INVITE": "Votre page Affiliation contient aussi un lien d'invitation. Il vous verse 20 % des recharges de vos invités en crédit {appName} au lieu d'argent. Un nouveau compte compte pour le premier des deux liens par lequel il est arrivé."
+      "P_PARTNER_OR_INVITE": "Votre page Affiliation contient aussi un lien d'invitation. Il vous verse 20 % des recharges de vos invités en crédit {appName} au lieu d'argent. Un nouveau compte compte pour le premier des deux liens par lequel il est arrivé.",
+      "L_START_4": "Chaque partenaire gagne une commission sur $300 de recharges parrainées par mois au maximum. Écrivez-nous si vous prévoyez davantage."
     }
   },
   "NOTIFY": {

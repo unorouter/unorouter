@@ -1499,7 +1499,8 @@
       "CREDIT": "支払額の2倍のAPIクレジット",
       "FREE_WAIT": "無料モデルの待ち時間が{percent}%短縮",
       "NO_FREE_WAIT": "無料モデルのリクエスト間の待ち時間なし",
-      "FREE_WAIT_NOTE": "これは当社側の制限を外すもので、提供元の制限は残ります。無料モデルは共有の無料枠で動くため、混雑や遅延、失敗は起こりえます。確実性が必要な場合は有料モデルをご利用ください。"
+      "FREE_WAIT_NOTE": "これは当社側の制限を外すもので、提供元の制限は残ります。無料モデルは共有の無料枠で動くため、混雑や遅延、失敗は起こりえます。確実性が必要な場合は有料モデルをご利用ください。",
+      "CREDIT_AMOUNT": "{paid}で{credit}分のAPIクレジット"
     },
     "CARD": {
       "POPULAR": "人気",
@@ -1542,7 +1543,8 @@
       "1": "スターター",
       "2": "プロ",
       "3": "スケール",
-      "4": "マックス"
+      "4": "マックス",
+      "0": "ライト"
     },
     "TOPUP": {
       "STEP": "ここから始める",
@@ -1555,7 +1557,8 @@
       "DESC": "柔軟に使いたいときはチャージを。利用量が安定したらサブスクへ。支払額に上乗せでクレジットがもらえます。"
     },
     "PLANS": {
-      "STEP": "最高の価値"
+      "STEP": "最高の価値",
+      "FALLBACK": "プランの週間クレジットを使い切ると、前払い残高から差し引かれます。"
     },
     "DISCORD": "カスタムプランが必要ですか？Discord で相談"
   },
@@ -1955,8 +1958,8 @@
       "GOTCHA_2": "モデルのドロップダウンが空の場合は、接続に失敗しています。ベース URL とキーを確認し直したうえで、もう一度 Connect をクリックしてください。",
       "GOTCHA_3": "401 はキーが期限切れか誤入力であることを意味します。{appName} ダッシュボードで新しいキーを生成し、前後に空白を入れずに貼り付けてください。",
       "GOTCHA_4": "ストリーミングが文の途中で切れる場合は、Streaming を無効にして原因を確認し、その後再度有効にしてください。`data:` 接頭辞を除去する企業プロキシも原因になります。",
-      "TERMUX_TITLE": "Androidで動かす（Termux）",
-      "TERMUX_DESC": "SillyTavernにAndroidアプリはありませんが、Termuxの中でスマホでも動きます。以下の手順で一度インストールし、スマホのブラウザで開いてから、上の手順で{appName}に接続してください。",
+      "TERMUX_TITLE": "スマホで使う（TauriTavern または Termux）",
+      "TERMUX_DESC": "SillyTavern自体にAndroidアプリはありません。手軽なのは<guide>TauriTavern</guide>です。同じ画面を持つ独立したアプリで、Termuxは不要です。Androidで本家のSillyTavernを使いたい場合は、以下の手順でTermuxに一度インストールし、スマホのブラウザで開いてから、上の手順で{appName}に接続してください。",
       "TERMUX_STEP_1_TITLE": "Termuxをインストール",
       "TERMUX_STEP_1_DESC": "TermuxはF-DroidかGitHubのリリースページから入手してください。Playストア版は実験的なビルドで、機能不足や不具合があります。",
       "TERMUX_STEP_2_TITLE": "ミラーを選んで更新",
@@ -1995,7 +1998,7 @@
         "USE_FREE_FAST": "無料で最速",
         "START": "まずはglm-5.3-flashから始めましょう。費用はほとんどかからず、失敗もめったにありませんが、返信に40秒ほどかかります。それが気になるなら、glm-5.4は12秒ほどで返します。",
         "SCENES": "大事な場面にはgemini-4-argonを試してみてください。1メッセージあたり約3セントで、13回に1回ほど失敗するので、予備のモデルを用意しておきましょう。Gemini 4 Hydrogenなら費用は半分以下で、ずっと安定しています。",
-        "CONTEXT": "SillyTavernはメッセージのたびにチャット全体を送り直すため、料金はコンテキストサイズのスライダーで決まります。モデルのせいにする前に、20,000前後に設定してみてください。",
+        "CONTEXT": "SillyTavernはメッセージのたびにチャット全体を送り直すため、プロンプトキャッシュが効かないモデルでは、コンテキストサイズを20,000などに下げるほうが安くなります。キャッシュが効くモデルでは、コンテキストサイズをチャットの長さより大きくしておいてください。上限に達すると、やり取りのたびに古いメッセージから外れ、キャッシュの大部分が無効になるためです。そうなる前に、古いメッセージを要約して非表示にしましょう。",
         "FREE_LIMIT": "無料モデルが受け付けるのは、それぞれ1分に1リクエストほどです。スワイプも1リクエストに数えられるので、429が出たら少し待つか、別の無料モデルに切り替えてください。"
       }
     },
@@ -2918,6 +2921,34 @@
         "EMPTY_TITLE": "空の返信や途中で切れた返信",
         "EMPTY_DESC": "文の途中で止まった返信は Max Output に達しているので、Settings で上げてください。推論モデルはその枠の一部を思考に使うため、さらに多く割り当てるか、推論しないモデルを選んでください。物語がとても長い場合は Context Size を下げてください。ある無料モデルが何も返さない状態が続く場合は、別のモデルに切り替えてください。"
       }
+    },
+    "TAURITAVERN": {
+      "BADGE": "TauriTavern",
+      "META": {
+        "TITLE": "TauriTavern 設定ガイド | {appName}",
+        "DESCRIPTION": "Android、iPhone、パソコンの TauriTavern を {appName} に接続する方法。Custom (OpenAI-compatible) ソース、APIキー、無料モデルを使います。",
+        "KEYWORDS": "TauriTavern, TauriTavern API, TauriTavern 設定, TauriTavern Android, SillyTavern Android アプリ, SillyTavern スマホ, TauriTavern 無料モデル, {appName} TauriTavern"
+      },
+      "TITLE": "TauriTavern 設定ガイド",
+      "SUBTITLE": "SillyTavern の画面をスマホやパソコンのアプリとして使える TauriTavern で、{appName} のモデルを利用できます。",
+      "OVERVIEW_DESC": "TauriTavern は、Node.js も Termux も使わずに SillyTavern の画面を動かせる、無料のオープンソースアプリです。Android、iPhone、iPad、Windows、macOS、Linux で動作します。独立したプロジェクトで、SillyTavern の公式アプリではありません。Custom (OpenAI-compatible) ソースに /v1 で終わるベースURLとキーを入力すると、{appName} からモデル一覧を読み込みます。",
+      "STEP_1_TITLE": "APIキーを作成する",
+      "STEP_1_DESC": "{appName} にサインインし、API Keys を開いてキーを作成します。キーは sk- で始まります。",
+      "STEP_2_TITLE": "TauriTavern をインストールする",
+      "STEP_2_DESC": "お使いの端末でこのページを開き、表示されたバージョンをダウンロードします。Android では APK ファイルです。iPhone と iPad では Apple の TestFlight から入手します。参加枠に限りがあるため、ベータ版が満員のこともあります。",
+      "STEP_3_TITLE": "API Connections を開く",
+      "STEP_3_DESC": "上部のプラグアイコンをタップして API Connections / API接続 を開きます。API を Chat Completion / チャット完了 に設定します。",
+      "STEP_4_TITLE": "Custom (OpenAI-compatible) を選ぶ",
+      "STEP_4_DESC": "Chat Completion Source / チャット補完ソース のドロップダウンで Custom (OpenAI-compatible) を選びます。ほかの Custom の項目はリクエスト形式が異なるため、選ばないでください。",
+      "STEP_5_TITLE": "URLとキーを入力する",
+      "STEP_5_DESC": "下のベースURLを Custom Endpoint (Base URL) / カスタムエンドポイント (ベース URL) に、キーを Custom API Key / カスタム API キー に入力します。",
+      "STEP_6_TITLE": "接続してモデルを選ぶ",
+      "STEP_6_DESC": "Connect / 接続 をタップします。初回は、カスタムエンドポイントを許可するか確認するダイアログが出ます。https://api.unorouter.com と表示されていることを確かめて、Trust & Connect をタップします。そのあと Available Models / 利用可能なモデル から、free-auto や :free で終わるモデルなどを選びます。",
+      "GOTCHA_1": "ベースURLは /v1 までにします。/chat/completions は TauriTavern が自動で付けるため、入力欄の下の Custom endpoint preview の行が https://api.unorouter.com/v1/chat/completions になっていれば正しい設定です。",
+      "GOTCHA_2": "ダイアログで Cancel をタップした場合、TauriTavern は {appName} に接続しません。もう一度 Connect / 接続 をタップして許可してください。それでもモデル一覧が空なら、URLとキーを確認してください。",
+      "GOTCHA_3": "SillyTavern 用の {appName} 拡張機能は、TauriTavern 2.5.1 では動作しません。SillyTavern 1.20 で追加された機能が必要ですが、このバージョンは 1.19.1 をもとにしています。代わりに上の手順を使ってください。",
+      "GOTCHA_4": "新規インストールの状態では、メッセージごとに最大128,000トークンを送ることがあります。変更するには、上部のスライダーアイコン（AI Response Configuration / AI応答の構成）をタップして Context Size (tokens) / コンテキストサイズ（トークン数） を設定します。どの上限なら節約になるかは、SillyTavern のガイドで説明しています。",
+      "GOTCHA_5": "SillyTavern から移行する場合は、Extensions / 拡張機能 を開いて Data Migration に進み、Import Data Archive をタップして SillyTavern のデータのアーカイブを読み込みます。同じ名前のファイルは上書きされます。"
     }
   },
   "FOOTER": {
@@ -3829,9 +3860,10 @@
       "LINK_COPIED": "パートナーリンクをクリップボードにコピーしました",
       "HOW_TITLE": "仕組み",
       "HOW": {
-        "ELIGIBILITY": "紹介したアカウントが作成から14日経過し、Discord、GitHub、Googleのいずれかと連携すると報酬の対象になります。",
+        "ELIGIBILITY": "紹介したアカウントが作成から3日経過し、Discord、GitHub、Googleのいずれかと連携すると報酬の対象になります。",
         "PAYOUT": "Creemは各報酬を7〜12日間保留し、残高が50ドル以上で本人確認が完了していれば毎月1日と15日に支払います。",
-        "INVITE_PRIORITY": "クレジット招待リンクですでに登録したアカウントは、その招待に紐づいたままです。"
+        "INVITE_PRIORITY": "クレジット招待リンクですでに登録したアカウントは、その招待に紐づいたままです。",
+        "CAP": "報酬の対象は、パートナー1人につき月$300までの紹介チャージです。それ以上を見込む場合はご連絡ください。"
       },
       "RULES_TITLE": "ルール",
       "RULES": {
@@ -7251,7 +7283,7 @@
       "P_COUNTS_2": "あなたのリンクを開いたブラウザでは、おすすめと表示されたCreemタブと、暗号通貨用のNOWPaymentsタブだけが表示されます。",
       "W_COUNTS": "紹介した人にはCreemタブで支払うよう伝えてください。ほかの支払い方法では報酬は発生しません。",
       "H_WHEN_COMMISSION_STARTS": "報酬が始まるタイミング",
-      "L_START_1": "紹介したアカウントが作成から14日たち、Discord、GitHub、Googleのいずれかのアカウントと連携すると報酬が発生します。",
+      "L_START_1": "紹介したアカウントが作成から3日たち、Discord、GitHub、Googleのいずれかのアカウントと連携すると報酬が発生します。",
       "L_START_2": "すでにクレジット招待リンクから参加した人は、その招待のままです。",
       "L_START_3": "自分のアカウントは対象になりません。メール、ネットワーク、支払い情報を確認します。",
       "H_PAYOUTS": "支払い",
@@ -7266,7 +7298,8 @@
       "L_RULE_4": "無制限や無検閲のモデルなど、サイトが言っていない宣伝は禁止です。",
       "L_RULE_5": "これらのルールに違反するとパートナー契約は終了し、未払いの報酬は失効します。",
       "H_PARTNER_OR_INVITE": "パートナープログラムと招待リンク",
-      "P_PARTNER_OR_INVITE": "アフィリエイトページには招待リンクもあります。招待した人のチャージの20%を、現金ではなく{appName}のクレジットで受け取れます。新しいアカウントは、2つのリンクのうち最初に経由したほうにカウントされます。"
+      "P_PARTNER_OR_INVITE": "アフィリエイトページには招待リンクもあります。招待した人のチャージの20%を、現金ではなく{appName}のクレジットで受け取れます。新しいアカウントは、2つのリンクのうち最初に経由したほうにカウントされます。",
+      "L_START_4": "報酬の対象は、パートナー1人につき月$300までの紹介チャージです。それ以上を見込む場合はご連絡ください。"
     }
   },
   "NOTIFY": {

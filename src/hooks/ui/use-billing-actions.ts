@@ -48,6 +48,28 @@ function resolveCardRail(
   return enableStripe ? "stripe" : undefined;
 }
 
+// The time zone, not the visitor's country header: the pricing page is cached for everyone at the edge.
+const STRIPE_FIRST_TIME_ZONES = new Set([
+  "Asia/Kolkata",
+  "Asia/Calcutta",
+  "America/Araguaina",
+  "America/Bahia",
+  "America/Belem",
+  "America/Boa_Vista",
+  "America/Campo_Grande",
+  "America/Cuiaba",
+  "America/Eirunepe",
+  "America/Fortaleza",
+  "America/Maceio",
+  "America/Manaus",
+  "America/Noronha",
+  "America/Porto_Velho",
+  "America/Recife",
+  "America/Rio_Branco",
+  "America/Santarem",
+  "America/Sao_Paulo",
+]);
+
 function noopSubscribe() {
   return () => {};
 }
@@ -108,8 +130,16 @@ export function useBillingActions() {
   if (enableDigistore && !partnerCardOnly) availableMethods.push("digistore");
 
   // Pix and UPI buyers would not look for them under "card".
+  const inPixOrUpiCountry = useSyncExternalStore(
+    noopSubscribe,
+    () =>
+      STRIPE_FIRST_TIME_ZONES.has(
+        Intl.DateTimeFormat().resolvedOptions().timeZone,
+      ),
+    () => false,
+  );
   const preferStripe =
-    (locale === "pt-BR" || locale === "hi") &&
+    (inPixOrUpiCountry || locale === "pt-BR" || locale === "hi") &&
     availableMethods.includes("stripe");
   // Undefined until the offered methods are known, so the tab never flips under a click.
   const paymentMethod: PaymentMethod | undefined = !topUpInfo

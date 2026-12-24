@@ -7,6 +7,7 @@ export type IntegrationIconKey =
   | "hermes"
   | "mcp"
   | "sillytavern"
+  | "tauritavern"
   | "janitor-ai"
   | "risuai"
   | "chub"
