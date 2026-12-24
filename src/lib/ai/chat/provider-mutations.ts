@@ -147,6 +147,8 @@ export function makeUpstreamFetch(opts?: BodyMutations): typeof fetch {
           body.thinking = { type: "adaptive", display: "summarized" };
           body.output_config = { effort: opts.claudeAdaptive.effort };
           delete body.reasoning_effort;
+          // Anthropic refuses top_k beside thinking.
+          delete body.top_k;
         }
         if (opts.geminiThoughts)
           applyGeminiThoughts(body, opts.geminiThoughts.model);

@@ -16,7 +16,6 @@ const PARAM_API_KEY: Record<string, string> = {
   maxOutputTokens: "max_tokens",
   temperature: "temperature",
   topP: "top_p",
-  topK: "top_k",
   frequencyPenalty: "frequency_penalty",
   presencePenalty: "presence_penalty",
   max_tokens: "max_tokens",
@@ -65,7 +64,6 @@ export function buildModelParams(
         : undefined,
       temperature: assembled.sampling.temperature,
       topP: assembled.sampling.topP,
-      topK: assembled.sampling.topK,
       frequencyPenalty: assembled.sampling.frequencyPenalty,
       presencePenalty: assembled.sampling.presencePenalty,
     }),
@@ -78,34 +76,45 @@ export function buildProviderOptions(
   autoFlags: ModelRoleFlags,
   modelInfo: PricingCatalogDetail | undefined,
 ) {
-  const safeExtraBody =
-    modelInfo?.is_free && assembled.extraBody
-      ? Object.fromEntries(
-          Object.entries(assembled.extraBody).filter(
-            ([k]) =>
-              ![
-                "max_tokens",
-                "max_completion_tokens",
-                "maxOutputTokens",
-                "max_output_tokens",
-              ].includes(k),
-          ),
-        )
-      : assembled.extraBody;
+  const sampling = assembled.sampling;
+  // The sdk spreads these options over the sliders, so a key both set goes here.
+  const dropped = [
+    ...(modelInfo?.is_free
+      ? [
+          "max_tokens",
+          "max_completion_tokens",
+          "maxOutputTokens",
+          "max_output_tokens",
+        ]
+      : []),
+    ...(sampling.maxTokens != null ? ["max_tokens"] : []),
+    ...(sampling.temperature != null ? ["temperature"] : []),
+    ...(sampling.topP != null ? ["top_p"] : []),
+    ...(sampling.frequencyPenalty != null ? ["frequency_penalty"] : []),
+    ...(sampling.presencePenalty != null ? ["presence_penalty"] : []),
+  ];
+  const safeExtraBody = Object.fromEntries(
+    Object.entries(assembled.extraBody ?? {}).filter(
+      ([k]) => !dropped.includes(k),
+    ),
+  );
 
   return {
     // openai-compatible reads providerOptions ONLY under its provider name; any
     // other key is silently dropped and never reaches the wire.
     [CHAT_PROVIDER_NAME]: {
       ...stripUnsupported(
-        safeExtraBody ?? {},
+        safeExtraBody,
         modelInfo?.metadata?.supportedParameters,
       ),
       ...stripUnsupported(
         defined({
-          min_p: assembled.sampling.minP,
-          top_a: assembled.sampling.topA,
-          repetition_penalty: assembled.sampling.repetitionPenalty,
+          // The sdk drops its own topK setting. 0 means off, which not every
+          // provider accepts as a value.
+          top_k: sampling.topK || undefined,
+          min_p: sampling.minP,
+          top_a: sampling.topA,
+          repetition_penalty: sampling.repetitionPenalty,
         }),
         modelInfo?.metadata?.supportedParameters,
       ),

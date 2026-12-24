@@ -34,14 +34,14 @@ export const DEFAULT_PROMPT_TEMPLATE: PromptItem[] = [
   { type: "slot", slot: "persona" },
   { type: "slot", slot: "systemPrompt" },
   { type: "chat", rangeStart: CHAT_RANGE_ALL, rangeEnd: "end" },
-  { type: "slot", slot: "prefill" },
   { type: "slot", slot: "postHistory" },
+  { type: "slot", slot: "prefill" },
 ];
 
 function applyInnerFormat(content: string, innerFormat?: string): string {
   if (!innerFormat) return content;
   return innerFormat.includes("{{slot}}")
-    ? innerFormat.replace("{{slot}}", content)
+    ? innerFormat.replace("{{slot}}", () => content)
     : innerFormat;
 }
 

@@ -30,8 +30,8 @@ persona
 system prompt
 example messages
 [chat history]
-prefill
-post-history instructions`}
+post-history instructions
+prefill`}
         />
         <p>{k("P_ORDER_2")}</p>
       </DocSection>
