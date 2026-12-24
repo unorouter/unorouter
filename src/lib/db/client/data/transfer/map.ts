@@ -55,6 +55,11 @@ const date = (v: unknown): Date | null => {
   return Number.isNaN(d.getTime()) ? null : d;
 };
 const strArr = (v: unknown): string[] | null => (isStringArray(v) ? v : null);
+// A file carries dates as text, which the timestamp columns refuse.
+const stamps = (row: LocalAnyRow) => ({
+  createdAt: date(row.createdAt) ?? undefined,
+  updatedAt: date(row.updatedAt) ?? undefined,
+});
 
 function buildIdMap(
   items: ReadonlyArray<{ id?: unknown }> | undefined,
@@ -79,6 +84,7 @@ export function mapNativeImport(native: NativeImport): MappedImport {
   const persona = native.persona
     ? {
         ...native.persona,
+        ...stamps(native.persona),
         id: personaIdMap.get(native.persona.id)!,
         name: str(native.persona.name) ?? "",
         avatarMediaId: null,
@@ -90,6 +96,7 @@ export function mapNativeImport(native: NativeImport): MappedImport {
   const preset = native.preset
     ? {
         ...native.preset,
+        ...stamps(native.preset),
         id: presetIdMap.get(native.preset.id)!,
         name: str(native.preset.name) ?? "",
         isDefault: false,
@@ -99,6 +106,7 @@ export function mapNativeImport(native: NativeImport): MappedImport {
 
   const characters = (native.characters ?? []).map((c) => ({
     ...c,
+    ...stamps(c),
     id: charIdMap.get(c.id)!,
     name: str(c.name) ?? "",
     isFavorite: false,
@@ -109,6 +117,7 @@ export function mapNativeImport(native: NativeImport): MappedImport {
     return {
       lorebook: {
         ...l,
+        ...stamps(l),
         id: newLbId,
         name: str(l.name) ?? "",
         scanDepth: num(l.scanDepth) ?? 4,
@@ -139,6 +148,7 @@ export function mapNativeImport(native: NativeImport): MappedImport {
       if (!newCharId) return null;
       return {
         ...b,
+        createdAt: date(b.createdAt) ?? undefined,
         convId,
         characterId: newCharId,
         orderIndex: num(b.orderIndex) ?? 0,
@@ -248,137 +258,87 @@ function orpgTextPayload(content: unknown): { text: string } {
   return { text: "" };
 }
 
+// Everything the format has no field for travels in our extension block, so the
+// file is turned into a native export and takes that import's path.
 export function mapOrpgImport(data: OrpgImport): MappedImport {
-  const convId = uid();
   const ext: OrpgExtension = data[ORPG_EXTENSION_KEY] ?? {};
-  const orpgCharacters = data.characters ?? {};
-  const orpgMessages = data.messages ?? {};
+  const orpgCharacters = Object.entries(data.characters ?? {});
   const orpgItems = data.items ?? {};
+  const settings = rec(ext.conversationSettings);
+  const lorebooks = ext.lorebooks ?? [];
 
-  const firstChar = Object.values(orpgCharacters)[0];
-  const defaultModel = str(firstChar?.model) ?? "openrouter/auto";
-
-  const charIdMap = new Map(
-    Object.keys(orpgCharacters).map((id) => [id, uid()]),
-  );
-  const msgIdMap = new Map(Object.keys(orpgMessages).map((id) => [id, uid()]));
-
-  const characters = Object.entries(orpgCharacters).map(([oldId, c]) => ({
-    id: charIdMap.get(oldId)!,
-    name: str(c.name) ?? "Imported character",
-    description: str(c.description),
-  }));
-
-  const lbMap = new Map<string, string>();
-  const lorebooks = (ext.lorebooks ?? []).map((l) => {
-    const newId = uid();
-    lbMap.set(l.id, newId);
-    return {
-      lorebook: {
-        id: newId,
-        name: str(l.name) ?? "",
-        description: str(l.description),
-        greeting: str(l.greeting),
-      },
-      entries: (ext.lorebookEntries ?? [])
-        .filter((e) => e.lorebookId === l.id)
-        .map((e) => ({
-          id: uid(),
-          lorebookId: newId,
-          keys: strArr(e.keys) ?? [],
-          content: str(e.content) ?? "",
-        })),
-    };
-  });
-
-  const conversationCharacters = Object.keys(orpgCharacters).map((oldId) => ({
-    convId,
-    characterId: charIdMap.get(oldId)!,
-    orderIndex: 0,
-    isActive: true,
-  }));
-  const conversationLorebooks = Array.from(lbMap.values()).map((lbId) => ({
-    convId,
-    lorebookId: lbId,
-  }));
-
-  const orpgBase = new Date();
-  const messages = Object.values(orpgMessages).map((m, i) => {
-    const oldParent = str(m.parentMessageId);
-    const oldChar = str(m.characterId);
-    const newChar =
-      oldChar && oldChar !== "USER" ? (charIdMap.get(oldChar) ?? null) : null;
+  const messages: NonNullable<NativeImport["messages"]> = [];
+  const items: NonNullable<NativeImport["items"]> = [];
+  for (const [id, m] of Object.entries(data.messages ?? {})) {
     const meta = rec(m.metadata);
-    return {
-      id: msgIdMap.get(str(m.id) ?? "")!,
-      convId,
-      parentId: oldParent ? (msgIdMap.get(oldParent) ?? null) : null,
-      characterId: newChar,
-      role: str(m.type) ?? "user",
+    messages.push({
+      id,
+      parentId: m.parentMessageId,
+      characterId: m.characterId,
+      role: m.type,
       model: str(meta?.variantSlug),
       playgroundId: str(meta?.playgroundId),
       cost: meta?.cost != null ? Number(meta.cost) : null,
       durationMs: num(meta?.duration),
       tokensPerSecond: num(meta?.tokensPerSecond),
-      isEdited: bool(m.isEdited) ?? false,
-      createdAt: date(m.createdAt) ?? dayjs(orpgBase).add(i, "ms").toDate(),
-    };
-  });
-
-  const messageItems: Array<InferInsertModel<typeof messageItemsTable>> = [];
-  for (const m of Object.values(orpgMessages)) {
-    const newMsgId = msgIdMap.get(str(m.id) ?? "")!;
-    const itemRefs = recArr(m.items);
+      isEdited: m.isEdited,
+      createdAt: m.createdAt,
+      updatedAt: m.updatedAt,
+    });
     let seq = 0;
-    for (const ref of itemRefs) {
+    for (const ref of recArr(m.items)) {
       const itemData = rec(orpgItems[str(ref.id) ?? ""]?.data);
       if (!itemData) continue;
-      const ourType = orpgItemType(
-        str(ref.type) ?? str(itemData.type) ?? "text",
-      );
-      if (!ourType) continue;
-      let payload: Record<string, unknown>;
-      if (ourType === "text") {
+      const type = orpgItemType(str(ref.type) ?? str(itemData.type) ?? "text");
+      if (!type) continue;
+      let payload: Record<string, unknown> = itemData;
+      if (type === "text") {
         payload = orpgTextPayload(itemData.content);
-      } else if (ourType === "reasoning") {
+      } else if (type === "reasoning") {
         const reasoningText = recArr(itemData.content).find(
           (p) => p.type === "reasoning_text",
         );
-        payload = {
-          text:
-            typeof reasoningText?.text === "string" ? reasoningText.text : "",
-        };
-      } else {
-        payload = itemData;
+        payload = { text: str(reasoningText?.text) ?? "" };
       }
-      messageItems.push({
-        id: uid(),
-        messageId: newMsgId,
+      items.push({
+        id: str(ref.id) ?? "",
+        messageId: id,
         sequenceIndex: seq++,
-        outputIndex: num(ref.outputIndex),
-        type: ourType,
+        outputIndex: ref.outputIndex,
+        type,
         data: payload,
       });
     }
   }
 
-  return {
-    convId,
-    persona: null,
-    preset: null,
-    characters,
-    lorebooks,
-    bundle: {
-      conversation: { id: convId, title: data.title ?? null },
-      settings: { convId, defaultModel },
-      conversationCharacters,
-      conversationLorebooks,
-      messages,
-      messageItems,
-      media: [],
-      requestLogs: [],
+  return mapNativeImport({
+    conversation: { title: data.title ?? null },
+    settings: {
+      ...settings,
+      defaultModel:
+        str(settings?.defaultModel) ??
+        str(orpgCharacters[0]?.[1].model) ??
+        "openrouter/auto",
     },
-  };
+    characters: orpgCharacters.map(([id, c]) => ({
+      id,
+      name: str(c.name) ?? "Imported character",
+      description: str(c.description),
+    })),
+    persona: ext.persona,
+    preset: ext.preset,
+    lorebooks,
+    lorebookEntries: ext.lorebookEntries,
+    messages,
+    items,
+    bindings: {
+      characters:
+        ext.bindings?.characters ??
+        orpgCharacters.map(([id]) => ({ characterId: id })),
+      lorebooks:
+        ext.bindings?.lorebooks ?? lorebooks.map((l) => ({ lorebookId: l.id })),
+    },
+  });
 }
 
 function parseStDate(raw: string | undefined): Date | null {

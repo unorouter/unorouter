@@ -4,12 +4,20 @@ import { msg } from "@/lib/config/constants";
 import type { LocalAnyRow } from "@/lib/types";
 import { rec, uid } from "@/lib/utils/base";
 import { dayjs } from "@/lib/utils/format/date";
-import type { InferInsertModel } from "drizzle-orm";
-import { messageItems as messageItemsTable } from "@/lib/db/schema/shared";
+import { inArray, type InferInsertModel } from "drizzle-orm";
+import {
+  messageItems as messageItemsTable,
+  messages as messagesTable,
+} from "@/lib/db/schema/shared";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
-import { upsertLocalConversationBundle } from "@/lib/db/client/data/chat/chat";
+import {
+  conversationStore,
+  upsertLocalConversationBundle,
+} from "@/lib/db/client/data/chat/chat";
+import { requireLocalDb } from "@/lib/db/client/data/table-store";
 import {
   characterStore,
+  personaStore,
   upsertLocalLorebookBundle,
 } from "@/lib/db/client/data/rp/rp";
 import { upsertLocalMedia } from "@/lib/db/client/data/media/media";
@@ -155,7 +163,10 @@ function asCharacter(value: unknown): JaiCharacter | null {
         const chat = rec(c);
         if (!chat) return null;
         return {
-          chat_id: typeof chat.chat_id === "string" ? chat.chat_id : undefined,
+          chat_id:
+            typeof chat.chat_id === "string" || typeof chat.chat_id === "number"
+              ? String(chat.chat_id)
+              : undefined,
           summary: typeof chat.summary === "string" ? chat.summary : undefined,
           updated_at:
             typeof chat.updated_at === "string" ? chat.updated_at : undefined,
@@ -400,6 +411,40 @@ async function writeCharacter(character: JaiCharacter): Promise<string | null> {
   return characterId;
 }
 
+// Imports before numeric chat ids were read gave each chat a random id, so an
+// earlier copy is found through its messages.
+async function findImportedConversation(
+  bundle: Parameters<typeof upsertLocalConversationBundle>[0],
+) {
+  const local = await requireLocalDb();
+  const ids = bundle.messages.slice(0, 200).map((m) => m.id);
+  const found = await local.db
+    .select({ convId: messagesTable.convId })
+    .from(messagesTable)
+    .where(inArray(messagesTable.id, ids))
+    .limit(1);
+  return conversationStore.get(found[0]?.convId ?? bundle.conversation.id);
+}
+
+// Never overwrites: a persona edited here since the last import stays as it is,
+// and the imported wording becomes its own persona.
+async function writePersona(persona: JaiPersona): Promise<string | null> {
+  const name = persona.name?.trim();
+  if (!name) return null;
+  const pronouns = persona.pronouns?.trim();
+  const description =
+    [persona.appearance?.trim(), pronouns && `Pronouns: ${pronouns}`]
+      .filter(Boolean)
+      .join("\n") || null;
+  const existing = (await personaStore.list())?.find(
+    (p) => p.name === name && p.description === description,
+  );
+  if (existing) return existing.id;
+  const id = uid();
+  await personaStore.upsert({ id, name, description });
+  return id;
+}
+
 export function importJanitorAiExport(
   parsed: unknown,
 ): Promise<{ id: string; imported: number }> {
@@ -439,6 +484,24 @@ async function importCharacters(
     for (const chat of character.chats ?? []) {
       const mapped = mapChat(character, chat, imported);
       if (!mapped) continue;
+      const existing = await findImportedConversation(mapped.bundle);
+      if (existing) {
+        // Title and settings may have been changed here, so they stay. Passing
+        // updatedAt would delete every message written here since the import.
+        mapped.convId = existing.id;
+        mapped.bundle.conversation = {
+          id: existing.id,
+          title: existing.title,
+          defaultModel: existing.defaultModel,
+        };
+        mapped.bundle.settings = null;
+        mapped.bundle.messages = mapped.bundle.messages.map((m) => ({
+          ...m,
+          convId: existing.id,
+        }));
+      } else if (mapped.bundle.settings && chat.persona) {
+        mapped.bundle.settings.personaId = await writePersona(chat.persona);
+      }
       if (characterId) {
         mapped.bundle.conversationCharacters = [
           { convId: mapped.convId, characterId, orderIndex: 0, isActive: true },

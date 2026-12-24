@@ -137,7 +137,13 @@ export function useImportConversationMutation() {
       }
       throw new Error(msg("ERRORS.IMPORT_UNSUPPORTED_VERSION"));
     },
-    invalidates: [queryKeys.conversations()],
+    invalidates: [
+      queryKeys.conversations(),
+      queryKeys.characters(),
+      queryKeys.personas(),
+      queryKeys.lorebooks(),
+      queryKeys.presets(),
+    ],
   });
 }
 

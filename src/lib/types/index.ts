@@ -363,10 +363,10 @@ export type NativeImport = {
   };
 };
 
-export type OrpgExtension = {
-  lorebooks?: ExportRow[];
-  lorebookEntries?: ExportRow[];
-};
+export type OrpgExtension = Pick<
+  NativeImport,
+  "persona" | "preset" | "lorebooks" | "lorebookEntries" | "bindings"
+> & { conversationSettings?: unknown };
 
 export type OrpgImport = {
   version?: string;
