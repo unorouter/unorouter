@@ -1533,7 +1533,7 @@
       "Q5": "提供方故障怎么办？",
       "A5": "{appName} 会在多个提供方之间路由请求并自动容灾。若某个提供方被限流或宕机，我们会透明地重试下一个健康的上游。",
       "Q6": "可以退款吗？",
-      "A6": "未使用的预付额度在购买后 7 天内可退款。退款请求请联系 {supportEmail}。",
+      "A6": "可以。如果额度使用不超过 20%，付款后 7 天内可以退款。请发送邮件至 {supportEmail}。",
       "Q7": "我可以将它与 SillyTavern、RisuAI 或其他 OpenAI 兼容的 AI 聊天客户端一起使用吗？",
       "A7": "可以。每个套餐都能在任意主流角色聊天客户端中作为自定义的 OpenAI 兼容源使用。SillyTavern、Janitor.AI、RisuAI 和 Chub 在文档中各有一份设置指南。",
       "Q8": "对话或角色历史最长能保留多久？",
@@ -1550,7 +1550,8 @@
       "STEP": "从这里开始",
       "LABEL": "按量付费",
       "DESC": "充值额度，畅用任意模型。",
-      "FOOTNOTE": "按量付费额度永不过期。"
+      "FOOTNOTE": "按量付费额度永不过期。",
+      "REFUND": "额度使用不超过 20% 时，7 天内可退款。"
     },
     "BRIDGE": {
       "TITLE": "经常使用？订阅可每月获得更多额度。",
@@ -2949,6 +2950,37 @@
       "GOTCHA_3": "SillyTavern 的 {appName} 扩展在 TauriTavern 2.5.1 中无法使用。它需要 SillyTavern 1.20 新增的功能，而这个版本基于 1.19.1。请改用上面的步骤。",
       "GOTCHA_4": "新安装的应用每条消息最多可能发送 128,000 个 token。要修改，请点击顶部的滑块图标（AI Response Configuration / AI响应配置），然后调整 Context Size (tokens) / 上下文长度（以词符数计）。哪种上限更省钱，请看我们的 SillyTavern 指南。",
       "GOTCHA_5": "从 SillyTavern 迁移过来？打开 Extensions / 扩展，进入 Data Migration / 数据迁移，点击 Import Data Archive / 导入数据归档包，即可载入 SillyTavern 数据的压缩包。同名文件会被覆盖。"
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "DeepSeek Harness 设置指南 | {appName}",
+        "DESCRIPTION": "把 DeepSeek Harness（dsh）通过自定义模型 API 连接到 {appName}。包含 API 地址、密钥、模型 ID、免费模型和命令行用法，工具调用已实测。",
+        "KEYWORDS": "DeepSeek Harness, dsh, DeepSeek Harness 设置, DeepSeek Harness 自定义提供商, dsh API 密钥, {appName} DeepSeek Harness, 编程智能体"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "DeepSeek Harness 设置指南",
+      "SUBTITLE": "在 DeepSeek Harness 中把 {appName} 添加为自定义模型 API，用任意聊天模型作为你的编程智能体。",
+      "OVERVIEW_DESC": "DeepSeek Harness（dsh）是 DeepSeek 的开源编程智能体。它在你的电脑上运行，通过浏览器中的网页界面操作，并接受任何 OpenAI 兼容端点。目前仍是开发者预览版，菜单名称可能会变。",
+      "STEP_1_TITLE": "启动 DeepSeek Harness",
+      "STEP_1_DESC": "需要 Node.js 24.22.3 或更新的 24 版本，或者 26.13.1 及以上版本。命令会在 http://127.0.0.1:3080 打开网页界面。首次启动时点击“继续”，再点击“稍后配置”，因为不需要 DeepSeek 密钥。",
+      "STEP_2_TITLE": "打开提供商表单",
+      "STEP_2_DESC": "打开“设置”，进入“模型”。点击“添加模型提供商”，把卡片切换到“自定义模型 API”。",
+      "STEP_3_TITLE": "填写表单",
+      "STEP_3_DESC": "使用以下值。Provider ID 之后无法修改。API 地址必须以 /v1 结尾。",
+      "STEP_4_TITLE": "添加模型",
+      "STEP_4_DESC": "点击“获取可用模型”。{appName} 的完整列表会出现，并且全部已勾选，所以先点击“取消全选”。勾选你想要的模型，点击“更新列表”，再点击“创建提供商”。上下文窗口和输出上限会自动填好。",
+      "STEP_5_TITLE": "选择工作区和模型",
+      "STEP_5_DESC": "点击“选择工作区”，添加你的项目文件夹。然后在模型选择器中选一个 {appName} 模型，发送第一个任务。你选的模型会成为新会话的默认模型。",
+      "STEP_6_TITLE": "可选：为免费模型调整设置",
+      "STEP_6_DESC": "免费模型每分钟只允许少量请求，而一个任务会发送多次请求。第一次请求就用在了会话标题上，所以回答可能因 429 错误而中断。打开 ~/.dsh/profiles/web/cordis.patch.yml，把 retryPolicy 部分放进你的提供商里，把最后两行放到文件末尾。然后重启 dsh。之后它会等限制过去再继续，因此一个任务需要几分钟。",
+      "STEP_7_TITLE": "可选：在命令行中使用",
+      "STEP_7_DESC": "headless 模式不用浏览器，直接运行一个任务。它有自己的配置，看不到网页界面里的提供商和密钥。为它创建这个文件。",
+      "STEP_8_TITLE": "运行任务",
+      "STEP_8_DESC": "在项目文件夹中运行。密钥来自环境变量。回答会显示在终端里。",
+      "GOTCHA_1": "自己添加的模型没有推理强度菜单。编辑提供商，打开“模型选项”，开启“推理等级”。不开启时，模型使用自己的默认值。",
+      "GOTCHA_2": "新添加的模型一开始只接受文本。如果模型能读图，打开“模型选项”，在“输入类型”下勾选“图片”。",
+      "GOTCHA_3": "如果手动输入模型 ID，也要填写上下文窗口。否则 DeepSeek Harness 会按 100 万 token 处理，长会话会压缩得太晚。",
+      "GOTCHA_4": "内置的网页搜索通过 DeepSeek 运行，需要 DeepSeek 密钥或账号。你的 {appName} 密钥不适用于它。"
     }
   },
   "FOOTER": {
@@ -3031,7 +3063,7 @@
       "KEYWORDS": "服务条款, 条款与条件, {appName} 条款, AI API 条款"
     },
     "TITLE": "服务条款",
-    "LAST_UPDATED": "最后更新：2026 年 10 月 20 日",
+    "LAST_UPDATED": "最后更新：2026 年 12 月 24 日",
     "INTRO": "本服务条款（「条款」）规范您对 {appName} 网站、API 服务及任何相关服务（统称「服务」）的访问和使用。访问或使用服务即表示您同意受本条款约束。",
     "SERVICE_TITLE": "1. 服务概述",
     "SERVICE_CONTENT": "{appName} 作为 AI 模型 API 聚合器运营，让用户通过统一 API 访问第三方 AI 模型。我们保留随时添加、修改或移除可用模型和功能的权利。",
@@ -3042,8 +3074,8 @@
     "PAYMENT_TITLE": "4. 付款条款",
     "PAYMENT_CONTENT_INTRO": "访问本服务可能需要购买额度或订阅套餐。",
     "PAYMENT_CREDITS": "额度：额度预先购买，并在使用服务时扣减。最低和最高购买金额可能适用。",
-    "PAYMENT_REFUNDS": "退款：退款资格和条件由我们自行决定。平台费用不可退款。",
-    "PAYMENT_EXPIRATION": "有效期：额度可能在一段不活动期后过期，具体以您的账户设置或我们当前的定价条款为准。",
+    "PAYMENT_REFUNDS": "退款：退款按照我们的退款政策执行。如果您使用的额度不超过本次购买的 20%，可在付款后 7 天内申请退款。您的法定权利不受影响。",
+    "PAYMENT_EXPIRATION": "有效期：预付额度不会过期。套餐额度每周重置，未用完的套餐额度不会结转。",
     "USER_CONTENT_TITLE": "5. 用户内容与数据",
     "USER_CONTENT_CONTENT": "您对通过本服务提交的内容（「用户内容」）保留所有权。AI 生成输出的所有权取决于所用特定 AI 模型的条款。我们不会使用您的用户内容训练 AI 模型。您授予我们有限许可，仅为提供服务目的处理您的用户内容。",
     "THIRD_COUNTRIES_TITLE": "6. 第三国提供商与数据传输",

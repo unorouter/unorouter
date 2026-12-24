@@ -1625,7 +1625,7 @@
       "Q5": "What happens if a provider fails?",
       "A5": "{appName} routes requests across multiple providers with automatic failover. If one provider is rate-limited or down, we retry against the next healthy upstream transparently.",
       "Q6": "Can I get a refund?",
-      "A6": "Unused prepaid credit is refundable for 7 days from purchase. Contact {supportEmail} for refund requests.",
+      "A6": "Yes. You can get a refund within 7 days of payment if you used no more than 20% of the credit. Email {supportEmail}.",
       "Q7": "Can I use this with SillyTavern, RisuAI, or other OpenAI-compatible AI chat clients?",
       "A7": "Yes. Every plan works as a custom OpenAI-compatible source in any major character chat client. SillyTavern, Janitor.AI, RisuAI, and Chub each have a setup guide in the docs.",
       "Q8": "How long can my conversations or character history be?",
@@ -1642,7 +1642,8 @@
       "STEP": "Start here",
       "LABEL": "Pay as you go",
       "DESC": "Add credit, use any model.",
-      "FOOTNOTE": "Pay as you go credit never expires."
+      "FOOTNOTE": "Pay as you go credit never expires.",
+      "REFUND": "Refund within 7 days if you used no more than 20% of the credit."
     },
     "BRIDGE": {
       "TITLE": "Using it regularly? Subscribe and get more credit each month.",
@@ -3041,6 +3042,37 @@
       "GOTCHA_3": "The {appName} extension for SillyTavern does not work in TauriTavern 2.5.1. It needs a feature that came with SillyTavern 1.20, and this version is based on 1.19.1. Use the steps above instead.",
       "GOTCHA_4": "A new install can send up to 128,000 tokens with every message. To change that, tap the sliders icon at the top (AI Response Configuration) and set Context Size (tokens). Our SillyTavern guide explains which limit saves money.",
       "GOTCHA_5": "Coming from SillyTavern? Open Extensions, then Data Migration, and tap Import Data Archive to load an archive of your SillyTavern data. Files with the same name are overwritten."
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "DeepSeek Harness Setup Guide | {appName}",
+        "DESCRIPTION": "Connect DeepSeek Harness (dsh) to {appName} as a custom model API. Base URL, key, model ids, free models and the command line mode, tested with tool calls.",
+        "KEYWORDS": "DeepSeek Harness, dsh, DeepSeek Harness setup, DeepSeek Harness custom provider, dsh API key, {appName} DeepSeek Harness, coding agent"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "DeepSeek Harness Setup Guide",
+      "SUBTITLE": "Add {appName} as a custom model API in DeepSeek Harness and use any chat model as your coding agent.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) is the open source coding agent from DeepSeek. It runs on your computer with a web interface in the browser and accepts any OpenAI-compatible endpoint. It is still a developer preview, so names in the menus can change.",
+      "STEP_1_TITLE": "Start DeepSeek Harness",
+      "STEP_1_DESC": "You need Node.js 24.22.3 or a newer 24 release, or 26.13.1 and up. The command opens the web interface at http://127.0.0.1:3080. On the first start, click Continue and then Configure later, because you do not need a DeepSeek key.",
+      "STEP_2_TITLE": "Open the provider form",
+      "STEP_2_DESC": "Open Settings, then Models. Click Add model provider and switch the card to Custom model API.",
+      "STEP_3_TITLE": "Fill in the form",
+      "STEP_3_DESC": "Use these values. The provider ID cannot be changed later. The base URL has to end in /v1.",
+      "STEP_4_TITLE": "Add the models",
+      "STEP_4_DESC": "Click Fetch available models. The whole {appName} list comes back with every model ticked, so click Deselect all first. Tick the models you want, click Update list and then Create provider. Context window and output limit are filled in for you.",
+      "STEP_5_TITLE": "Choose a workspace and a model",
+      "STEP_5_DESC": "Click Choose workspace and add your project folder. Then pick a {appName} model in the model picker and send your first task. Your choice becomes the default for new sessions.",
+      "STEP_6_TITLE": "Optional: set it up for free models",
+      "STEP_6_DESC": "Free models allow only a few requests per minute, and one task sends several. The first one already goes to the session title, so the answer can fail with error 429. Open ~/.dsh/profiles/web/cordis.patch.yml, put the retryPolicy block inside your provider and the last two lines at the end of the file. Then restart dsh. It now waits for the limit and continues, so a task takes a few minutes.",
+      "STEP_7_TITLE": "Optional: use it from the command line",
+      "STEP_7_DESC": "The headless mode runs one task without the browser. It has its own profile and does not see the provider or the key from the web interface. Create this file for it.",
+      "STEP_8_TITLE": "Run a task",
+      "STEP_8_DESC": "Run this in your project folder. The key comes from the environment variable. The answer is printed in the terminal.",
+      "GOTCHA_1": "The Effort menu is missing for models you added yourself. Edit the provider, open Model options and turn on Reasoning levels. Without it, the model uses its own default.",
+      "GOTCHA_2": "Added models accept only text at first. For a model that can read images, open Model options and tick Image under Input types.",
+      "GOTCHA_3": "If you type a model id by hand, set its context window too. DeepSeek Harness otherwise assumes 1 million tokens and compacts long sessions too late.",
+      "GOTCHA_4": "The built-in web search runs through DeepSeek and needs a DeepSeek key or account. Your {appName} key does not cover it."
     }
   },
   "FOOTER": {
@@ -3123,7 +3155,7 @@
       "KEYWORDS": "terms of service, terms and conditions, {appName} terms, AI API terms"
     },
     "TITLE": "Terms of Service",
-    "LAST_UPDATED": "Last Updated: October 20, 2026",
+    "LAST_UPDATED": "Last Updated: December 24, 2026",
     "INTRO": "These Terms of Service (\"Terms\") govern your access to and use of {appName}'s website, API services, and any related services (collectively, the \"Services\"). By accessing or using the Services, you agree to be bound by these Terms.",
     "SERVICE_TITLE": "1. Service Overview",
     "SERVICE_CONTENT": "{appName} operates as an AI model API aggregator, enabling users to access third-party AI models through a unified API. We reserve the right to add, modify, or remove available models and features at any time.",
@@ -3134,8 +3166,8 @@
     "PAYMENT_TITLE": "4. Payment Terms",
     "PAYMENT_CONTENT_INTRO": "Access to the Services may require purchasing credits or subscribing to a plan.",
     "PAYMENT_CREDITS": "Credits: Credits are purchased in advance and deducted as you use the Services. Minimum and maximum purchase amounts may apply.",
-    "PAYMENT_REFUNDS": "Refunds: Refund eligibility and conditions are determined at our discretion. Platform fees are non-refundable.",
-    "PAYMENT_EXPIRATION": "Expiration: Credits may expire after a period of inactivity as specified in your account settings or our current pricing terms.",
+    "PAYMENT_REFUNDS": "Refunds: Refunds follow our Refund Policy. You can ask for one within 7 days of payment if you used no more than 20% of the purchase. Your statutory rights are not affected.",
+    "PAYMENT_EXPIRATION": "Expiration: Prepaid credits do not expire. Plan credit resets every week and unused plan credit does not carry over.",
     "USER_CONTENT_TITLE": "5. User Content and Data",
     "USER_CONTENT_CONTENT": "You retain ownership of the content you submit through the Services (\"User Content\"). Ownership of AI-generated outputs depends on the terms of the specific AI model used. We do not use your User Content to train AI models. You grant us a limited license to process your User Content solely for the purpose of providing the Services.",
     "THIRD_COUNTRIES_TITLE": "6. Providers in Third Countries and Data Transfers",

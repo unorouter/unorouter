@@ -1585,7 +1585,7 @@
       "Q5": "O que acontece se um provedor falhar?",
       "A5": "{appName} roteia solicitações entre múltiplos provedores com failover automático. Se um provedor está com limite de taxa ou caído, repetimos contra o próximo upstream saudável de forma transparente.",
       "Q6": "Posso obter um reembolso?",
-      "A6": "Crédito pré-pago não utilizado é reembolsável por 7 dias a partir da compra. Contate {supportEmail} para solicitações de reembolso.",
+      "A6": "Sim. Você pode receber reembolso em até 7 dias após o pagamento se usou no máximo 20% do crédito. Escreva para {supportEmail}.",
       "Q7": "Posso usar isso com SillyTavern, RisuAI ou outros clientes de chat de IA compatíveis com OpenAI?",
       "A7": "Sim. Todos os planos funcionam como fonte personalizada compatível com OpenAI em qualquer cliente de chat de personagens importante. SillyTavern, Janitor.AI, RisuAI e Chub têm, cada um, um guia de configuração na documentação.",
       "Q8": "Quão longas podem ser minhas conversas ou históricos de personagem?",
@@ -1602,7 +1602,8 @@
       "STEP": "Comece aqui",
       "LABEL": "Pague conforme o uso",
       "DESC": "Adicione crédito, use qualquer modelo.",
-      "FOOTNOTE": "O crédito pré-pago nunca expira."
+      "FOOTNOTE": "O crédito pré-pago nunca expira.",
+      "REFUND": "Reembolso em até 7 dias se você usou no máximo 20% do crédito."
     },
     "BRIDGE": {
       "TITLE": "Usa com frequência? Assine e ganhe mais crédito todo mês.",
@@ -3001,6 +3002,37 @@
       "GOTCHA_3": "A extensão do {appName} para SillyTavern não funciona no TauriTavern 2.5.1. Ela precisa de um recurso que chegou no SillyTavern 1.20, e esta versão é baseada na 1.19.1. Use os passos acima.",
       "GOTCHA_4": "Uma instalação nova pode enviar até 128.000 tokens a cada mensagem. Para mudar isso, toque no ícone de controles deslizantes no topo (AI Response Configuration / Configuração de resposta da IA) e ajuste Context Size (tokens) / Tamanho do Contexto (tokens). Nosso guia do SillyTavern explica qual limite economiza dinheiro.",
       "GOTCHA_5": "Vem do SillyTavern? Abra Extensions / Extensões, depois Data Migration, e toque em Import Data Archive para carregar um arquivo compactado com seus dados do SillyTavern. Arquivos com o mesmo nome são substituídos."
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "Guia de configuração do DeepSeek Harness | {appName}",
+        "DESCRIPTION": "Conecte o DeepSeek Harness (dsh) ao {appName} como API personalizada. URL base, chave, IDs de modelos, modelos grátis e terminal, testado com ferramentas.",
+        "KEYWORDS": "DeepSeek Harness, dsh, configurar DeepSeek Harness, provedor personalizado DeepSeek Harness, chave de API dsh, {appName} DeepSeek Harness, agente de código"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "Guia de configuração do DeepSeek Harness",
+      "SUBTITLE": "Adicione o {appName} como API de modelo personalizada no DeepSeek Harness e use qualquer modelo de chat como agente de código.",
+      "OVERVIEW_DESC": "O DeepSeek Harness (dsh) é o agente de código aberto da DeepSeek para programar. Ele roda no seu computador com uma interface web no navegador e aceita qualquer endpoint compatível com OpenAI. Ainda é uma prévia para desenvolvedores, então os nomes nos menus podem mudar.",
+      "STEP_1_TITLE": "Inicie o DeepSeek Harness",
+      "STEP_1_DESC": "Você precisa do Node.js 24.22.3 ou de uma versão 24 mais nova, ou então 26.13.1 ou superior. O comando abre a interface web em http://127.0.0.1:3080. Na primeira vez, clique em “Continuar” e depois em “Configurar mais tarde”, porque você não precisa de uma chave da DeepSeek.",
+      "STEP_2_TITLE": "Abra o formulário do provedor",
+      "STEP_2_DESC": "Abra “Configurações” e depois “Modelos”. Clique em “Adicionar provedor de modelo” e mude o cartão para “Modelo personalizado API”.",
+      "STEP_3_TITLE": "Preencha o formulário",
+      "STEP_3_DESC": "Use estes valores. O ID do provedor não pode ser alterado depois. A URL base precisa terminar em /v1.",
+      "STEP_4_TITLE": "Adicione os modelos",
+      "STEP_4_DESC": "Clique em “Buscar modelos disponíveis”. A lista inteira do {appName} aparece com todos os modelos marcados, então clique primeiro em “Desmarcar tudo”. Marque os modelos que quiser, clique em “Lista de atualização” e depois em “Criar provedor”. A janela de contexto e o limite de saída são preenchidos sozinhos.",
+      "STEP_5_TITLE": "Escolha um espaço de trabalho e um modelo",
+      "STEP_5_DESC": "Clique em “Escolha o espaço de trabalho” e adicione a pasta do seu projeto. Depois escolha um modelo do {appName} no seletor e envie sua primeira tarefa. Sua escolha vira o padrão para novas sessões.",
+      "STEP_6_TITLE": "Opcional: ajuste para modelos grátis",
+      "STEP_6_DESC": "Os modelos grátis aceitam só algumas requisições por minuto, e uma tarefa envia várias. A primeira já vai para o título da sessão, então a resposta pode falhar com o erro 429. Abra ~/.dsh/profiles/web/cordis.patch.yml, coloque o bloco retryPolicy dentro do seu provedor e as duas últimas linhas no fim do arquivo. Depois reinicie o dsh. Agora ele espera o limite passar e continua, então uma tarefa leva alguns minutos.",
+      "STEP_7_TITLE": "Opcional: use pelo terminal",
+      "STEP_7_DESC": "O modo headless executa uma tarefa sem o navegador. Ele tem um perfil próprio e não enxerga o provedor nem a chave da interface web. Crie este arquivo para ele.",
+      "STEP_8_TITLE": "Execute uma tarefa",
+      "STEP_8_DESC": "Execute isto na pasta do seu projeto. A chave vem da variável de ambiente. A resposta aparece no terminal.",
+      "GOTCHA_1": "O menu de esforço não aparece nos modelos que você adicionou. Edite o provedor, abra “Opções de modelo” e ative “Níveis de raciocínio”. Sem isso, o modelo usa o próprio padrão.",
+      "GOTCHA_2": "Os modelos adicionados aceitam só texto no começo. Para um modelo que lê imagens, abra “Opções de modelo” e marque “Imagem” em “Tipos de entrada”.",
+      "GOTCHA_3": "Se você digitar um ID de modelo à mão, defina também a janela de contexto. Sem isso, o DeepSeek Harness supõe 1 milhão de tokens e compacta tarde demais as sessões longas.",
+      "GOTCHA_4": "A busca na web embutida passa pela DeepSeek e precisa de uma chave ou conta da DeepSeek. Sua chave do {appName} não cobre isso."
     }
   },
   "FOOTER": {
@@ -3083,7 +3115,7 @@
       "KEYWORDS": "termos de serviço, termos e condições, termos {appName}, termos API de IA"
     },
     "TITLE": "Termos de serviço",
-    "LAST_UPDATED": "Última atualização: 20 de outubro de 2026",
+    "LAST_UPDATED": "Última atualização: 24 de dezembro de 2026",
     "INTRO": "Estes Termos de serviço (\"Termos\") regem seu acesso e uso do site de {appName}, serviços de API e quaisquer serviços relacionados (coletivamente, os \"Serviços\"). Ao acessar ou usar os Serviços, você concorda em estar sujeito a estes Termos.",
     "SERVICE_TITLE": "1. Visão geral do serviço",
     "SERVICE_CONTENT": "{appName} opera como agregador de API de modelo de IA, permitindo que usuários acessem modelos de IA de terceiros através de uma API unificada. Reservamos o direito de adicionar, modificar ou remover modelos e características disponíveis a qualquer momento.",
@@ -3094,8 +3126,8 @@
     "PAYMENT_TITLE": "4. Termos de pagamento",
     "PAYMENT_CONTENT_INTRO": "Acesso aos Serviços pode exigir compra de créditos ou assinatura de um plano.",
     "PAYMENT_CREDITS": "Créditos: Créditos são comprados antecipadamente e deduzidos conforme você usa os Serviços. Valores mínimos e máximos de compra podem se aplicar.",
-    "PAYMENT_REFUNDS": "Reembolsos: Elegibilidade e condições de reembolso são determinadas a nosso critério. Taxas de plataforma não são reembolsáveis.",
-    "PAYMENT_EXPIRATION": "Expiração: Créditos podem expirar após um período de inatividade conforme especificado nas configurações da sua conta ou nossos termos atuais de preços.",
+    "PAYMENT_REFUNDS": "Reembolsos: Os reembolsos seguem nossa Política de reembolso. Você pode pedir um em até 7 dias após o pagamento se usou no máximo 20% da compra. Seus direitos legais não são afetados.",
+    "PAYMENT_EXPIRATION": "Expiração: Créditos pré-pagos não expiram. O crédito do plano é renovado toda semana e o que não for usado não se acumula.",
     "USER_CONTENT_TITLE": "5. Conteúdo e dados do usuário",
     "USER_CONTENT_CONTENT": "Você retém posse do conteúdo que envia através dos Serviços (\"Conteúdo do Usuário\"). Posse de saídas geradas por IA depende dos termos do modelo de IA específico usado. Não usamos seu Conteúdo do Usuário para treinar modelos de IA. Você nos concede uma licença limitada para processar seu Conteúdo do Usuário unicamente com o propósito de fornecer os Serviços.",
     "THIRD_COUNTRIES_TITLE": "6. Provedores em países terceiros e transferências de dados",

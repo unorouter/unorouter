@@ -1533,7 +1533,7 @@
       "Q5": "Apa yang terjadi jika penyedia gagal?",
       "A5": "{appName} me-route permintaan di beberapa penyedia dengan failover otomatis. Jika satu penyedia dibatasi rate atau turun, kami mencoba lagi terhadap upstream sehat berikutnya secara transparan.",
       "Q6": "Bisakah saya mendapatkan pengembalian dana?",
-      "A6": "Kredit prabayar yang tidak terpakai dapat dikembalikan selama 7 hari dari pembelian. Hubungi {supportEmail} untuk permintaan pengembalian dana.",
+      "A6": "Ya. Kamu bisa mendapat pengembalian dana dalam 7 hari setelah pembayaran kalau memakai maksimal 20% kredit. Kirim email ke {supportEmail}.",
       "Q7": "Bisakah saya menggunakan ini dengan SillyTavern, RisuAI, atau klien obrolan AI lain yang kompatibel dengan OpenAI?",
       "A7": "Ya. Setiap paket berfungsi sebagai sumber kustom yang kompatibel dengan OpenAI di klien obrolan karakter mana pun yang besar. SillyTavern, Janitor.AI, RisuAI, dan Chub masing-masing memiliki panduan pengaturan di dokumentasi.",
       "Q8": "Berapa panjang sohbet atau riwayat karakter saya?",
@@ -1550,7 +1550,8 @@
       "STEP": "Mulai di sini",
       "LABEL": "Bayar sesuai pakai",
       "DESC": "Tambah kredit, gunakan model apa pun.",
-      "FOOTNOTE": "Kredit bayar sesuai pemakaian tidak pernah hangus."
+      "FOOTNOTE": "Kredit bayar sesuai pemakaian tidak pernah hangus.",
+      "REFUND": "Uang kembali dalam 7 hari kalau kamu memakai maksimal 20% kredit."
     },
     "BRIDGE": {
       "TITLE": "Sering memakainya? Berlangganan dan dapatkan lebih banyak kredit tiap bulan.",
@@ -2949,6 +2950,37 @@
       "GOTCHA_3": "Ekstensi {appName} untuk SillyTavern tidak berfungsi di TauriTavern 2.5.1. Ekstensi itu butuh fitur yang baru ada di SillyTavern 1.20, sedangkan versi ini berbasis 1.19.1. Gunakan langkah di atas.",
       "GOTCHA_4": "Instalasi baru bisa mengirim hingga 128.000 token di setiap pesan. Untuk mengubahnya, ketuk ikon penggeser di bagian atas (AI Response Configuration) dan atur Context Size (tokens). Panduan SillyTavern kami menjelaskan batas mana yang lebih hemat.",
       "GOTCHA_5": "Pindah dari SillyTavern? Buka Extensions, lalu Data Migration, dan ketuk Import Data Archive untuk memuat arsip data SillyTavern Anda. File dengan nama yang sama akan ditimpa."
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "Panduan Pengaturan DeepSeek Harness | {appName}",
+        "DESCRIPTION": "Hubungkan DeepSeek Harness (dsh) ke {appName} sebagai API model kustom. URL dasar, kunci, ID model, model gratis, dan mode terminal, sudah diuji dengan alat.",
+        "KEYWORDS": "DeepSeek Harness, dsh, pengaturan DeepSeek Harness, penyedia kustom DeepSeek Harness, kunci API dsh, {appName} DeepSeek Harness, agen coding"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "Panduan Pengaturan DeepSeek Harness",
+      "SUBTITLE": "Tambahkan {appName} sebagai API model kustom di DeepSeek Harness dan pakai model chat apa pun sebagai agen coding.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) adalah agen coding sumber terbuka dari DeepSeek. Ia berjalan di komputer Anda dengan antarmuka web di browser dan menerima endpoint apa pun yang kompatibel dengan OpenAI. Statusnya masih pratinjau pengembang, jadi nama di menu bisa berubah.",
+      "STEP_1_TITLE": "Jalankan DeepSeek Harness",
+      "STEP_1_DESC": "Anda butuh Node.js 24.22.3 atau rilis 24 yang lebih baru, atau 26.13.1 ke atas. Perintah ini membuka antarmuka web di http://127.0.0.1:3080. Saat pertama kali dibuka, klik Continue lalu Configure later, karena kunci DeepSeek tidak diperlukan.",
+      "STEP_2_TITLE": "Buka formulir penyedia",
+      "STEP_2_DESC": "Buka Settings, lalu Models. Klik Add model provider dan ubah kartunya ke Custom model API.",
+      "STEP_3_TITLE": "Isi formulir",
+      "STEP_3_DESC": "Gunakan nilai ini. Provider ID tidak bisa diubah nanti. URL dasar harus berakhir dengan /v1.",
+      "STEP_4_TITLE": "Tambahkan model",
+      "STEP_4_DESC": "Klik Fetch available models. Seluruh daftar {appName} muncul dengan semua model tercentang, jadi klik Deselect all dulu. Centang model yang Anda mau, klik Update list, lalu Create provider. Jendela konteks dan batas keluaran terisi otomatis.",
+      "STEP_5_TITLE": "Pilih ruang kerja dan model",
+      "STEP_5_DESC": "Klik Choose workspace dan tambahkan folder proyek Anda. Lalu pilih model {appName} di pemilih model dan kirim tugas pertama. Pilihan Anda menjadi bawaan untuk sesi baru.",
+      "STEP_6_TITLE": "Opsional: atur untuk model gratis",
+      "STEP_6_DESC": "Model gratis hanya menerima beberapa permintaan per menit, sedangkan satu tugas mengirim lebih dari satu. Permintaan pertama sudah terpakai untuk judul sesi, jadi jawabannya bisa gagal dengan galat 429. Buka ~/.dsh/profiles/web/cordis.patch.yml, taruh blok retryPolicy di dalam penyedia Anda dan dua baris terakhir di akhir file. Lalu mulai ulang dsh. Kini ia menunggu batasnya lewat lalu lanjut, jadi satu tugas butuh beberapa menit.",
+      "STEP_7_TITLE": "Opsional: pakai dari terminal",
+      "STEP_7_DESC": "Mode headless menjalankan satu tugas tanpa browser. Mode ini punya profil sendiri dan tidak melihat penyedia maupun kunci dari antarmuka web. Buat file ini untuknya.",
+      "STEP_8_TITLE": "Jalankan tugas",
+      "STEP_8_DESC": "Jalankan ini di folder proyek Anda. Kuncinya diambil dari variabel lingkungan. Jawabannya muncul di terminal.",
+      "GOTCHA_1": "Menu Effort tidak ada untuk model yang Anda tambahkan sendiri. Edit penyedia, buka Model options, dan aktifkan Reasoning levels. Tanpa itu, model memakai setelan bawaannya.",
+      "GOTCHA_2": "Model yang ditambahkan awalnya hanya menerima teks. Untuk model yang bisa membaca gambar, buka Model options dan centang Image di Input types.",
+      "GOTCHA_3": "Jika Anda mengetik ID model sendiri, isi juga jendela konteksnya. Kalau tidak, DeepSeek Harness menganggapnya 1 juta token dan terlambat memadatkan sesi panjang.",
+      "GOTCHA_4": "Pencarian web bawaan berjalan lewat DeepSeek dan butuh kunci atau akun DeepSeek. Kunci {appName} Anda tidak mencakupnya."
     }
   },
   "FOOTER": {
@@ -3031,7 +3063,7 @@
       "KEYWORDS": "ketentuan layanan, syarat dan ketentuan, ketentuan {appName}, ketentuan AI API"
     },
     "TITLE": "Ketentuan Layanan",
-    "LAST_UPDATED": "Terakhir Diperbarui: 20 Oktober 2026",
+    "LAST_UPDATED": "Terakhir Diperbarui: 24 Desember 2026",
     "INTRO": "Ketentuan Layanan ini (\"Ketentuan\") mengatur akses dan penggunaan Anda atas situs web {appName}, layanan API, dan layanan terkait lainnya (secara kolektif, \"Layanan\"). Dengan mengakses atau menggunakan Layanan, Anda setuju untuk terikat oleh Ketentuan ini.",
     "SERVICE_TITLE": "1. Gambaran Layanan",
     "SERVICE_CONTENT": "{appName} beroperasi sebagai agregator API model AI, memungkinkan pengguna untuk mengakses model AI pihak ketiga melalui API terpadu. Kami berhak menambah, memodifikasi, atau menghapus model dan fitur yang tersedia kapan saja.",
@@ -3042,8 +3074,8 @@
     "PAYMENT_TITLE": "4. Ketentuan Pembayaran",
     "PAYMENT_CONTENT_INTRO": "Akses ke Layanan mungkin memerlukan pembelian kredit atau berlangganan paket.",
     "PAYMENT_CREDITS": "Kredit: Kredit dibeli di muka dan dikurangi saat Anda menggunakan Layanan. Jumlah pembelian minimum dan maksimum mungkin berlaku.",
-    "PAYMENT_REFUNDS": "Pengembalian Dana: Kelayakan dan ketentuan pengembalian dana ditentukan atas kebijakan kami. Biaya platform tidak dapat dikembalikan.",
-    "PAYMENT_EXPIRATION": "Kedaluwarsa: Kredit dapat kedaluwarsa setelah periode tidak aktif sebagaimana ditentukan dalam pengaturan akun Anda atau ketentuan harga kami saat ini.",
+    "PAYMENT_REFUNDS": "Pengembalian Dana: Pengembalian dana mengikuti Kebijakan Pengembalian Dana kami. Anda dapat memintanya dalam 7 hari setelah pembayaran jika telah memakai maksimal 20% dari pembelian. Hak Anda menurut hukum tidak terpengaruh.",
+    "PAYMENT_EXPIRATION": "Kedaluwarsa: Kredit prabayar tidak kedaluwarsa. Kredit paket diperbarui setiap minggu dan kredit paket yang tidak terpakai tidak dibawa ke minggu berikutnya.",
     "USER_CONTENT_TITLE": "5. Konten dan Data Pengguna",
     "USER_CONTENT_CONTENT": "Anda mempertahankan kepemilikan atas konten yang Anda kirim melalui Layanan (\"Konten Pengguna\"). Kepemilikan output yang dihasilkan AI tergantung pada ketentuan model AI tertentu yang digunakan. Kami tidak menggunakan Konten Pengguna Anda untuk melatih model AI. Anda memberi kami lisensi terbatas untuk memproses Konten Pengguna Anda semata-mata untuk tujuan menyediakan Layanan.",
     "THIRD_COUNTRIES_TITLE": "6. Penyedia di Negara Ketiga dan Transfer Data",

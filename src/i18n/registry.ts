@@ -52,6 +52,7 @@ const GUIDE_DATES: Record<string, string> = {
   chatterui: "2026-12-15",
   "marinara-engine": "2026-12-15",
   "koboldai-lite": "2026-12-15",
+  "deepseek-harness": "2026-12-24",
   tauritavern: "2026-12-24",
 };
 

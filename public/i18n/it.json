@@ -1533,7 +1533,7 @@
       "Q5": "Cosa succede se un provider fallisce?",
       "A5": "{appName} instrada le richieste attraverso più provider con failover automatico. Se un provider è limitato per tariffa o caduto, riproviamo contro il prossimo upstream sano in modo trasparente.",
       "Q6": "Posso ottenere un rimborso?",
-      "A6": "Il credito prepagato non utilizzato è rimborsabile per 7 giorni dall'acquisto. Contatta {supportEmail} per richieste di rimborso.",
+      "A6": "Sì. Puoi ottenere un rimborso entro 7 giorni dal pagamento se hai usato al massimo il 20% del credito. Scrivi a {supportEmail}.",
       "Q7": "Posso usarlo con SillyTavern, RisuAI o altri client di chat IA compatibili con OpenAI?",
       "A7": "Sì. Ogni piano funziona come sorgente personalizzata compatibile con OpenAI in qualsiasi client di chat con personaggi importante. SillyTavern, Janitor.AI, RisuAI e Chub hanno ciascuno una guida di configurazione nella documentazione.",
       "Q8": "Quanto possono essere lunghe le mie conversazioni o cronologia di personaggi?",
@@ -1550,7 +1550,8 @@
       "STEP": "Inizia qui",
       "LABEL": "Pagamento a consumo",
       "DESC": "Aggiungi credito, usa qualsiasi modello.",
-      "FOOTNOTE": "Il credito a consumo non scade mai."
+      "FOOTNOTE": "Il credito a consumo non scade mai.",
+      "REFUND": "Rimborso entro 7 giorni se hai usato al massimo il 20% del credito."
     },
     "BRIDGE": {
       "TITLE": "Lo usi spesso? Abbonati e ottieni più credito ogni mese.",
@@ -2949,6 +2950,37 @@
       "GOTCHA_3": "L'estensione {appName} per SillyTavern non funziona in TauriTavern 2.5.1. Le serve una funzione arrivata con SillyTavern 1.20, e questa versione si basa sulla 1.19.1. Usa invece i passaggi sopra.",
       "GOTCHA_4": "Una nuova installazione può inviare fino a 128.000 token a ogni messaggio. Per cambiarlo, tocca l'icona dei cursori in alto (AI Response Configuration / Configurazione Risposta AI) e imposta Context Size (tokens) / Dimensione del contesto (token). La nostra guida a SillyTavern spiega quale limite fa risparmiare.",
       "GOTCHA_5": "Vieni da SillyTavern? Apri Extensions / Estensioni, poi Data Migration, e tocca Import Data Archive per caricare un archivio dei tuoi dati di SillyTavern. I file con lo stesso nome vengono sovrascritti."
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "Guida alla configurazione di DeepSeek Harness | {appName}",
+        "DESCRIPTION": "Collega DeepSeek Harness (dsh) a {appName} come API personalizzata. URL di base, chiave, ID modello, modelli gratuiti e terminale, provato con strumenti.",
+        "KEYWORDS": "DeepSeek Harness, dsh, configurare DeepSeek Harness, provider personalizzato DeepSeek Harness, chiave API dsh, {appName} DeepSeek Harness, agente di programmazione"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "Guida alla configurazione di DeepSeek Harness",
+      "SUBTITLE": "Aggiungi {appName} come API di modello personalizzata in DeepSeek Harness e usa qualsiasi modello di chat come agente di programmazione.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) è l’agente di programmazione open source di DeepSeek. Gira sul tuo computer con un’interfaccia web nel browser e accetta qualsiasi endpoint compatibile con OpenAI. È ancora un’anteprima per sviluppatori, quindi i nomi nei menu possono cambiare.",
+      "STEP_1_TITLE": "Avvia DeepSeek Harness",
+      "STEP_1_DESC": "Serve Node.js 24.22.3 o una versione 24 più recente, oppure 26.13.1 o successiva. Il comando apre l’interfaccia web su http://127.0.0.1:3080. Al primo avvio fai clic su Continue e poi su Configure later, perché una chiave DeepSeek non serve.",
+      "STEP_2_TITLE": "Apri il modulo del provider",
+      "STEP_2_DESC": "Apri Settings, poi Models. Fai clic su Add model provider e passa la scheda a Custom model API.",
+      "STEP_3_TITLE": "Compila il modulo",
+      "STEP_3_DESC": "Usa questi valori. Il Provider ID non si può cambiare in seguito. L’URL di base deve finire con /v1.",
+      "STEP_4_TITLE": "Aggiungi i modelli",
+      "STEP_4_DESC": "Fai clic su Fetch available models. Arriva l’intero elenco di {appName} con tutti i modelli selezionati, quindi fai prima clic su Deselect all. Seleziona i modelli che vuoi, fai clic su Update list e poi su Create provider. Finestra di contesto e limite di output vengono compilati da soli.",
+      "STEP_5_TITLE": "Scegli uno spazio di lavoro e un modello",
+      "STEP_5_DESC": "Fai clic su Choose workspace e aggiungi la cartella del progetto. Poi scegli un modello di {appName} nel selettore e invia la prima attività. La scelta diventa quella predefinita per le nuove sessioni.",
+      "STEP_6_TITLE": "Facoltativo: impostalo per i modelli gratuiti",
+      "STEP_6_DESC": "I modelli gratuiti accettano solo poche richieste al minuto, e un’attività ne invia diverse. La prima serve già per il titolo della sessione, quindi la risposta può fallire con l’errore 429. Apri ~/.dsh/profiles/web/cordis.patch.yml, metti il blocco retryPolicy dentro il tuo provider e le ultime due righe alla fine del file. Poi riavvia dsh. Ora aspetta che il limite passi e continua, quindi un’attività richiede alcuni minuti.",
+      "STEP_7_TITLE": "Facoltativo: usalo dal terminale",
+      "STEP_7_DESC": "La modalità headless esegue un’attività senza browser. Ha un profilo proprio e non vede né il provider né la chiave dell’interfaccia web. Crea questo file apposta.",
+      "STEP_8_TITLE": "Esegui un’attività",
+      "STEP_8_DESC": "Esegui questo nella cartella del progetto. La chiave arriva dalla variabile d’ambiente. La risposta appare nel terminale.",
+      "GOTCHA_1": "Il menu Effort manca per i modelli aggiunti da te. Modifica il provider, apri Model options e attiva Reasoning levels. Altrimenti il modello usa la sua impostazione predefinita.",
+      "GOTCHA_2": "I modelli aggiunti accettano all’inizio solo testo. Per un modello che legge le immagini, apri Model options e seleziona Image sotto Input types.",
+      "GOTCHA_3": "Se scrivi un ID modello a mano, imposta anche la finestra di contesto. Altrimenti DeepSeek Harness presume 1 milione di token e compatta troppo tardi le sessioni lunghe.",
+      "GOTCHA_4": "La ricerca web integrata passa da DeepSeek e richiede una chiave o un account DeepSeek. La tua chiave {appName} non la copre."
     }
   },
   "FOOTER": {
@@ -3031,7 +3063,7 @@
       "KEYWORDS": "termini di servizio, termini e condizioni, termini {appName}, termini API AI"
     },
     "TITLE": "Termini di servizio",
-    "LAST_UPDATED": "Ultimo aggiornamento: 20 ottobre 2026",
+    "LAST_UPDATED": "Ultimo aggiornamento: 24 dicembre 2026",
     "INTRO": "Questi Termini di servizio (\"Termini\") regolano il tuo accesso e uso del sito web di {appName}, i servizi API e qualsiasi servizio correlato (collettivamente, i \"Servizi\"). Accedendo o usando i Servizi, accetti di essere vincolato da questi Termini.",
     "SERVICE_TITLE": "1. Panoramica del servizio",
     "SERVICE_CONTENT": "{appName} opera come aggregatore di API di modelli AI, permettendo agli utenti di accedere a modelli AI di terze parti tramite un'API unificata. Ci riserviamo il diritto di aggiungere, modificare o rimuovere modelli e funzionalità disponibili in qualsiasi momento.",
@@ -3042,8 +3074,8 @@
     "PAYMENT_TITLE": "4. Termini di pagamento",
     "PAYMENT_CONTENT_INTRO": "L'accesso ai Servizi può richiedere l'acquisto di crediti o l'abbonamento a un piano.",
     "PAYMENT_CREDITS": "Crediti: I crediti sono acquistati in anticipo e dedotti mentre usi i Servizi. Possono applicarsi importi minimi e massimi di acquisto.",
-    "PAYMENT_REFUNDS": "Rimborsi: L'idoneità e le condizioni di rimborso sono determinate a nostra discrezione. Le commissioni della piattaforma non sono rimborsabili.",
-    "PAYMENT_EXPIRATION": "Scadenza: I crediti possono scadere dopo un periodo di inattività come specificato nelle impostazioni del tuo account o nei nostri termini di prezzo correnti.",
+    "PAYMENT_REFUNDS": "Rimborsi: I rimborsi seguono la nostra Politica di rimborso. Puoi chiederlo entro 7 giorni dal pagamento se hai usato al massimo il 20% dell'acquisto. I tuoi diritti di legge restano invariati.",
+    "PAYMENT_EXPIRATION": "Scadenza: I crediti prepagati non scadono. Il credito del piano si azzera ogni settimana e quello non usato non viene riportato.",
     "USER_CONTENT_TITLE": "5. Contenuto utente e dati",
     "USER_CONTENT_CONTENT": "Mantieni la proprietà del contenuto che invii tramite i Servizi (\"Contenuto utente\"). La proprietà degli output generati da AI dipende dai termini del modello AI specifico usato. Non usiamo il tuo Contenuto utente per addestrare modelli AI. Ci concedi una licenza limitata per elaborare il tuo Contenuto utente esclusivamente allo scopo di fornire i Servizi.",
     "THIRD_COUNTRIES_TITLE": "6. Fornitori in paesi terzi e trasferimenti di dati",

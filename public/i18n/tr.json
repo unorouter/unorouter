@@ -1533,7 +1533,7 @@
       "Q5": "Bir sağlayıcı başarısız olursa ne olur?",
       "A5": "{appName} otomatik failover ile birden çok sağlayıcı arasında istekleri yönlendirir. Bir sağlayıcı hız sınırına ulaşmışsa veya çökmüşse, sonraki sağlıklı upstream'e şeffaf bir şekilde yeniden deneriz.",
       "Q6": "İade alabilir miyim?",
-      "A6": "Kullanılmayan ön ödemeli kredi satın alma tarihinden itibaren 7 gün boyunca iade edilebilir. İade istekleri için {supportEmail} ile iletişime geçin.",
+      "A6": "Evet. Kredinin en fazla %20'sini kullandıysan ödemeden sonraki 7 gün içinde iade alabilirsin. {supportEmail} adresine yaz.",
       "Q7": "Bunu SillyTavern, RisuAI veya OpenAI uyumlu diğer yapay zeka sohbet istemcileriyle kullanabilir miyim?",
       "A7": "Evet. Her plan, büyük karakter sohbet istemcilerinin herhangi birinde özel OpenAI uyumlu kaynak olarak çalışır. SillyTavern, Janitor.AI, RisuAI ve Chub'ın her birinin dokümanlarda bir kurulum kılavuzu vardır.",
       "Q8": "Sohbetlerim veya karakter geçmişim ne kadar uzun olabilir?",
@@ -1550,7 +1550,8 @@
       "STEP": "Buradan başla",
       "LABEL": "Kullandıkça öde",
       "DESC": "Kredi ekle, herhangi bir modeli kullan.",
-      "FOOTNOTE": "Kullandıkça öde kredileri asla sona ermez."
+      "FOOTNOTE": "Kullandıkça öde kredileri asla sona ermez.",
+      "REFUND": "Kredinin en fazla %20'sini kullandıysan 7 gün içinde iade."
     },
     "BRIDGE": {
       "TITLE": "Düzenli mi kullanıyorsun? Abone ol ve her ay daha fazla kredi kazan.",
@@ -2949,6 +2950,37 @@
       "GOTCHA_3": "SillyTavern için {appName} eklentisi TauriTavern 2.5.1 içinde çalışmaz. SillyTavern 1.20 ile gelen bir özelliğe ihtiyaç duyar, bu sürüm ise 1.19.1 tabanlıdır. Bunun yerine yukarıdaki adımları kullanın.",
       "GOTCHA_4": "Yeni bir kurulum her mesajda 128.000 tokena kadar gönderebilir. Bunu değiştirmek için üstteki kaydırıcı simgesine (AI Response Configuration) dokunun ve Context Size (tokens) değerini ayarlayın. Hangi sınırın tasarruf sağladığını SillyTavern kılavuzumuz açıklıyor.",
       "GOTCHA_5": "SillyTavern'den mi geçiyorsunuz? Önce Extensions, sonra Data Migration bölümünü açın ve SillyTavern verilerinizin arşivini yüklemek için Import Data Archive düğmesine dokunun. Aynı adlı dosyaların üzerine yazılır."
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "DeepSeek Harness Kurulum Kılavuzu | {appName}",
+        "DESCRIPTION": "DeepSeek Harness (dsh) uygulamasını özel model API olarak {appName} ile bağlayın. Temel URL, anahtar, model kimlikleri, ücretsiz modeller ve terminal modu.",
+        "KEYWORDS": "DeepSeek Harness, dsh, DeepSeek Harness kurulumu, DeepSeek Harness özel sağlayıcı, dsh API anahtarı, {appName} DeepSeek Harness, kodlama ajanı"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "DeepSeek Harness Kurulum Kılavuzu",
+      "SUBTITLE": "DeepSeek Harness içinde {appName} hizmetini özel model API olarak ekleyin ve istediğiniz sohbet modelini kodlama ajanı olarak kullanın.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh), DeepSeek tarafından geliştirilen açık kaynaklı kodlama ajanıdır. Bilgisayarınızda çalışır, tarayıcıda bir web arayüzü açar ve OpenAI uyumlu her uç noktayı kabul eder. Hâlâ bir geliştirici önizlemesidir, bu yüzden menü adları değişebilir.",
+      "STEP_1_TITLE": "DeepSeek Harness uygulamasını başlatın",
+      "STEP_1_DESC": "Node.js 24.22.3 veya daha yeni bir 24 sürümü ya da 26.13.1 ve üzeri gerekir. Komut, web arayüzünü http://127.0.0.1:3080 adresinde açar. İlk açılışta Continue, ardından Configure later düğmesine tıklayın, çünkü DeepSeek anahtarı gerekmez.",
+      "STEP_2_TITLE": "Sağlayıcı formunu açın",
+      "STEP_2_DESC": "Settings bölümünü, ardından Models sayfasını açın. Add model provider düğmesine tıklayın ve kartı Custom model API seçeneğine geçirin.",
+      "STEP_3_TITLE": "Formu doldurun",
+      "STEP_3_DESC": "Bu değerleri kullanın. Provider ID sonradan değiştirilemez. Temel URL /v1 ile bitmelidir.",
+      "STEP_4_TITLE": "Modelleri ekleyin",
+      "STEP_4_DESC": "Fetch available models düğmesine tıklayın. {appName} listesinin tamamı, bütün modeller işaretli olarak gelir, bu yüzden önce Deselect all düğmesine tıklayın. İstediğiniz modelleri işaretleyin, Update list ve ardından Create provider düğmesine tıklayın. Bağlam penceresi ve çıktı sınırı kendiliğinden doldurulur.",
+      "STEP_5_TITLE": "Çalışma alanı ve model seçin",
+      "STEP_5_DESC": "Choose workspace düğmesine tıklayın ve proje klasörünüzü ekleyin. Sonra model seçicide bir {appName} modeli seçip ilk görevinizi gönderin. Seçiminiz yeni oturumlar için varsayılan olur.",
+      "STEP_6_TITLE": "İsteğe bağlı: ücretsiz modeller için ayarlayın",
+      "STEP_6_DESC": "Ücretsiz modeller dakikada yalnızca birkaç isteğe izin verir ve bir görev birden çok istek gönderir. İlk istek oturum başlığına gider, bu yüzden yanıt 429 hatasıyla kesilebilir. ~/.dsh/profiles/web/cordis.patch.yml dosyasını açın, retryPolicy bloğunu sağlayıcınızın içine, son iki satırı dosyanın sonuna koyun. Ardından dsh uygulamasını yeniden başlatın. Artık sınırın geçmesini bekleyip devam eder, bir görev birkaç dakika sürer.",
+      "STEP_7_TITLE": "İsteğe bağlı: terminalden kullanın",
+      "STEP_7_DESC": "Headless modu tek bir görevi tarayıcı olmadan çalıştırır. Kendi profili vardır ve web arayüzündeki sağlayıcıyı ya da anahtarı görmez. Bunun için şu dosyayı oluşturun.",
+      "STEP_8_TITLE": "Bir görev çalıştırın",
+      "STEP_8_DESC": "Bunu proje klasörünüzde çalıştırın. Anahtar ortam değişkeninden gelir. Yanıt terminalde görünür.",
+      "GOTCHA_1": "Kendi eklediğiniz modellerde Effort menüsü çıkmaz. Sağlayıcıyı düzenleyin, Model options bölümünü açın ve Reasoning levels ayarını etkinleştirin. Bu ayar olmadan model kendi varsayılanını kullanır.",
+      "GOTCHA_2": "Eklenen modeller başta yalnızca metin kabul eder. Görsel okuyabilen bir model için Model options bölümünü açın ve Input types altında Image kutusunu işaretleyin.",
+      "GOTCHA_3": "Model kimliğini elle yazarsanız bağlam penceresini de girin. Aksi halde DeepSeek Harness 1 milyon token varsayar ve uzun oturumları çok geç sıkıştırır.",
+      "GOTCHA_4": "Yerleşik web araması DeepSeek üzerinden çalışır ve bir DeepSeek anahtarı ya da hesabı ister. {appName} anahtarınız bunu kapsamaz."
     }
   },
   "FOOTER": {
@@ -3031,7 +3063,7 @@
       "KEYWORDS": "hizmet şartları, şartlar ve koşullar, {appName} şartlar, AI API şartlar"
     },
     "TITLE": "Hizmet Şartları",
-    "LAST_UPDATED": "Son Güncelleme: 20 Ekim 2026",
+    "LAST_UPDATED": "Son Güncelleme: 24 Aralık 2026",
     "INTRO": "Bu Hizmet Şartları (\"Şartlar\") {appName}'in websitesi, API hizmetleri ve ilgili herhangi bir hizmet (toplu olarak \"Hizmetler\") erişiminizi ve kullanımınızı yönetir. Hizmetlere erişerek veya kullanarak, bu Şartlara bağlı kalmayı kabul edersiniz.",
     "SERVICE_TITLE": "1. Hizmete Genel Bakış",
     "SERVICE_CONTENT": "{appName} bir AI model API toplayıcı olarak çalışır, kullanıcıların birleşik bir API aracılığıyla üçüncü taraf AI modellerine erişmesini sağlar. Herhangi bir zamanda mevcut modelleri ve özellikleri ekleme, değiştirme veya kaldırma hakkımızı saklı tutarız.",
@@ -3042,8 +3074,8 @@
     "PAYMENT_TITLE": "4. Ödeme Şartları",
     "PAYMENT_CONTENT_INTRO": "Hizmetlere erişim kredi satın almayı veya bir plana abone olmayı gerektirebilir.",
     "PAYMENT_CREDITS": "Krediler: Krediler önceden satın alınır ve Hizmetleri kullandıkça düşülür. Minimum ve maksimum satın alma miktarları geçerli olabilir.",
-    "PAYMENT_REFUNDS": "İadeler: İade uygunluğu ve koşulları takdirimize bağlı olarak belirlenir. Platform ücretleri iade edilemez.",
-    "PAYMENT_EXPIRATION": "Süre Dolması: Krediler, hesap ayarlarınızda veya mevcut fiyatlandırma şartlarımızda belirtildiği şekilde bir hareketsizlik döneminden sonra sona erebilir.",
+    "PAYMENT_REFUNDS": "İadeler: İadeler, İade Politikamıza göre yapılır. Satın aldığınız kredinin en fazla %20'sini kullandıysanız ödemeden sonraki 7 gün içinde iade isteyebilirsiniz. Yasal haklarınız etkilenmez.",
+    "PAYMENT_EXPIRATION": "Süre Dolması: Ön ödemeli kredilerin süresi dolmaz. Plan kredisi her hafta yenilenir ve kullanılmayan plan kredisi devretmez.",
     "USER_CONTENT_TITLE": "5. Kullanıcı İçeriği ve Verisi",
     "USER_CONTENT_CONTENT": "Hizmetler aracılığıyla gönderdiğiniz içeriğin (\"Kullanıcı İçeriği\") sahipliğini korursunuz. AI tarafından üretilen çıktıların sahipliği, kullanılan belirli AI modelinin şartlarına bağlıdır. Kullanıcı İçeriğinizi AI modelleri eğitmek için kullanmıyoruz. Kullanıcı İçeriğinizi yalnızca Hizmetleri sağlama amacıyla işlememiz için sınırlı bir lisans verirsiniz.",
     "THIRD_COUNTRIES_TITLE": "6. Üçüncü Ülkelerdeki Sağlayıcılar ve Veri Aktarımı",

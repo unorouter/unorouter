@@ -6,6 +6,7 @@ import ClaudeCode from "@lobehub/icons/es/ClaudeCode";
 import Cline from "@lobehub/icons/es/Cline";
 import Codex from "@lobehub/icons/es/Codex";
 import Cursor from "@lobehub/icons/es/Cursor";
+import DeepSeek from "@lobehub/icons/es/DeepSeek";
 import Dify from "@lobehub/icons/es/Dify";
 import Gemini from "@lobehub/icons/es/Gemini";
 import GithubCopilot from "@lobehub/icons/es/GithubCopilot";
@@ -37,6 +38,7 @@ const ICON_COMPONENTS: Partial<Record<IntegrationIconKey, LobeIcon>> = {
   codex: Codex.Color,
   gemini: Gemini.Color,
   opencode: OpenCode,
+  "deepseek-harness": DeepSeek.Color,
   "kilo-code": KiloCode,
   cline: Cline,
   "roo-code": RooCode,

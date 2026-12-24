@@ -1533,7 +1533,7 @@
       "Q5": "Was passiert, wenn ein Anbieter ausfällt?",
       "A5": "{appName} verteilt Anfragen auf mehrere Anbieter mit automatischem Failover. Wenn ein Anbieter rate-limited oder offline ist, wiederholen wir die Anfrage transparent über den nächsten gesunden Upstream.",
       "Q6": "Kann ich eine Rückerstattung bekommen?",
-      "A6": "Nicht verbrauchtes Guthaben ist 7 Tage ab Kauf erstattungsfähig. Kontaktiere {supportEmail} für Rückerstattungsanfragen.",
+      "A6": "Ja. Du bekommst dein Geld innerhalb von 7 Tagen nach der Zahlung zurück, wenn du höchstens 20 % des Guthabens verbraucht hast. Schreib an {supportEmail}.",
       "Q7": "Kann ich das mit SillyTavern, RisuAI oder anderen OpenAI-kompatiblen KI-Chat-Clients nutzen?",
       "A7": "Ja. Jeder Plan funktioniert als benutzerdefinierte OpenAI-kompatible Quelle in jedem großen Charakter-Chat-Client. SillyTavern, Janitor.AI, RisuAI und Chub haben jeweils eine Anleitung in den Docs.",
       "Q8": "Wie lang können meine Gespräche oder Charakter-Verläufe sein?",
@@ -1550,7 +1550,8 @@
       "STEP": "Hier starten",
       "LABEL": "Pay as you go",
       "DESC": "Guthaben aufladen, jedes Modell nutzen.",
-      "FOOTNOTE": "Pay-as-you-go-Guthaben verfällt nie."
+      "FOOTNOTE": "Pay-as-you-go-Guthaben verfällt nie.",
+      "REFUND": "Rückerstattung innerhalb von 7 Tagen, wenn höchstens 20 % des Guthabens verbraucht sind."
     },
     "BRIDGE": {
       "TITLE": "Nutzt du es regelmäßig? Abonniere und erhalte jeden Monat mehr Guthaben.",
@@ -2949,6 +2950,37 @@
       "GOTCHA_3": "Die {appName}-Erweiterung für SillyTavern funktioniert in TauriTavern 2.5.1 nicht. Sie braucht eine Funktion aus SillyTavern 1.20, und diese Version basiert auf 1.19.1. Nimm stattdessen die Schritte oben.",
       "GOTCHA_4": "Eine neue Installation kann bis zu 128.000 Token mit jeder Nachricht senden. Um das zu ändern, tippe oben auf das Schieberegler-Symbol (AI Response Configuration / KI-Antwortkonfiguration) und stelle Context Size (tokens) / Größe des Zusammenhangs (Tokens) ein. Welches Limit Geld spart, steht in unserer SillyTavern-Anleitung.",
       "GOTCHA_5": "Du kommst von SillyTavern? Öffne Extensions / Erweiterungen, dann Data Migration, und tippe auf Import Data Archive, um ein Archiv deiner SillyTavern-Daten zu laden. Dateien mit gleichem Namen werden überschrieben."
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "DeepSeek Harness Einrichtungsleitfaden | {appName}",
+        "DESCRIPTION": "Verbinde DeepSeek Harness (dsh) als eigene Modell-API mit {appName}. Basis-URL, Schlüssel, Modell-IDs, Gratismodelle und Terminal, mit Tool-Aufrufen getestet.",
+        "KEYWORDS": "DeepSeek Harness, dsh, DeepSeek Harness einrichten, DeepSeek Harness eigener Provider, dsh API-Schlüssel, {appName} DeepSeek Harness, Coding-Agent"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "DeepSeek Harness Einrichtungsleitfaden",
+      "SUBTITLE": "{appName} als eigene Modell-API in DeepSeek Harness eintragen und ein beliebiges Chatmodell als Coding-Agent nutzen.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) ist der quelloffene Coding-Agent von DeepSeek. Er läuft auf deinem Rechner mit einer Weboberfläche im Browser und nimmt jeden OpenAI-kompatiblen Endpunkt an. Er ist noch eine Entwicklervorschau, Menünamen können sich also ändern.",
+      "STEP_1_TITLE": "DeepSeek Harness starten",
+      "STEP_1_DESC": "Du brauchst Node.js 24.22.3 oder eine neuere 24er Version, oder 26.13.1 und höher. Der Befehl öffnet die Weboberfläche unter http://127.0.0.1:3080. Klicke beim ersten Start auf „Weiter“ und dann auf „Später konfigurieren“, denn einen DeepSeek-Schlüssel brauchst du nicht.",
+      "STEP_2_TITLE": "Provider-Formular öffnen",
+      "STEP_2_DESC": "Öffne „Einstellungen“ und dann „Modelle“. Klicke auf „Modellanbieter hinzufügen“ und stelle die Karte auf „Kundenspezifisches Modell API“ um.",
+      "STEP_3_TITLE": "Formular ausfüllen",
+      "STEP_3_DESC": "Nimm diese Werte. Die Anbieter-ID lässt sich später nicht ändern. Die Basis-URL muss auf /v1 enden.",
+      "STEP_4_TITLE": "Modelle hinzufügen",
+      "STEP_4_DESC": "Klicke auf „Verfügbare Modelle abrufen“. Die ganze Liste von {appName} erscheint und jedes Modell ist angehakt, klicke also zuerst auf „Alle abwählen“. Hake die gewünschten Modelle an, klicke auf „Liste aktualisieren“ und dann auf „Anbieter erstellen“. Kontextfenster und Ausgabelimit werden automatisch eingetragen.",
+      "STEP_5_TITLE": "Arbeitsbereich und Modell wählen",
+      "STEP_5_DESC": "Klicke auf „Wählen Sie einen Arbeitsbereich“ und füge deinen Projektordner hinzu. Wähle dann in der Modellauswahl ein Modell von {appName} und schicke deine erste Aufgabe ab. Deine Wahl wird zum Standard für neue Sitzungen.",
+      "STEP_6_TITLE": "Optional: für kostenlose Modelle einstellen",
+      "STEP_6_DESC": "Kostenlose Modelle erlauben nur wenige Anfragen pro Minute, und eine Aufgabe schickt mehrere. Schon die erste geht für den Sitzungstitel drauf, deshalb kann die Antwort mit Fehler 429 abbrechen. Öffne ~/.dsh/profiles/web/cordis.patch.yml, setze den Block retryPolicy in deinen Provider und die letzten zwei Zeilen ans Ende der Datei. Starte dsh danach neu. Es wartet nun das Limit ab und macht weiter, eine Aufgabe dauert dann ein paar Minuten.",
+      "STEP_7_TITLE": "Optional: im Terminal nutzen",
+      "STEP_7_DESC": "Der Headless-Modus erledigt eine Aufgabe ohne Browser. Er hat ein eigenes Profil und kennt weder den Provider noch den Schlüssel aus der Weboberfläche. Lege dafür diese Datei an.",
+      "STEP_8_TITLE": "Aufgabe ausführen",
+      "STEP_8_DESC": "Führe das in deinem Projektordner aus. Der Schlüssel kommt aus der Umgebungsvariable. Die Antwort erscheint im Terminal.",
+      "GOTCHA_1": "Bei selbst hinzugefügten Modellen fehlt das Menü für die Denkstufe. Bearbeite den Provider, öffne „Modelloptionen“ und schalte „Argumentationsebenen“ ein. Ohne das nutzt das Modell seine eigene Voreinstellung.",
+      "GOTCHA_2": "Hinzugefügte Modelle nehmen zuerst nur Text an. Öffne bei einem Modell, das Bilder lesen kann, die „Modelloptionen“ und hake unter „Eingabetypen“ den Punkt „Bild“ an.",
+      "GOTCHA_3": "Wenn du eine Modell-ID von Hand einträgst, setze auch das Kontextfenster. Sonst nimmt DeepSeek Harness 1 Million Token an und komprimiert lange Sitzungen zu spät.",
+      "GOTCHA_4": "Die eingebaute Websuche läuft über DeepSeek und braucht einen Schlüssel oder ein Konto von DeepSeek. Dein Schlüssel von {appName} deckt sie nicht ab."
     }
   },
   "FOOTER": {
@@ -3031,7 +3063,7 @@
       "KEYWORDS": "Nutzungsbedingungen, AGB, {appName} Bedingungen, KI API Bedingungen"
     },
     "TITLE": "Nutzungsbedingungen",
-    "LAST_UPDATED": "Zuletzt aktualisiert: 20. Oktober 2026",
+    "LAST_UPDATED": "Zuletzt aktualisiert: 24. Dezember 2026",
     "INTRO": "Diese Nutzungsbedingungen (\"Bedingungen\") regeln Ihren Zugang zu und die Nutzung der Website, API-Dienste und aller damit verbundenen Dienste von {appName} (zusammen die \"Dienste\"). Durch den Zugriff auf oder die Nutzung der Dienste erklären Sie sich mit diesen Bedingungen einverstanden.",
     "SERVICE_TITLE": "1. Dienstübersicht",
     "SERVICE_CONTENT": "{appName} fungiert als KI-Modell-API-Aggregator, der es Nutzern ermöglicht, über eine einheitliche API auf KI-Modelle von Drittanbietern zuzugreifen. Wir behalten uns das Recht vor, verfügbare Modelle und Funktionen jederzeit hinzuzufügen, zu ändern oder zu entfernen.",
@@ -3042,8 +3074,8 @@
     "PAYMENT_TITLE": "4. Zahlungsbedingungen",
     "PAYMENT_CONTENT_INTRO": "Der Zugang zu den Diensten kann den Kauf von Guthaben oder das Abonnement eines Plans erfordern.",
     "PAYMENT_CREDITS": "Guthaben: Guthaben wird im Voraus gekauft und bei Nutzung der Dienste abgezogen. Mindest- und Höchstbeträge können gelten.",
-    "PAYMENT_REFUNDS": "Rückerstattungen: Die Rückerstattungsberechtigung und -bedingungen werden nach unserem Ermessen bestimmt. Plattformgebühren sind nicht erstattungsfähig.",
-    "PAYMENT_EXPIRATION": "Ablauf: Guthaben kann nach einer Phase der Inaktivität gemäß Ihren Kontoeinstellungen oder unseren aktuellen Preisbedingungen verfallen.",
+    "PAYMENT_REFUNDS": "Rückerstattungen: Für Rückerstattungen gilt unsere Rückerstattungsrichtlinie. Sie können innerhalb von 7 Tagen nach der Zahlung eine Rückerstattung verlangen, wenn Sie höchstens 20 % des Kaufs verbraucht haben. Ihre gesetzlichen Rechte bleiben unberührt.",
+    "PAYMENT_EXPIRATION": "Ablauf: Prepaid-Guthaben verfällt nicht. Abo-Guthaben wird jede Woche zurückgesetzt, nicht genutztes Abo-Guthaben wird nicht übernommen.",
     "USER_CONTENT_TITLE": "5. Nutzerinhalte und Daten",
     "USER_CONTENT_CONTENT": "Sie behalten das Eigentum an den Inhalten, die Sie über die Dienste einreichen (\"Nutzerinhalte\"). Das Eigentum an KI-generierten Ausgaben hängt von den Bedingungen des jeweiligen verwendeten KI-Modells ab. Wir verwenden Ihre Nutzerinhalte nicht zum Training von KI-Modellen. Sie gewähren uns eine beschränkte Lizenz zur Verarbeitung Ihrer Nutzerinhalte ausschließlich zum Zweck der Bereitstellung der Dienste.",
     "THIRD_COUNTRIES_TITLE": "6. Anbieter in Drittländern und Datenübermittlung",

@@ -1533,7 +1533,7 @@
       "Q5": "Co się dzieje, gdy dostawca pada?",
       "A5": "{appName} routuje zapytania przez wielu dostawców z automatycznym failover. Jeśli jeden dostawca jest ograniczony lub padł, ponawiamy przezroczyście wobec następnego zdrowego upstream.",
       "Q6": "Czy mogę otrzymać zwrot?",
-      "A6": "Nieużyty kredyt prepaid podlega zwrotowi przez 7 dni od zakupu. Skontaktuj się z {supportEmail} w sprawie zwrotów.",
+      "A6": "Tak. Możesz dostać zwrot w ciągu 7 dni od płatności, jeśli wykorzystano najwyżej 20% kredytu. Napisz na {supportEmail}.",
       "Q7": "Czy mogę używać tego z SillyTavern, RisuAI lub innymi klientami czatu AI zgodnymi z OpenAI?",
       "A7": "Tak. Każdy plan działa jako niestandardowe źródło zgodne z OpenAI w dowolnym większym kliencie czatu z postaciami. SillyTavern, Janitor.AI, RisuAI i Chub mają każdy przewodnik konfiguracji w dokumentacji.",
       "Q8": "Jak długie mogą być moje rozmowy lub historia postaci?",
@@ -1550,7 +1550,8 @@
       "STEP": "Zacznij tutaj",
       "LABEL": "Płacisz za użycie",
       "DESC": "Dodaj kredyt, używaj dowolnego modelu.",
-      "FOOTNOTE": "Kredyt pay as you go nigdy nie wygasa."
+      "FOOTNOTE": "Kredyt pay as you go nigdy nie wygasa.",
+      "REFUND": "Zwrot w ciągu 7 dni, jeśli wykorzystano najwyżej 20% kredytu."
     },
     "BRIDGE": {
       "TITLE": "Używasz regularnie? Wykup subskrypcję i zyskaj więcej kredytu co miesiąc.",
@@ -2949,6 +2950,37 @@
       "GOTCHA_3": "Rozszerzenie {appName} dla SillyTavern nie działa w TauriTavern 2.5.1. Potrzebuje funkcji, która pojawiła się w SillyTavern 1.20, a ta wersja opiera się na 1.19.1. Zamiast tego użyj kroków powyżej.",
       "GOTCHA_4": "Nowa instalacja może wysyłać do 128 000 tokenów z każdą wiadomością. Aby to zmienić, dotknij ikony suwaków u góry (AI Response Configuration) i ustaw Context Size (tokens). Nasz przewodnik po SillyTavern wyjaśnia, jaki limit pozwala oszczędzić.",
       "GOTCHA_5": "Przechodzisz z SillyTavern? Otwórz Extensions, potem Data Migration i dotknij Import Data Archive, aby wczytać archiwum swoich danych z SillyTavern. Pliki o tej samej nazwie zostaną nadpisane."
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "Przewodnik konfiguracji DeepSeek Harness | {appName}",
+        "DESCRIPTION": "Podłącz DeepSeek Harness (dsh) do {appName} jako własne API modeli. Bazowy URL, klucz, ID modeli, darmowe modele i terminal, sprawdzone z wywołaniami narzędzi.",
+        "KEYWORDS": "DeepSeek Harness, dsh, konfiguracja DeepSeek Harness, własny dostawca DeepSeek Harness, klucz API dsh, {appName} DeepSeek Harness, agent do kodowania"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "Przewodnik konfiguracji DeepSeek Harness",
+      "SUBTITLE": "Dodaj {appName} jako własne API modeli w DeepSeek Harness i używaj dowolnego modelu czatu jako agenta do kodowania.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) to agent do kodowania od DeepSeek z otwartym kodem źródłowym. Działa na twoim komputerze z interfejsem w przeglądarce i przyjmuje każdy endpoint zgodny z OpenAI. To wciąż wersja zapoznawcza dla programistów, więc nazwy w menu mogą się zmienić.",
+      "STEP_1_TITLE": "Uruchom DeepSeek Harness",
+      "STEP_1_DESC": "Potrzebujesz Node.js 24.22.3 lub nowszej wersji 24 albo 26.13.1 i wyżej. Polecenie otwiera interfejs pod adresem http://127.0.0.1:3080. Przy pierwszym uruchomieniu kliknij Continue, a potem Configure later, bo klucz DeepSeek nie jest potrzebny.",
+      "STEP_2_TITLE": "Otwórz formularz dostawcy",
+      "STEP_2_DESC": "Otwórz Settings, a potem Models. Kliknij Add model provider i przełącz kartę na Custom model API.",
+      "STEP_3_TITLE": "Wypełnij formularz",
+      "STEP_3_DESC": "Użyj tych wartości. Provider ID nie da się później zmienić. Bazowy URL musi kończyć się na /v1.",
+      "STEP_4_TITLE": "Dodaj modele",
+      "STEP_4_DESC": "Kliknij Fetch available models. Pojawi się cała lista {appName} z zaznaczonymi wszystkimi modelami, więc najpierw kliknij Deselect all. Zaznacz wybrane modele, kliknij Update list, a potem Create provider. Okno kontekstu i limit odpowiedzi uzupełnią się same.",
+      "STEP_5_TITLE": "Wybierz obszar roboczy i model",
+      "STEP_5_DESC": "Kliknij Choose workspace i dodaj folder projektu. Potem wybierz model {appName} z listy modeli i wyślij pierwsze zadanie. Twój wybór staje się domyślny dla nowych sesji.",
+      "STEP_6_TITLE": "Opcjonalnie: ustawienia dla darmowych modeli",
+      "STEP_6_DESC": "Darmowe modele przyjmują tylko kilka zapytań na minutę, a jedno zadanie wysyła ich więcej. Pierwsze idzie już na tytuł sesji, więc odpowiedź może się urwać z błędem 429. Otwórz ~/.dsh/profiles/web/cordis.patch.yml, wstaw blok retryPolicy do swojego dostawcy, a dwie ostatnie linie na koniec pliku. Potem uruchom dsh ponownie. Teraz czeka, aż limit minie, i pracuje dalej, więc zadanie trwa kilka minut.",
+      "STEP_7_TITLE": "Opcjonalnie: praca w terminalu",
+      "STEP_7_DESC": "Tryb headless wykonuje jedno zadanie bez przeglądarki. Ma własny profil i nie widzi dostawcy ani klucza z interfejsu w przeglądarce. Utwórz dla niego ten plik.",
+      "STEP_8_TITLE": "Uruchom zadanie",
+      "STEP_8_DESC": "Uruchom to w folderze projektu. Klucz pochodzi ze zmiennej środowiskowej. Odpowiedź pojawi się w terminalu.",
+      "GOTCHA_1": "Przy modelach dodanych przez ciebie brakuje menu Effort. Edytuj dostawcę, otwórz Model options i włącz Reasoning levels. Bez tego model używa własnego ustawienia domyślnego.",
+      "GOTCHA_2": "Dodane modele przyjmują na początku tylko tekst. Dla modelu, który czyta obrazy, otwórz Model options i zaznacz Image w sekcji Input types.",
+      "GOTCHA_3": "Jeśli wpisujesz ID modelu ręcznie, ustaw też okno kontekstu. Inaczej DeepSeek Harness zakłada 1 milion tokenów i zbyt późno kompresuje długie sesje.",
+      "GOTCHA_4": "Wbudowane wyszukiwanie w sieci działa przez DeepSeek i wymaga klucza lub konta DeepSeek. Twój klucz {appName} go nie obejmuje."
     }
   },
   "FOOTER": {
@@ -3031,7 +3063,7 @@
       "KEYWORDS": "warunki usługi, warunki i postanowienia, warunki {appName}, warunki API AI"
     },
     "TITLE": "Warunki usługi",
-    "LAST_UPDATED": "Ostatnia aktualizacja: 20 października 2026",
+    "LAST_UPDATED": "Ostatnia aktualizacja: 24 grudnia 2026",
     "INTRO": "Niniejsze Warunki usługi (\"Warunki\") regulują twój dostęp do strony, usług API i wszelkich powiązanych usług {appName} (łącznie \"Usługi\") oraz korzystanie z nich. Uzyskując dostęp do Usług lub korzystając z nich, zgadzasz się być związany niniejszymi Warunkami.",
     "SERVICE_TITLE": "1. Przegląd usługi",
     "SERVICE_CONTENT": "{appName} działa jako agregator API modeli AI, umożliwiając użytkownikom dostęp do modeli AI trzecich stron przez ujednolicone API. Zastrzegamy sobie prawo do dodawania, modyfikowania lub usuwania dostępnych modeli i funkcji w dowolnym momencie.",
@@ -3042,8 +3074,8 @@
     "PAYMENT_TITLE": "4. Warunki płatności",
     "PAYMENT_CONTENT_INTRO": "Dostęp do Usług może wymagać zakupu kredytów lub subskrypcji planu.",
     "PAYMENT_CREDITS": "Kredyty: Kredyty są kupowane z góry i odejmowane podczas korzystania z Usług. Mogą obowiązywać minimalne i maksymalne kwoty zakupu.",
-    "PAYMENT_REFUNDS": "Zwroty: Uprawnienia do zwrotu i warunki są określane według naszego uznania. Opłaty platformy są bezzwrotne.",
-    "PAYMENT_EXPIRATION": "Wygaśnięcie: Kredyty mogą wygasnąć po okresie nieaktywności, jak określono w ustawieniach twojego konta lub naszych obecnych warunkach cenowych.",
+    "PAYMENT_REFUNDS": "Zwroty: Zwroty odbywają się zgodnie z naszą Polityką zwrotów. Możesz o niego poprosić w ciągu 7 dni od płatności, jeśli wykorzystano najwyżej 20% zakupu. Nie narusza to twoich praw ustawowych.",
+    "PAYMENT_EXPIRATION": "Wygaśnięcie: Kredyty przedpłacone nie wygasają. Kredyt z planu odnawia się co tydzień, a niewykorzystany kredyt z planu nie przechodzi dalej.",
     "USER_CONTENT_TITLE": "5. Treści i dane użytkownika",
     "USER_CONTENT_CONTENT": "Zachowujesz własność treści, które przesyłasz przez Usługi (\"Treści użytkownika\"). Własność wyników wygenerowanych przez AI zależy od warunków konkretnego użytego modelu AI. Nie używamy twoich Treści użytkownika do trenowania modeli AI. Udzielasz nam ograniczonej licencji na przetwarzanie twoich Treści użytkownika wyłącznie w celu świadczenia Usług.",
     "THIRD_COUNTRIES_TITLE": "6. Dostawcy w państwach trzecich i przekazywanie danych",

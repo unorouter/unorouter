@@ -12,7 +12,7 @@ import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { useSubscriptionPlansQuery } from "@/hooks/billing/subscription-hook";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
 import { PERIOD_WORD_KEYS } from "@/lib/api/subscription";
 import { type TranslationKey } from "@/lib/config/constants";
@@ -268,6 +268,11 @@ export function Pricing() {
             )}
             <p className="mt-3 text-center font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
               {t("PRICING.TOPUP.FOOTNOTE")}
+            </p>
+            <p className="mt-1 text-center font-mono text-[10px] text-muted-foreground">
+              <Link href="/refund" className="underline underline-offset-2">
+                {t("PRICING.TOPUP.REFUND")}
+              </Link>
             </p>
             {env.discordUrl && (
               <a

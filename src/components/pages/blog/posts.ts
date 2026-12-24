@@ -216,6 +216,7 @@ const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
     "free-deepseek-api-key",
     "one-api-key-for-claude-code-and-roleplay",
   ],
+  "deepseek-harness": ["free-deepseek-api-key"],
   "kilo-code": ["free-deepseek-api-key"],
   cline: ["free-deepseek-api-key"],
   "roo-code": ["free-deepseek-api-key"],

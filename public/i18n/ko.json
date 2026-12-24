@@ -1533,7 +1533,7 @@
       "Q5": "공급자가 실패하면 어떻게 되나요?",
       "A5": "{appName}은 자동 페일오버로 여러 공급자에 걸쳐 요청을 라우팅합니다. 한 공급자가 속도 제한되거나 다운되면 다음 정상 업스트림에 투명하게 재시도합니다.",
       "Q6": "환불 받을 수 있나요?",
-      "A6": "사용하지 않은 선불 크레딧은 구매 후 7일 동안 환불 가능합니다. 환불 요청은 {supportEmail}로 문의하세요.",
+      "A6": "네. 크레딧을 20% 이하로 사용했다면 결제 후 7일 이내에 환불받을 수 있습니다. {supportEmail}로 이메일을 보내 주세요.",
       "Q7": "SillyTavern, RisuAI 또는 다른 OpenAI 호환 AI 채팅 클라이언트와 함께 사용할 수 있나요?",
       "A7": "네. 모든 요금제는 주요 캐릭터 채팅 클라이언트에서 커스텀 OpenAI 호환 소스로 작동합니다. SillyTavern, Janitor.AI, RisuAI, Chub 각각 문서에 설정 가이드가 있습니다.",
       "Q8": "대화 또는 캐릭터 히스토리는 얼마나 길 수 있나요?",
@@ -1550,7 +1550,8 @@
       "STEP": "여기서 시작",
       "LABEL": "사용한 만큼 결제",
       "DESC": "크레딧을 추가하고 어떤 모델이든 사용하세요.",
-      "FOOTNOTE": "종량제 크레딧은 만료되지 않습니다."
+      "FOOTNOTE": "종량제 크레딧은 만료되지 않습니다.",
+      "REFUND": "크레딧을 20% 이하로 사용했다면 7일 이내에 환불됩니다."
     },
     "BRIDGE": {
       "TITLE": "자주 쓰시나요? 구독하면 매달 더 많은 크레딧을 받습니다.",
@@ -2949,6 +2950,37 @@
       "GOTCHA_3": "SillyTavern용 {appName} 확장은 TauriTavern 2.5.1에서 작동하지 않습니다. SillyTavern 1.20에 추가된 기능이 필요한데, 이 버전은 1.19.1을 기반으로 합니다. 대신 위의 단계를 따르세요.",
       "GOTCHA_4": "새로 설치한 상태에서는 메시지마다 최대 128,000 토큰을 보낼 수 있습니다. 바꾸려면 위쪽의 슬라이더 아이콘(AI Response Configuration / AI 응답 구성)을 누르고 Context Size (tokens) / 컨텍스트 크기 (토큰) 값을 조정하세요. 어떤 한도가 비용을 아끼는지는 SillyTavern 가이드에서 설명합니다.",
       "GOTCHA_5": "SillyTavern에서 옮겨 오시나요? Extensions / 확장 메뉴를 열고 Data Migration 항목에서 Import Data Archive 버튼을 눌러 SillyTavern 데이터 압축 파일을 불러오세요. 이름이 같은 파일은 덮어씁니다."
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "DeepSeek Harness 설정 가이드 | {appName}",
+        "DESCRIPTION": "DeepSeek Harness(dsh)를 커스텀 모델 API로 {appName}에 연결하세요. 기본 URL, 키, 모델 ID, 무료 모델, 명령줄 사용법까지 도구 호출로 확인했습니다.",
+        "KEYWORDS": "DeepSeek Harness, dsh, DeepSeek Harness 설정, DeepSeek Harness 커스텀 제공자, dsh API 키, {appName} DeepSeek Harness, 코딩 에이전트"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "DeepSeek Harness 설정 가이드",
+      "SUBTITLE": "{appName}을 DeepSeek Harness의 커스텀 모델 API로 추가하고 원하는 채팅 모델을 코딩 에이전트로 쓰세요.",
+      "OVERVIEW_DESC": "DeepSeek Harness(dsh)는 DeepSeek의 오픈소스 코딩 에이전트입니다. 내 컴퓨터에서 실행되고 브라우저의 웹 화면으로 조작하며, OpenAI 호환 엔드포인트라면 무엇이든 쓸 수 있습니다. 아직 개발자 프리뷰라 메뉴 이름이 바뀔 수 있습니다.",
+      "STEP_1_TITLE": "DeepSeek Harness 시작",
+      "STEP_1_DESC": "Node.js 24.22.3 이상의 24 버전이나 26.13.1 이상이 필요합니다. 명령을 실행하면 http://127.0.0.1:3080 에서 웹 화면이 열립니다. 처음 시작할 때 Continue, 이어서 Configure later를 클릭하세요. DeepSeek 키는 필요 없습니다.",
+      "STEP_2_TITLE": "제공자 양식 열기",
+      "STEP_2_DESC": "Settings를 열고 Models로 이동하세요. Add model provider를 클릭하고 카드를 Custom model API로 바꾸세요.",
+      "STEP_3_TITLE": "양식 채우기",
+      "STEP_3_DESC": "아래 값을 사용하세요. Provider ID는 나중에 바꿀 수 없습니다. 기본 URL은 /v1로 끝나야 합니다.",
+      "STEP_4_TITLE": "모델 추가",
+      "STEP_4_DESC": "Fetch available models를 클릭하세요. {appName} 전체 목록이 모두 선택된 상태로 나오니 먼저 Deselect all을 클릭하세요. 원하는 모델을 선택하고 Update list, 이어서 Create provider를 클릭하세요. 컨텍스트 창과 출력 한도는 자동으로 채워집니다.",
+      "STEP_5_TITLE": "작업 공간과 모델 선택",
+      "STEP_5_DESC": "Choose workspace를 클릭하고 프로젝트 폴더를 추가하세요. 그런 다음 모델 선택기에서 {appName} 모델을 고르고 첫 작업을 보내세요. 고른 모델이 새 세션의 기본값이 됩니다.",
+      "STEP_6_TITLE": "선택 사항: 무료 모델용 설정",
+      "STEP_6_DESC": "무료 모델은 분당 몇 번만 요청할 수 있는데, 작업 하나가 요청을 여러 번 보냅니다. 첫 요청은 세션 제목에 쓰이므로 답변이 429 오류로 멈출 수 있습니다. ~/.dsh/profiles/web/cordis.patch.yml을 열어 retryPolicy 블록은 제공자 안에, 마지막 두 줄은 파일 끝에 넣으세요. 그다음 dsh를 다시 시작하세요. 이제 제한이 풀릴 때까지 기다렸다가 계속하므로 작업 하나에 몇 분이 걸립니다.",
+      "STEP_7_TITLE": "선택 사항: 명령줄에서 사용",
+      "STEP_7_DESC": "headless 모드는 브라우저 없이 작업 하나를 실행합니다. 별도 프로필을 쓰기 때문에 웹 화면에 등록한 제공자와 키를 보지 못합니다. 이 파일을 만드세요.",
+      "STEP_8_TITLE": "작업 실행",
+      "STEP_8_DESC": "프로젝트 폴더에서 실행하세요. 키는 환경 변수에서 읽습니다. 답변은 터미널에 표시됩니다.",
+      "GOTCHA_1": "직접 추가한 모델에는 Effort 메뉴가 없습니다. 제공자를 편집하고 Model options를 열어 Reasoning levels를 켜세요. 켜지 않으면 모델이 자체 기본값을 씁니다.",
+      "GOTCHA_2": "추가한 모델은 처음에 텍스트만 받습니다. 이미지를 읽는 모델이라면 Model options를 열고 Input types에서 Image를 선택하세요.",
+      "GOTCHA_3": "모델 ID를 직접 입력했다면 컨텍스트 창도 설정하세요. 설정하지 않으면 DeepSeek Harness가 100만 토큰으로 간주해 긴 세션을 너무 늦게 압축합니다.",
+      "GOTCHA_4": "내장 웹 검색은 DeepSeek를 거치며 DeepSeek 키나 계정이 필요합니다. {appName} 키로는 쓸 수 없습니다."
     }
   },
   "FOOTER": {
@@ -3031,7 +3063,7 @@
       "KEYWORDS": "서비스 약관, 이용 약관, {appName} 약관, AI API 약관"
     },
     "TITLE": "서비스 약관",
-    "LAST_UPDATED": "최종 업데이트: 2026년 10월 20일",
+    "LAST_UPDATED": "최종 업데이트: 2026년 12월 24일",
     "INTRO": "본 서비스 약관 (\"약관\")은 {appName}의 웹사이트, API 서비스 및 모든 관련 서비스 (총칭 \"서비스\")에 대한 귀하의 액세스 및 사용을 규율합니다. 서비스에 액세스하거나 사용함으로써 귀하는 본 약관에 구속됨에 동의합니다.",
     "SERVICE_TITLE": "1. 서비스 개요",
     "SERVICE_CONTENT": "{appName}은 AI 모델 API 통합기로 운영되어 사용자가 통합 API를 통해 제3자 AI 모델에 액세스할 수 있도록 합니다. 당사는 언제든지 사용 가능한 모델과 기능을 추가, 수정 또는 제거할 권리를 보유합니다.",
@@ -3042,8 +3074,8 @@
     "PAYMENT_TITLE": "4. 결제 조건",
     "PAYMENT_CONTENT_INTRO": "서비스 액세스에는 크레딧 구매 또는 플랜 구독이 필요할 수 있습니다.",
     "PAYMENT_CREDITS": "크레딧: 크레딧은 사전에 구매되며 서비스를 사용함에 따라 차감됩니다. 최소 및 최대 구매 금액이 적용될 수 있습니다.",
-    "PAYMENT_REFUNDS": "환불: 환불 자격과 조건은 당사의 재량으로 결정됩니다. 플랫폼 수수료는 환불되지 않습니다.",
-    "PAYMENT_EXPIRATION": "만료: 크레딧은 계정 설정 또는 현재 가격 조건에 명시된 비활성 기간 후 만료될 수 있습니다.",
+    "PAYMENT_REFUNDS": "환불: 환불은 당사의 환불 정책을 따릅니다. 구매분을 20% 이하로 사용한 경우 결제 후 7일 이내에 환불을 요청할 수 있습니다. 귀하의 법적 권리에는 영향을 주지 않습니다.",
+    "PAYMENT_EXPIRATION": "만료: 선불 크레딧은 만료되지 않습니다. 플랜 크레딧은 매주 초기화되며 사용하지 않은 플랜 크레딧은 이월되지 않습니다.",
     "USER_CONTENT_TITLE": "5. 사용자 콘텐츠 및 데이터",
     "USER_CONTENT_CONTENT": "귀하는 서비스를 통해 제출하는 콘텐츠 (\"사용자 콘텐츠\")의 소유권을 유지합니다. AI 생성 출력의 소유권은 사용된 특정 AI 모델의 약관에 따라 다릅니다. 당사는 AI 모델을 훈련하는 데 사용자 콘텐츠를 사용하지 않습니다. 귀하는 서비스 제공 목적으로만 사용자 콘텐츠를 처리할 수 있는 제한된 라이선스를 당사에 부여합니다.",
     "THIRD_COUNTRIES_TITLE": "6. 제3국 제공자와 데이터 이전",

@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -226,6 +227,11 @@ export function TopUpSection() {
           </p>
         </div>
       )}
+      <p className="text-xs text-muted-foreground">
+        <Link href="/refund" className="underline underline-offset-2">
+          {t("PRICING.TOPUP.REFUND")}
+        </Link>
+      </p>
     </div>
   );
 }

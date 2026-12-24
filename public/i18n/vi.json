@@ -1533,7 +1533,7 @@
       "Q5": "Điều gì xảy ra nếu nhà cung cấp bị lỗi?",
       "A5": "{appName} định tuyến yêu cầu qua nhiều nhà cung cấp với tự động chuyển đổi dự phòng. Nếu một bên bị giới hạn tốc độ hoặc ngừng hoạt động, chúng tôi tự động thử lại với upstream khỏe mạnh tiếp theo một cách minh bạch.",
       "Q6": "Tôi có được hoàn tiền không?",
-      "A6": "Tín dụng trả trước chưa dùng có thể hoàn tiền trong vòng 7 ngày kể từ khi mua. Liên hệ {supportEmail} cho yêu cầu hoàn tiền.",
+      "A6": "Có. Bạn có thể được hoàn tiền trong vòng 7 ngày kể từ khi thanh toán nếu đã dùng không quá 20% tín dụng. Hãy viết tới {supportEmail}.",
       "Q7": "Tôi có thể dùng cái này với SillyTavern, RisuAI hoặc các ứng dụng chat AI tương thích OpenAI khác không?",
       "A7": "Có. Mọi gói đều hoạt động như một nguồn tùy chỉnh tương thích OpenAI trong bất kỳ ứng dụng chat nhân vật lớn nào. SillyTavern, Janitor.AI, RisuAI và Chub mỗi cái đều có một hướng dẫn thiết lập trong tài liệu.",
       "Q8": "Cuộc trò chuyện hoặc lịch sử nhân vật có thể dài đến đâu?",
@@ -1550,7 +1550,8 @@
       "STEP": "Bắt đầu ở đây",
       "LABEL": "Trả theo dùng",
       "DESC": "Thêm tín dụng, dùng mọi mô hình.",
-      "FOOTNOTE": "Tín dụng trả theo mức dùng không bao giờ hết hạn."
+      "FOOTNOTE": "Tín dụng trả theo mức dùng không bao giờ hết hạn.",
+      "REFUND": "Hoàn tiền trong 7 ngày nếu bạn dùng không quá 20% tín dụng."
     },
     "BRIDGE": {
       "TITLE": "Dùng thường xuyên? Đăng ký để nhận thêm tín dụng mỗi tháng.",
@@ -2949,6 +2950,37 @@
       "GOTCHA_3": "Tiện ích {appName} dành cho SillyTavern không hoạt động trong TauriTavern 2.5.1. Tiện ích cần một tính năng có từ SillyTavern 1.20, còn phiên bản này dựa trên 1.19.1. Hãy dùng các bước ở trên.",
       "GOTCHA_4": "Bản cài mới có thể gửi tới 128.000 token với mỗi tin nhắn. Để thay đổi, chạm biểu tượng thanh trượt ở trên cùng (AI Response Configuration / Setting Phản hồi của AI) và chỉnh Context Size (tokens) / Kích thước context (token). Hướng dẫn SillyTavern của chúng tôi giải thích giới hạn nào giúp tiết kiệm.",
       "GOTCHA_5": "Bạn chuyển từ SillyTavern sang? Mở Extensions / Tiện ích, rồi Data Migration, và chạm Import Data Archive để nạp tệp nén chứa dữ liệu SillyTavern của bạn. Các tệp trùng tên sẽ bị ghi đè."
+    },
+    "DEEPSEEK_HARNESS": {
+      "META": {
+        "TITLE": "Hướng dẫn cài đặt DeepSeek Harness | {appName}",
+        "DESCRIPTION": "Kết nối DeepSeek Harness (dsh) với {appName} dưới dạng API mô hình tùy chỉnh. URL cơ sở, khóa, ID mô hình, mô hình miễn phí và chế độ dòng lệnh.",
+        "KEYWORDS": "DeepSeek Harness, dsh, cài đặt DeepSeek Harness, nhà cung cấp tùy chỉnh DeepSeek Harness, khóa API dsh, {appName} DeepSeek Harness, tác nhân lập trình"
+      },
+      "BADGE": "DeepSeek Harness",
+      "TITLE": "Hướng dẫn cài đặt DeepSeek Harness",
+      "SUBTITLE": "Thêm {appName} làm API mô hình tùy chỉnh trong DeepSeek Harness và dùng mô hình chat bất kỳ làm tác nhân lập trình.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) là tác nhân lập trình mã nguồn mở của DeepSeek. Nó chạy trên máy của bạn với giao diện web trong trình duyệt và nhận mọi endpoint tương thích OpenAI. Đây vẫn là bản xem trước cho nhà phát triển, nên tên trong menu có thể thay đổi.",
+      "STEP_1_TITLE": "Khởi động DeepSeek Harness",
+      "STEP_1_DESC": "Bạn cần Node.js 24.22.3 hoặc bản 24 mới hơn, hoặc từ 26.13.1 trở lên. Lệnh này mở giao diện web tại http://127.0.0.1:3080. Ở lần chạy đầu, bấm Continue rồi Configure later, vì bạn không cần khóa DeepSeek.",
+      "STEP_2_TITLE": "Mở biểu mẫu nhà cung cấp",
+      "STEP_2_DESC": "Mở Settings, rồi Models. Bấm Add model provider và chuyển thẻ sang Custom model API.",
+      "STEP_3_TITLE": "Điền biểu mẫu",
+      "STEP_3_DESC": "Dùng các giá trị này. Provider ID không thể đổi về sau. URL cơ sở phải kết thúc bằng /v1.",
+      "STEP_4_TITLE": "Thêm mô hình",
+      "STEP_4_DESC": "Bấm Fetch available models. Toàn bộ danh sách {appName} hiện ra với mọi mô hình đã được chọn, nên hãy bấm Deselect all trước. Chọn các mô hình bạn muốn, bấm Update list rồi Create provider. Cửa sổ ngữ cảnh và giới hạn đầu ra được điền sẵn.",
+      "STEP_5_TITLE": "Chọn không gian làm việc và mô hình",
+      "STEP_5_DESC": "Bấm Choose workspace và thêm thư mục dự án. Sau đó chọn một mô hình {appName} trong bộ chọn mô hình và gửi tác vụ đầu tiên. Lựa chọn của bạn trở thành mặc định cho phiên mới.",
+      "STEP_6_TITLE": "Tùy chọn: chỉnh cho mô hình miễn phí",
+      "STEP_6_DESC": "Mô hình miễn phí chỉ cho vài yêu cầu mỗi phút, còn một tác vụ gửi nhiều yêu cầu. Yêu cầu đầu tiên đã dùng để đặt tiêu đề phiên, nên câu trả lời có thể dừng với lỗi 429. Mở ~/.dsh/profiles/web/cordis.patch.yml, đặt khối retryPolicy vào trong nhà cung cấp của bạn và hai dòng cuối vào cuối tệp. Sau đó khởi động lại dsh. Giờ nó chờ hết giới hạn rồi tiếp tục, nên một tác vụ mất vài phút.",
+      "STEP_7_TITLE": "Tùy chọn: dùng từ dòng lệnh",
+      "STEP_7_DESC": "Chế độ headless chạy một tác vụ mà không cần trình duyệt. Nó có hồ sơ riêng và không thấy nhà cung cấp hay khóa trong giao diện web. Hãy tạo tệp này cho nó.",
+      "STEP_8_TITLE": "Chạy một tác vụ",
+      "STEP_8_DESC": "Chạy lệnh này trong thư mục dự án. Khóa được lấy từ biến môi trường. Câu trả lời hiện trong terminal.",
+      "GOTCHA_1": "Mô hình bạn tự thêm không có menu Effort. Sửa nhà cung cấp, mở Model options và bật Reasoning levels. Nếu không, mô hình dùng mặc định của chính nó.",
+      "GOTCHA_2": "Mô hình mới thêm lúc đầu chỉ nhận văn bản. Với mô hình đọc được ảnh, mở Model options và chọn Image trong Input types.",
+      "GOTCHA_3": "Nếu bạn tự gõ ID mô hình, hãy đặt cả cửa sổ ngữ cảnh. Nếu không, DeepSeek Harness coi là 1 triệu token và nén phiên dài quá muộn.",
+      "GOTCHA_4": "Tìm kiếm web tích hợp chạy qua DeepSeek và cần khóa hoặc tài khoản DeepSeek. Khóa {appName} của bạn không dùng được cho phần này."
     }
   },
   "FOOTER": {
@@ -3031,7 +3063,7 @@
       "KEYWORDS": "điều khoản dịch vụ, điều khoản và điều kiện, điều khoản {appName}, điều khoản API AI"
     },
     "TITLE": "Điều khoản dịch vụ",
-    "LAST_UPDATED": "Cập nhật gần nhất: 20 tháng 10, 2026",
+    "LAST_UPDATED": "Cập nhật gần nhất: 24 tháng 12, 2026",
     "INTRO": "Các Điều khoản dịch vụ này (\"Điều khoản\") điều chỉnh quyền truy cập và việc sử dụng website, dịch vụ API và mọi dịch vụ liên quan của {appName} (gọi chung là \"Dịch vụ\"). Bằng cách truy cập hoặc sử dụng Dịch vụ, bạn đồng ý ràng buộc với các Điều khoản này.",
     "SERVICE_TITLE": "1. Tổng quan dịch vụ",
     "SERVICE_CONTENT": "{appName} hoạt động như một nhà tổng hợp API mô hình AI, cho phép người dùng truy cập các mô hình AI của bên thứ ba qua một API hợp nhất. Chúng tôi giữ quyền bổ sung, sửa đổi hoặc loại bỏ các mô hình và tính năng khả dụng bất cứ lúc nào.",
@@ -3042,8 +3074,8 @@
     "PAYMENT_TITLE": "4. Điều khoản thanh toán",
     "PAYMENT_CONTENT_INTRO": "Quyền truy cập Dịch vụ có thể yêu cầu mua tín dụng hoặc đăng ký một gói.",
     "PAYMENT_CREDITS": "Tín dụng: Tín dụng được mua trước và khấu trừ khi bạn sử dụng Dịch vụ. Có thể áp dụng mức mua tối thiểu và tối đa.",
-    "PAYMENT_REFUNDS": "Hoàn tiền: Điều kiện hoàn tiền do chúng tôi quyết định. Phí nền tảng không được hoàn lại.",
-    "PAYMENT_EXPIRATION": "Hết hạn: Tín dụng có thể hết hạn sau một khoảng thời gian không hoạt động như quy định trong cài đặt tài khoản hoặc điều khoản giá hiện hành.",
+    "PAYMENT_REFUNDS": "Hoàn tiền: Việc hoàn tiền tuân theo Chính sách hoàn tiền của chúng tôi. Bạn có thể yêu cầu trong vòng 7 ngày kể từ khi thanh toán nếu đã dùng không quá 20% giao dịch mua. Các quyền theo luật định của bạn không bị ảnh hưởng.",
+    "PAYMENT_EXPIRATION": "Hết hạn: Tín dụng trả trước không hết hạn. Tín dụng của gói được làm mới mỗi tuần và phần chưa dùng không được chuyển tiếp.",
     "USER_CONTENT_TITLE": "5. Nội dung và dữ liệu người dùng",
     "USER_CONTENT_CONTENT": "Bạn giữ quyền sở hữu nội dung bạn gửi qua Dịch vụ (\"Nội dung người dùng\"). Quyền sở hữu đầu ra do AI tạo phụ thuộc vào điều khoản của mô hình AI cụ thể được sử dụng. Chúng tôi không dùng Nội dung người dùng để huấn luyện mô hình AI. Bạn cấp cho chúng tôi giấy phép giới hạn để xử lý Nội dung người dùng của bạn chỉ nhằm mục đích cung cấp Dịch vụ.",
     "THIRD_COUNTRIES_TITLE": "6. Nhà cung cấp tại nước thứ ba và chuyển dữ liệu",

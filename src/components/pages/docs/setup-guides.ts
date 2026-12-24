@@ -107,6 +107,7 @@ function guideColor(c: string): IntegrationColor {
 
 const FREE_GUIDE_MODEL = "glm-5.3-flash:free";
 const PAID_GUIDE_MODEL = "claude-sonnet-5-5";
+const HARNESS_GUIDE_MODEL = "deepseek-v4.1-flash";
 const GUIDE_MODEL_IDS = `${FREE_GUIDE_MODEL}
 ${PAID_GUIDE_MODEL}`;
 
@@ -1976,6 +1977,137 @@ __FREE_MODEL_KEYS__
       "DOCS.OPENCODE.GOTCHA_2",
       "DOCS.OPENCODE.GOTCHA_3",
       "DOCS.OPENCODE.GOTCHA_4",
+    ],
+  },
+  {
+    slug: "deepseek-harness",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "deepseek-harness" },
+    },
+    i18nPrefix: "DOCS.DEEPSEEK_HARNESS",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.DEEPSEEK_HARNESS.TITLE",
+    subtitleKey: "DOCS.DEEPSEEK_HARNESS.SUBTITLE",
+    badgeKey: "DOCS.DEEPSEEK_HARNESS.BADGE",
+    iconKey: "deepseek-harness",
+    color: guideColor("blue"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+      images: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.DEEPSEEK_HARNESS.STEP_1_TITLE",
+        bodyKey: "DOCS.DEEPSEEK_HARNESS.STEP_1_DESC",
+        code: { lang: "bash", value: "npx @deepseek-ai/dsh web" },
+      },
+      {
+        titleKey: "DOCS.DEEPSEEK_HARNESS.STEP_2_TITLE",
+        bodyKey: "DOCS.DEEPSEEK_HARNESS.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.DEEPSEEK_HARNESS.STEP_3_TITLE",
+        bodyKey: "DOCS.DEEPSEEK_HARNESS.STEP_3_DESC",
+        code: {
+          lang: "text",
+          value: `Provider ID: ${env.appName.toLowerCase()}
+Display name: ${env.appName}
+API protocol: OpenAI Chat Completions
+Base URL: ${env.apiUrl}/v1
+API key: YOUR_API_KEY`,
+        },
+      },
+      {
+        titleKey: "DOCS.DEEPSEEK_HARNESS.STEP_4_TITLE",
+        bodyKey: "DOCS.DEEPSEEK_HARNESS.STEP_4_DESC",
+        code: {
+          lang: "text",
+          value: `${HARNESS_GUIDE_MODEL}
+${FREE_GUIDE_MODEL}`,
+        },
+      },
+      {
+        titleKey: "DOCS.DEEPSEEK_HARNESS.STEP_5_TITLE",
+        bodyKey: "DOCS.DEEPSEEK_HARNESS.STEP_5_DESC",
+      },
+      {
+        titleKey: "DOCS.DEEPSEEK_HARNESS.STEP_6_TITLE",
+        bodyKey: "DOCS.DEEPSEEK_HARNESS.STEP_6_DESC",
+        code: {
+          lang: "yaml",
+          value: `# ~/.dsh/profiles/web/cordis.patch.yml
+- id: llm-pi-ai
+  config:
+    providers:
+      ${env.appName.toLowerCase()}:
+        # keep the lines that are already here
+        retryPolicy:
+          mode: normal
+          maxRetries: 10
+          backoff:
+            maxDelayMs: 90000
+
+- id: session-title-llm
+  disabled: true`,
+        },
+      },
+      {
+        titleKey: "DOCS.DEEPSEEK_HARNESS.STEP_7_TITLE",
+        bodyKey: "DOCS.DEEPSEEK_HARNESS.STEP_7_DESC",
+        code: {
+          lang: "yaml",
+          value: `# ~/.dsh/profiles/headless/cordis.patch.yml
+- id: llm-pi-ai
+  config:
+    providers:
+      ${env.appName.toLowerCase()}:
+        displayName: ${env.appName}
+        apiKeyEnv: UNOROUTER_API_KEY
+        api: openai-completions
+        baseURL: ${env.apiUrl}/v1
+        models:
+          - id: ${HARNESS_GUIDE_MODEL}
+            contextWindow: 1000000
+
+- id: agent-default-model
+  config:
+    provider: ${env.appName.toLowerCase()}
+    model: ${HARNESS_GUIDE_MODEL}`,
+        },
+      },
+      {
+        titleKey: "DOCS.DEEPSEEK_HARNESS.STEP_8_TITLE",
+        bodyKey: "DOCS.DEEPSEEK_HARNESS.STEP_8_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:UNOROUTER_API_KEY="YOUR_API_KEY"
+npx @deepseek-ai/dsh headless "Summarize this repository"`,
+          },
+          macos: {
+            lang: "bash",
+            value: `export UNOROUTER_API_KEY="YOUR_API_KEY"
+npx @deepseek-ai/dsh headless "Summarize this repository"`,
+          },
+          linux: {
+            lang: "bash",
+            value: `export UNOROUTER_API_KEY="YOUR_API_KEY"
+npx @deepseek-ai/dsh headless "Summarize this repository"`,
+          },
+        },
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.DEEPSEEK_HARNESS.GOTCHA_1",
+      "DOCS.DEEPSEEK_HARNESS.GOTCHA_2",
+      "DOCS.DEEPSEEK_HARNESS.GOTCHA_3",
+      "DOCS.DEEPSEEK_HARNESS.GOTCHA_4",
     ],
   },
   {

@@ -15,7 +15,7 @@ import {
   useTermsAcceptanceQuery,
 } from "@/hooks/auth/terms-acceptance-hook";
 import { Link } from "@/i18n/navigation";
-import { TERMS_VERSION } from "@/i18n/terms-version";
+import { TERMS_REACCEPT_VERSION, TERMS_VERSION } from "@/i18n/terms-version";
 import { useLocale, useTranslations } from "next-intl";
 
 // Blocks the signed-in app until the current terms version is accepted. Only
@@ -30,7 +30,9 @@ export function TermsAcceptanceGate() {
 
   // Versions are dates, so text order is time order.
   const outdated =
-    !!user && !!query.data && (query.data.version ?? "") < TERMS_VERSION;
+    !!user &&
+    !!query.data &&
+    (query.data.version ?? "") < TERMS_REACCEPT_VERSION;
   if (!outdated) return null;
 
   const title = t("AUTH.TERMS_UPDATE.TITLE");
