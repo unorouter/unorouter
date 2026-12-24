@@ -57,6 +57,20 @@ export interface SetupGuide {
   };
   /** Short definition shown above the overview, also emitted as FAQ schema. */
   definition?: { titleKey: TranslationKey; bodyKey: TranslationKey };
+  /** Measured picks for this client, refreshed by hand with the month in measuredKey. */
+  picks?: {
+    titleKey: TranslationKey;
+    measuredKey: TranslationKey;
+    columnKeys: TranslationKey[];
+    rows: {
+      useKey: TranslationKey;
+      model: string;
+      usdPer100: number;
+      seconds: number;
+      successPct: number;
+    }[];
+    adviceKeys: TranslationKey[];
+  };
   gotchaKeys?: TranslationKey[];
   errors?: {
     titleKey: TranslationKey;
@@ -928,6 +942,67 @@ Function Call Type: Tool Call`,
             value: "cd ~/SillyTavern\ngit pull --rebase --autostash",
           },
         },
+      ],
+    },
+    picks: {
+      titleKey: "DOCS.SILLYTAVERN.PICK.TITLE",
+      measuredKey: "DOCS.SILLYTAVERN.PICK.MEASURED",
+      columnKeys: [
+        "DOCS.SILLYTAVERN.PICK.COL_USE",
+        "DOCS.SILLYTAVERN.PICK.COL_MODEL",
+        "DOCS.SILLYTAVERN.PICK.COL_COST",
+        "DOCS.SILLYTAVERN.PICK.COL_TIME",
+        "DOCS.SILLYTAVERN.PICK.COL_SUCCESS",
+      ],
+      rows: [
+        {
+          useKey: "DOCS.SILLYTAVERN.PICK.USE_EVERYDAY",
+          model: "glm-5.3-flash",
+          usdPer100: 0.04,
+          seconds: 41,
+          successPct: 98,
+        },
+        {
+          useKey: "DOCS.SILLYTAVERN.PICK.USE_QUICK",
+          model: "glm-5.4",
+          usdPer100: 0.2,
+          seconds: 12,
+          successPct: 99,
+        },
+        {
+          useKey: "DOCS.SILLYTAVERN.PICK.USE_BIG",
+          model: "gemini-4-argon",
+          usdPer100: 2.6,
+          seconds: 48,
+          successPct: 92,
+        },
+        {
+          useKey: "DOCS.SILLYTAVERN.PICK.USE_STEADY",
+          model: "gemini-4-hydrogen",
+          usdPer100: 1.2,
+          seconds: 40,
+          successPct: 99,
+        },
+        {
+          useKey: "DOCS.SILLYTAVERN.PICK.USE_FREE",
+          model: "gemini-3.6-flash:free",
+          usdPer100: 0,
+          seconds: 11,
+          successPct: 88,
+        },
+        {
+          useKey: "DOCS.SILLYTAVERN.PICK.USE_FREE_FAST",
+          model: "k2-horizon:free",
+          usdPer100: 0,
+          seconds: 4,
+          successPct: 95,
+        },
+      ],
+      adviceKeys: [
+        "DOCS.SILLYTAVERN.PICK.START",
+        "DOCS.SILLYTAVERN.PICK.SCENES",
+        "DOCS.SILLYTAVERN.PICK.CONTEXT",
+        "DOCS.SILLYTAVERN.PICK.FREE_LIMIT",
       ],
     },
     gotchaKeys: [

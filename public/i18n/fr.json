@@ -1982,6 +1982,25 @@
         "STEP_2_DESC": "Ouvrez API Connections et réglez API sur Chat Completion. Dans le menu déroulant Chat Completion Source, choisissez {appName} dans le groupe Custom Providers.",
         "STEP_3_TITLE": "Coller votre clé et se connecter",
         "STEP_3_DESC": "Collez votre clé API, qui commence par sk-, cliquez sur Connect et choisissez un modèle. free-auto est présélectionné et envoie chaque message au modèle gratuit qui a de la place à ce moment."
+      },
+      "PICK": {
+        "TITLE": "Quel modèle choisir ?",
+        "MEASURED": "Mesuré sur des chats SillyTavern en décembre 2026. Les coûts valent pour des chats de 12 000 à 30 000 tokens.",
+        "COL_USE": "Idéal pour",
+        "COL_MODEL": "Modèle",
+        "COL_COST": "100 messages",
+        "COL_TIME": "Temps de réponse",
+        "COL_SUCCESS": "Réussite",
+        "USE_EVERYDAY": "Chats de tous les jours",
+        "USE_QUICK": "Réponses rapides",
+        "USE_BIG": "Grandes scènes",
+        "USE_STEADY": "Grandes scènes, plus stable",
+        "USE_FREE": "Gratuit",
+        "USE_FREE_FAST": "Gratuit, le plus rapide",
+        "START": "Commencez par glm-5.3-flash. Il ne coûte presque rien et n'échoue presque jamais, mais une réponse prend environ 40 secondes. Si cela vous agace, glm-5.4 répond en 12 secondes environ.",
+        "SCENES": "Pour les scènes qui comptent, essayez gemini-4-argon. Il coûte environ 3 centimes de dollar par message et à peu près une requête sur treize échoue, alors gardez un second modèle sous la main. Gemini 4 Hydrogen coûte moins de la moitié et se montre bien plus stable.",
+        "CONTEXT": "SillyTavern renvoie tout le chat à chaque message, c'est donc le curseur de taille du contexte qui décide de ce que vous payez. Réglez-le vers 20 000 avant d'accuser le modèle.",
+        "FREE_LIMIT": "Les modèles gratuits acceptent chacun environ une requête par minute. Un swipe compte comme une requête : en cas d'erreur 429, attendez un instant ou passez à un autre modèle gratuit."
       }
     },
     "JANITOR_AI": {

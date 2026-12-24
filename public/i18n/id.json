@@ -1982,6 +1982,25 @@
         "STEP_2_DESC": "Buka API Connections dan atur API ke Chat Completion. Di dropdown Chat Completion Source, pilih {appName} di grup Custom Providers.",
         "STEP_3_TITLE": "Tempel kunci Anda dan hubungkan",
         "STEP_3_DESC": "Tempel kunci API Anda yang diawali sk-, klik Connect lalu pilih model. free-auto sudah terpilih secara default dan mengirim setiap pesan ke model gratis mana pun yang sedang punya kapasitas."
+      },
+      "PICK": {
+        "TITLE": "Model mana yang sebaiknya dipilih?",
+        "MEASURED": "Diukur pada obrolan SillyTavern pada Desember 2026. Biaya berlaku untuk obrolan sepanjang 12.000 sampai 30.000 token.",
+        "COL_USE": "Cocok untuk",
+        "COL_MODEL": "Model",
+        "COL_COST": "100 pesan",
+        "COL_TIME": "Waktu balas",
+        "COL_SUCCESS": "Berhasil",
+        "USE_EVERYDAY": "Obrolan sehari-hari",
+        "USE_QUICK": "Balasan cepat",
+        "USE_BIG": "Adegan besar",
+        "USE_STEADY": "Adegan besar, lebih stabil",
+        "USE_FREE": "Gratis",
+        "USE_FREE_FAST": "Gratis, tercepat",
+        "START": "Mulailah dengan glm-5.3-flash. Biayanya hampir nol dan hampir tidak pernah gagal, tetapi satu balasan butuh sekitar 40 detik. Kalau itu mengganggu, glm-5.4 menjawab dalam sekitar 12 detik.",
+        "SCENES": "Untuk adegan yang penting bagimu, coba gemini-4-argon. Biayanya kira-kira 3 sen dolar per pesan dan sekitar satu dari tiga belas permintaan gagal, jadi siapkan model kedua. Gemini 4 Hydrogen biayanya kurang dari separuhnya dan jauh lebih stabil.",
+        "CONTEXT": "SillyTavern mengirim ulang seluruh obrolan di setiap pesan, jadi penggeser ukuran konteks yang menentukan berapa yang kamu bayar. Atur ke sekitar 20.000 sebelum menyalahkan modelnya.",
+        "FREE_LIMIT": "Setiap model gratis menerima sekitar satu permintaan per menit. Swipe juga dihitung sebagai permintaan, jadi kalau muncul 429, tunggu sebentar atau pindah ke model gratis lain."
       }
     },
     "JANITOR_AI": {

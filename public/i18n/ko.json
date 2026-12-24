@@ -1982,6 +1982,25 @@
         "STEP_2_DESC": "API Connections를 열고 API를 Chat Completion으로 설정하세요. Chat Completion Source 드롭다운의 Custom Providers 그룹에서 {appName}을 선택하세요.",
         "STEP_3_TITLE": "키를 붙여 넣고 연결",
         "STEP_3_DESC": "sk-로 시작하는 API 키를 붙여 넣고 Connect를 클릭한 뒤 모델을 고르세요. free-auto가 미리 선택되어 있으며, 각 메시지를 여유가 있는 무료 모델로 보냅니다."
+      },
+      "PICK": {
+        "TITLE": "어떤 모델을 골라야 하나요?",
+        "MEASURED": "2026년 12월 SillyTavern 채팅에서 측정했습니다. 비용은 12,000~30,000 토큰 길이의 채팅 기준입니다.",
+        "COL_USE": "추천 용도",
+        "COL_MODEL": "모델",
+        "COL_COST": "메시지 100개",
+        "COL_TIME": "응답 시간",
+        "COL_SUCCESS": "성공률",
+        "USE_EVERYDAY": "일상 채팅",
+        "USE_QUICK": "빠른 답장",
+        "USE_BIG": "큰 장면",
+        "USE_STEADY": "큰 장면, 더 안정적",
+        "USE_FREE": "무료",
+        "USE_FREE_FAST": "무료 중 가장 빠름",
+        "START": "glm-5.3-flash로 시작해 보세요. 비용이 거의 들지 않고 실패도 거의 없지만, 답장에 40초쯤 걸립니다. 기다리기 답답하다면 glm-5.4는 12초 정도면 답합니다.",
+        "SCENES": "공들인 장면에는 gemini-4-argon을 써 보세요. 메시지당 약 3센트이고 열세 번에 한 번꼴로 요청이 실패하니 다른 모델도 하나 준비해 두세요. Gemini 4 Hydrogen은 비용이 절반도 안 되면서 훨씬 안정적입니다.",
+        "CONTEXT": "SillyTavern은 메시지를 보낼 때마다 채팅 전체를 다시 전송하므로, 요금은 컨텍스트 크기 슬라이더에 달려 있습니다. 모델 탓을 하기 전에 20,000 정도로 맞춰 보세요.",
+        "FREE_LIMIT": "무료 모델은 모델마다 1분에 한 번 정도 요청을 받습니다. 스와이프도 요청으로 계산되니 429가 뜨면 잠시 기다리거나 다른 무료 모델로 바꾸세요."
       }
     },
     "JANITOR_AI": {

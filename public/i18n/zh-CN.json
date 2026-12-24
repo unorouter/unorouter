@@ -1982,6 +1982,25 @@
         "STEP_2_DESC": "打开 API Connections，将 API 设置为 Chat Completion。在 Chat Completion Source 下拉菜单中，选择 Custom Providers 分组下的 {appName}。",
         "STEP_3_TITLE": "粘贴密钥并连接",
         "STEP_3_DESC": "粘贴以 sk- 开头的 API 密钥，点击 Connect 并选择模型。free-auto 已预先选中，会把每条消息发送到当前有空余容量的免费模型。"
+      },
+      "PICK": {
+        "TITLE": "我该选哪个模型？",
+        "MEASURED": "数据来自 2026 年 12 月的 SillyTavern 聊天。费用按 12,000 到 30,000 token 的聊天计算。",
+        "COL_USE": "适合",
+        "COL_MODEL": "模型",
+        "COL_COST": "100 条消息",
+        "COL_TIME": "回复时间",
+        "COL_SUCCESS": "成功率",
+        "USE_EVERYDAY": "日常聊天",
+        "USE_QUICK": "快速回复",
+        "USE_BIG": "重头场景",
+        "USE_STEADY": "重头场景，更稳定",
+        "USE_FREE": "免费",
+        "USE_FREE_FAST": "免费，速度最快",
+        "START": "先从 glm-5.3-flash 开始。它几乎不花钱，也很少出错，但一条回复大约要等 40 秒。如果嫌慢，glm-5.4 大约 12 秒就能回复。",
+        "SCENES": "遇到你在意的场景，可以试试 gemini-4-argon。每条消息大约 3 美分，差不多每十三次请求会失败一次，所以最好备一个替补模型。Gemini 4 Hydrogen 的费用不到它的一半，而且稳定得多。",
+        "CONTEXT": "SillyTavern 每发一条消息都会把整段聊天重新发送一遍，所以花多少钱取决于上下文长度滑块。先把它调到 20,000 左右，再去怪模型。",
+        "FREE_LIMIT": "每个免费模型大约每分钟接受一次请求。滑动换回复也算一次请求，所以遇到 429 时，稍等片刻或换一个免费模型。"
       }
     },
     "JANITOR_AI": {

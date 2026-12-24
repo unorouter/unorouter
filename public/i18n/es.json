@@ -1982,6 +1982,25 @@
         "STEP_2_DESC": "Abre API Connections y pon API en Chat Completion. En el desplegable Chat Completion Source, elige {appName} dentro del grupo Custom Providers.",
         "STEP_3_TITLE": "Pega tu clave y conecta",
         "STEP_3_DESC": "Pega tu clave API, que empieza por sk-, haz clic en Connect y elige un modelo. free-auto viene preseleccionado y envía cada mensaje al modelo gratuito que tenga hueco en ese momento."
+      },
+      "PICK": {
+        "TITLE": "¿Qué modelo elijo?",
+        "MEASURED": "Medido en chats de SillyTavern en diciembre de 2026. Los costes son para chats de 12.000 a 30.000 tokens.",
+        "COL_USE": "Ideal para",
+        "COL_MODEL": "Modelo",
+        "COL_COST": "100 mensajes",
+        "COL_TIME": "Tiempo de respuesta",
+        "COL_SUCCESS": "Éxito",
+        "USE_EVERYDAY": "Chats del día a día",
+        "USE_QUICK": "Respuestas rápidas",
+        "USE_BIG": "Grandes escenas",
+        "USE_STEADY": "Grandes escenas, más estable",
+        "USE_FREE": "Gratis",
+        "USE_FREE_FAST": "Gratis, el más rápido",
+        "START": "Empieza con glm-5.3-flash. No cuesta casi nada y casi nunca falla, pero cada respuesta tarda unos 40 segundos. Si eso te desespera, glm-5.4 responde en unos 12.",
+        "SCENES": "Para las escenas que te importan, prueba gemini-4-argon. Cuesta unos 3 centavos de dólar por mensaje y falla más o menos una de cada trece peticiones, así que ten un segundo modelo a mano. Gemini 4 Hydrogen cuesta menos de la mitad y es mucho más estable.",
+        "CONTEXT": "SillyTavern vuelve a enviar todo el chat con cada mensaje, así que lo que pagas depende del control de tamaño de contexto. Ponlo en unos 20.000 antes de echarle la culpa al modelo.",
+        "FREE_LIMIT": "Los modelos gratuitos aceptan más o menos una petición por minuto cada uno. Un swipe cuenta como petición, así que si te sale un 429, espera un momento o cambia a otro modelo gratuito."
       }
     },
     "JANITOR_AI": {

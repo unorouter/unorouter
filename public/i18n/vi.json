@@ -1982,6 +1982,25 @@
         "STEP_2_DESC": "Mở API Connections và đặt API thành Chat Completion. Trong danh sách thả xuống Chat Completion Source, chọn {appName} trong nhóm Custom Providers.",
         "STEP_3_TITLE": "Dán khóa và kết nối",
         "STEP_3_DESC": "Dán khóa API của bạn, bắt đầu bằng sk-, nhấp Connect rồi chọn một mô hình. free-auto được chọn sẵn và gửi mỗi tin nhắn tới mô hình miễn phí nào đang còn chỗ."
+      },
+      "PICK": {
+        "TITLE": "Nên chọn mô hình nào?",
+        "MEASURED": "Đo trên các cuộc trò chuyện SillyTavern vào tháng 12 năm 2026. Chi phí tính cho cuộc trò chuyện dài từ 12.000 đến 30.000 token.",
+        "COL_USE": "Phù hợp với",
+        "COL_MODEL": "Mô hình",
+        "COL_COST": "100 tin nhắn",
+        "COL_TIME": "Thời gian trả lời",
+        "COL_SUCCESS": "Thành công",
+        "USE_EVERYDAY": "Trò chuyện hằng ngày",
+        "USE_QUICK": "Trả lời nhanh",
+        "USE_BIG": "Cảnh lớn",
+        "USE_STEADY": "Cảnh lớn, ổn định hơn",
+        "USE_FREE": "Miễn phí",
+        "USE_FREE_FAST": "Miễn phí, nhanh nhất",
+        "START": "Hãy bắt đầu với glm-5.3-flash. Nó gần như không tốn tiền và hầu như không bao giờ lỗi, nhưng mỗi câu trả lời mất khoảng 40 giây. Nếu bạn thấy lâu quá, glm-5.4 trả lời trong khoảng 12 giây.",
+        "SCENES": "Với những cảnh bạn tâm đắc, hãy thử gemini-4-argon. Mỗi tin nhắn tốn khoảng 3 xu Mỹ và cứ khoảng mười ba yêu cầu thì có một yêu cầu lỗi, nên hãy chuẩn bị sẵn một mô hình thứ hai. Gemini 4 Hydrogen rẻ hơn một nửa và ổn định hơn nhiều.",
+        "CONTEXT": "SillyTavern gửi lại toàn bộ cuộc trò chuyện với mỗi tin nhắn, nên thanh trượt kích thước ngữ cảnh quyết định số tiền bạn trả. Hãy đặt khoảng 20.000 trước khi đổ lỗi cho mô hình.",
+        "FREE_LIMIT": "Mỗi mô hình miễn phí nhận khoảng một yêu cầu mỗi phút. Một lần swipe cũng tính là một yêu cầu, nên nếu gặp lỗi 429, hãy đợi một lát hoặc chuyển sang mô hình miễn phí khác."
       }
     },
     "JANITOR_AI": {

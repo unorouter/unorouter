@@ -11,6 +11,14 @@ import { OSCodeBlock } from "@/components/pages/docs/os/os-code-block";
 import { buildOSVariants } from "@/components/pages/docs/os/os-code-helpers";
 import { GuideIcon } from "@/components/pages/docs/guide-icon";
 import { Icon } from "@/components/ui/icon";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Link } from "@/i18n/navigation";
 import { modelHref } from "@/lib/utils/base";
 import { serverLocale } from "@/lib/utils/server";
@@ -23,7 +31,7 @@ import { APP_VALUES } from "@/lib/config/constants";
 import { OS } from "@/lib/types/enums";
 import type { TranslationKey } from "@/lib/config/constants";
 import type { TOCItemType } from "fumadocs-core/toc";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import {
   getGuideRelatedPosts,
   translated,
@@ -48,6 +56,7 @@ const COMPAT_ROWS: CompatRow[] = [
 export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   const guide = props.guide;
   const t = await getTranslations();
+  const format = await getFormatter();
   const docs = await getDocsApiKey();
   const freeList = await getCachedFreeChatModels(5);
   const freeModels = freeList.map((m) => m.name);
@@ -60,6 +69,7 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   const faq = guide.faq ?? [];
   const definition = guide.definition;
   const errors = guide.errors;
+  const picks = guide.picks;
   const relatedPosts = getGuideRelatedPosts(guide.slug, await serverLocale());
 
   const fullUrl = guide.apiPath
@@ -102,6 +112,7 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
     ...(guide.install
       ? [h2(t(guide.install.titleKey, APP_VALUES), "#install")]
       : []),
+    ...(picks ? [h2(t(picks.titleKey), "#which-model")] : []),
     h2(t("DOCS.SETUP_GUIDE.TOC_MODELS"), "#models"),
     ...(hasGotchas ? [h2(t("DOCS.SETUP_GUIDE.TOC_GOTCHAS"), "#gotchas")] : []),
     ...(errors
@@ -437,6 +448,65 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
               {t(guide.install.descKey, APP_VALUES)}
             </p>
             {stepList(guide.install.steps, installCodeHtml)}
+          </section>
+        ) : null}
+
+        {picks ? (
+          <section className="mt-12">
+            <h2 className="mb-4 text-2xl font-semibold" id="which-model">
+              {t(picks.titleKey)}
+            </h2>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  {picks.columnKeys.map((key) => (
+                    <TableHead key={key}>{t(key)}</TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {picks.rows.map((row) => (
+                  <TableRow key={row.model}>
+                    <TableCell>{t(row.useKey)}</TableCell>
+                    <TableCell className="font-mono">
+                      <Link
+                        href={modelHref(row.model)}
+                        prefetch={false}
+                        className="underline underline-offset-4"
+                      >
+                        {row.model}
+                      </Link>
+                    </TableCell>
+                    <TableCell className="tabular-nums">
+                      {format.number(row.usdPer100, {
+                        style: "currency",
+                        currency: "USD",
+                        currencyDisplay: "narrowSymbol",
+                      })}
+                    </TableCell>
+                    <TableCell className="tabular-nums">
+                      {format.number(row.seconds, {
+                        style: "unit",
+                        unit: "second",
+                      })}
+                    </TableCell>
+                    <TableCell className="tabular-nums">
+                      {format.number(row.successPct / 100, {
+                        style: "percent",
+                      })}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            <p className="mt-3 text-xs text-muted-foreground">
+              {t(picks.measuredKey)}
+            </p>
+            <div className="mt-4 space-y-3 text-sm text-muted-foreground">
+              {picks.adviceKeys.map((key) => (
+                <p key={key}>{t(key)}</p>
+              ))}
+            </div>
           </section>
         ) : null}
 

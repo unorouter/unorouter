@@ -1982,6 +1982,25 @@
         "STEP_2_DESC": "API Connections panelini açın ve API ayarını Chat Completion yapın. Chat Completion Source açılır listesinde Custom Providers grubundaki {appName} seçeneğini seçin.",
         "STEP_3_TITLE": "Anahtarınızı yapıştırıp bağlanın",
         "STEP_3_DESC": "sk- ile başlayan API anahtarınızı yapıştırın, Connect düğmesine tıklayın ve bir model seçin. free-auto önceden seçilidir ve her mesajı o anda yeri olan ücretsiz modele gönderir."
+      },
+      "PICK": {
+        "TITLE": "Hangi modeli seçmeliyim?",
+        "MEASURED": "Aralık 2026'da SillyTavern sohbetlerinde ölçüldü. Maliyetler 12.000 ile 30.000 token arasındaki sohbetler içindir.",
+        "COL_USE": "Ne için iyi",
+        "COL_MODEL": "Model",
+        "COL_COST": "100 mesaj",
+        "COL_TIME": "Yanıt süresi",
+        "COL_SUCCESS": "Başarı",
+        "USE_EVERYDAY": "Günlük sohbetler",
+        "USE_QUICK": "Hızlı yanıtlar",
+        "USE_BIG": "Büyük sahneler",
+        "USE_STEADY": "Büyük sahneler, daha istikrarlı",
+        "USE_FREE": "Ücretsiz",
+        "USE_FREE_FAST": "Ücretsiz, en hızlısı",
+        "START": "glm-5.3-flash ile başlayın. Neredeyse bedava ve neredeyse hiç hata vermiyor, ama bir yanıt yaklaşık 40 saniye sürüyor. Bu sizi rahatsız ediyorsa glm-5.4 yaklaşık 12 saniyede yanıt veriyor.",
+        "SCENES": "Önem verdiğiniz sahneler için gemini-4-argon modelini deneyin. Mesaj başına kabaca 3 sent tutuyor ve yaklaşık on üç istekten biri başarısız oluyor, bu yüzden ikinci bir modeli hazırda tutun. Gemini 4 Hydrogen bunun yarısından azına mal oluyor ve çok daha istikrarlı.",
+        "CONTEXT": "SillyTavern her mesajda sohbetin tamamını yeniden gönderir, yani ne ödeyeceğinizi bağlam boyutu kaydırıcısı belirler. Modeli suçlamadan önce onu 20.000 civarına ayarlayın.",
+        "FREE_LIMIT": "Ücretsiz modellerin her biri dakikada yaklaşık bir istek kabul eder. Swipe de istek sayılır. 429 hatası alırsanız biraz bekleyin veya başka bir ücretsiz modele geçin."
       }
     },
     "JANITOR_AI": {

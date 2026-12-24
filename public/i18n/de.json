@@ -1982,6 +1982,25 @@
         "STEP_2_DESC": "Öffnen Sie API Connections und setzen Sie API auf Chat Completion. Wählen Sie im Dropdown Chat Completion Source den Eintrag {appName} in der Gruppe Custom Providers.",
         "STEP_3_TITLE": "API Key einfügen und verbinden",
         "STEP_3_DESC": "Fügen Sie Ihren API key ein, der mit sk- beginnt, klicken Sie auf Connect und wählen Sie ein Modell. free-auto ist vorausgewählt und schickt jede Nachricht an das kostenlose Modell, das gerade Kapazität frei hat."
+      },
+      "PICK": {
+        "TITLE": "Welches Modell soll ich nehmen?",
+        "MEASURED": "Gemessen an SillyTavern-Chats im Dezember 2026. Die Kosten gelten für Chats mit 12.000 bis 30.000 Tokens.",
+        "COL_USE": "Gut für",
+        "COL_MODEL": "Modell",
+        "COL_COST": "100 Nachrichten",
+        "COL_TIME": "Antwortzeit",
+        "COL_SUCCESS": "Erfolg",
+        "USE_EVERYDAY": "Alltägliche Chats",
+        "USE_QUICK": "Schnelle Antworten",
+        "USE_BIG": "Große Szenen",
+        "USE_STEADY": "Große Szenen, zuverlässiger",
+        "USE_FREE": "Kostenlos",
+        "USE_FREE_FAST": "Kostenlos, am schnellsten",
+        "START": "Fang mit glm-5.3-flash an. Es kostet fast nichts und schlägt kaum fehl, eine Antwort dauert aber rund 40 Sekunden. Wenn dich das nervt: glm-5.4 antwortet in etwa 12.",
+        "SCENES": "Für Szenen, die dir wichtig sind, probier gemini-4-argon. Es kostet etwa 3 Cent pro Nachricht, und ungefähr eine von dreizehn Anfragen schlägt fehl, halte also ein zweites Modell bereit. Gemini 4 Hydrogen kostet weniger als die Hälfte und läuft viel zuverlässiger.",
+        "CONTEXT": "SillyTavern schickt mit jeder Nachricht den ganzen Chat noch einmal mit. Der Regler für die Kontextgröße bestimmt also, was du zahlst. Stell ihn auf etwa 20.000, bevor du dem Modell die Schuld gibst.",
+        "FREE_LIMIT": "Kostenlose Modelle nehmen jeweils etwa eine Anfrage pro Minute an. Ein Swipe zählt als Anfrage. Kommt ein 429, warte kurz oder wechsle zu einem anderen kostenlosen Modell."
       }
     },
     "JANITOR_AI": {
