@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "캐릭터 채팅",
         "TITLE": "RisuAI와 호환",
-        "DESCRIPTION": "{appName}을 RisuAI의 커스텀 모델 엔드포인트로 사용하세요. 자동 완성을 해제하고, URL을 붙여넣고, 원하는 모델을 불러오세요."
+        "DESCRIPTION": "{appName}을 RisuAI의 커스텀 모델 엔드포인트로 사용하세요. 전체 URL을 붙여넣고, 키를 추가하고, 원하는 모델을 입력하세요."
       },
       "CHUB": {
         "BADGE": "캐릭터 채팅",
@@ -1230,7 +1230,7 @@
         "AUTHOR": "{appName} 팀",
         "INTRO": "저희 채팅에서 가장 자주 받는 질문은 \"어떤 Janitor AI 프록시를 써야 하나요?\"입니다. 많은 Janitor 사용자가 내장 모델을 대체할 프록시를 가장 쉽게 고르고 싶어 합니다. Janitor 자체 모델은 무료지만 제한이 있으니, 대체품도 무료이길 바라는 건 당연합니다.",
         "H_SETUP": "Janitor AI 프록시 설정 방법",
-        "P_SETUP": "설정은 간단합니다. API Settings로 가서 \"Proxy URL\"에 <c>https://api.unorouter.com/v1/chat/completions</c>를 입력하고, \"Model Name\"에 사용하고 싶은 무료 모델을 넣으세요(예: <c>deepseek-v4.1-flash-1017:free</c>). 키를 추가하고 저장한 다음, 강력 새로고침으로 Janitor를 다시 불러오세요.",
+        "P_SETUP": "설정은 간단합니다. Settings로 가서 \"Proxy URL\"에 <c>https://api.unorouter.com/v1/chat/completions</c>를 입력하고, \"Model\"에 사용하고 싶은 무료 모델을 넣으세요(예: <c>deepseek-v4.1-flash-1017:free</c>). 키를 추가하고 저장한 다음, 강력 새로고침으로 Janitor를 다시 불러오세요.",
         "H_ERRORS": "자주 나는 오류",
         "P_ERRORS": "가장 자주 고장 나는 건 무엇일까요? 요청에 오류가 나면 Janitor는 가끔 <c>[object Object]</c>를 표시합니다. 이는 Janitor가 제공업체가 보낸 응답을 이해하지 못했다는 뜻일 뿐이며, 보통은 제한에 걸린 것입니다.",
         "H_FREE": "무료와 유료, 무엇이 나을까?",
@@ -1242,7 +1242,7 @@
         "H_PICK": "어떤 것을 골라야 할까?",
         "P_PICK": "결정하기 전에 몇 가지 무료 모델을 써 보고 비교해 보길 권합니다. 어떤 프록시를 쓸지는 작은 결정일 뿐입니다. 무엇에 쓰느냐가 모델 간의 큰 차이를 만듭니다.",
         "CTA": "써 볼 준비가 되셨나요? <register>무료 계정을 만든</register> 다음 <janitor>Janitor AI 프록시 설정</janitor> 가이드를 따라 하거나 <models>무료 모델을 둘러보세요</models>.",
-        "TLDR": "간단히 말해, 최고의 Janitor AI 프록시는 {appName}입니다. DeepSeek, GLM처럼 롤플레이에 강한 모델이 있고 OpenAI 호환이라 Janitor의 API Settings에서 바로 사용할 수 있습니다. Discord나 GitHub로 가입하면 {appName}을 API 키로 설정할 수 있고, 그걸로 준비 끝입니다. API 키는 무료로 작동하며 모델당 1분에 약 1건, 일일 한도 없이 사용할 수 있고 유료 모델도 쓸 수 있습니다.",
+        "TLDR": "간단히 말해, 최고의 Janitor AI 프록시는 {appName}입니다. DeepSeek, GLM처럼 롤플레이에 강한 모델이 있고 OpenAI 호환이라 Janitor의 Settings에서 바로 사용할 수 있습니다. Discord나 GitHub로 가입하면 {appName}을 API 키로 설정할 수 있고, 그걸로 준비 끝입니다. API 키는 무료로 작동하며 모델당 1분에 약 1건, 일일 한도 없이 사용할 수 있고 유료 모델도 쓸 수 있습니다.",
         "FAQ_1_Q": "Janitor AI에 가장 좋은 무료 프록시는 무엇인가요?",
         "FAQ_1_A": "대부분의 사람에게는 {appName}입니다. 무료 모델 중에서 훌륭한 선택지가 많고, 좋은 유료 모델도 제공합니다. OpenRouter 같은 무료 프록시는 사용에 장벽을 두는데, 예를 들어 $10를 구매하기 전까지는 하루 최대 50건입니다. 메시지가 몇 줄을 넘으면 하루 50건은 롤플레이 첫 한 시간 안에 다 써버리게 되어 꽤 불편하다고 느꼈습니다.",
         "FAQ_2_Q": "Janitor AI 무료 프록시가 있나요?",
@@ -1260,7 +1260,7 @@
         "H_FREE": "DeepSeek API는 무료인가요?",
         "P_FREE": "DeepSeek에서 직접 받을 수는 없습니다. 그 플랫폼은 토큰당 과금이기 때문입니다. 무료로 쓰려면 DeepSeek 모델을 무료 용량으로 운영하는 게이트웨이를 이용하면 됩니다. {appName}에서는 <c>:free</c>로 끝나는 모델 ID가 모두 무료입니다. 아래 목록은 실시간 카탈로그에서 가져오므로 오늘 어떤 DeepSeek 모델이 무료인지 보여 주며, 유료 버전은 <models>모델 페이지</models>에 있습니다.",
         "H_GET": "2분 만에 키 받기",
-        "P_GET": "<register>계정을 만드세요</register>. Google, Discord, GitHub로 로그인하는 것이 가장 빠릅니다. 토큰 페이지를 열고 API 키를 복사하면 설정은 끝입니다. 카드도 충전도 필요 없습니다. 이 키는 OpenAI 호환 라이브러리나 클라이언트라면 어디서든 작동합니다.",
+        "P_GET": "<register>계정을 만드세요</register>. Google, Discord, GitHub로 로그인하는 것이 가장 빠릅니다. API 키 페이지를 열고 API 키를 복사하면 설정은 끝입니다. 카드도 충전도 필요 없습니다. 이 키는 OpenAI 호환 라이브러리나 클라이언트라면 어디서든 작동합니다.",
         "H_CALL": "키로 DeepSeek 호출하기",
         "P_CALL": "기본 URL을 <c>https://api.unorouter.com/v1</c>로 설정하고, 키를 Bearer 토큰으로 사용해 <c>POST /v1/chat/completions</c>에서 무료 DeepSeek 모델을 고르세요. 스트리밍과 도구 호출은 OpenAI API와 똑같이 작동하므로 기존 코드는 기본 URL과 모델 이름만 바꾸면 됩니다. 아래 예시는 지금 무료인 모델을 사용합니다.",
         "H_LIMITS": "무료 사용 제한",
@@ -1272,7 +1272,7 @@
         "FAQ_1_Q": "DeepSeek API는 무료인가요?",
         "FAQ_1_A": "토큰당 과금하는 DeepSeek 공식 플랫폼에서는 무료가 아닙니다. {appName}에서는 :free로 끝나는 모델 ID로 DeepSeek 모델을 무료로 쓸 수 있습니다.",
         "FAQ_2_Q": "DeepSeek API 키를 무료로 받으려면?",
-        "FAQ_2_A": "Google, Discord, GitHub로 {appName}에 가입하고 토큰 페이지에서 키를 복사한 뒤, base URL https://api.unorouter.com/v1과 무료 DeepSeek 모델로 사용하세요. 신용카드는 필요 없습니다.",
+        "FAQ_2_A": "Google, Discord, GitHub로 {appName}에 가입하고 API 키 페이지에서 키를 복사한 뒤, base URL https://api.unorouter.com/v1과 무료 DeepSeek 모델로 사용하세요. 신용카드는 필요 없습니다.",
         "FAQ_3_Q": "무료 DeepSeek API의 제한은?",
         "FAQ_3_A": "모델과 계정마다 분당 1회 요청입니다. 더 빠르게 요청하면 Retry-After 헤더와 함께 HTTP 429가 반환되니, 기다리거나 다른 무료 모델로 바꾸세요."
       },
@@ -1286,7 +1286,7 @@
         "H_WHAT": "지금 무료인 모델",
         "P_WHAT": "무료 용량은 여러 제공업체에서 오기 때문에 목록이 바뀝니다. 코딩, 글쓰기, 롤플레이용 채팅 모델과 함께 이미지 모델, 검색과 RAG용 임베딩 모델도 있습니다. 이 섹션은 사람이 직접 입력한 것이 아니라 {appName} 카탈로그에서 생성되며, <models>모델 페이지</models>에서 모든 모델의 컨텍스트 길이와 가격을 볼 수 있습니다.",
         "H_START": "무료 AI API 사용법: 2분 만에 시작하기",
-        "P_START": "<register>계정을 만들고</register> 토큰 페이지에서 키를 복사한 다음, 기본 URL을 <c>https://api.unorouter.com/v1</c>로 설정하세요. OpenAI SDK나 호환 클라이언트라면 수정 없이 작동합니다. 아래 예시는 지금 무료인 모델을 호출하므로 붙여 넣고 바로 실행할 수 있습니다.",
+        "P_START": "<register>계정을 만들고</register> API 키 페이지에서 키를 복사한 다음, 기본 URL을 <c>https://api.unorouter.com/v1</c>로 설정하세요. OpenAI SDK나 호환 클라이언트라면 수정 없이 작동합니다. 아래 예시는 지금 무료인 모델을 호출하므로 붙여 넣고 바로 실행할 수 있습니다.",
         "H_IMAGE": "무료 AI 이미지 생성 API",
         "P_IMAGE": "이미지 모델은 같은 키로 <c>POST /v1/images/generations</c>에서 사용합니다. 무료 모델은 사진 스타일부터 애니메이션 스타일까지 다양하며, 오늘 무료인 모델 수는 위 숫자에서 확인할 수 있습니다. 코드 없이 내장 <image>이미지 스튜디오</image>에서 써 볼 수도 있습니다.",
         "H_LIMITS": "무료 AI API 제한은?",
@@ -1346,7 +1346,7 @@
         "H_FREE": "지금 무료인 Claude 모델",
         "P_FREE": "이 글을 쓰는 시점에 무료 Claude 모델은 Haiku 모델이며, 무료 용량은 제공업체에 따라 생겼다 사라졌다 합니다. 이 목록은 {appName} 카탈로그에서 생성되므로 페이지를 열 때마다 최신 상태입니다. 비어 있다면 지금은 무료 Claude 모델이 없는 것이고, 같은 키의 다른 무료 모델은 계속 쓸 수 있습니다.",
         "H_GET": "무료 키 받기",
-        "P_GET": "Google, Discord, GitHub로 <register>계정을 만들고</register> 토큰 페이지를 열어 API 키를 복사하세요. 카드도 충전도 필요 없습니다. 같은 키로 카탈로그의 모든 모델을 무료든 유료든 쓸 수 있습니다.",
+        "P_GET": "Google, Discord, GitHub로 <register>계정을 만들고</register> API 키 페이지를 열어 API 키를 복사하세요. 카드도 충전도 필요 없습니다. 같은 키로 카탈로그의 모든 모델을 무료든 유료든 쓸 수 있습니다.",
         "H_CALL": "OpenAI SDK로 Claude 호출하기",
         "P_CALL": "기본 URL을 <c>https://api.unorouter.com/v1</c>로 설정하고 무료 모델 ID로 <c>POST /v1/chat/completions</c>를 보내세요. 스트리밍과 도구 호출은 다른 OpenAI 호환 API와 똑같이 작동합니다. Anthropic의 기본 Messages 형식도 지원하며, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>가 이 형식을 씁니다. 아래 예시는 지금 무료인 모델을 고릅니다.",
         "H_LIMITS": "제한",
@@ -1358,7 +1358,7 @@
         "FAQ_1_Q": "무료 Claude API가 있나요?",
         "FAQ_1_A": "Anthropic에는 없습니다. Anthropic의 API는 토큰당 과금입니다. {appName}은 무료 용량이 있는 Claude 모델을 :free로 끝나는 ID로, OpenAI 호환 키 하나로, 신용카드 없이 제공합니다.",
         "FAQ_2_Q": "무료 Claude API 키는 어떻게 받나요?",
-        "FAQ_2_A": "{appName}에 Google, Discord, GitHub로 가입하고, 토큰 페이지에서 키를 복사한 다음, https://api.unorouter.com/v1에서 무료 Claude 모델을 호출하세요. 지금 어떤 Claude 모델이 무료인지는 모델 페이지에서 확인할 수 있습니다.",
+        "FAQ_2_A": "{appName}에 Google, Discord, GitHub로 가입하고, API 키 페이지에서 키를 복사한 다음, https://api.unorouter.com/v1에서 무료 Claude 모델을 호출하세요. 지금 어떤 Claude 모델이 무료인지는 모델 페이지에서 확인할 수 있습니다.",
         "FAQ_3_Q": "무료 Claude API의 제한은 무엇인가요?",
         "FAQ_3_A": "무료 모델과 계정마다 분당 1회 요청입니다. 더 빠르게 호출하면 Retry-After 헤더와 함께 HTTP 429가 반환됩니다. 꾸준한 트래픽에는 같은 키로 유료 Claude 모델을 사용하세요."
       }
@@ -1650,7 +1650,7 @@
       "CATEGORY_CLI": "CLI 도구",
       "CATEGORY_CODING_DESC": "코드를 작성하고 실행하는 에디터와 에이전트.",
       "CATEGORY_ROLEPLAY_DESC": "캐릭터 채팅과 픽션 프런트엔드입니다.",
-      "CATEGORY_GENERAL_DESC": "채팅 앱과 데스크톱 클라이언트.",
+      "CATEGORY_GENERAL_DESC": "채팅 앱, 데스크톱 클라이언트, 워크플로 도구.",
       "CATEGORY_CLI_DESC": "터미널 도구와 명령줄 에이전트입니다.",
       "FAQ": "자주 묻는 질문",
       "TOC_FAQ": "FAQ",
@@ -3895,7 +3895,7 @@
       "HOW_TITLE": "작동 방식",
       "HOW": {
         "ELIGIBILITY": "추천한 계정이 생성된 지 3일이 지나고 Discord, GitHub 또는 Google 계정이 연결되면 수수료가 시작됩니다.",
-        "PAYOUT": "Creem은 각 수수료를 7~12일 동안 보류하며, 잔액이 50달러 이상이고 본인 인증을 마치면 매월 1일과 15일에 지급합니다.",
+        "PAYOUT": "Creem은 각 수수료를 7~12일 동안 보류하며, 잔액이 50달러 이상이고 본인 인증을 마치면 매월 1일과 15일에 지급합니다. 지급은 매번 Creem 포털의 Balance 페이지에서 Withdraw 버튼으로 신청해야 합니다.",
         "INVITE_PRIORITY": "이미 크레딧 초대 링크로 가입한 계정은 그 초대에 계속 연결됩니다.",
         "CAP": "파트너마다 추천 충전액 기준 월 $300까지 수수료를 받습니다. 그 이상을 예상하면 저희에게 연락해 주세요."
       },
@@ -7207,7 +7207,7 @@
       "R_BOUNTY_ACTION": "버그 바운티 포럼에 버그 신고",
       "R_BOUNTY_REWARD": "최대 50달러",
       "F_BOUNTY": "승인된 발견당, 스태프 검토 후",
-      "P_REWARDS_2": "사이트에는 추천한 사용자의 충전에 대한 수수료를 잔액으로 적립하는 제휴 프로그램도 있습니다. 대시보드의 제휴 페이지를 확인하세요.",
+      "P_REWARDS_2": "사이트에는 추천한 사용자의 충전에 대한 수수료를 별도의 제휴 잔액에 적립하는 제휴 프로그램도 있습니다. 적립된 수수료는 기본 잔액으로 옮길 수 있습니다. 대시보드의 제휴 페이지를 확인하세요.",
       "P_REWARDS_SPEND": "보상 크레딧은 충전과 같은 잔액으로 들어가고 같은 방식으로 사용됩니다. 자세한 내용은",
       "P_REWARDS_MODELS": "크레딧으로 무엇을 할 수 있고 어떤 모델이 무료인지 보려면 다음을 살펴보세요:",
       "H_RECURRING": "부스트와 투표 자세히",

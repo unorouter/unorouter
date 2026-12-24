@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "Chat de personajes",
         "TITLE": "Funciona con RisuAI",
-        "DESCRIPTION": "Usa {appName} como endpoint de Modelos Personalizados de RisuAI. Desmarca autocompletar, pega la URL, carga cualquier modelo."
+        "DESCRIPTION": "Usa {appName} como endpoint de Modelos Personalizados de RisuAI. Pega la URL completa, añade tu clave y escribe cualquier modelo."
       },
       "CHUB": {
         "BADGE": "Chat de personajes",
@@ -1230,7 +1230,7 @@
         "AUTHOR": "Equipo de {appName}",
         "INTRO": "La pregunta que más nos hacen en nuestros chats es: ¿qué proxy de Janitor AI debería usar? Muchos usuarios de Janitor quieren la opción más sencilla para un proxy que pueda reemplazar el modelo integrado. El modelo propio de Janitor es gratis pero limitado, así que tiene sentido querer un reemplazo que también sea gratis.",
         "H_SETUP": "Cómo configurarlo",
-        "P_SETUP": "Configurarlo es sencillo. Ve a API Settings, escribe en «Proxy URL» <c>https://api.unorouter.com/v1/chat/completions</c> y pon en «Model Name» un modelo gratuito que quieras usar, por ejemplo <c>deepseek-v4.1-flash-1017:free</c>. Añade tu clave, guarda y recarga Janitor con una recarga forzada.",
+        "P_SETUP": "Configurarlo es sencillo. Ve a Settings, escribe en «Proxy URL» <c>https://api.unorouter.com/v1/chat/completions</c> y pon en «Model» un modelo gratuito que quieras usar, por ejemplo <c>deepseek-v4.1-flash-1017:free</c>. Añade tu clave, guarda y recarga Janitor con una recarga forzada.",
         "H_ERRORS": "Errores comunes",
         "P_ERRORS": "¿Qué falla más a menudo? Cuando una solicitud da error, Janitor a veces muestra <c>[object Object]</c>. Eso solo significa que Janitor no entiende lo que devolvió el proveedor, normalmente un límite alcanzado.",
         "H_FREE": "¿Gratis o de pago?",
@@ -1242,7 +1242,7 @@
         "H_PICK": "Cuál elegir",
         "P_PICK": "Antes de decidirte, te recomendamos probar unos cuantos modelos gratuitos para comparar. Elegir el proxy que vas a usar es solo una decisión pequeña. Para qué lo usas, esa es la gran diferencia entre modelos.",
         "CTA": "¿Listo para probarlo? <register>Crea una cuenta gratis</register> y luego sigue la guía de <janitor>configuración del proxy de Janitor AI</janitor> o <models>explora los modelos gratis</models>.",
-        "TLDR": "En resumen, el mejor proxy para Janitor AI es {appName}. Tiene modelos potentes para roleplay, como DeepSeek y GLM, que son compatibles con OpenAI, así que puedes usarlos directamente en API Settings de Janitor. Configuras {appName} como clave de API registrándote con Discord o GitHub, y listo. La clave de API funciona gratis, con alrededor de 1 solicitud por minuto por modelo, sin límite diario, y también con modelos de pago.",
+        "TLDR": "En resumen, el mejor proxy para Janitor AI es {appName}. Tiene modelos potentes para roleplay, como DeepSeek y GLM, que son compatibles con OpenAI, así que puedes usarlos directamente en Settings de Janitor. Configuras {appName} como clave de API registrándote con Discord o GitHub, y listo. La clave de API funciona gratis, con alrededor de 1 solicitud por minuto por modelo, sin límite diario, y también con modelos de pago.",
         "FAQ_1_Q": "¿Cuál es el mejor proxy gratis para Janitor AI?",
         "FAQ_1_A": "Para la mayoría de la gente es {appName}, que tiene muy buenas opciones entre los modelos gratis. También ofrece buenos modelos de pago. Los proxies gratis como OpenRouter ponen barreras a su uso, como un máximo de 50 solicitudes al día hasta que compras $10. Según nuestra experiencia, 50 solicitudes diarias se acaban en la primera hora de un roleplay si escribes mensajes de más de unas pocas líneas, lo que lo hace bastante incómodo de usar.",
         "FAQ_2_Q": "¿Hay un proxy gratis para Janitor AI?",
@@ -1260,7 +1260,7 @@
         "H_FREE": "¿La API de DeepSeek es gratis?",
         "P_FREE": "No directamente de DeepSeek, porque su plataforma cobra por token. El acceso gratis viene de pasarelas que ejecutan modelos de DeepSeek con capacidad gratuita. En {appName} cualquier ID de modelo que termine en <c>:free</c> no cuesta nada. La lista de abajo sale de nuestro catálogo en vivo, así que muestra qué modelos de DeepSeek son gratis hoy, y la <models>página de modelos</models> también tiene las versiones de pago.",
         "H_GET": "Consigue la clave en dos minutos",
-        "P_GET": "<register>Crea una cuenta</register>, lo más rápido es iniciar sesión con Google, Discord o GitHub. Abre la página Tokens y copia tu clave API. Esa es toda la configuración, sin tarjeta y sin recarga. La clave funciona con cualquier librería o cliente compatible con OpenAI.",
+        "P_GET": "<register>Crea una cuenta</register>, lo más rápido es iniciar sesión con Google, Discord o GitHub. Abre la página Claves API y copia tu clave API. Esa es toda la configuración, sin tarjeta y sin recarga. La clave funciona con cualquier librería o cliente compatible con OpenAI.",
         "H_CALL": "Llama a DeepSeek con ella",
         "P_CALL": "Pon como URL base <c>https://api.unorouter.com/v1</c>, usa tu clave como token Bearer y elige un modelo de DeepSeek gratis en <c>POST /v1/chat/completions</c>. El streaming y las llamadas a herramientas funcionan igual que con la API de OpenAI, así que en tu código solo cambian la URL base y el nombre del modelo. El ejemplo de abajo usa un modelo que es gratis ahora mismo.",
         "H_LIMITS": "Los límites",
@@ -1272,7 +1272,7 @@
         "FAQ_1_Q": "¿La API de DeepSeek es gratis?",
         "FAQ_1_A": "No en la plataforma propia de DeepSeek, que cobra por token. {appName} ofrece modelos DeepSeek gratis con cualquier id de modelo que termine en :free.",
         "FAQ_2_Q": "¿Cómo consigo una API key de DeepSeek gratis?",
-        "FAQ_2_A": "Regístrate en {appName} con Google, Discord o GitHub, copia tu clave desde la página Tokens y úsala con la base URL https://api.unorouter.com/v1 y un modelo DeepSeek gratis. No hace falta tarjeta de crédito.",
+        "FAQ_2_A": "Regístrate en {appName} con Google, Discord o GitHub, copia tu clave desde la página Claves API y úsala con la base URL https://api.unorouter.com/v1 y un modelo DeepSeek gratis. No hace falta tarjeta de crédito.",
         "FAQ_3_Q": "¿Cuáles son los límites de la API gratis de DeepSeek?",
         "FAQ_3_A": "Una solicitud por minuto por modelo y cuenta. Las solicitudes más rápidas reciben HTTP 429 con un encabezado Retry-After, así que espera o cambia a otro modelo gratis."
       },
@@ -1286,7 +1286,7 @@
         "H_WHAT": "Qué modelos son gratis ahora mismo",
         "P_WHAT": "La capacidad gratuita viene de muchos proveedores, así que la lista cambia. Los modelos de chat para programar, escribir y hacer rol conviven con modelos de imagen y modelos de embeddings para búsqueda y RAG. Esta sección se genera desde el catálogo de {appName}, no se escribe a mano, y la <models>página de modelos</models> muestra cada modelo con su ventana de contexto y su precio.",
         "H_START": "Cómo usar una API de IA gratis en dos minutos",
-        "P_START": "<register>Crea una cuenta</register>, copia tu clave en la página Tokens y pon como URL base <c>https://api.unorouter.com/v1</c>. Cualquier SDK de OpenAI o cliente compatible funciona sin cambios. El ejemplo de abajo llama a un modelo que es gratis ahora mismo, así que puedes pegarlo y ejecutarlo.",
+        "P_START": "<register>Crea una cuenta</register>, copia tu clave en la página Claves API y pon como URL base <c>https://api.unorouter.com/v1</c>. Cualquier SDK de OpenAI o cliente compatible funciona sin cambios. El ejemplo de abajo llama a un modelo que es gratis ahora mismo, así que puedes pegarlo y ejecutarlo.",
         "H_IMAGE": "API gratis para generar imágenes con IA",
         "P_IMAGE": "Los modelos de imagen usan la misma clave en <c>POST /v1/images/generations</c>. Los gratis van del estilo fotográfico al estilo anime, y el número de arriba indica cuántos son gratis hoy. También puedes probarlos sin código en el <image>estudio de imágenes</image> integrado.",
         "H_LIMITS": "¿Qué límites tiene la API de IA gratis?",
@@ -1346,7 +1346,7 @@
         "H_FREE": "Qué modelos de Claude son gratis ahora mismo",
         "P_FREE": "En el momento de escribir esto, el modelo de Claude gratis es un modelo Haiku, y la capacidad gratuita va y viene con los proveedores. Esta lista se genera desde el catálogo de {appName}, así que está al día cada vez que abres la página. Si está vacía, ningún modelo de Claude es gratis en este momento, y los demás modelos gratis con la misma clave siguen funcionando.",
         "H_GET": "Consigue una clave gratis",
-        "P_GET": "<register>Crea una cuenta</register> con Google, Discord o GitHub, abre la página Tokens y copia tu clave API. No necesitas tarjeta ni recarga. La misma clave sirve para todos los modelos del catálogo, gratis o de pago.",
+        "P_GET": "<register>Crea una cuenta</register> con Google, Discord o GitHub, abre la página Claves API y copia tu clave API. No necesitas tarjeta ni recarga. La misma clave sirve para todos los modelos del catálogo, gratis o de pago.",
         "H_CALL": "Llama a Claude con el SDK de OpenAI",
         "P_CALL": "Pon como URL base <c>https://api.unorouter.com/v1</c> y envía <c>POST /v1/chat/completions</c> con un ID de modelo gratis. El streaming y las llamadas a herramientas funcionan como en cualquier API compatible con OpenAI. También se admite el formato nativo Messages de Anthropic, que es el que usa <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>. El ejemplo de abajo elige un modelo que es gratis ahora mismo.",
         "H_LIMITS": "Los límites",
@@ -1358,7 +1358,7 @@
         "FAQ_1_Q": "¿Existe una API de Claude gratis?",
         "FAQ_1_A": "No de Anthropic, cuya API cobra por token. {appName} ofrece modelos de Claude con capacidad gratuita con ID que terminan en :free, mediante una clave compatible con OpenAI y sin tarjeta de crédito.",
         "FAQ_2_Q": "¿Cómo consigo una API key de Claude gratis?",
-        "FAQ_2_A": "Regístrate en {appName} con Google, Discord o GitHub, copia tu clave en la página Tokens y llama a un modelo de Claude gratis en https://api.unorouter.com/v1. La página de modelos muestra qué modelos de Claude son gratis ahora mismo.",
+        "FAQ_2_A": "Regístrate en {appName} con Google, Discord o GitHub, copia tu clave en la página Claves API y llama a un modelo de Claude gratis en https://api.unorouter.com/v1. La página de modelos muestra qué modelos de Claude son gratis ahora mismo.",
         "FAQ_3_Q": "¿Qué límites tiene la API de Claude gratis?",
         "FAQ_3_A": "Una solicitud por minuto por modelo gratis y cuenta. Las llamadas más rápidas reciben HTTP 429 con un encabezado Retry-After. Para un tráfico constante, usa un modelo de Claude de pago con la misma clave."
       }
@@ -1650,7 +1650,7 @@
       "CATEGORY_CLI": "Herramientas CLI",
       "CATEGORY_CODING_DESC": "Editores y agentes que escriben y ejecutan código.",
       "CATEGORY_ROLEPLAY_DESC": "Front-ends de chat de personajes y ficción.",
-      "CATEGORY_GENERAL_DESC": "Apps de chat y clientes de escritorio.",
+      "CATEGORY_GENERAL_DESC": "Apps de chat, clientes de escritorio y herramientas de flujos de trabajo.",
       "CATEGORY_CLI_DESC": "Herramientas de terminal y agentes de línea de comandos.",
       "FAQ": "Preguntas frecuentes",
       "TOC_FAQ": "Preguntas frecuentes",
@@ -3895,7 +3895,7 @@
       "HOW_TITLE": "Cómo funciona",
       "HOW": {
         "ELIGIBILITY": "La comisión empieza cuando una cuenta referida tiene 3 días y una cuenta de Discord, GitHub o Google vinculada.",
-        "PAYOUT": "Creem retiene cada comisión de 7 a 12 días y paga los días 1 y 15 de cada mes, cuando tienes al menos 50 $ y completaste su verificación de identidad.",
+        "PAYOUT": "Creem retiene cada comisión de 7 a 12 días y paga los días 1 y 15 de cada mes, cuando tienes al menos 50 $ y completaste su verificación de identidad. Solicita cada pago con el botón Withdraw en la página Balance del portal de Creem.",
         "INVITE_PRIORITY": "Una cuenta que ya se unió con un enlace de invitación de crédito se queda con esa invitación.",
         "CAP": "Cada socio gana comisión por hasta $300 de recargas referidas al mes. Escríbenos si esperas más."
       },
@@ -7207,7 +7207,7 @@
       "R_BOUNTY_ACTION": "Reportar un bug en el foro de bug bounty",
       "R_BOUNTY_REWARD": "Hasta 50 $",
       "F_BOUNTY": "Por hallazgo aprobado, tras revisión del equipo",
-      "P_REWARDS_2": "La web también tiene un programa de afiliados que abona a tu saldo la comisión de las recargas de tus referidos. Consulta la página Afiliados en tu panel.",
+      "P_REWARDS_2": "La web también tiene un programa de afiliados que reúne la comisión de las recargas de tus referidos en un saldo de afiliado aparte, que puedes pasar a tu saldo principal. Consulta la página Afiliados en tu panel.",
       "P_REWARDS_SPEND": "El crédito de recompensa llega al mismo saldo que una recarga y se gasta igual, como se describe en",
       "P_REWARDS_MODELS": "Para ver qué compra tu crédito y qué modelos son gratuitos, consulta",
       "H_RECURRING": "Boosts y votos en detalle",

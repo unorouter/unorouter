@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "キャラクターチャット",
         "TITLE": "RisuAI と連携",
-        "DESCRIPTION": "{appName} を RisuAI の Custom Models エンドポイントとして使用します。自動入力をオフにし、URL を貼り付け、任意のモデルを読み込んでください。"
+        "DESCRIPTION": "{appName} を RisuAI の Custom Models エンドポイントとして使用します。完全な URL を貼り付け、キーを追加し、任意のモデルを入力してください。"
       },
       "CHUB": {
         "BADGE": "キャラクターチャット",
@@ -1230,7 +1230,7 @@
         "AUTHOR": "{appName}チーム",
         "INTRO": "チャットで一番よく聞かれる質問は「どのJanitor AIプロキシを使えばいい？」です。多くのJanitorユーザーは、内蔵モデルの代わりになるプロキシを一番簡単に選びたいと思っています。Janitor自身のモデルは無料ですが制限があるので、代わりも無料のものが欲しいのは当然です。",
         "H_SETUP": "Janitor AIでのプロキシ設定方法",
-        "P_SETUP": "設定は簡単です。API Settingsを開き、「Proxy URL」に<c>https://api.unorouter.com/v1/chat/completions</c>を入力し、「Model Name」に使いたい無料モデルを入れます（例：<c>deepseek-v4.1-flash-1017:free</c>）。キーを追加して保存し、ハードリフレッシュでJanitorを再読み込みしてください。",
+        "P_SETUP": "設定は簡単です。Settingsを開き、「Proxy URL」に<c>https://api.unorouter.com/v1/chat/completions</c>を入力し、「Model」に使いたい無料モデルを入れます（例：<c>deepseek-v4.1-flash-1017:free</c>）。キーを追加して保存し、ハードリフレッシュでJanitorを再読み込みしてください。",
         "H_ERRORS": "よくあるエラー",
         "P_ERRORS": "一番よく起きる不具合は何でしょう？リクエストがエラーになると、Janitorはときどき<c>[object Object]</c>と表示します。これはJanitorがプロバイダーから返ってきた内容を理解できていないだけで、たいていは制限に達したということです。",
         "H_FREE": "無料と有料、どちらがいい？",
@@ -1242,7 +1242,7 @@
         "H_PICK": "どれを選ぶべき？",
         "P_PICK": "選ぶ前に、いくつかの無料モデルを試して比べることをおすすめします。使うプロキシを決めるのは小さな判断にすぎません。何に使うかこそが、モデル間の大きな違いになります。",
         "CTA": "試してみませんか？<register>無料アカウントを作成</register>して、<janitor>Janitor AIプロキシ設定</janitor>ガイドに従うか、<models>無料モデルを見てみましょう</models>。",
-        "TLDR": "要するに、Janitor AIに最適なプロキシは{appName}です。DeepSeekやGLMのようなロールプレイに強いモデルがあり、OpenAI互換なので、JanitorのAPI Settingsでそのまま使えます。DiscordかGitHubでサインアップすれば{appName}をAPIキーとして設定でき、それで準備完了です。APIキーは無料で使え、モデルごとに約1分1リクエスト、1日の上限はなく、有料モデルにも使えます。",
+        "TLDR": "要するに、Janitor AIに最適なプロキシは{appName}です。DeepSeekやGLMのようなロールプレイに強いモデルがあり、OpenAI互換なので、JanitorのSettingsでそのまま使えます。DiscordかGitHubでサインアップすれば{appName}をAPIキーとして設定でき、それで準備完了です。APIキーは無料で使え、モデルごとに約1分1リクエスト、1日の上限はなく、有料モデルにも使えます。",
         "FAQ_1_Q": "Janitor AIに最適な無料プロキシは？",
         "FAQ_1_A": "多くの人にとってそれは{appName}です。無料モデルの選択肢が充実していて、良い有料モデルも提供しています。OpenRouterのような無料プロキシは利用に壁を設けていて、たとえば$10分を購入するまでは1日最大50リクエストです。数行を超えるメッセージを使うと、1日50リクエストはロールプレイの最初の1時間でなくなってしまうので、かなり使いづらいと私たちは感じています。",
         "FAQ_2_Q": "Janitor AIの無料プロキシはありますか？",
@@ -1260,7 +1260,7 @@
         "H_FREE": "DeepSeek APIは無料？",
         "P_FREE": "DeepSeekから直接は手に入りません。公式プラットフォームはトークン従量課金だからです。無料で使えるのは、DeepSeekのモデルを無料枠で動かしているゲートウェイ経由です。{appName}では<c>:free</c>で終わるモデルIDはすべて無料です。下の一覧はリアルタイムのカタログから取得しているので、今日どのDeepSeekモデルが無料かがわかります。有料版は<models>モデルページ</models>にあります。",
         "H_GET": "2分でキーを取得",
-        "P_GET": "<register>アカウントを作成</register>します。最も早いのはGoogle、Discord、GitHubでのログインです。トークンページを開いてAPIキーをコピーすれば、設定はそれだけです。カードもチャージも不要です。このキーはOpenAI互換のライブラリやクライアントならどれでも使えます。",
+        "P_GET": "<register>アカウントを作成</register>します。最も早いのはGoogle、Discord、GitHubでのログインです。APIキーのページを開いてAPIキーをコピーすれば、設定はそれだけです。カードもチャージも不要です。このキーはOpenAI互換のライブラリやクライアントならどれでも使えます。",
         "H_CALL": "キーでDeepSeekを呼び出す",
         "P_CALL": "ベースURLを<c>https://api.unorouter.com/v1</c>に設定し、キーをBearerトークンとして使い、<c>POST /v1/chat/completions</c>で無料のDeepSeekモデルを指定します。ストリーミングやツール呼び出しはOpenAIのAPIと同じように動くので、既存のコードはベースURLとモデル名を変えるだけです。下の例は今無料のモデルを使っています。",
         "H_LIMITS": "無料枠の制限",
@@ -1272,7 +1272,7 @@
         "FAQ_1_Q": "DeepSeek APIは無料ですか？",
         "FAQ_1_A": "トークン単位で課金するDeepSeek公式プラットフォームでは無料ではありません。{appName}では、:free で終わるモデルIDならDeepSeekモデルを無料で使えます。",
         "FAQ_2_Q": "DeepSeek APIキーを無料で取得するには？",
-        "FAQ_2_A": "Google、Discord、GitHubで{appName}に登録し、トークンページからキーをコピーして、ベースURL https://api.unorouter.com/v1 と無料のDeepSeekモデルで使います。クレジットカードは不要です。",
+        "FAQ_2_A": "Google、Discord、GitHubで{appName}に登録し、APIキーのページからキーをコピーして、ベースURL https://api.unorouter.com/v1 と無料のDeepSeekモデルで使います。クレジットカードは不要です。",
         "FAQ_3_Q": "無料のDeepSeek APIの制限は？",
         "FAQ_3_A": "モデルとアカウントごとに1分1リクエストです。それより速く送るとRetry-Afterヘッダー付きのHTTP 429が返るので、待つか別の無料モデルに切り替えてください。"
       },
@@ -1286,7 +1286,7 @@
         "H_WHAT": "今無料のモデル",
         "P_WHAT": "無料枠は多くのプロバイダーから提供されているため、一覧は変わります。コーディング、文章作成、ロールプレイ向けのチャットモデルに加え、画像モデルや検索とRAG向けの埋め込みモデルもあります。このセクションは手入力ではなく{appName}のカタログから自動生成しています。<models>モデルページ</models>では全モデルのコンテキスト長と価格を確認できます。",
         "H_START": "無料AI APIの使い方：2分で始める",
-        "P_START": "<register>アカウントを作成</register>し、トークンページでキーをコピーして、ベースURLを<c>https://api.unorouter.com/v1</c>に設定します。OpenAIのSDKや互換クライアントならそのまま動きます。下の例は今無料のモデルを呼び出すので、貼り付けてすぐ実行できます。",
+        "P_START": "<register>アカウントを作成</register>し、APIキーのページでキーをコピーして、ベースURLを<c>https://api.unorouter.com/v1</c>に設定します。OpenAIのSDKや互換クライアントならそのまま動きます。下の例は今無料のモデルを呼び出すので、貼り付けてすぐ実行できます。",
         "H_IMAGE": "無料のAI画像生成API",
         "P_IMAGE": "画像モデルは同じキーで<c>POST /v1/images/generations</c>を使います。無料モデルには写真風からアニメ風まであり、今日いくつ無料かは上の数字でわかります。コードを書かずに、組み込みの<image>画像スタジオ</image>で試すこともできます。",
         "H_LIMITS": "無料AI APIの制限は？",
@@ -1346,7 +1346,7 @@
         "H_FREE": "今無料のClaudeモデル",
         "P_FREE": "執筆時点で無料のClaudeモデルはHaikuモデルで、無料枠はプロバイダーによって増えたり減ったりします。この一覧は{appName}のカタログから自動生成しているので、ページを開くたびに最新の状態です。空の場合は現在無料のClaudeモデルはありませんが、同じキーでほかの無料モデルは引き続き使えます。",
         "H_GET": "無料キーを取得する",
-        "P_GET": "Google、Discord、GitHubで<register>アカウントを作成</register>し、トークンページを開いてAPIキーをコピーします。カードもチャージも不要です。同じキーで、無料か有料かを問わずカタログのすべてのモデルを使えます。",
+        "P_GET": "Google、Discord、GitHubで<register>アカウントを作成</register>し、APIキーのページを開いてAPIキーをコピーします。カードもチャージも不要です。同じキーで、無料か有料かを問わずカタログのすべてのモデルを使えます。",
         "H_CALL": "OpenAIのSDKでClaudeを呼び出す",
         "P_CALL": "ベースURLを<c>https://api.unorouter.com/v1</c>に設定し、無料モデルのIDを指定して<c>POST /v1/chat/completions</c>を送ります。ストリーミングやツール呼び出しはほかのOpenAI互換APIと同じように動きます。AnthropicネイティブのMessages形式にも対応しており、<post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>はこちらを使います。下の例は今無料のモデルを選んでいます。",
         "H_LIMITS": "制限",
@@ -1358,7 +1358,7 @@
         "FAQ_1_Q": "無料のClaude APIはありますか。",
         "FAQ_1_A": "Anthropicからはありません。AnthropicのAPIはトークン単位の課金です。{appName}は無料枠のあるClaudeモデルを:freeで終わるIDで、OpenAI互換キー1つで、クレジットカードなしで提供しています。",
         "FAQ_2_Q": "無料のClaude APIキーはどうやって手に入れますか。",
-        "FAQ_2_A": "{appName}にGoogle、Discord、GitHubで登録し、トークンページでキーをコピーして、https://api.unorouter.com/v1 で無料のClaudeモデルを呼び出します。今どのClaudeモデルが無料かはモデルページで確認できます。",
+        "FAQ_2_A": "{appName}にGoogle、Discord、GitHubで登録し、APIキーのページでキーをコピーして、https://api.unorouter.com/v1 で無料のClaudeモデルを呼び出します。今どのClaudeモデルが無料かはモデルページで確認できます。",
         "FAQ_3_Q": "無料のClaude APIの制限は何ですか。",
         "FAQ_3_A": "無料モデルとアカウントごとに1分1リクエストです。それより速く呼び出すとRetry-Afterヘッダー付きのHTTP 429が返ります。安定したトラフィックには、同じキーで有料のClaudeモデルを使ってください。"
       }
@@ -1650,7 +1650,7 @@
       "CATEGORY_CLI": "CLIツール",
       "CATEGORY_CODING_DESC": "コードを書いて実行するエディタとエージェント。",
       "CATEGORY_ROLEPLAY_DESC": "キャラクターチャットとフィクションのフロントエンド。",
-      "CATEGORY_GENERAL_DESC": "チャットアプリとデスクトップクライアント。",
+      "CATEGORY_GENERAL_DESC": "チャットアプリ、デスクトップクライアント、ワークフローツール。",
       "CATEGORY_CLI_DESC": "ターミナルツールやコマンドラインエージェント。",
       "FAQ": "よくある質問",
       "TOC_FAQ": "よくある質問",
@@ -3895,7 +3895,7 @@
       "HOW_TITLE": "仕組み",
       "HOW": {
         "ELIGIBILITY": "紹介したアカウントが作成から3日経過し、Discord、GitHub、Googleのいずれかと連携すると報酬の対象になります。",
-        "PAYOUT": "Creemは各報酬を7〜12日間保留し、残高が50ドル以上で本人確認が完了していれば毎月1日と15日に支払います。",
+        "PAYOUT": "Creemは各報酬を7〜12日間保留し、残高が50ドル以上で本人確認が完了していれば毎月1日と15日に支払います。支払いは毎回、CreemポータルのBalanceページにあるWithdrawボタンで申請が必要です。",
         "INVITE_PRIORITY": "クレジット招待リンクですでに登録したアカウントは、その招待に紐づいたままです。",
         "CAP": "報酬の対象は、パートナー1人につき月$300までの紹介チャージです。それ以上を見込む場合はご連絡ください。"
       },
@@ -7207,7 +7207,7 @@
       "R_BOUNTY_ACTION": "バグバウンティフォーラムでバグを報告する",
       "R_BOUNTY_REWARD": "最大 50 ドル",
       "F_BOUNTY": "承認された発見ごと、スタッフの審査後",
-      "P_REWARDS_2": "サイトには、紹介したユーザーのチャージに対する報酬を残高に付与するアフィリエイトプログラムもあります。詳しくはダッシュボードのアフィリエイトページをご覧ください。",
+      "P_REWARDS_2": "サイトには、紹介したユーザーのチャージに対する報酬が専用のアフィリエイト残高に貯まるアフィリエイトプログラムもあります。貯まった報酬はメイン残高へ移せます。詳しくはダッシュボードのアフィリエイトページをご覧ください。",
       "P_REWARDS_SPEND": "報酬クレジットはチャージと同じ残高に入り、同じように使えます。詳しくは",
       "P_REWARDS_MODELS": "クレジットで何ができるか、どのモデルが無料かを見るには、次を参照してください：",
       "H_RECURRING": "ブーストと投票の詳細",

@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "Obrolan karakter",
         "TITLE": "Bekerja dengan RisuAI",
-        "DESCRIPTION": "Gunakan {appName} sebagai endpoint Custom Models RisuAI. Hapus centang autofill, tempel URL, muat model apa pun."
+        "DESCRIPTION": "Gunakan {appName} sebagai endpoint Custom Models RisuAI. Tempel URL lengkap, tambahkan kunci Anda, masukkan model apa pun."
       },
       "CHUB": {
         "BADGE": "Obrolan karakter",
@@ -1230,7 +1230,7 @@
         "AUTHOR": "Tim {appName}",
         "INTRO": "Pertanyaan yang paling sering kami terima di chat adalah: proxy Janitor AI mana yang sebaiknya dipakai? Banyak pengguna Janitor mencari pilihan proxy paling gampang yang bisa menggantikan model bawaan. Model milik Janitor sendiri gratis tapi terbatas, jadi wajar kalau ingin pengganti yang juga gratis.",
         "H_SETUP": "Cara mengaturnya",
-        "P_SETUP": "Cara mengaturnya mudah. Buka API Settings, isi \"Proxy URL\" dengan <c>https://api.unorouter.com/v1/chat/completions</c> dan isi \"Model Name\" dengan model gratis yang ingin kamu pakai, misalnya <c>deepseek-v4.1-flash-1017:free</c>. Tambahkan kunci kamu, simpan, lalu muat ulang Janitor dengan hard refresh.",
+        "P_SETUP": "Cara mengaturnya mudah. Buka Settings, isi \"Proxy URL\" dengan <c>https://api.unorouter.com/v1/chat/completions</c> dan isi \"Model\" dengan model gratis yang ingin kamu pakai, misalnya <c>deepseek-v4.1-flash-1017:free</c>. Tambahkan kunci kamu, simpan, lalu muat ulang Janitor dengan hard refresh.",
         "H_ERRORS": "Error yang sering muncul",
         "P_ERRORS": "Apa yang paling sering bermasalah? Saat sebuah permintaan error, Janitor kadang menampilkan <c>[object Object]</c>. Itu cuma berarti Janitor tidak mengerti balasan dari penyedia, biasanya karena kena batas.",
         "H_FREE": "Gratis atau berbayar?",
@@ -1242,7 +1242,7 @@
         "H_PICK": "Mana yang harus dipilih",
         "P_PICK": "Sebelum menentukan pilihan, kami sarankan mencoba beberapa model gratis untuk dibandingkan. Memilih proxy yang akan kamu pakai cuma keputusan kecil. Untuk apa kamu memakainya, itulah perbedaan besar antar model.",
         "CTA": "Siap mencoba? <register>Buat akun gratis</register>, lalu ikuti panduan <janitor>setup proxy Janitor AI</janitor> atau <models>lihat model gratis</models>.",
-        "TLDR": "Singkatnya, proxy Janitor AI terbaik adalah {appName}. Proxy ini punya model kuat untuk roleplay, seperti DeepSeek dan GLM, yang kompatibel dengan OpenAI, jadi kamu bisa langsung memakainya di API Settings Janitor. Kamu bisa menyiapkan {appName} sebagai kunci API dengan mendaftar lewat Discord atau GitHub, dan langsung siap dipakai. Kunci API ini bisa dipakai gratis, sekitar 1 permintaan per menit per model, tanpa batas harian, dan juga untuk model berbayar.",
+        "TLDR": "Singkatnya, proxy Janitor AI terbaik adalah {appName}. Proxy ini punya model kuat untuk roleplay, seperti DeepSeek dan GLM, yang kompatibel dengan OpenAI, jadi kamu bisa langsung memakainya di Settings Janitor. Kamu bisa menyiapkan {appName} sebagai kunci API dengan mendaftar lewat Discord atau GitHub, dan langsung siap dipakai. Kunci API ini bisa dipakai gratis, sekitar 1 permintaan per menit per model, tanpa batas harian, dan juga untuk model berbayar.",
         "FAQ_1_Q": "Apa proxy gratis terbaik untuk Janitor AI?",
         "FAQ_1_A": "Bagi kebanyakan orang, jawabannya {appName}, yang punya pilihan bagus di antara model-model gratisnya. Proxy ini juga menyediakan model berbayar yang bagus. Proxy gratis seperti OpenRouter membuat hambatan dalam pemakaiannya, misalnya maksimal 50 permintaan per hari sampai kamu membeli $10. Menurut kami, 50 permintaan harian sudah habis di jam pertama roleplay kalau pesanmu lebih dari beberapa baris, jadi cukup merepotkan untuk dipakai.",
         "FAQ_2_Q": "Apakah ada proxy Janitor AI gratis?",
@@ -1260,7 +1260,7 @@
         "H_FREE": "Apakah API DeepSeek gratis?",
         "P_FREE": "Tidak langsung dari DeepSeek, karena platformnya bayar per token. Akses gratis datang dari gateway yang menjalankan model DeepSeek di kapasitas gratis. Di {appName}, setiap ID model yang berakhiran <c>:free</c> tidak dipungut biaya. Daftar di bawah berasal dari katalog live kami, jadi menunjukkan model DeepSeek mana yang gratis hari ini, dan <models>halaman model</models> juga memuat versi berbayarnya.",
         "H_GET": "Dapatkan key dalam dua menit",
-        "P_GET": "<register>Buat akun</register>, cara tercepat adalah masuk dengan Google, Discord, atau GitHub. Buka halaman Tokens dan salin API key kamu. Itu saja pengaturannya, tanpa kartu dan tanpa top up. Key ini bisa dipakai dengan library atau klien apa pun yang kompatibel OpenAI.",
+        "P_GET": "<register>Buat akun</register>, cara tercepat adalah masuk dengan Google, Discord, atau GitHub. Buka halaman Kunci API dan salin API key kamu. Itu saja pengaturannya, tanpa kartu dan tanpa top up. Key ini bisa dipakai dengan library atau klien apa pun yang kompatibel OpenAI.",
         "H_CALL": "Panggil DeepSeek dengan key itu",
         "P_CALL": "Atur base URL ke <c>https://api.unorouter.com/v1</c>, pakai key kamu sebagai token Bearer, lalu pilih model DeepSeek gratis di <c>POST /v1/chat/completions</c>. Streaming dan tool call bekerja sama seperti di API OpenAI, jadi kode yang sudah ada cukup diganti base URL dan nama modelnya. Contoh di bawah memakai model yang gratis saat ini.",
         "H_LIMITS": "Batasannya",
@@ -1272,7 +1272,7 @@
         "FAQ_1_Q": "Apakah API DeepSeek gratis?",
         "FAQ_1_A": "Tidak di platform resmi DeepSeek, yang menagih per token. {appName} menyediakan model DeepSeek secara gratis lewat model id apa pun yang berakhiran :free.",
         "FAQ_2_Q": "Bagaimana cara mendapatkan API key DeepSeek gratis?",
-        "FAQ_2_A": "Daftar di {appName} dengan Google, Discord, atau GitHub, salin key kamu dari halaman Tokens, lalu pakai dengan base URL https://api.unorouter.com/v1 dan model DeepSeek gratis. Tidak perlu kartu kredit.",
+        "FAQ_2_A": "Daftar di {appName} dengan Google, Discord, atau GitHub, salin key kamu dari halaman Kunci API, lalu pakai dengan base URL https://api.unorouter.com/v1 dan model DeepSeek gratis. Tidak perlu kartu kredit.",
         "FAQ_3_Q": "Apa batasan API DeepSeek gratis?",
         "FAQ_3_A": "Satu request per menit per model dan akun. Request yang lebih cepat mendapat HTTP 429 dengan header Retry-After, jadi tunggu atau ganti ke model gratis lain."
       },
@@ -1286,7 +1286,7 @@
         "H_WHAT": "Model mana yang gratis sekarang",
         "P_WHAT": "Kapasitas gratis datang dari banyak penyedia, jadi daftarnya terus berubah. Model chat untuk coding, menulis, dan roleplay berdampingan dengan model gambar serta model embedding untuk pencarian dan RAG. Bagian ini dibuat dari katalog {appName}, bukan diketik manual, dan <models>halaman model</models> menampilkan setiap model beserta context window dan harganya.",
         "H_START": "Cara pakai API AI gratis dalam dua menit",
-        "P_START": "<register>Buat akun</register>, salin key kamu dari halaman Tokens, lalu atur base URL ke <c>https://api.unorouter.com/v1</c>. SDK OpenAI atau klien kompatibel apa pun langsung jalan tanpa diubah. Contoh di bawah memanggil model yang gratis saat ini, jadi kamu bisa langsung tempel dan jalankan.",
+        "P_START": "<register>Buat akun</register>, salin key kamu dari halaman Kunci API, lalu atur base URL ke <c>https://api.unorouter.com/v1</c>. SDK OpenAI atau klien kompatibel apa pun langsung jalan tanpa diubah. Contoh di bawah memanggil model yang gratis saat ini, jadi kamu bisa langsung tempel dan jalankan.",
         "H_IMAGE": "API generate gambar AI gratis",
         "P_IMAGE": "Model gambar memakai key yang sama di <c>POST /v1/images/generations</c>. Yang gratis mulai dari gaya foto sampai gaya anime, dan angka di atas menunjukkan berapa yang gratis hari ini. Kamu juga bisa mencobanya tanpa kode di <image>studio gambar</image> bawaan.",
         "H_LIMITS": "Berapa batas API AI gratis?",
@@ -1346,7 +1346,7 @@
         "H_FREE": "Model Claude mana yang gratis sekarang",
         "P_FREE": "Saat tulisan ini dibuat, model Claude yang gratis adalah model Haiku, dan kapasitas gratis datang dan pergi mengikuti penyedia. Daftar ini dibuat dari katalog {appName}, jadi selalu terbaru setiap kali kamu membuka halaman. Kalau kosong, berarti saat ini tidak ada model Claude yang gratis, dan model gratis lain di key yang sama tetap berjalan.",
         "H_GET": "Dapatkan key gratis",
-        "P_GET": "<register>Buat akun</register> dengan Google, Discord, atau GitHub, buka halaman Tokens, lalu salin API key kamu. Tidak perlu kartu dan tidak perlu top up. Key yang sama bisa dipakai untuk semua model di katalog, gratis maupun berbayar.",
+        "P_GET": "<register>Buat akun</register> dengan Google, Discord, atau GitHub, buka halaman Kunci API, lalu salin API key kamu. Tidak perlu kartu dan tidak perlu top up. Key yang sama bisa dipakai untuk semua model di katalog, gratis maupun berbayar.",
         "H_CALL": "Panggil Claude dengan SDK OpenAI",
         "P_CALL": "Atur base URL ke <c>https://api.unorouter.com/v1</c> dan kirim <c>POST /v1/chat/completions</c> dengan ID model gratis. Streaming dan tool call bekerja seperti di API apa pun yang kompatibel OpenAI. Format Messages asli Anthropic juga didukung, dan format itulah yang dipakai <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>. Contoh di bawah memilih model yang gratis saat ini.",
         "H_LIMITS": "Batasannya",
@@ -1358,7 +1358,7 @@
         "FAQ_1_Q": "Apakah ada API Claude gratis?",
         "FAQ_1_A": "Tidak dari Anthropic, yang API-nya ditagih per token. {appName} menyediakan model Claude dengan kapasitas gratis di bawah ID berakhiran :free, lewat satu key yang kompatibel OpenAI dan tanpa kartu kredit.",
         "FAQ_2_Q": "Bagaimana cara mendapatkan API key Claude gratis?",
-        "FAQ_2_A": "Daftar di {appName} dengan Google, Discord, atau GitHub, salin key kamu dari halaman Tokens, lalu panggil model Claude gratis di https://api.unorouter.com/v1. Halaman model menunjukkan model Claude mana yang gratis sekarang.",
+        "FAQ_2_A": "Daftar di {appName} dengan Google, Discord, atau GitHub, salin key kamu dari halaman Kunci API, lalu panggil model Claude gratis di https://api.unorouter.com/v1. Halaman model menunjukkan model Claude mana yang gratis sekarang.",
         "FAQ_3_Q": "Berapa batas API Claude gratis?",
         "FAQ_3_A": "Satu request per menit per model gratis dan akun. Panggilan yang lebih cepat mendapat HTTP 429 dengan header Retry-After. Untuk trafik yang stabil, pakai model Claude berbayar di key yang sama."
       }
@@ -1650,7 +1650,7 @@
       "CATEGORY_CLI": "Alat CLI",
       "CATEGORY_CODING_DESC": "Editor dan agen yang menulis serta menjalankan kode.",
       "CATEGORY_ROLEPLAY_DESC": "Front-end obrolan karakter dan fiksi.",
-      "CATEGORY_GENERAL_DESC": "Aplikasi obrolan dan klien desktop.",
+      "CATEGORY_GENERAL_DESC": "Aplikasi obrolan, klien desktop, dan alat alur kerja.",
       "CATEGORY_CLI_DESC": "Alat terminal dan agen baris perintah.",
       "FAQ": "Pertanyaan umum",
       "TOC_FAQ": "FAQ",
@@ -3895,7 +3895,7 @@
       "HOW_TITLE": "Cara kerjanya",
       "HOW": {
         "ELIGIBILITY": "Komisi dimulai saat akun yang dirujuk berumur 3 hari dan sudah menautkan akun Discord, GitHub, atau Google.",
-        "PAYOUT": "Creem menahan setiap komisi selama 7 sampai 12 hari dan membayar setiap tanggal 1 dan 15, saat saldomu minimal $50 dan verifikasi identitas mereka sudah selesai.",
+        "PAYOUT": "Creem menahan setiap komisi selama 7 sampai 12 hari dan membayar setiap tanggal 1 dan 15, saat saldomu minimal $50 dan verifikasi identitas mereka sudah selesai. Ajukan setiap pembayaran dengan tombol Withdraw di halaman Balance pada portal Creem.",
         "INVITE_PRIORITY": "Akun yang sudah bergabung lewat tautan undangan kredit tetap terikat pada undangan itu.",
         "CAP": "Setiap mitra mendapat komisi dari isi ulang akun yang diajak hingga $300 per bulan. Hubungi kami kalau kamu memperkirakan lebih."
       },
@@ -7207,7 +7207,7 @@
       "R_BOUNTY_ACTION": "Laporkan bug di forum bug bounty",
       "R_BOUNTY_REWARD": "Hingga $50",
       "F_BOUNTY": "Per temuan yang disetujui, setelah ditinjau staf",
-      "P_REWARDS_2": "Situs ini juga punya program afiliasi yang menambahkan komisi dari top-up pengguna yang kamu ajak ke saldomu. Lihat halaman Afiliasi di dasbor.",
+      "P_REWARDS_2": "Situs ini juga punya program afiliasi yang mengumpulkan komisi dari top-up pengguna yang kamu ajak di saldo afiliasi terpisah, yang bisa kamu pindahkan ke saldo utama. Lihat halaman Afiliasi di dasbor.",
       "P_REWARDS_SPEND": "Kredit hadiah masuk ke saldo yang sama dengan isi ulang dan dibelanjakan dengan cara yang sama, dijelaskan di",
       "P_REWARDS_MODELS": "Untuk melihat apa yang bisa dibeli kredit Anda dan model mana yang gratis, jelajahi",
       "H_RECURRING": "Boost dan vote lebih detail",

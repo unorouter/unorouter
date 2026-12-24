@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "Karakter sohbeti",
         "TITLE": "RisuAI ile Çalışır",
-        "DESCRIPTION": "{appName}'i RisuAI'nın Custom Models endpoint'i olarak kullanın. Otomatik doldurmayı kapatın, URL'yi yapıştırın, herhangi bir modeli yükleyin."
+        "DESCRIPTION": "{appName}'i RisuAI'nın Custom Models endpoint'i olarak kullanın. Tam URL'yi yapıştırın, anahtarınızı ekleyin, herhangi bir model girin."
       },
       "CHUB": {
         "BADGE": "Karakter sohbeti",
@@ -1230,7 +1230,7 @@
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Sohbetlerimizde en sık aldığımız soru şu: hangi Janitor AI proxy'sini kullanmalıyım? Birçok Janitor kullanıcısı yerleşik modelin yerine geçebilecek en kolay proxy seçeneğini istiyor. Janitor'ın kendi modeli ücretsiz ama sınırlı, bu yüzden yine ücretsiz bir alternatif istemek mantıklı.",
         "H_SETUP": "Nasıl kurulur",
-        "P_SETUP": "Kurulumu basit. API Settings bölümüne girin, \"Proxy URL\" alanına <c>https://api.unorouter.com/v1/chat/completions</c> yazın ve \"Model Name\" alanına kullanmak istediğiniz ücretsiz bir modeli girin, örneğin <c>deepseek-v4.1-flash-1017:free</c>. Anahtarınızı ekleyin, kaydedin ve Janitor'ı sert yenileme ile yeniden yükleyin.",
+        "P_SETUP": "Kurulumu basit. Settings bölümüne girin, \"Proxy URL\" alanına <c>https://api.unorouter.com/v1/chat/completions</c> yazın ve \"Model\" alanına kullanmak istediğiniz ücretsiz bir modeli girin, örneğin <c>deepseek-v4.1-flash-1017:free</c>. Anahtarınızı ekleyin, kaydedin ve Janitor'ı sert yenileme ile yeniden yükleyin.",
         "H_ERRORS": "Sık görülen hatalar",
         "P_ERRORS": "En sık ne bozuluyor? Bir istek hata aldığında Janitor bazen <c>[object Object]</c> gösterir. Bu sadece Janitor'ın sağlayıcının geri gönderdiğini anlamadığı anlamına gelir, genelde de bir sınıra takılınmıştır.",
         "H_FREE": "Ücretsiz mi, ücretli mi?",
@@ -1242,7 +1242,7 @@
         "H_PICK": "Hangisini seçmeli",
         "P_PICK": "Bir seçime karar vermeden önce karşılaştırma için birkaç ücretsiz modeli denemenizi öneririz. Kullanacağınız proxy'yi bulmak küçük bir karar; onu ne için kullandığınız ise modeller arasındaki asıl büyük farkı yaratır.",
         "CTA": "Denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register>, ardından <janitor>Janitor AI proxy kurulumu</janitor> rehberini izleyin ya da <models>ücretsiz modellere göz atın</models>.",
-        "TLDR": "Kısacası, en iyi Janitor AI proxy'si {appName}. DeepSeek ve GLM gibi rol yapma için güçlü modelleri var ve bunlar OpenAI uyumlu, yani doğrudan Janitor'ın API Settings bölümünde kullanabilirsiniz. Discord veya GitHub ile kaydolarak {appName} uygulamasını API anahtarı olarak ayarlayabilirsiniz, hepsi bu. API anahtarı ücretsiz çalışır, model başına dakikada yaklaşık 1 istek, günlük sınır yok, ayrıca ücretli modellerle de çalışır.",
+        "TLDR": "Kısacası, en iyi Janitor AI proxy'si {appName}. DeepSeek ve GLM gibi rol yapma için güçlü modelleri var ve bunlar OpenAI uyumlu, yani doğrudan Janitor'ın Settings bölümünde kullanabilirsiniz. Discord veya GitHub ile kaydolarak {appName} uygulamasını API anahtarı olarak ayarlayabilirsiniz, hepsi bu. API anahtarı ücretsiz çalışır, model başına dakikada yaklaşık 1 istek, günlük sınır yok, ayrıca ücretli modellerle de çalışır.",
         "FAQ_1_Q": "Janitor AI için en iyi ücretsiz proxy hangisi?",
         "FAQ_1_A": "Çoğu kişi için bu {appName}, ücretsiz modeller arasında harika seçenekleri var. Ayrıca iyi ücretli modeller de sunuyor. OpenRouter gibi ücretsiz proxy'ler kullanıma engeller koyuyor, örneğin $10 değerinde satın alana kadar günde en fazla 50 istek. Mesajlarınız birkaç satırdan uzunsa günlük 50 isteğin rol yapmanın ilk saatinde bittiğini görüyoruz, bu da kullanımı epey zahmetli hale getiriyor.",
         "FAQ_2_Q": "Ücretsiz Janitor AI proxy var mı?",
@@ -1260,7 +1260,7 @@
         "H_FREE": "DeepSeek API ücretsiz mi?",
         "P_FREE": "Doğrudan DeepSeek’ten değil, çünkü platformu token başına ücretlidir. Ücretsiz erişim, DeepSeek modellerini ücretsiz kapasitede çalıştıran ağ geçitlerinden gelir. {appName} üzerinde <c>:free</c> ile biten her model kimliği ücretsizdir. Aşağıdaki liste canlı kataloğumuzdan gelir, yani bugün hangi DeepSeek modellerinin ücretsiz olduğunu gösterir. <models>Modeller sayfasında</models> ücretli sürümler de var.",
         "H_GET": "Anahtarı iki dakikada alın",
-        "P_GET": "<register>Bir hesap oluşturun</register>, en hızlı yol Google, Discord veya GitHub ile giriş yapmaktır. Tokens sayfasını açın ve API anahtarınızı kopyalayın. Kurulumun tamamı bu, kart yok, bakiye yükleme yok. Anahtar, OpenAI uyumlu her kütüphane veya istemciyle çalışır.",
+        "P_GET": "<register>Bir hesap oluşturun</register>, en hızlı yol Google, Discord veya GitHub ile giriş yapmaktır. API Anahtarları sayfasını açın ve API anahtarınızı kopyalayın. Kurulumun tamamı bu, kart yok, bakiye yükleme yok. Anahtar, OpenAI uyumlu her kütüphane veya istemciyle çalışır.",
         "H_CALL": "Anahtarla DeepSeek'i çağırın",
         "P_CALL": "Temel URL olarak <c>https://api.unorouter.com/v1</c> ayarlayın, anahtarınızı Bearer token olarak kullanın ve <c>POST /v1/chat/completions</c> üzerinde ücretsiz bir DeepSeek modeli seçin. Akış ve araç çağrıları OpenAI API ile aynı şekilde çalışır, bu yüzden mevcut kodda yalnızca temel URL ve model adı değişir. Aşağıdaki örnek şu an ücretsiz olan bir modeli kullanır.",
         "H_LIMITS": "Sınırlar",
@@ -1272,7 +1272,7 @@
         "FAQ_1_Q": "DeepSeek API ücretsiz mi?",
         "FAQ_1_A": "Token başına ücret alan DeepSeek'in kendi platformunda değil. {appName}, sonu :free ile biten her model id'si üzerinden DeepSeek modellerini ücretsiz sunar.",
         "FAQ_2_Q": "Ücretsiz DeepSeek API anahtarı nasıl alınır?",
-        "FAQ_2_A": "{appName}'e Google, Discord veya GitHub ile kaydolun, anahtarınızı Tokens sayfasından kopyalayın ve https://api.unorouter.com/v1 base URL'si ile ücretsiz bir DeepSeek modeliyle kullanın. Kredi kartı gerekmez.",
+        "FAQ_2_A": "{appName}'e Google, Discord veya GitHub ile kaydolun, anahtarınızı API Anahtarları sayfasından kopyalayın ve https://api.unorouter.com/v1 base URL'si ile ücretsiz bir DeepSeek modeliyle kullanın. Kredi kartı gerekmez.",
         "FAQ_3_Q": "Ücretsiz DeepSeek API'nin sınırları neler?",
         "FAQ_3_A": "Model ve hesap başına dakikada bir istek. Daha hızlı istekler Retry-After başlığıyla HTTP 429 alır, bu yüzden bekleyin veya başka bir ücretsiz modele geçin."
       },
@@ -1286,7 +1286,7 @@
         "H_WHAT": "Şu anda hangi modeller ücretsiz",
         "P_WHAT": "Ücretsiz kapasite birçok sağlayıcıdan geldiği için liste değişir. Kodlama, yazı ve rol yapma için sohbet modelleri, görsel modelleri ve arama ile RAG için embedding modelleriyle yan yana durur. Bu bölüm elle yazılmaz, {appName} kataloğundan oluşturulur ve <models>modeller sayfası</models> her modeli bağlam penceresi ve fiyatıyla gösterir.",
         "H_START": "Ücretsiz yapay zeka API nasıl kullanılır: iki dakikada başlayın",
-        "P_START": "<register>Bir hesap oluşturun</register>, anahtarınızı Tokens sayfasından kopyalayın ve temel URL olarak <c>https://api.unorouter.com/v1</c> ayarlayın. Her OpenAI SDK ve uyumlu istemci değişiklik olmadan çalışır. Aşağıdaki örnek şu an ücretsiz olan bir modeli çağırır, yani yapıştırıp hemen çalıştırabilirsiniz.",
+        "P_START": "<register>Bir hesap oluşturun</register>, anahtarınızı API Anahtarları sayfasından kopyalayın ve temel URL olarak <c>https://api.unorouter.com/v1</c> ayarlayın. Her OpenAI SDK ve uyumlu istemci değişiklik olmadan çalışır. Aşağıdaki örnek şu an ücretsiz olan bir modeli çağırır, yani yapıştırıp hemen çalıştırabilirsiniz.",
         "H_IMAGE": "Ücretsiz yapay zeka görsel oluşturma API",
         "P_IMAGE": "Görsel modelleri aynı anahtarı <c>POST /v1/images/generations</c> üzerinde kullanır. Ücretsiz olanlar fotoğraf tarzından anime tarzına kadar uzanır ve yukarıdaki sayı bugün kaçının ücretsiz olduğunu gösterir. Bunları kod yazmadan yerleşik <image>görsel stüdyosunda</image> da deneyebilirsiniz.",
         "H_LIMITS": "Ücretsiz yapay zeka API limitleri nelerdir?",
@@ -1346,7 +1346,7 @@
         "H_FREE": "Şu anda hangi Claude modelleri ücretsiz",
         "P_FREE": "Bu yazı yazılırken ücretsiz Claude modeli bir Haiku modeli ve ücretsiz kapasite sağlayıcılara bağlı olarak gelip gidiyor. Bu liste {appName} kataloğundan oluşturulur, bu yüzden sayfayı her açtığınızda günceldir. Liste boşsa şu an hiçbir Claude modeli ücretsiz değildir ve aynı anahtardaki diğer ücretsiz modeller çalışmaya devam eder.",
         "H_GET": "Ücretsiz bir anahtar alın",
-        "P_GET": "Google, Discord veya GitHub ile <register>bir hesap oluşturun</register>, Tokens sayfasını açın ve API anahtarınızı kopyalayın. Kart veya bakiye yükleme gerekmez. Aynı anahtar, ücretsiz ya da ücretli, katalogdaki her modelle çalışır.",
+        "P_GET": "Google, Discord veya GitHub ile <register>bir hesap oluşturun</register>, API Anahtarları sayfasını açın ve API anahtarınızı kopyalayın. Kart veya bakiye yükleme gerekmez. Aynı anahtar, ücretsiz ya da ücretli, katalogdaki her modelle çalışır.",
         "H_CALL": "Claude’u OpenAI SDK ile çağırın",
         "P_CALL": "Temel URL olarak <c>https://api.unorouter.com/v1</c> ayarlayın ve ücretsiz bir model kimliğiyle <c>POST /v1/chat/completions</c> gönderin. Akış ve araç çağrıları, OpenAI uyumlu her API’de olduğu gibi çalışır. Anthropic’in yerel Messages formatı da desteklenir ve <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> bunu kullanır. Aşağıdaki örnek şu an ücretsiz olan bir modeli seçer.",
         "H_LIMITS": "Limitler",
@@ -1358,7 +1358,7 @@
         "FAQ_1_Q": "Ücretsiz Claude API var mı?",
         "FAQ_1_A": "Anthropic’ten yok, çünkü API hizmeti token başına ücretlidir. {appName}, ücretsiz kapasitesi olan Claude modellerini :free ile biten kimlikler altında, tek bir OpenAI uyumlu anahtarla ve kredi kartı olmadan sunar.",
         "FAQ_2_Q": "Ücretsiz Claude API anahtarı nasıl alınır?",
-        "FAQ_2_A": "Google, Discord veya GitHub ile {appName} hesabı açın, anahtarınızı Tokens sayfasından kopyalayın ve https://api.unorouter.com/v1 adresinde ücretsiz bir Claude modelini çağırın. Modeller sayfası şu an hangi Claude modellerinin ücretsiz olduğunu gösterir.",
+        "FAQ_2_A": "Google, Discord veya GitHub ile {appName} hesabı açın, anahtarınızı API Anahtarları sayfasından kopyalayın ve https://api.unorouter.com/v1 adresinde ücretsiz bir Claude modelini çağırın. Modeller sayfası şu an hangi Claude modellerinin ücretsiz olduğunu gösterir.",
         "FAQ_3_Q": "Ücretsiz Claude API limitleri nelerdir?",
         "FAQ_3_A": "Ücretsiz model ve hesap başına dakikada bir istek. Daha hızlı çağrılar Retry-After başlığıyla HTTP 429 alır. Sürekli trafik için aynı anahtarda ücretli bir Claude modeli kullanın."
       }
@@ -1650,7 +1650,7 @@
       "CATEGORY_CLI": "CLI araçları",
       "CATEGORY_CODING_DESC": "Kod yazan ve çalıştıran editörler ve ajanlar.",
       "CATEGORY_ROLEPLAY_DESC": "Karakter sohbeti ve kurgu ön yüzleri.",
-      "CATEGORY_GENERAL_DESC": "Sohbet uygulamaları ve masaüstü istemciler.",
+      "CATEGORY_GENERAL_DESC": "Sohbet uygulamaları, masaüstü istemciler ve iş akışı araçları.",
       "CATEGORY_CLI_DESC": "Terminal araçları ve komut satırı ajanları.",
       "FAQ": "Sık sorulan sorular",
       "TOC_FAQ": "SSS",
@@ -3895,7 +3895,7 @@
       "HOW_TITLE": "Nasıl çalışır",
       "HOW": {
         "ELIGIBILITY": "Komisyon, yönlendirilen hesap 3 günlük olduğunda ve bağlı bir Discord, GitHub veya Google hesabı olduğunda başlar.",
-        "PAYOUT": "Creem her komisyonu 7 ila 12 gün bekletir ve ayın 1'inde ve 15'inde öder. Bunun için en az 50 $ bakiyen olmalı ve kimlik doğrulamasını tamamlamış olmalısın.",
+        "PAYOUT": "Creem her komisyonu 7 ila 12 gün bekletir ve ayın 1'inde ve 15'inde öder. Bunun için en az 50 $ bakiyen olmalı ve kimlik doğrulamasını tamamlamış olmalısın. Her ödemeyi Creem portalındaki Balance sayfasında bulunan Withdraw düğmesiyle talep et.",
         "INVITE_PRIORITY": "Daha önce bir kredi davet bağlantısıyla katılan hesap o davete bağlı kalır.",
         "CAP": "Her iş ortağı, davet ettiği kişilerin ayda en fazla $300 tutarındaki yüklemelerinden kazanır. Daha fazlasını bekliyorsan bize yaz."
       },
@@ -7207,7 +7207,7 @@
       "R_BOUNTY_ACTION": "Bug bounty forumunda hata bildir",
       "R_BOUNTY_REWARD": "50 $'a kadar",
       "F_BOUNTY": "Onaylanan bulgu başına, ekip incelemesinden sonra",
-      "P_REWARDS_2": "Sitede ayrıca davet ettiğiniz kişilerin yüklemelerinden gelen komisyonu bakiyenize ekleyen bir ortaklık programı da var. Panelinizdeki Ortaklık sayfasına bakın.",
+      "P_REWARDS_2": "Sitede ayrıca davet ettiğiniz kişilerin yüklemelerinden gelen komisyonu ayrı bir ortaklık bakiyesinde toplayan bir ortaklık programı da var. Bu tutarı ana bakiyenize aktarabilirsiniz. Panelinizdeki Ortaklık sayfasına bakın.",
       "P_REWARDS_SPEND": "Ödül kredisi bir yüklemeyle aynı bakiyeye geçer ve aynı şekilde harcanır; ayrıntılar",
       "P_REWARDS_MODELS": "Kredinizin neye yettiğini ve hangi modellerin ücretsiz olduğunu görmek için şuraya göz atın:",
       "H_RECURRING": "Boostlar ve oylar ayrıntılı",

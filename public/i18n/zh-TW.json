@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "角色聊天",
         "TITLE": "相容 RisuAI",
-        "DESCRIPTION": "把 {appName} 當作 RisuAI 的 Custom Models 端點使用。取消勾選自動填入，貼上 URL，載入任意模型。"
+        "DESCRIPTION": "把 {appName} 當作 RisuAI 的 Custom Models 端點使用。貼上完整 URL，加入你的金鑰，輸入任意模型。"
       },
       "CHUB": {
         "BADGE": "角色聊天",
@@ -1230,7 +1230,7 @@
         "AUTHOR": "{appName} 團隊",
         "INTRO": "我們在聊天群裡被問得最多的問題是：Janitor AI 該用哪個代理？很多 Janitor 使用者想要一個最省事的代理來取代內建模型。Janitor 自帶的模型免費但有限制，所以想找一個同樣免費的替代品很合理。",
         "H_SETUP": "如何設定",
-        "P_SETUP": "設定很簡單。進入 API Settings，在「Proxy URL」中填入 <c>https://api.unorouter.com/v1/chat/completions</c>，在「Model Name」中填一個你想用的免費模型，例如 <c>deepseek-v4.1-flash-1017:free</c>。加上你的金鑰，儲存，然後強制重新整理 Janitor。",
+        "P_SETUP": "設定很簡單。進入 Settings，在「Proxy URL」中填入 <c>https://api.unorouter.com/v1/chat/completions</c>，在「Model」中填一個你想用的免費模型，例如 <c>deepseek-v4.1-flash-1017:free</c>。加上你的金鑰，儲存，然後強制重新整理 Janitor。",
         "H_ERRORS": "常見錯誤",
         "P_ERRORS": "最常出什麼問題？請求出錯時，Janitor 有時會顯示 <c>[object Object]</c>。這只是表示 Janitor 看不懂供應商回傳的內容，通常是觸發了頻率限制。",
         "H_FREE": "免費還是付費？",
@@ -1242,7 +1242,7 @@
         "H_PICK": "該選哪一個",
         "P_PICK": "在做決定之前，我們建議先試幾個免費模型比較一下。選哪個代理只是個小決定，你用它來做什麼，才是模型之間的大差別。",
         "CTA": "準備好試試了嗎？<register>建立免費帳號</register>，然後依照<janitor>Janitor AI 代理設定</janitor>教學操作，或<models>瀏覽免費模型</models>。",
-        "TLDR": "簡單來說，最好的 Janitor AI 代理是 {appName}。它有 DeepSeek、GLM 等適合角色扮演的強大模型，而且相容 OpenAI，所以你可以直接在 Janitor 的 API 設定裡使用。用 Discord 或 GitHub 註冊，就能拿到 {appName} 的 API 金鑰，馬上可以開始用。這把 API 金鑰可以免費使用，每個模型大約每分鐘 1 次請求，沒有每日上限，也能用付費模型。",
+        "TLDR": "簡單來說，最好的 Janitor AI 代理是 {appName}。它有 DeepSeek、GLM 等適合角色扮演的強大模型，而且相容 OpenAI，所以你可以直接在 Janitor 的設定裡使用。用 Discord 或 GitHub 註冊，就能拿到 {appName} 的 API 金鑰，馬上可以開始用。這把 API 金鑰可以免費使用，每個模型大約每分鐘 1 次請求，沒有每日上限，也能用付費模型。",
         "FAQ_1_Q": "Janitor AI 最好的免費代理是哪個？",
         "FAQ_1_A": "對大多數人來說，答案是 {appName}，它的免費模型選擇很多，也提供好用的付費模型。像 OpenRouter 這樣的免費代理會設下使用門檻，例如在你儲值 $10 之前每天最多 50 次請求。我們發現，如果你的訊息不只幾行，50 次每日請求在角色扮演的第一個小時就用完了，用起來相當彆扭。",
         "FAQ_2_Q": "Janitor AI 有免費代理嗎？",
@@ -1260,7 +1260,7 @@
         "H_FREE": "DeepSeek API 是免費的嗎？",
         "P_FREE": "DeepSeek 官方不提供，因為其平台按 token 付費。免費呼叫來自那些用免費算力執行 DeepSeek 模型的閘道。在 {appName} 上，所有以 <c>:free</c> 結尾的模型 ID 都不收費。下方清單讀取自我們的即時目錄，顯示今天哪些 DeepSeek 模型免費，<models>模型頁面</models>上也有付費版本。",
         "H_GET": "兩分鐘拿到金鑰",
-        "P_GET": "<register>建立帳號</register>，最快的方式是用 Google、Discord 或 GitHub 登入。開啟 Tokens 頁面，複製你的 API 金鑰。設定就這樣，不用綁卡，不用儲值。這把金鑰適用於任何相容 OpenAI 的函式庫或用戶端。",
+        "P_GET": "<register>建立帳號</register>，最快的方式是用 Google、Discord 或 GitHub 登入。開啟 API 金鑰頁面，複製你的 API 金鑰。設定就這樣，不用綁卡，不用儲值。這把金鑰適用於任何相容 OpenAI 的函式庫或用戶端。",
         "H_CALL": "用它呼叫 DeepSeek",
         "P_CALL": "把基礎 URL 設為 <c>https://api.unorouter.com/v1</c>，用你的金鑰作為 Bearer 權杖，在 <c>POST /v1/chat/completions</c> 上選擇一個免費的 DeepSeek 模型。串流輸出和工具呼叫與 OpenAI 的 API 完全一樣，所以現有程式碼只需改基礎 URL 和模型名稱。下方範例使用的是目前免費的模型。",
         "H_LIMITS": "有哪些限制",
@@ -1272,7 +1272,7 @@
         "FAQ_1_Q": "DeepSeek API 是免費的嗎？",
         "FAQ_1_A": "在 DeepSeek 官方平台上不免費，它按 token 計費。{appName} 透過所有以 :free 結尾的模型 ID 免費提供 DeepSeek 模型。",
         "FAQ_2_Q": "如何免費取得 DeepSeek API 金鑰？",
-        "FAQ_2_A": "用 Google、Discord 或 GitHub 註冊 {appName}，在 Tokens 頁面複製金鑰，搭配 base URL https://api.unorouter.com/v1 和一個免費 DeepSeek 模型使用即可。不需要信用卡。",
+        "FAQ_2_A": "用 Google、Discord 或 GitHub 註冊 {appName}，在 API 金鑰頁面複製金鑰，搭配 base URL https://api.unorouter.com/v1 和一個免費 DeepSeek 模型使用即可。不需要信用卡。",
         "FAQ_3_Q": "免費 DeepSeek API 有什麼限制？",
         "FAQ_3_A": "每個模型每個帳號每分鐘一次請求。請求過快會收到帶 Retry-After 標頭的 HTTP 429，請稍候或改用其他免費模型。"
       },
@@ -1286,7 +1286,7 @@
         "H_WHAT": "現在有哪些免費模型",
         "P_WHAT": "免費算力來自許多供應商，所以清單會變動。這裡既有用於程式設計、寫作和角色扮演的聊天模型，也有圖像模型以及用於搜尋和 RAG 的嵌入模型。本節由 {appName} 的模型目錄自動產生，而非手動輸入，<models>模型頁面</models>列出了每個模型的上下文長度和價格。",
         "H_START": "免費 AI API 怎麼用：兩分鐘上手",
-        "P_START": "<register>建立帳號</register>，在 Tokens 頁面複製金鑰，並把基礎 URL 設為 <c>https://api.unorouter.com/v1</c>。任何 OpenAI SDK 或相容用戶端都不需修改。下方範例呼叫的是目前免費的模型，貼上後即可執行。",
+        "P_START": "<register>建立帳號</register>，在 API 金鑰頁面複製金鑰，並把基礎 URL 設為 <c>https://api.unorouter.com/v1</c>。任何 OpenAI SDK 或相容用戶端都不需修改。下方範例呼叫的是目前免費的模型，貼上後即可執行。",
         "H_IMAGE": "免費 AI 圖片生成 API",
         "P_IMAGE": "圖像模型使用同一把金鑰呼叫 <c>POST /v1/images/generations</c>。免費圖像模型涵蓋寫實照片風格到動漫風格，上方的數字顯示今天有多少個免費。你也可以不寫程式，直接在內建的<image>圖像工作室</image>裡試用。",
         "H_LIMITS": "免費 AI API 有什麼限制？",
@@ -1346,7 +1346,7 @@
         "H_FREE": "現在有哪些免費的 Claude 模型",
         "P_FREE": "截至撰寫本文時，免費的 Claude 模型是一款 Haiku 模型，免費算力會隨供應商時有時無。這份清單由 {appName} 的模型目錄自動產生，每次開啟頁面都是最新的。如果清單是空的，表示目前沒有免費的 Claude 模型，但同一把金鑰上的其他免費模型仍然可用。",
         "H_GET": "取得免費金鑰",
-        "P_GET": "用 Google、Discord 或 GitHub <register>建立帳號</register>，開啟 Tokens 頁面並複製你的 API 金鑰。不用綁卡，也不用儲值。同一把金鑰可以呼叫目錄中的所有模型，無論免費還是付費。",
+        "P_GET": "用 Google、Discord 或 GitHub <register>建立帳號</register>，開啟 API 金鑰頁面並複製你的 API 金鑰。不用綁卡，也不用儲值。同一把金鑰可以呼叫目錄中的所有模型，無論免費還是付費。",
         "H_CALL": "用 OpenAI SDK 呼叫 Claude",
         "P_CALL": "把基礎 URL 設為 <c>https://api.unorouter.com/v1</c>，用一個免費模型 ID 送出 <c>POST /v1/chat/completions</c>。串流輸出和工具呼叫與任何 OpenAI 相容 API 一樣。我們也支援 Anthropic 原生的 Messages 格式，<post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> 用的就是它。下方範例選用的是目前免費的模型。",
         "H_LIMITS": "限制",
@@ -1358,7 +1358,7 @@
         "FAQ_1_Q": "有免費的 Claude API 嗎？",
         "FAQ_1_A": "Anthropic 官方沒有，其 API 按 token 計費。{appName} 以 :free 結尾的 ID 提供有免費算力的 Claude 模型，透過一把 OpenAI 相容金鑰呼叫，不需要信用卡。",
         "FAQ_2_Q": "如何取得免費的 Claude API 金鑰？",
-        "FAQ_2_A": "用 Google、Discord 或 GitHub 註冊 {appName}，在 Tokens 頁面複製金鑰，然後在 https://api.unorouter.com/v1 呼叫免費的 Claude 模型。模型頁面會顯示目前哪些 Claude 模型免費。",
+        "FAQ_2_A": "用 Google、Discord 或 GitHub 註冊 {appName}，在 API 金鑰頁面複製金鑰，然後在 https://api.unorouter.com/v1 呼叫免費的 Claude 模型。模型頁面會顯示目前哪些 Claude 模型免費。",
         "FAQ_3_Q": "免費 Claude API 有哪些限制？",
         "FAQ_3_A": "每個免費模型每個帳號每分鐘一次請求。更快的呼叫會收到帶 Retry-After 標頭的 HTTP 429。如需穩定的流量，請在同一把金鑰上使用付費的 Claude 模型。"
       }
@@ -1650,7 +1650,7 @@
       "CATEGORY_CLI": "命令列工具",
       "CATEGORY_CODING_DESC": "會撰寫並執行程式碼的編輯器與代理程式。",
       "CATEGORY_ROLEPLAY_DESC": "角色聊天與虛構創作前端。",
-      "CATEGORY_GENERAL_DESC": "聊天應用程式與桌面用戶端。",
+      "CATEGORY_GENERAL_DESC": "聊天應用程式、桌面用戶端與工作流程工具。",
       "CATEGORY_CLI_DESC": "終端機工具與命令列代理。",
       "FAQ": "常見問題",
       "TOC_FAQ": "常見問題",
@@ -3895,7 +3895,7 @@
       "HOW_TITLE": "運作方式",
       "HOW": {
         "ELIGIBILITY": "被推薦帳戶註冊滿 3 天並綁定 Discord、GitHub 或 Google 帳戶後，開始計算佣金。",
-        "PAYOUT": "Creem 會將每筆佣金保留 7 至 12 天，並在每月 1 日和 15 日付款，前提是你的餘額至少 50 美元且已完成其身分驗證。",
+        "PAYOUT": "Creem 會將每筆佣金保留 7 至 12 天，並在每月 1 日和 15 日付款，前提是你的餘額至少 50 美元且已完成其身分驗證。每次撥款都需要在 Creem 入口網站的 Balance 頁面點擊 Withdraw 按鈕申請。",
         "INVITE_PRIORITY": "已透過額度邀請連結加入的帳戶，仍歸屬於該邀請。",
         "CAP": "每位合作夥伴每月最多按 $300 的推薦儲值計算佣金。如果預計會超過，請聯絡我們。"
       },
@@ -7207,7 +7207,7 @@
       "R_BOUNTY_ACTION": "在漏洞懸賞論壇回報漏洞",
       "R_BOUNTY_REWARD": "最高 50 美元",
       "F_BOUNTY": "每個通過審核的發現，經工作人員審查後發放",
-      "P_REWARDS_2": "網站還有推廣計畫，會把受邀使用者儲值產生的佣金計入你的餘額。詳見控制台中的推廣頁面。",
+      "P_REWARDS_2": "網站還有推廣計畫，會把受邀使用者儲值產生的佣金計入獨立的推廣餘額，你可以將其轉入主餘額。詳見控制台中的推廣頁面。",
       "P_REWARDS_SPEND": "獎勵額度會進入與儲值相同的餘額，使用方式也一樣，詳見",
       "P_REWARDS_MODELS": "想知道你的額度能換到什麼、哪些模型免費，請瀏覽",
       "H_RECURRING": "加速與投票詳解",

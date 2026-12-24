@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "Czat z postaciami",
         "TITLE": "Działa z RisuAI",
-        "DESCRIPTION": "Użyj {appName} jako endpointu Custom Models w RisuAI. Odznacz autouzupełnianie, wklej URL, załaduj dowolny model."
+        "DESCRIPTION": "Użyj {appName} jako endpointu Custom Models w RisuAI. Wklej pełny URL, dodaj swój klucz, wpisz dowolny model."
       },
       "CHUB": {
         "BADGE": "Czat z postaciami",
@@ -1230,7 +1230,7 @@
         "AUTHOR": "Zespół {appName}",
         "INTRO": "Najczęstsze pytanie na naszych czatach brzmi: jakiego proxy do Janitor AI użyć? Wielu użytkowników Janitora chce najprostszego proxy, które zastąpi wbudowany model. Własny model Janitora jest darmowy, ale ograniczony, więc to zrozumiałe, że szuka się zamiennika, który też jest darmowy.",
         "H_SETUP": "Jak to skonfigurować",
-        "P_SETUP": "Konfiguracja jest prosta. Wejdź w API Settings, wpisz w „Proxy URL” <c>https://api.unorouter.com/v1/chat/completions</c> i w „Model Name” podaj darmowy model, którego chcesz używać, np. <c>deepseek-v4.1-flash-1017:free</c>. Dodaj swój klucz, zapisz i przeładuj Janitora twardym odświeżeniem.",
+        "P_SETUP": "Konfiguracja jest prosta. Wejdź w Settings, wpisz w „Proxy URL” <c>https://api.unorouter.com/v1/chat/completions</c> i w „Model” podaj darmowy model, którego chcesz używać, np. <c>deepseek-v4.1-flash-1017:free</c>. Dodaj swój klucz, zapisz i przeładuj Janitora twardym odświeżeniem.",
         "H_ERRORS": "Częste błędy",
         "P_ERRORS": "Co psuje się najczęściej? Gdy zapytanie dostaje błąd, Janitor czasem wyświetla <c>[object Object]</c>. To po prostu znaczy, że Janitor nie rozumie, co odesłał dostawca, zwykle chodzi o osiągnięty limit.",
         "H_FREE": "Darmowe czy płatne?",
@@ -1242,7 +1242,7 @@
         "H_PICK": "Które wybrać",
         "P_PICK": "Zanim się zdecydujesz, polecamy wypróbować kilka darmowych modeli dla porównania. Wybór proxy to tylko mała decyzja; to, do czego go używasz, właśnie to robi dużą różnicę między modelami.",
         "CTA": "Gotowy, żeby spróbować? <register>Załóż darmowe konto</register>, a potem skorzystaj z poradnika <janitor>konfiguracji proxy Janitor AI</janitor> lub <models>przejrzyj darmowe modele</models>.",
-        "TLDR": "Krótko mówiąc, najlepsze proxy do Janitor AI to {appName}. Ma mocne modele do roleplayu, takie jak DeepSeek i GLM, zgodne z OpenAI, więc możesz ich używać bezpośrednio w API Settings w Janitor. Ustawisz {appName} jako klucz API, rejestrując się przez Discord lub GitHub, i gotowe. Klucz API działa za darmo, około 1 zapytania na minutę na model, bez dziennego limitu, a do tego z płatnymi modelami.",
+        "TLDR": "Krótko mówiąc, najlepsze proxy do Janitor AI to {appName}. Ma mocne modele do roleplayu, takie jak DeepSeek i GLM, zgodne z OpenAI, więc możesz ich używać bezpośrednio w Settings w Janitor. Ustawisz {appName} jako klucz API, rejestrując się przez Discord lub GitHub, i gotowe. Klucz API działa za darmo, około 1 zapytania na minutę na model, bez dziennego limitu, a do tego z płatnymi modelami.",
         "FAQ_1_Q": "Jakie jest najlepsze darmowe proxy do Janitor AI?",
         "FAQ_1_A": "Dla większości osób to {appName}, ma świetny wybór wśród darmowych modeli. Oferuje też dobre płatne modele. Darmowe proxy jak OpenRouter stawiają bariery, na przykład maksymalnie 50 zapytań dziennie, dopóki nie kupisz kredytów za $10. Z naszego doświadczenia 50 dziennych zapytań znika w pierwszej godzinie roleplayu, jeśli wiadomości mają więcej niż kilka linijek, więc korzysta się z tego dość niewygodnie.",
         "FAQ_2_Q": "Czy jest darmowe proxy do Janitor AI?",
@@ -1260,7 +1260,7 @@
         "H_FREE": "Czy API DeepSeek jest darmowe?",
         "P_FREE": "Nie bezpośrednio od DeepSeek, bo tam płacisz za każdy token. Darmowy dostęp dają bramki, które uruchamiają modele DeepSeek na darmowej mocy. W {appName} każde ID modelu kończące się na <c>:free</c> nic nie kosztuje. Lista poniżej pochodzi z naszego katalogu na żywo, więc pokazuje, które modele DeepSeek są dziś darmowe, a <models>strona modeli</models> zawiera też wersje płatne.",
         "H_GET": "Zdobądź klucz w dwie minuty",
-        "P_GET": "<register>Załóż konto</register>, najszybciej przez logowanie Google, Discord lub GitHub. Otwórz stronę Tokens i skopiuj swój klucz API. To cała konfiguracja, bez karty i bez doładowania. Klucz działa z każdą biblioteką lub klientem zgodnym z OpenAI.",
+        "P_GET": "<register>Załóż konto</register>, najszybciej przez logowanie Google, Discord lub GitHub. Otwórz stronę Klucze API i skopiuj swój klucz API. To cała konfiguracja, bez karty i bez doładowania. Klucz działa z każdą biblioteką lub klientem zgodnym z OpenAI.",
         "H_CALL": "Wywołaj DeepSeek",
         "P_CALL": "Ustaw bazowy URL na <c>https://api.unorouter.com/v1</c>, użyj klucza jako tokenu Bearer i wybierz darmowy model DeepSeek na <c>POST /v1/chat/completions</c>. Streaming i wywołania narzędzi działają tak samo jak w API OpenAI, więc w istniejącym kodzie zmieniasz tylko bazowy URL i nazwę modelu. Przykład poniżej używa modelu, który jest teraz darmowy.",
         "H_LIMITS": "Limity",
@@ -1272,7 +1272,7 @@
         "FAQ_1_Q": "Czy API DeepSeek jest darmowe?",
         "FAQ_1_A": "Nie na własnej platformie DeepSeek, która rozlicza się za token. {appName} udostępnia modele DeepSeek za darmo pod każdym identyfikatorem modelu kończącym się na :free.",
         "FAQ_2_Q": "Jak zdobyć darmowy klucz API DeepSeek?",
-        "FAQ_2_A": "Zarejestruj się w {appName} przez Google, Discord lub GitHub, skopiuj klucz ze strony Tokens i użyj go z base URL https://api.unorouter.com/v1 oraz darmowym modelem DeepSeek. Karta kredytowa nie jest potrzebna.",
+        "FAQ_2_A": "Zarejestruj się w {appName} przez Google, Discord lub GitHub, skopiuj klucz ze strony Klucze API i użyj go z base URL https://api.unorouter.com/v1 oraz darmowym modelem DeepSeek. Karta kredytowa nie jest potrzebna.",
         "FAQ_3_Q": "Jakie są limity darmowego API DeepSeek?",
         "FAQ_3_A": "Jedno zapytanie na minutę na model i konto. Szybsze zapytania dostają HTTP 429 z nagłówkiem Retry-After, więc odczekaj albo przełącz się na inny darmowy model."
       },
@@ -1286,7 +1286,7 @@
         "H_WHAT": "Które modele są teraz darmowe",
         "P_WHAT": "Darmowa moc pochodzi od wielu dostawców, więc lista się zmienia. Modele czatu do programowania, pisania i odgrywania ról stoją obok modeli obrazów i modeli embeddingów do wyszukiwania i RAG. Ta sekcja jest generowana z katalogu {appName}, a nie wpisywana ręcznie, a <models>strona modeli</models> pokazuje każdy model z oknem kontekstu i ceną.",
         "H_START": "Jak używać darmowego API AI w dwie minuty",
-        "P_START": "<register>Załóż konto</register>, skopiuj klucz ze strony Tokens i ustaw bazowy URL na <c>https://api.unorouter.com/v1</c>. Każde SDK OpenAI i każdy zgodny klient działa bez zmian. Przykład poniżej wywołuje model, który jest teraz darmowy, więc możesz go wkleić i od razu uruchomić.",
+        "P_START": "<register>Załóż konto</register>, skopiuj klucz ze strony Klucze API i ustaw bazowy URL na <c>https://api.unorouter.com/v1</c>. Każde SDK OpenAI i każdy zgodny klient działa bez zmian. Przykład poniżej wywołuje model, który jest teraz darmowy, więc możesz go wkleić i od razu uruchomić.",
         "H_IMAGE": "Darmowe API do generowania obrazów AI",
         "P_IMAGE": "Modele obrazów używają tego samego klucza na <c>POST /v1/images/generations</c>. Darmowe obejmują style od fotograficznego po anime, a liczba powyżej pokazuje, ile z nich jest dziś darmowych. Możesz je też wypróbować bez kodu we wbudowanym <image>studiu obrazów</image>.",
         "H_LIMITS": "Jakie limity ma darmowe API AI?",
@@ -1346,7 +1346,7 @@
         "H_FREE": "Które modele Claude są teraz darmowe",
         "P_FREE": "W chwili pisania darmowym modelem Claude jest model Haiku, a darmowa moc pojawia się i znika razem z dostawcami. Ta lista jest generowana z katalogu {appName}, więc jest aktualna za każdym razem, gdy otwierasz stronę. Jeśli jest pusta, żaden model Claude nie jest w tej chwili darmowy, a pozostałe darmowe modele na tym samym kluczu nadal działają.",
         "H_GET": "Zdobądź darmowy klucz",
-        "P_GET": "<register>Załóż konto</register> przez Google, Discord lub GitHub, otwórz stronę Tokens i skopiuj swój klucz API. Nie potrzebujesz karty ani doładowania. Ten sam klucz działa z każdym modelem w katalogu, darmowym i płatnym.",
+        "P_GET": "<register>Załóż konto</register> przez Google, Discord lub GitHub, otwórz stronę Klucze API i skopiuj swój klucz API. Nie potrzebujesz karty ani doładowania. Ten sam klucz działa z każdym modelem w katalogu, darmowym i płatnym.",
         "H_CALL": "Wywołaj Claude przez SDK OpenAI",
         "P_CALL": "Ustaw bazowy URL na <c>https://api.unorouter.com/v1</c> i wyślij <c>POST /v1/chat/completions</c> z ID darmowego modelu. Streaming i wywołania narzędzi działają jak w każdym API zgodnym z OpenAI. Obsługiwany jest też natywny format Messages od Anthropic, z którego korzysta <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>. Przykład poniżej wybiera model, który jest teraz darmowy.",
         "H_LIMITS": "Limity",
@@ -1358,7 +1358,7 @@
         "FAQ_1_Q": "Czy istnieje darmowe API Claude?",
         "FAQ_1_A": "Nie od Anthropic, którego API rozlicza się za token. {appName} udostępnia modele Claude z darmową mocą pod ID kończącymi się na :free, przez jeden klucz zgodny z OpenAI i bez karty kredytowej.",
         "FAQ_2_Q": "Jak zdobyć darmowy klucz API Claude?",
-        "FAQ_2_A": "Zarejestruj się w {appName} przez Google, Discord lub GitHub, skopiuj klucz ze strony Tokens i wywołaj darmowy model Claude pod adresem https://api.unorouter.com/v1. Strona modeli pokazuje, które modele Claude są teraz darmowe.",
+        "FAQ_2_A": "Zarejestruj się w {appName} przez Google, Discord lub GitHub, skopiuj klucz ze strony Klucze API i wywołaj darmowy model Claude pod adresem https://api.unorouter.com/v1. Strona modeli pokazuje, które modele Claude są teraz darmowe.",
         "FAQ_3_Q": "Jakie limity ma darmowe API Claude?",
         "FAQ_3_A": "Jedno zapytanie na minutę na darmowy model i konto. Szybsze wywołania dostają HTTP 429 z nagłówkiem Retry-After. Przy stałym ruchu użyj płatnego modelu Claude na tym samym kluczu."
       }
@@ -1650,7 +1650,7 @@
       "CATEGORY_CLI": "Narzędzia CLI",
       "CATEGORY_CODING_DESC": "Edytory i agenci, którzy piszą i uruchamiają kod.",
       "CATEGORY_ROLEPLAY_DESC": "Front-endy czatu z postaciami i fikcji.",
-      "CATEGORY_GENERAL_DESC": "Aplikacje czatowe i klienty desktopowe.",
+      "CATEGORY_GENERAL_DESC": "Aplikacje czatowe, klienty desktopowe i narzędzia do automatyzacji.",
       "CATEGORY_CLI_DESC": "Narzędzia terminalowe i agenci wiersza poleceń.",
       "FAQ": "Najczęstsze pytania",
       "TOC_FAQ": "FAQ",
@@ -3895,7 +3895,7 @@
       "HOW_TITLE": "Jak to działa",
       "HOW": {
         "ELIGIBILITY": "Prowizja zaczyna się, gdy polecone konto ma 3 dni i połączone konto Discord, GitHub lub Google.",
-        "PAYOUT": "Creem wstrzymuje każdą prowizję na 7 do 12 dni i wypłaca 1. i 15. dnia miesiąca, gdy masz co najmniej 50 $ i ukończysz ich weryfikację tożsamości.",
+        "PAYOUT": "Creem wstrzymuje każdą prowizję na 7 do 12 dni i wypłaca 1. i 15. dnia miesiąca, gdy masz co najmniej 50 $ i ukończysz ich weryfikację tożsamości. Każdą wypłatę zleć przyciskiem Withdraw na stronie Balance w portalu Creem.",
         "INVITE_PRIORITY": "Konto, które dołączyło już przez link zaproszenia za kredyty, pozostaje przy tym zaproszeniu.",
         "CAP": "Każdy partner zarabia na doładowaniach poleconych osób do $300 miesięcznie. Napisz do nas, jeśli spodziewasz się więcej."
       },
@@ -7207,7 +7207,7 @@
       "R_BOUNTY_ACTION": "Zgłoś błąd na forum bug bounty",
       "R_BOUNTY_REWARD": "Do 50 $",
       "F_BOUNTY": "Za zatwierdzone znalezisko, po weryfikacji przez zespół",
-      "P_REWARDS_2": "Strona ma też program partnerski, który dopisuje do twojego salda prowizję od doładowań poleconych osób. Zobacz stronę Program partnerski w panelu.",
+      "P_REWARDS_2": "Strona ma też program partnerski, który zbiera prowizję od doładowań poleconych osób na osobnym saldzie partnerskim. Możesz ją przenieść na saldo główne. Zobacz stronę Program partnerski w panelu.",
       "P_REWARDS_SPEND": "Kredyt z nagród trafia na to samo saldo co doładowanie i jest wydawany tak samo, co opisano w",
       "P_REWARDS_MODELS": "Aby zobaczyć, co kupi twój kredyt i które modele są darmowe, przejrzyj",
       "H_RECURRING": "Boosty i głosy w szczegółach",

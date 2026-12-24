@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "Charakter-Chat",
         "TITLE": "Funktioniert mit RisuAI",
-        "DESCRIPTION": "Nutzen Sie {appName} als Custom-Models-Endpunkt von RisuAI. Autofill deaktivieren, URL einfügen, beliebiges Modell laden."
+        "DESCRIPTION": "Nutzen Sie {appName} als Custom-Models-Endpunkt von RisuAI. Volle URL einfügen, Schlüssel eintragen, beliebiges Modell angeben."
       },
       "CHUB": {
         "BADGE": "Charakter-Chat",
@@ -1230,7 +1230,7 @@
         "AUTHOR": "{appName}-Team",
         "INTRO": "Die Frage, die wir in unseren Chats am häufigsten bekommen: Welchen Janitor-AI-Proxy soll ich nutzen? Viele Janitor-Nutzer wollen die einfachste Wahl für einen Proxy, der das eingebaute Modell ersetzen kann. Janitors eigenes Modell ist kostenlos, aber begrenzt, also ist es verständlich, einen Ersatz zu wollen, der ebenfalls kostenlos ist.",
         "H_SETUP": "So richtest du ihn ein",
-        "P_SETUP": "Die Einrichtung ist einfach. Öffne die API Settings, trage bei „Proxy URL“ <c>https://api.unorouter.com/v1/chat/completions</c> ein und gib bei „Model Name“ ein kostenloses Modell an, das du nutzen möchtest, z. B. <c>deepseek-v4.1-flash-1017:free</c>. Füge deinen Schlüssel hinzu, speichere und lade Janitor mit einem harten Refresh neu.",
+        "P_SETUP": "Die Einrichtung ist einfach. Öffne die Settings, trage bei „Proxy URL“ <c>https://api.unorouter.com/v1/chat/completions</c> ein und gib bei „Model“ ein kostenloses Modell an, das du nutzen möchtest, z. B. <c>deepseek-v4.1-flash-1017:free</c>. Füge deinen Schlüssel hinzu, speichere und lade Janitor mit einem harten Refresh neu.",
         "H_ERRORS": "Häufige Fehler",
         "P_ERRORS": "Was geht am häufigsten schief? Wenn eine Anfrage einen Fehler bekommt, zeigt Janitor manchmal <c>[object Object]</c> an. Das heißt nur, dass Janitor nicht versteht, was der Anbieter zurückgeschickt hat, meistens ein erreichtes Limit.",
         "H_FREE": "Kostenlos oder kostenpflichtig?",
@@ -1242,7 +1242,7 @@
         "H_PICK": "Welchen solltest du nehmen?",
         "P_PICK": "Bevor du dich festlegst, empfehlen wir, ein paar kostenlose Modelle zum Vergleich auszuprobieren. Welchen Proxy du nutzt, ist nur eine kleine Entscheidung. Wofür du ihn nutzt, das macht den großen Unterschied zwischen Modellen aus.",
         "CTA": "Bereit zum Ausprobieren? <register>Erstelle ein kostenloses Konto</register>, dann folge der Anleitung zur <janitor>Janitor AI Proxy Einrichtung</janitor> oder <models>stöbere in den kostenlosen Modellen</models>.",
-        "TLDR": "Kurz gesagt: Der beste Janitor AI Proxy ist {appName}. Er hat starke Modelle für Roleplay wie DeepSeek und GLM, die OpenAI-kompatibel sind, sodass du sie direkt in den API Settings von Janitor nutzen kannst. Du richtest {appName} als API-Schlüssel ein, indem du dich mit Discord oder GitHub registrierst, und schon kann es losgehen. Der API-Schlüssel funktioniert kostenlos mit etwa 1 Anfrage pro Minute pro Modell, ohne Tageslimit, und auch mit kostenpflichtigen Modellen.",
+        "TLDR": "Kurz gesagt: Der beste Janitor AI Proxy ist {appName}. Er hat starke Modelle für Roleplay wie DeepSeek und GLM, die OpenAI-kompatibel sind, sodass du sie direkt in den Settings von Janitor nutzen kannst. Du richtest {appName} als API-Schlüssel ein, indem du dich mit Discord oder GitHub registrierst, und schon kann es losgehen. Der API-Schlüssel funktioniert kostenlos mit etwa 1 Anfrage pro Minute pro Modell, ohne Tageslimit, und auch mit kostenpflichtigen Modellen.",
         "FAQ_1_Q": "Was ist der beste kostenlose Proxy für Janitor AI?",
         "FAQ_1_A": "Für die meisten ist das {appName}, es hat eine tolle Auswahl unter den kostenlosen Modellen. Außerdem bietet es gute kostenpflichtige Modelle. Kostenlose Proxys wie OpenRouter bauen Hürden bei der Nutzung auf, etwa bis zu 50 Anfragen pro Tag, bis du $10 gekauft hast. Unserer Erfahrung nach sind 50 Anfragen am Tag schon in der ersten Stunde eines Roleplays weg, wenn deine Nachrichten mehr als ein paar Zeilen haben, und das macht die Nutzung ziemlich umständlich.",
         "FAQ_2_Q": "Gibt es einen kostenlosen Proxy für Janitor AI?",
@@ -1260,7 +1260,7 @@
         "H_FREE": "Ist die DeepSeek API kostenlos?",
         "P_FREE": "Nicht direkt von DeepSeek, denn dort zahlst du pro Token. Kostenloser Zugang kommt von Gateways, die DeepSeek-Modelle auf kostenloser Kapazität betreiben. Bei {appName} kostet jede Modell-ID mit der Endung <c>:free</c> nichts. Die Liste unten stammt aus unserem Live-Katalog und zeigt also, welche DeepSeek-Modelle heute kostenlos sind, und die <models>Modellseite</models> hat auch die kostenpflichtigen Versionen.",
         "H_GET": "Den Schlüssel in zwei Minuten holen",
-        "P_GET": "<register>Erstelle ein Konto</register>, am schnellsten per Anmeldung mit Google, Discord oder GitHub. Öffne die Seite Tokens und kopiere deinen API-Schlüssel. Das ist die ganze Einrichtung, ohne Karte und ohne Aufladung. Der Schlüssel funktioniert mit jeder OpenAI-kompatiblen Bibliothek und jedem Client.",
+        "P_GET": "<register>Erstelle ein Konto</register>, am schnellsten per Anmeldung mit Google, Discord oder GitHub. Öffne die Seite API-Schlüssel und kopiere deinen API-Schlüssel. Das ist die ganze Einrichtung, ohne Karte und ohne Aufladung. Der Schlüssel funktioniert mit jeder OpenAI-kompatiblen Bibliothek und jedem Client.",
         "H_CALL": "DeepSeek damit aufrufen",
         "P_CALL": "Setze die Base URL auf <c>https://api.unorouter.com/v1</c>, nutze deinen Schlüssel als Bearer-Token und wähle ein kostenloses DeepSeek-Modell auf <c>POST /v1/chat/completions</c>. Streaming und Tool-Aufrufe funktionieren genauso wie mit der API von OpenAI, bei bestehendem Code änderst du also nur die Base URL und den Modellnamen. Das Beispiel unten nutzt ein Modell, das gerade kostenlos ist.",
         "H_LIMITS": "Die Limits",
@@ -1272,7 +1272,7 @@
         "FAQ_1_Q": "Ist die DeepSeek API kostenlos?",
         "FAQ_1_A": "Nicht auf der eigenen Plattform von DeepSeek, die pro Token abrechnet. {appName} bietet DeepSeek-Modelle kostenlos über jede Modell-ID mit der Endung :free an.",
         "FAQ_2_Q": "Wie bekomme ich einen kostenlosen DeepSeek API Key?",
-        "FAQ_2_A": "Registriere dich bei {appName} mit Google, Discord oder GitHub, kopiere deinen Schlüssel von der Seite Tokens und nutze ihn mit der Basis-URL https://api.unorouter.com/v1 und einem kostenlosen DeepSeek-Modell. Eine Kreditkarte ist nicht nötig.",
+        "FAQ_2_A": "Registriere dich bei {appName} mit Google, Discord oder GitHub, kopiere deinen Schlüssel von der Seite API-Schlüssel und nutze ihn mit der Basis-URL https://api.unorouter.com/v1 und einem kostenlosen DeepSeek-Modell. Eine Kreditkarte ist nicht nötig.",
         "FAQ_3_Q": "Welche Limits hat die kostenlose DeepSeek API?",
         "FAQ_3_A": "Eine Anfrage pro Minute je Modell und Konto. Schnellere Anfragen bekommen HTTP 429 mit einem Retry-After-Header. Warte also oder wechsle zu einem anderen kostenlosen Modell."
       },
@@ -1286,7 +1286,7 @@
         "H_WHAT": "Welche Modelle gerade kostenlos sind",
         "P_WHAT": "Die kostenlose Kapazität kommt von vielen Anbietern, deshalb ändert sich die Liste. Chatmodelle für Programmieren, Schreiben und Rollenspiel stehen neben Bildmodellen und Embedding-Modellen für Suche und RAG. Dieser Abschnitt wird aus dem {appName} Katalog erzeugt, nicht von Hand getippt, und die <models>Modellseite</models> zeigt jedes Modell mit Kontextfenster und Preis.",
         "H_START": "Kostenlose KI API in zwei Minuten nutzen",
-        "P_START": "<register>Erstelle ein Konto</register>, kopiere deinen Schlüssel auf der Seite Tokens und setze die Base URL auf <c>https://api.unorouter.com/v1</c>. Jedes OpenAI SDK und jeder kompatible Client funktioniert unverändert. Das Beispiel unten ruft ein Modell auf, das gerade kostenlos ist, du kannst es also einfügen und direkt ausführen.",
+        "P_START": "<register>Erstelle ein Konto</register>, kopiere deinen Schlüssel auf der Seite API-Schlüssel und setze die Base URL auf <c>https://api.unorouter.com/v1</c>. Jedes OpenAI SDK und jeder kompatible Client funktioniert unverändert. Das Beispiel unten ruft ein Modell auf, das gerade kostenlos ist, du kannst es also einfügen und direkt ausführen.",
         "H_IMAGE": "Kostenlose API für KI-Bildgenerierung",
         "P_IMAGE": "Bildmodelle nutzen denselben Schlüssel auf <c>POST /v1/images/generations</c>. Die kostenlosen reichen von Fotostil bis Animestil, und die Zahl oben zeigt, wie viele heute kostenlos sind. Ohne Code kannst du sie im integrierten <image>Bildstudio</image> ausprobieren.",
         "H_LIMITS": "Welche Limits hat die kostenlose KI API?",
@@ -1346,7 +1346,7 @@
         "H_FREE": "Welche Claude-Modelle gerade kostenlos sind",
         "P_FREE": "Zum Zeitpunkt des Schreibens ist das kostenlose Claude-Modell ein Haiku-Modell, und kostenlose Kapazität kommt und geht mit den Anbietern. Diese Liste wird aus dem {appName} Katalog erzeugt und ist also aktuell, wann immer du die Seite öffnest. Ist sie leer, ist gerade kein Claude-Modell kostenlos, und die anderen kostenlosen Modelle auf demselben Schlüssel funktionieren weiterhin.",
         "H_GET": "Einen kostenlosen Schlüssel bekommen",
-        "P_GET": "<register>Erstelle ein Konto</register> mit Google, Discord oder GitHub, öffne die Seite Tokens und kopiere deinen API-Schlüssel. Du brauchst weder Karte noch Aufladung. Derselbe Schlüssel funktioniert für jedes Modell im Katalog, kostenlos oder kostenpflichtig.",
+        "P_GET": "<register>Erstelle ein Konto</register> mit Google, Discord oder GitHub, öffne die Seite API-Schlüssel und kopiere deinen API-Schlüssel. Du brauchst weder Karte noch Aufladung. Derselbe Schlüssel funktioniert für jedes Modell im Katalog, kostenlos oder kostenpflichtig.",
         "H_CALL": "Claude mit dem OpenAI SDK aufrufen",
         "P_CALL": "Setze die Base URL auf <c>https://api.unorouter.com/v1</c> und sende <c>POST /v1/chat/completions</c> mit einer kostenlosen Modell-ID. Streaming und Tool-Aufrufe funktionieren wie bei jeder OpenAI-kompatiblen API. Auch das native Messages-Format von Anthropic wird unterstützt, und genau das nutzt <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>. Das Beispiel unten wählt ein Modell, das gerade kostenlos ist.",
         "H_LIMITS": "Die Limits",
@@ -1358,7 +1358,7 @@
         "FAQ_1_Q": "Gibt es eine kostenlose Claude API?",
         "FAQ_1_A": "Nicht von Anthropic, dessen API pro Token abrechnet. {appName} bietet Claude-Modelle mit kostenloser Kapazität unter IDs mit der Endung :free an, über einen OpenAI-kompatiblen Schlüssel und ohne Kreditkarte.",
         "FAQ_2_Q": "Wie bekomme ich einen kostenlosen Claude API Key?",
-        "FAQ_2_A": "Registriere dich bei {appName} mit Google, Discord oder GitHub, kopiere deinen Schlüssel auf der Seite Tokens und rufe ein kostenloses Claude-Modell auf https://api.unorouter.com/v1 auf. Die Modellseite zeigt, welche Claude-Modelle gerade kostenlos sind.",
+        "FAQ_2_A": "Registriere dich bei {appName} mit Google, Discord oder GitHub, kopiere deinen Schlüssel auf der Seite API-Schlüssel und rufe ein kostenloses Claude-Modell auf https://api.unorouter.com/v1 auf. Die Modellseite zeigt, welche Claude-Modelle gerade kostenlos sind.",
         "FAQ_3_Q": "Welche Limits hat die kostenlose Claude API?",
         "FAQ_3_A": "Eine Anfrage pro Minute je kostenlosem Modell und Konto. Schnellere Aufrufe bekommen HTTP 429 mit einem Retry-After-Header. Für gleichmäßigen Verkehr nutze ein kostenpflichtiges Claude-Modell auf demselben Schlüssel."
       }
@@ -1650,7 +1650,7 @@
       "CATEGORY_CLI": "CLI-Tools",
       "CATEGORY_CODING_DESC": "Editoren und Agenten, die Code schreiben und ausführen.",
       "CATEGORY_ROLEPLAY_DESC": "Charakter-Chat- und Fiction-Frontends.",
-      "CATEGORY_GENERAL_DESC": "Chat-Apps und Desktop-Clients.",
+      "CATEGORY_GENERAL_DESC": "Chat-Apps, Desktop-Clients und Workflow-Tools.",
       "CATEGORY_CLI_DESC": "Terminal-Tools und Kommandozeilen-Agenten.",
       "FAQ": "Häufige Fragen",
       "TOC_FAQ": "FAQ",
@@ -3895,7 +3895,7 @@
       "HOW_TITLE": "So funktioniert es",
       "HOW": {
         "ELIGIBILITY": "Die Provision beginnt, sobald ein geworbenes Konto 3 Tage alt ist und ein verknüpftes Discord-, GitHub- oder Google-Konto hat.",
-        "PAYOUT": "Creem hält jede Provision 7 bis 12 Tage zurück und zahlt am 1. und 15. des Monats aus, sobald du mindestens 50 $ hast und die Identitätsprüfung abgeschlossen ist.",
+        "PAYOUT": "Creem hält jede Provision 7 bis 12 Tage zurück und zahlt am 1. und 15. des Monats aus, sobald du mindestens 50 $ hast und die Identitätsprüfung abgeschlossen ist. Fordere jede Auszahlung mit dem Button Withdraw auf der Seite Balance im Creem-Portal an.",
         "INVITE_PRIORITY": "Ein Konto, das bereits über einen Guthaben Einladungslink beigetreten ist, bleibt bei dieser Einladung.",
         "CAP": "Jeder Partner verdient an bis zu $300 geworbenen Aufladungen im Monat. Schreib uns, wenn du mit mehr rechnest."
       },
@@ -7207,7 +7207,7 @@
       "R_BOUNTY_ACTION": "Einen Bug im Bug-Bounty-Forum melden",
       "R_BOUNTY_REWARD": "Bis zu 50 $",
       "F_BOUNTY": "Pro anerkanntem Fund, nach Prüfung durch das Team",
-      "P_REWARDS_2": "Die Website hat außerdem ein Partnerprogramm, das Provisionen auf Aufladungen geworbener Nutzer deinem Guthaben gutschreibt. Siehe die Partner-Seite in deinem Dashboard.",
+      "P_REWARDS_2": "Die Website hat außerdem ein Partnerprogramm, das Provisionen auf Aufladungen geworbener Nutzer in einem eigenen Partnerguthaben sammelt. Von dort überträgst du sie auf dein Guthaben. Siehe die Partner-Seite in deinem Dashboard.",
       "P_REWARDS_SPEND": "Belohnungsguthaben landet im selben Guthaben wie eine Aufladung und wird genauso ausgegeben, beschrieben in",
       "P_REWARDS_MODELS": "Um zu sehen, was dein Guthaben bringt und welche Modelle kostenlos sind, siehe",
       "H_RECURRING": "Boosts und Votes im Detail",

@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "Character chat",
         "TITLE": "Works with RisuAI",
-        "DESCRIPTION": "Use {appName} as RisuAI's Custom Models endpoint. Uncheck autofill, paste the URL, load any model."
+        "DESCRIPTION": "Use {appName} as RisuAI's Custom Models endpoint. Paste the full URL, add your key, enter any model."
       },
       "CHUB": {
         "BADGE": "Character chat",
@@ -755,7 +755,7 @@
         "H_FREE": "Where to use DeepSeek for free today",
         "P_FREE": "On {appName}, every model whose id ends in <c>:free</c> is free, with no credit card and no top up. Which DeepSeek models are free changes with available capacity, so the list below comes straight from our live catalog and shows the ones that are free right now. The paid versions of the same models are on the <models>models page</models> if you want them without a per minute limit.",
         "H_SETUP": "How to switch the proxy in Janitor AI",
-        "P_SETUP": "<register>Create an account</register> on {appName}. Signing in with Google, Discord or GitHub is fastest. Copy your key from the API keys page. In Janitor, open a chat, click the gear icon, go to API Settings and click Add Configuration. Paste <c>https://api.unorouter.com/v1/chat/completions</c> into Proxy URL, the id of a DeepSeek model from the list above with <c>:free</c> at the end into Model Name, and your key into API Key. Click Add, then Save Settings, and hard refresh with Ctrl+Shift+R. The <janitor>full Janitor AI guide</janitor> shows every field and explains how to fix the common errors.",
+        "P_SETUP": "<register>Create an account</register> on {appName}. Signing in with Google, Discord or GitHub is fastest. Copy your key from the API keys page. In Janitor, open a chat, click the menu button (three lines) at the top right and choose Settings. Under Provider select Proxy, then click + New next to Proxy configurations. Paste <c>https://api.unorouter.com/v1/chat/completions</c> into Proxy URL, the id of a DeepSeek model from the list above with <c>:free</c> at the end into Model, and your key into API Key. Click Add, then Save, and hard refresh with Ctrl+Shift+R. The <janitor>full Janitor AI guide</janitor> shows every field and explains how to fix the common errors.",
         "H_LIMITS": "The free tier limits",
         "P_LIMITS": "Each free model allows about one request per minute per account. Send faster and you get a 429 error that starts with Too many requests and says how many seconds to wait, and nothing is charged. Wait that long or switch to another free model, which has its own allowance. Accounts without a linked Discord or GitHub get a lower limit. Link one in <settings>settings</settings> or top up any amount to raise it. Some free models ask for your consent the first time. If a 403 error with a link appears, open the link while logged in to your account and accept once.",
         "H_OTHERS": "Other free options",
@@ -1322,7 +1322,7 @@
         "AUTHOR": "{appName} team",
         "INTRO": "The question we get most often in our chats is: which Janitor AI proxy should I use? Many Janitor users want the easiest choice for a proxy that can replace the built-in model. Janitor's own model is free but limited, so it makes sense to want a replacement that is also free.",
         "H_SETUP": "How to set it up",
-        "P_SETUP": "Setting it up is simple. Go into API Settings, enter \"Proxy URL\" <c>https://api.unorouter.com/v1/chat/completions</c> and fill in a free model you would like to use in \"Model Name\", e.g. <c>deepseek-v4.1-flash-1017:free</c>. Add your key, save and reload Janitor with a hard refresh.",
+        "P_SETUP": "Setting it up is simple. Go into Settings, enter \"Proxy URL\" <c>https://api.unorouter.com/v1/chat/completions</c> and fill in a free model you would like to use in \"Model\", e.g. <c>deepseek-v4.1-flash-1017:free</c>. Add your key, save and reload Janitor with a hard refresh.",
         "H_ERRORS": "Common errors",
         "P_ERRORS": "What breaks most often? When a request gets an error, Janitor sometimes displays <c>[object Object]</c>. That just means Janitor does not understand what the provider sent back, usually a hit limit.",
         "H_FREE": "Free or paid?",
@@ -1334,7 +1334,7 @@
         "H_PICK": "Which one to pick",
         "P_PICK": "Before you settle on a choice, we recommend trying out a few free models for comparison. Finding the proxy you will use is only a small decision; what you are using it for, that is the big difference between models.",
         "CTA": "Ready to try it? <register>Create a free account</register>, then follow the <janitor>Janitor AI proxy setup</janitor> guide or <models>browse the free models</models>.",
-        "TLDR": "In short, the best Janitor AI proxy is {appName}. It has strong models for roleplay, like DeepSeek and GLM, that are OpenAI compatible, so you can use them directly in Janitor's API Settings. You can set up {appName} as an API key by signing up with Discord or GitHub, and you're good to go. The API key works for free, about 1 request a minute per model, with no daily cap, and paid models too.",
+        "TLDR": "In short, the best Janitor AI proxy is {appName}. It has strong models for roleplay, like DeepSeek and GLM, that are OpenAI compatible, so you can use them directly in Janitor's Settings. You can set up {appName} as an API key by signing up with Discord or GitHub, and you're good to go. The API key works for free, about 1 request a minute per model, with no daily cap, and paid models too.",
         "FAQ_1_Q": "What is the best free proxy for Janitor AI?",
         "FAQ_1_A": "For most people, that is {appName}, it has great choices among the free models. It also serves good paid models. Free proxies like OpenRouter build barriers to its usage, like up to 50 requests per day until you bought $10. We find that 50 daily requests are gone in the first hour of a roleplay, if you use messages with more than a few lines, which makes it pretty awkward to use.",
         "FAQ_2_Q": "Is there a free Janitor AI proxy?",
@@ -1352,7 +1352,7 @@
         "H_FREE": "Is the DeepSeek API free?",
         "P_FREE": "Not from DeepSeek directly, since its platform is pay per token. Free access comes from gateways that run DeepSeek models on free capacity. On {appName} every model id ending in <c>:free</c> costs nothing. The list below comes from our live catalog, so it shows which DeepSeek models are free today, and the <models>models page</models> has the paid versions too.",
         "H_GET": "Get the key in two minutes",
-        "P_GET": "<register>Create an account</register>, the fastest way is signing in with Google, Discord or GitHub. Open the Tokens page and copy your API key. That is the whole setup, with no card and no top up. The key works with any OpenAI compatible library or client.",
+        "P_GET": "<register>Create an account</register>, the fastest way is signing in with Google, Discord or GitHub. Open the API Keys page and copy your API key. That is the whole setup, with no card and no top up. The key works with any OpenAI compatible library or client.",
         "H_CALL": "Call DeepSeek with it",
         "P_CALL": "Set the base URL to <c>https://api.unorouter.com/v1</c>, use your key as the Bearer token and pick a free DeepSeek model on <c>POST /v1/chat/completions</c>. Streaming and tool calls work the same way as with OpenAI's API, so existing code needs only the base URL and the model name changed. The example below uses a model that is free right now.",
         "H_LIMITS": "The limits",
@@ -1364,7 +1364,7 @@
         "FAQ_1_Q": "Is the DeepSeek API free?",
         "FAQ_1_A": "Not on DeepSeek's own platform, which bills per token. {appName} serves DeepSeek models for free through any model id ending in :free.",
         "FAQ_2_Q": "How do I get a free DeepSeek API key?",
-        "FAQ_2_A": "Sign up at {appName} with Google, Discord or GitHub, copy your key from the Tokens page, and use it with the base URL https://api.unorouter.com/v1 and a free DeepSeek model. No credit card is needed.",
+        "FAQ_2_A": "Sign up at {appName} with Google, Discord or GitHub, copy your key from the API Keys page, and use it with the base URL https://api.unorouter.com/v1 and a free DeepSeek model. No credit card is needed.",
         "FAQ_3_Q": "What are the limits of the free DeepSeek API?",
         "FAQ_3_A": "One request per minute per model and account. Faster requests get HTTP 429 with a Retry-After header, so wait or switch to another free model."
       },
@@ -1378,7 +1378,7 @@
         "H_WHAT": "Which models are free right now",
         "P_WHAT": "Free capacity comes from many providers, so the list moves. Chat models for coding, writing and roleplay sit next to image models and embedding models for search and RAG. This section is generated from the {appName} catalog, not typed by hand, and the <models>models page</models> shows every model with its context window and price.",
         "H_START": "Start in two minutes",
-        "P_START": "<register>Create an account</register>, copy your key from the Tokens page and set the base URL to <c>https://api.unorouter.com/v1</c>. Any OpenAI SDK or compatible client works unchanged. The example below calls a model that is free right now, so you can paste it and run it.",
+        "P_START": "<register>Create an account</register>, copy your key from the API Keys page and set the base URL to <c>https://api.unorouter.com/v1</c>. Any OpenAI SDK or compatible client works unchanged. The example below calls a model that is free right now, so you can paste it and run it.",
         "H_IMAGE": "Free image generation API",
         "P_IMAGE": "Image models use the same key on <c>POST /v1/images/generations</c>. The free ones range from photo styles to anime styles, and the count above shows how many are free today. You can also try them without code in the built in <image>image studio</image>.",
         "H_LIMITS": "The limits, honestly",
@@ -1438,7 +1438,7 @@
         "H_FREE": "Which Claude models are free right now",
         "P_FREE": "At the time of writing the free Claude model is a Haiku model, and free capacity comes and goes with providers. This list is generated from the {appName} catalog, so it is current whenever you open the page. If it is empty, no Claude model is free at the moment, and the other free models on the same key still work.",
         "H_GET": "Get a free key",
-        "P_GET": "<register>Create an account</register> with Google, Discord or GitHub, open the Tokens page and copy your API key. No card and no top up are needed. The same key works for every model in the catalog, free or paid.",
+        "P_GET": "<register>Create an account</register> with Google, Discord or GitHub, open the API Keys page and copy your API key. No card and no top up are needed. The same key works for every model in the catalog, free or paid.",
         "H_CALL": "Call Claude with the OpenAI SDK",
         "P_CALL": "Set the base URL to <c>https://api.unorouter.com/v1</c> and send <c>POST /v1/chat/completions</c> with a free model id. Streaming and tool calls work as with any OpenAI compatible API. Anthropic's native Messages format is served too, which is what <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> uses. The example below picks a model that is free right now.",
         "H_LIMITS": "The limits",
@@ -1450,7 +1450,7 @@
         "FAQ_1_Q": "Is there a free Claude API?",
         "FAQ_1_A": "Not from Anthropic, whose API bills per token. {appName} serves Claude models with free capacity under ids ending in :free, through one OpenAI compatible key and without a credit card.",
         "FAQ_2_Q": "How do I get a free Claude API key?",
-        "FAQ_2_A": "Sign up at {appName} with Google, Discord or GitHub, copy your key from the Tokens page, and call a free Claude model at https://api.unorouter.com/v1. The models page shows which Claude models are free right now.",
+        "FAQ_2_A": "Sign up at {appName} with Google, Discord or GitHub, copy your key from the API Keys page, and call a free Claude model at https://api.unorouter.com/v1. The models page shows which Claude models are free right now.",
         "FAQ_3_Q": "What are the limits of the free Claude API?",
         "FAQ_3_A": "One request per minute per free model and account. Faster calls get HTTP 429 with a Retry-After header. For steady traffic use a paid Claude model on the same key."
       }
@@ -1742,7 +1742,7 @@
       "CATEGORY_CLI": "CLI tools",
       "CATEGORY_CODING_DESC": "Editors and agents that write and run code.",
       "CATEGORY_ROLEPLAY_DESC": "Character chat and fiction front-ends.",
-      "CATEGORY_GENERAL_DESC": "Chat apps and desktop clients.",
+      "CATEGORY_GENERAL_DESC": "Chat apps, desktop clients and workflow tools.",
       "CATEGORY_CLI_DESC": "Terminal tools and command-line agents.",
       "FAQ": "Frequently asked questions",
       "TOC_FAQ": "FAQ",
@@ -3987,7 +3987,7 @@
       "HOW_TITLE": "How it works",
       "HOW": {
         "ELIGIBILITY": "Commission starts once a referred account is 3 days old and has a linked Discord, GitHub or Google account.",
-        "PAYOUT": "Creem holds each commission for 7 to 12 days and pays out on the 1st and 15th of the month, once you have at least $50 and finished their ID check.",
+        "PAYOUT": "Creem holds each commission for 7 to 12 days and pays out on the 1st and 15th of the month, once you have at least $50 and finished their ID check. Request each one with the Withdraw button on the Balance page of the Creem portal.",
         "INVITE_PRIORITY": "An account that already joined through a credit invite link stays with that invite.",
         "CAP": "Each partner earns on up to $300 of referred top-ups a month. Write to us if you expect more."
       },
@@ -7299,7 +7299,7 @@
       "R_BOUNTY_ACTION": "Report a bug in the bug-bounty forum",
       "R_BOUNTY_REWARD": "Up to $50",
       "F_BOUNTY": "Per approved finding, after staff review",
-      "P_REWARDS_2": "The website also has an affiliate program that credits commission on referred top-ups to your balance. See the Affiliate page in your dashboard.",
+      "P_REWARDS_2": "The website also has an affiliate program that collects commission on referred top-ups in a separate affiliate balance, which you can move to your main balance. See the Affiliate page in your dashboard.",
       "P_REWARDS_SPEND": "Reward credit lands in the same balance as a top-up and is spent the same way, described in",
       "P_REWARDS_MODELS": "To see what your credit buys and which models are free, browse",
       "H_RECURRING": "Boosts and votes in detail",

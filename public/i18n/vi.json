@@ -99,7 +99,7 @@
       "RISUAI": {
         "BADGE": "Chat nhân vật",
         "TITLE": "Hoạt động với RisuAI",
-        "DESCRIPTION": "Dùng {appName} làm endpoint Custom Models của RisuAI. Bỏ chọn autofill, dán URL, nạp bất kỳ model nào bạn muốn."
+        "DESCRIPTION": "Dùng {appName} làm endpoint Custom Models của RisuAI. Dán URL đầy đủ, thêm khóa của bạn, nhập bất kỳ model nào bạn muốn."
       },
       "CHUB": {
         "BADGE": "Chat nhân vật",
@@ -1230,7 +1230,7 @@
         "AUTHOR": "Đội ngũ {appName}",
         "INTRO": "Câu hỏi chúng tôi nhận nhiều nhất trong các kênh chat là: nên dùng proxy Janitor AI nào? Nhiều người dùng Janitor muốn lựa chọn dễ nhất cho một proxy có thể thay thế mô hình có sẵn. Mô hình riêng của Janitor miễn phí nhưng bị giới hạn, nên muốn một thứ thay thế cũng miễn phí là điều dễ hiểu.",
         "H_SETUP": "Cách cài đặt proxy Janitor AI",
-        "P_SETUP": "Cài đặt rất đơn giản. Vào API Settings, nhập \"Proxy URL\" là <c>https://api.unorouter.com/v1/chat/completions</c> và điền mô hình miễn phí bạn muốn dùng vào \"Model Name\", ví dụ <c>deepseek-v4.1-flash-1017:free</c>. Thêm key, lưu lại và tải lại Janitor bằng hard refresh.",
+        "P_SETUP": "Cài đặt rất đơn giản. Vào Settings, nhập \"Proxy URL\" là <c>https://api.unorouter.com/v1/chat/completions</c> và điền mô hình miễn phí bạn muốn dùng vào \"Model\", ví dụ <c>deepseek-v4.1-flash-1017:free</c>. Thêm key, lưu lại và tải lại Janitor bằng hard refresh.",
         "H_ERRORS": "Lỗi thường gặp",
         "P_ERRORS": "Cái gì hỏng nhiều nhất? Khi một yêu cầu bị lỗi, Janitor đôi khi hiển thị <c>[object Object]</c>. Điều đó chỉ có nghĩa là Janitor không hiểu thứ nhà cung cấp gửi về, thường là đã chạm giới hạn.",
         "H_FREE": "Miễn phí hay trả phí?",
@@ -1242,7 +1242,7 @@
         "H_PICK": "Nên chọn proxy nào",
         "P_PICK": "Trước khi chốt lựa chọn, chúng tôi khuyên bạn thử vài mô hình miễn phí để so sánh. Chọn proxy để dùng chỉ là một quyết định nhỏ. Bạn dùng nó vào việc gì mới là khác biệt lớn giữa các mô hình.",
         "CTA": "Sẵn sàng thử chưa? <register>Tạo tài khoản miễn phí</register>, rồi làm theo hướng dẫn <janitor>cài đặt proxy Janitor AI</janitor> hoặc <models>xem các mô hình miễn phí</models>.",
-        "TLDR": "Tóm lại, proxy Janitor AI tốt nhất là {appName}. Nó có các model mạnh cho roleplay như DeepSeek và GLM, tương thích OpenAI, nên bạn dùng trực tiếp được trong API Settings của Janitor. Bạn có thể thiết lập {appName} làm API key bằng cách đăng ký với Discord hoặc GitHub, vậy là xong. API key dùng miễn phí, khoảng 1 yêu cầu mỗi phút cho mỗi model, không giới hạn theo ngày, và dùng được cả model trả phí.",
+        "TLDR": "Tóm lại, proxy Janitor AI tốt nhất là {appName}. Nó có các model mạnh cho roleplay như DeepSeek và GLM, tương thích OpenAI, nên bạn dùng trực tiếp được trong Settings của Janitor. Bạn có thể thiết lập {appName} làm API key bằng cách đăng ký với Discord hoặc GitHub, vậy là xong. API key dùng miễn phí, khoảng 1 yêu cầu mỗi phút cho mỗi model, không giới hạn theo ngày, và dùng được cả model trả phí.",
         "FAQ_1_Q": "Proxy miễn phí tốt nhất cho Janitor AI là gì?",
         "FAQ_1_A": "Với hầu hết mọi người, đó là {appName}, có nhiều lựa chọn tuyệt vời trong các model miễn phí. Nó cũng cung cấp các model trả phí tốt. Các proxy miễn phí như OpenRouter dựng rào cản khi sử dụng, ví dụ tối đa 50 yêu cầu mỗi ngày cho đến khi bạn mua $10. Theo chúng tôi, 50 yêu cầu mỗi ngày hết sạch trong giờ đầu tiên roleplay nếu bạn gửi tin nhắn dài hơn vài dòng, khiến việc sử dụng khá bất tiện.",
         "FAQ_2_Q": "Có proxy Janitor AI miễn phí không?",
@@ -1260,7 +1260,7 @@
         "H_FREE": "API DeepSeek có miễn phí không?",
         "P_FREE": "Không phải trực tiếp từ DeepSeek, vì nền tảng của họ tính phí theo token. Quyền truy cập miễn phí đến từ các gateway chạy mô hình DeepSeek trên dung lượng miễn phí. Trên {appName}, mọi ID mô hình kết thúc bằng <c>:free</c> đều không mất phí. Danh sách bên dưới lấy từ danh mục trực tiếp của chúng tôi, nên cho thấy mô hình DeepSeek nào đang miễn phí hôm nay, và <models>trang mô hình</models> cũng có các phiên bản trả phí.",
         "H_GET": "Lấy khóa trong hai phút",
-        "P_GET": "<register>Tạo tài khoản</register>, cách nhanh nhất là đăng nhập bằng Google, Discord hoặc GitHub. Mở trang Tokens và sao chép khóa API của bạn. Vậy là xong, không cần thẻ, không cần nạp tiền. Khóa này hoạt động với mọi thư viện hoặc client tương thích OpenAI.",
+        "P_GET": "<register>Tạo tài khoản</register>, cách nhanh nhất là đăng nhập bằng Google, Discord hoặc GitHub. Mở trang API Key và sao chép khóa API của bạn. Vậy là xong, không cần thẻ, không cần nạp tiền. Khóa này hoạt động với mọi thư viện hoặc client tương thích OpenAI.",
         "H_CALL": "Gọi DeepSeek bằng khóa này",
         "P_CALL": "Đặt base URL là <c>https://api.unorouter.com/v1</c>, dùng khóa của bạn làm token Bearer và chọn một mô hình DeepSeek miễn phí trên <c>POST /v1/chat/completions</c>. Streaming và gọi công cụ hoạt động giống như với API của OpenAI, nên code có sẵn chỉ cần đổi base URL và tên mô hình. Ví dụ bên dưới dùng một mô hình đang miễn phí.",
         "H_LIMITS": "Giới hạn của gói miễn phí",
@@ -1272,7 +1272,7 @@
         "FAQ_1_Q": "API DeepSeek có miễn phí không?",
         "FAQ_1_A": "Không trên nền tảng chính thức của DeepSeek, nơi tính phí theo token. {appName} cung cấp mô hình DeepSeek miễn phí qua mọi ID mô hình kết thúc bằng :free.",
         "FAQ_2_Q": "Làm sao để lấy khóa API DeepSeek miễn phí?",
-        "FAQ_2_A": "Đăng ký {appName} bằng Google, Discord hoặc GitHub, sao chép khóa từ trang Tokens, rồi dùng nó với base URL https://api.unorouter.com/v1 và một mô hình DeepSeek miễn phí. Không cần thẻ tín dụng.",
+        "FAQ_2_A": "Đăng ký {appName} bằng Google, Discord hoặc GitHub, sao chép khóa từ trang API Key, rồi dùng nó với base URL https://api.unorouter.com/v1 và một mô hình DeepSeek miễn phí. Không cần thẻ tín dụng.",
         "FAQ_3_Q": "API DeepSeek miễn phí có giới hạn gì?",
         "FAQ_3_A": "Một yêu cầu mỗi phút cho mỗi mô hình và tài khoản. Yêu cầu nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After, vì vậy hãy chờ hoặc chuyển sang mô hình miễn phí khác."
       },
@@ -1286,7 +1286,7 @@
         "H_WHAT": "Những mô hình nào đang miễn phí",
         "P_WHAT": "Dung lượng miễn phí đến từ nhiều nhà cung cấp nên danh sách luôn thay đổi. Các mô hình chat cho lập trình, viết lách và nhập vai nằm cạnh mô hình hình ảnh và mô hình embedding cho tìm kiếm và RAG. Phần này được tạo từ danh mục của {appName}, không phải gõ tay, và <models>trang mô hình</models> hiển thị mọi mô hình kèm cửa sổ ngữ cảnh và giá.",
         "H_START": "Cách dùng API AI miễn phí trong hai phút",
-        "P_START": "<register>Tạo tài khoản</register>, sao chép khóa từ trang Tokens và đặt base URL là <c>https://api.unorouter.com/v1</c>. Mọi SDK OpenAI hay client tương thích đều chạy mà không cần sửa. Ví dụ bên dưới gọi một mô hình đang miễn phí, nên bạn có thể dán vào và chạy ngay.",
+        "P_START": "<register>Tạo tài khoản</register>, sao chép khóa từ trang API Key và đặt base URL là <c>https://api.unorouter.com/v1</c>. Mọi SDK OpenAI hay client tương thích đều chạy mà không cần sửa. Ví dụ bên dưới gọi một mô hình đang miễn phí, nên bạn có thể dán vào và chạy ngay.",
         "H_IMAGE": "API tạo ảnh AI miễn phí",
         "P_IMAGE": "Mô hình hình ảnh dùng cùng khóa trên <c>POST /v1/images/generations</c>. Các mô hình miễn phí trải từ phong cách ảnh chụp đến phong cách anime, và con số ở trên cho biết hôm nay có bao nhiêu mô hình miễn phí. Bạn cũng có thể thử chúng mà không cần code trong <image>studio hình ảnh</image> tích hợp sẵn.",
         "H_LIMITS": "Giới hạn của API AI miễn phí là gì?",
@@ -1346,7 +1346,7 @@
         "H_FREE": "Những mô hình Claude nào đang miễn phí",
         "P_FREE": "Tại thời điểm viết bài, mô hình Claude miễn phí là một mô hình Haiku, và dung lượng miễn phí lúc có lúc không tùy theo nhà cung cấp. Danh sách này được tạo từ danh mục của {appName}, nên luôn cập nhật mỗi khi bạn mở trang. Nếu danh sách trống, hiện không có mô hình Claude nào miễn phí, và các mô hình miễn phí khác trên cùng khóa vẫn hoạt động.",
         "H_GET": "Lấy khóa miễn phí",
-        "P_GET": "<register>Tạo tài khoản</register> bằng Google, Discord hoặc GitHub, mở trang Tokens và sao chép khóa API của bạn. Không cần thẻ và không cần nạp tiền. Cùng một khóa dùng được cho mọi mô hình trong danh mục, miễn phí hay trả phí.",
+        "P_GET": "<register>Tạo tài khoản</register> bằng Google, Discord hoặc GitHub, mở trang API Key và sao chép khóa API của bạn. Không cần thẻ và không cần nạp tiền. Cùng một khóa dùng được cho mọi mô hình trong danh mục, miễn phí hay trả phí.",
         "H_CALL": "Gọi Claude bằng SDK OpenAI",
         "P_CALL": "Đặt base URL là <c>https://api.unorouter.com/v1</c> và gửi <c>POST /v1/chat/completions</c> với ID của một mô hình miễn phí. Streaming và gọi công cụ hoạt động như với mọi API tương thích OpenAI. Định dạng Messages gốc của Anthropic cũng được hỗ trợ, và đó là định dạng mà <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> sử dụng. Ví dụ bên dưới chọn một mô hình đang miễn phí.",
         "H_LIMITS": "Các giới hạn",
@@ -1358,7 +1358,7 @@
         "FAQ_1_Q": "Có API Claude miễn phí không?",
         "FAQ_1_A": "Không phải từ Anthropic, vì API của họ tính phí theo token. {appName} cung cấp các mô hình Claude có dung lượng miễn phí dưới ID kết thúc bằng :free, qua một khóa tương thích OpenAI và không cần thẻ tín dụng.",
         "FAQ_2_Q": "Làm sao để lấy khóa API Claude miễn phí?",
-        "FAQ_2_A": "Đăng ký {appName} bằng Google, Discord hoặc GitHub, sao chép khóa từ trang Tokens và gọi một mô hình Claude miễn phí tại https://api.unorouter.com/v1. Trang mô hình cho biết mô hình Claude nào đang miễn phí.",
+        "FAQ_2_A": "Đăng ký {appName} bằng Google, Discord hoặc GitHub, sao chép khóa từ trang API Key và gọi một mô hình Claude miễn phí tại https://api.unorouter.com/v1. Trang mô hình cho biết mô hình Claude nào đang miễn phí.",
         "FAQ_3_Q": "Giới hạn của API Claude miễn phí là gì?",
         "FAQ_3_A": "Một yêu cầu mỗi phút cho mỗi mô hình miễn phí và tài khoản. Gọi nhanh hơn sẽ nhận HTTP 429 kèm header Retry-After. Với lưu lượng ổn định, hãy dùng một mô hình Claude trả phí trên cùng khóa."
       }
@@ -1650,7 +1650,7 @@
       "CATEGORY_CLI": "Công cụ CLI",
       "CATEGORY_CODING_DESC": "Trình soạn thảo và tác nhân biết viết và chạy mã.",
       "CATEGORY_ROLEPLAY_DESC": "Giao diện chat nhân vật và hư cấu.",
-      "CATEGORY_GENERAL_DESC": "Ứng dụng trò chuyện và ứng dụng khách trên máy tính.",
+      "CATEGORY_GENERAL_DESC": "Ứng dụng trò chuyện, ứng dụng khách trên máy tính và công cụ quy trình.",
       "CATEGORY_CLI_DESC": "Công cụ dòng lệnh và tác nhân dòng lệnh.",
       "FAQ": "Câu hỏi thường gặp",
       "TOC_FAQ": "Hỏi đáp",
@@ -3895,7 +3895,7 @@
       "HOW_TITLE": "Cách hoạt động",
       "HOW": {
         "ELIGIBILITY": "Hoa hồng bắt đầu khi tài khoản được giới thiệu đủ 3 ngày tuổi và đã liên kết Discord, GitHub hoặc Google.",
-        "PAYOUT": "Creem giữ mỗi khoản hoa hồng từ 7 đến 12 ngày và thanh toán vào ngày 1 và ngày 15 hằng tháng, khi bạn có ít nhất 50 $ và đã hoàn tất xác minh danh tính của họ.",
+        "PAYOUT": "Creem giữ mỗi khoản hoa hồng từ 7 đến 12 ngày và thanh toán vào ngày 1 và ngày 15 hằng tháng, khi bạn có ít nhất 50 $ và đã hoàn tất xác minh danh tính của họ. Hãy yêu cầu từng lần chi trả bằng nút Withdraw trên trang Balance của cổng Creem.",
         "INVITE_PRIORITY": "Tài khoản đã tham gia qua liên kết mời nhận tín dụng sẽ vẫn thuộc về lời mời đó.",
         "CAP": "Mỗi đối tác hưởng hoa hồng trên tối đa $300 tiền nạp được giới thiệu mỗi tháng. Hãy viết cho chúng tôi nếu bạn dự kiến nhiều hơn."
       },
@@ -7207,7 +7207,7 @@
       "R_BOUNTY_ACTION": "Báo lỗi trong diễn đàn bug bounty",
       "R_BOUNTY_REWARD": "Lên đến 50 $",
       "F_BOUNTY": "Cho mỗi phát hiện được duyệt, sau khi đội ngũ xem xét",
-      "P_REWARDS_2": "Trang web còn có chương trình đối tác cộng hoa hồng từ các lần nạp của người được giới thiệu vào số dư của bạn. Xem trang Đối tác trong bảng điều khiển.",
+      "P_REWARDS_2": "Trang web còn có chương trình đối tác gom hoa hồng từ các lần nạp của người được giới thiệu vào số dư đối tác riêng, bạn có thể chuyển sang số dư chính. Xem trang Đối tác trong bảng điều khiển.",
       "P_REWARDS_SPEND": "Tín dụng thưởng vào cùng số dư với khoản nạp tiền và được chi tiêu theo cách giống nhau, được mô tả trong",
       "P_REWARDS_MODELS": "Để xem tín dụng của bạn mua được gì và mô hình nào miễn phí, hãy xem",
       "H_RECURRING": "Chi tiết về boost và bình chọn",
