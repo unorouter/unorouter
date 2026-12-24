@@ -10,7 +10,10 @@ import {
 } from "@/components/pages/sidebar/chat/runtime/chat-history-adapter";
 import { makeRoutingTransport } from "@/components/pages/sidebar/chat/runtime/transport/routing-chat-transport";
 import { createLocalAttachmentAdapter } from "@/components/pages/sidebar/chat/runtime/chat-utils";
-import { computeSpeakingOrder } from "@/components/pages/sidebar/chat/runtime/group-rotation";
+import {
+  computeSpeakingOrder,
+  readReplySpeaker,
+} from "@/components/pages/sidebar/chat/runtime/group-rotation";
 import { seedConversation } from "@/components/pages/sidebar/chat/runtime/conversation-seed";
 import { createThreadListAdapter } from "@/components/pages/sidebar/chat/runtime/thread-list-adapter";
 import { ImagePromptDialogHost } from "@/components/pages/sidebar/chat/illustrator/prompt-dialog";
@@ -354,6 +357,27 @@ function ChatRuntimeHook() {
       }
       chatStore.set(speakingCharacterIdAtom, null);
       return chat.sendMessage(...args);
+    },
+    regenerate: async (...args: Parameters<typeof chat.regenerate>) => {
+      // assistant-ui cut the thread back to this reply just before, which
+      // chat.messages does not show until the next render.
+      let last: ChatUIMessage | undefined;
+      chat.setMessages((msgs) => {
+        last = msgs.at(-1);
+        return msgs;
+      });
+      const convId = getConvId();
+      const replaced = last;
+      const speaker =
+        convId && replaced?.role === "assistant"
+          ? await readReplySpeaker(convId, replaced.id)
+          : null;
+      chatStore.set(speakingCharacterIdAtom, speaker);
+      try {
+        return await chat.regenerate(...args);
+      } finally {
+        chatStore.set(speakingCharacterIdAtom, null);
+      }
     },
   };
 

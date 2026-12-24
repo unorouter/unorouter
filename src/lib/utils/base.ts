@@ -282,6 +282,28 @@ export function escapeRegex(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+// Written without spaces, so a neighbour from these scripts does not extend a word.
+const UNSPACED = String.raw`\p{sc=Han}\p{sc=Hira}\p{sc=Kana}\p{sc=Thai}\p{sc=Lao}\p{sc=Khmr}\p{sc=Mymr}`;
+const STARTS_UNSPACED = new RegExp(`^[${UNSPACED}]`, "u");
+const ENDS_UNSPACED = new RegExp(`[${UNSPACED}]$`, "u");
+const HANGUL = String.raw`\p{sc=Hang}`;
+const WORD_CHAR = String.raw`[\p{L}\p{N}\p{M}_]`;
+
+// \b only knows ASCII. Korean glues particles onto a word's end, so Hangul
+// after the word never extends it.
+export function wholeWordRegex(word: string): RegExp {
+  const ignoredBefore = /^\p{sc=Hang}/u.test(word)
+    ? UNSPACED
+    : UNSPACED + HANGUL;
+  const before = STARTS_UNSPACED.test(word)
+    ? ""
+    : `(?<!(?![${ignoredBefore}])${WORD_CHAR})`;
+  const after = ENDS_UNSPACED.test(word)
+    ? ""
+    : `(?!(?![${UNSPACED}${HANGUL}])${WORD_CHAR})`;
+  return new RegExp(`${before}${escapeRegex(word)}${after}`, "iu");
+}
+
 export function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }

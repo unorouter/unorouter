@@ -199,6 +199,11 @@ export const DEFAULT_AUTHOR_NOTE_DEPTH = 4;
 export const WEB_SEARCH_TIMEOUT_MS = 12_000;
 export const MAX_RECURSIVE_LOREBOOK_PASSES = 3;
 
+// Older chats ran with the character activation settings and lorebook budgets
+// under 1500 ignored, and keep doing so.
+export const LORE_LIMITS_SINCE = Date.UTC(2026, 11, 25);
+export const LEGACY_LORE_BUDGET_FLOOR = 1500;
+
 export const TITLE_SYSTEM_PROMPT = `Generate a concise title (max 8 words) for this conversation based on the user's message.
 The title MUST be in the same language as the user's message.
 Return only the title text, no quotes or formatting.`;

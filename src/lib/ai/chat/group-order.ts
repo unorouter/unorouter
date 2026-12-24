@@ -1,3 +1,4 @@
+import { wholeWordRegex } from "@/lib/utils/base";
 import { seededRand } from "./calc";
 
 type GroupMember = {
@@ -7,11 +8,15 @@ type GroupMember = {
   orderIndex: number;
 };
 
-function getWords(text: string): string[] {
-  return text
-    .split(/\n| /)
+// Where any word of the name first appears, -1 when none does.
+function mentionIndex(name: string, text: string): number {
+  const hits = name
+    .split(/[\s·・]+/)
+    .map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu, ""))
     .filter(Boolean)
-    .map((w) => w.toLowerCase());
+    .map((w) => text.search(wholeWordRegex(w)))
+    .filter((i) => i >= 0);
+  return hits.length > 0 ? Math.min(...hits) : -1;
 }
 
 export function groupOrder(
@@ -28,15 +33,13 @@ export function groupOrder(
   const order: GroupMember[] = [];
   const taken = new Set<string>();
 
-  const words = getWords(lastUserText);
-  for (const w of words) {
-    const hit = members.find(
-      (m) => !taken.has(m.id) && m.name && getWords(m.name).includes(w),
-    );
-    if (hit) {
-      order.push(hit);
-      taken.add(hit.id);
-    }
+  const mentioned = members
+    .map((m) => ({ member: m, at: mentionIndex(m.name, lastUserText) }))
+    .filter((x) => x.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  for (const x of mentioned) {
+    order.push(x.member);
+    taken.add(x.member.id);
   }
 
   for (const m of members) {

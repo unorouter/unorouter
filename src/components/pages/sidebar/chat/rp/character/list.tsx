@@ -110,7 +110,7 @@ export function CharacterList(props: Props) {
       actions={
         <>
           <RpImportControl
-            accept="image/png,image/webp,application/json"
+            accept="image/png,image/webp,application/json,.charx,application/zip"
             labelKey="RP.CHARACTERS_IMPORT"
             isPending={importMut.isPending || importUrlMut.isPending}
             onFile={(file) => importMut.mutateAsync(file).then(() => {})}

@@ -1,7 +1,7 @@
 import { countTokens } from "@/lib/ai/chat/tokenizer";
 import { MAX_RECURSIVE_LOREBOOK_PASSES } from "@/lib/config/constants";
 import type { LbEntry, LbRow } from "@/lib/types";
-import { clamp, escapeRegex } from "@/lib/utils/base";
+import { clamp, wholeWordRegex } from "@/lib/utils/base";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { seededRand } from "@/lib/ai/chat/calc";
 
@@ -42,10 +42,7 @@ export function keyHits(
   }
   const cleaned = stripComments(text);
   if (wholeWords) {
-    const re = compiledKey(
-      `w:${key}`,
-      () => new RegExp(`\\b${escapeRegex(key)}\\b`, "i"),
-    );
+    const re = compiledKey(`w:${key}`, () => wholeWordRegex(key));
     return re ? re.test(cleaned) : false;
   }
   return cleaned
@@ -264,6 +261,7 @@ type SelectOpts = {
   greetingIndex?: number;
   vars?: Record<string, string>;
   seed?: string;
+  budgetFloor?: number;
 };
 
 export function selectLorebookEntries(
@@ -280,7 +278,7 @@ export function selectLorebookEntries(
 
   const globalBudget = Math.max(
     ...[...books.values()].map((b) => b.tokenBudget ?? 1500),
-    1500,
+    opts.budgetFloor ?? 0,
   );
 
   const enabledEntries = entries.filter((e) => e.enabled !== false);

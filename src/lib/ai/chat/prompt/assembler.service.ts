@@ -2,6 +2,8 @@ import { parseStringMap, rec } from "@/lib/utils/base";
 import {
   DEFAULT_AUTHOR_NOTE_DEPTH,
   DEFAULT_CHAT_MEMORY,
+  LEGACY_LORE_BUDGET_FLOOR,
+  LORE_LIMITS_SINCE,
 } from "@/lib/config/constants";
 import { logger } from "@/lib/utils/logger";
 import {
@@ -15,7 +17,7 @@ import {
 } from "@/lib/validation/rp-forms";
 import type { CharacterRow } from "@/lib/db/schema/rows";
 import { countTokens } from "@/lib/ai/chat/tokenizer";
-import { applyInject, keyHits, selectLorebookEntries } from "./lorebook";
+import { applyInject, selectLorebookEntries } from "./lorebook";
 import { parseExampleMessages } from "./example-messages";
 import {
   expandMacros,
@@ -195,8 +197,10 @@ export function assembleFromOverrides(
       }
     : undefined;
   const overridesSystem = sections.length ? sections.join("\n\n") : undefined;
+  const base = baseAssembled(overridesSystem);
+  if (authorNote) authorNote.text = expandMacros(authorNote.text, base.vars);
   return {
-    ...baseAssembled(overridesSystem),
+    ...base,
     sampling,
     reasoningEffort: overrides?.reasoningEffort ?? undefined,
     chatMemory: overrides?.chatMemory ?? DEFAULT_CHAT_MEMORY,
@@ -291,6 +295,10 @@ export async function assembleForStream(
   const expand = (text: string | null | undefined) =>
     text ? expandMacros(text, macroScope) : "";
 
+  // {{slot}} is also a macro that expands to nothing outside a loop.
+  const expandFormat = (format: string) =>
+    expand(format.replace("{{slot}}", "\uE000")).replace("\uE000", "{{slot}}");
+
   const booksById = new Map(lbRows.map((b) => [b.id, b]));
   const scanTexts = history
     ? history
@@ -303,6 +311,10 @@ export async function assembleForStream(
     greetingIndex: (macroScope.fmIndex ?? -1) + 1,
     vars: macroScope.vars,
     seed: macroScope.seed,
+    budgetFloor:
+      settings.createdAt.getTime() < LORE_LIMITS_SINCE
+        ? LEGACY_LORE_BUDGET_FLOOR
+        : 0,
   });
 
   const joinNonEmpty = (parts: string[]) =>
@@ -330,7 +342,6 @@ export async function assembleForStream(
     }))
     .filter((b) => b.text.trim().length > 0);
 
-  const charScanText = recentUserTexts.join("\n");
   const charBlocks: string[] = [];
   // A group turn describes ONLY the speaking character. Handing the model every
   // cast member's card is what made it answer as the whole cast in one reply.
@@ -340,19 +351,6 @@ export async function assembleForStream(
   for (let i = 0; i < describedCharacters.length; i++) {
     const binding = describedCharacters[i];
     const ch = applyCharOverrides(binding.character, binding.binding.overrides);
-    const isPrimary = i === 0;
-    const turnTriggers = ch.turnTriggers ?? null;
-    const gated =
-      !isPrimary &&
-      ch.alwaysActive === false &&
-      Array.isArray(turnTriggers) &&
-      turnTriggers.length > 0;
-    if (gated) {
-      const hit = turnTriggers.some((k) =>
-        keyHits(k, charScanText, !!ch.matchWholeWords),
-      );
-      if (!hit) continue;
-    }
     const charBlock: string[] = [];
     if (ch.description) {
       charBlock.push(`# ${ch.name}\n\n${expand(ch.description)}`);
@@ -420,7 +418,15 @@ export async function assembleForStream(
     template.some((i) => i.type === "slot" && i.slot === "reasoningPrefill")
       ? expand(preset.reasoningPrefill)
       : "";
-  const promptParts = walkTemplate(template, slots);
+  const promptParts = walkTemplate(
+    template.map((item) => {
+      if (item.type === "plain") return { ...item, text: expand(item.text) };
+      if (item.type === "slot" && item.innerFormat)
+        return { ...item, innerFormat: expandFormat(item.innerFormat) };
+      return item;
+    }),
+    slots,
+  );
 
   const exampleTurns = parseExampleMessages(
     primary?.exampleMessages,
