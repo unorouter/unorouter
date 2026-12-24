@@ -167,7 +167,11 @@ export function ProviderCountry(props: { provider: ProviderRow }) {
       : null;
   return (
     <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap">
-      <span>{countryName(p.country, locale)}</span>
+      <span>
+        {p.country
+          ? countryName(p.country, locale)
+          : t("PROVIDER_CONSENT.COUNTRY_UNKNOWN")}
+      </span>
       {risk && (
         <span className="truncate text-xs text-destructive" title={risk}>
           {risk}

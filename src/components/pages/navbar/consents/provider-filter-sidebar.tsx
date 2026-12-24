@@ -28,7 +28,7 @@ export function ProviderFilterSidebar(props: {
   const params = props.filters.params;
   const setParams = props.filters.setParams;
   const countryOptions = [
-    ...new Set(props.providers.map((p) => p.country)),
+    ...new Set(props.providers.map((p) => p.country).filter(Boolean)),
   ].sort((a, b) =>
     countryName(a, locale).localeCompare(countryName(b, locale)),
   );

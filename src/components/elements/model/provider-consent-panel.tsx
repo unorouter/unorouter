@@ -104,15 +104,19 @@ export function ProviderConsentPanel(props: {
       </div>
     );
 
+  // Some providers have no recorded seat. The text has to say so.
+  const country = (code: string) =>
+    code ? countryName(code, locale) : t("PROVIDER_CONSENT.COUNTRY_UNKNOWN");
   const named = (p: ProviderConsentItem) =>
-    `${providerName(p)} (${countryName(p.country, locale)})`;
-  const unsafe = [
-    ...new Set(
-      targets
-        .filter((p) => p.unsafe && !p.onward_unvetted)
-        .map((p) => countryName(p.country, locale)),
-    ),
-  ];
+    `${providerName(p)} (${country(p.country)})`;
+  const unsafeCodes = new Set(
+    targets
+      .filter((p) => p.unsafe && !p.onward_unvetted)
+      .map((p) => p.country),
+  );
+  const unsafe = [...unsafeCodes]
+    .sort((a, b) => Number(!a) - Number(!b))
+    .map(country);
   // Seat country is safe, the risk is where the provider passes inputs on.
   const onward = targets.filter((p) => p.onward_unvetted).map(named);
   const ofPractice = (practice: Practice) => {
