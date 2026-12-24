@@ -6586,7 +6586,7 @@
       "P_RETRIEVAL_1": "To część przełącznika pamięci. Twoja ostatnia wiadomość jest osadzana i porównywana z wpisami podpiętych lorebooków. Trzy najbliższe dopasowania są wstrzykiwane jako tło, nawet gdy nie pada żadne z ich słów kluczowych. Starsze wiadomości czatu nie są przeszukiwane, od nich jest streszczenie.",
       "H_WEBSEARCH": "Wyszukiwanie w sieci",
       "P_WEBSEARCH_1": "Włączane osobno dla każdej rozmowy. Dopóki jest włączone, dla każdej wysłanej wiadomości najpierw rusza wyszukiwanie w sieci, a wyniki dołączają do kontekstu.",
-      "P_WEBSEARCH_2": "Z wyszukiwania w sieci może korzystać każde zalogowane konto, goście nie. Nie działa ono z własnymi dostawcami. Gdy wyszukiwania na dany miesiąc się skończą, przycisk globusa w polu wiadomości jest wyszarzony.",
+      "P_WEBSEARCH_2": "Z wyszukiwania w sieci może korzystać każde zalogowane konto, goście nie. Nie działa ono z własnymi dostawcami. Gdy wyszukiwania na dany miesiąc się skończą, przycisk globusa w polu wiadomości jest wyszarzony. Nie działa w czatach z postacią, dlatego przycisk jest tam ukryty.",
       "H_SETTINGS": "Gdzie są przełączniki",
       "P_SETTINGS_1": "Otwórz menu z trzema kropkami i wybierz „Ustawienia rozmowy”. „Pamięć długoterminowa” i „Wyszukiwanie web” to tam przełączniki ustawiane osobno dla każdej rozmowy. Przycisk globusa w polu wiadomości też włącza wyszukiwanie w sieci. Presety niosą domyślne ustawienie pamięci dla nowych czatów. Ustawienie modelu pomocniczego wybiera, który model wykonuje pracę w tle."
     },

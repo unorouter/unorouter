@@ -6678,7 +6678,7 @@
       "P_RETRIEVAL_1": "This is part of the memory switch. Your latest message is embedded and compared against the entries of the equipped lorebooks. The three closest matches are injected as background, even when none of their keywords appear. Older chat messages are not searched, the summary covers them.",
       "H_WEBSEARCH": "Web search",
       "P_WEBSEARCH_1": "Per-conversation opt-in. While it is on, every message you send is searched on the web first and the results join the context.",
-      "P_WEBSEARCH_2": "Any signed-in account can use web search, guests cannot. It does not run on custom providers. When the searches for the month are used up, the globe button in the message box is greyed out.",
+      "P_WEBSEARCH_2": "Any signed-in account can use web search, guests cannot. It does not run on custom providers. When the searches for the month are used up, the globe button in the message box is greyed out. It does not run in chats with a character, so the button is hidden there.",
       "H_SETTINGS": "Where the toggles live",
       "P_SETTINGS_1": "Open the three-dot menu and pick Conversation settings. Long-term memory and Web search are per-conversation switches there. The globe button in the message box turns web search on too. Presets carry the memory default for new chats. The utility model setting picks which model does background work."
     },

@@ -114,7 +114,10 @@ import {
   type ToolCallMessagePartComponent,
 } from "@assistant-ui/react";
 import { useStorageBlocked } from "@/hooks/ai/use-storage-blocked";
-import { useChatSettingsQuery } from "@/hooks/ai/rp/conversations";
+import {
+  useChatBindingsQuery,
+  useChatSettingsQuery,
+} from "@/hooks/ai/rp/conversations";
 import { updateLocalConversationSettings } from "@/lib/db/client/data/chat/chat";
 import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { RpAvatar } from "@/components/pages/sidebar/chat/rp/shared/rp-list-parts";
@@ -639,13 +642,19 @@ const ComposerWebSearchToggle: FC = () => {
   const hydrated = useHydrated();
   const authQuery = useAuthQuery();
   const [webSearch, setWebSearch] = useAtom(chatWebSearchAtom);
+  const convId = useAuiState((s) => s.threadListItem?.remoteId);
+  const bindingsQuery = useChatBindingsQuery(convId ?? undefined);
+  const loadout = useAtomValue(chatLoadoutAtom);
+  const hasCharacter = convId
+    ? !!bindingsQuery.data?.characters.length
+    : loadout.characterIds.length > 0;
   const statusQuery = useWebSearchStatusQuery(hydrated && !!authQuery.data);
   const spent = statusQuery.data?.quotaSpent === true;
   const active = webSearch && !spent;
   // Auth-gated: the streamed auth data can be present on the server but not yet in the client query
   // cache during the hydration render (or vice versa), mismatching this subtree. Render nothing until
   // hydration so server + first client paint agree; the toggle pops in right after for logged-in users.
-  if (!hydrated || !authQuery.data) return null;
+  if (!hydrated || !authQuery.data || hasCharacter) return null;
   return (
     <TooltipIconButton
       tooltip={

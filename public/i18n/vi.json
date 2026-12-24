@@ -6586,7 +6586,7 @@
       "P_RETRIEVAL_1": "Đây là một phần của công tắc bộ nhớ. Tin nhắn mới nhất của bạn được nhúng và so với các mục trong sổ tri thức đang trang bị. Ba kết quả gần nhất được chèn vào làm nền, kể cả khi không có từ khóa nào của chúng xuất hiện. Các tin nhắn cũ trong cuộc trò chuyện không được tìm kiếm, bản tóm tắt lo phần đó.",
       "H_WEBSEARCH": "Tìm kiếm web",
       "P_WEBSEARCH_1": "Bật theo từng cuộc trò chuyện. Khi đang bật, mỗi tin nhắn bạn gửi đều được tìm trên web trước và kết quả được đưa vào ngữ cảnh.",
-      "P_WEBSEARCH_2": "Mọi tài khoản đã đăng nhập đều dùng được tìm kiếm web, khách thì không. Tính năng này không chạy với nhà cung cấp tùy chỉnh. Khi hết lượt tìm kiếm của tháng, nút quả địa cầu trong ô tin nhắn sẽ bị mờ đi.",
+      "P_WEBSEARCH_2": "Mọi tài khoản đã đăng nhập đều dùng được tìm kiếm web, khách thì không. Tính năng này không chạy với nhà cung cấp tùy chỉnh. Khi hết lượt tìm kiếm của tháng, nút quả địa cầu trong ô tin nhắn sẽ bị mờ đi. Tính năng này không chạy trong các cuộc trò chuyện có nhân vật, nên nút sẽ bị ẩn ở đó.",
       "H_SETTINGS": "Các công tắc ở đâu",
       "P_SETTINGS_1": "Mở menu ba chấm và chọn \"Cài đặt cuộc trò chuyện\". \"Bộ nhớ dài hạn\" và \"Tìm kiếm web\" là các công tắc theo từng cuộc trò chuyện tại đó. Nút quả địa cầu trong ô tin nhắn cũng bật tìm kiếm web. Cấu hình dựng sẵn giữ giá trị mặc định của bộ nhớ cho cuộc trò chuyện mới. Thiết lập mô hình tiện ích quyết định mô hình nào làm việc nền."
     },

@@ -29,8 +29,10 @@ export async function resolveContext(
 ): Promise<ResolvedContext> {
   const convCtx = body.chatContext ?? null;
 
+  // Roleplay lines make useless searches, and the provider refuses many of them.
   const effectiveWebSearch =
     userId !== GUEST_USER_ID &&
+    !convCtx?.boundCharacters.length &&
     (!!body.webSearch || (convCtx?.settings.webSearchEnabled ?? false));
 
   if (!effectiveWebSearch)

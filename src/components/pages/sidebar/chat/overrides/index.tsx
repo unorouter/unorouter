@@ -111,6 +111,10 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
     control: form.control,
     name: "webSearchEnabled",
   });
+  const characterIds = useWatch({
+    control: form.control,
+    name: "characterIds",
+  });
 
   const onSubmit = async (data: ConversationOverridesForm) => {
     writeSamplerMemory(
@@ -170,6 +174,7 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
               <OverridesGenerationFields
                 control={form.control}
                 webSearchEnabled={webSearchEnabled}
+                hasCharacter={characterIds.length > 0}
               />
 
               {!isDefaultsMode && <ImageRefsField convId={props.convId!} />}

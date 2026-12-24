@@ -6586,7 +6586,7 @@
       "P_RETRIEVAL_1": "Bu, hafıza anahtarının bir parçasıdır. Son mesajınız gömülür ve donatılmış lorebookların girdileriyle karşılaştırılır. En yakın üç eşleşme, anahtar kelimelerinden hiçbiri geçmese bile arka plan olarak enjekte edilir. Sohbetin eski mesajlarında arama yapılmaz, onları özet kapsar.",
       "H_WEBSEARCH": "Web araması",
       "P_WEBSEARCH_1": "Konuşma başına isteğe bağlıdır. Açık olduğu sürece gönderdiğiniz her mesaj için önce web araması yapılır ve sonuçlar bağlama katılır.",
-      "P_WEBSEARCH_2": "Web aramasını oturum açmış her hesap kullanabilir, misafirler kullanamaz. Özel sağlayıcılarda çalışmaz. Aylık arama hakkı bittiğinde mesaj kutusundaki küre düğmesi gri görünür.",
+      "P_WEBSEARCH_2": "Web aramasını oturum açmış her hesap kullanabilir, misafirler kullanamaz. Özel sağlayıcılarda çalışmaz. Aylık arama hakkı bittiğinde mesaj kutusundaki küre düğmesi gri görünür. Karakterli sohbetlerde çalışmaz, bu yüzden düğme orada gizlenir.",
       "H_SETTINGS": "Anahtarlar nerede",
       "P_SETTINGS_1": "Üç nokta menüsünü açıp \"Sohbet ayarları\" seçeneğini seçin. \"Uzun süreli bellek\" ve \"Web arama\" orada konuşma başına anahtarlardır. Mesaj kutusundaki küre düğmesi de web aramasını açar. Presetler yeni sohbetler için hafıza varsayılanını taşır. Yardımcı model ayarı arka plan işlerini hangi modelin yapacağını belirler."
     },

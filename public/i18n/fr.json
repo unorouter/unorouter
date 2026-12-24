@@ -6586,7 +6586,7 @@
       "P_RETRIEVAL_1": "Cela fait partie de l'interrupteur de mémoire. Votre dernier message est vectorisé et comparé aux entrées des lorebooks équipés. Les trois correspondances les plus proches sont injectées en arrière-plan, même si aucun de leurs mots-clés n'apparaît. Les anciens messages du chat ne sont pas parcourus, le résumé s'en charge.",
       "H_WEBSEARCH": "Recherche web",
       "P_WEBSEARCH_1": "Activation par conversation. Tant qu'elle est active, chaque message envoyé déclenche d'abord une recherche web et les résultats rejoignent le contexte.",
-      "P_WEBSEARCH_2": "Tout compte connecté peut utiliser la recherche web, pas les invités. Elle ne fonctionne pas avec les fournisseurs personnalisés. Quand les recherches du mois sont épuisées, le bouton globe de la zone de message est grisé.",
+      "P_WEBSEARCH_2": "Tout compte connecté peut utiliser la recherche web, pas les invités. Elle ne fonctionne pas avec les fournisseurs personnalisés. Quand les recherches du mois sont épuisées, le bouton globe de la zone de message est grisé. La recherche ne fonctionne pas dans les discussions avec un personnage, le bouton y est donc masqué.",
       "H_SETTINGS": "Où sont les interrupteurs",
       "P_SETTINGS_1": "Ouvrez le menu à trois points et choisissez « Paramètres de la conversation ». « Mémoire à long terme » et « Recherche web » y sont des interrupteurs par conversation. Le bouton globe de la zone de message active aussi la recherche web. Les préréglages portent la valeur par défaut de la mémoire pour les nouveaux chats. Le réglage du modèle utilitaire choisit quel modèle fait le travail de fond."
     },

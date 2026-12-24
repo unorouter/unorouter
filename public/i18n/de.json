@@ -6586,7 +6586,7 @@
       "P_RETRIEVAL_1": "Gehört zum Gedächtnis-Schalter. Die neueste Nachricht wird eingebettet und mit den Einträgen der ausgerüsteten Lorebooks verglichen. Die drei nächstliegenden Treffer werden als Hintergrund eingefügt, auch wenn keines ihrer Schlüsselwörter vorkommt. Ältere Chat-Nachrichten werden nicht durchsucht, dafür ist die Zusammenfassung da.",
       "H_WEBSEARCH": "Websuche",
       "P_WEBSEARCH_1": "Je Unterhaltung zuschaltbar. Solange die Suche aktiv ist, läuft zu jeder gesendeten Nachricht zuerst eine Abfrage im Web, und die Ergebnisse gehen in den Kontext ein.",
-      "P_WEBSEARCH_2": "Die Websuche steht jedem angemeldeten Konto zur Verfügung, Gästen nicht. Bei eigenen Anbietern läuft sie nicht. Sind die Suchen für den Monat aufgebraucht, ist die Globus-Schaltfläche am Eingabefeld ausgegraut.",
+      "P_WEBSEARCH_2": "Die Websuche steht jedem angemeldeten Konto zur Verfügung, Gästen nicht. Bei eigenen Anbietern läuft sie nicht. Sind die Suchen für den Monat aufgebraucht, ist die Globus-Schaltfläche am Eingabefeld ausgegraut. In Chats mit einem Charakter läuft die Websuche nicht, deshalb ist die Schaltfläche dort ausgeblendet.",
       "H_SETTINGS": "Wo die Schalter liegen",
       "P_SETTINGS_1": "Das Drei-Punkte-Menü öffnen und „Konversationseinstellungen“ wählen. „Langzeitgedächtnis“ und „Websuche“ sind dort Schalter je Unterhaltung. Auch die Globus-Schaltfläche am Eingabefeld schaltet die Websuche ein. Presets tragen den Gedächtnis-Standardwert für neue Chats. Die Einstellung für das Hilfsmodell legt fest, welches Modell die Hintergrundarbeit erledigt."
     },

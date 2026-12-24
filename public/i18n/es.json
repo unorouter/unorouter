@@ -6586,7 +6586,7 @@
       "P_RETRIEVAL_1": "Forma parte del interruptor de memoria. Tu último mensaje se convierte en embedding y se compara con las entradas de los lorebooks equipados. Las tres coincidencias más cercanas se inyectan como contexto de fondo, aunque no aparezca ninguna de sus palabras clave. En los mensajes antiguos del chat no se busca, de ellos se encarga el resumen.",
       "H_WEBSEARCH": "Búsqueda web",
       "P_WEBSEARCH_1": "Se activa por conversación. Mientras está activada, cada mensaje que envías se busca primero en la web y los resultados se suman al contexto.",
-      "P_WEBSEARCH_2": "Cualquier cuenta con sesión iniciada puede usar la búsqueda web, los invitados no. No funciona con proveedores personalizados. Cuando se agotan las búsquedas del mes, el botón del globo en el cuadro de mensaje aparece atenuado.",
+      "P_WEBSEARCH_2": "Cualquier cuenta con sesión iniciada puede usar la búsqueda web, los invitados no. No funciona con proveedores personalizados. Cuando se agotan las búsquedas del mes, el botón del globo en el cuadro de mensaje aparece atenuado. No funciona en los chats con un personaje, por eso el botón no aparece ahí.",
       "H_SETTINGS": "Dónde están los interruptores",
       "P_SETTINGS_1": "Abre el menú de tres puntos y elige «Configuración de conversación». «Memoria a largo plazo» y «Búsqueda web» son ahí interruptores por conversación. El botón del globo en el cuadro de mensaje también activa la búsqueda web. Los presets llevan el valor por defecto de la memoria para los chats nuevos. El ajuste de modelo auxiliar elige qué modelo hace el trabajo en segundo plano."
     },

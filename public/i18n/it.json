@@ -6586,7 +6586,7 @@
       "P_RETRIEVAL_1": "Fa parte dell'interruttore della memoria. Il tuo ultimo messaggio viene trasformato in embedding e confrontato con le voci dei lorebook equipaggiati. Le tre corrispondenze più vicine vengono iniettate come sfondo, anche se non compare nessuna delle loro parole chiave. Nei messaggi più vecchi della chat non si cerca, a quelli pensa il riassunto.",
       "H_WEBSEARCH": "Ricerca web",
       "P_WEBSEARCH_1": "Attivazione facoltativa per singola conversazione. Finché è attiva, per ogni messaggio che invii parte prima una ricerca web e i risultati entrano nel contesto.",
-      "P_WEBSEARCH_2": "Qualsiasi account con accesso effettuato può usare la ricerca web, gli ospiti no. Non funziona con i fornitori personalizzati. Quando le ricerche del mese sono esaurite, il pulsante del globo nella casella del messaggio appare in grigio.",
+      "P_WEBSEARCH_2": "Qualsiasi account con accesso effettuato può usare la ricerca web, gli ospiti no. Non funziona con i fornitori personalizzati. Quando le ricerche del mese sono esaurite, il pulsante del globo nella casella del messaggio appare in grigio. Non funziona nelle chat con un personaggio, quindi lì il pulsante è nascosto.",
       "H_SETTINGS": "Dove stanno gli interruttori",
       "P_SETTINGS_1": "Apri il menu con i tre puntini e scegli \"Impostazioni conversazione\". \"Memoria a lungo termine\" e \"Ricerca web\" lì sono interruttori per singola conversazione. Anche il pulsante del globo nella casella del messaggio attiva la ricerca web. I preset portano il valore predefinito della memoria per le nuove chat. L'impostazione del modello di utilità sceglie quale modello svolge il lavoro in background."
     },

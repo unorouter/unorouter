@@ -6586,7 +6586,7 @@
       "P_RETRIEVAL_1": "Ini bagian dari sakelar memori. Pesan terakhir Anda diubah menjadi embedding dan dibandingkan dengan entri lorebook yang terpasang. Tiga kecocokan terdekat disisipkan sebagai latar, walaupun tidak ada kata kuncinya yang muncul. Pesan lama dalam obrolan tidak dicari, itu tugas ringkasan.",
       "H_WEBSEARCH": "Pencarian web",
       "P_WEBSEARCH_1": "Diaktifkan per percakapan. Selama aktif, setiap pesan yang Anda kirim dicari dulu di web dan hasilnya masuk ke konteks.",
-      "P_WEBSEARCH_2": "Semua akun yang sudah masuk bisa memakai pencarian web, tamu tidak. Fitur ini tidak berjalan pada penyedia kustom. Jika jatah pencarian bulan ini habis, tombol bola dunia di kotak pesan menjadi abu-abu.",
+      "P_WEBSEARCH_2": "Semua akun yang sudah masuk bisa memakai pencarian web, tamu tidak. Fitur ini tidak berjalan pada penyedia kustom. Jika jatah pencarian bulan ini habis, tombol bola dunia di kotak pesan menjadi abu-abu. Fitur ini tidak berjalan di chat dengan karakter, jadi tombolnya disembunyikan di sana.",
       "H_SETTINGS": "Di mana sakelarnya",
       "P_SETTINGS_1": "Buka menu tiga titik lalu pilih \"Pengaturan sohbet\". \"Memori jangka panjang\" dan \"Pencarian web\" adalah sakelar per percakapan di sana. Tombol bola dunia di kotak pesan juga menyalakan pencarian web. Preset membawa nilai bawaan memori untuk obrolan baru. Pengaturan model utilitas menentukan model mana yang mengerjakan tugas latar belakang."
     },

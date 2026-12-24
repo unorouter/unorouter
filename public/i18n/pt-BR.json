@@ -6638,7 +6638,7 @@
       "P_RETRIEVAL_1": "Isso faz parte da chave de memória. Sua última mensagem é convertida em embedding e comparada com as entradas dos lorebooks equipados. As três correspondências mais próximas são injetadas como contexto de fundo, mesmo que nenhuma das palavras-chave apareça. As mensagens antigas do chat não são pesquisadas, o resumo cuida delas.",
       "H_WEBSEARCH": "Busca na web",
       "P_WEBSEARCH_1": "Ativação opcional por conversa. Enquanto estiver ativada, cada mensagem que você envia passa primeiro por uma busca na web e os resultados entram no contexto.",
-      "P_WEBSEARCH_2": "Qualquer conta conectada pode usar a busca na web, convidados não. Ela não funciona com provedores personalizados. Quando as buscas do mês acabam, o botão do globo na caixa de mensagem fica cinza.",
+      "P_WEBSEARCH_2": "Qualquer conta conectada pode usar a busca na web, convidados não. Ela não funciona com provedores personalizados. Quando as buscas do mês acabam, o botão do globo na caixa de mensagem fica cinza. Ela não funciona em conversas com um personagem, por isso o botão fica oculto nelas.",
       "H_SETTINGS": "Onde ficam as chaves",
       "P_SETTINGS_1": "Abra o menu de três pontos e escolha \"Configurações da conversa\". \"Memória de longo prazo\" e \"Busca web\" são chaves por conversa ali. O botão do globo na caixa de mensagem também ativa a busca na web. Os presets guardam o padrão de memória para chats novos. A configuração de modelo utilitário escolhe qual modelo faz o trabalho em segundo plano."
     },

@@ -21,6 +21,10 @@ const EXA_TEXT_CHARS = 1000;
 const LIMIT_STATUSES = new Set([401, 402, 432, 433]);
 const LIMIT_BODY =
   /credit|quota|balance|billing|limit|plan|expired|invalid api key/i;
+// Exa's tag for a query it refuses as sexualizing minors. Every retry counts as
+// another violation and enough of them revoke the account.
+const REFUSED_TAG = "PROHIBITED_CONTENT";
+const BLOCKED_TAG = "TEAM_BLOCKED";
 const LIMIT_PARK_MS = 24 * 60 * 60 * 1000;
 const RATE_PARK_MS = 60_000;
 // Set when every key of every pool is out; renamed from the single-key flag so
@@ -136,7 +140,10 @@ function parseResults(provider: Provider, data: unknown): SearchResult[] {
 }
 
 // Stays on the key that last worked and moves on only when it hits a limit.
-async function search(query: string): Promise<SearchResponse | null> {
+async function search(
+  userId: number,
+  query: string,
+): Promise<SearchResponse | null> {
   const keys = searchKeys();
   for (let i = 0; i < keys.length; i++) {
     const index = (current + i) % keys.length;
@@ -149,10 +156,20 @@ async function search(query: string): Promise<SearchResponse | null> {
         current = index;
         return { query, results: parseResults(k.provider, await res.json()) };
       }
-      const body = (await res.text().catch(() => "")).slice(0, 200);
+      const text = await res.text().catch(() => "");
+      if (res.status === 403 && text.includes(REFUSED_TAG)) {
+        logger.warn("Web search query refused as prohibited content", {
+          context: "web-search",
+          ...tag,
+          userId,
+        });
+        return null;
+      }
+      const body = text.slice(0, 200);
       const limitHit =
         LIMIT_STATUSES.has(res.status) ||
-        (res.status === 403 && LIMIT_BODY.test(body));
+        (res.status === 403 &&
+          (text.includes(BLOCKED_TAG) || LIMIT_BODY.test(body)));
       if (res.status === 429 || limitHit) {
         const limit = limitHit;
         parked.set(k.key, {
@@ -197,7 +214,7 @@ export async function resolveWebSearch(
   if (userId === GUEST_USER_ID || !text || searchKeys().length === 0)
     return { block: null, quotaSpent: false };
   if (await isWebSearchQuotaSpent()) return { block: null, quotaSpent: true };
-  const result = await search(text.trim().slice(0, MAX_QUERY_CHARS));
+  const result = await search(userId, text.trim().slice(0, MAX_QUERY_CHARS));
   if (!result || result.results.length === 0)
     return { block: null, quotaSpent: await isWebSearchQuotaSpent() };
   return { block: formatSearchContext(result), quotaSpent: false };
