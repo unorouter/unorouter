@@ -71,7 +71,7 @@ spec:
           # pinned by the unorouter repo's GHCR workflow (deploy job); ArgoCD rolls it out.
           # NEVER set this back to :latest -- a floating tag never changes the manifest, so
           # ArgoCD sees no diff and the deploy silently does not happen.
-          image: ghcr.io/unorouter/unorouter:7ab91f415b48fae83c60465a91f85a228fb3d43c@sha256:3ddd01c47402cca1ece5546f43fc3bc0cda68b9e83bae326411cf66c6f1094ea
+          image: ghcr.io/unorouter/unorouter:cc695541b6df0b70c593e280bde0c196238b1e99@sha256:e8b1f4cd6771cfbdbc2b6fb83694a445369ad16d0bf4e955b4382e4be28a6c0a
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }
