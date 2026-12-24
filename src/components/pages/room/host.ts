@@ -200,7 +200,8 @@ async function onSubmitTurn(guest: RoomParticipant, text: string) {
     return;
   }
   const thread = getThreadRuntime();
-  if (!thread) {
+  // The mounted thread is whatever chat the host looks at, not always the room's.
+  if (!thread || !isHostingConversation(chatStore.get(convIdAtom))) {
     logChatDebug("room.turn_failed", { peerId: guest.peerId, reason: "error" });
     send(guest.peerId, { type: "turn-failed", reason: "error" });
     return;
@@ -283,8 +284,9 @@ export function broadcastDelta(id: string, text: string) {
   broadcast({ type: "stream-delta", id, text }, { msgId: id });
 }
 
-export function isHosting() {
-  return socket !== null;
+// The host can open other chats while the room runs, and those are private.
+export function isHostingConversation(id: string | null) {
+  return socket !== null && id !== null && id === convId;
 }
 
 // A failed start leaves status "error" behind; without this the panel reopens

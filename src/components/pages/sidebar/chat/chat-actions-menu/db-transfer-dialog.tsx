@@ -100,7 +100,8 @@ function SendBody(props: {
 
   if (!sent) return <Stage stage={stage} />;
 
-  const qrValue = `${window.location.origin}/${locale}/chat?transfer=${encodeURIComponent(sent.code)}`;
+  // In the fragment, because the code holds the decryption key and a query would be sent to the server.
+  const qrValue = `${window.location.origin}/${locale}/chat#transfer=${encodeURIComponent(sent.code)}`;
   return (
     <div className="flex flex-col gap-4">
       <div className="flex justify-center rounded-md border bg-white p-4">
@@ -207,8 +208,21 @@ export function DbTransferDialog() {
   const [urlCode, setUrlCode] = useQueryState("transfer");
   const [busy, setBusy] = useState(false);
 
-  // A scanned QR lands here with ?transfer=; consume it once, then drop it so
-  // a reload after the import does not reopen the dialog.
+  // A scanned QR lands here with #transfer=; consume it once, then drop it so
+  // a reload after the import does not reopen the dialog. ?transfer= still comes
+  // from a sender on an older build.
+  useEffect(() => {
+    const hashCode = new URLSearchParams(window.location.hash.slice(1)).get(
+      "transfer",
+    );
+    if (!hashCode) return;
+    setRequest({ mode: "receive", code: hashCode });
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + window.location.search,
+    );
+  }, [setRequest]);
   useEffect(() => {
     if (!urlCode) return;
     setRequest({ mode: "receive", code: urlCode });

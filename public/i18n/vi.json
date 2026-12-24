@@ -6326,7 +6326,7 @@
       "H_HOST": "Mở phòng",
       "P_HOST_1": "Hãy bắt đầu một cuộc trò chuyện và gửi ít nhất một tin nhắn, vì phòng chia sẻ một cuộc trò chuyện đã có. Sau đó chọn Tiện ích mở rộng rồi Phòng nhiều người trong menu thao tác, và nhấn Mở phòng. Bạn sẽ nhận được liên kết mời để gửi cho những người muốn tham gia.",
       "P_HOST_2": "Ai vào bằng liên kết đều hiện trong bảng kèm tên đã chọn, và không ai viết được vào cuộc trò chuyện cho tới khi bạn nhấn Cho vào. Bạn có thể xóa khách bất cứ lúc nào.",
-      "P_HOST_3": "Mọi phản hồi được tạo trên tài khoản của bạn và do bạn trả phí. Chỉ gửi liên kết cho những người bạn tin tưởng, vì đó là chìa khóa vào các tin nhắn của phòng. Hãy ở lại cuộc trò chuyện này khi phòng đang mở, vì tin nhắn từ một cuộc trò chuyện khác mở trong cùng tab cũng có thể tới khách. Đóng phòng khi xong.",
+      "P_HOST_3": "Mọi phản hồi được tạo trên tài khoản của bạn và do bạn trả phí. Chỉ gửi liên kết cho những người bạn tin tưởng, vì đó là chìa khóa vào các tin nhắn của phòng. Chỉ cuộc trò chuyện này được chia sẻ, các cuộc trò chuyện khác của bạn vẫn riêng tư. Khi bạn đang ở cuộc trò chuyện khác, khách không thể viết. Đóng phòng khi xong.",
       "IMG_MENU_ALT": "Menu thao tác của cuộc trò chuyện, với Phòng nhiều người nằm trong Tiện ích mở rộng.",
       "IMG_HOST_PANEL_ALT": "Bảng của chủ phòng: liên kết mời và một khách đang chờ với nút Cho vào và Từ chối.",
       "IMG_JOIN_ALT": "Màn hình vào phòng của khách, hỏi tên hiển thị.",

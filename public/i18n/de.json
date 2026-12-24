@@ -6326,7 +6326,7 @@
       "H_HOST": "Einen Raum hosten",
       "P_HOST_1": "Beginne einen Chat und schicke mindestens eine Nachricht, denn ein Raum teilt eine bestehende Unterhaltung. Wähle dann im Aktionsmenü Erweiterungen und danach Mehrspieler-Raum, und klicke auf Raum öffnen. Du bekommst einen Einladungslink, den du an alle schicken kannst, die mitspielen sollen.",
       "P_HOST_2": "Jeder, der über den Link beitritt, erscheint mit dem gewählten Namen im Panel, und niemand kann im Chat schreiben, bevor du auf Einlassen klickst. Du kannst Gäste jederzeit entfernen.",
-      "P_HOST_3": "Antworten werden über dein Konto und auf deine Kosten erzeugt. Gib den Link nur Leuten, denen du vertraust, denn er ist der Schlüssel zu den Nachrichten des Raums. Bleib in diesem Chat, solange der Raum offen ist, denn Nachrichten aus einem anderen Chat, den du im selben Tab öffnest, können ebenfalls bei den Gästen landen. Schließe den Raum, wenn ihr fertig seid.",
+      "P_HOST_3": "Antworten werden über dein Konto und auf deine Kosten erzeugt. Gib den Link nur Leuten, denen du vertraust, denn er ist der Schlüssel zu den Nachrichten des Raums. Geteilt wird nur dieser Chat, deine anderen Chats bleiben privat. Während du in einem anderen Chat bist, können die Gäste nichts schreiben. Schließe den Raum, wenn ihr fertig seid.",
       "IMG_MENU_ALT": "Das Aktionsmenü im Chat, mit Mehrspieler-Raum unter Erweiterungen.",
       "IMG_HOST_PANEL_ALT": "Das Gastgeber-Panel: der Einladungslink und ein wartender Gast mit den Schaltflächen Einlassen und Ablehnen.",
       "IMG_JOIN_ALT": "Der Beitrittsbildschirm für Gäste, der nach einem Anzeigenamen fragt.",

@@ -6326,7 +6326,7 @@
       "H_HOST": "Membuka ruang",
       "P_HOST_1": "Mulai obrolan dan kirim setidaknya satu pesan, karena ruang membagikan percakapan yang sudah ada. Lalu pilih Ekstensi dan kemudian Ruang multipemain dari menu tindakan, lalu tekan Buka ruang. Anda akan mendapat tautan undangan untuk dikirim kepada siapa pun yang ingin bergabung.",
       "P_HOST_2": "Setiap orang yang bergabung lewat tautan muncul di panel dengan nama yang mereka pilih, dan tidak ada yang bisa menulis di obrolan sampai Anda menekan Izinkan masuk. Anda bisa mengeluarkan tamu kapan saja.",
-      "P_HOST_3": "Balasan dibuat di akun Anda dan atas biaya Anda. Kirim tautan hanya kepada orang yang Anda percaya, karena tautan itu adalah kunci ke pesan-pesan ruang. Tetaplah di obrolan ini selama ruang terbuka, karena pesan dari obrolan lain yang dibuka di tab yang sama juga bisa sampai ke tamu. Tutup ruang setelah selesai.",
+      "P_HOST_3": "Balasan dibuat di akun Anda dan atas biaya Anda. Kirim tautan hanya kepada orang yang Anda percaya, karena tautan itu adalah kunci ke pesan-pesan ruang. Hanya obrolan ini yang dibagikan, obrolan Anda yang lain tetap pribadi. Selama Anda berada di obrolan lain, tamu tidak bisa menulis. Tutup ruang setelah selesai.",
       "IMG_MENU_ALT": "Menu tindakan obrolan, dengan Ruang multipemain di dalam Ekstensi.",
       "IMG_HOST_PANEL_ALT": "Panel tuan rumah: tautan undangan, dan seorang tamu menunggu dengan tombol Izinkan masuk dan Tolak.",
       "IMG_JOIN_ALT": "Layar bergabung untuk tamu, menanyakan nama tampilan.",

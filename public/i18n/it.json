@@ -6326,7 +6326,7 @@
       "H_HOST": "Ospitare una stanza",
       "P_HOST_1": "Avvia una chat e manda almeno un messaggio, perché una stanza condivide una conversazione esistente. Poi scegli Estensioni e quindi Stanza multigiocatore dal menu delle azioni, e premi Apri la stanza. Ottieni un link di invito da mandare a chi vuoi far entrare.",
       "P_HOST_2": "Chi entra dal link compare nel pannello con il nome scelto, e nessuno può scrivere nella chat finché non premi Ammetti. Puoi rimuovere un ospite in qualsiasi momento.",
-      "P_HOST_3": "Le risposte vengono generate sul tuo account, a tue spese. Invia il link solo a persone di cui ti fidi, perché è la chiave dei messaggi della stanza. Resta in questa chat finché la stanza è aperta, perché i messaggi di un'altra chat aperta nella stessa scheda possono arrivare anche agli ospiti. Chiudi la stanza quando hai finito.",
+      "P_HOST_3": "Le risposte vengono generate sul tuo account, a tue spese. Invia il link solo a persone di cui ti fidi, perché è la chiave dei messaggi della stanza. Viene condivisa solo questa chat, le altre restano private. Mentre sei in un'altra chat, gli ospiti non possono scrivere. Chiudi la stanza quando hai finito.",
       "IMG_MENU_ALT": "Il menu delle azioni della chat, con Stanza multigiocatore sotto Estensioni.",
       "IMG_HOST_PANEL_ALT": "Il pannello dell'host: il link di invito e un ospite in attesa con i pulsanti Ammetti e Rifiuta.",
       "IMG_JOIN_ALT": "La schermata di ingresso per l'ospite, che chiede un nome visualizzato.",

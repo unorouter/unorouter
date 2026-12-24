@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import {
   broadcastDelta,
   broadcastMessage,
-  isHosting,
+  isHostingConversation,
   onRunStateChange,
   roomText,
   speakerName,
@@ -19,6 +19,7 @@ import {
 export function useRoomBroadcast(
   messages: ChatUIMessage[],
   isRunning: boolean,
+  getConvId: () => string | null,
 ) {
   const sentText = useRef(new Map<string, string>());
   const wasRunning = useRef(false);
@@ -27,7 +28,7 @@ export function useRoomBroadcast(
   const deltaCount = useRef(new Map<string, number>());
 
   useEffect(() => {
-    if (!isHosting()) {
+    if (!isHostingConversation(getConvId())) {
       if (sentText.current.size) sentText.current.clear();
       return;
     }
@@ -60,7 +61,7 @@ export function useRoomBroadcast(
   }, [messages]);
 
   useEffect(() => {
-    if (!isHosting()) return;
+    if (!isHostingConversation(getConvId())) return;
     onRunStateChange(isRunning);
     if (wasRunning.current && !isRunning) {
       const last = messages.at(-1);

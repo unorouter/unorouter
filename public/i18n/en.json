@@ -6418,7 +6418,7 @@
       "H_HOST": "Hosting a room",
       "P_HOST_1": "Start a chat and send at least one message, since a room shares an existing conversation. Then pick Extensions, then Multiplayer room from the actions menu, and press Open room. You get an invite link to send to whoever should join.",
       "P_HOST_2": "Everyone who joins through the link shows up in the panel with their chosen name, and nobody can write in the chat until you press Admit. You can remove a guest at any time.",
-      "P_HOST_3": "Replies are generated on your account, at your cost. Only send the link to people you trust, since it is the key to the room's messages. Stay in this chat while the room is open, because messages from another chat opened in the same tab can reach the guests too. Close the room when you are done.",
+      "P_HOST_3": "Replies are generated on your account, at your cost. Only send the link to people you trust, since it is the key to the room's messages. Only this chat is shared, your other chats stay private. While you are in another chat, guests cannot take a turn. Close the room when you are done.",
       "IMG_MENU_ALT": "The chat actions menu, with Multiplayer room under Extensions.",
       "IMG_HOST_PANEL_ALT": "The host panel: the invite link, and a guest waiting with Admit and Decline buttons.",
       "IMG_JOIN_ALT": "The guest join screen, asking for a display name.",

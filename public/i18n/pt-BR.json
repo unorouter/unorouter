@@ -6378,7 +6378,7 @@
       "H_HOST": "Abrir uma sala",
       "P_HOST_1": "Comece uma conversa e envie pelo menos uma mensagem, porque a sala compartilha uma conversa existente. Depois escolha Extensões e então Sala multijogador no menu de ações, e clique em Abrir sala. Você recebe um link de convite para mandar para quem quiser participar.",
       "P_HOST_2": "Quem entra pelo link aparece no painel com o nome escolhido, e ninguém consegue escrever no chat até você clicar em Admitir. Você pode remover um convidado a qualquer momento.",
-      "P_HOST_3": "As respostas são geradas na sua conta, às suas custas. Envie o link apenas para pessoas em quem você confia, porque ele é a chave das mensagens da sala. Fique neste chat enquanto a sala estiver aberta, porque mensagens de outro chat aberto na mesma aba também podem chegar aos convidados. Feche a sala quando terminar.",
+      "P_HOST_3": "As respostas são geradas na sua conta, às suas custas. Envie o link apenas para pessoas em quem você confia, porque ele é a chave das mensagens da sala. Só este chat é compartilhado, seus outros chats continuam privados. Enquanto você estiver em outro chat, os convidados não podem escrever. Feche a sala quando terminar.",
       "IMG_MENU_ALT": "O menu de ações do chat, com Sala multijogador dentro de Extensões.",
       "IMG_HOST_PANEL_ALT": "O painel do anfitrião: o link de convite e um convidado aguardando com os botões Admitir e Recusar.",
       "IMG_JOIN_ALT": "A tela de entrada do convidado, pedindo um nome de exibição.",

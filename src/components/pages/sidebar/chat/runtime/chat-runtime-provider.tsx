@@ -217,7 +217,11 @@ function ChatRuntimeHook() {
       const lastMessage = messagesRef.current.at(-1);
       const persist = history.persistRef.current;
       if (persist && lastMessage?.role === "user") {
-        const reply: ChatUIMessage = { id: uid(), role: "assistant", parts: [] };
+        const reply: ChatUIMessage = {
+          id: uid(),
+          role: "assistant",
+          parts: [],
+        };
         void persist(reply, lastMessage.id).catch((err: unknown) =>
           logChatDebug("history.error_turn_persist_error", {
             error: String(err).slice(0, 200),
@@ -357,6 +361,8 @@ function ChatRuntimeHook() {
   useRoomBroadcast(
     chat.messages,
     chat.status === "submitted" || chat.status === "streaming",
+    // A hidden draft has no id of its own and must not borrow the open chat's.
+    () => remoteId ?? (isMain ? chatStore.get(convIdAtom) : null),
   );
 
   return useAISDKRuntime(wrappedChat, {

@@ -56,7 +56,8 @@ export function Chat(props: ChatProps) {
       if (!threadId || props.convId) return;
     }
     const url = threadId ? `/${locale}/chat/${threadId}` : `/${locale}/chat`;
-    window.history.replaceState(null, "", url);
+    // The transfer dialog loads later and still has to read its code from the hash.
+    window.history.replaceState(null, "", url + window.location.hash);
   }, [threadId, locale, props.convId]);
 
   useEffect(() => {

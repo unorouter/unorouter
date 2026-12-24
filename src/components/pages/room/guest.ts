@@ -39,6 +39,12 @@ function send(msg: GuestToHost) {
   socket?.send(msg);
 }
 
+// A removed or refused guest must stop receiving the room.
+function disconnect() {
+  socket?.close();
+  socket = null;
+}
+
 export function submitTurn(text: string) {
   const trimmed = text.trim().slice(0, MAX_TURN_CHARS);
   if (!trimmed) return;
@@ -81,6 +87,7 @@ export async function joinRoom(roomId: string, rawName: string): Promise<void> {
         case "rejected":
           roomStore.set(guestErrorAtom, msg.reason);
           roomStore.set(guestStatusAtom, "rejected");
+          disconnect();
           logChatDebug("room.guest_rejected", { reason: msg.reason });
           break;
         case "message-appended":
@@ -121,6 +128,7 @@ export async function joinRoom(roomId: string, rawName: string): Promise<void> {
         case "closed":
           roomStore.set(guestErrorAtom, null);
           roomStore.set(guestStatusAtom, "closed");
+          disconnect();
           logChatDebug("room.guest_closed", {});
           break;
       }

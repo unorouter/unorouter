@@ -6326,7 +6326,7 @@
       "H_HOST": "Oda açmak",
       "P_HOST_1": "Önce bir sohbet başlatıp en az bir mesaj gönderin, çünkü oda var olan bir konuşmayı paylaşır. Sonra işlemler menüsünden Uzantılar ve ardından Çok oyunculu oda'yı seçin, sonra Odayı aç'a basın. Katılmasını istediğiniz kişilere göndereceğiniz bir davet bağlantısı alırsınız.",
       "P_HOST_2": "Bağlantıyla katılan herkes seçtiği adla panelde görünür ve siz \"Kabul et\" düğmesine basana kadar kimse sohbete yazamaz. Misafirleri istediğiniz zaman çıkarabilirsiniz.",
-      "P_HOST_3": "Yanıtlar sizin hesabınızda, sizin masrafınızla üretilir. Bağlantıyı yalnızca güvendiğiniz kişilere gönderin, çünkü odadaki mesajların anahtarı odur. Oda açıkken bu sohbette kalın, çünkü aynı sekmede açılan başka bir sohbetin mesajları da misafirlere ulaşabilir. İşiniz bitince odayı kapatın.",
+      "P_HOST_3": "Yanıtlar sizin hesabınızda, sizin masrafınızla üretilir. Bağlantıyı yalnızca güvendiğiniz kişilere gönderin, çünkü odadaki mesajların anahtarı odur. Yalnızca bu sohbet paylaşılır, diğer sohbetleriniz gizli kalır. Başka bir sohbetteyken misafirler yazamaz. İşiniz bitince odayı kapatın.",
       "IMG_MENU_ALT": "Sohbetin işlemler menüsü, Çok oyunculu oda Uzantılar altında.",
       "IMG_HOST_PANEL_ALT": "Ev sahibi paneli: davet bağlantısı ve Kabul et ile Reddet düğmeleriyle bekleyen bir misafir.",
       "IMG_JOIN_ALT": "Görünen ad soran misafir katılma ekranı.",
