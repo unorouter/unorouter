@@ -701,7 +701,7 @@ export const FOOTER_BADGES: {
     width: 90,
   },
   {
-    href: "https://www.hiproducty.com",
+    href: "https://www.hiproducty.com/tool/unorouter",
     src: "https://www.hiproducty.com/badge/hiproducty-recommend-light.svg",
     name: "HiProducty",
     width: 120,
@@ -1383,7 +1383,7 @@ export const FOOTER_BADGES: {
     width: 136,
   },
   {
-    href: "https://tooltrim.com/?utm_source=unorouter&utm_medium=badge&utm_campaign=tool_submission",
+    href: "https://tooltrim.com/en/tool/unorouter",
     src: "https://tooltrim.com/tooltrim-badge.svg",
     name: "ToolTrim",
     width: 96,
