@@ -47,6 +47,16 @@ const PUBLIC_READ_TTL: { match: (p: string) => boolean; ttl: number }[] = [
   { match: (p) => p === "/api/blog/stats", ttl: 60 },
 ];
 
+// Elysia answers these itself. Any other code is the thrown error's own (a refused
+// fetch, a Node or Postgres error) and belongs to this process.
+const ELYSIA_CODES = new Set<string | number>([
+  "NOT_FOUND",
+  "PARSE",
+  "VALIDATION",
+  "INVALID_COOKIE_SIGNATURE",
+  "INVALID_FILE_TYPE",
+]);
+
 export const app = new Elysia({ prefix: "/api" })
   .use(
     openapi({
@@ -107,7 +117,7 @@ export const app = new Elysia({ prefix: "/api" })
   })
   // Elysia answers a thrown handler error itself, so Next's onRequestError never sees it.
   .onError(async ({ code, error, request, route, set }) => {
-    if (code !== "UNKNOWN" && code !== "INTERNAL_SERVER_ERROR") return;
+    if (typeof code === "number" || ELYSIA_CODES.has(code)) return;
     // Answers from new-api or the gateway pass through with their own status and
     // are logged where they happened; only failures of this process are recorded.
     if (error instanceof UpstreamError || error instanceof UpstreamImageError)
