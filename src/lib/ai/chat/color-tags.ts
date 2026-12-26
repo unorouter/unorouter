@@ -182,9 +182,14 @@ const COLOR_OPEN_RE = new RegExp(
   `<color\\s*[:=]\\s*["']?(${NAMES}|${HEX})["']?(?:\\s*:\\s*(\\w+))?\\s*>`,
   "gi",
 );
+const FONT_OPEN_RE = new RegExp(
+  `<font\\s[^<>]*?\\bcolor\\s*=\\s*["']?\\s*(${NAMES}|${HEX})\\s*(?:["'][^<>]*|\\s[^<>]*)?>`,
+  "gi",
+);
+const FONT_REST_RE = /<font(?:\s[^<>]*)?>/gi;
 const NAMED_OPEN_RE = new RegExp(`<(${NAMES})(?:\\s*:\\s*(\\w+))?\\s*>`, "gi");
 const BARE_OPEN_RE = new RegExp(`(^|[\\s(])(${NAMES})::(\\w+)\\b`, "gim");
-const CLOSE_RE = new RegExp(`</(?:color|${NAMES})\\s*>`, "gi");
+const CLOSE_RE = new RegExp(`</(?:color|font|${NAMES})\\s*>`, "gi");
 
 function open(color: string, style?: string): string {
   const s =
@@ -200,6 +205,8 @@ export function convertColorTags(chunk: string): string {
     .replace(COLOR_OPEN_RE, (_m, color: string, style?: string) =>
       open(color, style),
     )
+    .replace(FONT_OPEN_RE, (_m, color: string) => open(color))
+    .replace(FONT_REST_RE, "<span>")
     .replace(NAMED_OPEN_RE, (_m, color: string, style?: string) =>
       open(color, style),
     )

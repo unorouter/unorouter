@@ -247,7 +247,7 @@ export const MarkdownText = () => {
     ? { text: messageText, blocks: [] }
     : splitHiddenBlocks(stripThinkForDisplay(messageText));
   const cutRef = useDisplayCutReport(messageText, hidden.text.length);
-  const html = hasAllowedHtml(hidden.text);
+  const html = hasAllowedHtml(convertColorTags(hidden.text));
   // The media counters are global and bump per resolved image; subscribing
   // every message re-parsed N messages x M images of base64 URIs and froze
   // image-heavy threads.

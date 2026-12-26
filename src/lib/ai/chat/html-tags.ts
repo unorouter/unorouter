@@ -33,6 +33,10 @@ const ALLOWED_HTML_TAGS = new Set([
   "span",
 ]);
 
+// Layout wrappers cards put around status boxes. Their styling is never applied,
+// so the tag itself is only noise.
+const DROPPED_HTML_TAGS = new Set(["div", "center"]);
+
 const TAG_RE = /<\/?([a-zA-Z][a-zA-Z0-9-]*)(\s[^<>]*)?\/?>/g;
 
 // Roleplay prose is full of `<gasps>`, which a real HTML parse would swallow.
@@ -40,6 +44,7 @@ const TAG_RE = /<\/?([a-zA-Z][a-zA-Z0-9-]*)(\s[^<>]*)?\/?>/g;
 // listener and throws, which blanks the whole message.
 export function escapeUnknownTags(chunk: string): string {
   return chunk.replace(TAG_RE, (match, name: string, attrs?: string) => {
+    if (DROPPED_HTML_TAGS.has(name.toLowerCase())) return "";
     if (!ALLOWED_HTML_TAGS.has(name.toLowerCase()))
       return `&lt;${match.slice(1)}`;
     if (!attrs) return match;
