@@ -4132,7 +4132,8 @@
       "SAVE": "Sparen",
       "CUSTOM_AMOUNT": "Eigener Betrag",
       "PAY": "Bezahlen",
-      "DIGISTORE_VAT": "Digistore24 schlägt beim Bezahlen die Mehrwertsteuer auf, wo sie anfällt."
+      "DIGISTORE_VAT": "Digistore24 schlägt beim Bezahlen die Mehrwertsteuer auf, wo sie anfällt.",
+      "CARD_NEXT": "Auf der nächsten Seite gibst du Name und Land ein und wählst dann die Zahlungsart. In manchen Ländern kommt dort Steuer dazu."
     },
     "PORTAL": {
       "MANAGE": "Abrechnung verwalten",

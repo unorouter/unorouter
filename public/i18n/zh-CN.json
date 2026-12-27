@@ -4132,7 +4132,8 @@
       "SAVE": "保存",
       "CUSTOM_AMOUNT": "自定义金额",
       "PAY": "支付",
-      "DIGISTORE_VAT": "如适用，Digistore24 会在结账时加收增值税。"
+      "DIGISTORE_VAT": "如适用，Digistore24 会在结账时加收增值税。",
+      "CARD_NEXT": "在下一页填写姓名和国家，然后选择付款方式。部分国家会在那里加收税费。"
     },
     "PORTAL": {
       "MANAGE": "管理账单",

@@ -4132,7 +4132,8 @@
       "SAVE": "Kaydet",
       "CUSTOM_AMOUNT": "Özel tutar",
       "PAY": "Öde",
-      "DIGISTORE_VAT": "Digistore24, geçerli olduğu durumlarda ödeme sırasında KDV ekler."
+      "DIGISTORE_VAT": "Digistore24, geçerli olduğu durumlarda ödeme sırasında KDV ekler.",
+      "CARD_NEXT": "Sonraki sayfada adınızı ve ülkenizi girer, ardından ödeme yöntemini seçersiniz. Bazı ülkelerde orada vergi eklenir."
     },
     "PORTAL": {
       "MANAGE": "Faturalandırmayı yönet",

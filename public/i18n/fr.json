@@ -4132,7 +4132,8 @@
       "SAVE": "Enregistrer",
       "CUSTOM_AMOUNT": "Montant personnalisé",
       "PAY": "Payer",
-      "DIGISTORE_VAT": "Digistore24 ajoute la TVA au paiement lorsqu'elle s'applique."
+      "DIGISTORE_VAT": "Digistore24 ajoute la TVA au paiement lorsqu'elle s'applique.",
+      "CARD_NEXT": "Sur la page suivante, vous indiquez votre nom et votre pays, puis vous choisissez comment payer. Certains pays y ajoutent une taxe."
     },
     "PORTAL": {
       "MANAGE": "Gérer la facturation",

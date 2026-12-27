@@ -4132,7 +4132,8 @@
       "SAVE": "Lưu",
       "CUSTOM_AMOUNT": "Số tiền tùy chỉnh",
       "PAY": "Thanh toán",
-      "DIGISTORE_VAT": "Digistore24 cộng thêm thuế VAT khi thanh toán nếu áp dụng."
+      "DIGISTORE_VAT": "Digistore24 cộng thêm thuế VAT khi thanh toán nếu áp dụng.",
+      "CARD_NEXT": "Ở trang tiếp theo, bạn nhập tên và quốc gia rồi chọn cách thanh toán. Một số quốc gia sẽ cộng thêm thuế ở đó."
     },
     "PORTAL": {
       "MANAGE": "Quản lý thanh toán",

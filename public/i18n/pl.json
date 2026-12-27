@@ -4132,7 +4132,8 @@
       "SAVE": "Zapisz",
       "CUSTOM_AMOUNT": "Własna kwota",
       "PAY": "Zapłać",
-      "DIGISTORE_VAT": "Digistore24 dolicza VAT przy płatności, jeśli ma on zastosowanie."
+      "DIGISTORE_VAT": "Digistore24 dolicza VAT przy płatności, jeśli ma on zastosowanie.",
+      "CARD_NEXT": "Na następnej stronie podajesz imię i nazwisko oraz kraj, a potem wybierasz sposób płatności. W niektórych krajach doliczany jest tam podatek."
     },
     "PORTAL": {
       "MANAGE": "Zarządzaj rozliczeniami",

@@ -4132,7 +4132,8 @@
       "SAVE": "Salva",
       "CUSTOM_AMOUNT": "Importo personalizzato",
       "PAY": "Paga",
-      "DIGISTORE_VAT": "Digistore24 aggiunge l'IVA al pagamento quando è dovuta."
+      "DIGISTORE_VAT": "Digistore24 aggiunge l'IVA al pagamento quando è dovuta.",
+      "CARD_NEXT": "Nella pagina successiva inserisci nome e Paese, poi scegli come pagare. In alcuni Paesi lì si aggiungono le tasse."
     },
     "PORTAL": {
       "MANAGE": "Gestisci fatturazione",

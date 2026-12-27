@@ -4184,7 +4184,8 @@
       "SAVE": "Salvar",
       "CUSTOM_AMOUNT": "Valor personalizado",
       "PAY": "Pagar",
-      "DIGISTORE_VAT": "A Digistore24 acrescenta o imposto sobre valor agregado (IVA) no pagamento, quando aplicável."
+      "DIGISTORE_VAT": "A Digistore24 acrescenta o imposto sobre valor agregado (IVA) no pagamento, quando aplicável.",
+      "CARD_NEXT": "Na próxima página você informa seu nome e país e depois escolhe como pagar. Em alguns países, impostos são somados ali."
     },
     "PORTAL": {
       "MANAGE": "Gerenciar faturamento",

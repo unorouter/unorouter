@@ -227,6 +227,11 @@ export function Pricing() {
                 </button>
               ))}
             </div>
+            {billing.cardRail === "creem" && (
+              <p className="mt-3 text-center text-xs text-muted-foreground">
+                {t("BILLING.TOPUP.CARD_NEXT")}
+              </p>
+            )}
             {billing.paymentMethod === "digistore" &&
               billing.enableDigistore && (
                 <p className="mt-3 text-center font-mono text-[10px] text-muted-foreground">

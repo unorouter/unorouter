@@ -168,6 +168,9 @@ export function TopUpSection() {
               billing.payCreem(cheapestCreemProductId, amount, true)
             }
           />
+          <p className="text-xs text-muted-foreground">
+            {t("BILLING.TOPUP.CARD_NEXT")}
+          </p>
         </div>
       )}
 

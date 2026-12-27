@@ -4224,7 +4224,8 @@
       "SAVE": "Save",
       "CUSTOM_AMOUNT": "Custom amount",
       "PAY": "Pay",
-      "DIGISTORE_VAT": "Digistore24 adds VAT at checkout where it applies."
+      "DIGISTORE_VAT": "Digistore24 adds VAT at checkout where it applies.",
+      "CARD_NEXT": "On the next page you enter your name and country, then choose how to pay. Some countries add tax there."
     },
     "PORTAL": {
       "MANAGE": "Manage billing",

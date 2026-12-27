@@ -4132,7 +4132,8 @@
       "SAVE": "Simpan",
       "CUSTOM_AMOUNT": "Jumlah khusus",
       "PAY": "Bayar",
-      "DIGISTORE_VAT": "Digistore24 menambahkan PPN saat pembayaran jika berlaku."
+      "DIGISTORE_VAT": "Digistore24 menambahkan PPN saat pembayaran jika berlaku.",
+      "CARD_NEXT": "Di halaman berikutnya kamu mengisi nama dan negara, lalu memilih cara bayar. Di beberapa negara, pajak ditambahkan di sana."
     },
     "PORTAL": {
       "MANAGE": "Kelola penagihan",

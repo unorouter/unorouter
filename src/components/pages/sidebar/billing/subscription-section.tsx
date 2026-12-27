@@ -331,6 +331,11 @@ export function SubscriptionSection() {
               );
             })}
           </div>
+          {billing.cardRail === "creem" && (
+            <p className="mt-3 text-xs text-muted-foreground">
+              {t("BILLING.TOPUP.CARD_NEXT")}
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -4132,7 +4132,8 @@
       "SAVE": "저장",
       "CUSTOM_AMOUNT": "직접 입력 금액",
       "PAY": "결제",
-      "DIGISTORE_VAT": "Digistore24는 해당되는 경우 결제 시 부가가치세(VAT)를 추가합니다."
+      "DIGISTORE_VAT": "Digistore24는 해당되는 경우 결제 시 부가가치세(VAT)를 추가합니다.",
+      "CARD_NEXT": "다음 페이지에서 이름과 국가를 입력한 뒤 결제 수단을 선택합니다. 일부 국가에서는 그 단계에서 세금이 추가됩니다."
     },
     "PORTAL": {
       "MANAGE": "결제 관리",
