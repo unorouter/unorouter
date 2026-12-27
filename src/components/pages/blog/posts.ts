@@ -17,6 +17,7 @@ import { PartnerProgramContent } from "@/components/pages/blog/posts/2026-12-18-
 import { BuildSeries001ResultsContent } from "@/components/pages/blog/posts/2026-12-19-build-series-001-results-content";
 import { QronosJoinsPartnersContent } from "@/components/pages/blog/posts/2026-10-23-qronos-joins-partners-content";
 import { CustomProviderImagesVideosContent } from "@/components/pages/blog/posts/2026-11-24-custom-provider-images-videos-content";
+import { BestJanitorAiProxyContent } from "@/components/pages/blog/posts/best-janitor-ai-proxy-content";
 import {
   ChutesFicouPagoContent,
   FreeAiApiContent,
@@ -53,6 +54,7 @@ const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
   "qronos-joins-partners": QronosJoinsPartnersContent,
   "custom-provider-images-videos": CustomProviderImagesVideosContent,
   "sync-engine-story": SyncEngineStoryContent,
+  "best-janitor-ai-proxy": BestJanitorAiProxyContent,
   "free-ai-api": FreeAiApiContent,
   "free-deepseek-api-key": FreeDeepseekApiKeyContent,
   "free-claude-api": FreeClaudeApiContent,
