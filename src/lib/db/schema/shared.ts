@@ -215,6 +215,14 @@ export const requestLogs = sqliteTable(
   ],
 );
 
+export type CardCredits = {
+  creator?: string;
+  creatorNotes?: string;
+  characterVersion?: string;
+  source?: string[];
+  license?: string;
+};
+
 export const characters = sqliteTable(
   "characters",
   {
@@ -241,6 +249,7 @@ export const characters = sqliteTable(
     triggers: text("triggers", { mode: "json" }),
     turnTriggers: text("turn_triggers", { mode: "json" }).$type<string[]>(),
     regexScripts: text("regex_scripts", { mode: "json" }),
+    credits: text("credits", { mode: "json" }).$type<CardCredits>(),
     assets: text("assets", { mode: "json" }).$type<
       { name: string; mediaId: string }[]
     >(),

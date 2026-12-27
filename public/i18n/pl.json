@@ -6164,7 +6164,7 @@
       "P_IMPORT_2": "Karty z SillyTavern, RisuAI i serwisów hubowych działają bez zmian, z wyjątkiem skryptów Tavern Helper. Lorebook zawarty w karcie zapisuje się w sekcji Lorebooki. Na stronie Karty powstaje też wpis, który włącza postać razem z jej lorebookiem.",
       "P_IMPORT_REQUEST": "Brakuje jakiegoś serwisu? Napisz na Discordzie i dołącz link do jednej publicznej postaci albo lorebooka. Tyle wystarczy, aby sprawdzić, czy da się je pobrać.",
       "H_EXPORT": "Eksport",
-      "P_EXPORT_1": "Eksport zawiera pola karty, powitania i tagi. PNG i CHARX zawierają też awatar. Zasoby obrazów zachowuje tylko CHARX. Tło, lorebooki i skrypty nie są dołączane. Dostępne są trzy formaty:",
+      "P_EXPORT_1": "Eksport zawiera pola karty, powitania i tagi. Autor, jego notatki, wersja, źródło i licencja zaimportowanej karty zostają zachowane. PNG i CHARX zawierają też awatar. Zasoby obrazów zachowuje tylko CHARX. Tło, lorebooki i skrypty nie są dołączane. Dostępne są trzy formaty:",
       "TH_FORMAT": "Format",
       "TH_USE": "Do czego",
       "X_PNG": "Uniwersalny format karty. Działa w SillyTavern, RisuAI i większości frontendów.",

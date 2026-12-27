@@ -1,4 +1,6 @@
 import { msg } from "@/lib/config/constants";
+import type { CardCredits } from "@/lib/db/schema/shared";
+import { rec } from "@/lib/utils/base";
 import { parseCard } from "@character-foundry/character-foundry/loader";
 import {
   exportCard,
@@ -22,6 +24,7 @@ type ParsedCharacterCard = {
   systemPrompt?: string;
   postHistoryInstructions?: string;
   tags?: string[];
+  credits: CardCredits | null;
   raw: Record<string, unknown>;
 };
 
@@ -51,6 +54,22 @@ const MIME_TO_EXT: Record<string, string> = {
   "image/jpeg": "jpeg",
   "image/png": "png",
 };
+
+function creditsFromCardData(
+  data: Record<string, unknown>,
+): CardCredits | null {
+  const source = Array.isArray(data.source)
+    ? data.source.filter((s): s is string => typeof s === "string" && !!s)
+    : [];
+  const credits: CardCredits = {
+    creator: NON_EMPTY(data.creator),
+    creatorNotes: NON_EMPTY(data.creator_notes),
+    characterVersion: NON_EMPTY(data.character_version),
+    source: source.length > 0 ? source : undefined,
+    license: NON_EMPTY(rec(rec(data.extensions)?.risuai)?.license),
+  };
+  return Object.values(credits).some(Boolean) ? credits : null;
+}
 
 export async function parseCharacterCardFile(
   file: File,
@@ -88,6 +107,7 @@ export async function parseCharacterCardFile(
     tags: Array.isArray(data.tags)
       ? data.tags.filter((t): t is string => typeof t === "string")
       : undefined,
+    credits: creditsFromCardData({ ...data }),
     raw: { ...parsed.card },
   };
 
@@ -132,6 +152,7 @@ type ExportableRow = {
   systemPrompt: string | null;
   postHistoryInstructions: string | null;
   tags: string[] | null;
+  credits: CardCredits | null;
 };
 
 export function buildCCv3Card(row: ExportableRow) {
@@ -147,9 +168,16 @@ export function buildCCv3Card(row: ExportableRow) {
     alternateGreetings: row.alternateGreetings ?? [],
     groupOnlyGreetings: [],
     tags: row.tags ?? [],
-    extensions: {},
+    creator: row.credits?.creator,
+    creatorNotes: row.credits?.creatorNotes,
+    characterVersion: row.credits?.characterVersion,
+    extensions: row.credits?.license
+      ? { risuai: { license: row.credits.license } }
+      : {},
   };
-  return denormalizeToV3(normalized);
+  const card = denormalizeToV3(normalized);
+  if (row.credits?.source) card.data.source = row.credits.source;
+  return card;
 }
 
 export function exportCharacterCard(
@@ -208,8 +236,8 @@ export function exportCharacterCard(
 const ONE_PIXEL_PNG = new Uint8Array([
   0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49,
   0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06,
-  0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4, 0x89, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x44,
-  0x41, 0x54, 0x78, 0x9c, 0x62, 0x00, 0x01, 0x00, 0x00, 0x05, 0x00, 0x01, 0x0d,
-  0x0a, 0x2d, 0xb4, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42,
-  0x60, 0x82,
+  0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4, 0x89, 0x00, 0x00, 0x00, 0x0b, 0x49, 0x44,
+  0x41, 0x54, 0x78, 0xda, 0x63, 0x60, 0x00, 0x02, 0x00, 0x00, 0x05, 0x00, 0x01,
+  0xe9, 0xfa, 0xdc, 0xd8, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae,
+  0x42, 0x60, 0x82,
 ]);

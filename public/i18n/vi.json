@@ -6164,7 +6164,7 @@
       "P_IMPORT_2": "Thẻ từ SillyTavern, RisuAI và các trang tổng hợp chạy được ngay, trừ các script Tavern Helper. Lorebook nằm trong thẻ được lưu ở mục Lorebook. Trang Thẻ cũng có thêm một mục để trang bị nhân vật cùng lorebook của nó.",
       "P_IMPORT_REQUEST": "Thiếu một trang nào đó? Hãy hỏi trên Discord kèm liên kết tới một nhân vật hoặc sổ tri thức công khai ở đó. Chỉ cần vậy là đủ để kiểm tra xem có tải về được không.",
       "H_EXPORT": "Xuất",
-      "P_EXPORT_1": "Tệp xuất chứa các trường của thẻ, lời chào và nhãn. PNG và CHARX còn mang theo ảnh đại diện. Chỉ CHARX giữ lại tài nguyên hình ảnh. Ảnh nền, lorebook và kịch bản không được kèm theo. Có ba định dạng:",
+      "P_EXPORT_1": "Tệp xuất chứa các trường của thẻ, lời chào và nhãn. Tác giả, ghi chú của tác giả, phiên bản, nguồn và giấy phép của thẻ đã nhập được giữ lại. PNG và CHARX còn mang theo ảnh đại diện. Chỉ CHARX giữ lại tài nguyên hình ảnh. Ảnh nền, lorebook và kịch bản không được kèm theo. Có ba định dạng:",
       "TH_FORMAT": "Định dạng",
       "TH_USE": "Dùng cho",
       "X_PNG": "Định dạng thẻ phổ biến. Chạy được trên SillyTavern, RisuAI và hầu hết các giao diện.",

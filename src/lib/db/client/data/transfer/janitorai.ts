@@ -401,6 +401,7 @@ async function writeCharacter(character: JaiCharacter): Promise<string | null> {
     postHistoryInstructions: null,
     defaultReasoningEffort: null,
     tags: card.tags?.length ? card.tags : null,
+    credits: card.creator ? { creator: card.creator } : null,
     triggers: null,
     alwaysActive: true,
     matchWholeWords: false,

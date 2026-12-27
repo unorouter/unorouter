@@ -6164,7 +6164,7 @@
       "P_IMPORT_2": "SillyTavern, RisuAI ve hub sitelerinden gelen kartlar olduğu gibi çalışır, yalnızca Tavern Helper betikleri çalışmaz. Kartın içindeki lorebook, Lorebookler altına kaydedilir. Kartlar sayfasına da karakteri ve lorebookunu birlikte donatan bir kayıt eklenir.",
       "P_IMPORT_REQUEST": "Bir site eksik mi? Discord'da oradaki bir herkese açık karakterin veya lorebookun bağlantısıyla sorun. Çekilip çekilemeyeceğini kontrol etmek için gereken budur.",
       "H_EXPORT": "Dışa aktarma",
-      "P_EXPORT_1": "Dışa aktarım kart alanlarını, karşılamaları ve etiketleri içerir. PNG ve CHARX avatarı da taşır. Görsel varlıkları yalnızca CHARX korur. Arka plan, lorebooklar ve betikler dahil değildir. Üç biçim vardır:",
+      "P_EXPORT_1": "Dışa aktarım kart alanlarını, karşılamaları ve etiketleri içerir. İçe aktarılan kartın yazarı, yazar notları, sürümü, kaynağı ve lisansı korunur. PNG ve CHARX avatarı da taşır. Görsel varlıkları yalnızca CHARX korur. Arka plan, lorebooklar ve betikler dahil değildir. Üç biçim vardır:",
       "TH_FORMAT": "Biçim",
       "TH_USE": "Ne için",
       "X_PNG": "Evrensel kart biçimi. SillyTavern, RisuAI ve çoğu arayüzde çalışır.",

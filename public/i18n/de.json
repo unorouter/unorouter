@@ -6164,7 +6164,7 @@
       "P_IMPORT_2": "Karten aus SillyTavern, RisuAI und von Hub-Seiten funktionieren unverändert, nur Skripte von Tavern Helper laufen nicht. Ein Lorebook in der Karte wird unter Lorebücher gespeichert. Auf der Seite Karten entsteht außerdem ein Eintrag, der Charakter und Lorebook zusammen ausrüstet.",
       "P_IMPORT_REQUEST": "Eine Seite fehlt? Auf Discord fragen und einen Link zu einem öffentlichen Charakter oder Lorebook dort mitschicken. Mehr braucht es nicht, um zu prüfen, ob sich das abrufen lässt.",
       "H_EXPORT": "Export",
-      "P_EXPORT_1": "Ein Export enthält die Kartenfelder, Begrüßungen und Tags. PNG und CHARX enthalten auch den Avatar. Die Bild-Assets behält nur CHARX. Hintergrund, Lorebooks und Skripte sind nicht dabei. Es gibt drei Formate:",
+      "P_EXPORT_1": "Ein Export enthält die Kartenfelder, Begrüßungen und Tags. Autor, Notizen des Autors, Version, Quelle und Lizenz einer importierten Karte bleiben erhalten. PNG und CHARX enthalten auch den Avatar. Die Bild-Assets behält nur CHARX. Hintergrund, Lorebooks und Skripte sind nicht dabei. Es gibt drei Formate:",
       "TH_FORMAT": "Format",
       "TH_USE": "Geeignet für",
       "X_PNG": "Das universelle Kartenformat. Funktioniert in SillyTavern, RisuAI und den meisten Frontends.",

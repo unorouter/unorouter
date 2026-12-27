@@ -117,6 +117,7 @@ async function persistCharacterSetupFromFile(
     postHistoryInstructions: card.postHistoryInstructions ?? null,
     defaultReasoningEffort: null,
     tags: card.tags ?? null,
+    credits: card.credits,
     regexScripts: regexScripts.length > 0 ? regexScripts : null,
     triggers: Array.isArray(risuTriggers) ? risuTriggers : null,
     alwaysActive: true,

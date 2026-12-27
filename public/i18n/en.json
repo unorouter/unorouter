@@ -6256,7 +6256,7 @@
       "P_IMPORT_2": "Cards from SillyTavern, RisuAI and hub sites work as-is, except for Tavern Helper scripts. A lorebook inside the card is saved under Lorebooks. The Cards page also gets an entry that equips the character and its lorebook together.",
       "P_IMPORT_REQUEST": "Missing a site? Ask on Discord with a link to one public character or lorebook there. That is what is needed to check whether it can be fetched.",
       "H_EXPORT": "Export",
-      "P_EXPORT_1": "An export holds the card fields, greetings and tags. PNG and CHARX also carry the avatar. Only CHARX keeps the image assets. The background, lorebooks and scripts are not included. Three formats are available:",
+      "P_EXPORT_1": "An export holds the card fields, greetings and tags. The author, creator notes, version, source and license of an imported card are kept. PNG and CHARX also carry the avatar. Only CHARX keeps the image assets. The background, lorebooks and scripts are not included. Three formats are available:",
       "TH_FORMAT": "Format",
       "TH_USE": "Use it for",
       "X_PNG": "The universal card format. Works in SillyTavern, RisuAI, and most frontends.",

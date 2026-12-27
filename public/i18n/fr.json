@@ -6164,7 +6164,7 @@
       "P_IMPORT_2": "Les cartes de SillyTavern, RisuAI et des sites de partage fonctionnent telles quelles, sauf les scripts Tavern Helper. Un lorebook contenu dans la carte est enregistré sous Lorebooks. La page Cartes reçoit aussi une entrée qui équipe le personnage et son lorebook ensemble.",
       "P_IMPORT_REQUEST": "Un site manque ? Demandez sur Discord avec le lien d'un personnage ou d'un lorebook public de ce site. C'est ce qu'il faut pour vérifier s'il peut être récupéré.",
       "H_EXPORT": "Export",
-      "P_EXPORT_1": "Un export contient les champs de la carte, les salutations et les tags. PNG et CHARX emportent aussi l'avatar. Seul CHARX conserve les ressources d'image. L'arrière-plan, les lorebooks et les scripts ne sont pas inclus. Trois formats sont disponibles :",
+      "P_EXPORT_1": "Un export contient les champs de la carte, les salutations et les tags. L'auteur, ses notes, la version, la source et la licence d'une carte importée sont conservés. PNG et CHARX emportent aussi l'avatar. Seul CHARX conserve les ressources d'image. L'arrière-plan, les lorebooks et les scripts ne sont pas inclus. Trois formats sont disponibles :",
       "TH_FORMAT": "Format",
       "TH_USE": "Utile pour",
       "X_PNG": "Le format de carte universel. Fonctionne dans SillyTavern, RisuAI et la plupart des interfaces.",

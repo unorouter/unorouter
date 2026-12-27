@@ -218,6 +218,13 @@
       "when": 1797622716433,
       "tag": "0030_powerful_franklin_richards",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "6",
+      "when": 1798348015684,
+      "tag": "0031_character_credits",
+      "breakpoints": true
     }
   ]
 }

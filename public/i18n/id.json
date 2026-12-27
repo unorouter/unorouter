@@ -6164,7 +6164,7 @@
       "P_IMPORT_2": "Kartu dari SillyTavern, RisuAI, dan situs hub berfungsi apa adanya, kecuali skrip Tavern Helper. Lorebook di dalam kartu disimpan di bagian Lorebook. Halaman Kartu juga mendapat entri yang memasang karakter beserta lorebook-nya sekaligus.",
       "P_IMPORT_REQUEST": "Situsnya belum ada? Tanyakan di Discord dengan tautan ke satu karakter atau lorebook publik di sana. Itulah yang dibutuhkan untuk memeriksa apakah datanya bisa diambil.",
       "H_EXPORT": "Ekspor",
-      "P_EXPORT_1": "Hasil ekspor berisi bidang kartu, sapaan, dan tag. PNG dan CHARX juga membawa avatar. Hanya CHARX yang menyimpan aset gambar. Latar belakang, lorebook, dan skrip tidak disertakan. Tersedia tiga format:",
+      "P_EXPORT_1": "Hasil ekspor berisi bidang kartu, sapaan, dan tag. Pembuat, catatan pembuat, versi, sumber, dan lisensi kartu yang diimpor tetap tersimpan. PNG dan CHARX juga membawa avatar. Hanya CHARX yang menyimpan aset gambar. Latar belakang, lorebook, dan skrip tidak disertakan. Tersedia tiga format:",
       "TH_FORMAT": "Format",
       "TH_USE": "Untuk",
       "X_PNG": "Format kartu universal. Berfungsi di SillyTavern, RisuAI, dan sebagian besar front-end.",
