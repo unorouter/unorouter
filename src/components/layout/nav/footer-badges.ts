@@ -836,7 +836,7 @@ export const FOOTER_BADGES: {
     width: 90,
   },
   {
-    href: "https://launchleague.xyz/?product=unorouter",
+    href: "https://launchleague.xyz/product/unorouter",
     src: "https://cdn.launchleague.xyz/site-images/badges/badge-light.svg",
     name: "launchleague.xyz",
     width: 109,
