@@ -1,7 +1,10 @@
 "use client";
 
 import type { StatusType } from "@/components/ui/status/status.types";
-import { useStatusPage as useStatusPageQuery } from "@/hooks/models/model-status-hook";
+import {
+  useStatusComponents,
+  useStatusPage as useStatusPageQuery,
+} from "@/hooks/models/model-status-hook";
 import type { StatusBucket } from "@/lib/types";
 import { usePricingVendorsQuery } from "@/hooks/models/pricing-hook";
 import {
@@ -67,6 +70,7 @@ export function useStatusFilter() {
   const hours = BUCKET_OPTIONS.find((o) => o.value === bucket)?.hours ?? 24;
   const q = useStatusPageQuery(bucket, hours);
   const data = q.data;
+  const componentsQuery = useStatusComponents();
   const pricing = usePricingVendorsQuery();
 
   const [search, setSearch] = useState("");
@@ -94,7 +98,10 @@ export function useStatusFilter() {
     setBucket("1m");
   };
 
-  const components: StatusComponent[] = data?.components ?? [];
+  // The page query only runs in the browser; without the prefetched components
+  // the server HTML says "no models match" and Google files a soft 404.
+  const components: StatusComponent[] =
+    data?.components ?? componentsQuery.data ?? [];
   const bars = data?.bars ?? {};
   const modelVendors = pricing.data?.model_vendors ?? [];
 
