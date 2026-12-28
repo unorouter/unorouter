@@ -70,6 +70,7 @@ const FLAGS_OFF = {
   geminiBlockOff: false,
   disableCaching: false,
   keepReasoning: false,
+  keepReasoningTurns: null,
   keepSystemRoles: false,
   providers: null,
   promptTemplate: null,

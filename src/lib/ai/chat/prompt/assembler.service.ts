@@ -73,6 +73,7 @@ export type AssembledSystem = {
     geminiBlockOff: boolean;
     disableCaching: boolean;
     keepReasoning: boolean;
+    keepReasoningTurns: number | null;
     keepSystemRoles: boolean;
   };
 };
@@ -175,6 +176,7 @@ function baseAssembled(system: string | undefined): AssembledSystem {
       geminiBlockOff: false,
       disableCaching: false,
       keepReasoning: false,
+      keepReasoningTurns: null,
       keepSystemRoles: false,
     },
   };
@@ -504,6 +506,7 @@ export async function assembleForStream(
       geminiBlockOff: preset?.geminiBlockOff ?? false,
       disableCaching: preset?.disableCaching ?? false,
       keepReasoning: preset?.keepReasoning ?? false,
+      keepReasoningTurns: preset?.keepReasoningTurns ?? null,
       keepSystemRoles: preset?.keepSystemRoles ?? false,
     },
   };

@@ -499,6 +499,17 @@ export function PresetForm(props: Props) {
                 label={t("RP.PRESET_KEEP_REASONING")}
                 hint={t("RP.PRESET_KEEP_REASONING_HINT")}
               />
+              {form.watch("keepReasoning") && (
+                <MyFormInput
+                  control={form.control}
+                  name="keepReasoningTurns"
+                  schema={samplingPresetFormSchema}
+                  label={t("RP.PRESET_KEEP_REASONING_TURNS")}
+                  type="number"
+                  placeholder={t("RP.PRESET_KEEP_REASONING_TURNS_ALL")}
+                  description={t("RP.PRESET_KEEP_REASONING_TURNS_HINT")}
+                />
+              )}
               <MyFormSwitch
                 control={form.control}
                 name="keepSystemRoles"

@@ -224,6 +224,7 @@ export const samplingPresetFormSchema = t.Object({
   geminiBlockOff: t.Boolean({ default: false }),
   disableCaching: t.Boolean({ default: false }),
   keepReasoning: t.Boolean({ default: false }),
+  keepReasoningTurns: nullableNumber(1, 1000),
   keepSystemRoles: t.Boolean({ default: false }),
   regexScriptsJson: t.String({ default: "", maxLength: MAX_DESC_LEN }),
   triggersJson: t.String({ default: "", maxLength: MAX_DESC_LEN }),

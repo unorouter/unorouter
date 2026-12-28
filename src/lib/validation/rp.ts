@@ -73,6 +73,7 @@ export const samplingPresetBody = t.Object({
   geminiBlockOff: t.Boolean({ default: false }),
   disableCaching: t.Boolean({ default: false }),
   keepReasoning: t.Boolean({ default: false }),
+  keepReasoningTurns: nullable(t.Integer({ minimum: 1, maximum: 1000 })),
   keepSystemRoles: t.Boolean({ default: false }),
   utilityPrompt: nullable(t.String({ maxLength: MAX_DESC_LEN })),
   utilityPrefill: nullable(t.String({ maxLength: MAX_DESC_LEN })),

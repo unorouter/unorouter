@@ -419,6 +419,8 @@ export const samplingPresets = sqliteTable(
     keepReasoning: integer("keep_reasoning", { mode: "boolean" })
       .notNull()
       .default(false),
+    // Null keeps the thinking of every earlier reply.
+    keepReasoningTurns: integer("keep_reasoning_turns"),
     keepSystemRoles: integer("keep_system_roles", { mode: "boolean" })
       .notNull()
       .default(false),

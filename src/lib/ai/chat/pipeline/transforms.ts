@@ -181,13 +181,19 @@ export function dropFailedAssistantTurns(
 export function stripReasoningParts(
   messages: StreamMessages,
   keepReasoning = false,
+  keepTurns: number | null = null,
 ): StreamMessages {
+  // Only the newest `keepTurns` replies keep their thinking.
+  const replies = messages.filter((m) => m.role === "assistant");
+  const kept = new Set(
+    keepReasoning ? replies.slice(keepTurns ? -keepTurns : 0) : [],
+  );
   return messages.map((m) => {
     let changed = false;
     const parts = m.parts
       .filter((p) => {
         if (
-          (p.type === "reasoning" && !keepReasoning) ||
+          (p.type === "reasoning" && !kept.has(m)) ||
           p.type === "data-error"
         ) {
           changed = true;

@@ -78,6 +78,7 @@ export async function transformRoles(
   processedMessages = stripReasoningParts(
     processedMessages,
     assembled.flags.keepReasoning,
+    assembled.flags.keepReasoningTurns,
   );
   if (noSystemRole) processedMessages = stripSystemRole(processedMessages);
   if (!keepSystem) processedMessages = demoteLateSystem(processedMessages);

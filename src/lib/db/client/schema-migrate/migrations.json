@@ -127,6 +127,10 @@
     {
       "tag": "0031_character_credits",
       "sql": "ALTER TABLE `characters` ADD `credits` text;"
+    },
+    {
+      "tag": "0032_clammy_sunset_bain",
+      "sql": "ALTER TABLE `sampling_presets` ADD `keep_reasoning_turns` integer;"
     }
   ]
 }
