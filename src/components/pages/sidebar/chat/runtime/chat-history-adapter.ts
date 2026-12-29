@@ -49,6 +49,7 @@ import type { ChatMessageMetadata } from "@/lib/types";
 import { parseStringMap, uid } from "@/lib/utils/base";
 import { dayjs } from "@/lib/utils/format/date";
 import {
+  assistantRuntimeAtom,
   chatModelAtom,
   chatRunningAtom,
   chatStore,
@@ -637,13 +638,20 @@ export function createChatHistoryAdapter(
             // the turn's own messages must ride along or the user's message
             // vanishes and the reply lands as a sibling of its stored row.
             const thread = getThreadRuntime()?.getState();
-            const allMessages = thread?.isRunning
-              ? withLiveTurn<TMessage>(id, stored, thread.messages, (m) =>
-                  toEncoded(
-                    formatAdapter.encode({ message: m, parentId: null }),
-                  ),
-                )
-              : stored;
+            // The running thread can be another chat that is still streaming
+            // while this one opens, and its turn must not land here.
+            const mainRemoteId = chatStore
+              .get(assistantRuntimeAtom)
+              ?.threads.mainItem.getState().remoteId;
+            const ownTurn = !mainRemoteId || mainRemoteId === id;
+            const allMessages =
+              thread?.isRunning && ownTurn
+                ? withLiveTurn<TMessage>(id, stored, thread.messages, (m) =>
+                    toEncoded(
+                      formatAdapter.encode({ message: m, parentId: null }),
+                    ),
+                  )
+                : stored;
             logChatDebug("history.load", {
               convId: id,
               convIdAtom: chatStore.get(convIdAtom),

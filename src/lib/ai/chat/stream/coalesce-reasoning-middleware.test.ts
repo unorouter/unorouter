@@ -97,6 +97,20 @@ describe("chat reasoning stream", () => {
     expect(r.parts).toEqual(THOUGHT_THEN_ANSWER);
   });
 
+  test("a thought fragment after the reply stays in the reply", async () => {
+    const r = await run([
+      { reasoning_content: "abcdef" },
+      { content: "the reply, cl" },
+      { reasoning_content: "ear" },
+      { content: "." },
+    ]);
+    expect(r.errors).toEqual([]);
+    expect(r.parts).toEqual([
+      ["reasoning", "abcdef"],
+      ["text", "the reply, clear."],
+    ]);
+  });
+
   test("blank content deltas do not split a thought", async () => {
     const r = await run([
       { reasoning_content: "abc", content: "" },

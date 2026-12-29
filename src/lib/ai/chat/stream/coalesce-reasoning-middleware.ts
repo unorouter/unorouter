@@ -44,6 +44,7 @@ function coalesceReasoningMiddleware(): LanguageModelMiddleware {
       let count = 0;
       let endMetadata: StreamChunk | null = null;
       const startedText = new Set<string>();
+      let lastText: string | null = null;
 
       const close = (
         controller: TransformStreamDefaultController<StreamChunk>,
@@ -58,14 +59,40 @@ function coalesceReasoningMiddleware(): LanguageModelMiddleware {
         endMetadata = null;
       };
 
+      // Held until something else ends the text, so a late thought folded
+      // back in continues the same part.
+      const endTexts = (
+        controller: TransformStreamDefaultController<StreamChunk>,
+      ) => {
+        for (const id of startedText)
+          controller.enqueue({ type: "text-end", id });
+        startedText.clear();
+      };
+
       const transformed = stream.pipeThrough(
         new TransformStream<StreamChunk, StreamChunk>({
           transform(chunk, controller) {
             switch (chunk.type) {
               case "reasoning-start":
               case "reasoning-delta":
+                // A thought fragment after the reply started split it into a
+                // second reasoning block with the last word under it (Gemini).
+                if (lastText !== null && chunk.id.startsWith(NATIVE)) {
+                  if (chunk.type !== "reasoning-delta" || !chunk.delta) return;
+                  if (!startedText.has(lastText)) {
+                    startedText.add(lastText);
+                    controller.enqueue({ type: "text-start", id: lastText });
+                  }
+                  controller.enqueue({
+                    type: "text-delta",
+                    id: lastText,
+                    delta: chunk.delta,
+                  });
+                  return;
+                }
                 if (open !== null && chunk.id.startsWith(NATIVE) !== native)
                   return;
+                endTexts(controller);
                 if (open === null) {
                   native = chunk.id.startsWith(NATIVE);
                   open = `coalesced-reasoning-${count++}`;
@@ -75,7 +102,8 @@ function coalesceReasoningMiddleware(): LanguageModelMiddleware {
                   controller.enqueue({ ...chunk, id: open });
                 return;
               case "reasoning-end":
-                endMetadata = chunk;
+                if (lastText === null || !chunk.id.startsWith(NATIVE))
+                  endMetadata = chunk;
                 return;
               case "text-start":
                 return;
@@ -86,18 +114,25 @@ function coalesceReasoningMiddleware(): LanguageModelMiddleware {
                   startedText.add(chunk.id);
                   controller.enqueue({ type: "text-start", id: chunk.id });
                 }
+                if (chunk.delta.trim()) lastText = chunk.id;
                 controller.enqueue(chunk);
                 return;
               case "text-end":
-                if (startedText.delete(chunk.id)) controller.enqueue(chunk);
                 return;
               default:
                 close(controller);
+                endTexts(controller);
+                if (
+                  chunk.type === "tool-call" ||
+                  chunk.type === "tool-input-start"
+                )
+                  lastText = null;
                 controller.enqueue(chunk);
             }
           },
           flush(controller) {
             close(controller);
+            endTexts(controller);
           },
         }),
       );

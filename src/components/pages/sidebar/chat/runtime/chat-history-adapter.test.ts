@@ -36,6 +36,7 @@ function loadWith(stored: ApiMessage[]) {
 // What the runtime holds mid send: settled turns carry the raw useChat message.
 function liveThread(
   turns: { id: string; role: string; text: string; settled: boolean }[],
+  remoteId: string | undefined = CONV,
 ) {
   const messages = turns.map((t) => {
     const tm = {
@@ -52,6 +53,7 @@ function liveThread(
   });
   chatStore.set(assistantRuntimeAtom, {
     thread: { getState: () => ({ isRunning: true, messages }) },
+    threads: { mainItem: { getState: () => ({ remoteId }) } },
   });
 }
 
@@ -90,5 +92,19 @@ describe("history load", () => {
       ["greeting", null],
       ["user", "greeting"],
     ]);
+  });
+
+  test("a load while another chat streams keeps that chat's turn out", async () => {
+    liveThread(
+      [
+        { id: "other-user", role: "user", text: "hi", settled: true },
+        { id: "other-reply", role: "assistant", text: "yo", settled: true },
+      ],
+      "conv-2",
+    );
+    const repo = await loadWith([
+      row("greeting", null, "assistant", "hello", 0),
+    ]);
+    expect(repo?.messages.map((m) => m.message.id)).toEqual(["greeting"]);
   });
 });

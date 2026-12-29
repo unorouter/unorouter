@@ -246,7 +246,11 @@ export const MarkdownText = () => {
   const hidden = fromUser
     ? { text: messageText, blocks: [] }
     : splitHiddenBlocks(stripThinkForDisplay(messageText));
-  const cutRef = useDisplayCutReport(messageText, hidden.text.length);
+  // Each text part renders separately, so it is measured against its own text.
+  const partText = useAuiState((s) =>
+    s.part.type === "text" ? s.part.text : "",
+  );
+  const cutRef = useDisplayCutReport(partText, displayText(partText).length);
   const html = hasAllowedHtml(convertColorTags(hidden.text));
   // The media counters are global and bump per resolved image; subscribing
   // every message re-parsed N messages x M images of base64 URIs and froze
