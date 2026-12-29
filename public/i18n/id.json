@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, other {# karakter}}",
-      "LOREBOOKS": "{count, plural, other {# lorebook}}"
+      "LOREBOOKS": "{count, plural, other {# lorebook}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} lorebook",
+      "LOREBOOKS_HINT": "Matikan lorebook hanya untuk chat ini. Lorebook yang tersimpan tetap sama."
     },
     "TRIGGER_ALERT_SELECT_DESC": "Pilih salah satu opsi untuk melanjutkan",
     "TRIGGER_ALERT_OK": "OK",

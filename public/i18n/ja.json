@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, other {# キャラクター}}",
-      "LOREBOOKS": "{count, plural, other {# ロアブック}}"
+      "LOREBOOKS": "{count, plural, other {# ロアブック}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} ロアブック",
+      "LOREBOOKS_HINT": "このチャットだけでロアブックをオフにします。保存したロアブックはそのままです。"
     },
     "TRIGGER_ALERT_SELECT_DESC": "続行するにはオプションを選択してください",
     "TRIGGER_ALERT_OK": "OK",

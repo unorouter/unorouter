@@ -516,7 +516,11 @@ export async function replaceLocalConversationBindings(
       isActive?: boolean;
       overrides?: unknown;
     }>;
-    conversationLorebooks?: Array<{ lorebookId: string; orderIndex?: number }>;
+    conversationLorebooks?: Array<{
+      lorebookId: string;
+      orderIndex?: number;
+      isActive?: boolean;
+    }>;
   },
 ) {
   const local = await requireLocalDb();
@@ -561,6 +565,18 @@ export async function replaceLocalConversationBindings(
           .where(inArray(lorebooks.id, wantedLbIds))
       : [];
     const knownLbIds = new Set(knownLbs.map((row) => row.id));
+    // A rewrite that names only ids keeps each lorebook's in-chat switch.
+    const wasActive = new Map(
+      (
+        await local.db
+          .select({
+            id: conversationLorebooks.lorebookId,
+            isActive: conversationLorebooks.isActive,
+          })
+          .from(conversationLorebooks)
+          .where(eq(conversationLorebooks.convId, convId))
+      ).map((row) => [row.id, row.isActive]),
+    );
     await replaceChildRows(
       local.db,
       conversationLorebooks,
@@ -573,9 +589,27 @@ export async function replaceLocalConversationBindings(
         convId,
         lorebookId: row.lorebookId,
         orderIndex: row.orderIndex ?? i,
+        isActive: row.isActive ?? wasActive.get(row.lorebookId) ?? true,
       }),
     );
   }
+}
+
+export async function setLocalLorebookActive(
+  convId: string,
+  lorebookId: string,
+  isActive: boolean,
+) {
+  const local = await requireLocalDb();
+  await local.db
+    .update(conversationLorebooks)
+    .set({ isActive })
+    .where(
+      and(
+        eq(conversationLorebooks.convId, convId),
+        eq(conversationLorebooks.lorebookId, lorebookId),
+      ),
+    );
 }
 
 type BundleStamp = Date | number | string | null | undefined;

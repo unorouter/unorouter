@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, one {# персонаж} few {# персонажа} many {# персонажей} other {# персонажей}}",
-      "LOREBOOKS": "{count, plural, one {# лорбук} few {# лорбука} many {# лорбуков} other {# лорбуков}}"
+      "LOREBOOKS": "{count, plural, one {# лорбук} few {# лорбука} many {# лорбуков} other {# лорбуков}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} лорбуков",
+      "LOREBOOKS_HINT": "Отключите лорбук только для этого чата. Сохранённый лорбук не изменится."
     },
     "TRIGGER_ALERT_SELECT_DESC": "Выберите вариант, чтобы продолжить",
     "TRIGGER_ALERT_OK": "ОК",

@@ -24,8 +24,8 @@ export async function buildChatContextFromLocalDb(
   const bindings = await readLocalConversationBindings(convId);
 
   const charBindings = bindings?.conversationCharacters ?? [];
-  const lorebookIds = (bindings?.conversationLorebooks ?? []).map(
-    (b) => b.lorebookId,
+  const lorebookIds = (bindings?.conversationLorebooks ?? []).flatMap((b) =>
+    b.isActive === false ? [] : [b.lorebookId],
   );
 
   const [characterRows, lorebookRows, personaRows, preset] = await Promise.all([

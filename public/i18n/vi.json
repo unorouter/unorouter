@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, other {# nhân vật}}",
-      "LOREBOOKS": "{count, plural, other {# lorebook}}"
+      "LOREBOOKS": "{count, plural, other {# lorebook}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} lorebook",
+      "LOREBOOKS_HINT": "Tắt một lorebook chỉ cho cuộc trò chuyện này. Lorebook đã lưu vẫn giữ nguyên."
     },
     "TRIGGER_ALERT_SELECT_DESC": "Chọn một tùy chọn để tiếp tục",
     "TRIGGER_ALERT_OK": "OK",

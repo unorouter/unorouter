@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, one {# personnage} other {# personnages}}",
-      "LOREBOOKS": "{count, plural, one {# codex} other {# codex}}"
+      "LOREBOOKS": "{count, plural, one {# codex} other {# codex}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} lorebooks",
+      "LOREBOOKS_HINT": "Désactive un lorebook pour ce chat uniquement. Ton lorebook enregistré ne change pas."
     },
     "TRIGGER_ALERT_SELECT_DESC": "Choisissez une option pour continuer",
     "TRIGGER_ALERT_OK": "OK",

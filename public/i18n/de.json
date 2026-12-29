@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, one {# Charakter} other {# Charaktere}}",
-      "LOREBOOKS": "{count, plural, one {# Lorebook} other {# Lorebooks}}"
+      "LOREBOOKS": "{count, plural, one {# Lorebook} other {# Lorebooks}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} Lorebooks",
+      "LOREBOOKS_HINT": "Schalte ein Lorebook nur für diesen Chat aus. Dein gespeichertes Lorebook bleibt unverändert."
     },
     "TRIGGER_ALERT_SELECT_DESC": "Wähle eine Option, um fortzufahren",
     "TRIGGER_ALERT_OK": "OK",

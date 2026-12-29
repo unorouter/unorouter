@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, one {# personaje} other {# personajes}}",
-      "LOREBOOKS": "{count, plural, one {# libro de saber} other {# libros de saber}}"
+      "LOREBOOKS": "{count, plural, one {# libro de saber} other {# libros de saber}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} lorebooks",
+      "LOREBOOKS_HINT": "Desactiva un lorebook solo para este chat. Tu lorebook guardado no cambia."
     },
     "TRIGGER_ALERT_SELECT_DESC": "Elige una opción para continuar",
     "TRIGGER_ALERT_OK": "Aceptar",

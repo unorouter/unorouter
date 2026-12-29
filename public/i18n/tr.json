@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, one {# karakter} other {# karakter}}",
-      "LOREBOOKS": "{count, plural, one {# lorebook} other {# lorebook}}"
+      "LOREBOOKS": "{count, plural, one {# lorebook} other {# lorebook}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} lorebook",
+      "LOREBOOKS_HINT": "Bir lorebook'u yalnızca bu sohbet için kapat. Kayıtlı lorebook'un olduğu gibi kalır."
     },
     "TRIGGER_ALERT_SELECT_DESC": "Devam etmek için bir seçenek seçin",
     "TRIGGER_ALERT_OK": "Tamam",

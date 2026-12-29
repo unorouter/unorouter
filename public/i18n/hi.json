@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, one {# पात्र} other {# पात्र}}",
-      "LOREBOOKS": "{count, plural, one {# लोरबुक} other {# लोरबुक}}"
+      "LOREBOOKS": "{count, plural, one {# लोरबुक} other {# लोरबुक}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} लोरबुक",
+      "LOREBOOKS_HINT": "किसी लोरबुक को सिर्फ़ इस चैट के लिए बंद करें। आपकी सहेजी गई लोरबुक वैसी ही रहती है।"
     },
     "TRIGGER_ALERT_SELECT_DESC": "जारी रखने के लिए एक विकल्प चुनें",
     "TRIGGER_ALERT_OK": "ठीक है",

@@ -131,6 +131,10 @@
     {
       "tag": "0032_clammy_sunset_bain",
       "sql": "ALTER TABLE `sampling_presets` ADD `keep_reasoning_turns` integer;"
+    },
+    {
+      "tag": "0033_milky_leper_queen",
+      "sql": "ALTER TABLE `conversation_lorebooks` ADD `is_active` integer DEFAULT true NOT NULL;"
     }
   ]
 }

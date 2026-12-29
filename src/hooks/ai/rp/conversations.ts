@@ -8,6 +8,7 @@ import {
   readLocalConversationBindings,
   readLocalConversationSettings,
   replaceLocalConversationBindings,
+  setLocalLorebookActive,
   updateLocalConversationSettings,
   upsertLocalConversationSettings,
 } from "@/lib/db/client/data/chat/chat";
@@ -98,6 +99,20 @@ export function useUpdateChatBindingsMutation() {
         })),
       });
       await bumpLocalConvUpdatedAt(args.convId);
+      return { id: args.convId };
+    },
+    invalidates: (args) => [queryKeys.chatBindings(args.convId)],
+  });
+}
+
+export function useToggleChatLorebookMutation() {
+  return useApiMutation({
+    mutationFn: async (args: {
+      convId: string;
+      lorebookId: string;
+      isActive: boolean;
+    }) => {
+      await setLocalLorebookActive(args.convId, args.lorebookId, args.isActive);
       return { id: args.convId };
     },
     invalidates: (args) => [queryKeys.chatBindings(args.convId)],

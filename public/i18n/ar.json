@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, zero {# شخصية} one {شخصية واحدة} two {شخصيتان} few {# شخصيات} many {# شخصية} other {# شخصية}}",
-      "LOREBOOKS": "{count, plural, zero {# كتاب معرفة} one {كتاب معرفة واحد} two {كتابا معرفة} few {# كتب معرفة} many {# كتاب معرفة} other {# كتاب معرفة}}"
+      "LOREBOOKS": "{count, plural, zero {# كتاب معرفة} one {كتاب معرفة واحد} two {كتابا معرفة} few {# كتب معرفة} many {# كتاب معرفة} other {# كتاب معرفة}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} كتب معرفة",
+      "LOREBOOKS_HINT": "أوقف كتاب معرفة لهذه المحادثة فقط. يبقى كتاب المعرفة المحفوظ كما هو."
     },
     "TRIGGER_ALERT_SELECT_DESC": "اختر خيارًا للمتابعة",
     "TRIGGER_ALERT_OK": "موافق",

@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, other {# 个角色}}",
-      "LOREBOOKS": "{count, plural, other {# 个世界书}}"
+      "LOREBOOKS": "{count, plural, other {# 个世界书}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} 本世界书",
+      "LOREBOOKS_HINT": "仅在此聊天中关闭某本世界书。已保存的世界书保持不变。"
     },
     "TRIGGER_ALERT_SELECT_DESC": "请选择一个选项以继续",
     "TRIGGER_ALERT_OK": "确定",

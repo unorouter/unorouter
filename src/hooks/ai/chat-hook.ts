@@ -397,6 +397,7 @@ export function useDuplicateConversationMutation() {
         conversationLorebooks: bundle.conversationLorebooks.map((l) => ({
           lorebookId: l.lorebookId,
           orderIndex: l.orderIndex,
+          isActive: l.isActive,
         })),
       });
       for (const m of bundle.messages) {

@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, other {캐릭터 #개}}",
-      "LOREBOOKS": "{count, plural, other {로어북 #개}}"
+      "LOREBOOKS": "{count, plural, other {로어북 #개}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} 로어북",
+      "LOREBOOKS_HINT": "이 채팅에서만 로어북을 끕니다. 저장된 로어북은 그대로 유지됩니다."
     },
     "TRIGGER_ALERT_SELECT_DESC": "계속하려면 옵션을 선택하세요",
     "TRIGGER_ALERT_OK": "확인",

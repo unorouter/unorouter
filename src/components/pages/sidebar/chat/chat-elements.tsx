@@ -7,7 +7,15 @@ import { useCharacterQuery } from "@/hooks/ai/rp/characters";
 import {
   useChatBindingsQuery,
   useChatSettingsQuery,
+  useToggleChatLorebookMutation,
 } from "@/hooks/ai/rp/conversations";
+import { useLorebooksQuery } from "@/hooks/ai/rp/lorebooks";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Switch } from "@/components/ui/switch";
 import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { usePresetsQuery } from "@/hooks/ai/rp/presets";
 import { useMediaFocal, useMediaSrc } from "@/hooks/ai/use-media-src";
@@ -97,10 +105,9 @@ export function ActiveConfigBadge() {
   const persona = personas?.find((p) => p.id === boundId(settings.personaId));
   const personaName = persona ? persona.title || persona.name : undefined;
   const characterCount = bindings?.characters?.length ?? 0;
-  const lorebookCount = bindings?.lorebooks?.length ?? 0;
 
   type Chip = {
-    icon: "sliders-horizontal" | "user" | "users" | "book-open";
+    icon: "sliders-horizontal" | "user" | "users";
     label: string;
   };
   const chips = [
@@ -110,13 +117,10 @@ export function ActiveConfigBadge() {
       icon: "users",
       label: t("CHAT.ACTIVE_CONFIG.CHARACTERS", { count: characterCount }),
     },
-    lorebookCount > 0 && {
-      icon: "book-open",
-      label: t("CHAT.ACTIVE_CONFIG.LOREBOOKS", { count: lorebookCount }),
-    },
   ].filter((c): c is Chip => Boolean(c));
+  const boundLorebooks = bindings?.lorebooks ?? [];
 
-  if (chips.length === 0) return null;
+  if (chips.length === 0 && boundLorebooks.length === 0) return null;
 
   return (
     <div className="flex min-w-0 shrink-0 thin-scrollbar items-center gap-1 overflow-x-auto border-b px-2 py-1">
@@ -131,7 +135,69 @@ export function ActiveConfigBadge() {
           <span className="truncate">{chip.label}</span>
         </button>
       ))}
+      {boundLorebooks.length > 0 && (
+        <LorebookSwitches convId={threadId} bindings={boundLorebooks} />
+      )}
     </div>
+  );
+}
+
+// Switches a bound lorebook off for this chat only. The lorebook itself is untouched.
+function LorebookSwitches(props: {
+  convId: string;
+  bindings: { lorebookId: string; isActive: boolean }[];
+}) {
+  const t = useTranslations();
+  const lorebooks = useLorebooksQuery().data;
+  const toggle = useToggleChatLorebookMutation();
+  const active = props.bindings.filter((b) => b.isActive).length;
+  const count = props.bindings.length;
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <button
+            type="button"
+            className="inline-flex max-w-40 shrink-0 items-center gap-1 truncate rounded-full bg-accent/60 px-1.5 py-0.5 text-[11px] text-muted-foreground transition hover:bg-accent hover:text-foreground"
+          >
+            <Icon name="book-open" className="size-2.5 shrink-0" />
+            <span className="truncate">
+              {active === count
+                ? t("CHAT.ACTIVE_CONFIG.LOREBOOKS", { count })
+                : t("CHAT.ACTIVE_CONFIG.LOREBOOKS_ACTIVE", { active, count })}
+            </span>
+          </button>
+        }
+      />
+      <PopoverContent className="w-64 p-2" align="start">
+        <p className="px-1 pb-2 text-xs text-muted-foreground">
+          {t("CHAT.ACTIVE_CONFIG.LOREBOOKS_HINT")}
+        </p>
+        <div className="flex flex-col gap-1">
+          {props.bindings.map((b) => (
+            <label
+              key={b.lorebookId}
+              className="flex cursor-pointer items-center justify-between gap-2 rounded-md px-1 py-1 text-sm hover:bg-accent/60"
+            >
+              <span className="truncate">
+                {lorebooks?.find((l) => l.id === b.lorebookId)?.name ??
+                  b.lorebookId}
+              </span>
+              <Switch
+                checked={b.isActive}
+                onCheckedChange={(on) =>
+                  toggle.mutate({
+                    convId: props.convId,
+                    lorebookId: b.lorebookId,
+                    isActive: on,
+                  })
+                }
+              />
+            </label>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }
 

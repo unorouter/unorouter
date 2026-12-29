@@ -1,0 +1,1 @@
+ALTER TABLE `conversation_lorebooks` ADD `is_active` integer DEFAULT true NOT NULL;

@@ -4788,7 +4788,9 @@
     },
     "ACTIVE_CONFIG": {
       "CHARACTERS": "{count, plural, one {דמות אחת} two {# דמויות} many {# דמויות} other {# דמויות}}",
-      "LOREBOOKS": "{count, plural, one {ספר ידע אחד} two {# ספרי ידע} many {# ספרי ידע} other {# ספרי ידע}}"
+      "LOREBOOKS": "{count, plural, one {ספר ידע אחד} two {# ספרי ידע} many {# ספרי ידע} other {# ספרי ידע}}",
+      "LOREBOOKS_ACTIVE": "{active}/{count} ספרי ידע",
+      "LOREBOOKS_HINT": "כבה ספר ידע רק בצ'אט הזה. ספר הידע השמור נשאר כמו שהוא."
     },
     "TRIGGER_ALERT_SELECT_DESC": "בחר אפשרות כדי להמשיך",
     "TRIGGER_ALERT_OK": "אישור",

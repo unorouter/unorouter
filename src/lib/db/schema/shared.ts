@@ -466,6 +466,7 @@ export const conversationLorebooks = sqliteTable(
       .notNull()
       .references(() => lorebooks.id, { onDelete: "cascade" }),
     orderIndex: integer("order_index").notNull().default(0),
+    isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
     createdAt: createdAtCol(),
   },
   (table) => [
