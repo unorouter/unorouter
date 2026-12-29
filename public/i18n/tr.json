@@ -767,10 +767,10 @@
       "AI_MODEL_VERIFIER": {
         "TITLE": "Sahte Claude dedektörü artık açık kaynak bir kütüphane",
         "META_TITLE": "Sahte Claude dedektörü artık açık kaynak",
-        "DESCRIPTION": "ai-model-verifier, model test aracımızın arkasındaki motordur ve npm'de AGPL-3.0 lisansıyla yayımlandı. Ona bir temel URL, bir anahtar ve bir model verin; uç noktanın sattığı şeyi gerçekten sunup sunmadığını söylesin, artık düşünme imzası ve token faturalandırma kontrolleriyle.",
+        "DESCRIPTION": "ai-model-verifier, model test aracımızın arkasındaki motordur ve npm'de MIT lisansıyla yayımlandı. Ona bir temel URL, bir anahtar ve bir model verin; uç noktanın sattığı şeyi gerçekten sunup sunmadığını söylesin, artık düşünme imzası ve token faturalandırma kontrolleriyle.",
         "AUTHOR": "{appName} ekibi",
         "INTRO_P1": "Nisan ayında <first>sahte Claude satıcılarına ilişkin rakamları yayımladık</first>: 8 sağlayıcıda, Kiro, Codeium ya da Claude etiketi takmış başka bir model olarak yanıt veren 183 kanal. Onları yakalayan sondalar senkronizasyon hattımızın içinde yaşıyordu. Artık herkesin kurabileceği bir pakette yaşıyorlar.",
-        "INTRO_P2": "<c>ai-model-verifier</c>, AGPL-3.0 lisansıyla <npm>npm</npm> ve <repo>GitHub</repo> üzerinde. Bir temel URL, bir API anahtarı ve bir model adı alır; <c>genuine</c>, <c>suspicious</c> veya <c>unverified</c> olmak üzere üç karardan birini, tetiklenen kural ve sondaların ham yanıtlarıyla birlikte döndürür.",
+        "INTRO_P2": "<c>ai-model-verifier</c>, MIT lisansıyla <npm>npm</npm> ve <repo>GitHub</repo> üzerinde. Bir temel URL, bir API anahtarı ve bir model adı alır; <c>genuine</c>, <c>suspicious</c> veya <c>unverified</c> olmak üzere üç karardan birini, tetiklenen kural ve sondaların ham yanıtlarıyla birlikte döndürür.",
         "H_WHY_A_LIBRARY": "Neden bir kütüphane",
         "P_WHY_1": "Aynı kontroller artık üç yerde çalışıyor: tarayıcınızda <tester>model test aracında</tester>, sunucularımızda herkese açık <rankings>sıralamalar</rankings> için ve {appName} uygulamasının hangi upstream hatlarını sunacağına karar veren senkronizasyon hattının içinde. Bir desen listesinin üç kopyası zamanla birbirinden uzaklaşır. Tek bir paket uzaklaşmaz.",
         "P_WHY_2": "Bilerek izomorfik. Yalnızca standart web API'leri, <c>node:</c> içe aktarması yok, çalışma zamanında sıfır bağımlılık. HTTP çağrısı dışarıdan enjekte edilir; böylece tarayıcı CORS'u aşabilir, sunucu ise SSRF'ye karşı güvenli bir fetch üzerinden gidebilir. Sağlayıcılar ve dedektörler ayrı giriş noktalarıdır; Anthropic'i kontrol etmek asla Gemini yapılandırmasını paketlemez.",
@@ -784,12 +784,12 @@
         "NEW_THROUGHPUT": "<s>Üretim hızı.</s> Daha büyük modeller token başına daha yavaştır; bu yüzden Opus olarak faturalanan ama Sonnet hızında çalışan bir hat incelemeye değer. Örneklenir, asla eşiklenmez: işe yarayan karşılaştırma aynı modeli sunan hatlar arasındadır ve bunu yalnızca çağıran taraf bir araya getirebilir.",
         "H_WHAT_IT_DOES_NOT_PROVE": "Neyi kanıtlamaz",
         "P_NOT_1": "Geçerli bir imza, gerçek bir Anthropic yolunun yanıt verdiğini kanıtlar. Hangi kademenin yanıt verdiğini kanıtlamaz: Sonnet, Opus olarak satıldığında kusursuz bir imza döndürür; bu yüzden buradaki bir geçiş yine kademe kontrollerine muhtaçtır. Düşünme bloğunu geri göndererek Anthropic'in imzayı yeniden doğrulamasını sağlamak kesin test gibi görünür. Bunu inşa ettik ve bir röle üzerinden çalışmıyor. İki canlı upstream, gerçek bir blok için de imza yerine 308 bayt rastgele base64 konmuş aynı blok için de 200 döndürdü. Röle turu kendi arka ucuna yeniden gönderir, dolayısıyla hiçbir şey hiçbir zaman doğrulanmaz. Seçenek varsayılan olarak kapalıdır ve böyle belgelenmiştir.",
-        "P_NOT_2": "İmza ve token kontrolleri, yine AGPL lisanslı <veridrop>veridrop</veridrop> projesinden taşındı; toleransları resmî API'ye göre kalibre edilmişti. Gevşek görünen sınırları koruduk, çünkü gerçek Anthropic yanıtları onlara yakın düşüyordu.",
+        "P_NOT_2": "İlk sürümde imza ve token kontrolleri <veridrop>veridrop</veridrop> projesinden taşınmıştı. 4.0'dan beri ikisi de bize ait, 16 gerçek Claude modelinde ölçüldü ve kütüphane MIT lisanslı.",
         "H_USE_IT": "Kullanın",
         "P_USE_1": "<tester>Model test aracı</tester> tüm seti, imza ve token kontrolleri dâhil, tarayıcınızda çalıştırır; sağlayıcınıza yapılan çağrılar dışında hiçbir şey makinenizden çıkmaz. <rankings>Sıralama sayfası</rankings>, insanların paylaşmayı seçtiği sonuçları yayımlar. Kendi hattınız için:",
         "P_USE_2": "İhtiyacınız olanı açın. <c>checkSignature</c> ve <c>checkTokenTruth</c> ek istekler gerektirir, bu yüzden istenmedikçe kapalı kalır. Zarf üst verisi ve üretim hızı, çalıştırmanın zaten yaptığı yanıtlardan okunur ve hiçbir maliyeti yoktur.",
         "CTA": "<tester>Bir sağlayıcıyı test edin</tester>, her şeyi başlatan rakamlar için <first>Nisan yazısını</first> okuyun ya da gerçek bir uç nokta yanlış karar alıyorsa <repo>GitHub</repo> üzerinde bir issue açın.",
-        "META_DESCRIPTION": "Model test aracımızın motoru ai-model-verifier, AGPL-3.0 lisansıyla npm'de. Bir uç noktanın sattığı modeli gerçekten sunup sunmadığını söyler."
+        "META_DESCRIPTION": "Model test aracımızın motoru ai-model-verifier, MIT lisansıyla npm'de. Bir uç noktanın sattığı modeli gerçekten sunup sunmadığını söyler."
       },
       "CLAUDE_OPUS_4_8_VS_4_6_VS_4_7_ROLEPLAY": {
         "TITLE": "Roleplay için Claude Opus 4.8, 4.6 ve 4.7 karşılaştırması: uygulamalı bir sıralama",

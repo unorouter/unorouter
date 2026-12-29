@@ -767,10 +767,10 @@
       "AI_MODEL_VERIFIER": {
         "TITLE": "假 Claude 偵測器現已成為開源函式庫",
         "META_TITLE": "假 Claude 偵測器現已成為開源函式庫",
-        "DESCRIPTION": "ai-model-verifier 是我們模型測試器背後的引擎，現以 AGPL-3.0 授權發布於 npm。給它一個基礎 URL、一把金鑰和一個模型，它就能告訴你該端點提供的是否就是它所販售的模型，現在還新增了思考簽章與 token 計費檢查。",
+        "DESCRIPTION": "ai-model-verifier 是我們模型測試器背後的引擎，現以 MIT 授權發布於 npm。給它一個基礎 URL、一把金鑰和一個模型，它就能告訴你該端點提供的是否就是它所販售的模型，現在還新增了思考簽章與 token 計費檢查。",
         "AUTHOR": "{appName} 團隊",
         "INTRO_P1": "四月時我們<first>公布了假 Claude 轉售商的數據</first>：8 家供應商的 183 個通道以 Kiro、Codeium 或其他掛著 Claude 名牌的模型作答。抓到它們的探針當時位於我們的同步管線內部。現在它們位於任何人都能安裝的套件中。",
-        "INTRO_P2": "<c>ai-model-verifier</c> 以 AGPL-3.0 授權發布於 <npm>npm</npm> 與 <repo>GitHub</repo>。它接收基礎 URL、API 金鑰與模型名稱，回傳三種判定之一：<c>genuine</c>、<c>suspicious</c> 或 <c>unverified</c>，並附上觸發的規則以及探針的原始回應。",
+        "INTRO_P2": "<c>ai-model-verifier</c> 以 MIT 授權發布於 <npm>npm</npm> 與 <repo>GitHub</repo>。它接收基礎 URL、API 金鑰與模型名稱，回傳三種判定之一：<c>genuine</c>、<c>suspicious</c> 或 <c>unverified</c>，並附上觸發的規則以及探針的原始回應。",
         "H_WHY_A_LIBRARY": "為什麼做成函式庫",
         "P_WHY_1": "同一套檢查現在在三個地方執行：在你瀏覽器裡的<tester>模型測試器</tester>中，在我們為公開<rankings>排行榜</rankings>服務的伺服器上，以及在決定 {appName} 究竟開放哪些上游通道的同步管線裡。一份樣式清單複製三份必然各自漂移。一個套件則不會。",
         "P_WHY_2": "它刻意做成同構的。只使用 Web 標準 API，沒有 <c>node:</c> 匯入，零執行期相依。HTTP 呼叫由外部注入，因此瀏覽器可以繞過 CORS，伺服器可以走防 SSRF 的 fetch。供應商與偵測器是獨立的進入點，所以檢查 Anthropic 時永遠不會打包 Gemini 的設定。",
@@ -784,12 +784,12 @@
         "NEW_THROUGHPUT": "<s>吞吐量。</s>越大的模型每個 token 越慢，所以一條按 Opus 計費卻跑出 Sonnet 速度的通道值得留意。只取樣，從不設門檻：有意義的比較發生在提供同一模型的多條通道之間，而這只有呼叫方才能拼得出來。",
         "H_WHAT_IT_DOES_NOT_PROVE": "它無法證明什麼",
         "P_NOT_1": "一個有效的簽章證明是真正的 Anthropic 鏈路在作答。它無法證明是哪個層級：Sonnet 被當作 Opus 販售時同樣會回傳完全有效的簽章，所以這裡通過了仍然需要層級檢查。把思考區塊回傳給 Anthropic 重新驗證簽章聽起來像是最終測試。我們實作了它，但它無法穿過中繼。兩個線上上游對真實的區塊，以及把簽章換成 308 位元組隨機 base64 的同一個區塊，都回傳了 200。中繼會把這一輪重新發給自己的後端，因此沒有任何東西真正做了驗證。該選項預設關閉，並如實寫在文件裡。",
-        "P_NOT_2": "簽章檢查與 token 檢查移植自同為 AGPL 的 <veridrop>veridrop</veridrop>，其容差是對照官方 API 校準的。我們保留了那些看起來偏鬆的邊界，因為真實的 Anthropic 回應就落在它們附近。",
+        "P_NOT_2": "第一版的簽章檢查與 token 檢查移植自 <veridrop>veridrop</veridrop>。從 4.0 起，兩者都是我們自己的實作，在 16 個真實的 Claude 模型上測量得出，整個函式庫採用 MIT 授權。",
         "H_USE_IT": "如何使用",
         "P_USE_1": "<tester>模型測試器</tester>會在你的瀏覽器裡執行全套檢查，包含簽章與 token 檢查，除了發往你供應商的呼叫之外沒有任何資料離開你的機器。<rankings>排行榜頁面</rankings>發布的是人們主動選擇分享的結果。在你自己的管線裡：",
         "P_USE_2": "按需開啟。<c>checkSignature</c> 與 <c>checkTokenTruth</c> 各自需要額外請求，因此不指定就維持關閉。信封中繼資料與吞吐量從本次執行已取得的回應中讀取，不產生任何開銷。",
         "CTA": "<tester>測試一個供應商</tester>，閱讀<first>四月的文章</first>了解這一切的起點數據，或在某個真實端點得到錯誤判定時到 <repo>GitHub</repo> 提交 issue。",
-        "META_DESCRIPTION": "假 Claude 偵測引擎 ai-model-verifier 以 AGPL-3.0 發布於 npm，可判斷端點提供的是否就是其所販售的模型。"
+        "META_DESCRIPTION": "假 Claude 偵測引擎 ai-model-verifier 以 MIT 發布於 npm，可判斷端點提供的是否就是其所販售的模型。"
       },
       "CLAUDE_OPUS_4_8_VS_4_6_VS_4_7_ROLEPLAY": {
         "TITLE": "角色扮演的 Claude Opus 4.8 對 4.6 對 4.7：親手實測排名",

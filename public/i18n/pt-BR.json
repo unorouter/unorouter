@@ -819,10 +819,10 @@
       "AI_MODEL_VERIFIER": {
         "TITLE": "O detector de Claude falso agora é uma biblioteca de código aberto",
         "META_TITLE": "Detector de Claude falso agora é open source",
-        "DESCRIPTION": "ai-model-verifier é o motor por trás do nosso testador de modelos, publicado no npm sob AGPL-3.0. Dê a ele uma URL base, uma chave e um modelo e ele diz se o endpoint entrega o que vende, agora com verificação da assinatura de raciocínio e da cobrança de tokens.",
+        "DESCRIPTION": "ai-model-verifier é o motor por trás do nosso testador de modelos, publicado no npm sob MIT. Dê a ele uma URL base, uma chave e um modelo e ele diz se o endpoint entrega o que vende, agora com verificação da assinatura de raciocínio e da cobrança de tokens.",
         "AUTHOR": "Equipe {appName}",
         "INTRO_P1": "Em abril <first>publicamos os números sobre revendedores falsos de Claude</first>: 183 canais em 8 provedores que respondiam como Kiro, Codeium ou outro modelo usando o crachá do Claude. As sondas que os pegaram viviam dentro do nosso pipeline de sincronização. Agora vivem em um pacote que qualquer um pode instalar.",
-        "INTRO_P2": "<c>ai-model-verifier</c> está no <npm>npm</npm> e no <repo>GitHub</repo> sob AGPL-3.0. Ele recebe uma URL base, uma chave de API e um nome de modelo e devolve um de três veredictos, <c>genuine</c>, <c>suspicious</c> ou <c>unverified</c>, junto com a regra acionada e as respostas brutas das sondas.",
+        "INTRO_P2": "<c>ai-model-verifier</c> está no <npm>npm</npm> e no <repo>GitHub</repo> sob MIT. Ele recebe uma URL base, uma chave de API e um nome de modelo e devolve um de três veredictos, <c>genuine</c>, <c>suspicious</c> ou <c>unverified</c>, junto com a regra acionada e as respostas brutas das sondas.",
         "H_WHY_A_LIBRARY": "Por que uma biblioteca",
         "P_WHY_1": "As mesmas verificações rodam agora em três lugares: no seu navegador no <tester>testador de modelos</tester>, nos nossos servidores para o <rankings>ranking</rankings> público e dentro do pipeline de sincronização que decide quais vias upstream o {appName} expõe. Três cópias de uma lista de padrões acabam divergindo. Um único pacote, não.",
         "P_WHY_2": "Ele é isomórfico de propósito. Apenas APIs padrão da web, nenhum import <c>node:</c>, zero dependências em tempo de execução. A chamada HTTP é injetada, então um navegador pode contornar o CORS e um servidor pode passar por um fetch protegido contra SSRF. Provedores e detectores são pontos de entrada separados, então verificar a Anthropic nunca empacota a configuração do Gemini.",
@@ -836,12 +836,12 @@
         "NEW_THROUGHPUT": "<s>Vazão.</s> Modelos maiores são mais lentos por token, então uma via cobrada como Opus que roda na velocidade do Sonnet merece uma olhada. Amostrada, nunca com limiar: a comparação útil é entre vias que servem o mesmo modelo, e só quem chama consegue montá-la.",
         "H_WHAT_IT_DOES_NOT_PROVE": "O que ele não prova",
         "P_NOT_1": "Uma assinatura válida prova que um caminho Anthropic autêntico respondeu. Não prova qual nível: o Sonnet devolve uma assinatura perfeitamente válida quando vendido como Opus, então passar ali ainda exige as verificações de nível. Reenviar o bloco de raciocínio para a Anthropic revalidar a assinatura soa como o teste definitivo. Nós o construímos, e ele não funciona através de um relay. Dois upstreams em produção devolveram 200 para um bloco autêntico e para o mesmo bloco com 308 bytes de base64 aleatório no lugar da assinatura. Um relay reemite o turno para o próprio backend, então nada valida nunca. A opção fica desligada por padrão e está documentada assim.",
-        "P_NOT_2": "As verificações de assinatura e de tokens foram portadas do <veridrop>veridrop</veridrop>, também AGPL, cujas tolerâncias foram calibradas contra a API oficial. Mantivemos os limites de aparência frouxa porque respostas reais da Anthropic ficavam perto deles.",
+        "P_NOT_2": "Na primeira versão, as verificações de assinatura e de tokens foram portadas do <veridrop>veridrop</veridrop>. Desde a 4.0, as duas são nossas, medidas em 16 modelos Claude reais, e a biblioteca está sob a licença MIT.",
         "H_USE_IT": "Use",
         "P_USE_1": "O <tester>testador de modelos</tester> roda o conjunto completo no seu navegador, verificações de assinatura e de tokens incluídas, e nada sai da sua máquina além das chamadas ao seu provedor. A <rankings>página de ranking</rankings> publica os resultados que as pessoas escolheram compartilhar. Para o seu próprio pipeline:",
         "P_USE_2": "Ative o que precisar. <c>checkSignature</c> e <c>checkTokenTruth</c> custam requisições extras, então ficam desligados a menos que sejam pedidos. Metadados do envelope e vazão são lidos das respostas que a execução já fez e não custam nada.",
         "CTA": "<tester>Teste um provedor</tester>, leia o <first>artigo de abril</first> para ver os números que começaram tudo isso, ou abra uma issue no <repo>GitHub</repo> se um endpoint real receber um veredicto errado.",
-        "META_DESCRIPTION": "ai-model-verifier, o motor do nosso testador de modelos, está no npm sob AGPL-3.0: ele verifica se um endpoint entrega mesmo o modelo que vende."
+        "META_DESCRIPTION": "ai-model-verifier, o motor do nosso testador de modelos, está no npm sob MIT: ele verifica se um endpoint entrega mesmo o modelo que vende."
       },
       "CLAUDE_OPUS_4_8_VS_4_6_VS_4_7_ROLEPLAY": {
         "TITLE": "Claude Opus 4.8 vs 4.6 vs 4.7 para roleplay: um ranking na prática",

@@ -859,10 +859,10 @@
       "AI_MODEL_VERIFIER": {
         "TITLE": "The Claude fake detector is now an open-source library",
         "META_TITLE": "Claude Fake Detector Is Now Open Source",
-        "DESCRIPTION": "ai-model-verifier is the engine behind our model tester, published on npm under AGPL-3.0. Give it a base URL, a key and a model and it tells you whether the endpoint serves what it sells, now with thinking-signature and token-billing checks.",
+        "DESCRIPTION": "ai-model-verifier is the engine behind our model tester, published on npm under MIT. Give it a base URL, a key and a model and it tells you whether the endpoint serves what it sells, now with thinking-signature and token-billing checks.",
         "AUTHOR": "{appName} team",
         "INTRO_P1": "In April we <first>published the numbers on fake Claude resellers</first>: 183 channels across 8 providers that answered as Kiro, Codeium or some other model wearing a Claude name tag. The probes that caught them lived inside our sync pipeline. They now live in a package anyone can install.",
-        "INTRO_P2": "<c>ai-model-verifier</c> is on <npm>npm</npm> and <repo>GitHub</repo> under AGPL-3.0. It takes a base URL, an API key and a model name and returns one of three verdicts, <c>genuine</c>, <c>suspicious</c> or <c>unverified</c>, together with the rule that fired and the raw probe responses next to it.",
+        "INTRO_P2": "<c>ai-model-verifier</c> is on <npm>npm</npm> and <repo>GitHub</repo> under MIT. It takes a base URL, an API key and a model name and returns one of three verdicts, <c>genuine</c>, <c>suspicious</c> or <c>unverified</c>, together with the rule that fired and the raw probe responses next to it.",
         "H_WHY_A_LIBRARY": "Why a library",
         "P_WHY_1": "The same checks now run in three places: in your browser on the <tester>model tester</tester>, on our servers for the public <rankings>rankings</rankings>, and inside the sync pipeline that decides which upstream lanes {appName} exposes at all. Three copies of a pattern list drift apart. One package does not.",
         "P_WHY_2": "It is isomorphic on purpose. Web-standard APIs only, no <c>node:</c> imports, zero runtime dependencies. The HTTP call is injected, so a browser can route around CORS and a server can route through an SSRF-safe fetch. Providers and detectors are separate entry points, so checking Anthropic never bundles the Gemini config.",
@@ -876,12 +876,12 @@
         "NEW_THROUGHPUT": "<s>Throughput.</s> Bigger models are slower per token, so a lane billed as Opus that runs at Sonnet speed is worth a look. Sampled, never thresholded: the useful comparison is across lanes serving the same model, and only the caller can assemble that.",
         "H_WHAT_IT_DOES_NOT_PROVE": "What it does not prove",
         "P_NOT_1": "A valid signature proves that a genuine Anthropic path answered. It does not prove which tier: Sonnet returns a perfectly good signature when sold as Opus, so a pass there still needs the tier checks. Replaying the thinking block so Anthropic re-validates the signature sounds like the definitive test. We built it, and it does not work through a relay. Two live upstreams returned 200 for a genuine block and for the same block with 308 bytes of random base64 in place of the signature. A relay re-issues the turn to its own backend, so nothing ever validates it. The option is off by default and documented as such.",
-        "P_NOT_2": "The signature and token checks are ported from <veridrop>veridrop</veridrop>, also AGPL, whose tolerances were calibrated against the official API. We kept the loose-looking bounds because real Anthropic responses sat near them.",
+        "P_NOT_2": "The first version ported the signature and token checks from <veridrop>veridrop</veridrop>. Since 4.0 both are our own, measured on 16 real Claude models, and the library is under MIT.",
         "H_USE_IT": "Use it",
         "P_USE_1": "The <tester>model tester</tester> runs the full set in your browser, signature and token checks included, and nothing leaves your machine except the calls to your provider. The <rankings>rankings page</rankings> publishes results people chose to share. For your own pipeline:",
         "P_USE_2": "Opt in to what you need. <c>checkSignature</c> and <c>checkTokenTruth</c> each cost extra requests, so they stay off unless asked for. Envelope metadata and throughput are read from responses the run already made and cost nothing.",
         "CTA": "<tester>Test a provider</tester>, read the <first>April post</first> for the numbers that started this, or open an issue on <repo>GitHub</repo> if a real endpoint gets a wrong verdict.",
-        "META_DESCRIPTION": "ai-model-verifier, the engine behind our model tester, is on npm under AGPL-3.0. It checks whether an endpoint really serves the model it sells."
+        "META_DESCRIPTION": "ai-model-verifier, the engine behind our model tester, is on npm under MIT. It checks whether an endpoint really serves the model it sells."
       },
       "CLAUDE_OPUS_4_8_VS_4_6_VS_4_7_ROLEPLAY": {
         "TITLE": "Claude Opus 4.8 vs 4.6 vs 4.7 for roleplay: a hands-on ranking",

@@ -60,7 +60,7 @@
     "@tanstack/react-virtual": "3.14.34",
     "@unorouter/safe-fetch": "github:unorouter/safe-fetch#20d55fd9cc8256f544e36f061d54c7d3aca47c40",
     "ai": "7.1.5",
-    "ai-model-verifier": "3.17.0",
+    "ai-model-verifier": "4.0.1",
     "assistant-stream": "0.3.60",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
