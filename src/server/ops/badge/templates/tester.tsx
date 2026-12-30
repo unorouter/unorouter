@@ -4,6 +4,7 @@ import {
   renderFeatureBadge,
   type FeatureBadgeDims,
 } from "../elements/feature-badge";
+import type { Sized } from "ogwrap";
 import { t } from "../lib/assets";
 import type { BadgeCtx } from "../lib/types";
 import { getVendorColorIcon } from "../lib/utils";
@@ -61,7 +62,7 @@ const FEATURES: { key: string; icon: string }[] = [
   },
 ];
 
-export async function generateTester(ctx: BadgeCtx): Promise<string> {
+export function generateTester(ctx: BadgeCtx): Sized {
   return renderFeatureBadge({
     ctx,
     dims: DIMS,

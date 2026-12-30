@@ -29,7 +29,14 @@ const routes = readdirSync(join(APP, ".next/server"), {
 })
   .filter((file) => file.endsWith(".js"))
   .map((file) => `.next/server/${file}`);
-const assets = [".next", "public", "src", "drizzle", "node_modules/@img"];
+const assets = [
+  ".next",
+  "public",
+  "src",
+  "drizzle",
+  "node_modules/@img",
+  "node_modules/@takumi-rs",
+];
 const build = spawnSync(
   process.execPath,
   [

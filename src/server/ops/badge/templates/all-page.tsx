@@ -9,13 +9,12 @@ import {
   type BuildBadgeUrlOptions,
   type SocialSize,
 } from "@/lib/validation/badge";
-import { svgDataUri } from "../lib/utils";
 
 export type PreviewType = BadgeType | "social";
 export type PreviewSize = BadgeSize | SocialSize;
 export interface PreviewGroup {
   type: PreviewType;
-  badges: { size: PreviewSize; label: string; svg: string }[];
+  sizes: readonly PreviewSize[];
 }
 
 function pageUrl(
@@ -82,21 +81,21 @@ body{background:${props.bg};color:${props.fg};font-family:system-ui;padding:40px
           <div class="group">
             <h2 class="group-title">{g.type}</h2>
             <div class="grid">
-              {g.badges.map((b) => (
+              {g.sizes.map((size) => (
                 <div class="badge">
                   <div class="header">
                     <a
-                      href={pageUrl(g.type, b.size, props.shared)}
+                      href={pageUrl(g.type, size, props.shared)}
                       target="_blank"
                     >
-                      {b.label}
+                      {`${g.type} (${size})`}
                     </a>
                     <button
                       class="copy"
                       onclick={copyScript(
                         g.type,
-                        b.size,
-                        b.label,
+                        size,
+                        `${g.type} (${size})`,
                         props.shared,
                         "svg",
                       )}
@@ -108,8 +107,8 @@ body{background:${props.bg};color:${props.fg};font-family:system-ui;padding:40px
                       class="copy"
                       onclick={copyScript(
                         g.type,
-                        b.size,
-                        b.label,
+                        size,
+                        `${g.type} (${size})`,
                         props.shared,
                         "png",
                       )}
@@ -121,7 +120,8 @@ body{background:${props.bg};color:${props.fg};font-family:system-ui;padding:40px
                   <img
                     class="badge-img"
                     alt={props.badgeAlt}
-                    src={svgDataUri(b.svg)}
+                    loading="lazy"
+                    src={pageUrl(g.type, size, props.shared)}
                   />
                 </div>
               ))}

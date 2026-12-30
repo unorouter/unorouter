@@ -1,9 +1,9 @@
+/** @jsxImportSource ogwrap */
 import type { BadgeSize } from "@/lib/validation/badge";
+import type { Sized } from "ogwrap";
 import { Dot, FONT_SANS, MonoValue } from "../elements/typography";
-import { makeCipher } from "../elements/cipher";
 import { t } from "../lib/assets";
-import { Brand, Card, PulseDotMarker, Row } from "../elements/primitives";
-import { renderBadgeTemplate } from "../lib/utils";
+import { Brand, Card, PulseDot, Row } from "../elements/primitives";
 import { THEME_COLORS } from "../lib/theme";
 import type { BadgeCtx, BadgeDimsBase } from "../lib/types";
 
@@ -120,19 +120,13 @@ const DIMS: Record<BadgeSize, Dims> = {
   },
 };
 
-export async function generateHero(ctx: BadgeCtx): Promise<string> {
+export function generateHero(ctx: BadgeCtx): Sized {
   const c = THEME_COLORS[ctx.theme];
   const d = DIMS[ctx.size];
   const tokenCount = ctx.stats.token_used.toLocaleString("en-US");
   const modelCount = `${ctx.pricing.modelCount}+`;
   const freeCount = ctx.pricing.freeCount.toLocaleString("en-US");
   const paidCount = ctx.pricing.paidCount.toLocaleString("en-US");
-
-  const cip = makeCipher();
-  const m1 = cip.mark(tokenCount, d.tokenFont, c.text, true);
-  const m2 = d.showMetrics ? cip.mark(modelCount, d.metricFont, c.text) : "";
-  const m3 = d.showMetrics ? cip.mark(freeCount, d.metricFont, c.text) : "";
-  const m4 = d.showMetrics ? cip.mark(paidCount, d.metricFont, c.text) : "";
 
   const node = (
     <Card
@@ -160,12 +154,7 @@ export async function generateHero(ctx: BadgeCtx): Promise<string> {
         <Row style={{ flexWrap: "wrap", gap: 8 }}>
           <Row style={{ width: d.metricWidth, alignItems: "center", gap: 4 }}>
             <Dot text="" c={c} dotSize={d.dotSize} fontSize={d.metricFont} />
-            <MonoValue
-              value={modelCount}
-              c={c}
-              size={d.metricFont}
-              cipherMarker={m2}
-            />
+            <MonoValue value={modelCount} c={c} size={d.metricFont} />
             <span
               style={{
                 fontFamily: FONT_SANS,
@@ -178,12 +167,7 @@ export async function generateHero(ctx: BadgeCtx): Promise<string> {
           </Row>
           <Row style={{ width: d.metricWidth, alignItems: "center", gap: 4 }}>
             <Dot text="" c={c} dotSize={d.dotSize} fontSize={d.metricFont} />
-            <MonoValue
-              value={freeCount}
-              c={c}
-              size={d.metricFont}
-              cipherMarker={m3}
-            />
+            <MonoValue value={freeCount} c={c} size={d.metricFont} />
             <span
               style={{
                 fontFamily: FONT_SANS,
@@ -193,12 +177,7 @@ export async function generateHero(ctx: BadgeCtx): Promise<string> {
             >
               {t(ctx.locale, "BADGE.FREE")}
             </span>
-            <MonoValue
-              value={paidCount}
-              c={c}
-              size={d.metricFont}
-              cipherMarker={m4}
-            />
+            <MonoValue value={paidCount} c={c} size={d.metricFont} />
             <span
               style={{
                 fontFamily: FONT_SANS,
@@ -226,12 +205,7 @@ export async function generateHero(ctx: BadgeCtx): Promise<string> {
       )}
 
       <Row style={{ alignItems: "center", gap: 8 }}>
-        <MonoValue
-          value={tokenCount}
-          c={c}
-          size={d.tokenFont}
-          cipherMarker={m1}
-        />
+        <MonoValue value={tokenCount} c={c} size={d.tokenFont} loop />
         <span
           style={{
             fontFamily: FONT_SANS,
@@ -241,17 +215,10 @@ export async function generateHero(ctx: BadgeCtx): Promise<string> {
         >
           {t(ctx.locale, "BADGE.TOKENS_SERVED")}
         </span>
-        <PulseDotMarker size={d.pulseDotSize} c={c} />
+        <PulseDot size={d.pulseDotSize} c={c} />
       </Row>
     </Card>
   );
 
-  return renderBadgeTemplate({
-    node,
-    width: d.W,
-    height: d.H,
-    pulseDot: { markerColor: c.pulseDotMarker, accentColor: c.accent },
-    cipherTargets: cip.targets,
-    staticMode: ctx.staticMode,
-  });
+  return { element: node, size: { width: d.W, height: d.H } };
 }

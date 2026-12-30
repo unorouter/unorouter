@@ -1,11 +1,11 @@
+/** @jsxImportSource ogwrap */
 import type { BadgeSize } from "@/lib/validation/badge";
-import { makeCipher } from "../elements/cipher";
-import { Brand, Card, Divider, PulseDotMarker } from "../elements/primitives";
+import type { Sized } from "ogwrap";
+import { Brand, Card, Divider, PulseDot } from "../elements/primitives";
 import { Stat } from "../elements/typography";
 import { t } from "../lib/assets";
 import { THEME_COLORS } from "../lib/theme";
 import type { BadgeCtx, BadgeDimsBase } from "../lib/types";
-import { renderBadgeTemplate } from "../lib/utils";
 
 interface Dims extends BadgeDimsBase {
   logoSize: number;
@@ -92,12 +92,10 @@ const DIMS: Record<BadgeSize, Dims> = {
   },
 };
 
-export async function generateTokensBanner(ctx: BadgeCtx): Promise<string> {
+export function generateTokensBanner(ctx: BadgeCtx): Sized {
   const c = THEME_COLORS[ctx.theme];
   const d = DIMS[ctx.size];
   const tokenCount = ctx.stats.token_used.toLocaleString("en-US");
-  const cip = makeCipher();
-  const m1 = cip.mark(tokenCount, d.statSize, c.text, true);
   const isOg = ctx.size === "og";
 
   const node = isOg ? (
@@ -125,9 +123,9 @@ export async function generateTokensBanner(ctx: BadgeCtx): Promise<string> {
         c={c}
         size={d.statSize}
         labelSize={d.labelSize}
-        cipherMarker={m1}
+        loop
       />
-      <PulseDotMarker size={d.dotSize} c={c} />
+      <PulseDot size={d.dotSize} c={c} />
     </Card>
   ) : (
     <Card c={c} style={{ alignItems: "center", padding: `0 ${d.pad}px` }}>
@@ -144,18 +142,11 @@ export async function generateTokensBanner(ctx: BadgeCtx): Promise<string> {
         c={c}
         size={d.statSize}
         labelSize={d.labelSize}
-        cipherMarker={m1}
+        loop
       />
-      <PulseDotMarker size={d.dotSize} c={c} style={{ marginLeft: "auto" }} />
+      <PulseDot size={d.dotSize} c={c} style={{ marginLeft: "auto" }} />
     </Card>
   );
 
-  return renderBadgeTemplate({
-    node,
-    width: d.W,
-    height: d.H,
-    pulseDot: { markerColor: c.pulseDotMarker, accentColor: c.accent },
-    cipherTargets: cip.targets,
-    staticMode: ctx.staticMode,
-  });
+  return { element: node, size: { width: d.W, height: d.H } };
 }

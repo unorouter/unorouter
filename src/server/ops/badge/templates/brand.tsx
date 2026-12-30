@@ -1,8 +1,9 @@
+/** @jsxImportSource ogwrap */
 import type { BadgeSize } from "@/lib/validation/badge";
+import type { Sized } from "ogwrap";
 import { Brand, Card } from "../elements/primitives";
 import { THEME_COLORS } from "../lib/theme";
-import type { BadgeCtx, BadgeDimsBase } from "../lib/types";
-import { renderBadgeTemplate } from "../lib/utils";
+import type { BadgeView, BadgeDimsBase } from "../lib/types";
 
 interface Dims extends BadgeDimsBase {
   logoSize: number;
@@ -19,7 +20,7 @@ const DIMS: Record<BadgeSize, Dims> = {
   og: { W: 900, H: 300, pad: 40, logoSize: 140, brandFont: 72, brandGap: 32 },
 };
 
-export async function generateBrand(ctx: BadgeCtx): Promise<string> {
+export function generateBrand(ctx: BadgeView): Sized {
   const c = THEME_COLORS[ctx.theme];
   const d = DIMS[ctx.size];
 
@@ -41,10 +42,5 @@ export async function generateBrand(ctx: BadgeCtx): Promise<string> {
     </Card>
   );
 
-  return renderBadgeTemplate({
-    node,
-    width: d.W,
-    height: d.H,
-    staticMode: ctx.staticMode,
-  });
+  return { element: node, size: { width: d.W, height: d.H } };
 }

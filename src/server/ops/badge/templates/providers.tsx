@@ -1,10 +1,11 @@
-/* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text */
+/** @jsxImportSource ogwrap */
+/* eslint-disable @next/next/no-img-element */
 import type { BadgeSize } from "@/lib/validation/badge";
+import type { Sized } from "ogwrap";
 import { FONT_MONO, FONT_SANS, MonoValue } from "../elements/typography";
-import { makeCipher } from "../elements/cipher";
 import { t } from "../lib/assets";
-import { Brand, Card, Row } from "../elements/primitives";
-import { getVendorIcon, renderBadgeTemplate, svgDataUri } from "../lib/utils";
+import { Brand, Card, PulseDot, Row } from "../elements/primitives";
+import { getVendorIcon, svgDataUri } from "../lib/utils";
 import { THEME_COLORS } from "../lib/theme";
 import type { BadgeCtx, BadgeDimsBase, ThemeColors } from "../lib/types";
 
@@ -126,7 +127,6 @@ function ProviderIcon(props: {
   svg: string;
   modelCount: number;
   c: ThemeColors;
-  countMarker: string;
   iconSize: number;
   slotWidth: number;
   showCountBadge: boolean;
@@ -178,7 +178,6 @@ function ProviderIcon(props: {
               value={String(props.modelCount)}
               c={{ ...props.c, text: props.c.badgeText }}
               size={props.countBadgeFont}
-              cipherMarker={props.countMarker}
             />
           </span>
         </div>
@@ -192,15 +191,11 @@ function ProviderIcon(props: {
   );
 }
 
-export async function generateProviders(ctx: BadgeCtx): Promise<string> {
+export function generateProviders(ctx: BadgeCtx): Sized {
   const c = THEME_COLORS[ctx.theme];
   const d = DIMS[ctx.size];
   const providerCount = `${ctx.pricing.vendorCount}+`;
   const modelCountValue = `${ctx.pricing.modelCount}+`;
-
-  const cip = makeCipher();
-  const m1 = cip.mark(providerCount, d.headerFont, c.text);
-  const m2 = cip.mark(modelCountValue, d.headerFont, c.text);
 
   const resolved = ctx.pricing.vendorNames
     .map((name) => ({
@@ -215,11 +210,6 @@ export async function generateProviders(ctx: BadgeCtx): Promise<string> {
     .slice(0, d.maxIcons);
 
   const remaining = ctx.pricing.vendorNames.length - resolved.length;
-  const iconMarkers = resolved.map((p) =>
-    d.showCountBadge
-      ? cip.mark(String(p.models), d.countBadgeFont, c.badgeText)
-      : "",
-  );
 
   const node = (
     <Card
@@ -241,12 +231,7 @@ export async function generateProviders(ctx: BadgeCtx): Promise<string> {
         >
           {t(ctx.locale, "BADGE.POWERED_BY")}
         </span>
-        <MonoValue
-          value={providerCount}
-          c={c}
-          size={d.headerFont}
-          cipherMarker={m1}
-        />
+        <MonoValue value={providerCount} c={c} size={d.headerFont} />
         <span
           style={{
             fontFamily: FONT_SANS,
@@ -266,12 +251,7 @@ export async function generateProviders(ctx: BadgeCtx): Promise<string> {
         >
           ·
         </span>
-        <MonoValue
-          value={modelCountValue}
-          c={c}
-          size={d.headerFont}
-          cipherMarker={m2}
-        />
+        <MonoValue value={modelCountValue} c={c} size={d.headerFont} />
         <span
           style={{
             fontFamily: FONT_SANS,
@@ -284,14 +264,13 @@ export async function generateProviders(ctx: BadgeCtx): Promise<string> {
         </span>
       </Row>
       <Row style={{ flexWrap: "wrap", gap: d.gridGap }}>
-        {resolved.map((p, i) => (
+        {resolved.map((p) => (
           <ProviderIcon
             key={p.name}
             name={p.name}
             svg={p.svg}
             modelCount={p.models}
             c={c}
-            countMarker={iconMarkers[i]}
             iconSize={d.iconSize}
             slotWidth={d.slotWidth}
             showCountBadge={d.showCountBadge}
@@ -339,15 +318,7 @@ export async function generateProviders(ctx: BadgeCtx): Promise<string> {
         )}
       </Row>
       <Row style={{ alignItems: "center", gap: 5 }}>
-        <div
-          style={{
-            display: "flex",
-            width: 6,
-            height: 6,
-            borderRadius: 99,
-            backgroundColor: c.pulseDotMarker,
-          }}
-        />
+        <PulseDot size={6} c={c} />
         <Brand
           c={c}
           logoSize={d.brandLogoSize}
@@ -369,12 +340,5 @@ export async function generateProviders(ctx: BadgeCtx): Promise<string> {
     </Card>
   );
 
-  return renderBadgeTemplate({
-    node,
-    width: d.W,
-    height: d.H,
-    cipherTargets: cip.targets,
-    pulseDot: { markerColor: c.pulseDotMarker, accentColor: c.accent },
-    staticMode: ctx.staticMode,
-  });
+  return { element: node, size: { width: d.W, height: d.H } };
 }

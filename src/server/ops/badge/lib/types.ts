@@ -1,7 +1,6 @@
 import type { BadgeSize, Theme } from "@/lib/validation/badge";
 import type { QuotaDataSummary } from "@/openapi";
 import type { Locale } from "next-intl";
-import type { ReactNode } from "react";
 
 export type BadgeStats = QuotaDataSummary;
 
@@ -35,43 +34,25 @@ export interface ThemeColors {
   brandRed: string;
   badgeBg: string;
   badgeText: string;
-  pulseDotMarker: string;
   previewBg: string;
   previewFg: string;
   previewMuted: string;
 }
 
-export interface BadgeCtx {
+export interface BadgeView {
   locale: Locale;
   theme: Theme;
   size: BadgeSize;
   ref?: string;
+}
+
+export interface BadgeCtx extends BadgeView {
   stats: BadgeStats;
   pricing: BadgePricing;
-  staticMode?: boolean;
 }
 
 export interface BadgeDimsBase {
   W: number;
   H: number;
   pad: number;
-}
-
-export interface CipherTarget {
-  value: string;
-  fontSize: number;
-  color: string;
-  markerColor: string;
-  loop?: boolean;
-}
-
-export interface RenderTemplateOpts {
-  node: ReactNode;
-  width: number;
-  height: number;
-  smil?: string;
-  pulseDot?: { markerColor: string; accentColor: string };
-  cipherTargets?: CipherTarget[];
-  staticMode?: boolean;
-  svgBackground?: string;
 }

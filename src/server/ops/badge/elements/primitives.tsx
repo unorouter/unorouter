@@ -1,6 +1,7 @@
-/* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text */
+/** @jsxImportSource ogwrap */
+/* eslint-disable @next/next/no-img-element */
 import { env } from "@/lib/config/env";
-import type { CSSProperties, ReactNode } from "react";
+import type { OgNode, OgStyle } from "ogwrap";
 import { logoDataUri } from "../lib/assets";
 import type { ThemeColors } from "../lib/types";
 import { FONT_SANS } from "./typography";
@@ -8,13 +9,13 @@ import { FONT_SANS } from "./typography";
 export const brandParts = env.appName.split(/(?=[A-Z])/).filter(Boolean);
 export const brandTld = `.${new URL(env.apiUrl).hostname.split(".").pop()}`;
 
-export function Row(props: { style?: CSSProperties; children?: ReactNode }) {
+export function Row(props: { style?: OgStyle; children?: OgNode }) {
   return (
     <div style={{ display: "flex", ...props.style }}>{props.children}</div>
   );
 }
 
-export function Col(props: { style?: CSSProperties; children?: ReactNode }) {
+export function Col(props: { style?: OgStyle; children?: OgNode }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", ...props.style }}>
       {props.children}
@@ -25,8 +26,8 @@ export function Col(props: { style?: CSSProperties; children?: ReactNode }) {
 export function Card(props: {
   c: ThemeColors;
   radius?: number;
-  style?: CSSProperties;
-  children?: ReactNode;
+  style?: OgStyle;
+  children?: OgNode;
 }) {
   return (
     <Row
@@ -68,7 +69,7 @@ export function Logo(props: { size?: number }) {
       src={logoDataUri}
       width={props.size ?? 40}
       height={props.size ?? 40}
-      style={{ borderRadius: 0 }}
+      effect="live"
     />
   );
 }
@@ -108,18 +109,20 @@ export function Brand(props: {
   );
 }
 
-export function PulseDotMarker(props: {
+export function PulseDot(props: {
   size: number;
   c: ThemeColors;
-  style?: Record<string, string | number>;
+  style?: OgStyle;
 }) {
   return (
-    <Row
+    <div
+      effect="pulse"
       style={{
         width: props.size,
         height: props.size,
+        flexShrink: 0,
         borderRadius: "50%",
-        backgroundColor: props.c.pulseDotMarker,
+        backgroundColor: props.c.accent,
         ...props.style,
       }}
     />

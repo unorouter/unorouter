@@ -1,18 +1,18 @@
+/** @jsxImportSource ogwrap */
 import type { BadgeSize } from "@/lib/validation/badge";
-import { makeCipher } from "../elements/cipher";
+import type { Sized } from "ogwrap";
 import {
   Brand,
   Card,
   Col,
   Divider,
-  PulseDotMarker,
+  PulseDot,
   Row,
 } from "../elements/primitives";
 import { Dot, FONT_SANS, MonoValue, Stat } from "../elements/typography";
 import { t } from "../lib/assets";
 import { THEME_COLORS } from "../lib/theme";
 import type { BadgeCtx, BadgeDimsBase } from "../lib/types";
-import { renderBadgeTemplate } from "../lib/utils";
 
 interface Dims extends BadgeDimsBase {
   layout: "horizontal" | "twoColumn";
@@ -127,7 +127,7 @@ const DIMS: Record<BadgeSize, Dims> = {
   },
 };
 
-export async function generateSponsor(ctx: BadgeCtx): Promise<string> {
+export function generateSponsor(ctx: BadgeCtx): Sized {
   const c = THEME_COLORS[ctx.theme];
   const d = DIMS[ctx.size];
   const tokenCount = ctx.stats.token_used.toLocaleString("en-US");
@@ -136,11 +136,6 @@ export async function generateSponsor(ctx: BadgeCtx): Promise<string> {
   const modelCount = `${ctx.pricing.modelCount}+`;
   const freeCount = ctx.pricing.freeCount.toLocaleString("en-US");
   const paidCount = ctx.pricing.paidCount.toLocaleString("en-US");
-
-  const cip = makeCipher();
-  const m1 = cip.mark(tokenCount, d.statSize, c.text, true);
-  const m2 = cip.mark(requestCount, d.statSize, c.text, true);
-  const m3 = cip.mark(tpmCount, d.statSize, c.text, true);
 
   if (d.layout === "horizontal") {
     const node = (
@@ -159,7 +154,7 @@ export async function generateSponsor(ctx: BadgeCtx): Promise<string> {
             c={c}
             size={d.statSize}
             labelSize={d.labelSize}
-            cipherMarker={m1}
+            loop
           />
           <Stat
             value={requestCount}
@@ -167,7 +162,7 @@ export async function generateSponsor(ctx: BadgeCtx): Promise<string> {
             c={c}
             size={d.statSize}
             labelSize={d.labelSize}
-            cipherMarker={m2}
+            loop
           />
           <Stat
             value={tpmCount}
@@ -175,26 +170,15 @@ export async function generateSponsor(ctx: BadgeCtx): Promise<string> {
             c={c}
             size={d.statSize}
             labelSize={d.labelSize}
-            cipherMarker={m3}
+            loop
           />
         </Row>
-        <PulseDotMarker size={d.dotSize} c={c} style={{ marginLeft: "auto" }} />
+        <PulseDot size={d.dotSize} c={c} style={{ marginLeft: "auto" }} />
       </Card>
     );
 
-    return renderBadgeTemplate({
-      node,
-      width: d.W,
-      height: d.H,
-      pulseDot: { markerColor: c.pulseDotMarker, accentColor: c.accent },
-      cipherTargets: cip.targets,
-      staticMode: ctx.staticMode,
-    });
+    return { element: node, size: { width: d.W, height: d.H } };
   }
-
-  const m4 = cip.mark(modelCount, d.modelCountFont, c.text);
-  const m5 = cip.mark(freeCount, d.modelCountFont, c.text);
-  const m6 = cip.mark(paidCount, d.modelCountFont, c.text);
 
   const node = (
     <Card c={c}>
@@ -227,12 +211,7 @@ export async function generateSponsor(ctx: BadgeCtx): Promise<string> {
                 backgroundColor: c.accent,
               }}
             />
-            <MonoValue
-              value={modelCount}
-              c={c}
-              size={d.modelCountFont}
-              cipherMarker={m4}
-            />
+            <MonoValue value={modelCount} c={c} size={d.modelCountFont} />
             <span
               style={{
                 fontFamily: FONT_SANS,
@@ -252,12 +231,7 @@ export async function generateSponsor(ctx: BadgeCtx): Promise<string> {
                 backgroundColor: c.accent,
               }}
             />
-            <MonoValue
-              value={freeCount}
-              c={c}
-              size={d.modelCountFont}
-              cipherMarker={m5}
-            />
+            <MonoValue value={freeCount} c={c} size={d.modelCountFont} />
             <span
               style={{
                 fontFamily: FONT_SANS,
@@ -267,12 +241,7 @@ export async function generateSponsor(ctx: BadgeCtx): Promise<string> {
             >
               {t(ctx.locale, "BADGE.FREE")}
             </span>
-            <MonoValue
-              value={paidCount}
-              c={c}
-              size={d.modelCountFont}
-              cipherMarker={m6}
-            />
+            <MonoValue value={paidCount} c={c} size={d.modelCountFont} />
             <span
               style={{
                 fontFamily: FONT_SANS,
@@ -334,34 +303,27 @@ export async function generateSponsor(ctx: BadgeCtx): Promise<string> {
             label={t(ctx.locale, "BADGE.TOKENS_SERVED")}
             c={c}
             size={d.statSize}
-            cipherMarker={m1}
+            loop
           />
-          <PulseDotMarker size={d.dotSize} c={c} style={{ marginBottom: 12 }} />
+          <PulseDot size={d.dotSize} c={c} style={{ marginBottom: 12 }} />
         </Row>
         <Stat
           value={requestCount}
           label={t(ctx.locale, "BADGE.REQUESTS")}
           c={c}
           size={d.statSize}
-          cipherMarker={m2}
+          loop
         />
         <Stat
           value={tpmCount}
           label={t(ctx.locale, "BADGE.TOKENS_MIN")}
           c={c}
           size={d.statSize}
-          cipherMarker={m3}
+          loop
         />
       </Col>
     </Card>
   );
 
-  return renderBadgeTemplate({
-    node,
-    width: d.W,
-    height: d.H,
-    pulseDot: { markerColor: c.pulseDotMarker, accentColor: c.accent },
-    cipherTargets: cip.targets,
-    staticMode: ctx.staticMode,
-  });
+  return { element: node, size: { width: d.W, height: d.H } };
 }

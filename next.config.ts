@@ -48,11 +48,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Bundling satori rewrites harfbuzz's wasm path to "/ROOT" and every badge 500s.
-  serverExternalPackages: ["wasmoon", "sharp", "unpdf", "satori"],
+  serverExternalPackages: ["wasmoon", "sharp", "unpdf", "@takumi-rs/core"],
   transpilePackages: ["@unorouter/safe-fetch"],
   // The SW route bundles with esbuild at request time, which the tracer misses.
   outputFileTracingIncludes: {
+    // Bun loads the CommonJS build, the tracer only sees the ES one.
+    "/api/**": [
+      "./node_modules/@takumi-rs/core/dist/*.cjs",
+      "./node_modules/@takumi-rs/helpers/dist/**/*.cjs",
+    ],
     "/sw-worker/**": [
       "./node_modules/esbuild/**/*",
       "./node_modules/@esbuild/**/*",

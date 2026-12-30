@@ -1,17 +1,14 @@
+/** @jsxImportSource ogwrap */
 import type { PricingCatalogModel } from "@/openapi";
-import type { ReactNode } from "react";
+import type { OgNode, Sized } from "ogwrap";
 import { IconCell } from "../elements/feature-badge";
 import { Brand } from "../elements/primitives";
 import { FONT_MONO, FONT_SANS } from "../elements/typography";
 import { t } from "../lib/assets";
-import { bgSvg, RAINBOW } from "../lib/glow";
+import { GlowFrame } from "../elements/glow";
 import { THEME_COLORS } from "../lib/theme";
-import type { BadgeCtx } from "../lib/types";
-import {
-  getVendorColorIcon,
-  prepIconSvg,
-  renderBadgeTemplate,
-} from "../lib/utils";
+import type { Locale } from "next-intl";
+import { getVendorColorIcon, prepIconSvg } from "../lib/utils";
 
 const W = 1200;
 const H = 630;
@@ -63,7 +60,7 @@ function ModelStat(props: {
 }
 
 export function PriceStats(props: {
-  ctx: BadgeCtx;
+  locale: Locale;
   model: PricingCatalogModel;
   gap: number;
   valueFont?: number;
@@ -77,7 +74,7 @@ export function PriceStats(props: {
           model.is_fixed_price ? model.fixed_price : model.input_price,
         )}
         label={t(
-          props.ctx.locale,
+          props.locale,
           model.is_fixed_price ? "BADGE.MODEL" : "BADGE.INPUT",
         )}
         valueFont={props.valueFont}
@@ -86,7 +83,7 @@ export function PriceStats(props: {
       {!model.is_fixed_price && (
         <ModelStat
           value={fmtPrice(model.output_price)}
-          label={t(props.ctx.locale, "BADGE.OUTPUT")}
+          label={t(props.locale, "BADGE.OUTPUT")}
           valueFont={props.valueFont}
           labelFont={props.labelFont}
         />
@@ -95,54 +92,37 @@ export function PriceStats(props: {
   );
 }
 
-export async function renderOgFrame(opts: {
-  ctx: BadgeCtx;
+export function renderOgFrame(opts: {
   focus: number;
   justifyBetween?: boolean;
-  children: ReactNode;
-}): Promise<string> {
-  const node = (
-    <div
-      style={{ display: "flex", flexDirection: "column", width: W, height: H }}
-    >
-      <div
+  children: OgNode;
+}): Sized {
+  return {
+    size: { width: W, height: H },
+    element: (
+      <GlowFrame
+        width={W}
+        height={H}
+        focus={opts.focus}
+        intensity={0.7}
+        layout="grid"
         style={{
-          display: "flex",
-          flexDirection: "column",
-          width: W,
-          height: H - 1,
           padding: `${PAD}px ${PAD}px ${Math.round(PAD * 0.75)}px`,
-          ...(opts.justifyBetween && { justifyContent: "space-between" }),
+          justifyContent: opts.justifyBetween ? "space-between" : "flex-start",
         }}
       >
         <Brand c={THEME_COLORS.dark} logoSize={64} fontSize={40} />
         {opts.children}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          width: W,
-          height: 1,
-          backgroundImage: RAINBOW,
-        }}
-      />
-    </div>
-  );
-
-  return renderBadgeTemplate({
-    node,
-    width: W,
-    height: H,
-    svgBackground: bgSvg(W, H, opts.focus, 0.7, "grid"),
-    staticMode: opts.ctx.staticMode,
-  });
+      </GlowFrame>
+    ),
+  };
 }
 
-export async function generateModel(
-  ctx: BadgeCtx,
+export function generateModel(
+  locale: Locale,
   model: PricingCatalogModel | null,
   requested: string,
-): Promise<string> {
+): Sized {
   const name = model?.model_name ?? requested;
   const vendorSvg = model ? getVendorColorIcon(model.vendor) : null;
   const contextWindow = model?.metadata?.contextWindow;
@@ -159,18 +139,18 @@ export async function generateModel(
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {model.is_free ? (
           <ModelStat
-            value={t(ctx.locale, "BADGE.FREE").toUpperCase()}
-            label={t(ctx.locale, "BADGE.PRICES_NOTE")}
+            value={t(locale, "BADGE.FREE").toUpperCase()}
+            label={t(locale, "BADGE.PRICES_NOTE")}
             valueColor="#46d36a"
           />
         ) : (
-          <PriceStats ctx={ctx} model={model} gap={64} />
+          <PriceStats locale={locale} model={model} gap={64} />
         )}
         {!model.is_free && (
           <span
             style={{ fontFamily: FONT_SANS, fontSize: 18, color: "#9aa0a6" }}
           >
-            {t(ctx.locale, "BADGE.PRICES_NOTE")}
+            {t(locale, "BADGE.PRICES_NOTE")}
           </span>
         )}
       </div>
@@ -197,7 +177,7 @@ export async function generateModel(
           <span
             style={{ fontFamily: FONT_SANS, fontSize: 20, color: "#9aa0a6" }}
           >
-            {t(ctx.locale, "BADGE.CONTEXT")}
+            {t(locale, "BADGE.CONTEXT")}
           </span>
         </div>
       )}
@@ -205,10 +185,8 @@ export async function generateModel(
   ) : null;
 
   return renderOgFrame({
-    ctx,
     focus: 60,
     justifyBetween: true,
-    // Array, not a fragment: satori renders a fragment as a wrapper node.
     children: [
       <div
         key="head"

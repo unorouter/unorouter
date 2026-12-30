@@ -1,4 +1,5 @@
-import type { CSSProperties } from "react";
+/** @jsxImportSource ogwrap */
+import type { OgStyle } from "ogwrap";
 import type { ThemeColors } from "../lib/types";
 import { Col, Row } from "./primitives";
 
@@ -9,16 +10,18 @@ export function MonoValue(props: {
   value: string;
   c: ThemeColors;
   size?: number;
-  cipherMarker?: string;
+  /** Half of the digits never stop running. */
+  loop?: boolean;
 }) {
   return (
     <span
+      effect={props.loop ? "scramble-loop" : "scramble"}
       style={{
         direction: "ltr",
         fontFamily: FONT_MONO,
         fontSize: props.size ?? 28,
         fontWeight: 700,
-        color: props.cipherMarker ?? props.c.text,
+        color: props.c.text,
       }}
     >
       {props.value}
@@ -30,7 +33,7 @@ export function Label(props: {
   text: string;
   c: ThemeColors;
   size?: number;
-  style?: CSSProperties;
+  style?: OgStyle;
 }) {
   return (
     <span
@@ -54,7 +57,7 @@ export function Stat(props: {
   c: ThemeColors;
   size?: number;
   labelSize?: number;
-  cipherMarker?: string;
+  loop?: boolean;
 }) {
   return (
     <Col style={{ alignItems: "flex-start" }}>
@@ -62,7 +65,7 @@ export function Stat(props: {
         value={props.value}
         c={props.c}
         size={props.size}
-        cipherMarker={props.cipherMarker}
+        loop={props.loop}
       />
       <Label text={props.label} c={props.c} size={props.labelSize} />
     </Col>

@@ -1,17 +1,12 @@
-/* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text */
+/** @jsxImportSource ogwrap */
+/* eslint-disable @next/next/no-img-element */
 import { formatPrice } from "@/lib/utils/format/number";
 import type { BadgeSize } from "@/lib/validation/badge";
-import { makeCipher } from "../elements/cipher";
+import type { Sized } from "ogwrap";
 import { Brand, Card, Row } from "../elements/primitives";
 import { FONT_MONO, FONT_SANS, Label, MonoValue } from "../elements/typography";
 import { t } from "../lib/assets";
-import {
-  computeSize,
-  discount,
-  getVendorIcon,
-  renderBadgeTemplate,
-  svgDataUri,
-} from "../lib/utils";
+import { computeSize, discount, getVendorIcon, svgDataUri } from "../lib/utils";
 import { THEME_COLORS } from "../lib/theme";
 import type {
   BadgeCtx,
@@ -166,8 +161,6 @@ function PriceCell(props: {
   current: number;
   c: ThemeColors;
   width: number;
-  currentMarker: string;
-  originalMarker?: string;
   showOriginal: boolean;
   priceFont: number;
   origFont: number;
@@ -184,11 +177,12 @@ function PriceCell(props: {
     >
       {props.showOriginal && props.original !== null ? (
         <span
+          effect="scramble"
           style={{
             direction: "ltr",
             fontFamily: FONT_MONO,
             fontSize: props.origFont,
-            color: props.originalMarker ?? props.c.muted,
+            color: props.c.muted,
             textDecoration: "line-through",
           }}
         >
@@ -201,7 +195,6 @@ function PriceCell(props: {
         value={formatPrice(props.current)}
         c={props.c}
         size={props.priceFont}
-        cipherMarker={props.currentMarker}
       />
     </div>
   );
@@ -210,12 +203,6 @@ function PriceCell(props: {
 function PriceRow(props: {
   row: BadgePricingRow;
   c: ThemeColors;
-  inputCurrentMarker: string;
-  inputOriginalMarker?: string;
-  outputCurrentMarker: string;
-  outputOriginalMarker?: string;
-  discountMarker?: string;
-  disc: string;
   showOriginal: boolean;
   modelWidth: number;
   priceWidth: number;
@@ -226,6 +213,10 @@ function PriceRow(props: {
   discountFont: number;
 }) {
   const iconSvg = getVendorIcon(props.row.vendor);
+  const disc =
+    props.showOriginal && props.row.originalInputPrice
+      ? discount(props.row.originalInputPrice, props.row.inputPrice)
+      : "";
 
   return (
     <Row style={{ alignItems: "center", padding: "6px 0" }}>
@@ -255,8 +246,6 @@ function PriceRow(props: {
         current={props.row.inputPrice}
         c={props.c}
         width={props.priceWidth}
-        currentMarker={props.inputCurrentMarker}
-        originalMarker={props.inputOriginalMarker}
         showOriginal={props.showOriginal}
         priceFont={props.priceFont}
         origFont={props.origFont}
@@ -266,13 +255,11 @@ function PriceRow(props: {
         current={props.row.outputPrice}
         c={props.c}
         width={props.priceWidth}
-        currentMarker={props.outputCurrentMarker}
-        originalMarker={props.outputOriginalMarker}
         showOriginal={props.showOriginal}
         priceFont={props.priceFont}
         origFont={props.origFont}
       />
-      {props.disc ? (
+      {disc ? (
         <Row
           style={{
             backgroundColor: props.c.accentMuted,
@@ -281,10 +268,9 @@ function PriceRow(props: {
           }}
         >
           <MonoValue
-            value={props.disc}
+            value={disc}
             c={{ ...props.c, text: props.c.accent }}
             size={props.discountFont}
-            cipherMarker={props.discountMarker}
           />
         </Row>
       ) : null}
@@ -292,7 +278,7 @@ function PriceRow(props: {
   );
 }
 
-export async function generatePricing(ctx: BadgeCtx): Promise<string> {
+export function generatePricing(ctx: BadgeCtx): Sized {
   const c = THEME_COLORS[ctx.theme];
   const d = DIMS[ctx.size];
   const displayRows = ctx.pricing.rows.slice(0, d.maxRows);
@@ -306,46 +292,7 @@ export async function generatePricing(ctx: BadgeCtx): Promise<string> {
     const pct = Math.round((1 - r.inputPrice / r.originalInputPrice) * 100);
     return pct > max ? pct : max;
   }, 0);
-
-  const cip = makeCipher();
   const headerValue = `${maxDiscount}%`;
-  const headerMarker = cip.mark(headerValue, d.headerFont, c.text);
-
-  const rowMarkers = displayRows.map((row) => {
-    const inputCurrent = cip.mark(
-      formatPrice(row.inputPrice),
-      d.priceFont,
-      c.text,
-    );
-    const inputOriginal =
-      d.showOriginal && row.originalInputPrice !== null
-        ? cip.mark(formatPrice(row.originalInputPrice), d.origFont, c.muted)
-        : undefined;
-    const outputCurrent = cip.mark(
-      formatPrice(row.outputPrice),
-      d.priceFont,
-      c.text,
-    );
-    const outputOriginal =
-      d.showOriginal && row.originalOutputPrice !== null
-        ? cip.mark(formatPrice(row.originalOutputPrice), d.origFont, c.muted)
-        : undefined;
-    const disc =
-      d.showOriginal && row.originalInputPrice
-        ? discount(row.originalInputPrice, row.inputPrice)
-        : "";
-    const discountM = disc
-      ? cip.mark(disc, d.discountFont, c.accent)
-      : undefined;
-    return {
-      inputCurrent,
-      inputOriginal,
-      outputCurrent,
-      outputOriginal,
-      discountM,
-      disc,
-    };
-  });
 
   const node = (
     <Card c={c} style={{ flexDirection: "column", padding: d.pad }}>
@@ -365,12 +312,7 @@ export async function generatePricing(ctx: BadgeCtx): Promise<string> {
         >
           | {t(ctx.locale, "BADGE.SAVE_UP_TO")}
         </span>
-        <MonoValue
-          value={headerValue}
-          c={c}
-          size={d.headerFont}
-          cipherMarker={headerMarker}
-        />
+        <MonoValue value={headerValue} c={c} size={d.headerFont} />
       </Row>
       <Row
         style={{
@@ -398,17 +340,11 @@ export async function generatePricing(ctx: BadgeCtx): Promise<string> {
           style={{ width: d.priceWidth }}
         />
       </Row>
-      {displayRows.map((row, i) => (
+      {displayRows.map((row) => (
         <PriceRow
           key={row.model}
           row={row}
           c={c}
-          inputCurrentMarker={rowMarkers[i].inputCurrent}
-          inputOriginalMarker={rowMarkers[i].inputOriginal}
-          outputCurrentMarker={rowMarkers[i].outputCurrent}
-          outputOriginalMarker={rowMarkers[i].outputOriginal}
-          discountMarker={rowMarkers[i].discountM}
-          disc={rowMarkers[i].disc}
           showOriginal={d.showOriginal}
           modelWidth={d.modelWidth}
           priceWidth={d.priceWidth}
@@ -434,11 +370,5 @@ export async function generatePricing(ctx: BadgeCtx): Promise<string> {
     </Card>
   );
 
-  return renderBadgeTemplate({
-    node,
-    width: size.W,
-    height: size.H,
-    cipherTargets: cip.targets,
-    staticMode: ctx.staticMode,
-  });
+  return { element: node, size: { width: size.W, height: size.H } };
 }

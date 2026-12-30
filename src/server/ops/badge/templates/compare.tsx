@@ -1,8 +1,10 @@
+/** @jsxImportSource ogwrap */
 import type { PricingCatalogModel } from "@/openapi";
+import type { Sized } from "ogwrap";
 import { IconCell } from "../elements/feature-badge";
 import { FONT_MONO, FONT_SANS } from "../elements/typography";
 import { t } from "../lib/assets";
-import type { BadgeCtx } from "../lib/types";
+import type { Locale } from "next-intl";
 import { getVendorColorIcon, prepIconSvg } from "../lib/utils";
 import { PriceStats, renderOgFrame } from "./model";
 
@@ -10,7 +12,7 @@ const W = 1200;
 const PAD = 64;
 
 function CompareSide(props: {
-  ctx: BadgeCtx;
+  locale: Locale;
   model: PricingCatalogModel | null;
   requested: string;
 }) {
@@ -52,11 +54,11 @@ function CompareSide(props: {
               color: "#46d36a",
             }}
           >
-            {t(props.ctx.locale, "BADGE.FREE").toUpperCase()}
+            {t(props.locale, "BADGE.FREE").toUpperCase()}
           </span>
         ) : (
           <PriceStats
-            ctx={props.ctx}
+            locale={props.locale}
             model={model}
             gap={40}
             valueFont={30}
@@ -67,12 +69,11 @@ function CompareSide(props: {
   );
 }
 
-export async function generateCompare(
-  ctx: BadgeCtx,
+export function generateCompare(
+  locale: Locale,
   pair: { model: PricingCatalogModel | null; requested: string }[],
-): Promise<string> {
+): Sized {
   return renderOgFrame({
-    ctx,
     focus: 50,
     children: (
       <div
@@ -84,7 +85,7 @@ export async function generateCompare(
         }}
       >
         <CompareSide
-          ctx={ctx}
+          locale={locale}
           model={pair[0]?.model ?? null}
           requested={pair[0]?.requested ?? ""}
         />
@@ -100,7 +101,7 @@ export async function generateCompare(
           VS
         </span>
         <CompareSide
-          ctx={ctx}
+          locale={locale}
           model={pair[1]?.model ?? null}
           requested={pair[1]?.requested ?? ""}
         />

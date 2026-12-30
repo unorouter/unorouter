@@ -1,11 +1,12 @@
+/** @jsxImportSource ogwrap */
 import type { BadgeSize } from "@/lib/validation/badge";
-import { makeCipher, pulseDot } from "../elements/cipher";
-import { BrandName, Card, Logo } from "../elements/primitives";
+import type { Sized } from "ogwrap";
+import { BrandName, Card, Logo, PulseDot } from "../elements/primitives";
 import { Label, MonoValue } from "../elements/typography";
 import { t } from "../lib/assets";
 import { THEME_COLORS } from "../lib/theme";
 import type { BadgeCtx, BadgeDimsBase } from "../lib/types";
-import { formatCompact, renderBadgeTemplate } from "../lib/utils";
+import { formatCompact } from "../lib/utils";
 
 interface Dims extends BadgeDimsBase {
   logo: number;
@@ -99,12 +100,10 @@ const DIMS: Record<BadgeSize, Dims> = {
   },
 };
 
-export async function generateTokensSquare(ctx: BadgeCtx): Promise<string> {
+export function generateTokensSquare(ctx: BadgeCtx): Sized {
   const c = THEME_COLORS[ctx.theme];
   const d = DIMS[ctx.size];
   const value = formatCompact(ctx.stats.token_used);
-  const cip = makeCipher();
-  const m1 = cip.mark(value, d.valueSize, c.text);
   const isOg = ctx.size === "og";
 
   const node = isOg ? (
@@ -137,13 +136,22 @@ export async function generateTokensSquare(ctx: BadgeCtx): Promise<string> {
           gap: d.gap / 2,
         }}
       >
-        <MonoValue value={value} c={c} size={d.valueSize} cipherMarker={m1} />
+        <MonoValue value={value} c={c} size={d.valueSize} />
         <Label
           text={t(ctx.locale, "BADGE.TOKENS_SERVED")}
           c={c}
           size={d.labelSize}
         />
       </div>
+      <PulseDot
+        size={d.dotR * 2}
+        c={c}
+        style={{
+          position: "absolute",
+          left: d.W / 2 - d.dotR - 1,
+          top: d.dotY - d.dotR - 1,
+        }}
+      />
     </Card>
   ) : (
     <Card
@@ -159,21 +167,23 @@ export async function generateTokensSquare(ctx: BadgeCtx): Promise<string> {
     >
       <Logo size={d.logo} />
       <BrandName c={c} size={d.brandFont} />
-      <MonoValue value={value} c={c} size={d.valueSize} cipherMarker={m1} />
+      <MonoValue value={value} c={c} size={d.valueSize} />
       <Label
         text={t(ctx.locale, "BADGE.TOKENS_SERVED")}
         c={c}
         size={d.labelSize}
       />
+      <PulseDot
+        size={d.dotR * 2}
+        c={c}
+        style={{
+          position: "absolute",
+          left: d.W / 2 - d.dotR - 1,
+          top: d.dotY - d.dotR - 1,
+        }}
+      />
     </Card>
   );
 
-  return renderBadgeTemplate({
-    node,
-    width: d.W,
-    height: d.H,
-    smil: pulseDot(d.W / 2, d.dotY, d.dotR, c.accent, ctx.staticMode),
-    cipherTargets: cip.targets,
-    staticMode: ctx.staticMode,
-  });
+  return { element: node, size: { width: d.W, height: d.H } };
 }

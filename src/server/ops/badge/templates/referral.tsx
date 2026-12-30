@@ -1,11 +1,12 @@
+/** @jsxImportSource ogwrap */
 import { env } from "@/lib/config/env";
 import type { BadgeSize } from "@/lib/validation/badge";
+import type { Sized } from "ogwrap";
 import { Brand, Card, Col, Row } from "../elements/primitives";
 import { FONT_MONO, FONT_SANS } from "../elements/typography";
 import { t } from "../lib/assets";
 import { THEME_COLORS } from "../lib/theme";
-import type { BadgeCtx, BadgeDimsBase } from "../lib/types";
-import { renderBadgeTemplate } from "../lib/utils";
+import type { BadgeView, BadgeDimsBase } from "../lib/types";
 
 interface Dims extends BadgeDimsBase {
   logoSize: number;
@@ -127,7 +128,7 @@ const DIMS: Record<BadgeSize, Dims> = {
   },
 };
 
-export async function generateReferral(ctx: BadgeCtx): Promise<string> {
+export function generateReferral(ctx: BadgeView): Sized {
   const c = THEME_COLORS[ctx.theme];
   const d = DIMS[ctx.size];
   const ref = ctx.ref ?? "YOUR_CODE";
@@ -231,10 +232,5 @@ export async function generateReferral(ctx: BadgeCtx): Promise<string> {
     </Card>
   );
 
-  return renderBadgeTemplate({
-    node,
-    width: d.W,
-    height: d.H,
-    staticMode: ctx.staticMode,
-  });
+  return { element: node, size: { width: d.W, height: d.H } };
 }

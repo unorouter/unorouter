@@ -1,21 +1,14 @@
-/* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text */
-import type { ReactNode } from "react";
-import type { SocialSize, Theme } from "@/lib/validation/badge";
+/** @jsxImportSource ogwrap */
+import type { OgNode, Sized } from "ogwrap";
+import type { SocialSize } from "@/lib/validation/badge";
 import { FONT_SANS } from "../elements/typography";
 import { brandTld, Logo } from "../elements/primitives";
-import { bgSvg, RAINBOW } from "../lib/glow";
-import {
-  getVendorColorIcon,
-  POPULAR_VENDORS,
-  prepIconSvg,
-  renderBadgeTemplate,
-  svgDataUri,
-} from "../lib/utils";
+import { IconCell } from "../elements/feature-badge";
+import { GlowFrame } from "../elements/glow";
+import { getVendorColorIcon, POPULAR_VENDORS, prepIconSvg } from "../lib/utils";
 
 interface SocialCtx {
-  theme: Theme;
   size: SocialSize;
-  staticMode?: boolean;
   modelCount: number;
 }
 
@@ -44,7 +37,7 @@ const DIMS: Record<SocialSize, SocialDims> = {
     logoSize: 120,
     titleFont: 76,
     taglineFont: 28,
-    cell: 116,
+    cell: 118,
     iconSize: 60,
     gridGap: 16,
     layout: "strip",
@@ -58,7 +51,7 @@ const DIMS: Record<SocialSize, SocialDims> = {
     logoSize: 120,
     titleFont: 76,
     taglineFont: 28,
-    cell: 116,
+    cell: 118,
     iconSize: 60,
     gridGap: 16,
     layout: "strip",
@@ -72,11 +65,11 @@ const DIMS: Record<SocialSize, SocialDims> = {
     logoSize: 88,
     titleFont: 48,
     taglineFont: 20,
-    cell: 84,
+    cell: 86,
     iconSize: 46,
     gridGap: 12,
     layout: "grid",
-    cols: 4,
+    cols: 3,
     gridWidth: 372,
     showTagline: true,
   },
@@ -87,38 +80,15 @@ const DIMS: Record<SocialSize, SocialDims> = {
     logoSize: 176,
     titleFont: 96,
     taglineFont: 40,
-    cell: 168,
+    cell: 170,
     iconSize: 92,
     gridGap: 24,
     layout: "grid",
-    cols: 4,
+    cols: 3,
     gridWidth: 744,
     showTagline: true,
   },
 };
-
-function IconCell(props: { svg: string; cell: number; iconSize: number }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        width: props.cell,
-        height: props.cell,
-        borderRadius: 18,
-        backgroundColor: "rgba(10,8,16,0.72)",
-        border: "1px solid rgba(255,255,255,0.06)",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <img
-        src={svgDataUri(prepIconSvg(props.svg))}
-        width={props.iconSize}
-        height={props.iconSize}
-      />
-    </div>
-  );
-}
 
 function Wordmark(props: {
   logoSize: number;
@@ -164,14 +134,14 @@ function Wordmark(props: {
   );
 }
 
-export async function generateSocial(ctx: SocialCtx): Promise<string> {
+export function generateSocial(ctx: SocialCtx): Sized {
   const d = DIMS[ctx.size] ?? DIMS.reddit;
 
   const icons = POPULAR_VENDORS.map((v) => getVendorColorIcon(v)).filter(
     (s): s is string => s !== null,
   );
 
-  let content: ReactNode;
+  let content: OgNode;
 
   if (d.layout === "strip") {
     const wmWidth = d.wordmarkWidth ?? Math.round(d.W * 0.46);
@@ -210,7 +180,13 @@ export async function generateSocial(ctx: SocialCtx): Promise<string> {
           }}
         >
           {row.map((svg, i) => (
-            <IconCell key={i} svg={svg} cell={d.cell} iconSize={d.iconSize} />
+            <IconCell
+              key={i}
+              svg={prepIconSvg(svg)}
+              cell={d.cell}
+              iconSize={d.iconSize}
+              radius={18}
+            />
           ))}
         </div>
       </div>
@@ -231,7 +207,13 @@ export async function generateSocial(ctx: SocialCtx): Promise<string> {
         }}
       >
         {cells.map((svg, i) => (
-          <IconCell key={i} svg={svg} cell={d.cell} iconSize={d.iconSize} />
+          <IconCell
+            key={i}
+            svg={prepIconSvg(svg)}
+            cell={d.cell}
+            iconSize={d.iconSize}
+            radius={18}
+          />
         ))}
       </div>
     );
@@ -277,37 +259,18 @@ export async function generateSocial(ctx: SocialCtx): Promise<string> {
     );
   }
 
-  const rainbowH = 1;
-  const focusX = d.layout === "strip" ? 84 : 78;
-  const glowIntensity = d.layout === "strip" ? 0.5 : 0.85;
-  const node = (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        width: d.W,
-        height: d.H,
-      }}
-    >
-      <div style={{ display: "flex", width: d.W, height: d.H - rainbowH }}>
+  return {
+    size: { width: d.W, height: d.H },
+    element: (
+      <GlowFrame
+        width={d.W}
+        height={d.H}
+        focus={d.layout === "strip" ? 84 : 78}
+        intensity={d.layout === "strip" ? 0.5 : 0.85}
+        layout={d.layout}
+      >
         {content}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          width: d.W,
-          height: rainbowH,
-          backgroundImage: RAINBOW,
-        }}
-      />
-    </div>
-  );
-
-  return renderBadgeTemplate({
-    node,
-    width: d.W,
-    height: d.H,
-    svgBackground: bgSvg(d.W, d.H, focusX, glowIntensity, d.layout),
-    staticMode: ctx.staticMode,
-  });
+      </GlowFrame>
+    ),
+  };
 }

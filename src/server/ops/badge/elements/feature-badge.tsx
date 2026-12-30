@@ -1,9 +1,10 @@
-/* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text */
+/** @jsxImportSource ogwrap */
+/* eslint-disable @next/next/no-img-element */
 import type { BadgeSize } from "@/lib/validation/badge";
-import type { ReactNode } from "react";
-import { bgSvg, RAINBOW } from "../lib/glow";
+import type { OgNode, Sized } from "ogwrap";
 import type { BadgeCtx, BadgeDimsBase } from "../lib/types";
-import { prepIconSvg, renderBadgeTemplate, svgDataUri } from "../lib/utils";
+import { prepIconSvg, svgDataUri } from "../lib/utils";
+import { GlowFrame } from "./glow";
 import { brandParts, Logo } from "./primitives";
 import { FONT_MONO, FONT_SANS } from "./typography";
 
@@ -133,6 +134,7 @@ export function IconCell(props: {
   svg: string;
   cell: number;
   iconSize: number;
+  radius?: number;
 }) {
   return (
     <div
@@ -141,7 +143,8 @@ export function IconCell(props: {
         width: props.cell,
         height: props.cell,
         boxSizing: "border-box",
-        borderRadius: Math.max(8, Math.round(props.cell * 0.22)),
+        borderRadius:
+          props.radius ?? Math.max(8, Math.round(props.cell * 0.22)),
         backgroundColor: "rgba(10,8,16,0.72)",
         border: "1px solid rgba(255,255,255,0.06)",
         alignItems: "center",
@@ -168,9 +171,7 @@ export interface FeatureBadgeOpts {
   stat?: { value: string; label: string };
 }
 
-export async function renderFeatureBadge(
-  opts: FeatureBadgeOpts,
-): Promise<string> {
+export function renderFeatureBadge(opts: FeatureBadgeOpts): Sized {
   const d = opts.dims[opts.ctx.size] ?? opts.dims.md;
   const features = opts.features.slice(0, d.count);
 
@@ -219,7 +220,15 @@ export async function renderFeatureBadge(
           </div>
         </div>
         {d.showTagline && (
-          <span style={{ fontSize: d.taglineFont, color: "#9aa0a6", fontFamily: FONT_SANS }}>{opts.tagline}</span>
+          <span
+            style={{
+              fontSize: d.taglineFont,
+              color: "#9aa0a6",
+              fontFamily: FONT_SANS,
+            }}
+          >
+            {opts.tagline}
+          </span>
         )}
       </div>
       {d.statFont && opts.stat && (
@@ -241,7 +250,15 @@ export async function renderFeatureBadge(
           >
             {opts.stat.value}
           </span>
-          <span style={{ fontSize: d.taglineFont, color: "#9aa0a6", fontFamily: FONT_SANS }}>{opts.stat.label}</span>
+          <span
+            style={{
+              fontSize: d.taglineFont,
+              color: "#9aa0a6",
+              fontFamily: FONT_SANS,
+            }}
+          >
+            {opts.stat.label}
+          </span>
         </div>
       )}
     </div>
@@ -252,7 +269,7 @@ export async function renderFeatureBadge(
   const contentW = d.W - d.pad * 2;
   const featuresW = vg ? contentW - vendorW - 44 : contentW;
 
-  let grid: ReactNode;
+  let grid: OgNode;
   if (d.showLabels) {
     const chipW = Math.floor((featuresW - d.gap) / 2);
     grid = (
@@ -275,8 +292,16 @@ export async function renderFeatureBadge(
             }}
           >
             <IconCell svg={f.icon} cell={d.cell} iconSize={d.iconSize} />
-            <span style={{ fontSize: d.labelFont, color: "#e8eaed", fontFamily: FONT_SANS,
-                maxWidth: chipW - d.cell - Math.round(d.cell * 0.3), }}>{f.label}</span>
+            <span
+              style={{
+                fontSize: d.labelFont,
+                color: "#e8eaed",
+                fontFamily: FONT_SANS,
+                maxWidth: chipW - d.cell - Math.round(d.cell * 0.3),
+              }}
+            >
+              {f.label}
+            </span>
           </div>
         ))}
       </div>
@@ -296,7 +321,7 @@ export async function renderFeatureBadge(
     );
   }
 
-  let vendorGrid: ReactNode = null;
+  let vendorGrid: OgNode = null;
   if (vg && opts.vendorIcons) {
     const vendorIcons = opts.vendorIcons.slice(0, vg.cols * vg.rows);
     vendorGrid = (
@@ -324,23 +349,16 @@ export async function renderFeatureBadge(
     );
   }
 
-  const rainbowH = 1;
-  const node = (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        width: d.W,
-        height: d.H,
-      }}
-    >
-      <div
+  return {
+    size: { width: d.W, height: d.H },
+    element: (
+      <GlowFrame
+        width={d.W}
+        height={d.H}
+        focus={d.showLabels ? 58 : 50}
+        intensity={d.showLabels ? 0.7 : 0.55}
+        layout={d.showLabels ? "grid" : "strip"}
         style={{
-          display: "flex",
-          flexDirection: "column",
-          width: d.W,
-          height: d.H - rainbowH,
-          boxSizing: "border-box",
           padding: `${d.pad}px ${d.pad}px ${Math.round(d.pad * 0.75)}px`,
           justifyContent: "space-between",
         }}
@@ -362,29 +380,7 @@ export async function renderFeatureBadge(
           {grid}
           {vendorGrid}
         </div>
-      </div>
-      <div
-        style={{
-          display: "flex",
-          width: d.W,
-          height: rainbowH,
-          backgroundImage: RAINBOW,
-        }}
-      />
-    </div>
-  );
-
-  return renderBadgeTemplate({
-    node,
-    width: d.W,
-    height: d.H,
-    svgBackground: bgSvg(
-      d.W,
-      d.H,
-      d.showLabels ? 58 : 50,
-      d.showLabels ? 0.7 : 0.55,
-      d.showLabels ? "grid" : "strip",
+      </GlowFrame>
     ),
-    staticMode: opts.ctx.staticMode,
-  });
+  };
 }
