@@ -195,6 +195,7 @@ export async function generateReferral(ctx: BadgeCtx): Promise<string> {
       >
         <span
           style={{
+            direction: "ltr",
             fontFamily: FONT_MONO,
             fontSize: d.urlFont,
             fontWeight: 700,

@@ -78,6 +78,7 @@ export function BrandName(props: { c: ThemeColors; size?: number }) {
   return (
     <Row
       style={{
+        direction: "ltr",
         fontFamily: FONT_SANS,
         fontSize,
         fontWeight: 700,

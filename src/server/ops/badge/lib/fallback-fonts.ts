@@ -3,9 +3,7 @@ import { join } from "path";
 import type { SatoriOptions } from "satori";
 
 // Satori does NO automatic font fallback; loading is LAZY per script to keep ~30MB
-// of CJK fonts out of other pages. Arabic is deliberately absent: every Noto Arabic
-// uses GSUB lookupType 5, which Satori's opentype.js cannot shape and throws on, so
-// Arabic goes through arabic-shaper.ts instead.
+// of CJK fonts out of other pages.
 
 type FallbackFont = NonNullable<SatoriOptions["fonts"]>[number];
 
@@ -34,6 +32,11 @@ const SCRIPTS: ScriptDef[] = [
     name: "Noto Sans SC",
     test: /[㐀-鿿豈-﫿]/,
   }, // han
+  {
+    file: "NotoSansArabic-Regular.ttf",
+    name: "Noto Sans Arabic",
+    test: /[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/,
+  },
   {
     file: "NotoSansHebrew-Regular.ttf",
     name: "Noto Sans Hebrew",

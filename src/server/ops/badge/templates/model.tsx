@@ -40,6 +40,7 @@ function ModelStat(props: {
     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
       <span
         style={{
+          direction: "ltr",
           fontFamily: FONT_MONO,
           fontSize: props.valueFont ?? 40,
           fontWeight: 700,
@@ -184,6 +185,7 @@ export async function generateModel(
         >
           <span
             style={{
+              direction: "ltr",
               fontFamily: FONT_MONO,
               fontSize: 40,
               fontWeight: 700,

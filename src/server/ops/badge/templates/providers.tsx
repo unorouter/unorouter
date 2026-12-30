@@ -167,6 +167,7 @@ function ProviderIcon(props: {
         >
           <span
             style={{
+              direction: "ltr",
               fontFamily: FONT_MONO,
               fontSize: props.countBadgeFont,
               fontWeight: 700,

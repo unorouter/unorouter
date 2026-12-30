@@ -5,7 +5,7 @@ import { bgSvg, RAINBOW } from "../lib/glow";
 import type { BadgeCtx, BadgeDimsBase } from "../lib/types";
 import { prepIconSvg, renderBadgeTemplate, svgDataUri } from "../lib/utils";
 import { brandParts, Logo } from "./primitives";
-import { FONT_MONO, FONT_SANS, ShapedSpan } from "./typography";
+import { FONT_MONO, FONT_SANS } from "./typography";
 
 export interface FeatureBadgeDims extends BadgeDimsBase {
   logoSize: number;
@@ -200,6 +200,7 @@ export async function renderFeatureBadge(
           <div
             style={{
               display: "flex",
+              direction: "ltr",
               fontFamily: FONT_SANS,
               fontSize: d.titleFont,
               fontWeight: 700,
@@ -218,12 +219,7 @@ export async function renderFeatureBadge(
           </div>
         </div>
         {d.showTagline && (
-          <ShapedSpan
-            text={opts.tagline}
-            fontSize={d.taglineFont}
-            color="#9aa0a6"
-            style={{ fontFamily: FONT_SANS }}
-          />
+          <span style={{ fontSize: d.taglineFont, color: "#9aa0a6", fontFamily: FONT_SANS }}>{opts.tagline}</span>
         )}
       </div>
       {d.statFont && opts.stat && (
@@ -236,6 +232,7 @@ export async function renderFeatureBadge(
         >
           <span
             style={{
+              direction: "ltr",
               fontFamily: FONT_MONO,
               fontSize: d.statFont,
               fontWeight: 700,
@@ -244,12 +241,7 @@ export async function renderFeatureBadge(
           >
             {opts.stat.value}
           </span>
-          <ShapedSpan
-            text={opts.stat.label}
-            fontSize={d.taglineFont}
-            color="#9aa0a6"
-            style={{ fontFamily: FONT_SANS }}
-          />
+          <span style={{ fontSize: d.taglineFont, color: "#9aa0a6", fontFamily: FONT_SANS }}>{opts.stat.label}</span>
         </div>
       )}
     </div>
@@ -283,15 +275,8 @@ export async function renderFeatureBadge(
             }}
           >
             <IconCell svg={f.icon} cell={d.cell} iconSize={d.iconSize} />
-            <ShapedSpan
-              text={f.label}
-              fontSize={d.labelFont}
-              color="#e8eaed"
-              style={{
-                fontFamily: FONT_SANS,
-                maxWidth: chipW - d.cell - Math.round(d.cell * 0.3),
-              }}
-            />
+            <span style={{ fontSize: d.labelFont, color: "#e8eaed", fontFamily: FONT_SANS,
+                maxWidth: chipW - d.cell - Math.round(d.cell * 0.3), }}>{f.label}</span>
           </div>
         ))}
       </div>

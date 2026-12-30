@@ -3,6 +3,7 @@ import {
   VENDOR_SVGS,
 } from "@/server/ops/badge/lib/vendor-svgs";
 import { escapeRegex, isRecord } from "@/lib/utils/base";
+import { createElement } from "react";
 import satori from "satori";
 import {
   processCipherMarkers,
@@ -29,7 +30,12 @@ function collectText(node: unknown, out: string[]): void {
     return;
   }
   if (isRecord(node) && isRecord(node.props)) {
-    collectText(node.props.children, out);
+    collectText(
+      typeof node.type === "function"
+        ? node.type(node.props)
+        : node.props.children,
+      out,
+    );
   }
 }
 
@@ -155,9 +161,28 @@ export async function renderBadgeTemplate(
 ): Promise<string> {
   const textParts: string[] = [];
   collectText(opts.node, textParts);
-  const fallbacks = fallbackFontsFor(textParts.join(""));
+  const text = textParts.join("");
+  const fallbacks = fallbackFontsFor(text);
 
-  let svg = await satori(opts.node, {
+  // Text inherits both: Satori orders mixed runs left to right by default, and
+  // Noto's tall Arabic lines overflow the card.
+  const node = /[\u0590-\u08ff]/.test(text)
+    ? createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            width: "100%",
+            height: "100%",
+            direction: "rtl",
+            lineHeight: 1.2,
+          },
+        },
+        opts.node,
+      )
+    : opts.node;
+
+  let svg = await satori(node, {
     width: opts.width,
     height: opts.height,
     fonts: fallbacks.length > 0 ? [...fonts, ...fallbacks] : fonts,
@@ -201,9 +226,13 @@ function inlineNestedSvgImages(svg: string): string {
       const open = icon.match(/<svg\b[^>]*>/);
       const vb = icon.match(/viewBox="([\d.\-\s]+)"/);
       if (!open) return whole;
+      let vbX = 0;
+      let vbY = 0;
       let vbW: number, vbH: number;
       if (vb) {
         const p = vb[1].trim().split(/\s+/).map(Number);
+        vbX = p[0];
+        vbY = p[1];
         vbW = p[2];
         vbH = p[3];
       } else {
@@ -214,7 +243,7 @@ function inlineNestedSvgImages(svg: string): string {
       const y = Number(attrs.match(/\by="([\d.\-]+)"/)?.[1]);
       const w = Number(attrs.match(/\bwidth="([\d.]+)"/)?.[1]);
       const h = Number(attrs.match(/\bheight="([\d.]+)"/)?.[1]);
-      if (![vbW, vbH, x, y, w, h].every((v) => Number.isFinite(v)))
+      if (![vbX, vbY, vbW, vbH, x, y, w, h].every((v) => Number.isFinite(v)))
         return whole;
       const rootFill = open[0].match(/\sfill="([^"]+)"/)?.[1];
       const inner = namespaceSvgIds(
@@ -228,7 +257,7 @@ function inlineNestedSvgImages(svg: string): string {
       const sx = w / vbW;
       const sy = h / vbH;
       const tf =
-        `${matrix} translate(${x},${y}) scale(${sx.toFixed(5)},${sy.toFixed(5)})`.trim();
+        `${matrix} translate(${x},${y}) scale(${sx.toFixed(5)},${sy.toFixed(5)}) translate(${-vbX},${-vbY})`.trim();
       const gAttrs =
         `transform="${tf}"` + (rootFill ? ` fill="${rootFill}"` : "");
       return `<g ${gAttrs}>${inner}</g>`;

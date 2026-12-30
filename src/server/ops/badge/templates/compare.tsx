@@ -45,6 +45,7 @@ function CompareSide(props: {
         (model.is_free ? (
           <span
             style={{
+              direction: "ltr",
               fontFamily: FONT_MONO,
               fontSize: 30,
               fontWeight: 700,
@@ -89,6 +90,7 @@ export async function generateCompare(
         />
         <span
           style={{
+            direction: "ltr",
             fontFamily: FONT_MONO,
             fontSize: 52,
             fontWeight: 700,

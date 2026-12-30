@@ -177,6 +177,7 @@ function PriceCell(props: {
       style={{
         display: "flex",
         flexDirection: "column",
+        alignItems: "flex-start",
         width: props.width,
         gap: 1,
       }}
@@ -184,6 +185,7 @@ function PriceCell(props: {
       {props.showOriginal && props.original !== null ? (
         <span
           style={{
+            direction: "ltr",
             fontFamily: FONT_MONO,
             fontSize: props.origFont,
             color: props.originalMarker ?? props.c.muted,
@@ -232,7 +234,7 @@ function PriceRow(props: {
           src={svgDataUri(iconSvg, props.c.text)}
           width={props.iconSize}
           height={props.iconSize}
-          style={{ marginRight: 6 }}
+          style={{ marginInlineEnd: 6 }}
         />
       )}
       <span
