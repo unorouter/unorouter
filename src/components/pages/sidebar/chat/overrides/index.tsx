@@ -174,7 +174,7 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
     <Sheet open={props.open} onOpenChange={props.onOpenChange}>
       <SheetContent
         side={isMobile ? "bottom" : "right"}
-        className="max-h-[90dvh] overflow-x-hidden overflow-y-auto sm:max-w-md"
+        className="max-h-[90dvh] overflow-hidden sm:max-w-md"
       >
         <SheetHeader>
           <SheetTitle>{t("CHAT.OVERRIDES.TITLE")}</SheetTitle>
@@ -186,7 +186,7 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
             onSubmit={form.handleSubmit(onSubmit)}
             className="flex min-h-0 flex-1 flex-col"
           >
-            <div className="flex flex-col gap-5 px-4">
+            <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-x-hidden overflow-y-auto px-4 pb-1">
               {!isDefaultsMode && (
                 <OverridesBindingFields control={form.control} />
               )}
