@@ -245,7 +245,7 @@ export const FOOTER_BADGES: {
     width: 89,
   },
   {
-    href: "https://www.agenthunter.io/?utm_source=badge&utm_medium=embed&utm_campaign=UnoRouter",
+    href: "https://www.agenthunter.io/agent/unorouter",
     src: "https://www.agenthunter.io/logo-light.svg",
     name: "AgentHunter",
     width: 24,
