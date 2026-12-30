@@ -1,118 +1,69 @@
 import { LOCALES } from "@/lib/config/constants";
-import {
-  BADGE_SIZES,
-  FORMATS,
-  SOCIAL_SIZES,
-  THEMES,
-} from "@/lib/validation/badge";
+import { env } from "@/lib/config/env";
 import { errMessage } from "@/lib/utils/base";
 import { logger } from "@/lib/utils/logger";
-import { card, createOg, type Sized } from "ogwrap";
-import { findBadgeModel, getPricingData, getStats } from "./lib/data";
-import { css, fonts, loadFallbacks } from "./lib/fonts";
-import type { BadgeCtx } from "./lib/types";
-import { generateBrand } from "./templates/brand";
-import { generateChat } from "./templates/chat";
-import { generateCompare } from "./templates/compare";
-import { generateHero } from "./templates/hero";
-import { generateModel } from "./templates/model";
-import { generatePricing } from "./templates/pricing";
-import { generateProviders } from "./templates/providers";
-import { generateReferral } from "./templates/referral";
-import { generateSocial } from "./templates/social";
-import { generateSponsor } from "./templates/sponsor";
-import { generateTester } from "./templates/tester";
-import { generateTokensBanner } from "./templates/tokens-banner";
-import { generateTokensSquare } from "./templates/tokens-square";
+import { FORMATS } from "@/lib/validation/badge";
+import { createOg } from "ogwrap";
+import { chat, tester } from "./cards/features";
+import { compare, model, pricing, providers } from "./cards/models";
+import { social } from "./cards/social";
+import { banner, brand, hero, referral, sponsor, square } from "./cards/stats";
 
-type Params = Partial<Record<"locale" | "theme" | "size" | "ref", string>>;
-
-const view = (params: Params) => ({
-  locale: LOCALES.find((l) => l === params.locale) ?? LOCALES[0],
-  theme: THEMES.find((x) => x === params.theme) ?? THEMES[0],
-  size: BADGE_SIZES.find((x) => x === params.size) ?? "md",
-  ref: params.ref,
-});
-
-async function context(params: Params): Promise<BadgeCtx> {
-  const [stats, pricing] = await Promise.all([getStats(), getPricingData()]);
-  return { ...view(params), stats, pricing };
-}
-
-const badge = (draw: (ctx: BadgeCtx) => Sized) =>
-  card({
-    params: ["locale", "theme", "size"],
-    draw: async (params) => draw(await context(params)),
-  });
+const FONTS = "src/server/ops/badge/fonts";
+const [strong = "", ...rest] = env.appName.split(/(?=[A-Z])/);
+const tld = new URL(env.apiUrl).hostname.split(".").pop();
 
 export const og = createOg({
   path: "/api/ops/badge",
+  brand: {
+    name: [strong.toUpperCase(), `${rest.join("")}.${tld}`.toUpperCase()],
+    logo: "public/images/logo/logo.svg",
+    accent: { dark: "#22c55e", light: "#16a34a" },
+    highlight: { dark: "#b91c1c", light: "#991b1b" },
+    glow: [
+      ["#ff5e7a", "#ff9a3d"],
+      ["#ffd23d", "#46d36a"],
+      ["#27b6e6", "#9b5cf0"],
+    ],
+  },
+  fonts: {
+    sans: [`${FONTS}/space-grotesk-400.ttf`, `${FONTS}/space-grotesk-700.ttf`],
+    mono: `${FONTS}/jetbrains-mono-700.ttf`,
+    scripts: {
+      Japanese: `${FONTS}/fallback/NotoSansJP-Regular.otf`,
+      Korean: `${FONTS}/fallback/NotoSansKR-Regular.otf`,
+      Chinese: `${FONTS}/fallback/NotoSansSC-Regular.otf`,
+      Arabic: `${FONTS}/fallback/NotoSansArabic-Regular.ttf`,
+      Hebrew: `${FONTS}/fallback/NotoSansHebrew-Regular.ttf`,
+      Devanagari: `${FONTS}/fallback/NotoSansDevanagari-Regular.ttf`,
+    },
+  },
+  messages: "public/i18n",
+  locales: LOCALES,
   format: "svg",
   formats: FORMATS,
   // The CDN keeps an image for an hour, this only takes the bursts.
   maxAge: 300,
   cacheControl: "public, max-age=0, s-maxage=3600, stale-while-revalidate=60",
   fallback: "brand",
-  takumi: { css, fonts, loadFallbacks },
   onError: (error, name) =>
     logger.error(`badge ${name} failed`, {
       context: "badge",
       message: errMessage(error),
     }),
   cards: {
-    banner: badge(generateTokensBanner),
-    square: badge(generateTokensSquare),
-    sponsor: badge(generateSponsor),
-    providers: badge(generateProviders),
-    pricing: badge(generatePricing),
-    hero: badge(generateHero),
-    chat: badge(generateChat),
-    tester: badge(generateTester),
-    referral: card({
-      params: ["locale", "theme", "size", "ref"],
-      draw: (params) => generateReferral(view(params)),
-    }),
-    brand: card({
-      params: ["theme", "size"],
-      draw: (params) => generateBrand(view(params)),
-    }),
-    social: card({
-      params: ["size"],
-      draw: async (params) =>
-        generateSocial({
-          size: SOCIAL_SIZES.find((x) => x === params.size) ?? SOCIAL_SIZES[0],
-          modelCount: (await getPricingData()).modelCount,
-        }),
-    }),
-    model: card({
-      params: ["locale", "model"],
-      draw: async (params) => {
-        const requested = params.model ?? "";
-        return generateModel(
-          view(params).locale,
-          await findBadgeModel(requested),
-          requested,
-        );
-      },
-    }),
-    compare: card({
-      params: ["locale", "models"],
-      draw: async (params) => {
-        const requested = (params.models ?? "")
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .slice(0, 2);
-        return generateCompare(
-          view(params).locale,
-          await Promise.all(
-            requested.map(async (r) => ({
-              requested: r,
-              model: await findBadgeModel(r),
-            })),
-          ),
-        );
-      },
-    }),
+    banner,
+    brand,
+    chat,
+    compare,
+    hero,
+    model,
+    pricing,
+    providers,
+    referral,
+    social,
+    sponsor,
+    square,
+    tester,
   },
 });

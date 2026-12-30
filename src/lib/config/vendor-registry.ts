@@ -1,7 +1,7 @@
 // Single home for per-vendor branding. Adding a vendor: add the Vendor enum
 // member, then ONE theme entry + ONE icon loader here (custom SVGs go in
 // components/elements/brand/). Badge SVG maps stay server-side in
-// server/ops/badge/lib/vendor-svgs.ts so they never enter client chunks.
+// server/ops/badge/vendor-icons.ts so they never enter client chunks.
 import type { ComponentType } from "react";
 
 import {

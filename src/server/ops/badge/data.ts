@@ -1,13 +1,33 @@
 import { FAR_FUTURE } from "@/lib/config/constants";
 import { errMessage, unwrap } from "@/lib/utils/base";
 import { logger } from "@/lib/utils/logger";
-import { getQuotaDataSummary } from "@/openapi";
+import { getQuotaDataSummary, type QuotaDataSummary } from "@/openapi";
 import {
   getCatalog,
   getModelByName,
 } from "@/server/models/pricing/pricing.service";
 import type { PricingCatalogDetail, PricingCatalogModel } from "@/openapi";
-import type { BadgePricing, BadgeStats } from "./types";
+
+export type BadgeStats = QuotaDataSummary;
+
+export interface BadgePricingRow {
+  model: string;
+  vendor: string;
+  inputPrice: number;
+  outputPrice: number;
+  originalInputPrice: number | null;
+  originalOutputPrice: number | null;
+}
+
+export interface BadgePricing {
+  modelCount: number;
+  freeCount: number;
+  paidCount: number;
+  vendorCount: number;
+  vendorNames: string[];
+  vendorModelCounts: Record<string, number>;
+  rows: BadgePricingRow[];
+}
 
 export function getStats(): Promise<BadgeStats> {
   return getQuotaDataSummary({ start_timestamp: 0, end_timestamp: FAR_FUTURE })
@@ -82,4 +102,9 @@ export async function getPricingData(): Promise<BadgePricing> {
     vendorModelCounts,
     rows: topDiscounted(catalog.models),
   };
+}
+
+export async function getNumbers() {
+  const [stats, pricing] = await Promise.all([getStats(), getPricingData()]);
+  return { stats, pricing };
 }

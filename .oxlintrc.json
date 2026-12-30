@@ -1,13 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "react",
-    "nextjs",
-    "unicorn",
-    "oxc",
-    "import"
-  ],
+  "plugins": ["typescript", "react", "nextjs", "unicorn", "oxc", "import"],
   "categories": {
     "correctness": "warn"
   },
@@ -24,6 +17,12 @@
     "react/exhaustive-deps": "warn",
     "react/incompatible-library": "off"
   },
+  "overrides": [
+    {
+      "files": ["src/server/ops/badge/**"],
+      "rules": { "react/jsx-key": "off" }
+    }
+  ],
   "ignorePatterns": [
     ".next/**",
     "out/**",

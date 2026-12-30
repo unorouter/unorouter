@@ -1,6 +1,7 @@
 import { withSerwist } from "@serwist/turbopack";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { withOg } from "ogwrap/next";
 import { join } from "node:path";
 import { LOCALES } from "./src/lib/config/constants";
 
@@ -48,15 +49,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  serverExternalPackages: ["wasmoon", "sharp", "unpdf", "@takumi-rs/core"],
+  serverExternalPackages: ["wasmoon", "sharp", "unpdf"],
   transpilePackages: ["@unorouter/safe-fetch"],
   // The SW route bundles with esbuild at request time, which the tracer misses.
   outputFileTracingIncludes: {
-    // Bun loads the CommonJS build, the tracer only sees the ES one.
-    "/api/**": [
-      "./node_modules/@takumi-rs/core/dist/*.cjs",
-      "./node_modules/@takumi-rs/helpers/dist/**/*.cjs",
-    ],
     "/sw-worker/**": [
       "./node_modules/esbuild/**/*",
       "./node_modules/@esbuild/**/*",
@@ -241,4 +237,8 @@ const withNextIntl = createNextIntlPlugin({
   },
 });
 
-export default withNextIntl(withSerwist(nextConfig));
+export default withNextIntl(
+  withSerwist(
+    withOg(nextConfig, { files: ["./src/server/ops/badge/fonts/**/*"] }),
+  ),
+);
