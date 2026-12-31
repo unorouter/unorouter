@@ -264,11 +264,15 @@ async function buildMemory(
   const utilityModel = settings.utilityModel || body.model;
   const utilityGroup = settings.utilityModel ? settings.utilityGroup : null;
   const summary = await rollSummary({
-    generate: (modelName, opts) =>
-      deps.runUtilityLLM(modelName, {
+    generate: async (modelName, opts) => {
+      const target = settings.utilityModel
+        ? await deps.utilityTarget(modelName)
+        : { model: modelName, deps };
+      return target.deps.runUtilityLLM(target.model, {
         ...utilityOpts(opts, settings),
         group: utilityGroup,
-      }),
+      });
+    },
     model: utilityModel,
     history,
     priorSummary: settings.summaryMemory ?? "",

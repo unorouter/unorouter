@@ -7,6 +7,9 @@ import { handleElysia } from "@/lib/utils/base";
 import { upsertLocalMedia } from "@/lib/db/client/data/media/media";
 import { chatModelAtom, chatStore, convIdAtom } from "@/store/chat-store";
 import { withUtilityJailbreak } from "@/lib/ai/chat/chatml";
+import { parseCustomModelId } from "@/lib/ai/chat/custom-provider-id";
+import { resolveAdapter } from "@/lib/ai/providers/registry";
+import { runCustomLLM } from "@/components/pages/sidebar/chat/runtime/transport/custom-provider-llm";
 import { readConvPresetFor } from "@/lib/db/client/data/chat/chat";
 
 export function makeClientTriggerOps(): TriggerOps {
@@ -17,10 +20,26 @@ export function makeClientTriggerOps(): TriggerOps {
         ? await readConvPresetFor(chatStore.get(convIdAtom))
         : null;
       const utility = preset?.utilityModel;
+      const model = utility || chatModel;
+      const custom = parseCustomModelId(model);
+      if (custom) {
+        const flags = resolveAdapter(custom.modelKey).roleFlags;
+        // Gemini 400s on a request that ends on a model turn.
+        const noPrefill = flags.endUserStub && !flags.prefillSupported;
+        return runCustomLLM(
+          model,
+          preset
+            ? withUtilityJailbreak(prompt, {
+                utilityPrompt: preset.utilityPrompt,
+                utilityPrefill: noPrefill ? null : preset.utilityPrefill,
+              })
+            : prompt,
+        );
+      }
       return handleElysia(
         await rpc.api.ai.chat["trigger-op"].llm.post({
           prompt: preset ? withUtilityJailbreak(prompt, preset) : prompt,
-          model: utility || chatModel,
+          model,
           ...(utility && preset?.utilityGroup
             ? { group: preset.utilityGroup }
             : {}),

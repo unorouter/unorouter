@@ -37,6 +37,11 @@ export type AssemblerDeps = {
 
   runUtilityLLM: FreeModelGenerate;
 
+  // The utility model can sit on another provider than the chat model.
+  utilityTarget: (
+    modelId: string,
+  ) => Promise<{ model: string; deps: Pick<AssemblerDeps, "runUtilityLLM"> }>;
+
   retrieveSemantic: (
     apiKey: string,
     query: string,

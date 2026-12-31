@@ -1,39 +1,20 @@
 "use client";
 
 import { generateText, embed, embedMany } from "ai";
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import type { AssemblerDeps } from "@/lib/ai/chat/pipeline/deps";
 import type { FreeModelGenerate } from "@/lib/ai/chat/free-model-race";
 import { normalizeBaseUrl } from "@/lib/ai/chat/custom-provider-id";
 import { inlinePdfText } from "@/lib/ai/chat/pipeline/pdf-extract";
 import { readContextLinks } from "@/components/pages/sidebar/chat/runtime/tools/link-read";
 import { cosineSimilarity } from "@/lib/utils/base";
-import {
-  makeUpstreamFetch,
-  type BodyMutations,
-} from "@/lib/ai/chat/provider-mutations";
+import { makeProvider } from "@/components/pages/sidebar/chat/runtime/transport/custom-provider-llm";
 import { makeClientTriggerOps } from "@/components/pages/sidebar/chat/runtime/transport/trigger-ops-client";
 import type { CustomProviderRow } from "@/lib/db/schema/rows";
 import { resolveAdapter } from "@/lib/ai/providers/registry";
 
-function makeProvider(
+export function buildClientDeps(
   provider: CustomProviderRow,
-  relay: boolean,
-  mutations?: BodyMutations,
-) {
-  const target = normalizeBaseUrl(provider.baseUrl);
-  return createOpenAICompatible({
-    name: "custom",
-    baseURL: relay
-      ? `${window.location.origin}/api/ai/chat/custom-forward`
-      : target,
-    apiKey: provider.apiKey,
-    ...(relay ? { headers: { "x-proxy-target": target } } : {}),
-    fetch: makeUpstreamFetch(mutations),
-  });
-}
-
-export function buildClientDeps(provider: CustomProviderRow): AssemblerDeps {
+): Omit<AssemblerDeps, "utilityTarget"> {
   // The forward route only relays chat completions and the model list.
   const sdk = makeProvider(provider, false);
   const chatSdk = makeProvider(provider, provider.proxy === true);

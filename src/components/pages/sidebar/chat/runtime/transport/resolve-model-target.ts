@@ -40,7 +40,7 @@ export async function resolveModelTarget(
       model: parsed.modelKey,
       apiKey: provider.apiKey,
       baseURL: proxied ? `${origin}/api/ai/chat/custom-forward` : target,
-      deps: buildClientDeps(provider),
+      deps: { ...buildClientDeps(provider), utilityTarget: resolveModelTarget },
       tokenizer: modelRow?.tokenizer ?? undefined,
       ...(proxied ? { extraHeaders: { "x-proxy-target": target } } : {}),
     };
@@ -50,6 +50,6 @@ export async function resolveModelTarget(
     model: modelId,
     apiKey: "proxy",
     baseURL: `${origin}/api/ai/chat/forward`,
-    deps: buildDefaultClientDeps(),
+    deps: { ...buildDefaultClientDeps(), utilityTarget: resolveModelTarget },
   };
 }

@@ -58,7 +58,7 @@ const runUtilityLLM: FreeModelGenerate = async (model, opts) => {
   return { text };
 };
 
-export function buildDefaultClientDeps(): AssemblerDeps {
+export function buildDefaultClientDeps(): Omit<AssemblerDeps, "utilityTarget"> {
   return {
     getModelInfo: fetchModelInfo,
     upstreamTarget: {
