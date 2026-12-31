@@ -170,6 +170,7 @@ const VENDOR_THEMES: Record<string, VendorTheme> = {
   [Vendor.ESSENTIALAI]: theme("teal", "#14b8a6"),
   [Vendor.KUAISHOU]: theme("orange", "#ff6600"),
   [Vendor.INTERNLM]: theme("sky", "#0ea5e9"),
+  [Vendor.KRAFTON]: theme("red", "#ff4438"),
   [Vendor.SENSENOVA]: theme("rose", "#e11d48"),
   [Vendor.VOYAGE]: theme("cyan", "#0891b2"),
   [Vendor.OPENCODE]: theme("slate", "#64748b"),
@@ -408,6 +409,7 @@ export const VENDOR_LOADERS: Partial<Record<Vendor, IconLoader>> = {
   [Vendor.ESSENTIALAI]: () => import("@lobehub/icons/es/EssentialAI"),
   [Vendor.KUAISHOU]: () => import("@lobehub/icons/es/Kwaipilot"),
   [Vendor.INTERNLM]: () => import("@lobehub/icons/es/InternLM"),
+  [Vendor.KRAFTON]: img("/images/icons/vendors/krafton.webp", "KRAFTON"),
   [Vendor.SENSENOVA]: () => import("@lobehub/icons/es/SenseNova"),
   [Vendor.MEITUAN]: () => import("@lobehub/icons/es/LongCat"),
   [Vendor.SWISSAI]: img(

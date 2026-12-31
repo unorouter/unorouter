@@ -108,6 +108,7 @@ export enum Vendor {
   SPEECHIFY = "speechify",
   ESSENTIALAI = "essential ai",
   INTERNLM = "internlm",
+  KRAFTON = "krafton",
   SENSENOVA = "sensenova",
   MEITUAN = "meituan",
   SWISSAI = "swiss ai",
