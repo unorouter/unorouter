@@ -4183,7 +4183,7 @@
     "USED_QUOTA": "사용한 할당량",
     "CONSUMPTION": "소비",
     "REQUESTS": "요청",
-    "USED_OF": "사용 / 총",
+    "LEFT_OF": "{total} 중 {left} 남음",
     "PAYMENT_METHOD": {
       "LABEL": "결제 수단",
       "CARD": "카드 / Google & Apple Pay / Alipay",

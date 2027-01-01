@@ -4183,7 +4183,7 @@
     "USED_QUOTA": "已用額度",
     "CONSUMPTION": "用量",
     "REQUESTS": "請求數",
-    "USED_OF": "已用",
+    "LEFT_OF": "剩餘 {left}，共 {total}",
     "PAYMENT_METHOD": {
       "LABEL": "支付方式",
       "CARD": "信用卡 / Google & Apple Pay / 支付寶",

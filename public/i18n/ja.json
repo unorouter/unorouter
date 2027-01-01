@@ -4183,7 +4183,7 @@
     "USED_QUOTA": "使用済みクォータ",
     "CONSUMPTION": "消費",
     "REQUESTS": "リクエスト",
-    "USED_OF": "使用済み（合計のうち）",
+    "LEFT_OF": "残り {left} / {total}",
     "PAYMENT_METHOD": {
       "LABEL": "支払い方法",
       "CARD": "カード / Google & Apple Pay / Alipay",

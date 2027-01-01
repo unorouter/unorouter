@@ -4183,7 +4183,7 @@
     "USED_QUOTA": "الحصة المستخدمة",
     "CONSUMPTION": "الاستهلاك",
     "REQUESTS": "الطلبات",
-    "USED_OF": "مُستخدم من",
+    "LEFT_OF": "متبقٍ {left} من {total}",
     "PAYMENT_METHOD": {
       "LABEL": "طريقة الدفع",
       "CARD": "بطاقة / Google & Apple Pay / Alipay",

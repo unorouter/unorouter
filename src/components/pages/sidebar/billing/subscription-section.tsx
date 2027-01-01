@@ -159,9 +159,8 @@ export function SubscriptionSection() {
             if (!sub) return null;
             const isActive = sub.status === "active";
             const total = quotaToDollars(sub.amount_total);
-            const used = quotaToDollars(sub.amount_used);
-            const percentage =
-              total > 0 ? Math.min((used / total) * 100, 100) : 0;
+            const left = Math.max(total - quotaToDollars(sub.amount_used), 0);
+            const percentage = total > 0 ? (left / total) * 100 : 0;
             const endDate = dayjs.unix(sub.end_time).format("MMM D, YYYY");
             const resetMoment = dayjs.unix(sub.next_reset_time);
             const showResetBadge =
@@ -203,8 +202,10 @@ export function SubscriptionSection() {
                   </div>
                   {isActive && (
                     <span className="font-mono text-xs text-muted-foreground">
-                      ${used.toFixed(2)} {t("BILLING.USED_OF")} $
-                      {total.toFixed(2)}
+                      {t("BILLING.LEFT_OF", {
+                        left: `$${left.toFixed(2)}`,
+                        total: `$${total.toFixed(2)}`,
+                      })}
                     </span>
                   )}
                 </div>

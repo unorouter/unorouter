@@ -4183,7 +4183,7 @@
     "USED_QUOTA": "Hạn mức đã dùng",
     "CONSUMPTION": "Tiêu thụ",
     "REQUESTS": "Yêu cầu",
-    "USED_OF": "đã dùng trên",
+    "LEFT_OF": "còn {left} trên {total}",
     "PAYMENT_METHOD": {
       "LABEL": "Phương thức thanh toán",
       "CARD": "Thẻ / Google & Apple Pay / Alipay",

@@ -4235,7 +4235,7 @@
     "USED_QUOTA": "Cota usada",
     "CONSUMPTION": "Consumo",
     "REQUESTS": "Solicitações",
-    "USED_OF": "usado de",
+    "LEFT_OF": "restam {left} de {total}",
     "PAYMENT_METHOD": {
       "LABEL": "Método de pagamento",
       "CARD": "Cartão / Google & Apple Pay / Alipay",

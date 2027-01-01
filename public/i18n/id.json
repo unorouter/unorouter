@@ -4183,7 +4183,7 @@
     "USED_QUOTA": "Kuota terpakai",
     "CONSUMPTION": "Konsumsi",
     "REQUESTS": "Permintaan",
-    "USED_OF": "terpakai dari",
+    "LEFT_OF": "sisa {left} dari {total}",
     "PAYMENT_METHOD": {
       "LABEL": "Metode pembayaran",
       "CARD": "Kartu / DANA / Google & Apple Pay / Alipay",

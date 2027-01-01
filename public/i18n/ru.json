@@ -4183,7 +4183,7 @@
     "USED_QUOTA": "Использованная квота",
     "CONSUMPTION": "Потребление",
     "REQUESTS": "Запросы",
-    "USED_OF": "использовано из",
+    "LEFT_OF": "осталось {left} из {total}",
     "PAYMENT_METHOD": {
       "LABEL": "Способ оплаты",
       "CARD": "Карта / Google & Apple Pay / Alipay",

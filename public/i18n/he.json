@@ -4183,7 +4183,7 @@
     "USED_QUOTA": "מכסה שנוצלה",
     "CONSUMPTION": "צריכה",
     "REQUESTS": "בקשות",
-    "USED_OF": "נוצל מתוך",
+    "LEFT_OF": "נותרו {left} מתוך {total}",
     "PAYMENT_METHOD": {
       "LABEL": "אמצעי תשלום",
       "CARD": "כרטיס / Google & Apple Pay / Alipay",

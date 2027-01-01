@@ -4273,7 +4273,7 @@
     "USED_QUOTA": "Used quota",
     "CONSUMPTION": "Consumption",
     "REQUESTS": "Requests",
-    "USED_OF": "used of",
+    "LEFT_OF": "{left} left of {total}",
     "PAYMENT_METHOD": {
       "LABEL": "Payment method",
       "CARD": "Card / Google & Apple Pay / Alipay / GCash / DANA",

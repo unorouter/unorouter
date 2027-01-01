@@ -4183,7 +4183,7 @@
     "USED_QUOTA": "Kullanılan kota",
     "CONSUMPTION": "Tüketim",
     "REQUESTS": "İstekler",
-    "USED_OF": "kullanılan",
+    "LEFT_OF": "{total} tutarından {left} kaldı",
     "PAYMENT_METHOD": {
       "LABEL": "Ödeme yöntemi",
       "CARD": "Kart / Google & Apple Pay / Alipay",
