@@ -18,7 +18,11 @@ const COUNTED_TABLES = new Set([
   "lorebooks",
   "sampling_presets",
 ]);
-import { getLocalDb, noteLocalDbHasData } from "../client";
+import {
+  getLocalDb,
+  noteLocalDbHasData,
+  noteLocalDbRowsDeleted,
+} from "../client";
 import { msg } from "@/lib/config/constants";
 
 // drizzle's values()/set() overloads only resolve against a CONCRETE table, so a
@@ -125,6 +129,8 @@ export function makeTableStore<TTable extends ScopedTable>(
       logChatDebug("db.delete", { table: getTableName(table) });
       const local = await requireLocalDb();
       await local.db.delete(table).where(eq(pk, id));
+      if (COUNTED_TABLES.has(getTableName(table)))
+        await noteLocalDbRowsDeleted();
     },
   };
 }

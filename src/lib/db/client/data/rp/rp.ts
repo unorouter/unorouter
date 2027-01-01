@@ -15,7 +15,7 @@ import {
 } from "@/lib/db/schema/shared";
 import { jsPlugins } from "@/lib/db/schema/client";
 import { and, asc, desc, eq, inArray, notInArray } from "drizzle-orm";
-import { getLocalDb } from "@/lib/db/client/client";
+import { getLocalDb, noteLocalDbRowsDeleted } from "@/lib/db/client/client";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import {
   makeTableStore,
@@ -389,4 +389,5 @@ export async function dropCharactersWithRelated(ids: string[]) {
   await db.delete(jsPlugins).where(inArray(jsPlugins.characterId, ids));
   await db.delete(characters).where(inArray(characters.id, ids));
   await db.delete(media).where(inArray(media.id, doomedMedia));
+  await noteLocalDbRowsDeleted();
 }

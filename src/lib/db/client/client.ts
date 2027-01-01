@@ -161,6 +161,24 @@ export function noteLocalDbHasData(): void {
   } catch {}
 }
 
+// Deleting the last row is the user's choice, not a loss: clear the marker.
+export async function noteLocalDbRowsDeleted(): Promise<void> {
+  try {
+    const local = await getLocalDb();
+    if (!local) return;
+    for (const table of [
+      shared.conversations,
+      shared.characters,
+      shared.lorebooks,
+      shared.samplingPresets,
+    ]) {
+      const rows = await local.db.select({ id: table.id }).from(table).limit(1);
+      if (rows.length > 0) return;
+    }
+    localStorage.removeItem(LAST_ROWS_KEY);
+  } catch {}
+}
+
 export function acceptEmptiedLocalDb(): void {
   logChatDebug("db.emptied.accepted");
   try {
