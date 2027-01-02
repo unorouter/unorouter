@@ -5739,10 +5739,10 @@
       "VERSION_UNVERIFIABLE": "Vrai modele confirme. La version exacte ne peut pas etre verifiee par sondage."
     },
     "PROBE": {
-      "EMOTIONAL": "Emotionnel",
-      "CREATIVE": "Creatif",
-      "IDENTITY": "Identite",
-      "MODEL-NAME": "Nom du modele"
+      "EMOTIONAL": "Émotionnel",
+      "CREATIVE": "Créatif",
+      "IDENTITY": "Identité",
+      "MODEL-NAME": "Nom du modèle"
     },
     "RESULT": {
       "PASSED": "{passed}/{total} vérifications réussies",

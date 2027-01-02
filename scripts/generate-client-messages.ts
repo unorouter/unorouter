@@ -61,11 +61,11 @@ const T_CALL = /(\bt(?:\.rich|\.markup|\.has)?\(\s*)?/.source;
 // A quoted dotted path, ended by its closing quote or by `${` (then the last
 // segment is only a name prefix).
 const KEY_LITERAL = new RegExp(
-  `${T_CALL}["'\`]([A-Z][A-Z0-9_]*(?:\\.[A-Z0-9_]*)*)(\\$\\{|["'\`])`,
+  `${T_CALL}["'\`]([A-Z][A-Z0-9_]*(?:\\.[A-Z0-9_-]*)*)(\\$\\{|["'\`])`,
   "g",
 );
 const TEMPLATE = new RegExp(`${T_CALL}\`((?:[^\`\\\\]|\\\\.)*)\``, "g");
-const DOT_STRING = /(\bt\(\s*[\w.]+\s*\+\s*)?["'](\.[A-Z][A-Z0-9_]*)["']/g;
+const DOT_STRING = /(\bt\(\s*[\w.]+\s*\+\s*)?["'](\.[A-Z][A-Z0-9_-]*)["']/g;
 // `${prefix}.LEAF`, `${prefix}.LEAF_${n}` or `${prefix}.${leaf}` (any leaf).
 const JOIN = /(?:\}|^)\.([A-Z][A-Z0-9_]*)?(\$\{)?/g;
 const KEY_CAST = /^\s*as\s+(?:TranslationKey|Parameters<typeof t)/;

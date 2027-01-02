@@ -5740,9 +5740,9 @@
     },
     "PROBE": {
       "EMOTIONAL": "Duygusal",
-      "CREATIVE": "Yaratici",
+      "CREATIVE": "Yaratıcı",
       "IDENTITY": "Kimlik",
-      "MODEL-NAME": "Model adi"
+      "MODEL-NAME": "Model adı"
     },
     "RESULT": {
       "PASSED": "{passed}/{total} kontrol geçti",

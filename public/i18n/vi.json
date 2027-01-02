@@ -5739,10 +5739,10 @@
       "VERSION_UNVERIFIABLE": "Da xac nhan mo hinh that. Khong the xac minh phien ban chinh xac bang tham do."
     },
     "PROBE": {
-      "EMOTIONAL": "Cam xuc",
-      "CREATIVE": "Sang tao",
-      "IDENTITY": "Danh tinh",
-      "MODEL-NAME": "Ten mo hinh"
+      "EMOTIONAL": "Cảm xúc",
+      "CREATIVE": "Sáng tạo",
+      "IDENTITY": "Danh tính",
+      "MODEL-NAME": "Tên mô hình"
     },
     "RESULT": {
       "PASSED": "Đạt {passed}/{total} kiểm tra",
